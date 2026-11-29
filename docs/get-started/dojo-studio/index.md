@@ -1,7 +1,7 @@
 ---
 slug: /get-started/dojo-studio
 title: Dojo Studio
-description: Use Dojo Studio to create and configure the Sumo Logic agents that work as teammates, including their instructions, knowledge, memories, access, integrations, and tasks.
+description: Use Dojo Studio to create and configure Sumo Logic agents, including their instructions, knowledge, memories, access, integrations, and tasks.
 keywords:
   - Dojo Studio
   - Dojo AI
@@ -14,7 +14,7 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Dojo Studio is where you create and configure the Sumo Logic agents that work as teammates on your team. Each agent runs the tasks you give it, such as investigating alerts and Insights. Start with the Sumo Logic-provided agents, or create your own [custom agent](#custom-agents), which is in public preview.
+Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and manage the AI agents that work as teammates on your team. Each agent runs the tasks you give it, such as investigating observability alerts and Cloud SIEM Insights. Sumo Logic provides two agents, the SOC Analyst Agent and the Root Cause Agent, and you can also create your own [custom agent](#custom-agents), which is in public preview.
 
 In Dojo Studio, you manage each agent's settings, instructions, knowledge, memories, skills, permissions, sharing, integrations and third-party actions, and tasks and triggers. Add tasks as an agent's responsibilities grow, and tune how it works with your own instructions, knowledge, and integrations.
 
@@ -37,7 +37,9 @@ You can configure how each agent works, but you cannot change its name or descri
 Custom agents are in public preview.
 :::
 
-Custom agents are agents you create and configure yourself.
+Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template.
+
+Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
 
 #### Roles and permissions
 
@@ -51,7 +53,7 @@ The setting is a toggle with two states:
 #### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
-1. Add name, description, and avatar image. Optionally, start from an existing template.
+1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
 
 ## Agent settings
 
@@ -84,6 +86,10 @@ For Sumo Logic-provided agents, the name, description, and avatar are set by Sum
 
 ### Instructions
 
+:::note
+Account administrators and users with manage access to the agent can add instructions.
+:::
+
 Instructions tell an agent how your team works, such as escalation paths, conventions, and what to avoid. The agent follows your instructions on every run. Sumo Logic also gives each agent built-in instructions, including safety guardrails. These are always applied and are not shown or editable.
 
 To add instructions:
@@ -93,8 +99,6 @@ To add instructions:
 1. **Save** your changes.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
-
-Account administrators and users with manage access to the agent can add instructions.
 
 #### Write effective instructions
 
@@ -189,6 +193,10 @@ Use instructions for behavior, and use [knowledge](#knowledge) for reference mat
 
 ### Knowledge
 
+:::note
+Adding, changing, or deleting knowledge requires the Administrator role or Manage access to the agent. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
+:::
+
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
 Knowledge is scoped to the agent. Knowledge belongs to the agent you add it to. For example, knowledge added to Root Cause Agent - Team X is not available to Root Cause Agent - Team Y, and the reverse is also true.
@@ -213,10 +221,6 @@ You can teach your DojoAI agents organizational information you want it to remem
 Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates.
 
 #### How to add an agent knowledge source
-
-:::info
-Adding, changing, or deleting knowledge requires the Administrator role or Manage access to the agent. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
-:::
 
 To add knowledge:
 
@@ -326,7 +330,6 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 * **Scoped to the agent**. Knowledge belongs to the agent you add it to, and only that agent can use it. For example, if your organization has a custom Root Cause Agent for the payments service and another for the platform service, knowledge added to one is not available to the other. To use the same information in more than one agent, add it to each agent.
 * **Audit logging for knowledge**. A comprehensive record of who added or changed a fact, and when, is not yet available. Planned for a later phase.
 
-
 ### Memories
 
 :::info
@@ -346,7 +349,9 @@ To review what an agent has learned, ask directly in conversation with an agent,
 
 <img src={useBaseUrl('img/get-started/dojo-studio/memories.png')} alt="Memories page showing an AI summary of what the agent has learned and suggested questions to ask Mobot" style={{border: '1px solid gray'}} width="800" />
 
+:::note
 To stop an agent from using and adding memories, turn off **Memory** in [General settings](#general-settings).
+:::
 
 ### Skills
 
@@ -416,6 +421,10 @@ This feature is in Public Preview. It is available to all customers, but it may 
 Integrations connect an agent to third-party systems, so the agent can access data and tools outside Sumo Logic. The **Integrations** page lists all the installed integrations available in the App Catalog, including both API and MCP integrations. Integrations are set per agent, so connect them separately for each agent that needs them.
 
 :::note
+Only the agent's owner can connect integrations. Other users with manage access can edit the agent's other settings but cannot add integrations. To connect an integration when you are not the owner, [change ownership](#change-the-owner) first. Changing ownership disconnects the agent's existing integrations.
+:::
+
+:::note
 The **Integrations** tab is not available in Fed environments. Users in Fed environments do not see it in any agent.
 :::
 
@@ -428,8 +437,6 @@ To connect an integration to an agent:
    * If you have not, click **Configure integration** to open the App Catalog page. Add the integration there, return to the agent, and select the resource.
 
 For MCP-based integrations, you can connect directly to the third-party system and share access. The same connection also applies to that integration's page in the App Catalog.
-
-Only the agent's owner can connect integrations. Other users with manage access can edit the agent's other settings but cannot add integrations. To connect an integration when you are not the owner, [change ownership](#change-the-owner) first. Changing ownership disconnects the agent's existing integrations.
 
 #### Integration FAQs
 
@@ -500,7 +507,9 @@ For the SOC Analyst Agent, the **Volume & Overage** page tracks how many Cloud S
 * **Automatic investigations**. When auto-investigation is on, the agent investigates Insights in the order they are generated, starting at the beginning of each day. After the daily allowance is reached, you can still investigate additional Insights manually.
 * **Overage**. Investigations beyond the daily allowance draw credits from your existing subscription credit pool at your contract rate. All Investigated Insights consume credits, whether they are triggered automatically or manually, and regardless of the verdict.
 
+:::note
 To limit usage, you can restrict who can trigger manual investigations with the **Can trigger manual investigation** role capability, and you can add instructions or task triggers that keep the agent from running on low-signal Insights.
+:::
 
 ### SOC Analyst settings in Dojo Studio
 
@@ -510,6 +519,40 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 * **Triggers, volume, and overage**. Your current settings migrate to [Tasks](#tasks) and [Volume and overage](#volume-and-overage).
 * **Enable or disable the agent**. The SOC Analyst Agent toggle in **Feature Management** moves to the **Enabled** setting in [General settings](#general-settings).
 * **Permissions**. Users with the Administrator role or the Manage SOC Analyst Settings capability get Manage access to the SOC Analyst Agent in Dojo Studio. By default, all users with the View CSE capability get Use access.
+
+## FAQ
+
+### What is the difference between a Sumo Logic-provided agent and a custom agent?
+
+Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, and you can configure how they work but cannot change their name, description, or avatar. A custom agent is one you build for your own team, and you can also edit its name, description, and avatar. Custom agents are in public preview.
+
+### How do I create a custom agent?
+
+Go to **Dojo AI** > **Studio** > **Create Agent**, then add a name, description, and avatar image. You can optionally start from an existing template.
+
+### Who can create custom agents?
+
+By default, everyone in your org can create custom agents. If an administrator turns on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**, you need the **Administer Dojo AI** capability to create one.
+
+### What is the difference between instructions and knowledge?
+
+Instructions are rules for how an agent behaves, such as priorities, escalation paths, and what to avoid, and they apply on every run. Knowledge is reference material the agent looks up at investigation time, such as runbooks, approved scanners, and maintenance windows, and the agent cites the entries it uses.
+
+### Can I use the same knowledge in more than one agent?
+
+Knowledge is scoped to the agent you add it to, so only that agent can use it. To use the same information in more than one agent, add it to each agent.
+
+### How do I stop an agent from using and adding memories?
+
+Turn off **Memory** in the agent's **General** settings. The agent then stops using and adding memories, and existing memories are kept.
+
+### Can an agent access more than I can?
+
+No. An agent never has more access than the person it acts for. Scheduled and triggered runs use the owner's permissions, and chat in Mobot uses the permissions of the person chatting.
+
+### How do I control which alerts or Insights an agent investigates?
+
+Edit the trigger of the agent's task on the **Tasks** page. You can set the task to run only when an alert or Insight matches conditions you add, or to run on everything except those that match.
 
 ## Additional resources
 
