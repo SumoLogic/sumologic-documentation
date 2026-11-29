@@ -162,7 +162,7 @@ These metrics describe how the [SOC Analyst Agent](/docs/cse/get-started-with-cl
 
 ### Root Cause Agent metrics
 
-These metrics describe how the Root Cause Agent investigates alerts. Learn more about the agent in [Root Cause Agent](/docs/alerts/monitors/root-cause-agent-preview/).
+These metrics describe how the Root Cause Agent investigates alerts. Learn more about the agent in [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/).
 
 <img src={useBaseUrl('img/manage/value-overview/value-overview-show-more-rca.png')} alt="Expanded Root Cause Agent section showing time saved, MTTR, time to verdict, auto investigations, and alert coverage tiles" style={{border: '1px solid gray'}} width="800" />
 
@@ -198,7 +198,7 @@ These metrics describe the time Mobot saves when you author content with it, and
 ## Related topics
 
 - [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/)
-- [Root Cause Agent (Private Preview)](/docs/alerts/monitors/root-cause-agent-preview/)
+- [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/)
 - [Sumo Logic Mobot](/docs/search/mobot/)
 - [Value Realization APIs](/docs/api/value-realization/)
 - [Role capabilities](/docs/manage/users-roles/roles/role-capabilities/)
