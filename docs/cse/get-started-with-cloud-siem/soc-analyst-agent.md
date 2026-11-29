@@ -201,7 +201,7 @@ If you investigate an insight by conversing with the SOC Analyst Agent or the Ro
 
 ## Configure SOC Analyst Agent settings
 
-You manage SOC Analyst Agent settings, including tasks, triggers, volume, and overage, in Dojo Studio. Select **DojoAI** > **Studio** > **SOC Analyst Agent**.
+You manage SOC Analyst Agent settings, including tasks, triggers, volume, and overage, in Dojo Studio. Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**.
 
 <!--TODO: Link to the Dojo Studio doc after DOCS-2057 merges.-->
 
@@ -271,7 +271,7 @@ Yes. An insight's **AI Verdict**, **Key Findings**, and **What Happened** summar
 
 ### Can the agent take containment actions on its own?
 
-No. The agent never takes action autonomously. You approve every action before it runs.
+By default, no. The agent recommends actions, and you approve every action before it runs. The exception is an agent owner who adds actions to the agent's instructions or skills and explicitly sets the integration tool or action (for example, sending a Slack message) to **Allow**. The agent can then take that action without asking you first, so grant **Allow** only for actions you trust the agent to run on its own.
 
 ### Is an AI SOC deterministic?
 

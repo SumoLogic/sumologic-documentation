@@ -50,7 +50,7 @@ You can choose the SOC Analyst Agent or the Root Cause Agent (the DojoAI agent t
 
 ## Execute a recommended action
 
-Every action requires explicit analyst approval before execution. The agent never takes autonomous action.
+Every recommended action requires explicit analyst approval before execution.
 
 1. Click **Execute** on a recommended action to open the confirmation dialog.<br/><img src={useBaseUrl('img/cse/soc-rr-execute-blue.png')} alt="AI Investigation tab of an insight showing Recommended Actions with blue Execute buttons" style={{border: '1px solid gray'}} width="800" />
 1. Review the **Reasoning** and edit the **Payload** (JSON) if needed.
