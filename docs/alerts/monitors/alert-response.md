@@ -99,19 +99,19 @@ For example, when you open an alert response page in Metrics Explorer, you can s
 To view the alert response chart in Metrics Explorer:
 
 1. Navigate to your [Alert List](#alert-list) and select the alert for which you want to view the corresponding metrics and threshold values.
-1. Click the **View in Metrics Explorer** button for that alert.<br/><img src={useBaseUrl('img/alerts/view-in-metrics-explorer.png')} alt="Threshold metrics explorer" width="800"/>
+1. Click the **View in Metrics Explorer** button for that alert.<br/><img src={useBaseUrl('img/alerts/view-in-metrics-explorer.png')} alt="View in Metrics Explorer button on the alert details page" width="800"/>
 1. Metrics Explorer opens with the graph of the metric associated with the alert.
 1. In the **Threshold** section of Metrics Explorer, you can see the same threshold values for the monitor associated with the alert.<br/> <img src={useBaseUrl('img/alerts/threshold-metrics-explorer-view.png')} alt="Threshold metrics explorer" width="800"/>
 1. The thresholds will be enabled and only the ones that are defined in the monitor will be displayed.
    * If the alert has both critical and warning thresholds defined in the corresponding monitor, both thresholds will be displayed in the Metrics Explorer view.
-   * If the alert has only a critical threshold defined in the corresponding monitor, only the warning threshold will be displayed in the Metrics Explorer view.
+   * If the alert has only a critical threshold defined in the corresponding monitor, only the critical threshold will be displayed in the Metrics Explorer view.
 1. Use this feature to compare the threshold values set in a monitor with the data displayed in the Metrics Explorer graph and gain a better understanding of how your monitors are translating into metrics.
 
 :::note
 Note that the same threshold translating functionality supports to [Create Monitors from the Metrics Search](/docs/alerts/monitors/create-monitor/#from-metrics-search) and [Opening a Monitor in the Metrics Search](/docs/alerts/monitors/settings/#view-in-metrics-search).
 :::
 
-## Overview
+## Alert details
 
 To view detailed information about an alert:
 
@@ -150,11 +150,11 @@ The following lists describe the elements on the page.
 - **Timestamp**. The time field used for the alert, for example Message Time.
 - **Tags**. Tags applied to the alert. See [Using tags in alerts](/docs/alerts/monitors/settings/#using-tags-in-alerts).
 
-### Alert Details
+### Alert Details tab
 
 <img src={useBaseUrl('img/alerts/alert-details-ai-verdict.png')} alt="AI Verdict on the Alert Details tab with the View AI Investigation link highlighted" style={{border: '1px solid gray'}} width="800"/>
 
-- **AI Verdict**. Shows the result of the AI investigation of the alert. The investigation runs automatically if it is configured, or when someone manually starts it. While the analysis is running, the verdict shows **In Progress** (this usually takes 3-4 minutes). If the alert has not been investigated, the verdict shows **Not Investigated**. Click **View AI Investigation** to open the **AI Investigation** tab.
+- **AI Verdict**. Shows the result of the AI investigation of the alert. The investigation runs automatically if it is configured, or when someone manually starts it. While the analysis is running, the verdict shows **In Progress**. If the alert has not been investigated, the verdict shows **Not Investigated**. Click **View AI Investigation** to open the **AI Investigation** tab.
 - **Trigger Condition**. The condition that caused the alert, for example, `Log field percent_increase for group collector=my-collector violates the alert condition "percent_increase is Greater than or equal to 100.0 in the last 1440 minutes"`.
 - **Trigger Value**. The value that violated the trigger condition.
 - **Triggered Query (Logs)**. The query of the monitor. Click **View Query Content** to expand or collapse the query, and click **View in Log Search** to open the query in Log Search. For metrics monitors, the section is labeled **Triggered Query (Metrics)** and the button is **View in Metrics Explorer**.
@@ -175,7 +175,7 @@ When an investigation has run:
 - **Recommended Actions** lists suggested next steps.
 - Click one of the suggested prompts in **Continue investigating in Mobot** to continue the investigation in Mobot with the alert context.
 
-To learn more about AI Investigation for alerts, see Root Cause Agent.{/* TODO: link to /docs/alerts/monitors/root-cause-agent once the doc is merged (PR 7333) */}
+To learn more about AI Investigation for alerts, see [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/).
 
 ### Relevant Alerts
 
