@@ -88,20 +88,20 @@ See [Using tags in alerts](/docs/alerts/monitors/settings/#using-tags-in-alerts)
 
 To resolve an alert, click a row to select it, then click **Resolve**.
 
-<img src={useBaseUrl('img/alerts/resolve-alerts.png')} alt="resolve alerts" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/resolve-alerts.png')} alt="Alert side panel with the Resolve button highlighted" style={{border: '1px solid gray'}} width="800" />
 
 ## Translating thresholds
 
 Threshold translating allows you to open the alert response page in [Metrics Explorer](/docs/metrics/metrics-queries/metrics-explorer) to view the threshold associated with an alert. This also helps you to understand how your monitor's thresholds are translating into metrics and compare the threshold values set in a monitor with the data displayed in the Metrics Explorer chart.
 
-For example, when you open an alert response page in Metrics Explorer, you can see critical thresholds defined with some number. You can then see that this threshold is also applied and enabled in the Metrics Explorer view, with exactly the same number defined.<br/> <img src={useBaseUrl('img/alerts/arp-metrics-explorer.png')} alt="Alert response page in metrics explorer" width="800"/>
+For example, when you open an alert response page in Metrics Explorer, you can see critical thresholds defined with some number. You can then see that this threshold is also applied and enabled in the Metrics Explorer view, with exactly the same number defined.
 
 To view the alert response chart in Metrics Explorer:
 
 1. Navigate to your [Alert List](#alert-list) and select the alert for which you want to view the corresponding metrics and threshold values.
-1. Click the **View in Metrics Explorer** button for that alert.<br/><img src={useBaseUrl('img/alerts/view-in-metrics-explorer.png')} alt="View in Metrics Explorer button on the alert details page" width="800"/>
+1. Click the **View in Metrics Explorer** button for that alert.<br/><img src={useBaseUrl('img/alerts/view-in-metrics-explorer.png')} alt="View in Metrics Explorer button on the alert details page" style={{border: '1px solid gray'}} width="800"/>
 1. Metrics Explorer opens with the graph of the metric associated with the alert.
-1. In the **Threshold** section of Metrics Explorer, you can see the same threshold values for the monitor associated with the alert.<br/> <img src={useBaseUrl('img/alerts/threshold-metrics-explorer-view.png')} alt="Threshold metrics explorer" width="800"/>
+1. In the **Threshold** section of Metrics Explorer, you can see the same threshold values for the monitor associated with the alert.<br/> <img src={useBaseUrl('img/alerts/threshold-metrics-explorer-view.png')} alt="Threshold metrics explorer" style={{border: '1px solid gray'}} width="800"/>
 1. The thresholds will be enabled and only the ones that are defined in the monitor will be displayed.
    * If the alert has both critical and warning thresholds defined in the corresponding monitor, both thresholds will be displayed in the Metrics Explorer view.
    * If the alert has only a critical threshold defined in the corresponding monitor, only the critical threshold will be displayed in the Metrics Explorer view.
@@ -223,7 +223,9 @@ Click a column header to sort the table, or click the open in new tab icon at th
 
 ### Alert response and playbooks
 
-If the monitor has a playbook, you can open it from the alert page. Playbooks allow admins to codify tribal knowledge for an on-call so they know what exactly to do when they receive an alert: <img src={useBaseUrl('img/alerts/playbook-example.png')} alt="Text playbook example" style={{border: '1px solid gray'}} width="300"/>
+If the monitor has a playbook, you can open it from the alert page: click the three-dot kebab menu > **View Playbook**.<br/><img src={useBaseUrl('img/alerts/alert-details-view-playbook.png')} alt="Kebab menu on the alert details page with View Playbook highlighted" style={{border: '1px solid gray'}} width="300"/>
+
+Playbooks allow admins to codify tribal knowledge for an on-call so they know exactly what to do when they receive an alert.
 
 [Automated Playbooks](/docs/alerts/monitors/use-playbooks-with-monitors/#view-automated-playbooks-for-an-alert) run automatically when an alert is triggered.
 
@@ -250,7 +252,7 @@ When an alert is triggered, Sumo Logic analyzes the query results and highlights
 * **Drill-down analysis**. Click on a dimension to explore the associated log details.
 * **Quick navigation**. Use the **View in Log Search** button to open the results in Log Search for further investigation.
 
-In the example below:<br/><img src={useBaseUrl('img/alerts/monitors/dimensional-explanations.png')} alt="Dimensional Explanations UI" width="700"/>
+In the example below:<br/><img src={useBaseUrl('img/alerts/monitors/dimensional-explanations.png')} alt="Dimensional Explanations UI" style={{border: '1px solid gray'}} width="700"/>
 * The most common dimensions found in alert results include `details.trackerid`, `eventname`, and `severitylevel`, each appearing in 66.67% of alert results.
 * Other dimensions like `resourceidentity.id` and `eventid` appear in 33.33% of alert results.
 * The color-coded bars indicate the proportion of alert results (red) versus all other results (blue).
@@ -261,7 +263,7 @@ By analyzing these dimensions, you can quickly identify recurring issues and imp
 
 The **Log Fluctuations** context card, available for logs monitors, detects different signatures in your log messages using [LogReduce](/docs/search/behavior-insights/logreduce) such as errors, exceptions, timeouts, and successes. It compares log signatures trends with a normal baseline period and surfaces noteworthy changes in signatures.
 
-<img src={useBaseUrl('img/alerts/monitors/log-fluctuations.png')} alt="log fluctuations UI" width="700"/>
+<img src={useBaseUrl('img/alerts/monitors/log-fluctuations.png')} alt="log fluctuations UI" style={{border: '1px solid gray'}} width="700"/>
 
 * **A**. The name and description of the card.
 * **B**. Opens the log query that populated the card, in a [Log Search](/docs/search).
@@ -313,7 +315,7 @@ There are three places from your [Alerts List](#alert-list) to subscribe to a mo
 
 * Right-click a row item > click **Subscribe**.
 * Hover your mouse over a row, click the three-dot kebab menu > select **Subscribe**.
-* Single-click a row item > click **Open** > on the opened alert page, click the three-dot kebab menu > **Subscribe to Monitor**.
+* Single-click a row item > click **Open** > on the opened alert page, click the three-dot kebab menu > **Subscribe to Monitor**.<br/><img src={useBaseUrl('img/alerts/alert-details-kebab-menu.png')} alt="Kebab menu on the alert details page showing Open Monitor, View Playbook, and Subscribe to Monitor" style={{border: '1px solid gray'}} width="300"/>
 
 ### From your Monitors list
 
