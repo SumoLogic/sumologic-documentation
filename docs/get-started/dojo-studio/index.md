@@ -99,10 +99,72 @@ Good instructions:
 
 The following are examples of instructions:
 
-* "Do not run this agent on low-severity Insights."
-* "Treat alerts on production systems as higher priority than alerts on test systems."
 * "Put the recommended next step first in every summary, and write it in plain language."
 * "If the likely cause is a third-party service, recommend opening a vendor ticket instead of escalating to the internal on-call engineer."
+
+##### Sample instructions: customizing the SOC Analyst Agent
+
+```
+CONTEXT
+We are a mid-size fintech. Our crown jewels are the payment
+processing servers and the production customer database. Treat any
+alert touching these as one severity level higher than the default.
+
+EXCEPTIONS
+- Do not escalate failed logins for service accounts named
+  svc-batch-* unless failures exceed 50 in an hour.
+- Before calling any scanning or admin-tool activity malicious,
+  check it against the approved-activity knowledge.
+
+PRIORITIES
+- Alerts involving VIP or privileged accounts always get a full
+  investigation, even at low base severity.
+- If an alert involves possible data exfiltration from the
+  customer database, recommend paging the on-call incident
+  commander immediately.
+
+TOOLS
+- Slack (#soc-escalations): Draft a post tagging @soc-oncall when
+  the AI verdict is Malicious, or for any crown-jewel alert. Lead
+  with verdict, affected assets, and severity. Keep posts under
+  100 words. No customer PII. The analyst reviews and sends.
+```
+
+##### Sample instructions: creating a new agent for your team, based on the Root Cause Agent
+
+```
+ROLE
+You are the Checkout On-Call Triage agent. When a Checkout monitor
+fires, give the on-call engineer a likely cause and evidence in
+under two minutes.
+
+SCOPE
+In scope: checkout-api, payment-gateway, cart-service, auth-proxy
+(prod only). For anything else, name the owning team from the
+service map and stop.
+
+HOW TO INVESTIGATE
+1. Read the alert and its firing history with Monitor Reader.
+2. Check for deploys AND feature flag changes in the last 60
+   minutes. Flag changes cause more of our incidents than deploys.
+3. Check dependencies in this order: payment-gateway, cart-service
+   Redis, auth-proxy.
+4. Check the known-noise list before calling anything an anomaly.
+
+HOW TO ANSWER
+- Line 1: verdict (deploy/flag, dependency, load, or inconclusive)
+  and your confidence.
+- Then 2-3 pieces of evidence with query links.
+- End with one next step from the runbooks, and say who to page if
+  the SLO sheet marks this SEV1 or SEV2.
+- If evidence is thin, say "inconclusive" and list what you could
+  not check.
+
+GUARDRAILS
+- Read-only. Never roll back, change flags, or silence monitors.
+- Redact emails, card numbers, and user IDs from log excerpts.
+- Offer a most likely cause, not a confirmed root cause.
+```
 
 #### Instructions and knowledge
 
@@ -114,13 +176,13 @@ Use instructions for behavior, and use [knowledge](#knowledge) for reference mat
 | **Use it for** | Priorities, escalation paths, output style, and what to avoid. | Runbooks, lists of authorized scanners, maintenance windows, service dependencies, and past incidents. |
 | **When it applies** | On every run. | Retrieved as context at investigation time. |
 | **Cited in results** | No. | Yes. The agent shows which entries it used. |
-| **Example** | "Do not run this agent on low-severity Insights." | "10.0.50.12 is our vulnerability scanner. Do not flag brute-force alerts from this host." |
+| **Example** | "Before calling scanning activity malicious, check whether the source is an approved scanner." | "10.0.50.12 is our vulnerability scanner. Do not flag brute-force alerts from this host." |
 
 ### Knowledge
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Knowledge is scoped to the agent. Each agent has its own knowledge, so knowledge you add to one agent is not available to other agents.
+Knowledge is scoped to the agent. Knowledge belongs to the agent you add it to. For example, knowledge added to Root Cause Agent - Team X is not available to Root Cause Agent - Team Y, and the reverse is also true.
 
 Without this context, an agent reasons from your telemetry and its general training alone. A security agent does not know that a particular IP address is your vulnerability scanner, or that a Friday spike in authentication failures is your scheduled penetration test. An observability agent does not know that a burst of pod restarts is your monthly node upgrade, or that two different service names refer to the same system. Knowledge closes that gap and keeps it closed. Over time, the agent's verdicts and follow-ups reflect your environment and your team's judgment rather than a generic baseline.
 
@@ -156,15 +218,13 @@ To add knowledge:
 
 See [Example knowledge sources](#example-knowledge-sources) for more sample knowledge source entries.
 
-Whenever your knowledge shapes an investigation, the agent surfaces which entries it drew on so a verdict is never a black box. Open the alert or Insight the agent investigated and scroll down in the agent's analysis, such as the **AI Analysis** panel of a Cloud SIEM Insight. A **Knowledge used** section lists every entry the agent applied, with a short description of each. Click any entry to page through the full set. If the agent created a memory during the investigation, a **Memory created** section appears as well.
+Whenever your knowledge shapes an investigation, the agent surfaces which entries it drew on so a verdict is never a black box. Open the alert or Insight the agent investigated and scroll down in the agent's analysis, such as the **AI Analysis** panel of a Cloud SIEM Insight. A **Knowledge used** section lists every entry the agent applied, with a short description of each. Click any entry to page through the full set.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/knowledge-used.png')} alt="Cloud SIEM Insight with the Knowledge used section listing the knowledge entries the agent applied" style={{border: '1px solid gray'}} width="500" />
 
 #### How knowledge changes take effect
 
 Knowledge does not retrain the agent's model. It is retrieved and applied as context at investigation time, so you can update or remove an item and the next investigation reflects the change. New knowledge takes effect on the next investigation that runs after you save it. Saving knowledge does not re-run past investigations.
-
-To test whether an entry is working, ask an agent to answer without your knowledge applied, then compare that response to the knowledge-enriched result. This lets you validate whether a specific entry is shaping the agent's output as expected.
 
 #### Example knowledge sources
 
@@ -254,7 +314,7 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 * **File types and limits**. For the **Upload file** source option, only TXT, MD, PDF, and CSV files are supported. Up to 5 MB per file and up to 50 files in total.
 * **Security guardrails**. Security guardrails on knowledge content are planned for upcoming phases.
 * **No containment actions**. The agent does not take or execute containment or remediation actions based on knowledge. See [Can the agent take containment actions on its own?](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#can-the-agent-take-containment-actions-on-its-own) in the SOC Analyst Agent documentation.
-* **Scoped to the agent**. Knowledge belongs to the agent you add it to. Each agent uses only its own knowledge, so add the same entry to each agent that needs it.
+* **Scoped to the agent**. Knowledge belongs to the agent you add it to, and only that agent can use it. For example, if your organization has a custom Root Cause Agent for the payments service and another for the platform service, knowledge added to one is not available to the other. To use the same information in more than one agent, add it to each agent.
 * **Audit logging for knowledge**. A comprehensive record of who added or changed a fact, and when, is not yet available. Planned for a later phase.
 
 
@@ -264,16 +324,16 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 This feature is in Preview. It is available to all customers, but it may not behave as described in every case.
 :::
 
-Memories are what an agent learns from its runs and from feedback. When memory is on, the agent adds memories as it works and uses them in future runs. Memories are cited in the agent's verdicts so you can see when one influenced a result.
+Memories are what an agent learns from its runs and from feedback. When memory is on, the agent adds memories as it works and uses them in future runs. When a memory shapes an investigation, the agent cites it under **Knowledge used** in its analysis, so you can see when one influenced a result. **Knowledge used** lists both the knowledge you added and the memories the agent learned.
 
-* **Memory creation notifications**. When the agent creates a memory, you are notified in the agent experience, both during auto-investigations and in conversations. The **Memory created** card shows the memory title and summary, the date it was saved, and **Update** and **Forget** actions.
+* **Memory creation notifications**. When the agent creates a memory, you are notified in the agent experience, both during auto-investigations and in conversations. If the agent creates a memory while investigating an alert or Insight, a **Memory created** section appears alongside **Knowledge used** in the agent's analysis. The **Memory created** card shows the memory title and summary, the date it was saved, and **Update** and **Forget** actions.
 * **Verify and correct**. Check what the agent learned and correct it. Click **Update** or **Forget** on the card when the memory is created, or manage memories later in Dojo Studio.
 * **Available in conversations**. An agent's memories are available when you talk to that agent, including in Mobot, the personal assistant.
-* **Scoped to the agent**. A memory belongs to the agent that created it. For example, if you are conversing with Root Cause Agent - Team X, memories created by Root Cause Agent - Team Y are not available, and the reverse is also true. Knowledge is also scoped to the agent.
+* **Scoped to the agent**. Each agent uses only the memories it created.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/memory-created.png')} alt="Memory created card showing the memory title, summary, saved date, and Update and Forget buttons" style={{border: '1px solid gray'}} width="400" />
 
-The **Memories** page shows an AI-generated summary of what the agent has learned over time, organized by topic. Click the refresh icon to refresh the summary. To explore or change what the agent has learned, click **Ask Mobot**, or select a suggested question, such as "What has it learned this week?" or "Are any of its memories out of date?" In the Mobot conversation, you can ask Mobot to update or delete a memory.
+To review what an agent has learned, ask directly in conversation with an agent, or go to **DojoAI** > **Studio**, click the agent, and then click **Memories** in the left navigation. The **Memories** page on Dojo Studio shows an AI-generated summary of what the agent has learned over time, organized by topic. Click the refresh icon to refresh the summary. To explore or change what the agent has learned, click **Ask Mobot**, or select a suggested question, such as "What has it learned this week?" or "Are any of its memories out of date?" In the Mobot conversation, you can ask Mobot to update or delete a memory.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/memories.png')} alt="Memories page showing an AI summary of what the agent has learned and suggested questions to ask Mobot" style={{border: '1px solid gray'}} width="800" />
 
