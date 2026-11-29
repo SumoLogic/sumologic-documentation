@@ -27,7 +27,7 @@ In Dojo Studio, you manage each agent's settings, instructions, knowledge, memor
 Sumo Logic provides two agents:
 
 * **SOC Analyst Agent**. Investigates and triages security signals, such as Cloud SIEM Insights, and recommends next steps.
-* **Root Cause Agent**. Investigates observability alerts automatically and delivers an evidence-backed root cause.
+* **Root Cause Agent**. Investigates observability alerts and delivers an evidence-backed root cause.
 
 You can configure how each agent works, but you cannot change its name or description. Select an agent in Dojo Studio to open its settings.
 
@@ -37,9 +37,18 @@ You can configure how each agent works, but you cannot change its name or descri
 Custom agents are in public preview.
 :::
 
-Custom agents are agents you create and configure yourself. By default, the **Dojo AI role-based access** setting in **Administration** > **Feature Management** is off, and everyone in your org can create agents. To control who can create agents, an administrator can turn the setting on, which lets you manage who can use Dojo AI with roles. Users with the Administrator role can manage all settings of both Sumo Logic-provided and custom agents by default.<br/><img src={useBaseUrl('img/get-started/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
+Custom agents are agents you create and configure yourself.
 
-When **Dojo AI role-based access** is on, you need the Administer Dojo AI capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
+#### Roles and permissions
+
+By default, everyone in your org can create custom agents. To control who can create them, an administrator can turn on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
+
+The setting is a toggle with two states:
+
+* **Off (default)**. Everyone in your org can create agents.
+* **On**. You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
+
+#### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
 1. Add name, description, and avatar image. Optionally, start from an existing template.
@@ -321,7 +330,7 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 ### Memories
 
 :::info
-This feature is in Preview. It is available to all customers, but it may not behave as described in every case.
+This feature is in Public Preview. It is available to all customers, but it may not behave as described in every case.
 :::
 
 Memories are what an agent learns from its runs and from feedback. When memory is on, the agent adds memories as it works and uses them in future runs. When a memory shapes an investigation, the agent cites it under **Knowledge used** in its analysis, so you can see when one influenced a result. **Knowledge used** lists both the knowledge you added and the memories the agent learned.
@@ -401,10 +410,10 @@ To change someone's access, select a different level in the **Access** column of
 ### Integrations
 
 :::info
-This feature is in Preview. It is available to all customers, but it may not behave as described in every case.
+This feature is in Public Preview. It is available to all customers, but it may not behave as described in every case.
 :::
 
-Integrations connect an agent to third-party systems, so the agent can access data and tools outside Sumo Logic. The **Integrations** page lists the integrations available in the App Catalog, including both API and MCP integrations. Integrations are set per agent, so connect them separately for each agent that needs them.
+Integrations connect an agent to third-party systems, so the agent can access data and tools outside Sumo Logic. The **Integrations** page lists all the installed integrations available in the App Catalog, including both API and MCP integrations. Integrations are set per agent, so connect them separately for each agent that needs them.
 
 :::note
 The **Integrations** tab is not available in Fed environments. Users in Fed environments do not see it in any agent.
