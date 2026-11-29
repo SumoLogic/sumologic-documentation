@@ -81,7 +81,7 @@ To add instructions:
 
 1. Open the agent's settings and click **Instructions**.
 1. In **Additional instructions**, enter your guidance.
-1. Save your changes.
+1. **Save** your changes.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
 
