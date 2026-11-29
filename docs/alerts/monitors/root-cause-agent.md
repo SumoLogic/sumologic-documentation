@@ -112,8 +112,8 @@ Each investigation is recorded as an audit event in the Sumo Logic audit index, 
 
 Two additional tabs on the alert details page give you more context alongside the AI investigation.
 
-* **Relevant Alerts**. Other alerts on the same entity or in the same time window, each with its own AI verdict.
-* **Monitor History**. How often this monitor has fired over the past 30 days, and the verdicts of past firings.
+* [**Relevant Alerts**](/docs/alerts/monitors/alert-response/#relevant-alerts). Other alerts on the same entity or in the same time window, each with its own AI verdict.
+* [**Monitor History**](/docs/alerts/monitors/alert-response/#monitor-history). How often this monitor has fired over the past 30 days, and the verdicts of past firings.
 
 Learn more about these tabs in [Alert Response](/docs/alerts/monitors/alert-response/).
 
