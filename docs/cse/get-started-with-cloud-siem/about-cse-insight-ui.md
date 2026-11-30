@@ -69,7 +69,7 @@ The card shows the last 30 days by default. To change it, use the date range pic
 
 - While data loads, each widget shows a placeholder.
 - A widget with no data for the selected range shows **No data**.
-- If the card can't retrieve its metrics, it replaces the widgets with an error message and a refresh option. Click the refresh option to try again.
+- If the card cannot retrieve its metrics, it replaces the widgets with an error message and a refresh option. Click the refresh option to try again.
 
 #### Sort insights
 
