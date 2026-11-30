@@ -203,7 +203,7 @@ If you investigate an insight by conversing with the SOC Analyst Agent or the Ro
 
 You manage SOC Analyst Agent settings, including tasks, triggers, volume, and overage, in Dojo Studio. Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**.
 
-<!--TODO: Link to the Dojo Studio doc after DOCS-2057 merges.-->
+For details, see [SOC Analyst settings in Dojo Studio](/docs/get-started/dojo-studio/#soc-analyst-settings-in-dojo-studio).
 
 ## FAQ
 
