@@ -22,7 +22,7 @@ Before you start, make sure you have:
 
 ## Authentication method
 
-The AWS MCP server supports one method.
+The AWS MCP server supports the following methods.
 
 | Method | Who is signed in | What you set up on AWS |
 |:--|:--|:--|
