@@ -416,7 +416,9 @@ The script:
 - Captures per-region S3 bucket names and account aliases from each deployed stack
 - Runs FER and Metric Rule cleanup once at the Sumo Logic org level (not once per account)
 - Updates the existing StackSet in-place or creates a new one depending on the migration mode and the `-n` flag, then creates new v3.0.0 stack instances one per account/region with the correct per-region overrides
+- In `select` mode, migrates **one instance at a time** (delete, create, patch, verify) so each instance is only down for its own migration, not for the whole run
 - Patches Sumo Logic source IAM role ARNs by assuming the execution role in each member account
+- Verifies every migrated instance after patching: the source role ARNs, source health, S3 bucket policy and notification, and the CloudTrail trail
 
 ### What stays the same
 
@@ -427,7 +429,7 @@ The script:
 
 ### What changes
 
-- All selected v2.x stack instances are deleted and replaced by new v3.0.0 stack instances.
+- All selected v2.x stack instances are deleted and replaced by new v3.0.0 stack instances. In `select` mode this happens one instance at a time; in `all` mode all instances are deleted first, then recreated.
 - AWSO [Field Extraction Rules](/docs/manage/field-extractions/) are renamed to `v215_backup_<name>` and disabled (not deleted).
 - Four AWSO [Metric Rules](/docs/metrics/metric-rules-editor/) are deleted and recreated by v3.0.0.
 - Source IAM role ARNs in Sumo Logic are updated to the new v3.0.0 roles.
@@ -449,9 +451,14 @@ The script:
 | 10. Create Instances | Creates one v3.0.0 stack instance per (account, region) with the correct alias and bucket overrides. |
 | 11. Verify | Confirms all stack instances reached `CURRENT` or `SUCCEEDED` status. |
 | 12. Patch Roles | Assumes the execution role in each member account and updates Sumo Logic source IAM role ARNs to reference the new v3.0.0 roles. |
-| 13. Report | Prints a summary of accounts, regions, FERs renamed, and sources patched. Saves a full log file. |
+| 13. Verify Sources | Reads the sources back and checks the role ARNs, source health, S3 bucket policy and notification, and the CloudTrail trail for every instance. Warnings only; never stops the run. |
+| 14. Report | Prints a summary of accounts, regions, FERs renamed, sources patched, the role ARN check result, and the migration time per instance. Saves a full log file. |
 
-Expected duration: **1 to 3 hours** depending on the number of accounts and regions. Phase 5, 6, and 10 each involve async StackSet operations that poll until completion.
+:::note
+In **`select` mode**, Phases 6, 10, 12, and 13 are replaced by a single **rolling migration** phase that runs them for one instance at a time. See [Select mode: rolling migration](#select-mode-rolling-migration). The skipped phases are listed in the log as `[SKIP]` lines.
+:::
+
+Expected duration: **1 to 3 hours** depending on the number of accounts and regions. Phase 5, 6, and 10 each involve async StackSet operations that poll until completion. The total run time is about the same in both modes, but in `select` mode each instance is only down for roughly **20–25 minutes**.
 
 ### Prerequisites
 
@@ -572,7 +579,7 @@ If your StackSet is not named `SUMO-LOGIC-AWS-OBSERVABILITY`, add `-s YOUR_STACK
 | `--resume` | Resume from a saved state file | Off (auto-enabled if state file exists) |
 | `--state-file PATH` | Path to the state JSON file | Auto-generated timestamped filename |
 | `--from-phase PHASE` | Reset progress and re-run from this phase; implies `--resume` | — |
-| `--patch-roles-only` | Skip directly to Phase 12 (patch IAM role ARNs); implies `--resume` | Off |
+| `--patch-roles-only` | Skip directly to Phase 12 (patch IAM role ARNs), then verify the sources; implies `--resume` | Off |
 
 ### Instance selection
 
@@ -601,6 +608,34 @@ The combination of migration mode (`all`/`select`) and whether `-n` is provided 
 | `select` | No | Create new StackSet | `sumologic-awso-v300` (default) |
 
 When a new StackSet is created, the original StackSet is left untouched — any non-selected instances remain there at v2.x. On a second run with the same target StackSet name, the script detects the existing StackSet and adds instances to it directly without recreating it.
+
+### Select mode: rolling migration
+
+In `select` mode, v3.0.0 is always created in a **separate** StackSet, so the old StackSet is never changed and there is no reason to remove every instance up front. The script migrates the selected instances **one account/region at a time**:
+
+| Step | Action |
+|:--|:--|
+| R1 | Delete that one v2.x instance from the old StackSet (with automatic cleanup if the delete fails). |
+| R2 | Create the v3.0.0 instance in the new StackSet with the correct alias and bucket overrides. |
+| R3 | Patch the Sumo Logic source role ARNs for that instance. |
+| R4 | [Verify](#post-migration-verification) role ARNs, source health, S3 wiring, and CloudTrail. |
+| R5 | Save progress and the time taken for the instance. |
+
+Collection for an instance is interrupted from R1 until the end of R3, about **20–25 minutes**, regardless of how many instances you selected. Verification (R4) runs after collection has resumed and is not part of that time. Instances that have not been reached yet keep running on v2.x.
+
+The order of a `select` mode run is: Phases 1 to 5, FER cleanup, Metric Rule cleanup, create the new StackSet, rolling migration, then the report.
+
+**If an instance fails.** If R1 or R2 fails, the script saves its state, prints the resume command, and stops. It does not move on to the next instance, so one problem cannot take down more accounts. Fix the issue and re-run the same command.
+
+**Resume.** Progress is saved per instance (`deleted`, `created`, `done`). After an interruption the script continues at the exact instance and step. It waits for any StackSet operation still running from the earlier run, skips a delete if the instance is already gone, and skips a create if the v3.0.0 instance is already `CURRENT`. A v3.0.0 instance that exists in any other status stops the run so you can fix it manually.
+
+:::note
+When `--install-apps Yes` is used, the Field Extraction Rules are disabled before the first instance is migrated and recreated by v3.0.0. Instances that have not been migrated yet have no field extraction until the first v3.0.0 instance is created, roughly 20–25 minutes.
+:::
+
+:::note
+`all` mode keeps the original flow: all instances are deleted, the StackSet is updated, and the instances are recreated one by one. Every instance stays down until it is recreated and patched.
+:::
 
 ### Confirmation screen (Phase 4)
 
@@ -689,7 +724,7 @@ To force a phase to re-run (for example, after manually resolving a partial fail
 
 ### Patching IAM role ARNs after migration
 
-If Phase 12 was interrupted and some sources still reference the old IAM role ARN, run role patching on its own:
+If Phase 12 was interrupted, or the [verification](#post-migration-verification) reports sources that still reference the old IAM role ARN, run role patching on its own:
 
 ```bash
 ./MigrateAWSOStackSetToV300.sh \
@@ -698,14 +733,66 @@ If Phase 12 was interrupted and some sources still reference the old IAM role AR
   --patch-roles-only
 ```
 
-This runs Phase 12 and Phase 13 only, without touching any CloudFormation resources.
+This runs Phase 12 (patch), Phase 13 (verify), and Phase 14 (report) only, without touching any CloudFormation resources.
+
+### Post-migration verification
+
+After the role ARNs are patched, the script reads the sources back and checks each migrated account/region. In `select` mode this is step R4 of each instance; in `all` mode it is Phase 13.
+
+| Check | What it confirms |
+|:--|:--|
+| Stack resources | All resources in the stack are `CREATE_COMPLETE` or `UPDATE_COMPLETE`. |
+| Role ARN | Every source for the region (of an enabled source type) uses the new v3.0.0 IAM role. |
+| Source health | The sources are `alive`. |
+| Bucket policy | The S3 bucket policy allows `cloudtrail.amazonaws.com` and `delivery.logs.amazonaws.com`. |
+| Bucket notification | The bucket has an `s3:ObjectCreated` SNS notification and the topic still exists (not the deleted v2.x topic). |
+| CloudTrail | A trail writes to the CloudTrail bucket and `IsLogging` is true. |
+
+Checks only **warn**; they never stop the migration. Every line is tagged `[VERIFY]`:
+
+```
+>>> [VERIFY] [2026-11-25 12:16:02] 285573938264/us-east-1: checking stack, Sumo sources and S3/CloudTrail wiring
+[INFO]  [VERIFY]   285573938264/us-east-1: Role ARN — 3/3 source(s) use arn:aws:iam::285573938264:role/... ✓
+[WARN]  [VERIFY] 285573938264/us-east-2: Role ARN stale — cloudtrail-logs-us-east-2 (arn:...:role/old) (expected arn:...)
+```
+
+The final report shows how many instances passed the role ARN check, lists any stale sources, and gives the warning count. To fix stale role ARNs, re-run with [`--patch-roles-only`](#patching-iam-role-arns-after-migration), which patches and verifies again.
+
+### Reading the log output
+
+Console output is colour-coded, and the log file has the same text without colour codes. Every line has a timestamp.
+
+| Line | Meaning |
+|:--|:--|
+| `████ INSTANCE 2/5: <account>/<region> — START ████` | Start and end of an instance in the rolling migration. |
+| `>>> [R1]` to `>>> [R5]` | The rolling migration steps for the current instance. R1 start to R3 done is the downtime. |
+| `>>> [VERIFY]`, `[VERIFY]` | Post-migration verification output. |
+| `>>> [SKIP] ... phase '<name>': <reason>` | A phase was not run, and why. |
+
+A `[SKIP]` line is informational and is not an error. The reasons are:
+
+| Reason | Phases |
+|:--|:--|
+| Already completed in a previous run (resume) | Any phase recorded in the state file |
+| `--install-apps No`: v3.0.0 creates no FERs or Metric Rules | `fer_cleanup`, `metric_rules` |
+| `select` mode runs these inside the rolling migration | `delete_instances` (R1), `create_instances` (R2), `patch_role_arns` (R3), `verify_sources` (R4) |
+| `all` mode uses the batch flow | `rolling_migrate` |
+| Instance already migrated (resume) | `rolling_migrate`, per instance |
+
+Useful searches:
+
+```bash
+grep '\[R[1-5]\]' awso_stackset_migration_*.log   # rolling migration steps
+grep '\[VERIFY\]' awso_stackset_migration_*.log   # verification results
+grep '\[SKIP\]'   awso_stackset_migration_*.log   # skipped phases
+```
 
 ### Log and state files
 
 | File | Purpose |
 |:--|:--|
 | `./awso_stackset_migration_<timestamp>.log` | Full plain-text log of the run (ANSI codes stripped). Keep this file if you need to contact Sumo Logic support. |
-| `./awso_stackset_migration_<timestamp>.json` | State file: all phases completed, instances, aliases, bucket names, and mapped parameters. Used for resume. |
+| `./awso_stackset_migration_<timestamp>.json` | State file: all phases completed, instances, aliases, bucket names, mapped parameters, per-instance progress and timing (`select` mode), and verification results. Used for resume. |
 
 ### Troubleshooting
 
@@ -724,4 +811,10 @@ This runs Phase 12 and Phase 13 only, without touching any CloudFormation resour
 | `[ERROR] Cannot assume execution role` | The execution role trust policy does not allow the management account to assume it | Verify the trust relationship on the execution role in the member account allows `sts:AssumeRole` from the management account. |
 | `[WARN] FER quota too low` | Fewer than 17 free FER slots available | Delete or consolidate unused Field Extraction Rules until at least 17 slots are free, then re-run with `--from-phase fer_cleanup`. |
 | `Failed to rename FER — already exists` | A previous partial run already renamed some FERs | Use `--resume` or `--from-phase fer_cleanup`. The script detects already-renamed FERs and skips them. |
+| `select` mode stops with `Delete failed for <account>/<region>` or `Create failed for ...` | The rolling migration stops at the first failed instance so other accounts are not affected | Fix the issue (see the CloudFormation events in that account/region) and re-run the same command. It continues at that instance; instances not yet reached are still running on v2.x. |
+| `v3 instance for <account>/<region> exists with status ...` | A previous run left a v3.0.0 instance that is not `CURRENT` | Fix or delete that instance in the new StackSet, then re-run the same command. |
+| `[WARN] [VERIFY] ... Role ARN stale` | A source still references the old IAM role ARN | Run with `--patch-roles-only`; it patches the sources and verifies them again. |
+| `[WARN] [VERIFY] ... no s3:ObjectCreated SNS notification` or `SNS topic ... does not exist` | The bucket notification is missing or points at the deleted v2.x topic | Configure an `s3:ObjectCreated` notification on the bucket that points at the v3.0.0 SNS topic. |
+| `[WARN] [VERIFY] ... no bucket policy` or `policy missing principals` | The bucket policy does not allow CloudTrail or log delivery | Add `cloudtrail.amazonaws.com` and `delivery.logs.amazonaws.com` to the bucket policy. |
+| `[WARN] [VERIFY] No CloudTrail trail writes to ...` or `IsLogging=false` | The v2.x trail was deleted with the old stack, or the trail is stopped | Create a trail that writes to the bucket, or start logging on the existing trail. |
 | Phase 10 instance stuck in `FAILED` | Stack creation failed for an account/region | Check the CloudFormation events in that account/region. Resolve the issue and re-run with `--from-phase create_instances`. |
