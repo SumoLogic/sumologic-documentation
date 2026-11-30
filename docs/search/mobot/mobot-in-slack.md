@@ -54,7 +54,7 @@ Mobot in Slack is available in the US1, US2, EU, DE, AU, JP, CA, KR, and CH depl
 
 Connect your Slack workspace to your Sumo Logic org so your team can use Mobot in Slack. You start in Sumo Logic and finish by approving the app in Slack.
 
-1. In Sumo Logic, hover over **App Catalog** in the navigation menu, select **Apps**, and then click the **Integrations** tab.<br/><img src={useBaseUrl('img/search/mobot/slack-app-catalog-integrations.png')} alt="App Catalog page with the Integrations tab and App Catalog menu item highlighted" style={{border: '1px solid gray'}} width="800" />
+1. In Sumo Logic, hover over **App Catalog** in the navigation menu, and then select the **Integrations** tab.
 1. In the left pane, select **Inbound Integrations**.
 1. Find the **Sumo Logic Slack Extension** tile. You can search with a keyword to find it faster.<br/><img src={useBaseUrl('img/search/mobot/slack-inbound-integrations.png')} alt="Inbound Integrations page with the Sumo Logic Slack Extension tile highlighted" style={{border: '1px solid gray'}} width="800" />
 1. Click the tile, and then click the **Workspaces** tab.
@@ -65,7 +65,7 @@ Connect your Slack workspace to your Sumo Logic org so your team can use Mobot i
 
 If your Slack workspace restricts app installs, the authorization screen shows a **Send request to admin** form instead of **Allow**. Optionally, explain why you need the app, and then click **Submit Request** to send the request to your Slack Admin. You only need to send it once. After the Slack Admin approves the request, connect the Slack workspace again from Sumo Logic to finish the setup. Until then, the Slack workspace is not linked to your Sumo Logic org.
 
-<img src={useBaseUrl('img/search/mobot/slack-request-app-approval.png')} alt="Slack screen titled Allow Sumo Logic to access Slack with a Send request to admin text box and a Submit Request button" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/search/mobot/slack-request-app-approval.png')} alt="Slack screen titled Allow Sumo Logic to access Slack with a Send request to admin text box and a Submit Request button" style={{border: '1px solid gray'}} width="600" />
 
 ### Disconnect a workspace
 
