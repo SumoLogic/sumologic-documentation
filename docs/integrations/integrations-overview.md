@@ -23,7 +23,7 @@ Integrations are split into two groups, based on which side starts the request.
 | Integration | Description |
 |:--|:--|
 | [Outbound Integrations](/docs/integrations/outbound/) | Outbound integrations connect Sumo Logic and Dojo AI agents to third-party systems through APIs and MCP integrations. These integrations can be used across playbook automation workflows and Dojo AI agents. |
-| [Inbound Integrations](/docs/integrations/inbound/) | Inbound integrations let third party systems connect to Sumo Logic and use it's capabilities. |
+| [Inbound Integrations](/docs/integrations/inbound/) | Inbound integrations let third-party systems connect to Sumo Logic and use its capabilities. |
 
 Outbound integrations are delivered in two ways:
 
