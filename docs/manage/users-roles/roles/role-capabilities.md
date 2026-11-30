@@ -144,8 +144,8 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 
 | Capability | Description | <ApiCreateRole/> |
 | :-- | :-- | :-- |
-| View Usage Management | View [scan budget](/docs/manage/manage-subscription/scan-budgets/). | `viewUsageManagement` |
-| Manage Usage Management | Manage scan budget. | `manageUsageManagement` |
+| View Usage Management | View [scan budget](/docs/manage/manage-subscription/scan-budgets/) and the [Usage Attribution](/docs/manage/ingestion-volume/usage-attribution/) tab and data. | `viewUsageManagement` |
+| Manage Usage Management | Manage scan budget and change the [Usage Attribution](/docs/manage/ingestion-volume/usage-attribution/) configuration, such as custom tags and the lookup CSV. | `manageUsageManagement` |
 
 ## Reliability Management
 
@@ -256,21 +256,16 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 
 | Capability| Description | <ApiCreateRole/> |
 | :-- | :-- | :-- |
-|Comment on Insights|Add comments to [insights](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui).|`cseCommentOnInsights`|
-|Create Insights|Create new insights.|`cseCreateInsights`|
-|Delete Insights|Delete existing insights.|`cseDeleteInsights`|
-|Invoke Insights Actions|Run an [action](/docs/cse/administration/create-cse-actions) on an insight.|`cseInvokeInsights`|
-|Manage Insight Assignee|Change who’s assigned to an insight.|`cseManageInsightAssignee`|
-|Manage Insight Signals|Add/remove signals on an insight.|`cseManageInsightSignals`|
-|Manage Insight Status|Change an insight’s status.|`cseManageInsightStatus`|
-|Manage Insight Tags|Add/delete [tags](/docs/cse/records-signals-entities-insights/tags-insights-signals-entities-rules).|`cseManageInsightTags`|
-
-### Value Overview
-
-| Capability | Description | <ApiCreateRole/> |
-| :-- | :-- | :-- |
-| View Value Overview | View the **Summary** card on the [Insights page](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card), which shows insight volume and SOC Analyst Agent activity. | `viewValueOverview` |
-| Manage Value Overview | Manage Value Overview. | `manageValueOverview` |
+| Comment on Insights | Add comments to [insights](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui). | `cseCommentOnInsights` |
+| Create Insights|Create new insights. | `cseCreateInsights` |
+| Delete Insights|Delete existing insights. | `cseDeleteInsights` |
+| Invoke Insights Actions | Run an [action](/docs/cse/administration/create-cse-actions) on an insight. | `cseInvokeInsights` |
+| Manage Insight Assignee | Change who’s assigned to an insight. | `cseManageInsightAssignee` |
+| Manage Insight Signals | Add/remove signals on an insight. | `cseManageInsightSignals` |
+| Manage Insight Status | Change an insight’s status. | `cseManageInsightStatus` |
+| Manage Insight Tags | Add/delete [tags](/docs/cse/records-signals-entities-insights/tags-insights-signals-entities-rules). | `cseManageInsightTags` |
+| View Value Overview | Displays insight volume and SOC Analyst Agent activity. [Learn more](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card) | `viewValueOverview` |
+| Manage Value Overview | Allows you to change the date range for the [Summary card](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card) and refresh metrics if data retrieval fails. | `manageValueOverview` |
 
 ### Content
 

@@ -266,55 +266,61 @@ Each dashboard also includes `_sourceCategory` comparison panels, so you can com
 
 ### Overview
 
-The **AI Observability - Overview** dashboard provides a single-pane view of AI workload health across all LLM providers. Use the source category scorecard to compare every `_sourceCategory` side by side by requests, unique traces and conversations, errors and error rate, average and P95 latency, tokens, models, and services, along with requests, traces, and average latency by `_sourceCategory`. Use this dashboard to monitor total LLM requests, total traces, errors, success rate, average and P95 latency, total tokens, and average evaluation score. Identify active models and services, top services by request volume, top models by requests, tokens, and latency, requests by provider, operation type distribution, and finish reasons to understand usage patterns. Analyze request volume over time, request volume outliers, streaming versus non-streaming split, average spans per trace, and recent LLM requests for troubleshooting.
+The **AI Observability - Overview** dashboard provides a single-pane view of AI workload health across all LLM providers. Use the source category scorecard to compare every `_sourceCategory` side by side by requests, unique traces and conversations, errors and error rate, average and P95 latency, tokens, models, and services, along with requests, traces, and average latency by `_sourceCategory`. Use this dashboard to monitor total LLM requests, total traces, errors, success rate, average and P95 latency, total tokens, estimated cost, and average evaluation score. Identify active models and services, requests and cost by provider, operation type distribution, finish reasons, and the model, source category, and service scorecards to understand usage patterns. Analyze requests and errors over time with outlier detection, the streaming versus non-streaming split, spans per trace, and recent LLM requests for troubleshooting.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Overview.png')} alt="AI Observability - Overview dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Agent and Workflow Intelligence
 
-The **AI Observability - Agent and Workflow Intelligence** dashboard provides visibility into tool and function calling and agent workflows. Use this dashboard to monitor total agentic workflows, total tool calls, tool call rate, tool success rate, unique tools used, and average steps per workflow. Identify tool latency and failure rate by tool name and tool failure rate by `_sourceCategory`, success and failure trends, and inference and tool calls per agent to troubleshoot unreliable tool integrations. Analyze span kind, agent name, task name, and tool type distribution, evaluation score by workflow, the tool definitions inventory, recent tool executions, and the tool input and output viewer for workflow auditing and optimization.
+The **AI Observability - Agent and Workflow Intelligence** dashboard provides visibility into tool and function calling and agent workflows. Use this dashboard to monitor total tool calls, tool call rate, tool success rate, and unique tools used. Identify tool calls by name and over time, and tool latency and failure rate by tool name, to troubleshoot unreliable tool integrations. Track finish reason trends over time. Review the tool definitions inventory, the system instructions inventory, and recent tool executions for workflow auditing and optimization.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Agent-and-Workflow-Intelligence.png')} alt="AI Observability - Agent and Workflow Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Cost Analytics
 
-The **AI Observability - Cost Analytics** dashboard provides estimated LLM spend by model, provider, and time using a per-model list-price mapping. Use this dashboard to monitor total estimated cost, average cost per request, and daily and monthly cost projections. Identify top cost consumers, cost by model, provider, and `_sourceCategory`, and the input versus output cost split across models. Analyze estimated cache savings and cache savings over time, reasoning cost, and reasoning cost as a percentage of total for budgeting and cost optimization.
+The **AI Observability - Cost Analytics** dashboard provides estimated LLM spend by model, provider, and time using a per-model list-price mapping for 18 or more models. Use this dashboard to monitor total estimated cost, average cost per request, and daily and monthly cost projections. Identify top cost consumers, cost over time by model, cost by provider, and the input versus output cost split. Detect cost outliers, and analyze estimated cache savings, reasoning cost, and reasoning cost as a percentage of total spend for budgeting and cost optimization.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Cost-Analytics.png')} alt="AI Observability - Cost Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Developer and Service Observability
 
-The **AI Observability - Developer and Service Observability** dashboard provides visibility into instrumentation health and service topology across LLM applications. Use this dashboard to monitor active services and environments, SDK versions in use, and SDK language distribution to ensure consistent instrumentation. Identify services by LLM volume, instrumentation convention per service, and framework activity by service. Analyze requests and error rate by environment and the service by environment matrix for coverage validation and telemetry quality assessment.
+The **AI Observability - Developer and Service Observability** dashboard provides visibility into instrumentation health and service topology across LLM applications. Use this dashboard to monitor active services and environments, and SDK language and version distribution, to ensure consistent instrumentation. Identify service activity across your LLM applications. Analyze requests and error rate by environment and the service by environment matrix for coverage validation and telemetry quality assessment.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Developer-and-Service-Observability.png')} alt="AI Observability - Developer and Service Observability dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Errors and Reliability
 
-The **AI Observability - Errors and Reliability** dashboard provides visibility into LLM error patterns and reliability across models and providers. Use this dashboard to monitor total errors, error rate, error rate by `_sourceCategory`, and successful requests. Identify authentication (401) and rate-limit or quota (429) errors, and analyze errors by model and provider, errors over time, and traces and spans by status to troubleshoot failures. Track finish reason distribution, token limit truncations over time, error outliers, top error messages, and recent errors for incident response.
+The **AI Observability - Errors and Reliability** dashboard provides visibility into LLM error patterns and reliability across models and providers. Use this dashboard to monitor total errors and error rate. Identify authentication (401) and rate-limit or quota (429) errors, and analyze errors over time and by model, provider, type, and endpoint to troubleshoot failures. Track error outliers, top error messages, and recent error details for incident response.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Errors-and-Reliability.png')} alt="AI Observability - Errors and Reliability dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Model and Provider Intelligence
 
-The **AI Observability - Model and Provider Intelligence** dashboard provides a governance view of model adoption and provider distribution across LLM workloads. Use this dashboard to monitor distinct models and providers in use, provider distribution, and model adoption over time. Track streaming adoption overall and by model, and detect request versus response model mismatches. Analyze temperature distribution, max tokens utilization, gateway and API base distribution, system fingerprint tracking, model swap detection, and the models and providers used by each `_sourceCategory` for governance and optimization.
+The **AI Observability - Model and Provider Intelligence** dashboard provides a governance view of model adoption and provider distribution across LLM workloads. Use this dashboard to monitor model adoption trends and provider distribution. Compare latency and token efficiency across models, and streaming versus non-streaming latency. Analyze temperature distribution, max tokens utilization, gateway and API base distribution, requests by environment, and error rate by environment for governance and optimization.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Model-and-Provider-Intelligence.png')} alt="AI Observability - Model and Provider Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Performance and Latency
 
-The **AI Observability - Performance and Latency** dashboard provides response time analysis for LLM inference across models and providers. Use this dashboard to monitor maximum, average, P50, P75, P95, P99, and P99.9 latency and latency percentiles over time. Identify latency outliers, P95 latency by `_sourceCategory`, and slow requests exceeding 5 seconds to troubleshoot bottlenecks. Analyze latency by model, provider, and operation type, streaming versus non-streaming latency, and the slowest workflows ranked by the percentile selected in the `percentile` filter for performance tuning.
+The **AI Observability - Performance and Latency** dashboard provides response time analysis for LLM inference across models and providers. Use this dashboard to monitor average, P50, P75, P99, P99.9, and maximum latency, and latency percentiles over time. Identify latency outliers, P95 latency by `_sourceCategory`, and slow requests exceeding 5 seconds to troubleshoot bottlenecks. Analyze latency by provider, model, and operation name, streaming versus non-streaming latency, request and token throughput, and the slowest workflows ranked by the percentile selected in the `percentile` filter for performance tuning.
+
+The time to first token (TTFT) panels show how long users wait before a streaming response starts. Use them to monitor average and P95 time to first token, its share of total latency, P95 time to first token by `_sourceCategory`, time to first token over time, waiting versus generating time by model, and streaming requests whose first token took longer than 2 seconds.
+
+:::note
+Time to first token comes from `gen_ai.response.time_to_first_chunk`, which OpenTelemetry GenAI instrumentations set on streaming calls only. OpenLLMetry does not emit it, so these panels stay empty for OpenLLMetry data. Check the **TTFT Coverage (%)** panel before you read an empty panel as good news.
+:::
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Performance-and-Latency.png')} alt="AI Observability - Performance and Latency dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Prompt and Response Analytics
 
-The **AI Observability - Prompt and Response Analytics** dashboard provides visibility into prompt and response content for debugging, auditing, and quality review. Use this dashboard to monitor requests with prompts captured, requests with system instructions, and average input and output message lengths over time. Browse prompts and responses in the viewer and review the system prompt catalog to understand application behavior. Identify duplicate response IDs and their details to detect retries.
+The **AI Observability - Prompt and Response Analytics** dashboard provides visibility into prompt and response content for debugging, auditing, and quality review. Use this dashboard to monitor requests with prompts captured, requests with system instructions, average input and output message lengths, and message length trends over time. Browse prompts and responses in the viewer and review the system prompt catalog to understand application behavior. Identify duplicate response IDs and their details to detect retries.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Prompt-and-Response-Analytics.png')} alt="AI Observability - Prompt and Response Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Token Usage
 
-The **AI Observability - Token Usage** dashboard provides deep token consumption analysis by model, provider, and time. Use this dashboard to monitor total input, output, and combined tokens, average tokens per request, tokens by `_sourceCategory`, and the token breakdown. Identify top consumers, input and output tokens by model, tokens by provider, and token efficiency by model for capacity planning. Track reasoning tokens and reasoning percentage of output, cache read tokens, and cache hit rate for cost and efficiency optimization.
+The **AI Observability - Token Usage** dashboard provides deep token consumption analysis by model, provider, and time. Use this dashboard to monitor total input, output, and combined tokens, average tokens per request, and input and output token usage over time. Identify top token consumers, tokens by model, provider, and `_sourceCategory`, and average token usage outliers for capacity planning. Track cache read tokens, cache hit rate, reasoning tokens, reasoning share of output, and cache and reasoning tokens by model for cost and efficiency optimization.
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Token-Usage.png')} alt="AI Observability - Token Usage dashboard" style={{border: '1px solid gray'}} width="800" />
 

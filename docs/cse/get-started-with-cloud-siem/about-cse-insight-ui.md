@@ -25,12 +25,12 @@ Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM 
 ### Summary card
 
 :::info
-To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#value-overview). Users without either capability do not see the card.
+To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#insights). Users without either capability do not see the card.
 :::
 
 The **Summary** card at the top of the **Insights** page gives you an at-a-glance view of insight volume and, if the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) is enabled, the agent's activity.
 
-To open the SOC Analyst Agent settings, click **SOC Analyst Settings** at the top right of the **Insights** page.
+To manage SOC Analyst Agent settings, see [Configure SOC Analyst Agent settings](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#configure-soc-analyst-agent-settings).
 
 <img src={useBaseUrl('img/cse/insights-page.png')} alt="Insights page" style={{border: '1px solid gray'}} width="800"/>
 
@@ -39,13 +39,25 @@ When the SOC Analyst Agent is enabled, the card shows the following widgets:
 | Widget | What it shows |
 |:--|:--|
 | **AI Investigations** | The number of insights the agent investigated in the selected date range. |
-| **Verdict Breakdown** | The percentage split of the agent's verdicts: **Malicious** (red), **Suspicious** (amber), **Benign** (blue), and **Inconclusive** (grey). |
+| **Verdict Breakdown** | The percentage split of the agent's verdicts: **Malicious**, **Suspicious**, **Benign**, and **Inconclusive**. |
 | **Time to Verdict** | The average time the agent takes to deliver a verdict. |
 | **Agent Coverage** | The percentage of insights the agent investigated. |
+
+#### Change the date range
+
+The card shows the last 30 days by default. To change it, use the date range picker at the top right of the card. All widgets in the card update to match the selected range.
+
+#### Loading, empty, and error states
+
+- While data loads, each widget shows a placeholder.
+- A widget with no data for the selected range shows **No data**.
+- If the card cannot retrieve its metrics, it replaces the widgets with an error message and a refresh option. Click the refresh option to try again.
 
 ### List view
 
 By default, insights are displayed in the list view.
+
+<img src={useBaseUrl('img/cse/insights-page.png')} alt="Insights page" style={{border: '1px solid gray'}} width="800"/>
 
 Following are the columns in the list view. The order of columns in your UI may differ since you can drag and drop the columns into the order you want:
 * **Status**. The [status](/docs/cse/administration/manage-custom-insight-statuses/) of the insight.
@@ -58,16 +70,6 @@ Following are the columns in the list view. The order of columns in your UI may 
 * **Signals**. The total count of signals on the insight entity during the detection window.
 * **Created**. When the insight was created.
 * **Age**. The elapsed time since the insight was created.
-
-#### Change the date range
-
-The card shows the last 30 days by default. To change it, use the date range picker at the top right of the card. All widgets in the card update to match the selected range.
-
-#### Loading, empty, and error states
-
-- While data loads, each widget shows a placeholder.
-- A widget with no data for the selected range shows **No data**.
-- If the card cannot retrieve its metrics, it replaces the widgets with an error message and a refresh option. Click the refresh option to try again.
 
 #### Sort insights
 
