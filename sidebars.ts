@@ -928,6 +928,7 @@ module.exports = {
         'manage/field-extractions/field-naming-convention',
         'manage/field-extractions/create-field-extraction-rule',
         'manage/field-extractions/edit-field-extraction-rules',
+        'manage/field-extractions/migrate-fers-to-data-pipelines',
         {
           type: 'category',
           label: 'FER Templates',
@@ -1092,6 +1093,7 @@ module.exports = {
         },
         'manage/manage-subscription/collection-overview',
         'manage/manage-subscription/manage-billing-information',
+        'manage/manage-subscription/value-overview',
         'manage/manage-subscription/organization-usage-limits',
         'manage/manage-subscription/scan-budgets',
         'manage/manage-subscription/fedramp-capabilities',
@@ -1142,6 +1144,7 @@ module.exports = {
             'manage/ingestion-volume/ingest-budgets/minute-volume',
         ]
         },
+        'manage/ingestion-volume/usage-attribution',
         'manage/ingestion-volume/monitor-ingestion-receive-alerts',
       ]
     },
@@ -1266,6 +1269,7 @@ module.exports = {
             'alerts/monitors/alert-variables',
             'alerts/monitors/alert-response',
             'alerts/monitors/alert-response-faq',
+            'alerts/monitors/root-cause-agent',
             'alerts/monitors/alert-grouping',
             'alerts/monitors/muting-schedules',
             'manage/ingestion-volume/monitor-ingestion-receive-alerts',
@@ -1510,6 +1514,7 @@ module.exports = {
           'search/mobot/example-prompts',
           'dashboards/create-panel-with-mobot',
           'alerts/monitors/create-monitor-with-mobot',
+          'alerts/monitors/root-cause-agent',
           'platform-services/automation-service/playbooks/create-playbooks-with-mobot',
           'cse/rules/create-rules-with-mobot',
       ],
@@ -3358,6 +3363,8 @@ integrations: [
           collapsed: true,
           link: {type: 'doc', id: 'api/mcp-server/index'},
           items: [
+            'api/mcp-server/mcp-server-client-setup',
+            'api/mcp-server/mobot-in-mcp-server',
           ],
         },
         'api/access-keys',
@@ -3422,7 +3429,9 @@ integrations: [
         'api/threat-intel-ingest',
         'api/token-management',
         'api/tracing',
+        'api/usage-attribution',
         'api/user-management',
+        'api/value-realization',
       ],
     },
   ],
