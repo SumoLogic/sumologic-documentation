@@ -19,7 +19,7 @@ This topic describes the Cloud SIEM UI for working with insights. 
 By default, the **Insights** page presents all insights whose status is not “Closed”, in descending order by event time in a list view. You can sort the list by one or more columns (see [Sort insights](#sort-insights)). If you’d like to see insights organized by their status, click the **Board** icon near the top right corner of the page. For information about the board view, see [Board view](#board-view).
 
 :::note
-- Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM UI through the end of the data retention period defined in your account agreement.
+Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM UI through the end of the data retention period defined in your account agreement.
 :::
 
 ### Summary
