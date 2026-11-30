@@ -26,4 +26,4 @@ The date range defaults to the last 30 days. Use the date picker at the top righ
 You need the **View Value Overview** or **Manage Value Overview** permission to see the card.
 :::
 
-[Learn more](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary).
+[Learn more](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card).
