@@ -7,7 +7,7 @@ description: Learn how to connect the Atlassian MCP server to Sumo Logic so that
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This page covers how to connect the Atlassian MCP server to Sumo Logic. For the general setup steps and the list of redirect URLs, see Set up MCP servers and API integrations in Sumo Logic.
+This page covers how to connect the Atlassian MCP server to Sumo Logic. For the general setup steps, see [Set up an integration via MCP](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
 
 :::info
 Use the **v2** address `https://mcp.atlassian.com/v2/mcp`. Atlassian is retiring the older v1 address, and v2 uses a different set of permissions (scopes) from the older Jira and Confluence ones.
@@ -47,7 +47,7 @@ Sumo Logic registers an OAuth app with Atlassian for you and no credentials are 
 1. Sign in to the [Atlassian developer console](https://id.atlassian.com/login?continue=https%3A%2F%2Fdeveloper.atlassian.com%2Fconsole%2Fmyapps%2F) platform and select **Create > OAuth 2.0 integration**.
 1. Enter a name and agree to the terms.
 1. Navigate to **Authorization** and select **Configure** next to OAuth 2.0 (3LO) to add the following configurations:
-    - Callback URL. Enter the redirect URL for your Sumo Logic deployment, copied exactly from the redirect URL table on the parent page. It must match exactly.
+    - Callback URL. Enter the [redirect URL](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls) for your Sumo Logic deployment, copied exactly from the redirect URL table on the parent page. It must match exactly.
     - **Permissions**. Add the [scopes](#scope) the MCP tools need.
     - **Distribution**. Select **Sharing** if people outside your own Atlassian organization will connect. Atlassian then asks for a vendor name, a privacy policy URL and a terms of service URL.
 1. Open **Settings** in the app and copy the **Client ID** and the **Secret**.

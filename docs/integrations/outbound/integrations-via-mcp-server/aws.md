@@ -53,7 +53,7 @@ Sign in to your AWS platform and copy the **Client ID** and the **Client Secret*
 
 ### Redirect URL
 
-You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Logic sends it to AWS when it registers, using the redirect URL for your deployment from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/). AWS has already approved the Sumo Logic redirect URLs, and AWS keeps that list centrally, so there is no per-account setting to change.
+You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Logic sends it to AWS when it registers, using the redirect URL for your deployment from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). AWS has already approved the Sumo Logic redirect URLs, and AWS keeps that list centrally, so there is no per-account setting to change.
 
 The one exception is an organization that limits where AWS may send tokens with the `signin:OAuthRedirectUri` IAM condition key. If your policies use it, your AWS administrator needs to also allow the Sumo Logic redirect URL for your deployment there.
 
@@ -65,7 +65,7 @@ The one exception is an organization that limits where AWS may send tokens with 
 
 Follow the steps below to add the server and connect:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
-1. Click the **AWS** card. To add the server as a custom server instead, see [Add a custom MCP server](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#option-2-add-a-custom-mcp-server) and enter `https://aws-mcp.us-east-1.api.aws/mcp` as the server URL. You can use the address of another AWS region instead.
+1. Click the **AWS** card. To add the server as a custom server instead, see [Add a custom MCP server](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#add-a-custom-mcp-server) and enter `https://aws-mcp.us-east-1.api.aws/mcp` as the server URL. You can use the address of another AWS region instead.
 1. Click **Connect** to open the **Connect AWS MCP** configuration panel.
 1. Enter the connection name.
 1. Under **Authentication configuration**, select **OAuth 2.0**.

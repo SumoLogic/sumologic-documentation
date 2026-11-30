@@ -18,7 +18,7 @@ GitHub's hosted MCP server accepts an OAuth App or a personal access token. A Gi
 Before you start, make sure you have:
 - A GitHub account with access to the repositories you want to use.
 - Permission in Sumo Logic to add MCP servers and API integrations.
-- The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/), if you use your own OAuth App.
+- The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls), if you use your own OAuth App.
 - A GitHub organization owner, to approve the OAuth App for the organization and to register your own OAuth App.
 
 ## Authentication method
@@ -59,7 +59,7 @@ You must be an owner of the GitHub organization to create the app.
     | Application name | A recognizable name, such as your company name. This name appears on the consent screen. |
     | Homepage URL | A public page for your organization or this integration. |
     | Application description | Optional. The description appears to users. |
-    | Authorization callback URL | The redirect URL for your Sumo Logic deployment. Copy it exactly from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/). |
+    | Authorization callback URL | The redirect URL for your Sumo Logic deployment. Copy it exactly from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). |
     | Enable Device Flow | Leave this disabled. |
 1. Click **Register application**.
 1. On the app page, copy the **Client ID**, then click **Generate a new client secret** and copy the secret. GitHub shows it only once.

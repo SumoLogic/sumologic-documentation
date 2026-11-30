@@ -18,7 +18,7 @@ This page covers how to connect the Slack MCP server to Sumo Logic. For the gene
 Before you start, make sure you have:
 - A Slack workspace where you are a Workspace Owner, or a member who is allowed to create apps.
 - Permission in Sumo Logic to add MCP servers and API integrations.
-- The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
+- The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls).
 - A workspace owner or app manager credibility, if your workspace requires approval for apps.
 
 ## Authentication method
@@ -39,7 +39,7 @@ Slack signs each person in with their own account, using OAuth 2.0 (authorizatio
 1. Open **OAuth & Permissions** and configure the following:
     | Where in Slack | What to enter |
     |:--|:--|
-    | **Redirect URLs** | Click **Add New Redirect URL** and enter the redirect URL for your Sumo Logic deployment, copied exactly from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/). It must be HTTPS and match exactly. Then click **Save URLs**. |
+    | **Redirect URLs** | Click **Add New Redirect URL** and enter the redirect URL for your Sumo Logic deployment, copied exactly from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). It must be HTTPS and match exactly. Then click **Save URLs**. |
     | **User Token Scopes** | Add the [scopes](#scopes) for the tools you want. |
     | **Proof Key for Code Exchange (PKCE)** | Turn on if the setting is offered. |
 
