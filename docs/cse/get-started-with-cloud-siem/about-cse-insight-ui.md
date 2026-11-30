@@ -25,7 +25,7 @@ Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM 
 ### Summary card
 
 :::info
-To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#value-overview). Users without either capability don't see the card.
+To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#value-overview). Users without either capability do not see the card.
 :::
 
 The **Summary** card at the top of the **Insights** page gives you an at-a-glance view of insight volume and, if the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) is enabled, the agent's activity.
