@@ -23,12 +23,32 @@ Each card shows one integration. Select a card to open the integration. From the
 
 | | Integrations via API | Integrations via MCP |
 |:--|:--|:--|
-| | <img src={useBaseUrl('img/integrations/api-integration-card.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" /> | <img src={useBaseUrl('img/integrations/mcp-integration-card.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" /> |
+| | <img src={useBaseUrl('img/integrations/api-integration-card.png')} alt="integrations-tab" width="300" /> | <img src={useBaseUrl('img/integrations/mcp-integration-card.png')} alt="integrations-tab" width="400" /> |
 | Logo and name | The vendor logo and name. | The vendor logo and name. |
 | Description | A summary of what the integrations via API does. | A summary of what the integrations via MCP does. |
 | Integration type | The **API** label on the integration card indicates integrations built and maintained by Sumo Logic for a specific vendor API. Each one offers a fixed set of actions for use in playbooks. | The **MCP** label on the integration card indicates integrations that connect to a server published by the vendor using MCP. The server's tools become available automatically. |
 | Status | -**Installed**. An installation is configured. Cards with no badge are not installed.<br/> - **Upgrade Available**. If a newer version of a connected API integration is available, an Upgrade Available label appears in the top-right corner of the card. | - **Connected**. A connection is configured.<br/>- **Not connected**. Integrations in the catalog that you have not yet connected. |
-| Operations | **Actions**. The number of actions an API integration provides. You add actions to playbooks. To view the Actions details, navigate to **App Catalog > Integrations > API integration card > What's Included**. {/* Image placeholder */} | **Tools**. The number of tools an MCP server provides per connection. Dojo AI agents use tools. To view the Tools details, navigate to **App Catalog > Integrations > MCP integration card > Connections > Tools**. {/* Image placeholder */} |
+| Operations | **Actions**. The number of actions an API integration provides. You add actions to playbooks. | **Tools**. The number of tools an MCP server provides per connection. Dojo AI agents use tools. |
+
+### Actions
+
+The **Actions** label indicates the number of actions an API integration provides. You add actions to playbooks.
+
+Follow the steps below to view the Actions details:
+1. Navigate to the **Integrations** tab in App Catalog and select **Outbound Integrations**.
+1. Select an API integration card.
+1. Click the **What's Included** tab.
+<img src={useBaseUrl('img/integrations/api-integrations-actions.png')} alt="integrations-tab" width="700" />
+
+### Tools
+
+The **Tools** label indicates the number of tools an MCP server provides per connection. Dojo AI agents use tools.
+
+Follow the steps below to view the Tools details:
+1. Navigate to the **Integrations** tab in App Catalog and select **Outbound Integrations**.
+1. Select a MCP integration card.
+1. Navigate to the **Connections** tab and select any row that displays one or more values in the **Tools** column.
+<img src={useBaseUrl('img/integrations/mcp-integrations-tools.png')} alt="integrations-tab" width="700" />
 
 <!--
 Some cards show the **Configure in Dojo AI** label which opens Dojo AI, where you configure how agents use this integration. TO CONFIRM: exact behavior and which cards show it. */}

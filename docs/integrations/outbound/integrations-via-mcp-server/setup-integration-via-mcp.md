@@ -9,28 +9,40 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 MCP servers are published by the vendor and offer their tools using the Model Context Protocol (MCP). You connect Sumo Logic to the server, and the tools it offers become available automatically, with no new connector to wait for. Integrations via MCP server can be used across playbooks automation workflows and Dojo AI Agents.
 
-An MCP server has two parts:
-- The **server**. Consists of its name and URL. Each server name is unique in your organization.
-- One or more **connections**. Defines how Sumo Logic signs in to the server. A server can have several connections, for example a shared token and a per-user sign in.
+## Prerequisites
 
-You can add a server from the catalog, where Sumo Logic has pre-filled the URL and sign-in methods. You can also add a [custom MCP server](#option-2-add-a-custom-mcp-server) of your own. A custom server’s URL must be a public HTTPS address.
+Ensure you have the following permissions enabled:
+- The Cloud SOAR Integrations Configure capability to add or connect an integration, make a connection the default, disconnect, delete, and control who can use a connection. Cloud SOAR Integrations Access lets you view integrations and connect your own account (per-user OAuth). Connecting an API integration also works with App Central access.
+- MCP servers must be enabled for your organization.
+- An account at the vendor that can create the credentials you need, such as, a token, an API key, or an OAuth app.
 
-{/* Screenshot placeholder */}
+## Open the Integrations tab
 
-## Option 1: Connect a server from the App Catalog
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **App Catalog**, then select the **Integrations** tab.
+1. **Outbound Integrations** is selected by default.
+1. To narrow the list, select the **MCP Server** checkbox, **Status**, or **Certification Type** filters.
+<img src={useBaseUrl('img/integrations/mcp-server-integrations-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+
+## Set up
+
+### Option 1: Connect a server from the App Catalog
+
+You can add a server from the catalog, where Sumo Logic has pre-filled the URL and authentication methods.
 
 The catalog lists vendors Sumo Logic has already set up, with the URL and the supported [authentication methods](#authentication-method) filled in. You can add each catalog entry once.
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
-1. (Optional) Select the **MCP Server** checkbox under **Type** to display only the MCP Server integrations.
 1. Select the integration that you want to connect via MCP server. For example, click the AWS integration card.<br/><img src={useBaseUrl('img/integrations/MCP-integration-card-not-connected.png')} alt="integrations-card-not-connected" style={{border: '1px solid gray'}} width="700" /> 
 1. Click **Connect**.
 1. Enter a **Connection Name** and the details for that method.
+1. Choose your [authentication method](#authentication-method).
 1. Click **Connect**. Once connected, the integration card displays a green colored **Connected** tag in the top-right corner.
 
 {/* Screenshot placeholder */}
 
-## Option 2: Add a custom MCP server
+### Option 2: Add a custom MCP server
+
+You can add a custom MCP server of your own. A custom server’s URL must be a public HTTPS address.
 
 Use this for a server that is not in the catalog, such as one your own team runs.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
@@ -38,28 +50,24 @@ Use this for a server that is not in the catalog, such as one your own team runs
 1. **Name**. Enter a  name for the server. Each server name must be unique in your organization.
 1. **MCP Server URL**. Enter the MCP Server URL, for example `https://mcp.example.com/mcp`. The URL must be an HTTPS address that Sumo Logic can reach over the internet. Addresses on private networks are rejected.
 1. **Connection Name**. Enter a name for this connection, for example `Production`. A server can have several connections.
-1. Under **Authentication configuration**, choose an **Authentication method** and complete the fields that appear. See [Authentication configuration](#authentication-configuration).
+1. Under **Authentication configuration**, choose an **Authentication method** and complete the fields that appear. See [Authentication method](#authentication-method).
 1. Click **Connect**. The server is listed as **Non-certified/Custom**.
 
 :::tip
 Sumo Logic connects to the server to check the details. If it cannot connect, you see an error and nothing is saved. Check the credentials and try again.
 :::
 
-### Authentication configuration
+### Authentication method
 
-For when to use each method, see [Authentication method](#authentication-method).
+Choose the authentication methods supported by the vendor and your organization's security requirements.
 
 :::note
 Credentials are stored encrypted and are never shown again. These methods have no automatic renewal, so you must replace a credential before it expires. To change a credential, add a new connection with the new value, make it the default if needed, and delete the old one.
 :::
 
-### Authentication method
-
-Choose a sign-in method for each connection based on the authentication methods supported by the vendor and your organization's security requirements.
-
 The following table describes each method, when to use it, and how authentication works.
 
-| Sign-in method | When to use it |	What to configure with the vendor | Authentication identity |
+| Authentication method | When to use it |	What to configure with the vendor | Authentication identity |
 |:--|:--|:--|:--|
 | API key |	When the vendor requires an API key in a custom request header. | Create an API key and note the header name required by the vendor (for example, DD-API-KEY). | All users share the same vendor identity. |
 | Bearer Token | When the vendor supports personal access tokens or service tokens. | Create a token with only the permissions required for the integration. | All users share the same vendor identity. |

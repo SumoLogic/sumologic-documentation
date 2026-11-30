@@ -12,6 +12,8 @@ Inbound integrations let a third-party system send requests to Sumo Logic and Do
 
 To see inbound integrations, open the **Integrations** tab in App Catalog and select **Inbound Integrations**. To learn how to open the tab, see [Integrations](/docs/integrations/integrations-overview/).
 
+<img src={useBaseUrl('img/integrations/inbound-integrations-tab.png')} alt="integrations-tab" width="700" />
+
 ## Anatomy of an inbound integration card
 
 Each card shows one integration. Select a card to open the integration. From there you can connect it, view its actions or tools, and manage its connections.
