@@ -62,13 +62,7 @@ See also: [Mobot Example Prompts](/docs/search/mobot/example-prompts).
 
 ### Root Cause Agent
 
-The Root Cause Agent investigates alerts. It gathers telemetry, follows signals across logs and metrics, and returns a verdict, findings, supporting evidence, and a recommended next step. Each finding links to the query that produced it, so you can run it in search and verify the result. You can continue the investigation in Mobot.
-
-Investigations start when an alert matches a trigger you configure, or you can start one on demand. The agent can also investigate alerts that come from outside Sumo Logic.
-
-:::note
-The Root Cause Agent is in Preview for Sumo Logic Log Analytics customers. Contact your Sumo Logic account representative for access.
-:::
+The [Root Cause Agent](/docs/alerts/monitors/root-cause-agent) investigates observability alerts. It gathers telemetry, follows signals across logs and metrics, and returns a verdict, findings, supporting evidence, and recommended actions. Each finding links to the log search or metrics query that produced it, so you can verify the result yourself. You can continue the investigation in Mobot.
 
 ### Log Analysis Agent
 
@@ -98,7 +92,7 @@ You can also keep the daily free Mobot prompts instead of using a credit pool. T
 
 <img src={useBaseUrl('img/icons/operations/mcp-server.png')} alt="MCP server icon" width="45"/>
 
-The [Sumo Logic MCP (Model Context Protocol) server](/docs/api/mcp-server) connects MCP-compatible AI clients, such as Claude Code and GitHub Copilot, to your Sumo Logic data — no custom integrations required. Use natural language to run log searches, triage Cloud SIEM insights and detection rules, retrieve alerts, and manage dashboards, with the same governance and access controls you already rely on. Any paid customer can activate the MCP server through a self-service feature in admin settings.
+The [Sumo Logic MCP (Model Context Protocol) server](/docs/api/mcp-server) connects MCP-compatible AI clients, such as Claude Code and GitHub Copilot, to your Sumo Logic data, with no custom integrations required. Use natural language to run log searches, triage Cloud SIEM insights and detection rules, retrieve alerts, and manage dashboards, with the same governance and access controls you already rely on. Any paid customer can activate the MCP server through a self-service feature in admin settings. You can also run Mobot investigations from your MCP client. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
 
 ## Classical machine learning
 
@@ -273,7 +267,7 @@ Recurring reviews are also conducted with every major update, particularly when 
 
 ### How do I use AI in a SOC with Sumo Logic?
 
-Use the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) to get an AI verdict on each Cloud SIEM insight, continue investigations conversationally in [Mobot](/docs/search/mobot/), and connect external AI clients through the [Sumo Logic MCP server](/docs/api/mcp-server/). The agent doesn't take containment actions itself, so analysts stay in control of the response.
+Use the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) to get an AI verdict on each Cloud SIEM insight, continue investigations conversationally in [Mobot](/docs/search/mobot/), and connect external AI clients through the [Sumo Logic MCP server](/docs/api/mcp-server/). The agent also provides [recommended actions](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#recommended-actions) to take.
 
 ## Additional resources
 
