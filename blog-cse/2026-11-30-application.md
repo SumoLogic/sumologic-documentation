@@ -4,7 +4,7 @@ image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-cente
 keywords:
   - insights
   - cloud siem
-  - AI SOC Analyst Agent
+  - SOC Analyst Agent
 hide_table_of_contents: true
 ---
 
