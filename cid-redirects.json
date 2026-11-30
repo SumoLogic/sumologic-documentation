@@ -1864,6 +1864,7 @@
   "/cid/10692": "/docs/metrics/metric-rules-editor",
   "/cid/106992": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cyberark-source",
   "/cid/106993": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cyberark-source-beta",
+  "/cid/106994": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/snowflake-logs-source-beta",
   "/cid/20016": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cyberark-audit-source",
   "/cid/1071": "/docs/integrations/web-servers/heroku",
   "/cid/10228": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/abnormal-security-source",
@@ -3054,6 +3055,8 @@
   "/cid/1164": "/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry",
   "/cid/1172": "/docs/search/mobot/dojoai-recommendations-preview",
   "/cid/1173": "/docs/search/mobot/platform-optimization-agent",
+  "/cid/1174": "/docs/search/mobot/log-analysis-agent",
+  "/cid/1175": "/docs/manage/ingestion-volume/usage-attribution",
   "/release-notes-collector/2026/04/11/hosted/": "/release-notes-collector/2026/05/11/hosted/",
   "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/armis-api-source": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/armis-source",
   "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/confluent-cloud-metrics-source/": "/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/confluent-metrics-source/",
@@ -4514,6 +4517,7 @@
   "/Visualizations-and-Alerts/Explore/Troubleshoot_with_Explore": "/docs/dashboards/explore-view",
   "/docs/alerts/alert-variables": "/docs/alerts/monitors/alert-variables",
   "/docs/alerts/alerts-actions/slack-integration": "/docs/alerts/webhook-connections/slack",
+  "/docs/alerts/monitors/root-cause-agent-preview": "/docs/alerts/monitors/root-cause-agent",
   "/docs/alerts/monitors/edit-settings": "/docs/alerts/monitors/settings",
   "/docs/global-intelligence": "/docs/integrations/global-intelligence",
   "/docs/global-intelligence/apache": "/docs/integrations/global-intelligence",
@@ -6430,5 +6434,6 @@
   "/release-notes-service/2025/11/20/manage": "/release-notes-service/2025/12/31/#november-20-2025-manage",
   "/docs/search/get-started-with-search/search-page/search-modes": "/docs/search/get-started-with-search/search-page",
   "/docs/search/search-query-language/search-operators/top": "/docs/search/search-query-language/group-aggregate-operators/top",
-  "/docs/search/search-query-language/search-operators/topk": "/docs/search/search-query-language/group-aggregate-operators/topk"
+  "/docs/search/search-query-language/search-operators/topk": "/docs/search/search-query-language/group-aggregate-operators/topk",
+  "/docs/search/mobot/agent-knowledge-socaa": "/docs/get-started/dojo-studio"
 }
