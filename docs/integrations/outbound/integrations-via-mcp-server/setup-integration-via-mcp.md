@@ -7,7 +7,7 @@ description: Learn how to set up an integration that connects your own MCP serve
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-MCP servers are published by the vendor and offer their tools using the Model Context Protocol (MCP). You connect Sumo Logic to the server, and the tools it offers become available automatically, with no new connector to wait for. Integrations via MCP server can be used across playbooks automation workflows and Dojo AI Agents.
+MCP servers are published by the vendor and offer their tools using the Model Context Protocol (MCP). You connect Sumo Logic to the server, and the tools it offers become available automatically, with no new connector to wait for. Integrations via MCP server can be used across playbook automation workflows and DojoAI agents.
 
 ## Prerequisites
 
