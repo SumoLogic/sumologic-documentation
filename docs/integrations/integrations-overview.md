@@ -6,7 +6,7 @@ description: Learn how outbound and inbound integrations connect Sumo Logic and 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Integrations connect Sumo Logic to other tools. You can use them across playbook automation workflows and with Dojo AI agents.
+Integrations connect Sumo Logic to other tools. You can use them across playbook automation workflows and with DojoAI agents.
 
 ## Open the Integrations tab
 
