@@ -60,7 +60,7 @@ You return to Sumo Logic and the server shows as connected. For a custom server,
 ### Option 2: OAuth 2.0 (Authorization code) - Use your own credentials
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
-1. Click the **Atlassian** card.
+1. Click the **AWS** card.
 1. Click **Connect** to open the **Connect AWS MCP** configuration panel.
 1. Enter the connection name.
 1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
