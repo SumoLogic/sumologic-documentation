@@ -1,8 +1,8 @@
 ---
-id: atlassian-mcp
+id: atlassian
 title: Atlassian
 sidebar_label: Atlassian
-description: Learn how to connect the Atlassian MCP server to Sumo Logic so that Dojo AI agents and playbook automation workflows can use Atlassian tools.
+description: Learn how to connect the Atlassian MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use Atlassian tools.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -28,8 +28,8 @@ Auto-register is the method Atlassian's MCP server is built around, so use it un
 
 | Method | Who is signed in | What you set up on Atlassian |
 |:--|:--|:--|
-| OAuth 2.0 - Auto-register (Dynamic Client Registration) | Each user, with their own Atlassian account. | No app, client ID or secret to create. An Atlassian organization admin must allow the Sumo Logic domain once. |
-| OAuth 2.0 - Use your own credentials | Each user, with their own Atlassian account. | Create an OAuth 2.0 (3LO) app in the Atlassian developer console. |
+| OAuth 2.0 (Authorization code) - Auto-register (Dynamic Client Registration) | Each user, with their own Atlassian account. | No app, client ID or secret to create. An Atlassian organization admin must allow the Sumo Logic domain once. |
+| OAuth 2.0 (Authorization code) - Use your own credentials | Each user, with their own Atlassian account. | Create an OAuth 2.0 (3LO) app in the Atlassian developer console. |
 | Basic auth | One shared identity. | Create an API token for a user, or ask your Atlassian admin to enable token access. |
 
 ## Vendor configuration
@@ -78,9 +78,9 @@ Atlassian's MCP server v2 uses its own scopes, named like `read:jira:agent-inter
 
 Deleting and managing Jira projects needs further scopes, which an Atlassian admin must enable.
 
-## Integration configuration
+## Connection setup in Sumo Logic
 
-### Option 1: OAuth 2.0 - Auto-register (Dynamic Client Registration)
+### Option 1: OAuth 2.0 (Authorization code) - Auto-register (Dynamic Client Registration)
 
 Sumo Logic registers an OAuth app with Atlassian for you and no credentials are needed for this process. Atlassian only completes the sign in from domains your organization allows, so an admin must do the [vendor step](#configure-atlassian-settings-for-sumo-logic-sign-in) once.
 
@@ -89,7 +89,7 @@ Follow the steps below to configure the connection:
 1. Click the **Atlassian** card.
 1. Click **Connect** to open the **Connect Atlassian MCP** configuration panel.
 1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0**.
+1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Auto-register (Dynamic Client Registration)**. The server automatically registers an OAuth app. No credentials needed.
 1. Click **Connect**.
 1. On the Atlassian approval screen, check the site under **Install app on**, and then select **Accept**.
@@ -100,13 +100,13 @@ The connection works only for the site chosen here. To use more than one Atlassi
 You do not enter a redirect URL in an Atlassian app for this method. Sumo Logic sends the URL for your deployment when it registers, and the admin only allows its domain.
 :::
 
-### Option 2: OAuth 2.0 - Use your own credentials
+### Option 2: OAuth 2.0 (Authorization code) - Use your own credentials
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Click the **Atlassian** card.
 1. Click **Connect** to open the **Connect Atlassian MCP** configuration panel.
 1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0**.
+1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Use your own credentials**.
 1. Add the Client ID and Client Secret collected from the [Atlassian platform](#client-id-and-secret).
 1. (Optional) **Public Client**. When enabled, Sumo Logic does not require a client secret, and PKCE is mandatory (for example, AWS MCP).

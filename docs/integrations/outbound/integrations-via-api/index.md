@@ -2,13 +2,18 @@
 title: Integrations via API
 sidebar_label: Integrations via API
 sidebar_position: 1
-description: Learn about the Sumo Logic integrations that connect Sumo Logic and Dojo AI agents to other tools and services through their APIs.
+description: Learn about the Sumo Logic integrations that connect Sumo Logic and DojoAI agents to other tools and services through their APIs.
 ---
 
 import DocCardList from '@theme/DocCardList';
 import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-API integrations connect Sumo Logic to other tools and services through their APIs. Each integration offers a fixed set of actions that you add to playbooks. You can use them across playbook automation workflows and with Dojo AI agents.
+API integrations connect Sumo Logic to other tools and services through their APIs. Each integration offers a fixed set of actions that you add to playbooks. You can use them across playbook automation workflows and with DojoAI agents.
+
+## Prerequisites
+
+Ensure you have the **Manage Integrations** and **View Integrations** permissions to view and install integrations.<br/><img src={useBaseUrl('img/integrations/integrations-permissions.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
 
 To get started, see:
 

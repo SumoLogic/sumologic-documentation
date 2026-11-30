@@ -1,13 +1,13 @@
 ---
-id: aws-devops-agent-mcp
+id: aws-devops-agent
 title: AWS DevOps Agent
 sidebar_label: AWS DevOps Agent
-description: Learn how to connect the AWS DevOps Agent MCP server to Sumo Logic so that Dojo AI agents and playbook automation workflows can use its tools.
+description: Learn how to connect the AWS DevOps Agent MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use its tools.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This page covers how to connect the AWS DevOps Agent MCP server to Sumo Logic. This is a different server from the general AWS MCP server, which has its own [AWS](/docs/integrations/outbound/integrations-via-mcp-server/aws-mcp/) page. For the general setup steps, see [Set up an integration via MCP](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
+This page covers how to connect the AWS DevOps Agent MCP server to Sumo Logic. This is a different server from the general AWS MCP server, which has its own [AWS](/docs/integrations/outbound/integrations-via-mcp-server/aws/) page. For the general setup steps, see [Set up an integration via MCP](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
 
 - The server gives access to one DevOps Agent Space: investigations, chats, backlog tasks, and recommendations. The server address includes the region of your Agent Space.
 - You sign in with an access token that you create in AWS. It is one shared identity, so everyone allowed to use the connection acts through the same token.
@@ -55,7 +55,7 @@ The AWS DevOps Agent MCP server supports one method.
 
 {/* Screenshot placeholders: the Access tokens section; the Generate token form; the copied token. */}
 
-## Integration configuration
+## Connection setup in Sumo Logic
 
 ### Bearer token
 
@@ -64,7 +64,10 @@ Follow the steps below to configure the connection:
 1. Click the **AWS DevOps Agent** card.
 1. Click **Connect** to open the **Connect AWS DevOps Agent MCP** configuration panel.
 1. Enter the connection name, for example `AWS DevOps Agent`.
-1. Enter the server URL `https://connect.aidevops.<region>.api.aws/mcp`, replacing `<region>` with the region of your Agent Space, for example `us-east-1`.
+1. Select an AWS Region from the dropdown.
+    :::info
+    You can select only one region per MCP server, and the selected region applies to all its connections. To change the region, delete all existing connections or add a custom MCP server.
+    :::
 1. Under **Authentication configuration**, select **Bearer Token**.
 1. Enter the access token you [generated in AWS](#generate-the-token).
 1. Click **Connect**.

@@ -1,8 +1,8 @@
 ---
-id: github-mcp
+id: github
 title: GitHub
 sidebar_label: GitHub
-description: Learn how to connect the GitHub MCP server to Sumo Logic so that Dojo AI agents and playbook automation workflows can use GitHub tools.
+description: Learn how to connect the GitHub MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use GitHub tools with your GitHub account.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -27,8 +27,8 @@ Use the Sumo Logic managed app unless your security policy requires your own app
 
 | Method | Who is signed in | What you set up on GitHub |
 |:--|:--|:--|
-| OAuth 2.0 - Use the Sumo Logic managed app | Each user, with their own GitHub account. | Nothing to create. An owner of each GitHub organization may need to approve the app. |
-| OAuth 2.0 - Use your own credentials | Each user, with their own GitHub account. | Register an OAuth App and enter its client ID and secret in Sumo Logic. |
+| OAuth 2.0 (Authorization code) - Use the Sumo Logic managed app | Each user, with their own GitHub account. | Nothing to create. An owner of each GitHub organization may need to approve the app. |
+| OAuth 2.0 (Authorization code) - Use your own credentials | Each user, with their own GitHub account. | Register an OAuth App and enter its client ID and secret in Sumo Logic. |
 | Bearer token (personal access token) | One shared identity. | Create a personal access token and enter it in Sumo Logic. |
 
 ## Vendor configuration
@@ -73,16 +73,16 @@ You must be an owner of the GitHub organization to create the app.
 1. Choose only the permissions and repositories you are comfortable sharing with everyone who can use the connection.
 1. Copy the token. GitHub shows it only once.
 
-## Integration configuration
+## Connection setup in Sumo Logic
 
-### Option 1: OAuth 2.0 - Use the Sumo Logic managed app
+### Option 1: OAuth 2.0 (Authorization code) - Use the Sumo Logic managed app
 
 Follow the steps below to configure the connection:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Click the **GitHub** card.
 1. Click **Connect** to open the **Connect GitHub MCP** configuration panel.
 1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0**.
+1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Use the Sumo Logic managed app**. No credentials needed.
 1. Click **Connect**.
 1. On GitHub, review and approve access.
@@ -91,13 +91,13 @@ If your organization restricts OAuth Apps, an owner needs to [approve the app](#
 
 {/* Screenshot placeholders: the GitHub card form with the managed app selected; the GitHub approval screen. */}
 
-### Option 2: OAuth 2.0 - Use your own credentials
+### Option 2: OAuth 2.0 (Authorization code) - Use your own credentials
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Click the **GitHub** card.
 1. Click **Connect** to open the **Connect GitHub MCP** configuration panel.
 1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0**.
+1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Use your own credentials**.
 1. Add the Client ID and Client Secret collected from the [GitHub platform](#client-id-and-secret).
 1. Leave **Public Client** unchecked. GitHub OAuth Apps have a secret.

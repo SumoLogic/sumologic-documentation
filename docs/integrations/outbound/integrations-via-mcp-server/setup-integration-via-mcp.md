@@ -12,7 +12,8 @@ MCP servers are published by the vendor and offer their tools using the Model Co
 ## Prerequisites
 
 Ensure you have the following permissions enabled:
-- The Cloud SOAR Integrations Configure capability to add or connect an integration, make a connection the default, disconnect, delete, and control who can use a connection. Cloud SOAR Integrations Access lets you view integrations and connect your own account (per-user OAuth).
+- The **Manage Integrations** permission to add a server or connection, make a connection the default, disconnect, delete, set up an integration resource, and control who can use a connection. It also lets you view and install integrations.
+- The **View Integrations** permission to view integrations and connect your own account (per-user OAuth).<br/><img src={useBaseUrl('img/integrations/integrations-permissions.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
 - MCP servers must be enabled for your organization.
 - An account at the vendor that can create the credentials you need, such as, a token, an API key, or an OAuth app.
 
@@ -21,19 +22,19 @@ Ensure you have the following permissions enabled:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **App Catalog**, then select the **Integrations** tab.
 1. **Outbound Integrations** is selected by default.
 1. To narrow the list, select the **MCP Server** checkbox, **Status**, or **Certification Type** filters.
-<img src={useBaseUrl('img/integrations/mcp-server-integrations-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/integrations/mcp-server-integrations-tab.png')} alt="MCP server integrations tab" style={{border: '1px solid gray'}} width="800" />
 
 ## Server states
 
 A server page looks different depending on whether the server is **Connected**, **Not connected**, or not set up yet (no status label).
 
-<img src={useBaseUrl('img/integrations/mcp-server-states.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/integrations/mcp-server-states.png')} alt="MCP server states" style={{border: '1px solid gray'}} width="800" />
 
 ## Connect a server that is not set up
 
 Follow the steps below to connect a server that is not set up yet:
 
-1. On the **Integrations** tab, select the vendor's card that has no status label.<br/><img src={useBaseUrl('img/integrations/mcp-server-not-set-up.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
+1. On the **Integrations** tab, select the vendor's card that has no status label.<br/><img src={useBaseUrl('img/integrations/mcp-server-not-set-up.png')} alt="MCP server not set up" style={{border: '1px solid gray'}} width="300" />
 1. Click **Connect**. The configuration panel opens.
 1. Enter a **Connection Name**.
 1. Under **Authentication configuration**, select the **Authentication method** for the required vendor. For more information, see [Authentication methods](#authentication-methods).
@@ -43,18 +44,18 @@ Follow the steps below to connect a server that is not set up yet:
 
 Follow the steps below to connect a server that is not connected:
 
-1. On the **Integrations** tab, select the vendor's card that has a **Not Connected** label.<br/><img src={useBaseUrl('img/integrations/mcp-server-not-connected.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
+1. On the **Integrations** tab, select the vendor's card that has a **Not Connected** label.<br/><img src={useBaseUrl('img/integrations/mcp-server-not-connected.png')} alt="MCP server not connected" style={{border: '1px solid gray'}} width="300" />
 1. You can choose one of the following methods in the **Connections** tab:
-    - To add a connection that uses a different method, click **+ Add Connection**. The vendor MCP panel opens. See the [vendor-specific documentation pages](/docs/integrations/outbound/integrations-via-mcp-server/) for instructions on configuring this step.<br/><img src={useBaseUrl('img/integrations/mcp-server-new-connection.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
-    - To connect a disconnected server, click **Connect** in any row with the **Not Connected** status. You are redirected to the vendor platform to sign in and authorize access.<br/><img src={useBaseUrl('img/integrations/mcp-server-reconnect.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+    - To add a connection that uses a different method, click **+ Add Connection**. The vendor MCP panel opens. See the [vendor-specific documentation pages](/docs/integrations/outbound/integrations-via-mcp-server/) for instructions on configuring this step.<br/><img src={useBaseUrl('img/integrations/mcp-server-new-connection.png')} alt="MCP server new connection" style={{border: '1px solid gray'}} width="800" />
+    - To connect a disconnected server, click **Connect** in any row with the **Not Connected** status. You are redirected to the vendor platform to sign in and authorize access.<br/><img src={useBaseUrl('img/integrations/mcp-server-reconnect.png')} alt="MCP server reconnect" style={{border: '1px solid gray'}} width="800" />
     
-        In the **Connections** tab, you can also select a row to open its details panel, then click **Connect** to connect a disconnected MCP.<img src={useBaseUrl('img/integrations/connections-tab-overview-for-disconnected-mcp.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+        In the **Connections** tab, you can also select a row to open its details panel, then click **Connect** to connect a disconnected MCP.<img src={useBaseUrl('img/integrations/connections-tab-overview-for-disconnected-mcp.png')} alt="Connections tab overview for disconnected MCP" style={{border: '1px solid gray'}} width="800" />
 
 ## Manage an MCP
 
 ### Connections overview
 
-<img src={useBaseUrl('img/integrations/connections-tab-overview.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/integrations/connections-tab-overview.png')} alt="Connections tab overview" style={{border: '1px solid gray'}} width="800" />
 
 - **Search Connections**. Filters the list by name.
 - **Add Connection**. Opens the vendor MCP panel.
@@ -66,20 +67,20 @@ Follow the steps below to connect a server that is not connected:
 
 Click any connection row to open its panel for a detailed view and a name list of the tools. Tools that only read data show a Read-only label.
 
-<img src={useBaseUrl('img/integrations/connections-panel-detailed-view.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/integrations/connections-panel-detailed-view.png')} alt="Connections panel detailed view" style={{border: '1px solid gray'}} width="800" />
 
 #### More actions
 
 - **Manage access**. Users with **Manage Integrations** permission can by default access this connection. You can choose which roles and users may run tools through each connection.
     1. Click **Manage access**. The Manage Access dialog opens.
-    1. Click **Users and Roles**. The list shows roles. To find a person, type part of their name. Matching users appear under User.<br/><img src={useBaseUrl('img/integrations/mcp-users-and-roles.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+    1. Click **Users and Roles**. The list shows roles. To find a person, type part of their name. Matching users appear under User.<br/><img src={useBaseUrl('img/integrations/mcp-users-and-roles.png')} alt="MCP users and roles" style={{border: '1px solid gray'}} width="800" />
     1. Select each role or user to add it.
     1. Click **Save**.
-    The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="800" />
+    The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="MCP people with access" style={{border: '1px solid gray'}} width="800" />
         :::note
-        A connection with no access granted can be used only by users with the Cloud SOAR Integrations Configure capability. You need that capability to change access. You can set up access before you enable a server.
+        A connection with no access granted can be used only by users with **Manage Integrations** and **View Integrations** capability. You need that capability to change access. You can set up access before you enable a server.
         :::
-- **Delete**. Deletes the MCP. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" />
+- **Delete**. Deletes the MCP. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="500" />
 
 ## Add a custom MCP server
 
@@ -127,7 +128,7 @@ Under **Configuration type**, select one of the following OAuth 2.0 authenticati
 #### Method 1: Discovery
 
 This method auto-detects OAuth endpoints from the server.
-<img src={useBaseUrl('img/integrations/0auth-discovery.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" />
+<img src={useBaseUrl('img/integrations/0auth-discovery.png')} alt="OAuth discovery" style={{border: '1px solid gray'}} width="500" />
 1. Enter your **Server URL**.
 1. Click **Discover**. If you leave **Server URL** empty, Sumo Logic discovers the endpoints from the MCP Server URL.
 
@@ -139,6 +140,9 @@ Enter the OAuth endpoints yourself. Use this method if discovery fails or finds 
 1. Under **Grant Type**, select one of the following options:
     - **Client Credentials**. Use server-to-server authentication for AI agents and background automation that access MCP servers without user context. All users who access the connection share the application's identity.
     - **Authorization code**. Use per-user authentication when actions need to run with each user's own permissions. Each user must authorize access using their vendor account after the connection is saved. For more information, see [Connect your account](#connect-your-account-per-user-oauth).
+        :::info
+        Only one OAuth 2.0 (Authorization Code) connection is allowed per MCP server. To use a different connection, delete the existing one and configure a new connection.
+        :::
 1. **Authorization**. Provide your own client credentials from the vendor developer portal.
     1. **Client ID**. The client ID of the OAuth app you created at the vendor.
     1. **Client Secret**. The app's client secret key. It is stored encrypted and not shown again. For a public client, see Public Client.
@@ -148,7 +152,7 @@ Enter the OAuth endpoints yourself. Use this method if discovery fails or finds 
 
 #### Connect your account (per-user OAuth)
 
-A **Grant Type** is the OAuth 2.0 flow your app uses to get an access token from the service. It decides who the token represents, either the app itself or each individual user.
+A **Grant Type** is the OAuth 2.0 (Authorization code) flow your app uses to get an access token from the service. It decides who the token represents, either the app itself or each individual user.
 
 With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 2.0](#oauth-20) method, saving the server is not enough. The server shows as **Pending** until the first person connects, and each person must connect their own account before using its tools.
 
@@ -161,15 +165,15 @@ Stay signed in to Sumo Logic as the same user throughout. If a different user fi
 
 ### Bearer Token
 
-Use the bearer token which is a static token shared across all users.<br/><img src={useBaseUrl('img/integrations/bearer-token.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" />
+Use the bearer token which is a static token shared across all users.<br/><img src={useBaseUrl('img/integrations/bearer-token.png')} alt="Bearer token" style={{border: '1px solid gray'}} width="500" />
 
 ### Basic Auth
 
-Use basic authentication when the vendor requires a username and password or a username and API token. Create a service account and use an API token instead of a password whenever possible. All users share the same vendor identity.<br/><img src={useBaseUrl('img/integrations/basic-auth.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" />
+Use basic authentication when the vendor requires a username and password or a username and API token. Create a service account and use an API token instead of a password whenever possible. All users share the same vendor identity.<br/><img src={useBaseUrl('img/integrations/basic-auth.png')} alt="Basic auth" style={{border: '1px solid gray'}} width="500" />
 
 ### API key
 
-Use API key authentication when the vendor requires a key in a custom request header. Create an API key and note the header name required by the vendor (for example, `DD-API-KEY`). All users who access the connection share the same vendor identity.<img src={useBaseUrl('img/integrations/api-key.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="500" />
+Use API key authentication when the vendor requires a key in a custom request header. Create an API key and note the header name required by the vendor (for example, `DD-API-KEY`). All users who access the connection share the same vendor identity.<img src={useBaseUrl('img/integrations/api-key.png')} alt="API key" style={{border: '1px solid gray'}} width="500" />
 
 ## Redirect (callback) URLs
 
@@ -200,7 +204,7 @@ Tools may ask you to connect when:
 Follow the steps below if you are asked to connect again, 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Click the required integration card.
-1. Under **Connections** tab, click the verticle ellipses and select **Connect**.<br/><img src={useBaseUrl('img/integrations/reconnect-a-server.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
+1. Under **Connections** tab, click the verticle ellipses and select **Connect**.<br/><img src={useBaseUrl('img/integrations/reconnect-a-server.png')} alt="Reconnect a server" style={{border: '1px solid gray'}} width="700" />
 -->
 
 ## Troubleshooting

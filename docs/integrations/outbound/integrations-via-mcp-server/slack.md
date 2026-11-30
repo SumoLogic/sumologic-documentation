@@ -1,8 +1,8 @@
 ---
-id: slack-mcp
+id: slack
 title: Slack
 sidebar_label: Slack
-description: Learn how to connect the Slack MCP server to Sumo Logic so that Dojo AI agents and playbook automation workflows can use Slack tools.
+description: Learn how to connect the Slack MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use Slack tools using your Slack account.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -23,11 +23,11 @@ Before you start, make sure you have:
 
 ## Authentication method
 
-Slack signs each person in with their own account, using OAuth 2.0 (authorization code). Sumo Logic acts as that person and can only reach what they can reach in Slack. Slack does not support automatic client registration, so you need to provide the app yourself.
+Slack signs each person in with their own account, using OAuth 2.0 (Authorization code). Sumo Logic acts as that person and can only reach what they can reach in Slack. Slack does not support automatic client registration, so you need to provide the app yourself.
 
 | Method | Who is signed in | What you set up on Slack |
 |:--|:--|:--|
-| OAuth 2.0 - Use your own credentials | Each user, with their own Slack account. | Create an internal Slack app, and enter its client ID and secret in Sumo Logic. |
+| OAuth 2.0 (Authorization code) - Use your own credentials | Each user, with their own Slack account. | Create an internal Slack app, and enter its client ID and secret in Sumo Logic. |
 
 ## Vendor configuration
 
@@ -74,16 +74,16 @@ Add these as **User Token Scopes**, not Bot Token Scopes. Add only what your use
 
 If the workspace requires approval for apps, a workspace owner or app manager needs to approve it. Enterprise Grid organizations always require approval. Members can submit a request, and an admin approves it from the app management page of the workspace.
 
-## Integration configuration
+## Connection setup in Sumo Logic
 
-### OAuth 2.0 - Use your own credentials
+### OAuth 2.0 (Authorization code) - Use your own credentials
 
 Follow the steps below to configure the connection:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Click the **Slack** card.
 1. Click **Connect** to open the **Connect Slack MCP** configuration panel.
 1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0**.
+1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Use your own credentials**.
 1. Add the Client ID and Client Secret collected from the [Slack platform](#client-id-and-secret).
 1. Add the user token scopes you added in Slack, separated by spaces.
