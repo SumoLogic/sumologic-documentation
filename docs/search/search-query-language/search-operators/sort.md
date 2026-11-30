@@ -66,4 +66,4 @@ which provides results like:
 
 <img src={useBaseUrl('img/reuse/query-search/sort_operator_example.png')} alt="Sort" style={{border: '1px solid gray'}} width="300" />
 
-For more information, see [Top](top.md) operator or [Limit](limit.md) operator.
+For more information, see [Top](/docs/search/search-query-language/group-aggregate-operators/top) operator or [Limit](limit.md) operator.
