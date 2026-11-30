@@ -30,9 +30,7 @@ To see the Summary card, you need a role with the **View Value Overview** or **M
 
 The **Summary** card at the top of the **Insights** page gives you an at-a-glance view of insight volume and, if the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) is enabled, the agent's activity.
 
-:::note
 To open the SOC Analyst Agent settings, click **SOC Analyst Settings** at the top right of the **Insights** page.
-:::
 
 <img src={useBaseUrl('img/cse/insights-page.png')} alt="Insights page" style={{border: '1px solid gray'}} width="800"/>
 
