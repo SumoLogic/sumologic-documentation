@@ -189,17 +189,6 @@ Register the URL for your deployment at the vendor before you click **Connect**.
 | Fed | `https://service.fed.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | ESC | `https://service.esc.sumologic.com/csoar/ui/mcp-oauth-callback` |
 
-
-## Disconnect your account
-
-Follow the steps below to remove your account:
-
-1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
-1. Click the required integration card.
-1. Under **Connections** tab, click the verticle ellipses and select **Disconnect**.<br/><img src={useBaseUrl('img/integrations/disconnect-a-server.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
-
-This revokes your authorization and you lose access to all its tools until reconnected, and permissions set for it must be set again. Other users and the connection itself are not affected.
-
 <!--
 ## Reconnect your account
 
