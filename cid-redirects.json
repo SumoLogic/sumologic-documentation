@@ -3055,7 +3055,8 @@
   "/cid/1164": "/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry",
   "/cid/1172": "/docs/search/mobot/dojoai-recommendations-preview",
   "/cid/1173": "/docs/search/mobot/platform-optimization-agent",
-  "/cid/1174": "/docs/integrations/integrations-overview",
+  "/cid/1194": "/docs/integrations/integrations-overview",
+  "/cid/1174": "/docs/search/mobot/log-analysis-agent",
   "/cid/1175": "/docs/manage/ingestion-volume/usage-attribution",
   "/cid/1176": "/docs/integrations/outbound",
   "/cid/1177": "/docs/integrations/outbound/integrations-via-mcp-server",
@@ -6822,5 +6823,6 @@
   "/docs/integrations/automation-integrations/zoom": "/docs/integrations/outbound/integrations-via-api/zoom/",
   "/docs/integrations/automation-integrations/zscaler": "/docs/integrations/outbound/integrations-via-api/zscaler/",
   "/docs/integrations/automation-integrations": "/docs/integrations/integrations-overview/",
-  "/docs/search/get-started-with-search/search-page/search-modes": "/docs/search/get-started-with-search/search-page"
+  "/docs/search/get-started-with-search/search-page/search-modes": "/docs/search/get-started-with-search/search-page",
+  "/docs/search/mobot/agent-knowledge-socaa": "/docs/get-started/dojo-studio"
 }

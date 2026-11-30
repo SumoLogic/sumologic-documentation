@@ -33,6 +33,7 @@ module.exports = {
         'get-started/library',
         'get-started/system-requirements',
         'get-started/ai-machine-learning',
+        'get-started/dojo-studio/index',
         'get-started/keyboard-shortcuts',
         'preview/index',
         'get-started/help',
@@ -1511,6 +1512,7 @@ module.exports = {
       link: {type: 'doc', id: 'search/mobot/index'},
       items: [
           'search/mobot/example-prompts',
+          // 'search/mobot/log-analysis-agent',
           'dashboards/create-panel-with-mobot',
           'alerts/monitors/create-monitor-with-mobot',
           'alerts/monitors/root-cause-agent',

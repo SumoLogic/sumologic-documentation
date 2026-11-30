@@ -64,6 +64,10 @@ See also: [Mobot Example Prompts](/docs/search/mobot/example-prompts).
 
 The [Root Cause Agent](/docs/alerts/monitors/root-cause-agent) investigates observability alerts. It gathers telemetry, follows signals across logs and metrics, and returns a verdict, findings, supporting evidence, and recommended actions. Each finding links to the log search or metrics query that produced it, so you can verify the result yourself. You can continue the investigation in Mobot.
 
+### Log Analysis Agent
+
+[Log Analysis Agent](/docs/search/mobot/log-analysis-agent) analyzes logs and helps teams identify gaps in log monitoring so they can detect recurring issues sooner. It recommends monitors that you can review, customize, and create to improve reliability. Currently in Private Preview. To participate, contact your Sumo Logic account representative.
+
 ### SOC Analyst Agent
 
 <img src={useBaseUrl('img/icons/operations/soc-analyst-agent.png')} alt="SOC Analyst Agent icon" width="45"/>
@@ -76,7 +80,7 @@ The SOC Analyst Agent requires a Cloud SIEM subscription and is opt-in. See [Ava
 
 ### Platform Optimization Agent
 
-[Platform Optimization Agent](/docs/search/mobot/platform-optimization-agent) answers how-to questions and helps you troubleshoot issues, optimize queries, understand data usage, tune dashboards, and get more from the platform, sourced directly from our official documentation.
+[Platform Optimization Agent](/docs/search/mobot/platform-optimization-agent) helps you optimize queries, tune dashboards and find data blind spots to get more from the Sumo platform.
 
 ### DojoAI credits
 
@@ -163,6 +167,12 @@ AI features are on by default. We offer two methods for opting out:
 **Feature Management** (**Administration** > **Feature Management**) is where administrators enable or disable Mobot, Parse Assist, the SOC Analyst Agent, and MCP server access for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
 
 <img src={useBaseUrl('img/search/mobot/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and SOC Analyst Agent toggles" style={{border: '1px solid gray'}} width="800" />
+
+### Does the Log Analysis Agent make recommendations on its own?
+
+Yes. In the background, the Log Analysis Agent finds coverage gaps across the Sumo environment and suggests creating monitors on them to catch issues proactively. You review each recommendation and decide what to do, so nothing changes automatically.
+
+The Recommendations feature is in Private Preview. To participate, contact your Sumo Logic account representative.
 
 ### Can DojoAI access be controlled at a user level?
 
@@ -257,7 +267,7 @@ Recurring reviews are also conducted with every major update, particularly when 
 
 ### How do I use AI in a SOC with Sumo Logic?
 
-Use the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) to get an AI verdict on each Cloud SIEM insight, continue investigations conversationally in [Mobot](/docs/search/mobot/), and connect external AI clients through the [Sumo Logic MCP server](/docs/api/mcp-server/). The agent doesn't take containment actions itself, so analysts stay in control of the response.
+Use the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) to get an AI verdict on each Cloud SIEM insight, continue investigations conversationally in [Mobot](/docs/search/mobot/), and connect external AI clients through the [Sumo Logic MCP server](/docs/api/mcp-server/). The agent also provides [recommended actions](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#recommended-actions) to take.
 
 ## Additional resources
 
