@@ -89,7 +89,7 @@ You can add a custom MCP server of your own. A custom server’s URL must be a p
 Use this for a server that is not in the catalog, such as one your own team runs.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
 1. Click the **+ Add Custom** dropdown and then select **MCP Server**. The **Add Custom MCP Server** form opens.
-1. **Name**. Enter a  name for the server. Each server name must be unique in your organization.
+1. **Name**. Enter a name for the server. Each server name must be unique in your organization.
 1. **MCP Server URL**. Enter the MCP Server URL, for example `https://mcp.example.com/mcp`. The URL must be an HTTPS address that Sumo Logic can reach over the internet. Addresses on private networks are rejected.
 1. **Connection Name**. Enter a name for this connection, for example `Production`. A server can have several connections.
 1. Under **Authentication configuration**, choose an **Authentication method** and complete the fields that appear. See [Authentication methods](#authentication-methods).
