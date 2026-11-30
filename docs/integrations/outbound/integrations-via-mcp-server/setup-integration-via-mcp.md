@@ -104,7 +104,7 @@ Sumo Logic connects to the server to check the details. If it cannot connect, yo
 Choose the authentication methods supported by the vendor and your organization's security requirements.
 
 :::note
-Credentials are stored encrypted and are never shown again. These methods have no automatic renewal, so you must replace a credential before it expires. To change a credential, add a new connection with the new value, make it the default if needed, and delete the old one.
+Credentials are stored encrypted and are never shown again. These methods have no automatic renewal, so you need to replace a credential before it expires. To change a credential, add a new connection with the new value, make it the default if needed, and delete the old one.
 :::
 
 The following table describes each method, when to use it, and how authentication works.
