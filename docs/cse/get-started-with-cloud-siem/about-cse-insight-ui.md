@@ -22,7 +22,7 @@ By default, the **Insights** page presents all insights whose status is not “C
 Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM UI through the end of the data retention period defined in your account agreement.
 :::
 
-### Summary
+### Summary card
 
 :::info
 To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#value-overview). Users without either capability don't see the card.
