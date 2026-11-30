@@ -19,7 +19,7 @@ Before you start, make sure you have:
 - A Slack workspace where you are a Workspace Owner, or a member who is allowed to create apps.
 - Permission in Sumo Logic to add MCP servers and API integrations.
 - The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls).
-- A workspace owner or app manager credibility, if your workspace requires approval for apps.
+- A workspace owner or app manager, if your workspace requires approval for apps.
 
 ## Authentication method
 
