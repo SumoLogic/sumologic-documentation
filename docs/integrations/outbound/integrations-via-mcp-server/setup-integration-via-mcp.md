@@ -2,7 +2,7 @@
 id: setup-integration-via-mcp
 title: Set up an integration via MCP
 sidebar_label: Set up an Integration via MCP
-description: Learn how to set up an integration that connects your own MCP server to Sumo Logic.
+description: Learn how to set up an integration that connects your own MCP server to Sumo Logic, choose an authentication method, and manage its connections.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
