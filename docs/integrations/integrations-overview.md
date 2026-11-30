@@ -18,7 +18,7 @@ To open the Integrations tab in the [new UI](/docs/get-started/sumo-logic-ui/), 
 
 Integrations are split into two groups, based on which side starts the request.
 
-<img src={useBaseUrl('img/integrations/integrations-flowchart.png')} alt="Integrations tab in App Catalog" width="700" />
+<img src={useBaseUrl('img/integrations/integrations-flowchart.png')} alt="Flowchart showing outbound requests from Sumo Logic to third-party tools and inbound requests from third-party tools to Sumo Logic" width="700" />
 
 | Integration | Description |
 |:--|:--|
