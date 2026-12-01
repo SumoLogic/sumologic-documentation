@@ -46,7 +46,7 @@ The AWS DevOps Agent MCP server supports one method.
     |:--|:--|
     | `read` | View investigations, recommendations, chats, and Agent Space resources. Use this unless you need more. |
     | `operate` | Everything in `read`, plus sending messages, creating chats, and managing backlog tasks and recommendations. |
-4. Choose a client type: **human** for interactive tools, or **agent** for autonomous integrations and programmatic agents.
+1. Choose a client type: **human** for interactive tools, or **agent** for autonomous integrations and programmatic agents.
 5. Set an expiration of 1 to 60 days.
 6. (Optional) Set an IP allowlist. If you do, the token can only be used from those addresses, and the outgoing addresses of Sumo Logic need to be included.
 7. Copy the token and store it safely. You cannot see it again.
