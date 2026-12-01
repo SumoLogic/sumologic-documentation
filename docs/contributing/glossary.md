@@ -185,7 +185,7 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Local configuration file management](/docs/send-data/use-json-configure-sources/local-configuration-file-management)**. Local configuration file management allows you to set up and manage sources on an installed collector using one or more JSON files.
 
-**[Log Analysis Agent](/docs/search/mobot)**. One of the specialized agents that powers [Mobot](/docs/search/mobot). The Log Analysis Agent interprets intent, guides investigations, and surfaces relevant data from your logs through natural language. Formerly called the Query Agent.
+**[Log Analysis Agent](/docs/search/mobot/log-analysis-agent)**. The Log Analysis Agent is the DojoAI agent that helps teams identify gaps in log monitoring so they can detect recurring issues sooner. It recommends monitors that you can review, customize, and create to improve reliability.
 
 **[LogCompare](/docs/search/behavior-insights/logcompare)**. LogCompare allows you to compare a section of your log messages from one point in time with the same section at another point in time, and display the changes in patterns.
 
@@ -304,6 +304,8 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 **[Role search filter](/docs/manage/users-roles/roles/construct-search-filter-for-role)**. A search filter for a role defines what log data a user with that role can access. You can define a search filter using keywords, wildcards, and selected Sumo Logic metadata fields and logical operators.
 
 **[Rollup table](/docs/metrics/manage-metric-volume/metric-ingestion-and-storage)**. Metric data are stored in Sumo Logic as raw data points, and aggregated over one minute and one hour resolutions. The one minute and one hour aggregated metrics are referred to as rollup tables. Raw data are retained for 7 days, one-minute rollups for 30 days and one-hour rollups for 13 months.
+
+**[Root Cause Agent](/docs/alerts/monitors/root-cause-agent)**. An agentic AI investigator for observability alerts. Started automatically through Dojo Studio or on demand from an alert's sidebar or details page, it gathers telemetry across logs and metrics, returns a verdict with supporting evidence, and lets you continue the investigation in Mobot.
 
 **[Rule](/docs/cse/rules/about-cse-rules)**. In Cloud SIEM, a set of logic that fires on incoming records and creates signals when its conditions are met. Cloud SIEM includes six rule types: **Match** (fires on a single record match), **Threshold** (fires when a record matches a minimum number of times in a time window), **Chain** (fires on combinations of event types over a time window), **Aggregation** (fires when aggregation conditions are met), **First Seen** (fires when an entity exhibits a behavior for the first time), and **Outlier** (fires when entity behavior deviates from its established baseline).
 
