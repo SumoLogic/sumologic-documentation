@@ -2,7 +2,7 @@
 id: github
 title: GitHub
 sidebar_label: GitHub
-description: Learn how to connect the GitHub MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use GitHub tools with your GitHub account.
+description: Learn how to connect the GitHub MCP server to Sumo Logic so that DojoAI agents can use GitHub tools with your GitHub account.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
