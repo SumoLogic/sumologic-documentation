@@ -32,7 +32,7 @@ The amount of history available depends on how long Atlassian retains your audit
 | From March 30, 2027 | Grows by one day each day |
 | October 1, 2027 | Full 365 days |
 
-Requests for events older than the retained history don't cause errors. The Source collects the events that are still available, and events that Atlassian has already deleted can't be recovered.
+Requests for events older than the retained history do not cause errors. The source collects the events that are still available, and events that Atlassian has already deleted cannot be recovered.
 
 ## Setup
 
