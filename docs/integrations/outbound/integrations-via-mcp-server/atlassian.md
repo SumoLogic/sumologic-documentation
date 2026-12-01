@@ -126,6 +126,7 @@ The connection works only for the site chosen here. To use more than one Atlassi
 1. Under **Authentication configuration**, select **Basic Auth**.
 1. Enter the username or account's email collected from [Atlassian platform](#api-token).
 1. Enter the password or API token collected from [Atlassian platform](#api-token).
+1. Click **Connect**.
 
 #### Limitations
 

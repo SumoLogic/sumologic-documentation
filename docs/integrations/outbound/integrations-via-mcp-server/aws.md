@@ -36,11 +36,11 @@ You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Lo
 
 The one exception is an organization that limits where AWS may send tokens with the `signin:OAuthRedirectUri` IAM condition key. If your policies use it, your AWS administrator needs to also allow the Sumo Logic redirect URL for your deployment there.
 
-{/* TO CONFIRM: that AWS has approved the redirect URL of every Sumo Logic deployment in the table, including Fed and ESC. Earlier testing found AWS rejecting a staging address with invalid_redirect_uri, and AWS does not accept private or non-production addresses. */}
+<!-- TO CONFIRM: that AWS has approved the redirect URL of every Sumo Logic deployment in the table, including Fed and ESC. Earlier testing found AWS rejecting a staging address with invalid_redirect_uri, and AWS does not accept private or non-production addresses. -->
 
 ## Connection setup in Sumo Logic
 
-### Option 1: OAuth 2.0 (Authorization code) - Auto-register (Dynamic Client Registration)
+### OAuth 2.0 (Authorization code) - Auto-register (Dynamic Client Registration)
 
 Follow the steps below to add the server and connect:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
@@ -54,25 +54,6 @@ Follow the steps below to add the server and connect:
 1. Review the consent page that shows the app requesting access, and then authorize.
 
 You return to Sumo Logic and the server shows as connected. For a custom server, use **Discover** to find the endpoints from the server address. Registration then runs when you save.
-
-{/* Screenshot placeholders: the Sumo Logic form with auto-register selected; the AWS Sign-in consent page. */}
-
-### Option 2: OAuth 2.0 (Authorization code) - Use your own credentials
-
-1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
-1. Click the **AWS** card.
-1. Click **Connect** to open the **Connect AWS MCP** configuration panel.
-1. Enter the connection name.
-1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
-1. Under **Authorization**, select **Use your own credentials**.
-1. Add the Client ID and Client Secret collected from the [AWS platform](#client-id-and-secret).
-1. (Optional) **Public Client**. When enabled, Sumo Logic does not require a client secret, and PKCE is mandatory (for example, AWS MCP).
-1. Add the scopes, separated by spaces, including `offline_access`.
-1. (Optional) **Extra Configuration**. Enter the JSON.
-1. Click **Connect**.
-1. On the AWS approval screen, check the site under **Install app on**, and then select **Accept**.
-
-The connection works only for the site chosen here. To use more than one AWS site, connect again and choose the other site.
 
 ## Troubleshoot
 

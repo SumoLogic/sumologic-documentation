@@ -1,17 +1,17 @@
 ---
 title: Outbound Integrations
 sidebar_label: Outbound Integrations
-description: Learn how outbound integrations let Sumo Logic and DojoAI agents send requests to third-party systems through APIs and Model Context Protocol (MCP) servers.
+description: Learn how outbound integrations let Sumo Logic and DojoAI agents send requests to third-party systems through APIs and MCP servers.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Outbound integrations connect Sumo Logic and DojoAI agents to third-party systems through APIs and Model Context Protocol (MCP) servers. You can use them in playbook automation workflows and with DojoAI agents. For an overview of outbound and inbound integrations, see [Integrations](/docs/integrations/integrations-overview/).
+Outbound integrations connect Sumo Logic and DojoAI agents to third-party systems through APIs and MCP servers. You can use them in playbook automation workflows and with DojoAI agents. For an overview of outbound and inbound integrations, see [Integrations](/docs/integrations/integrations-overview/).
 
 Outbound integrations are delivered in two ways:
 
 - [Integrations via API](/docs/integrations/outbound/integrations-via-api/). Connect a service through its API. Each integration offers a fixed set of actions for use in playbooks.
-- [Integrations via MCP](/docs/integrations/outbound/integrations-via-mcp-server/). Connect a tool through a Model Context Protocol (MCP) server. The server's tools become available automatically.
+- [Integrations via MCP](/docs/integrations/outbound/integrations-via-mcp-server/). Connect a tool through an MCP server. The server's tools become available automatically.
 
 By default, the **Outbound Integrations** tab lists every integration, both those provided in the catalog and the custom integrations you added.
 
@@ -55,20 +55,6 @@ Follow the steps below to view the Tools details:
 1. Select an MCP integration card.
 1. Navigate to the **Connections** tab and select any row that displays one or more values in the **Tools** column.
 <img src={useBaseUrl('img/integrations/mcp-integrations-tools.png')} alt="MCP integrations tools" width="700" />
-
-<!--
-Some cards show the **Configure in Dojo AI** label which opens DojoAI, where you configure how agents use this integration. TO CONFIRM: exact behavior and which cards show it. */}
-
-## Filters
-
-{/* The three filter groups work independently. Within a group, selecting more than one value shows integrations that match any of them. {/* TO CONFIRM: any-of within a group, all-of across groups. */}
-
-| Filter group | Value |
-|:--|:--|
-| Type | - **API Integration**. Displays integrations built and maintained by Sumo Logic for a specific vendor API.<br/>- **MCP Server**. Displays integrations that connect to a server published by the vendor using MCP. |
-| Status | - **Connected**. Integrations that have a working connection configured in your organization.<br/>- **Not connected**. Integrations in the catalog that you have not yet connected. |
-| Certification Type | - **Certified**. Integrations provided and maintained by Sumo Logic. Their code is read-only, and they can run in the cloud.<br/>- **Non-certified/Custom**. Integrations you added with **+ Add Custom**. Custom integrations are always non-certified. |
--->
 
 ## Add a custom integration
 

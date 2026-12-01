@@ -28,7 +28,7 @@ Integrations are split into two groups, based on which side starts the request.
 Outbound integrations are delivered in two ways:
 
 - [Integrations via API](/docs/integrations/outbound/integrations-via-api/). Connect a service through its API. Each integration offers a fixed set of actions for use in playbooks.
-- [Integrations via MCP](/docs/integrations/outbound/integrations-via-mcp-server/). Connect a tool through a Model Context Protocol (MCP) server. The server's tools become available automatically.
+- [Integrations via MCP](/docs/integrations/outbound/integrations-via-mcp-server/). Connect a tool through an MCP server. The server's tools become available automatically.
 
 Some tools appear in both groups. For example, Slack (API) under Outbound lets playbooks post messages and search Slack. The Sumo Logic Slack Extension under Inbound lets you talk to Mobot in Slack.
 

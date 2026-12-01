@@ -7,7 +7,7 @@ description: Learn how to set up an integration that connects your own MCP serve
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-MCP servers are published by the vendor and offer their tools using the Model Context Protocol (MCP). You connect Sumo Logic to the server, and the tools it offers become available automatically, with no new connector to wait for. Integrations via MCP server can be used across playbook automation workflows and DojoAI agents.
+MCP servers are published by the vendor and offer their tools using MCP. You connect Sumo Logic to the server, and the tools it offers become available automatically, with no new connector to wait for. Integrations via MCP server can be used across playbook automation workflows and DojoAI agents.
 
 ## Prerequisites
 
@@ -192,20 +192,6 @@ Register the URL for your deployment at the vendor before you click **Connect**.
 | Korea (KR) | `https://service.kr.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | Fed | `https://service.fed.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | ESC | `https://service.esc.sumologic.com/csoar/ui/mcp-oauth-callback` |
-
-<!--
-## Reconnect your account
-
-Tools may ask you to connect when:
-- Your access token expired and the vendor did not issue a refresh token (some vendors need a scope such as offline_access).
-- You revoked the app at the vendor.
-- The connection or the OAuth app changed after you connected.
-
-Follow the steps below if you are asked to connect again, 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
-1. Click the required integration card.
-1. Under **Connections** tab, click the verticle ellipses and select **Connect**.<br/><img src={useBaseUrl('img/integrations/reconnect-a-server.png')} alt="Reconnect a server" style={{border: '1px solid gray'}} width="700" />
--->
 
 ## Troubleshooting
 

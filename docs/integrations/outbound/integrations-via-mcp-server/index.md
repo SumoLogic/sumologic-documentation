@@ -2,13 +2,13 @@
 title: Integrations via MCP
 sidebar_label: Integrations via MCP
 sidebar_position: 2
-description: Learn about the Sumo Logic integrations delivered through Model Context Protocol (MCP) servers, and how to connect your own MCP server for DojoAI agents.
+description: Learn about the Sumo Logic integrations delivered through MCP servers, and how to connect your own MCP server for DojoAI agents.
 ---
 
 import DocCardList from '@theme/DocCardList';
 import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 
-MCP integrations connect Sumo Logic to other tools through Model Context Protocol (MCP) servers. The tools a server offers become available automatically. You can use them across playbook automation workflows and with DojoAI agents.
+MCP integrations connect Sumo Logic to other tools through MCP servers. The tools a server offers become available automatically. You can use them across playbook automation workflows and with DojoAI agents.
 
 You can add a server from the catalog, where Sumo Logic has pre-filled the URL and sign-in methods. To connect your own MCP server, add a custom MCP Server integration from the Integrations tab in App Catalog. To learn more, see [Set up an integration via MCP server](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
 
