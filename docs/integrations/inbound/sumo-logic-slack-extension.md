@@ -22,7 +22,7 @@ To open it, go to **App Catalog > Integrations > Inbound Integrations > Sumo Log
 | **More options** (⋮) | Opens actions for that workspace. For example, [Disconnect](#disconnect-your-account). |
 
 :::note
-Workspaces that are waiting for approval from your Slack Workspace Admin don't appear in the list. After the admin approves, come back and choose **Connect Workspace**.
+Workspaces that are waiting for approval from your Slack Workspace Admin do not appear in the list. After the admin approves, come back and choose **Connect Workspace**.
 :::
 
 ### Connect a workspace
