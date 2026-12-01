@@ -2,7 +2,7 @@
 id: slack
 title: Slack
 sidebar_label: Slack
-description: Learn how to connect the Slack MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use Slack tools using your Slack account.
+description: Learn how to connect the Slack MCP server to Sumo Logic so that DojoAI agents can use Slack tools using your Slack account.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
