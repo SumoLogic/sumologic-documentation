@@ -16,13 +16,33 @@ keywords:
   - sre
 ---
 
+import Iframe from 'react-iframe';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<img src={useBaseUrl('img/icons/operations/root-cause-agent.png')} alt="Root Cause Agent icon" width="40"/>
 
 The Root Cause Agent is one of the specialized agents in [Sumo Logic DojoAI](/docs/get-started/ai-machine-learning/#dojoai). It investigates [observability alerts](/docs/alerts) for DevOps and SRE teams. The agent gathers telemetry from your logs and metrics, follows the signal to a likely cause, and posts its findings, with supporting evidence, to the **AI Investigation** tab of the alert.
 
 You can start an investigation from an alert, or you can have Dojo Studio start one automatically when an alert is created. After an investigation, you can continue the conversation in [Mobot](/docs/search/mobot/) with the full context already loaded.
 
 A monitor tells you that something happened. The Root Cause Agent takes that alert as a starting point and helps you understand why it happened. It complements your monitors and does not replace them.
+
+:::training Micro Lesson
+Get to know the Root Cause Agent through our video, "Root Cause Agent".
+
+<Iframe url="https://fast.wistia.net/embed/iframe/d0vp1zy15q?web_component=true&seo=true&videoFoam=false"
+  width="854px"
+  height="480px"
+  title="Micro Lesson: Root Cause Agent Video"
+  id="wistiaVideo"
+  className="video-container"
+  display="initial"
+  position="relative"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+/>
+
+:::
 
 ## Run a root cause analysis
 
