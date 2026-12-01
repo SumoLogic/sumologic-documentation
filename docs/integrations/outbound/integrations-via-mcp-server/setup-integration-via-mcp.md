@@ -181,19 +181,19 @@ Use API key authentication when the vendor requires a key in a custom request he
 
 Register the URL for your deployment at the vendor before you click **Connect**.
 
-| Deployment | Redirect URL |
-|:--|:--|
-| US1 | `https://service.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| US2 | `https://service.us2.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Dublin (EU) | `https://service.eu.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Frankfurt (DE) | `https://service.de.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Montreal (CA) | `https://service.ca.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Sydney (AU) | `https://service.au.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Tokyo (JP) | `https://service.jp.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Zurich (CH) | `https://service.ch.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Korea (KR) | `https://service.kr.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| Fed | `https://service.fed.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| ESC | `https://service.esc.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| Region code | Region name | Redirect URL |
+|:--|:--|:--|
+| AU | Asia Pacific (Sydney) | `https://service.au.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| CA | Canada (Central) | `https://service.ca.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| CH | Switzerland (Zurich) | `https://service.ch.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| DE | EU (Frankfurt) | `https://service.de.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| ESC | AWS European Sovereign Cloud | `https://service.esc.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| EU | EU (Ireland) | `https://service.eu.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| FED | US East (N. Virginia) | `https://service.fed.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| JP | Asia Pacific (Tokyo) | `https://service.jp.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| KR | Asia Pacific (Seoul) | `https://service.kr.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| US1 | US East (N. Virginia) | `https://service.sumologic.com/csoar/ui/mcp-oauth-callback` |
+| US2 | US West (Oregon) | `https://service.us2.sumologic.com/csoar/ui/mcp-oauth-callback` |
 
 ## Troubleshooting
 
