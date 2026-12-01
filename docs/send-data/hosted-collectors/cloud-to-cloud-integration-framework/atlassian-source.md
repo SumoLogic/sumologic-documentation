@@ -26,7 +26,7 @@ The source collects new events. If the source is paused or fails, it resumes fro
 
 The amount of history available depends on how long Atlassian retains your audit log. Atlassian Guard Standard and Premium retain audit log events for 365 days, but only for events generated on or after October 1, 2026. Events generated before that date remain subject to the previous 180-day retention period and expire daily. See [Accessing audit log activities](https://support.atlassian.com/security-and-access-policies/docs/accessing-audit-log-activities) in the Atlassian documentation.
 
-| Date | Available history |
+| Time period | Available history |
 | :--- | :--- |
 | Through March 29, 2027 | About 180 days |
 | From March 30, 2027 | Grows by one day each day |
