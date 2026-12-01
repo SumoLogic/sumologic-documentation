@@ -52,7 +52,7 @@ The **Tools** label indicates the number of tools an MCP server provides per con
 
 Follow the steps below to view the Tools details:
 1. Navigate to the **Integrations** tab in App Catalog and select **Outbound Integrations**.
-1. Select a MCP integration card.
+1. Select an MCP integration card.
 1. Navigate to the **Connections** tab and select any row that displays one or more values in the **Tools** column.
 <img src={useBaseUrl('img/integrations/mcp-integrations-tools.png')} alt="MCP integrations tools" width="700" />
 
