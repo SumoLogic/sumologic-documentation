@@ -9,6 +9,20 @@ keywords:
   - data volume
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<head>
+  <meta name="robots" content="noindex" />
+</head>
+
+<img src={useBaseUrl('img/icons/operations/platform-optimization-agent.png')} alt="Platform Optimization Agent icon" width="40"/>
+
+<p><a href={useBaseUrl('docs/preview')}><span className="preview-extended">Extended Preview</span></a></p>
+
+:::info
+This feature is in Extended Preview. For more information, contact your Sumo Logic account representative.
+:::
+
 The Platform Optimization Agent is the [DojoAI](/docs/get-started/ai-machine-learning/#dojoai) agent that helps you get more from Sumo Logic. It monitors your environment and surfaces optimization recommendations.
 
 The agent has the following skills:

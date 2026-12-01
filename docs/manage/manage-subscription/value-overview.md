@@ -1,6 +1,7 @@
 ---
 id: value-overview
 title: Value Overview
+sidebar_label: Value Overview ✨
 description: See the estimated time Mobot, the SOC Analyst Agent, and the Root Cause Agent save your team, and adjust the assumptions behind each estimate.
 keywords:
   - value overview
