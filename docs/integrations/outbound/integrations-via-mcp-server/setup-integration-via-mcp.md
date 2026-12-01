@@ -187,9 +187,7 @@ Register the URL for your deployment at the vendor before you click **Connect**.
 | CA | Canada (Central) | `https://service.ca.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | CH | Switzerland (Zurich) | `https://service.ch.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | DE | EU (Frankfurt) | `https://service.de.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| ESC | AWS European Sovereign Cloud | `https://service.esc.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | EU | EU (Ireland) | `https://service.eu.sumologic.com/csoar/ui/mcp-oauth-callback` |
-| FED | US East (N. Virginia) | `https://service.fed.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | JP | Asia Pacific (Tokyo) | `https://service.jp.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | KR | Asia Pacific (Seoul) | `https://service.kr.sumologic.com/csoar/ui/mcp-oauth-callback` |
 | US1 | US East (N. Virginia) | `https://service.sumologic.com/csoar/ui/mcp-oauth-callback` |
