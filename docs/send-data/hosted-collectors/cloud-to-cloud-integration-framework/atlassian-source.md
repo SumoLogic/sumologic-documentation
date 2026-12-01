@@ -22,7 +22,7 @@ The Atlassian Organizations API provides resources for managing an Atlassian org
 
 ## Data retention and lookback
 
-The Source collects new events going forward. If the Source is paused or fails, it resumes from where it stopped and collects events up to **365 days** back.
+The source collects new events. If the source is paused or fails, it resumes from where it stopped and collects events up to **365 days** back.
 
 The amount of history available depends on how long Atlassian retains your audit log. Atlassian Guard Standard and Premium retain audit log events for 365 days, but only for events generated on or after October 1, 2026. Events generated before that date remain subject to the previous 180-day retention period and expire daily. See [Accessing audit log activities](https://support.atlassian.com/security-and-access-policies/docs/accessing-audit-log-activities) in the Atlassian documentation.
 
