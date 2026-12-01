@@ -2,7 +2,7 @@
 id: aws
 title: AWS
 sidebar_label: AWS
-description: Learn how to connect the AWS MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use AWS tools with your own AWS permissions.
+description: Learn how to connect the AWS MCP server to Sumo Logic so that DojoAI agents can use AWS tools with your own AWS permissions.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
