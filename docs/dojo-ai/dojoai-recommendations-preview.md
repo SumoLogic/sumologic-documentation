@@ -1,5 +1,5 @@
 ---
-id: recommendations
+id: dojoai-recommendations-preview
 title: DojoAI Recommendations
 description: DojoAI Recommendations proactively flags platform issues, such as slow queries, bloated dashboards, and missing data sources, with fixes you can preview first.
 keywords:

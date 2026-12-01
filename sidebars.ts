@@ -3432,7 +3432,7 @@ integrations: [
           ],
         },
         'dojo-ai/dojo-studio',
-     // 'dojo-ai/recommendations',
+     // 'dojo-ai/dojoai-recommendations-preview',
         {
           type: 'category',
           label: 'Mobot ✨',
