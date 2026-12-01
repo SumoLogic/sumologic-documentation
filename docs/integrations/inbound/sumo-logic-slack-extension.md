@@ -19,7 +19,7 @@ To open it, go to **App Catalog > Integrations > Inbound Integrations > Sumo Log
 | **Connect Workspace** | Starts the flow to connect a Slack workspace to Sumo Logic. |
 | **Workspace** | The name of the connected Slack workspace. |
 | **Status** | The connection state, for example **Connected**. |
-| **More options** (⋮) | Opens actions for that workspace. For examaple, [Disconnect](#disconnect-your-account). |
+| **More options** (⋮) | Opens actions for that workspace. For example, [Disconnect](#disconnect-your-account). |
 
 :::note
 Workspaces that are waiting for approval from your Slack Workspace Admin don't appear in the list. After the admin approves, come back and choose **Connect Workspace**.
