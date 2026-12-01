@@ -53,7 +53,7 @@ Create the OAuth app under a GitHub organization rather than a personal account.
 You must be an owner of the GitHub organization to create the app.
 1. Open your GitHub organization and navigate to **Settings > Developer settings > OAuth Apps**.
 1. Click **New OAuth App**.
-2. Enter the following details:
+1. Enter the following details:
     | GitHub field | What to enter |
     |:--|:--|
     | Application name | A recognizable name, such as your company name. This name appears on the consent screen. |
