@@ -17,7 +17,7 @@ This page covers how to connect the Slack MCP server to Sumo Logic. For the gene
 
 Before you start, make sure you have:
 - A Slack workspace where you are a Workspace Owner, or a member who is allowed to create apps.
-- Permission in Sumo Logic to add MCP servers and API integrations.
+- The **Manage Integrations** permission, to add a server or connection.
 - The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls).
 - A workspace owner or app manager, if your workspace requires approval for apps.
 
@@ -100,6 +100,3 @@ Each user then clicks **Connect** and approves access in Slack.
 | Slack says the redirect URL is not valid. | The URL on the app needs to match the URL for your deployment exactly. |
 | A tool says it is missing permission. | The scope is not on the app. Add the user token scope, reinstall the app, and connect again. |
 | Requests are rejected after setup. | If the app has an IP allowlist, the Sumo Logic addresses need to be on it. |
-| Message history is slow or limited. | Slack limits history calls for apps that are not in the Marketplace. |
-
-{/* TO CONFIRM: the current Slack history call limits. */}

@@ -18,7 +18,7 @@ This page covers how to connect the AWS DevOps Agent MCP server to Sumo Logic. T
 Before you start, make sure you have:
 - An AWS account with access to the AWS DevOps Agent console and an Agent Space.
 - AWS permissions to manage access tokens: `aidevops:CreateAccessToken`, `aidevops:RevokeAccessToken`, and `aidevops:RotateAccessToken`.
-- Permission in Sumo Logic to add MCP servers and API integrations.
+- The **Manage Integrations** permission, to add a server or connection.
 - The region of your Agent Space, for example `us-east-1`.
 
 ## Authentication method
@@ -47,9 +47,9 @@ The AWS DevOps Agent MCP server supports one method.
     | `read` | View investigations, recommendations, chats, and Agent Space resources. Use this unless you need more. |
     | `operate` | Everything in `read`, plus sending messages, creating chats, and managing backlog tasks and recommendations. |
 1. Choose a client type: **human** for interactive tools, or **agent** for autonomous integrations and programmatic agents.
-5. Set an expiration of 1 to 60 days.
-6. (Optional) Set an IP allowlist. If you do, the token can only be used from those addresses, and the outgoing addresses of Sumo Logic need to be included.
-7. Copy the token and store it safely. You cannot see it again.
+1. Set an expiration of 1 to 60 days.
+1. (Optional) Set an IP allowlist. If you do, the token can only be used from those addresses, and the outgoing addresses of Sumo Logic need to be included.
+1. Copy the token and store it safely. You cannot see it again.
 
 {/* TO CONFIRM: which client type Sumo Logic should use, and the Sumo Logic outgoing addresses for the IP allowlist. */}
 

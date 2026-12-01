@@ -17,7 +17,7 @@ GitHub's hosted MCP server accepts an OAuth App or a personal access token. A Gi
 
 Before you start, make sure you have:
 - A GitHub account with access to the repositories you want to use.
-- Permission in Sumo Logic to add MCP servers and API integrations.
+- The **Manage Integrations** permission, to add a server or connection.
 - The redirect URL for your Sumo Logic deployment, from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls), if you use your own OAuth App.
 - A GitHub organization owner, to approve the OAuth App for the organization and to register your own OAuth App.
 
@@ -35,7 +35,7 @@ Use the Sumo Logic managed app unless your security policy requires your own app
 
 ### Approve the app for your organization
 
-GitHub organizations can restrict OAuth app access to their data. GitHub enables this restriction by default for new organizations. Until an organization owner approves the app, you can authorize it for your personal account, but you cannot use it to access the organization's repositories. This restriction applies to both the Sumo Logic-managed app and your own OAuth app.
+GitHub organizations can restrict OAuth app access to their data. GitHub enables this restriction by default for new organizations. Until an organization owner approves the app, you can authorize it for your personal account, but you cannot use it to access the organization's **private** repositories. This restriction applies to both the Sumo Logic-managed app and your own OAuth app.
 
 To request:
 1. Open the approval screen and ask your organization owner to approve the app.

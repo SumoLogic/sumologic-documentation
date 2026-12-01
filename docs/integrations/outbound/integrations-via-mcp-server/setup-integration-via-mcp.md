@@ -79,10 +79,14 @@ Click any connection row to open its panel for a detailed view and a list of too
     1. Click **Save**.
     The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="MCP people with access" style={{border: '1px solid gray'}} width="700" />
         :::note
-        A connection with no access granted can be used only by users with **Manage Integrations** and **View Integrations** capabilities. You need that capability to change access. You can set up access before you enable a server.
+        A connection with no access granted can be used only by users with the **Manage Integrations** permission. You need that permission to change access. You can set up access before you enable a server.
         :::
-- **Delete**. Deletes the MCP. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="400" />
-- **Disconnect**. Disconnect revokes your authorization to the MCP server and removes your access to its tools. This option is available only for integrations using OAuth 2.0 (Authorization Code) - Per User authentication. Other users and their connections remain unaffected. You can reconnect later, but you must reconfigure the permissions for your connection.<br/><img src={useBaseUrl('img/integrations/disconnect-mcp.png')} alt="Disconnect MCP" style={{border: '1px solid gray'}} width="800" />
+- **Make default**. Makes this connection the default and replaces the current default. The first connection you add is the default.
+- **Delete**. Deletes the connection. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="400" />
+    - Deleting a connection removes the stored authorizations of its users. For per-user OAuth, the authorization of every user is revoked.
+    - If the connection was the default, the oldest remaining connection becomes the default.
+    - You can delete the last connection. Doing so also deletes the server.
+- **Disconnect**. Revokes your token and removes only your own authorization to the MCP server, so you lose access to its tools. This option is available only for integrations using OAuth 2.0 (Authorization Code) - Per User authentication. Other users and their connections remain unaffected. You can reconnect by authenticating at the vendor again.<br/><img src={useBaseUrl('img/integrations/disconnect-mcp.png')} alt="Disconnect MCP" style={{border: '1px solid gray'}} width="800" />
 
 ## Add a custom MCP server
 
@@ -150,13 +154,12 @@ Enter the OAuth endpoints yourself. Use this method if discovery fails or finds 
     1. **Client Secret**. The app's client secret key. It is stored encrypted and not shown again. For a public client, see Public Client.
     1. **Public Client** (Authorization code only). Select the Public Client checkbox if the vendor says the app is a public client. In this case, you do not need the client secret key.
     1. **Scopes**. The OAuth scopes to request, separated by spaces. Some vendors need a scope such as `offline_access` to issue a refresh token.
-    1. **Extra Configuration** (Authorization code only). Vendor-specific settings as JSON, for example `{"team": "T01234"}` for Slack or `{"prompt": "consent"}` for Atlassian. Leave empty if the vendor does not need any.
 
 #### Connect your account (per-user OAuth)
 
 A **Grant Type** is the OAuth 2.0 (Authorization code) flow your app uses to get an access token from the service. It decides who the token represents, either the app itself or each individual user.
 
-With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 2.0](#oauth-20) method, saving the server is not enough. The server shows as **Pending** until the first person connects, and each person must connect their own account before using its tools.
+With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 2.0](#oauth-20) method, saving the server is not enough. Each person must connect their own account before they can use its tools.
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Open the server and click **Connect**.
@@ -179,7 +182,10 @@ Use API key authentication when the vendor requires a key in a custom request he
 
 ## Redirect (callback) URLs
 
-Register the URL for your deployment at the vendor before you click **Connect**.
+Register the URL for your deployment at the vendor before you click **Connect** only when you use **Use your own credentials**. The other cases differ:
+
+- **Auto-register (Atlassian, AWS)**. There is nothing to register. Atlassian needs an admin to allow the Sumo Logic domain once, and AWS has already approved the Sumo Logic URLs.
+- **Sumo Logic managed app (GitHub)**. There is nothing to register, but an organization owner may need to approve the app.
 
 | Region code | Region name | Redirect URL |
 |:--|:--|:--|

@@ -17,7 +17,7 @@ This page covers how to connect the AWS MCP server to Sumo Logic. For the genera
 
 Before you start, make sure you have:
 - An AWS account with an IAM identity that can sign in to the AWS MCP server.
-- Permission in Sumo Logic to add MCP servers and API integrations.
+- The **Manage Integrations** permission, to add a server or connection.
 - An AWS administrator, to give each person who connects the sign-in permissions described below.
 
 ## Authentication method
@@ -30,9 +30,21 @@ The AWS MCP server supports the following methods.
 
 ## Vendor configuration
 
+### Give users permission to sign in
+
+Each person who connects needs permission to sign in to the AWS MCP server. Their IAM identity needs the `signin:AuthorizeOAuth2Access` and `signin:CreateOAuth2Token` permissions.
+
+The simplest way is to attach the AWS managed policy `AWSMCPSignInOAuthAccessPolicy`, for example:
+
+```sh
+aws iam attach-role-policy --role-name MyRole --policy-arn arn:aws:iam::aws:policy/AWSMCPSignInOAuthAccessPolicy
+```
+
+Authorizing the app does not add permissions beyond what the person already has for each AWS service.
+
 ### Redirect URL
 
-You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Logic sends it to AWS when it registers, using the redirect URL for your deployment from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). AWS has already approved the Sumo Logic redirect URLs, and AWS keeps that list centrally, so there is no per-account setting to change.
+You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Logic sends it to AWS when it registers, using the redirect URL for your deployment from the [redirect URL table](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). AWS has already approved the Sumo Logic redirect URLs, and AWS keeps that list centrally, so there is no per-account setting to change.
 
 The one exception is an organization that limits where AWS may send tokens with the `signin:OAuthRedirectUri` IAM condition key. If your policies use it, your AWS administrator needs to also allow the Sumo Logic redirect URL for your deployment there.
 
