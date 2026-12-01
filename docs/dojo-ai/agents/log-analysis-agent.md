@@ -43,7 +43,7 @@ The agent has the following skills:
 
 ### Work with a recommendation
 
-Recommendations appear on the **Recommendations** page, where you review them. To open it, go to **Dojo AI** > **Recommendations** in the left navigation. The agent refreshes recommendations daily. For more about filtering, rejecting, and applying recommendations, see [DojoAI Recommendations](/docs/dojo-ai/recommendations).
+Recommendations appear on the **Recommendations** page, where you review them. To open it, go to **Dojo AI** > **Recommendations** in the left navigation. The agent refreshes recommendations daily. For more about filtering, rejecting, and applying recommendations, see [DojoAI Recommendations](/docs/dojo-ai/dojoai-recommendations-preview).
 
 <img src={useBaseUrl('img/dojo-ai/mobot/log-analysis-agent-recommendations.png')} alt="Recommendations page listing monitor recommendations with Category, Impact, Status, and Generated columns" style={{border: '1px solid gray'}} width="800" />
 
@@ -74,5 +74,5 @@ You can click the thumbs up or thumbs down icon under **Was this Recommendation 
 
 ## Additional resources
 
-* [DojoAI Recommendations](/docs/dojo-ai/recommendations). Learn how the Log Analysis Agent proactively recommends ways to improve your Sumo Logic environment.
+* [DojoAI Recommendations](/docs/dojo-ai/dojoai-recommendations-preview). Learn how the Log Analysis Agent proactively recommends ways to improve your Sumo Logic environment.
 * [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How the Log Analysis Agent fits alongside DojoAI's other agents.

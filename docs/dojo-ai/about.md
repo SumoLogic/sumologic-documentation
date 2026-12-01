@@ -95,7 +95,7 @@ The [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) investigates obser
 
 ## DojoAI Recommendations
 
-[DojoAI Recommendations](/docs/dojo-ai/recommendations) proactively monitors your environment and flags issues such as slow queries, bloated dashboards, and missing data sources. Each recommendation appears on the **Recommendations** page with a plain-language explanation and a fix you can preview before applying. Extended Preview. To participate, contact your Sumo Logic account representative.
+[DojoAI Recommendations](/docs/dojo-ai/dojoai-recommendations-preview) proactively monitors your environment and flags issues such as slow queries, bloated dashboards, and missing data sources. Each recommendation appears on the **Recommendations** page with a plain-language explanation and a fix you can preview before applying. Extended Preview. To participate, contact your Sumo Logic account representative.
 */}
 
 ## Mobot
