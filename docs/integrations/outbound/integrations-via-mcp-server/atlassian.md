@@ -109,7 +109,7 @@ You do not enter a redirect URL in an Atlassian app for this method. Sumo Logic 
 1. Under **Authentication configuration**, select **OAuth 2.0 (Authorization code)**.
 1. Under **Authorization**, select **Use your own credentials**.
 1. Add the Client ID and Client Secret collected from the [Atlassian platform](#client-id-and-secret).
-1. (Optional) **Public Client**. When enabled, Sumo Logic does not require a client secret, and PKCE is mandatory (for example, AWS MCP).
+1. (Optional) **Public Client**. When enabled, Sumo Logic does not require a client secret, and PKCE is mandatory.
 1. Add the scopes, separated by spaces, including `offline_access`.
 1. (Optional) **Extra Configuration**. Enter `api.atlassian.com` as the audience.
 1. Click **Connect**.
