@@ -33,7 +33,7 @@ Slack signs each person in with their own account, using OAuth 2.0 (Authorizatio
 
 ### Create the Slack app
 
-1. Singn in to the [Slack API apps page](https://api.slack.com/apps) as a workspace owner (or a member allowed to create apps) of the workspace you want to connect, and click **Create New App**.
+1. Sign in to the [Slack API apps page](https://api.slack.com/apps) as a workspace owner (or a member allowed to create apps) of the workspace you want to connect, and click **Create New App**.
 1. Choose **From scratch** (or **From a manifest** if your team provides one). Enter an app name and pick the workspace.
 1. Open **Agents** (or the MCP settings of the app) and turn on the **Slack Model Context Protocol (MCP) Server** toggle.
 1. Open **OAuth & Permissions** and configure the following:
