@@ -6,7 +6,7 @@ description: Learn how outbound integrations let Sumo Logic and DojoAI agents se
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Outbound integrations connect Sumo Logic and DojoAI agents to third-party systems through APIs and MCP servers. You can use them in playbook automation workflows and with DojoAI agents. For an overview of outbound and inbound integrations, see [Integrations](/docs/integrations/integrations-overview/).
+Outbound integrations connect Sumo Logic and DojoAI agents to third-party systems through APIs and MCP servers. You can use them in playbook automation workflows and with DojoAI agents. For an overview of inbound and outbound integrations, see [Integrations](/docs/integrations/integrations-overview/).
 
 Outbound integrations are delivered in two ways:
 
@@ -29,7 +29,7 @@ Each card shows one integration. Select a card to open the integration. From the
 
 | | Integrations via API | Integrations via MCP |
 |:--|:--|:--|
-| | <img src={useBaseUrl('img/integrations/outbound-integrations-card-anatomy.png')} alt="Outbound integrations card anatomy" width="600" /> | <img src={useBaseUrl('img/integrations/outbound-mcp-integration-card-anatomy.png')} alt="MCP integration card" width="700" /> |
+| | <img src={useBaseUrl('img/integrations/outbound-integrations-card-anatomy.png')} alt="Outbound integrations card anatomy" width="800" /> | <img src={useBaseUrl('img/integrations/outbound-mcp-integration-card-anatomy.png')} alt="MCP integration card" width="900" /> |
 | Logo and name | The vendor logo and name. | The vendor logo and name. |
 | Description | A summary of what the integrations via API does. | A summary of what the integrations via MCP does. |
 | Integration type | - The **API** label on the integration card indicates integrations built and maintained by Sumo Logic for a specific vendor API. Each one offers a fixed set of actions for use in playbooks.<br/>- Custom integrations are denoted by a settings icon.<br/><img src={useBaseUrl('img/integrations/custom-api-integration.png')} alt="custom API integration" width="500" /> | - The **MCP** label on the integration card indicates integrations that connect to a server published by the vendor using MCP. The server's tools become available automatically.<br/>- Custom integrations are denoted by a settings icon.<br/><img src={useBaseUrl('img/integrations/custom-mcp-integration.png')} alt="custom MCP integration" width="600" /> |

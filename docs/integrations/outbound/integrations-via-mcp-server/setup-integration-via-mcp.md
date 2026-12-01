@@ -64,6 +64,7 @@ Follow the steps below to connect a server that is not connected:
 - **Status**. The status of the connection. For example, `Connected` or `Not Connected`.
 - **Tools**. The number of tools the connection provides.
 - **Delete MCP**. Deletes the MCP.
+- **Disconnect**. Disconnects your account from the MCP. This option is available only for integrations using OAuth 2.0 (Authorization Code) - Per User authentication.<br/><img src={useBaseUrl('img/integrations/disconnect-mcp-from-table.png')} alt="MCP users and roles" style={{border: '1px solid gray'}} width="700" />
 
 Click any connection row to open its panel for a detailed view and a name list of the tools. Tools that only read data show a Read-only label.
 
@@ -73,14 +74,15 @@ Click any connection row to open its panel for a detailed view and a name list o
 
 - **Manage access**. Users with **Manage Integrations** permission can by default access this connection. You can choose which roles and users may run tools through each connection.
     1. Click **Manage access**. The Manage Access dialog opens.
-    1. Click **Users and Roles**. The list shows roles. To find a person, type part of their name. Matching users appear under User.<br/><img src={useBaseUrl('img/integrations/mcp-users-and-roles.png')} alt="MCP users and roles" style={{border: '1px solid gray'}} width="800" />
+    1. Click **Users and Roles**. The list shows roles. To find a person, type part of their name. Matching users appear under User.<br/><img src={useBaseUrl('img/integrations/mcp-users-and-roles.png')} alt="MCP users and roles" style={{border: '1px solid gray'}} width="700" />
     1. Select each role or user to add it.
     1. Click **Save**.
-    The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="MCP people with access" style={{border: '1px solid gray'}} width="800" />
+    The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="MCP people with access" style={{border: '1px solid gray'}} width="700" />
         :::note
         A connection with no access granted can be used only by users with **Manage Integrations** and **View Integrations** capability. You need that capability to change access. You can set up access before you enable a server.
         :::
-- **Delete**. Deletes the MCP. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="500" />
+- **Delete**. Deletes the MCP. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="400" />
+- **Disconnect**. Disconnect revokes your authorization to the MCP server and removes your access to its tools. This option is available only for integrations using OAuth 2.0 (Authorization Code) - Per User authentication. Other users and their connections remain unaffected. You can reconnect later, but you must reconfigure the permissions for your connection.<br/><img src={useBaseUrl('img/integrations/disconnect-mcp.png')} alt="Disconnect MCP" style={{border: '1px solid gray'}} width="800" />
 
 ## Add a custom MCP server
 
