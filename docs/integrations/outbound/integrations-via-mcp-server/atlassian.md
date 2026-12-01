@@ -2,7 +2,7 @@
 id: atlassian
 title: Atlassian
 sidebar_label: Atlassian
-description: Learn how to connect the Atlassian MCP server to Sumo Logic so that DojoAI agents and playbook automation workflows can use Atlassian tools.
+description: Learn how to connect the Atlassian MCP server to Sumo Logic so that DojoAI agents can use Atlassian tools.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
