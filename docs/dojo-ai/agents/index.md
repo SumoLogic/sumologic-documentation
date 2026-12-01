@@ -28,7 +28,7 @@ DojoAI agents investigate alerts on your behalf and return evidence-backed findi
 <!-- Publish this when RCA goes GA
 <div className="box smallbox card">
   <div className="container">
-  <a href={useBaseUrl('docs/dojo-ai/agents/root-cause-agent-preview')}><img src={useBaseUrl('img/icons/operations/generic-agent.png')} alt="Root Cause Agent icon" width="50"/><h4>Root Cause Agent</h4></a>
+  <a href={useBaseUrl('docs/dojo-ai/agents/root-cause-agent')}><img src={useBaseUrl('img/icons/operations/generic-agent.png')} alt="Root Cause Agent icon" width="50"/><h4>Root Cause Agent</h4></a>
   <p>Investigate monitor alerts and identify the most likely root cause based on your logs and metrics.</p>
   </div>
 </div>

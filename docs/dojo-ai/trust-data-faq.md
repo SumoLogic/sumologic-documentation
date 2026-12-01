@@ -91,6 +91,10 @@ Recurring reviews are also conducted with every major update, particularly when 
 
 Yes. Sumo Logic uses machine learning in several features, including [LogReduce](/docs/search/behavior-insights/logreduce)&reg;, [LogCompare](/docs/search/behavior-insights/logcompare), [Anomaly Detection](/docs/alerts/monitors/create-monitor/#step-1-set-trigger-conditions) in monitors, and the Cloud SIEM [Insight Trainer](/docs/cse/rules/insight-trainer). These features build models specific to each customer's environment. The models are never shared or made public.
 
+### How do I use AI in a SOC with Sumo Logic?
+
+Use the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) to get an AI verdict on each Cloud SIEM insight, continue investigations conversationally in [Mobot](/docs/dojo-ai/mobot), and connect external AI clients through the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server). The agent also provides [recommended actions](/docs/dojo-ai/agents/soc-analyst-agent#recommended-actions) to take.
+
 ## Additional resources
 
 * [AI Capabilities](/docs/dojo-ai). Find every Sumo Logic AI capability in one place.

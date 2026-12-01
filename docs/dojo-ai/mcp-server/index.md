@@ -20,13 +20,13 @@ The Sumo Logic MCP server lets MCP clients (external AI models) connect to Sumo 
 
 - **What it does**. Lets external AI clients query Sumo Logic logs, Cloud SIEM insights, alerts, and dashboards using natural language, through a set of MCP tools.
 - **How it works**. MCP clients authenticate over OAuth 2.0 (CIMD recommended) and call MCP tools that are scoped to your Sumo Logic role permissions. MCP actions run in your own environment — not inside Sumo Logic's infrastructure — and your AI client determines what data it sends to its AI provider.
-- **Supported deployments**. All commercial Sumo Logic deployments except Zurich and AWS European Sovereign Cloud. See the [MCP server URL table](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-url-for-your-deployment) for your deployment's endpoint.
-- **Subdomain URLs**. Add your org's subdomain to the MCP server URL so CIMD clients go straight to your org's login page. See [How to use your org subdomain in the MCP server URL](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-use-your-org-subdomain-in-the-mcp-server-url).
+- **Supported deployments**. All commercial Sumo Logic deployments except Zurich and AWS European Sovereign Cloud. See [MCP server endpoints](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints) for your deployment.
+- **Subdomain endpoints**. Add your org's subdomain to the MCP server endpoint so CIMD clients go straight to your org's login page. See [How to use your org subdomain in MCP server endpoints](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-use-your-org-subdomain-in-mcp-server-endpoints).
 - **Prerequisites**. An MCP-compatible client that supports HTTP/SSE transport and OAuth 2.0; MCP Server access enabled (on by default); CIMD enabled by an administrator (recommended).
 - **Limitations**. Not intended for bulk data extraction, model training, or high-volume automated queries, and is subject to rate limits (4 requests per second, 10 concurrent).
 
 :::note
-Prefer a built-in conversational experience instead of connecting an external AI client? The MCP server exposes discrete tools that any MCP-compatible client can call (optionally guided by the [sumo-investigator skill](/docs/dojo-ai/mcp-server/investigate-with-mcp#improve-investigations-with-the-sumo-investigator-skill)), while [Mobot](/docs/dojo-ai/mobot) is Sumo Logic's own set of specialized agents — including the SOC Analyst Agent, Query Agent, Knowledge Agent, and monitor creation — built directly into the product.
+Prefer a built-in conversational experience? Use [Mobot](/docs/dojo-ai/mobot), Sumo Logic's AI assistant, in the product or from your MCP client. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
 :::
 
 :::training Sumo Logic Academy
@@ -48,7 +48,7 @@ Prefer a built-in conversational experience instead of connecting an external AI
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/ai/mcp-server/connect-mcp-client')}><img src={useBaseUrl('img/icons/cloud/api2.png')} alt="Connect icon" width="50"/><h4>Connect an MCP Client</h4></a>
-  <p>Find your server URL and connect Claude Code or another client.</p>
+  <p>Find your server endpoint and connect Claude Code or another client.</p>
   </div>
 </div>
 <div className="box smallbox card">

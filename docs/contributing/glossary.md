@@ -29,7 +29,7 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Aggregate](/docs/search/search-query-language/group-aggregate-operators)**. A group of data returned by a search, displayed in a simple table in the Aggregates tab of the Search page.
 
-**[Alert](/docs/alerts)**. A notification triggered when a monitoring condition is met. In [monitors](/docs/alerts/monitors/overview), an alert is created when critical, warning, or missing data trigger conditions are satisfied. It includes contextual information to help investigate the issue. In [scheduled searches](/docs/alerts/scheduled-searches/schedule-search), alert types include Email, Script Action, ServiceNow Connection, Webhook, and Save to Index.
+**[Alert](/docs/alerts)**. A notification triggered when a monitoring condition is met. In [monitors](/docs/alerts/monitors/about), an alert is created when critical, warning, or missing data trigger conditions are satisfied. It includes contextual information to help investigate the issue. In [scheduled searches](/docs/alerts/scheduled-searches/schedule-search), alert types include Email, Script Action, ServiceNow Connection, Webhook, and Save to Index.
 
 **[Allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses)**. A list of IP addresses or CIDR ranges that are explicitly granted access to logins, APIs, and dashboards. Configured on the **Service Allowlist Settings** tab in Account Security Settings.
 
@@ -185,7 +185,7 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Local configuration file management](/docs/send-data/use-json-configure-sources/local-configuration-file-management)**. Local configuration file management allows you to set up and manage sources on an installed collector using one or more JSON files.
 
-**[Log Analysis Agent](/docs/dojo-ai/mobot)**. One of the specialized agents that powers [Mobot](/docs/dojo-ai/mobot). The Log Analysis Agent interprets intent, guides investigations, and surfaces relevant data from your logs through natural language. Formerly called the Query Agent.
+**[Log Analysis Agent](/docs/dojo-ai/mobot/log-analysis-agent)**. The Log Analysis Agent is the DojoAI agent that helps teams identify gaps in log monitoring so they can detect recurring issues sooner. It recommends monitors that you can review, customize, and create to improve reliability.
 
 **[LogCompare](/docs/search/behavior-insights/logcompare)**. LogCompare allows you to compare a section of your log messages from one point in time with the same section at another point in time, and display the changes in patterns.
 
@@ -228,7 +228,7 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Mobot](/docs/dojo-ai/mobot)**. Sumo Logic's AI assistant. Ask questions in natural language to search logs, investigate security insights, get platform guidance, and more. Mobot automatically routes questions to specialized agents based on your intent.
 
-**[Monitor](/docs/alerts/monitors/overview)**. An object you configure in Sumo Logic that tracks your metrics and logs data in real time and sends notifications when noteworthy changes happen in your production applications. A monitor checks for specific events of interest against a data source based on your conditions, then notifies you according to your preferences.
+**[Monitor](/docs/alerts/monitors/about)**. An object you configure in Sumo Logic that tracks your metrics and logs data in real time and sends notifications when noteworthy changes happen in your production applications. A monitor checks for specific events of interest against a data source based on your conditions, then notifies you according to your preferences.
 
 **[Multiline](/docs/send-data/reference-information/collect-multiline-logs)**. Log messages that span multiple lines are called multiline messages.
 
@@ -305,6 +305,8 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Rollup table](/docs/metrics/manage-metric-volume/metric-ingestion-and-storage)**. Metric data are stored in Sumo Logic as raw data points, and aggregated over one minute and one hour resolutions. The one minute and one hour aggregated metrics are referred to as rollup tables. Raw data are retained for 7 days, one-minute rollups for 30 days and one-hour rollups for 13 months.
 
+**[Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent)**. An agentic AI investigator for observability alerts. Started automatically through Dojo Studio or on demand from an alert's sidebar or details page, it gathers telemetry across logs and metrics, returns a verdict with supporting evidence, and lets you continue the investigation in Mobot.
+
 **[Rule](/docs/cse/rules/about-cse-rules)**. In Cloud SIEM, a set of logic that fires on incoming records and creates signals when its conditions are met. Cloud SIEM includes six rule types: **Match** (fires on a single record match), **Threshold** (fires when a record matches a minimum number of times in a time window), **Chain** (fires on combinations of event types over a time window), **Aggregation** (fires when aggregation conditions are met), **First Seen** (fires when an entity exhibits a behavior for the first time), and **Outlier** (fires when entity behavior deviates from its established baseline).
 
 
@@ -345,7 +347,7 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 
 **[Time Compare](/docs/search/time-compare)**. Time Compare uses the compare operator to compare current aggregated search results with aggregated data from a past time period.
 
-**[Time series](/docs/dashboards/panels#time-series-panel)**. A set of timestamped values of a specific measurement.
+**[Time series](/docs/dashboards/panels/about#time-series-panel)**. A set of timestamped values of a specific measurement.
 
 **[`timeslice` operator](/docs/search/search-query-language/search-operators/timeslice)**. A search operator that groups log results into fixed time buckets, either by duration or by a bucket count. It is the log-search counterpart of the `quantize` metrics operator.
 
@@ -357,5 +359,3 @@ For general DevOps and security industry terms, see our [DevOps and Security Glo
 ## U
 
 **[user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties)**. The user.properties file is used to pass collector parameters for some installation methods.
-
-

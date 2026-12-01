@@ -2,7 +2,7 @@
 id: connect-mcp-client
 title: Connect an MCP Client
 sidebar_label: Connect an MCP Client ✨
-description: Find your deployment's MCP server URL and connect Claude Code or another MCP client to Sumo Logic.
+description: Find your deployment's MCP server endpoint and connect Claude Code or another MCP client to Sumo Logic.
 keywords:
   - mcp server
   - claude code
@@ -20,51 +20,37 @@ Connect Claude Code or another MCP-compatible client to the Sumo Logic MCP serve
 
 To get started with the Sumo Logic MCP server, you'll need the following:
 
-### MCP server URL for your deployment
+### MCP server endpoints
 
-You need the exact MCP server URL that matches your deployment, because OAuth tokens are bound to a single Sumo Logic deployment:
+Use the MCP server endpoint that matches your deployment. OAuth tokens are bound to a single Sumo Logic deployment, so a client that authenticated against one deployment cannot use the endpoint for another. To build the endpoint, add `mcp.` before your deployment domain and append `/mcp`.
 
-| Deployment | MCP Server URL |
-| :--- | :--- |
-| Asia Pacific (Seoul) | `https://mcp.kr.sumologic.com/mcp` |
-| Asia Pacific (Sydney) | `https://mcp.au.sumologic.com/mcp` |
-| Asia Pacific (Tokyo) | `https://mcp.jp.sumologic.com/mcp` |
-| Canada (Central) | `https://mcp.ca.sumologic.com/mcp` |
-| Europe (Frankfurt) | `https://mcp.de.sumologic.com/mcp` |
-| Europe (Ireland) | `https://mcp.eu.sumologic.com/mcp` |
-| US East (N. Virginia) | `https://mcp.sumologic.com/mcp` |
-| US East (N. Virginia) - FedRAMP | `https://mcp.fed.sumologic.com/mcp` |
-| US West (Oregon) | `https://mcp.us2.sumologic.com/mcp` |
+If you sign in at `service.us2.sumologic.com`, your deployment domain is `us2.sumologic.com`.
 
-:::note
-The MCP server is not currently supported in our Zurich or AWS European Sovereign Cloud deployments.
-:::
+| Deployment | Deployment domain | MCP server endpoint |
+| :--- | :--- | :--- |
+| US1 (US East, N. Virginia) | `sumologic.com` | `https://mcp.sumologic.com/mcp` |
+| US2 (US West, Oregon) | `us2.sumologic.com` | `https://mcp.us2.sumologic.com/mcp` |
+| EU (Ireland) | `eu.sumologic.com` | `https://mcp.eu.sumologic.com/mcp` |
+| DE (Frankfurt) | `de.sumologic.com` | `https://mcp.de.sumologic.com/mcp` |
+| JP (Asia Pacific, Tokyo) | `jp.sumologic.com` | `https://mcp.jp.sumologic.com/mcp` |
+| AU (Asia Pacific, Sydney) | `au.sumologic.com` | `https://mcp.au.sumologic.com/mcp` |
+| KR (Asia Pacific, Seoul) | `kr.sumologic.com` | `https://mcp.kr.sumologic.com/mcp` |
+| CA (Canada, Central) | `ca.sumologic.com` | `https://mcp.ca.sumologic.com/mcp` |
+| FED (US East, N. Virginia, FedRAMP) | `fed.sumologic.com` | `https://mcp.fed.sumologic.com/mcp` |
+| CH (Switzerland, Zurich) | `ch.sumologic.com` | Not supported |
+| ESC (AWS European Sovereign Cloud) | `esc.sumologic.com` | Not supported |
 
-### How to use your org subdomain in the MCP server URL
+### How to use your org subdomain in MCP server endpoints
 
-Add your org's [subdomain](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#set-up-a-customsubdomain) to the front of the MCP server URL so MCP clients that authenticate with [CIMD](/docs/dojo-ai/mcp-server/enable-mcp-server#how-to-enable-cimd-for-mcp-clients) go straight to your org's login page instead of asking users to enter the subdomain first. This can be useful if your org signs in with SAML on a subdomain.
+Add your org's [subdomain](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#set-up-a-customsubdomain) to the front of the MCP server endpoint so MCP clients that authenticate with [CIMD](/docs/dojo-ai/mcp-server/enable-mcp-server#how-to-enable-cimd-for-mcp-clients) go straight to your org's login page instead of asking users to enter the subdomain first. This can be useful if your org signs in with SAML on a subdomain.
 
-To build the URL, add `<subdomain>.` before the host name in your deployment's URL from the [table above](#mcp-server-url-for-your-deployment):
+To build the endpoint, add `<subdomain>.` before `mcp.` in your deployment's endpoint from the [MCP server endpoints table](#mcp-server-endpoints). For example, if your subdomain is `acme` and your org is in US2 (US West, Oregon), use `https://acme.mcp.us2.sumologic.com/mcp`.
 
-| Deployment URL | URL with subdomain |
-| :--- | :--- |
-| `https://mcp.kr.sumologic.com/mcp` | `https://<subdomain>.mcp.kr.sumologic.com/mcp` |
-| `https://mcp.au.sumologic.com/mcp` | `https://<subdomain>.mcp.au.sumologic.com/mcp` |
-| `https://mcp.jp.sumologic.com/mcp` | `https://<subdomain>.mcp.jp.sumologic.com/mcp` |
-| `https://mcp.ca.sumologic.com/mcp` | `https://<subdomain>.mcp.ca.sumologic.com/mcp` |
-| `https://mcp.de.sumologic.com/mcp` | `https://<subdomain>.mcp.de.sumologic.com/mcp` |
-| `https://mcp.eu.sumologic.com/mcp` | `https://<subdomain>.mcp.eu.sumologic.com/mcp` |
-| `https://mcp.sumologic.com/mcp` | `https://<subdomain>.mcp.sumologic.com/mcp` |
-| `https://mcp.fed.sumologic.com/mcp` | `https://<subdomain>.mcp.fed.sumologic.com/mcp` |
-| `https://mcp.us2.sumologic.com/mcp` | `https://<subdomain>.mcp.us2.sumologic.com/mcp` |
+Subdomain endpoints are available in all deployments that support the MCP server.
 
-For example, if your subdomain is `acme` and your org is in US West (Oregon), use `https://acme.mcp.us2.sumologic.com/mcp`.
+### Requirements for MCP-compatible clients
 
-Subdomain URLs are available in all deployments that support the MCP server.
-
-### MCP-compatible client
-
-The client must support remote HTTP/SSE transport and OAuth 2.0. The setup steps below use the [Claude Code CLI](https://code.claude.com/docs/en/quickstart), which requires a paid Claude subscription or an Anthropic Console account.
+The client must support remote HTTP/SSE transport and OAuth 2.0. For plugin-based setup guides for GitHub Copilot, Claude Code, Kiro, and other clients, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup). The setup steps below use the [Claude Code CLI](https://code.claude.com/docs/en/quickstart), which requires a paid Claude subscription or an Anthropic Console account.
 
 CIMD ([Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)) is the recommended authentication mechanism for MCP clients. To learn how CIMD works, see [client.dev](https://client.dev/); for how Sumo Logic implements OAuth 2.0 and CIMD, including how an administrator enables it, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
 
@@ -98,16 +84,16 @@ Claude Code CLI uses OAuth 2.0 with CIMD. Before proceeding, make sure an admini
 
 ### Setup
 
-1. In a Terminal window, register the MCP server. Replace `<MCP-server-URL>` with your deployment's URL from the [deployment URL table](#mcp-server-url-for-your-deployment). Choose a scope:
+1. In a Terminal window, register the MCP server. Replace `<MCP-server-endpoint>` with your deployment's endpoint from the [MCP server endpoints](#mcp-server-endpoints). Choose a scope:
    * **User scope** (available in all directories, recommended).
      ```bash
      claude mcp add --scope user --transport http \
-       sumo-logic "<MCP-server-URL>"
+       sumo-logic "<MCP-server-endpoint>"
      ```
    * **Project scope** (available only in the current directory, writes to `.mcp.json`).
      ```bash
      claude mcp add --scope project --transport http \
-       sumo-logic "<MCP-server-URL>"
+       sumo-logic "<MCP-server-endpoint>"
      ```
 1. Launch Claude Code. With **user scope**, run `claude` from any directory. With **project scope**, run it from the directory where you registered the server.
    ```bash
@@ -115,7 +101,7 @@ Claude Code CLI uses OAuth 2.0 with CIMD. Before proceeding, make sure an admini
    ```
 1. In Claude Code, run `/mcp`.
 1. Select **sumo-logic** and then **Authenticate**.
-1. Claude Code opens a browser window. Log in with your Sumo Logic credentials. If you registered the server with a [subdomain URL](#how-to-use-your-org-subdomain-in-the-mcp-server-url), the browser opens your org's login page directly. Otherwise, if your org uses an identity provider, click **Sign in with your identity provider**, navigate to your org, and complete sign-in.
+1. Claude Code opens a browser window. Log in with your Sumo Logic credentials. If you registered the server with a [subdomain endpoint](#how-to-use-your-org-subdomain-in-mcp-server-endpoints), the browser opens your org's login page directly. Otherwise, if your org uses an identity provider, click **Sign in with your identity provider**, navigate to your org, and complete sign-in.
 1. Verify the connection with `/mcp` to confirm the server is connected.<br/><img src={useBaseUrl('img/api/mcp/claude-mcp-connected.png')} alt="Claude Code CLI showing Sumo Logic MCP server connected" width="600"/>
 1. Prompt Claude Code to `List my available MCP tools` to see what you can do. You can also refer to [What MCP tools are available?](/docs/dojo-ai/mcp-server/mcp-tools-reference#what-mcp-tools-are-available)
 
@@ -151,7 +137,7 @@ Both require the **Sumo Logic Administrator role** to create the OAuth client an
    * For **Client Type**, select **Authorization Code**.
    * For **Redirect URI**, enter:
       ```
-      http://localhost:8888/callback
+      http://localhost/callback
       ```
    * Select your **Service Account** from the dropdown.
    * Optionally, add a **Description**.
@@ -161,20 +147,20 @@ Both require the **Sumo Logic Administrator role** to create the OAuth client an
 
 #### How to register the MCP server
 
-1. Open a Terminal window (not inside the Claude Code CLI session) and copy one of the snippets below, replacing `<client-id>` with the Client ID from the [OAuth client you created above](#how-to-create-an-oauth-client), and replacing `<mcp-server-url>` with your [Sumo Logic deployment's MCP server URL](#mcp-server-url-for-your-deployment).
+1. Open a Terminal window (not inside the Claude Code CLI session) and copy one of the snippets below, replacing `<client-id>` with the Client ID from the [OAuth client you created above](#how-to-create-an-oauth-client), and replacing `<mcp-server-endpoint>` with your [Sumo Logic deployment's MCP server endpoint](#mcp-server-endpoints).
    * **User scope** (available in all directories, recommended).
      ```bash
      claude mcp add --transport http \
        --scope user \
-       --client-id "<client-id>" --client-secret --callback-port 8888 \
-       sumo-logic "<mcp-server-url>"
+       --client-id "<client-id>" --client-secret \
+       sumo-logic "<mcp-server-endpoint>"
      ```
    * **Project scope** (available only in the current directory, writes to `.mcp.json`).
      ```bash
      claude mcp add --transport http \
        --scope project \
-       --client-id "<client-id>" --client-secret --callback-port 8888 \
-       sumo-logic "<mcp-server-url>"
+       --client-id "<client-id>" --client-secret \
+       sumo-logic "<mcp-server-endpoint>"
      ```
 1. Run one of the above commands. Claude Code then prompts you to enter the client secret securely.
 1. Continue with the remaining steps in [Setup](#setup) above: launch Claude Code, run `/mcp`, and authenticate.

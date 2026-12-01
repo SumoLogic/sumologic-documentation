@@ -49,9 +49,9 @@ MCP clients can no longer connect, but no data is deleted. Disabling MCP Server 
 
 No. Sumo Logic never uses customer data to train AI models, regardless of which MCP tools or clients you connect. See [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
 
-### Can I use my org subdomain in the MCP server URL?
+### Can I use my org subdomain in the MCP server endpoint?
 
-Yes. Add your subdomain to the front of your deployment's MCP server URL, for example `https://<subdomain>.mcp.us2.sumologic.com/mcp`. MCP clients that authenticate with CIMD then go directly to your org's login page instead of asking users to enter the subdomain first. See [How to use your org subdomain in the MCP server URL](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-use-your-org-subdomain-in-the-mcp-server-url).
+Yes. Add your subdomain to the front of your deployment's MCP server endpoint, for example `https://<subdomain>.mcp.us2.sumologic.com/mcp`. MCP clients that authenticate with CIMD then go directly to your org's login page instead of asking users to enter the subdomain first. See [How to use your org subdomain in the MCP server endpoint](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-use-your-org-subdomain-in-mcp-server-endpoints).
 
 ### What client authentication does MCP require?
 
@@ -72,3 +72,39 @@ Your org has an IP allowlist configured and the client IP making the request is 
 ### Does IP allowlisting apply to all MCP tools?
 
 Yes. All MCP tools forward your original client IP to Sumo Logic, so IP allowlisting works consistently across all tools, including log search (`runLogSearch`) and [Mobot](/docs/dojo-ai/mobot).
+
+### What is MCP?
+
+Model Context Protocol (MCP) is a protocol that lets AI clients connect to external tools and data sources. The Sumo Logic MCP server lets MCP-compatible clients, such as Claude Code, query your logs, investigate Cloud SIEM insights, and manage alerts and dashboards using natural language.
+
+### Which observability or SIEM tools have an MCP server?
+
+Sumo Logic provides an MCP server for log search, Cloud SIEM insights, alerts, and dashboards. It's available in all commercial Sumo Logic deployments except Zurich and AWS European Sovereign Cloud, including the FedRAMP deployment. See the [MCP server endpoints](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
+
+### How do autonomous agents connect to the MCP server?
+
+The agent needs an MCP client that supports HTTP/SSE transport and OAuth 2.0. Clients that support CIMD can connect directly. Clients that don't can use a pre-registered OAuth client with the Authorization Code or Client Credentials flow. See [OAuth clients](/docs/manage/security/oauth/).
+
+### How do I secure access to the Sumo Logic MCP server?
+
+Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [OAuth clients](/docs/manage/security/oauth/) and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
+
+### How do I build guardrails for agents using MCP?
+
+Use OAuth scopes and role permissions to limit which tools an agent can call. Remove scopes you don't want the client to have, and use a dedicated role for the client's user or service account. Rate limits of 4 requests per second per user and 10 concurrent requests per access key also cap how fast an agent can act. See [What are the MCP server rate limits?](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits).
+
+### Can MCP servers or agents access data they shouldn't?
+
+Access is limited to what the user's roles and the OAuth client's scopes allow. Effective permissions are the intersection of the two, and the MCP server hides tools that require a scope the client doesn't have. See [How permissions work](/docs/manage/security/oauth/#how-permissions-work).
+
+### How do I limit what an autonomous agent can do through MCP?
+
+Configure the agent's OAuth client with only the scopes it needs. An administrator can [edit a CIMD client's scopes](/docs/manage/security/oauth/#edit-cimd-scopes) at any time, and users can [clear scopes on the consent page](/docs/manage/security/oauth/#clear-scopes-on-the-consent-page) when they authorize a client. The role of the user or service account further limits what the agent can do.
+
+### Can I set permissions per agent for MCP tools?
+
+Yes. Permissions are set per OAuth client, so each agent that uses its own client can have its own scopes. The agent's effective permissions are limited by those scopes and by the roles of the user or service account it runs as. See [How permissions work](/docs/manage/security/oauth/#how-permissions-work).
+
+### What are the security considerations for MCP servers?
+
+Review the scopes you grant each client, the roles of the connecting users or service accounts, whether to restrict CIMD to pre-registered clients, and your IP allowlist. See [How do I secure access to the Sumo Logic MCP server?](#how-do-i-secure-access-to-the-sumo-logic-mcp-server) and [How do I build guardrails for agents using MCP?](#how-do-i-build-guardrails-for-agents-using-mcp). Also review the [rate limits](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits) and the [limitations](/docs/dojo-ai/mcp-server#at-a-glance), because the server isn't intended for bulk data extraction.
