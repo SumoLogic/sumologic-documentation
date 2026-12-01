@@ -13,15 +13,15 @@ Use the **Workspaces** tab of the Sumo Logic Slack Extension (Preview) in the Ap
 
 To open it, go to **App Catalog > Integrations > Inbound Integrations > Sumo Logic Slack Extension > Workspaces**.
 
-<img src={useBaseUrl('img/integrations/inbound-slack-entension.png')} alt="Inbound Slack Entension" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/integrations/inbound-slack-entension.png')} alt="Inbound Slack Extension" style={{border: '1px solid gray'}} width="800" />
 
 | Fields | Description |
 |:--|:--|
 | **Search** | Filters the list of workspaces by name. |
-| **Connect Workspace** | Starts the flow to connect a Slack workspace to Sumo Logic. |
+| **Connect Workspace** | Starts the flow to connect a Slack workspace to Sumo Logic. [Learn more](#connect-a-workspace) |
 | **Workspace** | The name of the connected Slack workspace. |
 | **Status** | The connection state, for example **Connected**. |
-| **More options** (⋮) | Opens actions for that workspace. For example, [Disconnect](#disconnect-your-extension). |
+| **More options** (⋮) | Opens actions for that workspace. For example, [Disconnect](#disconnect-a-workspace). |
 
 :::note
 Workspaces that are waiting for approval from your Slack Workspace Admin do not appear in the list. After the admin approves, come back and choose **Connect Workspace**.
