@@ -27,10 +27,10 @@ Mobot in the MCP server uses the same engine, toolset, and functionality as Mobo
 
 The Sumo Logic plugin bundles the sumo-investigator skill with the MCP server connection. With the Mobot skill updates, queries route to Mobot automatically, and conversations stay connected more reliably across multiple turns.
 
-For the clients that have a plugin, and how each one is set up, see [Choose a setup path](/docs/api/mcp-server/mcp-server-client-setup#choose-a-setup-path).
+For the clients that have a plugin, and how each one is set up, see [Choose a setup path](/docs/dojo-ai/mcp-server/mcp-server-client-setup#choose-a-setup-path).
 
 :::note
-The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. Until it is available, connect AWS DevOps Agent to the MCP server without the plugin and include "use Mobot" in your query, for example, "Use Mobot to investigate why errors are spiking." For setup steps, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup).
+The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. Until it is available, connect AWS DevOps Agent to the MCP server without the plugin and include "use Mobot" in your query, for example, "Use Mobot to investigate why errors are spiking." For setup steps, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 :::
 
 Plugins for Cursor and Codex are coming soon.
@@ -91,7 +91,7 @@ Conversations you start through the MCP server appear in the **My Conversations*
 
 ## Mobot usage limits in the MCP server
 
-Mobot in the MCP server shares the daily Mobot prompt limit with the Sumo Logic UI and any other place you use Mobot. There is no separate MCP limit. For credit-based customers, Mobot usage through the MCP server also counts toward overall credit usage. When you reach the limit, your MCP client shows an error message. See [Is there a limit to how many prompts I can send?](/docs/dojo-ai/mobot/about#is-there-a-limit-to-how-many-prompts-i-can-send) for the current limit and when it resets.
+Mobot in the MCP server shares the daily Mobot prompt limit with the Sumo Logic UI and any other place you use Mobot. There is no separate MCP limit. For credit-based customers, Mobot usage through the MCP server also counts toward overall credit usage. When you reach the limit, your MCP client shows an error message. See [Is there a limit to how many prompts I can send?](/docs/dojo-ai/mobot/faq#is-there-a-limit-to-how-many-prompts-i-can-send) for the current limit and when it resets.
 
 Mobot calls are also subject to the [MCP server rate limits](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits) that apply to all MCP tools. Clients poll about once a minute, so polling is unlikely to approach those limits.
 
@@ -129,7 +129,7 @@ Yes. They are recorded in Sumo Logic audit logs the same way as Mobot interactio
 ## Additional resources
 
 - [Sumo Logic MCP Server](/docs/dojo-ai/mcp-server)
-- [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup)
+- [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup)
 - [Sumo Logic Mobot](/docs/dojo-ai/mobot)
 - [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts)
 - [AI and Machine Learning with Sumo Logic](/docs/dojo-ai)

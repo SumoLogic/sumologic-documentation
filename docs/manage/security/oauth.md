@@ -86,7 +86,7 @@ Administrators can edit the scopes of an existing CIMD client on the **OAuth Cli
 
 The **Client Type** and **Client ID URL** of a CIMD client cannot be changed after it's created.
 
-<!-- placeholder: once this merges, add a link back from docs/ai/mcp-server/mcp-tools-reference.md (DOCS-1909's API-only-scopes note) to this section, pointing out that admins can remove manageLibrary/runLogSearch/viewLibrary/runMetricsQuery/viewUsersAndRoles here to restrict those MCP tools -->
+<!-- placeholder: once this merges, add a link back from docs/dojo-ai/mcp-server/mcp-tools-reference.md (DOCS-1909's API-only-scopes note) to this section, pointing out that admins can remove manageLibrary/runLogSearch/viewLibrary/runMetricsQuery/viewUsersAndRoles here to restrict those MCP tools -->
 
 ### Clear scopes on the consent page
 

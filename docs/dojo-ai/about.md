@@ -1,7 +1,8 @@
 ---
 id: about
-title: Welcome to Dojo AI
-description: Welcome to Dojo AI
+title: About DojoAI
+sidebar_label: Overview ✨
+description: Learn what DojoAI includes, where to find each capability, and how to manage DojoAI Credits, Feature Management, and access to AI features.
 keywords:
   - ai
   - dojoai
@@ -10,25 +11,37 @@ keywords:
   - mcp server
   - agentic ai
   - llm
+  - root cause agent
+  - log analysis agent
+  - platform optimization agent
+  - dojoai credits
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import MSSPfeatureMgmt from '../reuse/mssp-feat-mgmt.md';
 
-Sumo Logic's AI capabilities help you investigate faster, build content in plain language, and connect your own AI tools to your Sumo Logic data. This page lists each capability and links to its documentation.
-
-[DojoAI](https://www.sumologic.com/solutions/dojo-ai) puts agentic AI to work across security and cloud operations. Use [Mobot](/docs/dojo-ai/mobot), DojoAI's conversational interface, in plain language to search your logs, create alerts, dashboards, playbooks and more, without writing any code. Agents such as the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) investigate alerts and return evidence-backed verdicts, and the [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) diagnoses observability alerts, with a human in the loop at every step. The [MCP server](/docs/dojo-ai/mcp-server) connects external AI tools to your Sumo Logic data. You can also run Mobot investigations from your MCP client. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+[DojoAI](https://www.sumologic.com/solutions/dojo-ai) helps you investigate faster, build content in plain language, and connect your own AI tools to your Sumo Logic data. This page explains what DojoAI includes, where to find each part in the product, and how administrators configure it.
 
 ## What is DojoAI?
 
-DojoAI is Sumo Logic's multi-agent AI platform for security and cloud operations. It is made up of:
+DojoAI is Sumo Logic's multi-agent AI platform for security and cloud operations. Agents work together to detect threats, investigate incidents, explore data, and answer platform questions, with a human in the loop at every step. DojoAI is built and deployed on AWS and is available through Sumo Logic and in AWS Marketplace. It is made up of:
 
-* **Mobot**. The chat interface. Ask questions in plain language, and Mobot routes you to the right agent. The [Log Analysis Agent](/docs/dojo-ai/mobot/log-analysis-agent) and [Platform Optimization Agent](/docs/dojo-ai/mobot/platform-optimization-agent) work through it.
-* **Agents**. The SOC Analyst Agent investigates Cloud SIEM insights, and the Root Cause Agent investigates monitor alerts. Both can hand an investigation off to Mobot.
-* **The MCP server**. Connects external AI clients, such as Claude Code, to your Sumo Logic data.
+**Agents**. Teammates that work with your team on demand or autonomously in the background:
+
+* **DojoAI agents**. The [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) investigates Cloud SIEM insights, the [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) investigates monitor alerts, the [Log Analysis Agent](/docs/dojo-ai/agents/log-analysis-agent) guides log analysis and recommends monitors, and the [Platform Optimization Agent](/docs/dojo-ai/agents/platform-optimization-agent) answers how-to questions and finds ingest savings.
+* **Custom agents**. Create your own agents in [Dojo Studio](/docs/dojo-ai/dojo-studio), configured with your team's knowledge, instructions, and connections. Custom agents are in public preview.
+
+**Interaction**. Ways to work with DojoAI agents and capabilities:
+
+* **Mobot assistant**. The chat interface. Ask questions and take action in plain language, and Mobot connects you to the right agent.
+* **In the product**. Use the **Dojo AI** page (**Studio** and **Recommendations**) and the **AI Investigation** tabs on Cloud SIEM insights and monitor alerts to manage agents, see what they are doing, and act on their findings.
+* **External access**. The [MCP server](/docs/dojo-ai/mcp-server) connects external AI clients, such as Claude Code, to your Sumo Logic data.
 
 A human stays in the loop at every step, and you can turn DojoAI capabilities on or off in [Feature Management](/docs/dojo-ai/about/#feature-management).
 
-DojoAI is also the name of a tab in the left navigation. That tab is where administrators configure agents, such as their knowledge and triggers. It is one part of the platform, not the whole thing.
+**Dojo AI** is also the name of a page in the left navigation. Its **Studio** tab is where you configure agents, such as their instructions, knowledge, and tasks, and its **Recommendations** tab (Preview) lists proactive recommendations. It is one part of the platform, not the whole thing.
+
+{/* PLACEHOLDER: Add the Dojo AI **Home** tab here when it is live to customers. */}
 
 :::tip
 Look for the sparkle icon (✨) in the docs table of contents to find AI features.
@@ -41,56 +54,104 @@ Sumo Logic's AI capabilities show up in several places in the product. Use this 
 | I want to... | Go to | Docs |
 |:--|:--|:--|
 | Chat with an agent, ask questions about my data, or create content in plain language | **Mobot** | [Mobot](/docs/dojo-ai/mobot) |
-| Create a monitor, dashboard panel, or playbook from a prompt | The monitor, dashboard, or playbook page, which opens Mobot | [Create a monitor with Mobot](/docs/alerts/monitors/create-monitor-with-mobot), [Create a panel with Mobot](/docs/dashboards/create-panel-with-mobot), [Create playbooks with Mobot](/docs/platform-services/automation-service/playbooks/create-playbooks-with-mobot) |
+| Create a monitor, dashboard panel, playbook, or Cloud SIEM rule from a prompt | The monitor, dashboard, playbook, or rule page, which opens Mobot | [Create a monitor with Mobot](/docs/alerts/monitors/create-monitor-with-mobot), [Create a panel with Mobot](/docs/dashboards/create-panel-with-mobot), [Create playbooks with Mobot](/docs/platform-services/automation-service/playbooks/create-playbooks-with-mobot), [Create rules with Mobot](/docs/cse/rules/create-rules-with-mobot) |
 | Review an agent's verdict on a Cloud SIEM insight, and continue the investigation in Mobot | The insight's **AI Investigation** tab | [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) |
 | Review a root cause investigation for a monitor alert | The alert's **AI Investigation** tab | [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) |
-| Teach an agent my team's facts, patterns, and practices | **DojoAI** in the left navigation | [Agent Knowledge for the SOC Analyst Agent](/docs/dojo-ai/configure-agents/knowledge) |
+| Teach an agent my team's facts, patterns, and practices | **Dojo AI** > **Studio** | [Knowledge in Dojo Studio](/docs/dojo-ai/dojo-studio#knowledge) |
+| See how much time Mobot and the agents save my team | **Administration** > **Account Overview** > **Value Overview** tab | [Value Overview](/docs/manage/manage-subscription/value-overview) |
 | Turn AI features on or off, or audit AI activity | **Administration** > **Feature Management** | [Feature Management](/docs/dojo-ai/about/#feature-management) |
 | Connect Claude Code, GitHub Copilot, or another AI client to my data | Your AI client | [MCP server](/docs/dojo-ai/mcp-server) |
 | Understand how AI features handle my data | | [AI Trust and Data FAQ](/docs/dojo-ai/trust-data-faq) |
 
-## DojoAI Credits
-
-DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usage. It replaces per-user daily prompt limits. Mobot prompts and SOC Analyst Agent investigated insights draw from the pool.
-
-* **Alerts**. You're notified when usage reaches 80%, 90%, and 100% of the pool.
-* **Overage**. Agents keep running if you exceed the monthly allocation.
-* **Daily free prompts**. You can keep the daily free Mobot prompts instead of using a credit pool.
-
-To size a credit pool, contact your Sumo Logic account team.
-
 ## Agents
 
-Agents work behind Mobot or on their own in the product area they serve. Each links to the doc that covers how to use it. See [Agents](/docs/dojo-ai/agents/).
+DojoAI agents are teammates that work with your team on demand or in the background, with humans in control.
 
-<!-- make sure the below is same as https://www.sumologic.com/help/docs/get-started/ai-machine-learning/#what-is-the-feature-management-page -->
+### SOC Analyst Agent
 
-## Feature Management
+Investigate Cloud SIEM insights faster with the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent), which applies agentic reasoning to analyze alerts and deliver evidence-backed verdicts (malicious, suspicious, or benign). It correlates related activity, maps entity relationships, and summarizes findings, so analysts start with an investigation instead of a raw alert. From there, you can continue digging in Mobot using natural language to explore scope, impact, and supporting evidence, then generate a structured incident report to document your findings.
 
-Turn Mobot, Parse Assist, the SOC Analyst Agent, and MCP server access on or off for your organization, and audit DojoAI activity.
+:::note
+The SOC Analyst Agent requires a Cloud SIEM subscription and is opt-in. See [Availability](/docs/dojo-ai/agents/soc-analyst-agent/#availability).
+:::
 
-import MSSPfeatureMgmt from '../reuse/mssp-feat-mgmt.md';
+### Root Cause Agent
 
-**Feature Management** is where administrators turn Mobot, Parse Assist, the SOC Analyst Agent, and MCP server access on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
+The [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) investigates observability alerts. It gathers telemetry, follows signals across logs and metrics, and returns a verdict, findings, supporting evidence, and recommended actions. Each finding links to the log search or metrics query that produced it, so you can verify the result yourself. You can continue the investigation in Mobot.
 
-<img src={useBaseUrl('img/search/mobot/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and SOC Analyst Agent toggles" style={{border: '1px solid gray'}} width="800" />
+### Log Analysis Agent
 
-### Can I opt out of AI features?
+<p><a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a></p>
+
+[Log Analysis Agent](/docs/dojo-ai/agents/log-analysis-agent) analyzes logs and helps teams identify gaps in log monitoring so they can detect recurring issues sooner. It recommends monitors that you can review, customize, and create to improve reliability. Currently in Private Preview. To participate, contact your Sumo Logic account representative.
+
+### Platform Optimization Agent
+
+<p><a href={useBaseUrl('docs/preview')}><span className="preview-extended">Extended Preview</span></a></p>
+
+[Platform Optimization Agent](/docs/dojo-ai/agents/platform-optimization-agent) helps you optimize queries, tune dashboards and find data blind spots to get more from the Sumo Logic platform.
+
+{/* PLACEHOLDER: DojoAI Recommendations is in Extended Preview and its page is hidden. Uncomment when released.
+
+## DojoAI Recommendations
+
+[DojoAI Recommendations](/docs/dojo-ai/recommendations) proactively monitors your environment and flags issues such as slow queries, bloated dashboards, and missing data sources. Each recommendation appears on the **Recommendations** page with a plain-language explanation and a fix you can preview before applying. Extended Preview. To participate, contact your Sumo Logic account representative.
+*/}
+
+## Mobot
+
+[Mobot](/docs/dojo-ai/mobot) is the conversational interface for DojoAI. Ask questions in plain language to analyze log data, investigate incidents, or get answers sourced from official documentation, without writing queries. Mobot connects you to the agents described above.
+
+Beyond analysis and platform guidance, Mobot also lets you create, edit, and summarize content through natural language such as monitors, dashboards, and playbooks.
+
+See also: [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts).
+
+## Sumo Logic MCP server
+
+The [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) connects MCP-compatible AI clients, such as Claude Code and GitHub Copilot, to your Sumo Logic data, with no custom integrations required. Use natural language to run log searches, triage Cloud SIEM insights and detection rules, retrieve alerts, and manage dashboards, with the same governance and access controls you already rely on. Any paid customer can activate the MCP server through a self-service feature in admin settings. You can also run Mobot investigations from your MCP client. See [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
+
+## Configure DojoAI
+
+Administrators configure DojoAI in two places: [Dojo Studio](#dojo-studio) for each agent's settings, and [Feature Management](#feature-management) for which DojoAI features are turned on. [DojoAI Credits](#dojoai-credits) covers how usage is metered.
+
+### Dojo Studio
+
+[Dojo Studio](/docs/dojo-ai/dojo-studio) (**Dojo AI** > **Studio**) is where you create, configure, and manage DojoAI agents. Each agent has its own settings, grouped as follows:
+
+* **General**. The agent's name, description, and status.
+* **Instructions**. Guidance that tells the agent how to work.
+* **Knowledge**. The facts, patterns, and practices your team relies on, such as your environment, runbooks, and past incidents. See [Knowledge](/docs/dojo-ai/dojo-studio#knowledge).
+* **Memories**. Context the agent keeps from earlier work.
+* **Skills**. Reusable capabilities the agent can apply.
+* **Permissions** and **Sharing**. Who can view, use, and manage the agent.
+* **Integrations**. The third-party tools and actions the agent can use.
+* **Tasks**. The work the agent runs, and what triggers it.
+* **Volume & Overage**. Usage limits for the SOC Analyst Agent.
+
+You can also create your own custom agents, which are in public preview.
+
+### Feature Management
+
+**Feature Management** (**Administration** > **Feature Management**) is where administrators can turn Dojo Studio, the DojoAI agents, Mobot, and MCP server access on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
+
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, App Catalog, and MCP Server access toggles" style={{border: '1px solid gray'}} width="800" />
+
+<MSSPfeatureMgmt/>
+
+#### Opt out of DojoAI features
 
 AI features are on by default. You can opt out in two ways:
 
 * **Through your account team or support**. Contact your Sumo Logic account team or open a support ticket to opt out of specific AI features or all AI features. If you opt out of all AI features, your tenant is automatically exempted from future AI feature releases.
-* **In the product**. Platform administrators can opt out of all AI features under **Administration** > **Feature Management**. Disabling AI at the admin level automatically exempts your tenant from future AI feature rollouts.
+* **In the product**. Turn off the **AI features** toggle. Disabling AI at the admin level automatically exempts your tenant from future AI feature rollouts.
 
-In Feature Management, Mobot and Parse Assist share a single **AI features** toggle. The SOC Analyst Agent and the MCP server each have their own toggle (**SOC Analyst Agent** and **MCP Server access**). You can also manage this toggle for your own organization (or, if you administer child organizations, for each of them individually) from **Administration** > **Organizations** > **Manage Account**. See [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
+The **AI features** toggle covers Dojo Studio, the DojoAI agents, and Mobot. MCP server access has its own toggle. You can also manage the **AI features** toggle for your own organization (or, if you administer child organizations, for each of them individually) from **Administration** > **Organizations** > **Manage Account**. See [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
 
-<MSSPfeatureMgmt/>
+#### Control access to DojoAI
 
-### Can I control DojoAI access for individual users?
+DojoAI is enabled at the platform level. You cannot turn it on or off for individual users or roles. All AI interactions enforce user-level permissions, so users can't access data or run platform actions they aren't authorized to perform manually.
 
-Not at this time. DojoAI is enabled at the platform level, and you can't turn it on or off for individual users or roles. All AI interactions enforce user-level permissions, so users can't access data or run platform actions they aren't authorized to perform manually.
-
-### How do I audit DojoAI usage?
+#### Audit DojoAI usage
 
 Administrators can audit all DojoAI activity with the [Audit Event Index](/docs/manage/security/audit-indexes/audit-event-index/). Run a targeted audit query to see both user activity and the actions agents perform in your environment.
 
@@ -106,10 +167,19 @@ The audit includes:
 
 Log searches that Mobot runs on your behalf are also tracked in the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/). See [Audit Mobot queries](/docs/dojo-ai/mobot/about#audit-mobot-queries).
 
+### DojoAI Credits
+
+DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usage. It replaces per-user daily prompt limits. Mobot prompts and SOC Analyst Agent investigated insights draw from the pool.
+
+* **Alerts**. You're notified when usage reaches 80%, 90%, and 100% of the pool.
+* **Overage**. Agents keep running if you exceed the monthly allocation.
+* **Daily free prompts**. You can keep the daily free Mobot prompts instead of using a credit pool.
+
+To size a credit pool, contact your Sumo Logic account team.
 
 ## Common AI terms
 
-* **Agent**. Software that perceives its environment, makes decisions, and takes actions toward a goal. Examples in Sumo Logic include Mobot and the SOC Analyst Agent.
+* **Agent**. Software that perceives its environment, makes decisions, and takes actions toward a goal. Examples in Sumo Logic include the SOC Analyst Agent and the Root Cause Agent.
 * **Agentic AI** takes generative AI further by enabling autonomous, multi-step reasoning and action. Agentic systems can plan, use tools, and coordinate specialized agents to complete complex tasks like triaging a security incident or translating a natural-language question into a log query, with a human in the loop.
 * **Artificial intelligence (AI)** encompasses machines that mimic human-like intelligence, leveraging algorithms to compute tasks efficiently. It includes machine learning, deep learning, generative AI, and agentic AI.
 * **Deep learning**, another subset of AI, employs artificial neural networks with multiple layers to process data, excelling in tasks like image recognition and natural language understanding.

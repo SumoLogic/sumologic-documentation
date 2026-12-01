@@ -1,8 +1,8 @@
 ---
 id: other-ai-features
 title: Other AI and ML Features
-sidebar_label: Other AI and ML Features
-description: Classical machine learning and AI platform integrations in Sumo Logic, including LogReduce, LogCompare, anomaly detection, Cloud SIEM rules, and third-party AI app integrations.
+sidebar_label: Other AI and ML Features ✨
+description: Explore AI and machine learning offerings beyond DojoAI, including apps for AI platforms and classical machine learning such as LogReduce and anomaly detection.
 keywords:
   - machine learning
   - ml
@@ -16,7 +16,11 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Beyond DojoAI, Sumo Logic applies classical machine learning across observability and security workflows to surface patterns, reduce noise, and accelerate detection and investigation.
+Beyond DojoAI, Sumo Logic offers integrations with external AI platforms, and applies classical machine learning across observability and security workflows to surface patterns, reduce noise, and accelerate detection and investigation.
+
+## App integrations for AI platforms
+
+Sumo Logic offers apps and integrations for AI platforms for monitoring, governance, and security analysis. They let you collect, analyze, and act on data from AI tools directly within Sumo Logic. For the current list, see [AI and ML Apps](/docs/integrations/aiml). To install one, go to the **App Catalog** in Sumo Logic.
 
 ## Classical machine learning
 
@@ -56,19 +60,3 @@ Sumo Logic's Cloud SIEM rules leverage AI for the following:
 #### Global Intelligence
 
 The [Global Intelligence Service](/docs/integrations/global-intelligence) apps provide security teams with real-time security intelligence to scale detection, prioritization, investigation, and workflow to prevent potentially harmful service configurations that could lead to a costly data breach.
-
-## App integrations for AI platforms
-
-Sumo Logic offers integrations with AI platforms for monitoring, governance, and security analysis. The following are some popular examples that let you collect, analyze, and act on data from AI tools directly within Sumo Logic:
-
-* [Amazon Bedrock](/docs/integrations/amazon-aws/amazon-bedrock)
-* [Amazon Bedrock AgentCore](/docs/integrations/amazon-aws/amazon-bedrock-agentcore)
-* [Amazon SageMaker](/docs/integrations/amazon-aws/amazon-sagemaker)
-* [ChatGPT Compliance](/docs/integrations/saas-cloud/chatgpt-compliance)
-* [Claude Compliance](/docs/integrations/saas-cloud/claude-compliance)
-* [Databricks Audit](/docs/integrations/saas-cloud/databricks-audit)
-* [GitHub Copilot](/docs/integrations/saas-cloud/github-copilot)
-* [Google Cloud Vertex AI](/docs/integrations/google/cloud-vertex-ai)
-* [LiteLLM](/docs/integrations/saas-cloud/litellm)
-* [Microsoft Foundry](/docs/integrations/microsoft-azure/microsoft-foundry)
-* [OpenLLMetry](/docs/integrations/aiml/opentelemetry/openllmetry)

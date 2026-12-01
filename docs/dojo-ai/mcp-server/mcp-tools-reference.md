@@ -20,7 +20,7 @@ Our MCP server provides access to Sumo Logic through these tool categories:
 * **Cloud SIEM**. Manage insights, detection rules, and status updates.
 * **Log search**. Run log search queries and retrieve results.
 * **Discovery**. List custom fields, field extraction rules, and partitions to help scope log searches.
-* **Mobot**. Start, monitor, and cancel Mobot investigations, and respond to human-in-the-loop approval requests. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+* **Mobot**. Start, monitor, and cancel Mobot investigations, and respond to human-in-the-loop approval requests. See [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
 
 All tools respect your Sumo Logic permission controls and access policies. See [Role capabilities](/docs/manage/users-roles/roles/role-capabilities) for details on each required scope.
 
@@ -132,7 +132,7 @@ Before running an unscoped query, the model first calls the Discovery tools belo
 | `mobot_cancel` | Cancel a Mobot investigation that is in progress. |
 | `submit_hitl_feedback` | Approve or reject a Mobot step that is paused for human review. |
 
-Your MCP client calls these tools for you. For routing, plugin setup, rate limits, and audit logging, see [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+Your MCP client calls these tools for you. For routing, plugin setup, rate limits, and audit logging, see [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
 
 #### Example prompts
 

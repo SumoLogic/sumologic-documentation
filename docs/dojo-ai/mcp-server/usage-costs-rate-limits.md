@@ -2,7 +2,7 @@
 id: usage-costs-rate-limits
 title: MCP Usage, Costs, and Rate Limits
 sidebar_label: Usage, Costs, and Rate Limits ✨
-description: Understand when to use the MCP server, what drives cost, and the rate limits.
+description: Understand when to use the Sumo Logic MCP server, what drives MCP usage costs, how the rate limits work, and how to handle rate limit errors.
 keywords:
   - mcp server
   - rate limits

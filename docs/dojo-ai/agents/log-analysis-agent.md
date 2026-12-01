@@ -2,7 +2,7 @@
 id: log-analysis-agent
 title: Log Analysis Agent
 sidebar_label: Log Analysis Agent ✨
-description: Log Analysis Agent is the DojoAI agent that helps teams identify gaps in log monitoring so they can detect recurring issues sooner. It recommends monitors that you can review, customize, and create.
+description: Log Analysis Agent guides log analysis in plain language and recommends monitors that close coverage gaps, so your team detects recurring issues sooner.
 keywords:
   - log analysis agent
   - query agent
@@ -43,15 +43,15 @@ The agent has the following skills:
 
 ### Work with a recommendation
 
-Recommendations appear on the **Recommendations** page, where you review them. To open it, go to **DojoAI** > **Recommendations** in the left navigation. The agent refreshes recommendations daily. For more about filtering, rejecting, and applying recommendations, see [DojoAI Recommendations](/docs/dojo-ai/mobot/dojoai-recommendations-preview).
+Recommendations appear on the **Recommendations** page, where you review them. To open it, go to **Dojo AI** > **Recommendations** in the left navigation. The agent refreshes recommendations daily. For more about filtering, rejecting, and applying recommendations, see [DojoAI Recommendations](/docs/dojo-ai/recommendations).
 
-<img src={useBaseUrl('img/search/mobot/log-analysis-agent-recommendations.png')} alt="Recommendations page listing monitor recommendations with Category, Impact, Status, and Generated columns" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/mobot/log-analysis-agent-recommendations.png')} alt="Recommendations page listing monitor recommendations with Category, Impact, Status, and Generated columns" style={{border: '1px solid gray'}} width="800" />
 
 Monitor recommendations start with **Create a monitor for** and have the **Reliability** category. Each row shows the recommendation, its category, impact, status, and when it was generated.
 
 To review a monitor recommendation, click it on the **Recommendations** page to open the preview drawer.
 
-<img src={useBaseUrl('img/search/mobot/log-analysis-agent-monitor-recommendation.png')} alt="Preview drawer for a monitor recommendation showing the expected outcome, recommended actions, and the recommended monitor name, query, and threshold" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/mobot/log-analysis-agent-monitor-recommendation.png')} alt="Preview drawer for a monitor recommendation showing the expected outcome, recommended actions, and the recommended monitor name, query, and threshold" style={{border: '1px solid gray'}} width="800" />
 
 The drawer shows:
 
@@ -74,5 +74,5 @@ You can click the thumbs up or thumbs down icon under **Was this Recommendation 
 
 ## Additional resources
 
-* [DojoAI Recommendations](/docs/dojo-ai/mobot/dojoai-recommendations-preview). Learn how the Log Analysis Agent proactively recommends ways to improve your Sumo Logic environment.
+* [DojoAI Recommendations](/docs/dojo-ai/recommendations). Learn how the Log Analysis Agent proactively recommends ways to improve your Sumo Logic environment.
 * [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How the Log Analysis Agent fits alongside DojoAI's other agents.

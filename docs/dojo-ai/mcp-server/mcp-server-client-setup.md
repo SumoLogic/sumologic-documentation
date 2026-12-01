@@ -17,12 +17,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/operations/mcp-server.png')} alt="MCP server icon" width="45"/>
 
-Connect your AI client to the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) to query logs, review Cloud SIEM insights, and run [Mobot](/docs/api/mcp-server/mobot-in-mcp-server) investigations without leaving your integrated development environment (IDE) or terminal.
+Connect your AI client to the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) to query logs, review Cloud SIEM insights, and run [Mobot](/docs/dojo-ai/mcp-server/mobot-in-mcp-server) investigations without leaving your integrated development environment (IDE) or terminal.
 
 The Sumo Logic plugin is the recommended setup path. It connects the client to the MCP server and adds the [sumo-investigator skill](/docs/dojo-ai/mcp-server/investigate-with-mcp#improve-investigations-with-the-sumo-investigator-skill), which guides the client through log searches, alerts, insights, and dashboards.
 
 :::note
-The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. To use [Mobot](/docs/api/mcp-server/mobot-in-mcp-server) with AWS DevOps Agent in the meantime, connect to the MCP server and include "use Mobot" in your query.
+The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. To use [Mobot](/docs/dojo-ai/mcp-server/mobot-in-mcp-server) with AWS DevOps Agent in the meantime, connect to the MCP server and include "use Mobot" in your query.
 :::
 
 ## Before you begin
@@ -271,5 +271,5 @@ For other errors, such as `401 Request blocked by IP allowlist policy`, see [Tro
 ## Additional resources
 
 - [Sumo Logic MCP Server](/docs/dojo-ai/mcp-server)
-- [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server)
+- [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server)
 - [OAuth Client Setup](/docs/manage/security/oauth)

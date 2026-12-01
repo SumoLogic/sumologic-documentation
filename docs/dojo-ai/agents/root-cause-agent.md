@@ -2,7 +2,7 @@
 id: root-cause-agent
 title: Root Cause Agent
 sidebar_label: Root Cause Agent ✨
-description: Root Cause Agent, one of Sumo Logic's DojoAI agents, investigates observability alerts automatically (if configured) or on demand and returns evidence-backed root causes based on relevant telemetry across your logs and metrics.
+description: Root Cause Agent investigates observability alerts automatically or on demand and returns evidence-backed root causes from your logs and metrics.
 keywords:
   - mobot
   - dojoai
@@ -49,8 +49,8 @@ Investigations start in one of two ways. You can start one on demand from an ale
 Follow these steps to start an investigation on demand.
 
 1. From your left navigation, click **Alerts**.
-1. In your **Alert List**, the **AI Verdict** column shows whether the alert has been investigated. Click any alert row to open its sidebar, or open the alert's details page.<br/><img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-alerts.png')} alt="Alert List with the AI Verdict column" style={{border: '1px solid gray'}} width="800" />
-1. In the sidebar or on the details page, click **Investigate**. On the details page, the button is in the alert header and the **AI Investigation** tab shows **Not Investigated** until you run one.<br/><img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-ai-investigation-tab.png')} alt="Root Cause Agent investigation running with a progress bar" style={{border: '1px solid gray'}} width="800" />
+1. In your **Alert List**, the **AI Verdict** column shows whether the alert has been investigated. Click any alert row to open its sidebar, or open the alert's details page.<br/><img src={useBaseUrl('img/alerts/monitors/root-cause-agent-alerts.png')} alt="Alert List with the AI Verdict column" style={{border: '1px solid gray'}} width="800" />
+1. In the sidebar or on the details page, click **Investigate**. On the details page, the button is in the alert header and the **AI Investigation** tab shows **Not Investigated** until you run one.<br/><img src={useBaseUrl('img/alerts/monitors/root-cause-agent-ai-investigation-tab.png')} alt="Root Cause Agent investigation running with a progress bar" style={{border: '1px solid gray'}} width="800" />
 
 Full results populate in the **AI Investigation** tab.
 
@@ -58,7 +58,7 @@ Full results populate in the **AI Investigation** tab.
 
 When an investigation finishes, you'll see a box showing the AI verdict with a plain-language explanation of the root cause.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-identified.png')} alt="AI Investigation tab with full investigation results" style={{border: '1px solid gray'}} width="800" /><br/>
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-identified.png')} alt="AI Investigation tab with full investigation results" style={{border: '1px solid gray'}} width="800" /><br/>
 
 | Verdict | Meaning |
 |:--|:--|
@@ -75,7 +75,7 @@ The verdict also appears in the **AI Verdict** column of the **Alert List**, so 
 
 The investigation trace is a step-by-step record of what the agent checked, what came back, and how it reached its verdict. Use it to verify a verdict without re-running the investigation yourself. Anyone who can view the alert can view its trace.
 
-On the **AI Investigation** tab, click **View Full Investigation Process** in the **AI Verdict** box.<br/><img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-trace-link.png')} alt="AI Verdict box with the View Full Investigation Process link highlighted" style={{border: '1px solid gray'}} width="800" />
+On the **AI Investigation** tab, click **View Full Investigation Process** in the **AI Verdict** box.<br/><img src={useBaseUrl('img/alerts/monitors/root-cause-agent-trace-link.png')} alt="AI Verdict box with the View Full Investigation Process link highlighted" style={{border: '1px solid gray'}} width="800" />
 
 The trace opens in a side panel next to the alert, titled **How this investigation got to its answer**. While an investigation is running, the panel adds steps as the agent works. The panel includes the following sections.
 
@@ -90,31 +90,31 @@ Click **View Alert in Sumo Logic** at the bottom of the panel to return to the a
 
 This section shows a summary, a confirmed root cause, a baseline check that compares the alert to earlier activity, and the causes the agent ruled out. Each investigation also lists the **Knowledge sources** it drew on, such as runbooks associated with the monitor, knowledge you provide in Dojo Studio, and what the agent learned from previous investigations.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-what-happened.png')} alt="What Happened section with the investigation summary and knowledge sources" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-what-happened.png')} alt="What Happened section with the investigation summary and knowledge sources" style={{border: '1px solid gray'}} width="800" />
 
 ### Execution history
 
 This table lists each run of the underlying monitor query, including the data scanned and credits consumed, so you can see the usage pattern that led to the alert.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-ex-history.png')} alt="Execution History timeline for an investigation" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-ex-history.png')} alt="Execution History timeline for an investigation" style={{border: '1px solid gray'}} width="800" />
 
 ### What was ruled out
 
 This section lists the causes the agent considered and excluded, so you can see what did not explain the alert.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-ruled-out.png')} alt="Causes the agent ruled out during the investigation" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-ruled-out.png')} alt="Causes the agent ruled out during the investigation" style={{border: '1px solid gray'}} width="800" />
 
 ### Key Findings
 
 This section lists the main points uncovered by the investigation, each with a short statement of what it means. Each finding lists the evidence that produced it as chips named for the underlying query, so you can verify the result yourself.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-key-findings.png')} alt="Key Findings section with evidence chips for each finding" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-key-findings.png')} alt="Key Findings section with evidence chips for each finding" style={{border: '1px solid gray'}} width="800" />
 
 ### Recommended Actions
 
 After the Root Cause Agent investigates an alert, it generates contextually appropriate **Recommended Actions** that you can review without leaving the alert page. Each action has a title and an explanation, such as adding a time range to a query or reviewing a monitor definition. The agent generates recommendations for every investigated alert, and they update as the agent uncovers more context when you continue the investigation in Mobot. The agent does not take remediation actions on its own. Executing a recommended action by clicking **Execute**, which requires your explicit approval, is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/).
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-rec-actions.png')} alt="Recommended Actions list with suggested next steps" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-rec-actions.png')} alt="Recommended Actions list with suggested next steps" style={{border: '1px solid gray'}} width="800" />
 
 ## Permissions and data access
 
@@ -139,9 +139,9 @@ Learn more about these tabs in [Alert Response](/docs/alerts/monitors/alert-resp
 
 From the **AI Investigation** tab, you can continue the investigation conversationally in [Mobot](/docs/dojo-ai/mobot), with the full context of the investigation already loaded.
 
-<img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-mobot.png')} alt="Continuing an investigation conversationally in Mobot" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/alerts/monitors/root-cause-agent-mobot.png')} alt="Continuing an investigation conversationally in Mobot" style={{border: '1px solid gray'}} width="800" />
 
-Click **Ask Mobot** at the top of the alert page to continue with the Root Cause Agent. To switch to a custom agent, click the dropdown next to **Ask Mobot** and select it.<br/><img src={useBaseUrl('img/dojo-ai/agents/root-cause-agent-ask-mobot.png')} alt="Ask Mobot button with the dropdown for switching agents highlighted" style={{border: '1px solid gray'}} width="400" />
+Click **Ask Mobot** at the top of the alert page to continue with the Root Cause Agent. To switch to a custom agent, click the dropdown next to **Ask Mobot** and select it.<br/><img src={useBaseUrl('img/alerts/monitors/root-cause-agent-ask-mobot.png')} alt="Ask Mobot button with the dropdown for switching agents highlighted" style={{border: '1px solid gray'}} width="400" />
 
 You can also click one of the suggested follow-up questions to autopopulate it in Mobot. The full AI investigation appears in Mobot under the selected agent. From here, ask a follow-up question specific to the alert you're investigating.
 
@@ -187,6 +187,7 @@ No. See [Is customer data or PII used to train AI models?](/docs/dojo-ai/trust-d
 
 ## Additional resources
 
+* [Value Overview](/docs/manage/manage-subscription/value-overview). See the estimated time the agent saves your team.
 * [Example Prompts for Mobot](/docs/dojo-ai/mobot/example-prompts). Find more example prompts here to continue your root cause observability investigation.
 * [Sumo Logic | DojoAI](https://www.sumologic.com/solutions/dojo-ai). Learn about DojoAI, Sumo Logic's multi-agent AI platform, and the other specialized agents alongside the Root Cause Agent.
 * [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How Sumo Logic's AI agents fit alongside Mobot, the SOC Analyst Agent, and the Sumo Logic MCP server.

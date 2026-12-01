@@ -33,10 +33,6 @@ If you need a higher limit, contact your account team.
 
 Yes. A single prompt can be up to 40,000 characters.
 
-### Does Mobot's licensing model and limits apply to SOC Analyst Agent investigations?
-
-No. When you click **Ask Mobot** from an Investigated Insight, those interactions are governed by [SOC Analyst Agent licensing](/docs/dojo-ai/agents/soc-analyst-agent/#availability) — up to 30 prompts per user per day — not the standard Mobot limit above.
-
 ### Is there a cost to use Mobot?
 
 No. Mobot is included at no additional cost for any Sumo Logic customer on an active credit-based subscription ([Flex](/docs/manage/partitions/flex) or [tiered](/docs/manage/partitions/data-tiers/searching-data-tiers/)). There is no upfront consumption charge, and each account receives a fair-use capacity designed to cover the vast majority of use cases.
@@ -44,12 +40,6 @@ No. Mobot is included at no additional cost for any Sumo Logic customer on an ac
 When Mobot runs a log analysis, the underlying data scan is charged the same way as a user-initiated search. See [Search behavior and data tier access](/docs/dojo-ai/mobot/about#search-behavior-and-data-tier-access).
 
 If your organization previously turned off Sumo Logic AI or an earlier version of Mobot, an administrator needs to turn it back on before you can use it. See [Opting out](/docs/dojo-ai/mobot/about#opting-out).
-
-### Does the Log Analysis Agent make recommendations on its own?
-
-Yes. In the background, the Log Analysis Agent finds coverage gaps across the Sumo environment and suggests creating monitors on them to catch issues proactively. You review each recommendation and decide what to do, so nothing changes automatically.
-
-The Recommendations feature is in Private Preview. To participate, contact your Sumo Logic account representative.
 
 ### Can Mobot detect what sources or integrations I don't have set up?
 

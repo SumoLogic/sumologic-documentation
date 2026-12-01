@@ -3,6 +3,12 @@ id: example-prompts
 title: Mobot Example Prompts
 sidebar_label: Mobot Example Prompts ✨
 description: A library of example prompts for Sumo Logic's Mobot, covering security and observability investigations, platform administration, and how-to questions.
+keywords:
+  - mobot
+  - example prompts
+  - dojoai
+  - log analysis
+  - natural language queries
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';

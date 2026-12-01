@@ -2,7 +2,7 @@
 id: trust-data-faq
 title: AI Trust and Data FAQ
 sidebar_label: Trust and Data FAQ ✨
-description: Answers about how Sumo Logic's AI and machine learning features handle your data, including training, retention, third-party access, certifications, and FedRAMP availability.
+description: Find answers about how Sumo Logic AI and machine learning features handle your data, including training, retention, third-party access, and FedRAMP.
 keywords:
    - dojo ai
    - ai trust
@@ -16,9 +16,15 @@ keywords:
 
 This page answers common questions about how Sumo Logic's AI and machine learning features handle your data. For an overview of our AI capabilities, see [AI Capabilities](/docs/dojo-ai). To turn AI features on or off, see [Feature Management](/docs/dojo-ai/about/#feature-management).
 
+### Does the Log Analysis Agent make recommendations on its own?
+
+Yes. In the background, the Log Analysis Agent finds coverage gaps across the Sumo environment and suggests creating monitors on them to catch issues proactively. You review each recommendation and decide what to do, so nothing changes automatically.
+
+The Recommendations feature is in Private Preview. To participate, contact your Sumo Logic account representative.
+
 ### Do DojoAI agents access customer data?
 
-Yes. Capabilities like Mobot and the SOC Analyst Agent process customer telemetry to perform investigations, run queries, and generate findings. All processing occurs securely within your platform context, and customer data is never used to train generalized AI models.
+Yes. Capabilities like Mobot, the SOC Analyst Agent, and the Root Cause Agent process customer telemetry to perform investigations, run queries, and generate findings. All processing occurs securely within your platform context, and customer data is never used to train generalized AI models.
 
 Administrators can turn off DojoAI capabilities at any time through **Feature Management** or by submitting a support ticket. Customers that previously opted out of Sumo Logic AI capabilities will not get access to these or future AI capabilities until they explicitly opt back in.
 

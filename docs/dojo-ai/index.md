@@ -1,6 +1,6 @@
 ---
 slug: /dojo-ai
-title: Dojo AI
+title: DojoAI
 description: Find Sumo Logic's AI capabilities in one place, including Mobot, the agents, tools, skills, and our MCP server.
 keywords:
   - ai
@@ -16,28 +16,32 @@ keywords:
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 :::tip
-Look for the sparkle icon (✨) in the docs table of contents to find AI features.
+Look for the sparkle icon (✨) throughout our table of contents to find AI features.
 :::
 
 <div className="box-wrapper">
 <div className="box smallbox card">
   <div className="container">
+  <a href={useBaseUrl('docs/dojo-ai/about')}><img src={useBaseUrl('img/icons/operations/dojo-ai.png')} alt="DojoAI icon" width="50"/><h4>About DojoAI</h4></a>
+  <p>Learn about DojoAI features and functionality.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/dojo-ai/agents')}><img src={useBaseUrl('img/icons/operations/generic-agent.png')} alt="Agents icon" width="50"/><h4>DojoAI Agents</h4></a>
+  <p>Investigate Cloud SIEM insights and monitor alerts with evidence-backed findings.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/dojo-ai/dojo-studio')}><img src={useBaseUrl('img/icons/operations/generic-agent.png')} alt="Dojo Studio icon" width="50"/><h4>Dojo Studio</h4></a>
+  <p>Create, configure, and manage agents, including their instructions, knowledge, and tasks.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
   <a href={useBaseUrl('docs/dojo-ai/mobot')}><img src={useBaseUrl('img/icons/operations/mobot.png')} alt="Mobot icon" width="50"/><h4>Mobot</h4></a>
   <p>Ask questions about your logs and security data in natural language, and create monitors, dashboards, and playbooks.</p>
-  </div>
-</div>
-<!--
-<div className="box smallbox card">
-  <div className="container">
-  <a href={useBaseUrl('docs/dojoai')}><img src={useBaseUrl('img/icons/operations/dojo-ai.png')} alt="DojoAI icon" width="50"/><h4>DojoAI</h4></a>
-  <p>Configure DojoAI agents and settings.</p>
-  </div>
-</div>
--->
-<div className="box smallbox card">
-  <div className="container">
-  <a href={useBaseUrl('docs/dojo-ai/agents/soc-analyst-agent')}><img src={useBaseUrl('img/icons/operations/soc-analyst-agent.png')} alt="SOC Analyst Agent icon" width="50"/><h4>SOC Analyst Agent</h4></a>
-  <p>Automatically investigate Cloud SIEM insights and get an AI verdict with supporting evidence.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -48,20 +52,8 @@ Look for the sparkle icon (✨) in the docs table of contents to find AI feature
 </div>
 <div className="box smallbox card">
   <div className="container">
-  <a href={useBaseUrl('docs/manage/ingestion-volume/data-volume-index/#ask-mobot-about-data-volume')}><img src={useBaseUrl('img/icons/operations/data-volume.png')} alt="Data volume icon" width="50"/><h4>Data Volume Index Skill</h4></a>
-  <p>Ask Mobot about tracking ingestion volume by source with without writing a query.</p>
-  </div>
-</div>
-<div className="box smallbox card">
-  <div className="container">
-  <a href={useBaseUrl('docs/integrations/aiml')}><img src={useBaseUrl('img/icons/operations/machine-learning-operators.png')} alt="AI and ML apps icon" width="50"/><h4>AI and ML Apps</h4></a>
-  <p>Collect, analyze, and act on data from AI platforms such as Amazon Bedrock, Claude Compliance, and GitHub Copilot.</p>
-  </div>
-</div>
-<div className="box smallbox card">
-  <div className="container">
-  <a href={useBaseUrl('docs/dojo-ai/about/#feature-management')}><img src={useBaseUrl('img/icons/operations/manage.png')} alt="Feature Management icon" width="50"/><h4>Feature Management</h4></a>
-  <p>Turn Mobot, Parse Assist, the SOC Analyst Agent, and MCP server access on or off, and audit DojoAI activity.</p>
+  <a href={useBaseUrl('docs/dojo-ai/other-ai-features')}><img src={useBaseUrl('img/icons/operations/machine-learning-operators.png')} alt="Other AI and ML features icon" width="50"/><h4>Other AI and ML Features</h4></a>
+  <p>App integrations for AI platforms, plus classical machine learning features beyond DojoAI.</p>
   </div>
 </div>
 <div className="box smallbox card">

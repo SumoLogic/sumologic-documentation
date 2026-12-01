@@ -3,6 +3,12 @@ id: soc-recommendation-and-response
 title: SOC Recommendation and Response
 sidebar_label: SOC Recommendation and Response ✨
 description: Execute recommended actions from the SOC Analyst Agent to respond to Cloud SIEM insights, with explicit analyst approval and your own credentials.
+keywords:
+  - soc recommendation and response
+  - soc analyst agent
+  - dojoai
+  - recommended actions
+  - cloud siem
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';

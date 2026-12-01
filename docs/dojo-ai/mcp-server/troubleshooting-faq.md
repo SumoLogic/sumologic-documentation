@@ -2,7 +2,7 @@
 id: troubleshooting-faq
 title: MCP Troubleshooting and FAQ
 sidebar_label: Troubleshooting and FAQ ✨
-description: Resolve common Sumo Logic MCP server errors and find answers to frequently asked questions.
+description: Resolve common Sumo Logic MCP server errors, such as IP allowlist blocks, and find answers to frequently asked questions about access, security, and usage.
 keywords:
   - mcp server
   - troubleshooting

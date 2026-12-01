@@ -98,7 +98,7 @@ import SumoAcademy from '../reuse/sumo-logic-academy.md';
 </div>
 <div className="box smallbox card">
   <div className="container">
-  <a href={useBaseUrl('docs/ai')}><img src={useBaseUrl('img/icons/general/generic-agent-icon.png')} alt="Generic AI and agent icon" width="40"/><h4>AI Capabilities</h4></a>
+  <a href={useBaseUrl('docs/dojo-ai')}><img src={useBaseUrl('img/icons/general/generic-agent-icon.png')} alt="Generic AI and agent icon" width="40"/><h4>AI Capabilities</h4></a>
   <p>Investigate incidents, triage insights, and optimize your platform with DojoAI's agents, powered by AI- and ML-backed features across Sumo Logic.</p>
   </div>
 </div>
