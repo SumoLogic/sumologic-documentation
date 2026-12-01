@@ -13,6 +13,8 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+<img src={useBaseUrl('img/icons/operations/log-analysis-agent.png')} alt="Log Analysis Agent icon" width="40"/>
+
 <p><a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a></p>
 
 :::info
