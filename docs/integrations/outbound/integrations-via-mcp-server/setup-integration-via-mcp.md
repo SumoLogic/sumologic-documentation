@@ -182,7 +182,7 @@ Use API key authentication when the vendor requires a key in a custom request he
 
 ## Redirect (callback) URLs
 
-Register the URL for your deployment at the vendor before you click **Connect** only when you use **Use your own credentials**. The other cases differ:
+Register the URL for your deployment at the vendor before you click **Connect** only when you use **Use your own credentials** authorization. The other cases differ:
 
 - **Auto-register (Atlassian, AWS)**. There is nothing to register. Atlassian needs an admin to allow the Sumo Logic domain once, and AWS has already approved the Sumo Logic URLs.
 - **Sumo Logic managed app (GitHub)**. There is nothing to register, but an organization owner may need to approve the app.
