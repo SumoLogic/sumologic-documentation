@@ -104,8 +104,6 @@ If you cannot use the plugin, register the MCP server directly. Replace `<MCP-se
 1. Launch Claude Code, run `/mcp`, and select **sumo-logic** > **Authenticate**.
 1. Install the [sumo-investigator skill](/docs/api/mcp-server#improve-investigations-with-the-sumo-investigator-skill) so Claude Code can route investigative questions.
 
-For more detail, see [How to configure the MCP server in Claude Code CLI](/docs/api/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli).
-
 </details>
 
 ### Use the plugin
@@ -214,7 +212,7 @@ DevOps Agent then shows the tools that are available from the Sumo Logic MCP ser
 
 For a client without a Sumo Logic plugin, such as Cursor, Codex, or ChatGPT, connect to the MCP server manually and install the skill file yourself:
 
-1. Register the MCP server in your client. See [How to configure the MCP server in Claude Code CLI](/docs/api/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli) for an example, and use the [endpoint for your deployment](/docs/api/mcp-server#mcp-server-endpoints).
+1. Register the MCP server in your client, using the [endpoint for your deployment](/docs/api/mcp-server#mcp-server-endpoints).
 1. Download and install the sumo-investigator skill. See [Improve investigations with the sumo-investigator skill](/docs/api/mcp-server#improve-investigations-with-the-sumo-investigator-skill).
 
 If your client does not support CIMD, see [How to set up MCP without CIMD](/docs/api/mcp-server#how-to-set-up-mcp-without-cimd).
