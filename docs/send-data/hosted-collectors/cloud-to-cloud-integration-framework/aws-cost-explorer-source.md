@@ -5,7 +5,7 @@ sidebar_label: AWS Cost Explorer
 keywords:
   - cloud-to-cloud
   - aws-cost-explorer
-description: Learn how to retrieve cost and usage data from AWS Cost Explorer into the Sumo Logic environment.
+description: Learn how to collect daily AWS cost and usage data from AWS Cost Explorer into Sumo Logic, with cost groupings, metrics, filters, and role-based or key access.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -16,6 +16,10 @@ The Sumo Logic source for AWS Cost Explorer collects daily cost and usage data f
 
 :::important
 AWS charges **$0.01 for each Cost Explorer API request**, and most settings on this Source change the number of requests. Review [AWS API cost](#aws-api-cost) before you enable more than the default cost groupings or load a long history.
+:::
+
+:::warning
+This version of the Source uses a new configuration schema. The `accessID`, `accessKey`, `granularity`, and `costMetrics` fields are replaced by `authentication`, `groupings`, `metrics`, and `pollingIntervalHour`. Existing sources and Terraform configurations that use the old fields are not migrated. You need to create a new AWS Cost Explorer source, and update any Terraform or JSON configurations to the new schema described in [JSON Configuration](#json-configuration).
 :::
 
 ## Data collected
@@ -34,7 +38,7 @@ Before you create the Source, complete the following in AWS.
 
 #### Enable Cost Explorer
 
-Cost Explorer must be turned on in the AWS account. In the AWS console, go to **Billing and Cost Management > Cost Explorer** and enable it. The first time you enable it, AWS can take up to 24 hours to prepare your data.
+You need to turn on Cost Explorer in the AWS account. In the AWS console, go to **Billing and Cost Management > Cost Explorer** and enable it. The first time you enable it, AWS can take up to 24 hours to prepare your data.
 
 #### Choose the AWS account
 
@@ -121,7 +125,7 @@ To configure an AWS Cost Explorer Source:
 1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you will see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it is ignored and marked as **Dropped**.
 1. **AWS Access**. Select **Role-based access** (recommended) and enter the **Role ARN**, or select **Key access** and enter the **Access Key ID** and **Secret Access Key**. See [Authentication](#authentication).
 1. **Cost Data**.
    * **Cost Groupings**. Select how the cost is broken down. Each grouping is a separate series of paid AWS requests and a full view of the same total cost, so do not add groupings together. The default is **Service by account** and **Service by region**.
@@ -138,7 +142,7 @@ To configure an AWS Cost Explorer Source:
 
      Service by usage type and Service by operation produce the most records and the most AWS requests.
    * **Cost Metrics**. Select one or more of **Unblended Cost**, **Amortized Cost**, **Blended Cost**, **Net Unblended Cost** and **Net Amortized Cost**. The default is Unblended Cost and Amortized Cost. For details, see Amazon's [Understanding your AWS Cost Datasets: A Cheat Sheet](https://aws.amazon.com/blogs/aws-cloud-financial-management/understanding-your-aws-cost-datasets-a-cheat-sheet/). All selected metrics share one AWS request, so more metrics add records in Sumo Logic but do not raise your AWS bill.
-   * **Group Cost by Tags**. Select to also collect cost by service and cost allocation tag. Enter the **Tag Keys** as a comma-separated list, for example `team,project`. You can enter up to 10 keys. Keys are case-sensitive and each key must already be activated in AWS Billing. Each key is one more series of paid requests.
+   * **Group Cost by Tags**. Select to also collect cost by service and cost allocation tag. Enter the **Tag Keys** as a comma-separated list, for example `team,project`. You can enter up to 10 keys. Keys are case-sensitive and each key needs to be activated in AWS Billing. Each key is one more series of paid requests.
 1. (Optional) **Filters**. Use these to collect only part of your cost.
    * **Only These Accounts**. A comma-separated list of 12-digit account IDs (up to 100), for example `111111111111,222222222222`. Leave empty for all accounts.
    * **Only These Regions**. Select the regions to include. Leave empty for all regions, including global and no-region cost. Select `global` for global services such as Amazon CloudFront, Amazon Route 53 and AWS IAM, and `NoRegion` for cost that belongs to no region.
@@ -279,7 +283,7 @@ Sources can be configured using UTF-8 encoded JSON files with the [Collector Man
 | groupings | String array | No | `["SERVICE,LINKED_ACCOUNT", "SERVICE,REGION"]` | The cost groupings to collect. Allowed values: `SERVICE,LINKED_ACCOUNT`, `SERVICE,REGION`, `SERVICE,USAGE_TYPE`, `SERVICE,PURCHASE_TYPE`, `SERVICE,OPERATION`, `LINKED_ACCOUNT,RECORD_TYPE` and `INSTANCE_TYPE,REGION`. Each grouping is a separate series of paid AWS requests. | `["SERVICE,LINKED_ACCOUNT", "SERVICE,REGION"]` |
 | metrics | String array | No | `["UnblendedCost", "AmortizedCost"]` | The cost metrics to collect. Allowed values: `UnblendedCost`, `AmortizedCost`, `BlendedCost`, `NetUnblendedCost` and `NetAmortizedCost`. At least one is required. | `["UnblendedCost", "AmortizedCost"]` |
 | enableTagGrouping | Boolean | No | `false` | Collect additional cost groupings by cost allocation tag, each combined with the service. | `true` |
-| tagKeys | String | Yes, if `enableTagGrouping` is `true` | `null` | Comma-separated cost allocation tag keys. Up to 10 keys, each up to 128 characters. Keys are case-sensitive and must be activated in AWS Billing. | `"team,project"` |
+| tagKeys | String | Yes, if `enableTagGrouping` is `true` | `null` | Comma-separated cost allocation tag keys. Up to 10 keys, each up to 128 characters. Keys are case-sensitive and need to be activated in AWS Billing. | `"team,project"` |
 | filterAccountIds | String | No | `null` | Only include these linked accounts. Comma-separated 12-digit account IDs, up to 100. | `"111111111111,222222222222"` |
 | filterRegions | String array | No | `null` | Only include these regions. Allowed values: the commercial AWS regions, such as `us-east-1`, plus `global` and `NoRegion`. | `["us-east-1", "global"]` |
 | backfillDays | Integer | No | `0` | The number of days of history to collect when the Source starts, from 0 to 395. See [Backfill](#backfill). | `30` |
@@ -291,7 +295,7 @@ Sources can be configured using UTF-8 encoded JSON files with the [Collector Man
 |:---|:---|:---|:---|:---|
 | authentication.type | String | Yes | `AWSRoleBasedAuthentication` for an IAM role (default, recommended), or `S3BucketAuthentication` for an access key and secret. The second value keeps the name of the shared AWS access type, although it is not specific to S3. | `"AWSRoleBasedAuthentication"` |
 | authentication.roleARN | String | Yes, if the type is `AWSRoleBasedAuthentication` | The ARN of the IAM role in your AWS account. | `"arn:aws:iam::123456789012:role/SumoCostExplorerRole"` |
-| authentication.awsId | String | Yes, if the type is `S3BucketAuthentication` | The access key ID of the IAM user. It must be a long-term key. | `"AKIAIOSFODNN7EXAMPLE"` |
+| authentication.awsId | String | Yes, if the type is `S3BucketAuthentication` | The access key ID of the IAM user. You need to use a long-term key. | `"AKIAIOSFODNN7EXAMPLE"` |
 | authentication.awsKey | String | Yes, if the type is `S3BucketAuthentication` | The secret access key of the IAM user. It is write-only and is never returned. | `"********"` |
 
 ### JSON example
