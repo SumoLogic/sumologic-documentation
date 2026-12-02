@@ -298,6 +298,9 @@ Existing runbooks work here as they are. The impossible-travel runbook below is 
 
 | What to capture | Example knowledge entries |
 |:--|:--|
+| Change correlation | `cart-service` deploys go through Argo CD. Treat any deploy or config change within 30 minutes of a latency alert as the leading hypothesis, and pull the diff from Argo CD. |
+| Crash loop sizing | For a pod in `CrashLoopBackOff`, a last termination reason of `OOMKilled` means the memory limit is too low. Size the new limit from the 7-day p95 memory usage. |
+| Route-level latency | `cart-service` traces record the HTTP route in the `http.route` attribute. When latency is high, break it down by `http.route` to see whether one endpoint or all of them are slow. |
 | Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
 | Escalation path | If an RCA points to a third party such as Cloudflare or Twilio, open a ticket in Jira project `VENDOR-INCIDENT`, link the vendor status page, and page the on-call incident commander. Do not page the internal service team. |
 
@@ -428,7 +431,7 @@ Each example shows the three fields you enter in **Add Skill**.
 * **Short description**. Find out whether a latency or error alert was caused by a recent change.
 * **What the skill does**.
   1. Compare the alert start time to the last deploy and the last feature flag change.
-  1. If either falls within 60 minutes, treat it as the leading hypothesis and pull the diff.
+  1. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.
   1. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.
   1. Open the slowest traces and name the span that accounts for most of the time.
   1. Report the likely cause, your confidence, and what you could not check.
@@ -453,7 +456,7 @@ Each example shows the three fields you enter in **Add Skill**.
 Consider a skill when:
 
 * **You want a consistent route**. The same first check and the same answer shape on a recurring kind of investigation.
-* **The runbook mixes facts and steps**. Put only the steps in the skill.
+* **The runbook mixes facts and steps**. Put the steps in the skill and the facts in knowledge.
 * **The runbook is written for a person**. Background, screenshots, and history help a reader but add length for the agent. A skill is a short version of the steps.
 
 Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries, names, and thresholds, or when you want the agent to cite it in its results.
