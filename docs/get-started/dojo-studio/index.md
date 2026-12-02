@@ -199,7 +199,7 @@ Adding, changing, or deleting knowledge requires the Administrator role or Manag
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Without knowledge, an agent reasons from your telemetry and its general training alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
+Without knowledge, an agent reasons from your telemetry and the foundational model's general awareness alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
 
 Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause Agent, and custom agents, in two places:
 
