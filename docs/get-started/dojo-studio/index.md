@@ -218,7 +218,7 @@ You can teach your DojoAI agents organizational information you want it to remem
 * **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](#operational-workflows).
 * **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](#historical-learning-and-team-judgment).
 
-Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates. If you want the agent to follow a procedure the same way each time, consider a [skill](#skills) instead, and keep the facts the procedure relies on in knowledge. See [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
+Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates, or use a [skill](#skills) for procedures you want followed the same way each time.
 
 #### How to add an agent knowledge source
 
@@ -277,7 +277,11 @@ The standing facts about how your organization and systems are set up, how they 
 
 ##### Operational workflows
 
-The procedures and standards your team follows when it investigates and resolves incidents. You can add runbooks as they are. To have the agent follow a procedure the same way every time, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
+The procedures and standards your team follows when it investigates and resolves incidents.
+
+:::note
+Existing runbooks work here as they are. If you want the agent to follow a procedure in a consistent order and answer format, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
+:::
 
 **Security examples**
 
