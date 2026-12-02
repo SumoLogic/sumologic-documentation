@@ -39,8 +39,8 @@ AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrat
 
 | Client | Setup path | Plugin or connector |
 | :----- | :--------- | :------------------ |
-| GitHub Copilot (VS Code and CLI) | [Plugin](#set-up-github-copilot) | `sumo-logic` |
-| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | `sumologic-mcp` |
+| GitHub Copilot (VS Code and CLI) | [Plugin](#set-up-github-copilot) | [`sumo-logic`](https://awesome-copilot.github.com/plugin/sumo-logic/) |
+| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | [`sumologic-mcp`](https://claude.com/marketplace/plugins/sumologic-mcp) |
 | Kiro | [Power](#set-up-kiro) | Sumo Logic power |
 | AWS DevOps Agent | [Capability provider](#set-up-aws-devops-agent) | Sumo Logic capability provider |
 | Cursor, Codex, ChatGPT, and other MCP clients | [Manual setup](#set-up-other-clients) | None. Plugins for Cursor and Codex are coming soon. |
@@ -213,7 +213,7 @@ DevOps Agent then shows the tools that are available from the Sumo Logic MCP ser
 For a client without a Sumo Logic plugin, such as Cursor, Codex, or ChatGPT, connect to the MCP server manually and install the skill file yourself:
 
 1. Register the MCP server in your client, using the [endpoint for your deployment](/docs/api/mcp-server#mcp-server-endpoints).
-1. Download and install the sumo-investigator skill. See [Improve investigations with the sumo-investigator skill](/docs/api/mcp-server#improve-investigations-with-the-sumo-investigator-skill).
+1. Install the sumo-investigator skill from the [sumologic-ai-plugins repository](https://github.com/SumoLogic/sumologic-ai-plugins/tree/main/skills/sumo-investigator). See [Improve investigations with the sumo-investigator skill](/docs/api/mcp-server#improve-investigations-with-the-sumo-investigator-skill) for steps.
 
 If your client does not support CIMD, see [How to set up MCP without CIMD](/docs/api/mcp-server#how-to-set-up-mcp-without-cimd).
 
