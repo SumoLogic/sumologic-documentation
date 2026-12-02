@@ -40,7 +40,7 @@ AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrat
 | Client | Setup path | Plugin or connector |
 | :----- | :--------- | :------------------ |
 | GitHub Copilot (VS Code and CLI) | [Plugin](#set-up-github-copilot) | [`sumo-logic`](https://awesome-copilot.github.com/plugin/sumo-logic/) |
-| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | [`sumologic-mcp`](https://claude.com/marketplace/plugins/sumologic-mcp) |
+| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | [`sumologic-mcp`](https://claude.ai/customize/plugins/id/2d1243a7-5235-48bc-a354-7a518f0d4129%40anthropic-plugin-directory) plugin or [Sumo Logic connector](https://claude.ai/directory/sumo-logic) |
 | Kiro | [Power](#set-up-kiro) | Sumo Logic power |
 | AWS DevOps Agent | [Capability provider](#set-up-aws-devops-agent) | Sumo Logic capability provider |
 | Cursor, Codex, ChatGPT, and other MCP clients | [Manual setup](#set-up-other-clients) | None. Plugins for Cursor and Codex are coming soon. |
@@ -74,6 +74,8 @@ To invoke the investigation skill directly, use `/sumo-investigator`, for exampl
 ## Set up Claude Code and Claude Cowork
 
 ### Install the Claude plugin
+
+You can install the [`sumologic-mcp` plugin](https://claude.ai/customize/plugins/id/2d1243a7-5235-48bc-a354-7a518f0d4129%40anthropic-plugin-directory) from the Claude plugin directory, or add the [Sumo Logic connector](https://claude.ai/directory/sumo-logic) from the Claude connector directory. The following steps use the plugin.
 
 - **Claude Code**. Run `/plugin`, search for `sumologic-mcp`, and install it.
 - **Claude Cowork**. Select **Customize** > **Plugins** > **Discover**, search for `sumologic-mcp`, and add it.
