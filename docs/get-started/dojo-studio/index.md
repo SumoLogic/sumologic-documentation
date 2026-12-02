@@ -199,9 +199,7 @@ Adding, changing, or deleting knowledge requires the Administrator role or Manag
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Knowledge is scoped to the agent. Knowledge belongs to the agent you add it to. For example, knowledge added to Root Cause Agent - Team X is not available to Root Cause Agent - Team Y, and the reverse is also true.
-
-Without this context, an agent reasons from your telemetry and its general training alone. A security agent does not know that a particular IP address is your vulnerability scanner, or that a Friday spike in authentication failures is your scheduled penetration test. An observability agent does not know that a burst of pod restarts is your monthly node upgrade, or that two different service names refer to the same system. Knowledge closes that gap and keeps it closed. Over time, the agent's verdicts and follow-ups reflect your environment and your team's judgment rather than a generic baseline.
+Without knowledge, an agent reasons from your telemetry and its general training alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
 
 Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause Agent, and custom agents, in two places:
 
@@ -381,7 +379,7 @@ Skills add value in three ways:
 
 A useful test: knowledge is what the agent looks up, and a skill is what the agent carries out. Skills can point to knowledge, so the facts stay in one place. For example, a skill can say "compare the ASN to the approved VPN ranges in knowledge" without copying the ranges.
 
-#### Skills on the Skills page
+#### View and add skills
 
 The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
 
@@ -398,13 +396,11 @@ Each example shows the three fields you enter in **Add Skill**.
 
 **Impossible-travel review (SOC Analyst Agent)**
 
-* **Name**. Impossible travel review
-* **Short description**. Decide whether an impossible-travel Insight is a compromised account or expected VPN behavior.
-* **What the skill does**.
-  1. Pull the user's last five Okta sign-ins and record the ASN for each, not just the geolocation.
-  1. Compare each ASN to the approved corporate VPN ranges in knowledge. If all match, conclude "expected" and stop.
-  1. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour.
-  1. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead.
+| Field | What to enter |
+|:--|:--|
+| **Name** | Impossible travel review |
+| **Short description** | Decide whether an impossible-travel Insight is a compromised account or expected VPN behavior. |
+| **What the skill does** | 1. Pull the user's last five Okta sign-ins and record the ASN for each, not just the geolocation.<br/>2. Compare each ASN to the approved corporate VPN ranges in knowledge. If all match, conclude "expected" and stop.<br/>3. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour.<br/>4. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
 
 **Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected.
 
@@ -412,14 +408,11 @@ Each example shows the three fields you enter in **Add Skill**.
 
 **Phishing triage (SOC Analyst Agent)**
 
-* **Name**. Phishing triage
-* **Short description**. Size the blast radius of a suspected phishing email.
-* **What the skill does**.
-  1. Extract the sender, reply-to, subject, and any URLs or attachment hashes.
-  1. Check URLs and hashes against available reputation sources. If none are connected, say so.
-  1. Find every other recipient of the same message.
-  1. Check proxy and DNS logs for clicks from those recipients.
-  1. Report the verdict, the number of recipients and clicks, and the accounts to review first.
+| Field | What to enter |
+|:--|:--|
+| **Name** | Phishing triage |
+| **Short description** | Size the blast radius of a suspected phishing email. |
+| **What the skill does** | 1. Extract the sender, reply-to, subject, and any URLs or attachment hashes.<br/>2. Check URLs and hashes against available reputation sources. If none are connected, say so.<br/>3. Find every other recipient of the same message.<br/>4. Check proxy and DNS logs for clicks from those recipients.<br/>5. Report the verdict, the number of recipients and clicks, and the accounts to review first. |
 
 **Value added**. "Is this email bad?" is rarely the question that sets severity. "Who else got it, and who clicked?" is. The skill steers the agent to answer that second question in every investigation.
 
@@ -427,27 +420,21 @@ Each example shows the three fields you enter in **Add Skill**.
 
 **Post-deploy regression check (Root Cause Agent)**
 
-* **Name**. Post-deploy regression check
-* **Short description**. Find out whether a latency or error alert was caused by a recent change.
-* **What the skill does**.
-  1. Compare the alert start time to the last deploy and the last feature flag change.
-  1. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.
-  1. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.
-  1. Open the slowest traces and name the span that accounts for most of the time.
-  1. Report the likely cause, your confidence, and what you could not check.
+| Field | What to enter |
+|:--|:--|
+| **Name** | Post-deploy regression check |
+| **Short description** | Find out whether a latency or error alert was caused by a recent change. |
+| **What the skill does** | 1. Compare the alert start time to the last deploy and the last feature flag change.<br/>2. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.<br/>3. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.<br/>4. Open the slowest traces and name the span that accounts for most of the time.<br/>5. Report the likely cause, your confidence, and what you could not check. |
 
 **Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause.
 
 **Crash loop diagnosis (Root Cause Agent)**
 
-* **Name**. Crash loop diagnosis
-* **Short description**. Explain why a pod is restarting and recommend a fix.
-* **What the skill does**.
-  1. Read the last termination reason first.
-  1. If it is `OOMKilled`, compare the memory limit to 7-day p95 usage and recommend a new limit.
-  1. If it is a non-zero exit code, read the last 100 log lines from the previous container and look for config or startup errors.
-  1. Check whether the restarts fall inside a known change window in knowledge before calling them abnormal.
-  1. Report the cause and one recommended action.
+| Field | What to enter |
+|:--|:--|
+| **Name** | Crash loop diagnosis |
+| **Short description** | Explain why a pod is restarting and recommend a fix. |
+| **What the skill does** | 1. Read the last termination reason first.<br/>2. If it is `OOMKilled`, compare the memory limit to 7-day p95 usage and recommend a new limit.<br/>3. If it is a non-zero exit code, read the last 100 log lines from the previous container and look for config or startup errors.<br/>4. Check whether the restarts fall inside a known change window in knowledge before calling them abnormal.<br/>5. Report the cause and one recommended action. |
 
 **Value added**. The skill guides the agent to start from the termination reason, which separates a sizing problem from a bad config, so the answer ends with a concrete recommendation.
 
