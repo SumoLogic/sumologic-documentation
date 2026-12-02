@@ -20,6 +20,19 @@ In Dojo Studio, you manage each agent's settings, instructions, knowledge, memor
 
 <img src={useBaseUrl('img/get-started/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
 
+## How an agent works
+
+An agent has four parts, which you set up in Dojo Studio:
+
+| Part | What it does | Settings |
+|:--|:--|:--|
+| **Identity** | Who the agent is, and whether it is on. | [General](#general-settings) |
+| **Context** | What the agent knows and how it works. | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
+| **Access** | Who can use or manage the agent, and what it can reach. | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
+| **Operations** | When the agent runs, and how much. | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
+
+Together, these decide how an agent investigates. Its tasks decide when it runs, its context shapes what it does, and its access limits what it can reach.
+
 ## Types of agents
 
 ### Sumo Logic-provided agents
@@ -82,6 +95,16 @@ The setting is a toggle with two states:
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
 1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
 
+#### After you create a custom agent
+
+Set up the agent in this order:
+
+1. Add [instructions](#instructions) that describe how your team works.
+1. Add [knowledge](#knowledge) and [skills](#skills) that capture your environment and procedures.
+1. Connect [integrations](#integrations) so the agent can use your tools.
+1. [Add a task](#add-a-task) so the agent runs on the alerts or Insights you choose.
+1. [Share](#sharing) the agent with the people who should use or manage it.
+
 ## Agent settings
 
 To open an agent's settings:
@@ -89,14 +112,7 @@ To open an agent's settings:
 1. Go to **Dojo AI** > **Studio**.
 1. Click an agent, such as **SOC Analyst Agent** or **Root Cause Agent**.
 
-The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation:
-
-| Group | Settings |
-|:--|:--|
-| Identity | [General](#general-settings) |
-| Context | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
-| Access | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
-| Operations | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
+The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation by the four parts in [How an agent works](#how-an-agent-works).
 
 Together, instructions, knowledge, and memories make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
 
@@ -551,15 +567,15 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 
 ### What is the difference between a Sumo Logic-provided agent and a custom agent?
 
-Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, and you can configure how they work but cannot change their name, description, or avatar. A custom agent is one you build for your own team, and you can also edit its name, description, and avatar. Custom agents are in public preview.
+Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, which you can configure but not rename. A custom agent is one you build for your team, and you can also edit its name, description, and avatar. See [Types of agents](#types-of-agents).
 
 ### How do I create a custom agent?
 
-Go to **Dojo AI** > **Studio** > **Create Agent**, then add a name, description, and avatar image. You can optionally start from an existing template.
+Go to **Dojo AI** > **Studio** > **Create Agent**. See [Create a custom agent](#create-a-custom-agent).
 
 ### Who can create custom agents?
 
-By default, everyone in your org can create custom agents. If an administrator turns on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**, you need the **Administer Dojo AI** capability to create one.
+By default, everyone in your org. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
 
 ### What is the difference between instructions and knowledge?
 
