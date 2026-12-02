@@ -41,7 +41,7 @@ With the sidebar, you can:
 
 Mobot runs the analysis and returns the results, including the queries it ran and a summary of what it found, in the sidebar.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top nav bar" style={{border: '1px solid gray'}} width="400" />
+<img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top navigation bar" style={{border: '1px solid gray'}} width="400" />
 
 ## Page context
 
