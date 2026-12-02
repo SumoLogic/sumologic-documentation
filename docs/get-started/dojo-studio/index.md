@@ -389,8 +389,6 @@ The **Skills** page lists the skills available to the agent, along with each ski
 * **Sumo Logic Core**. Managed by Sumo Logic and available to all agents. It covers capabilities every agent draws on for security and observability work. Sumo Logic maintains and expands it over time. You cannot edit it.
 * **Custom skills**. Skills you write yourself. Click **Add Skill**, then enter a name, a short description, and what the skill does.
 
-If a custom skill is relevant to an investigation, for example it lists steps to include, the agent uses it.
-
 #### Example skills
 
 Each example shows the three fields you enter in **Add Skill**.
@@ -407,7 +405,7 @@ Each example shows the three fields you enter in **Add Skill**.
   1. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour.
   1. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step.
 
-**Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected. Results follow a familiar shape, so analysts know where to look. When your VPN ranges change, you update one knowledge entry, not the skill.
+**Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected.
 
 **Phishing triage (SOC Analyst Agent)**
 
@@ -435,7 +433,7 @@ Each example shows the three fields you enter in **Add Skill**.
   1. Open the slowest traces and name the span that accounts for most of the time.
   1. Report the likely cause, your confidence, and what you could not check.
 
-**Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause and follows a short, repeatable path.
+**Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause.
 
 **Crash loop diagnosis (Root Cause Agent)**
 
@@ -452,15 +450,13 @@ Each example shows the three fields you enter in **Add Skill**.
 
 #### Turn a runbook into a skill
 
-If your team already has runbooks, you can upload them as [knowledge](#knowledge) as they are. You don't need to rewrite them.
-
 Consider a skill when:
 
 * **You want a consistent route**. The same first check and the same answer shape on a recurring kind of investigation.
-* **The runbook mixes facts and steps**. Keep facts such as VPN ranges, index names, and thresholds in knowledge, and put only the steps in the skill.
+* **The runbook mixes facts and steps**. Put only the steps in the skill.
 * **The runbook is written for a person**. Background, screenshots, and history help a reader but add length for the agent. A skill is a short version of the steps.
 
-Keep it as knowledge when it is mostly reference, such as queries, names, and thresholds, or when you want the agent to cite it in its results.
+Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries, names, and thresholds, or when you want the agent to cite it in its results.
 
 #### Write effective skills
 
