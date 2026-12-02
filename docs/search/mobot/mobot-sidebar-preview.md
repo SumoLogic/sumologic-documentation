@@ -99,7 +99,7 @@ Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as conte
 1. In the same conversation, ask Mobot to create a monitor on p99 latency for the checkout service.
 1. Confirm when Mobot asks.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-example-dashboard.png')} alt="Mobot sidebar open beside the Kubernetes - Checkout Service Health dashboard, with the Ask Mobot button, Context chip, and Personal Assistant selector highlighted" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/search/mobot/mobot-sidebar-example-dashboard.png')} alt="Mobot sidebar open beside the Kubernetes - Checkout Service Health dashboard, with numbered callouts 1 to 5 on the Ask Mobot button, Context chip, Personal Assistant selector, question, and Mobot summary, matching the steps" style={{border: '1px solid gray'}} width="800" />
 
 **Result**: The spike came from a deploy, not a traffic increase. Version 2.14.3 of payment-gateway used up its database connection pool, and latency returned to normal after the rollback. Mobot creates the monitor from these findings, and you stay on the dashboard.
 
