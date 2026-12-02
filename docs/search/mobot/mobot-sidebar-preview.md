@@ -43,8 +43,6 @@ Mobot runs the analysis and returns the results, including the queries it ran an
 
 <img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top nav bar" style={{border: '1px solid gray'}} width="400" />
 
-For example, while viewing a dashboard of Amazon Bedrock AgentCore gateway metrics, you ask `Why do invocations drop on Nov 8th?` Mobot queries the invocations metric around that date, shows hourly invocation counts in a table, and explains that the drop reflects a weekend traffic pattern rather than an outage.
-
 ## Page context
 
 Mobot uses the page you are on as context for your conversation. Every page provides context, though the depth of what Mobot can do may differ by page. A **Context** chip at the bottom of the sidebar, above the question field, shows the name of the page Mobot is using, for example **Log Search**.
