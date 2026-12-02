@@ -91,9 +91,9 @@ Access uses OAuth 2.0, and tools are scoped to the connecting user's role permis
 
 ### How do I build guardrails for agents using MCP?
 
-Use OAuth scopes and role permissions to limit which tools an agent can call. Remove scopes you don't want the client to have, and use a dedicated role for the client's user or service account. Rate limits of 4 requests per second per user and 10 concurrent requests per access key also cap how fast an agent can act. See [What are the MCP server rate limits?](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits).
+Use OAuth scopes and role permissions to limit which tools an agent can call. Remove scopes you do not want the client to have, and use a dedicated role for the client's user or service account. Rate limits of 4 requests per second per user and 10 concurrent requests per access key also cap how fast an agent can act. See [What are the MCP server rate limits?](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits).
 
-### Can MCP servers or agents access data they shouldn't?
+### Can MCP servers or agents access data they should not?
 
 Access is limited to what the user's roles and the OAuth client's scopes allow. Effective permissions are the intersection of the two, and the MCP server hides tools that require a scope the client doesn't have. See [How permissions work](/docs/manage/security/oauth/#how-permissions-work).
 
@@ -107,4 +107,4 @@ Yes. Permissions are set per OAuth client, so each agent that uses its own clien
 
 ### What are the security considerations for MCP servers?
 
-Review the scopes you grant each client, the roles of the connecting users or service accounts, whether to restrict CIMD to pre-registered clients, and your IP allowlist. See [How do I secure access to the Sumo Logic MCP server?](#how-do-i-secure-access-to-the-sumo-logic-mcp-server) and [How do I build guardrails for agents using MCP?](#how-do-i-build-guardrails-for-agents-using-mcp). Also review the [rate limits](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits) and the [limitations](/docs/dojo-ai/mcp-server#at-a-glance), because the server isn't intended for bulk data extraction.
+Review the scopes you grant each client, the roles of the connecting users or service accounts, whether to restrict CIMD to pre-registered clients, and your IP allowlist. See [How do I secure access to the Sumo Logic MCP server?](#how-do-i-secure-access-to-the-sumo-logic-mcp-server) and [How do I build guardrails for agents using MCP?](#how-do-i-build-guardrails-for-agents-using-mcp). Also review the [rate limits](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits) and the [limitations](/docs/dojo-ai/mcp-server#at-a-glance), because the server is not intended for bulk data extraction.

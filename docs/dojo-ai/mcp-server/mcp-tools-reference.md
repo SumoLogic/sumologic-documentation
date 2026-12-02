@@ -2,7 +2,7 @@
 id: mcp-tools-reference
 title: MCP Tools Reference
 sidebar_label: MCP Tools Reference ✨
-description: Reference for the tools the Sumo Logic MCP server provides, with required scopes and example prompts.
+description: Reference for the tools the Sumo Logic MCP server provides to AI clients, including the OAuth scopes each tool needs and example prompts you can try.
 keywords:
   - mcp tools
   - mcp server
@@ -29,7 +29,7 @@ The tools your MCP client reports as available are filtered by the scopes in you
 A few scopes are granted regardless of user role, so tools that require only those scopes appear for everyone. See [How permissions work](/docs/manage/security/oauth#how-permissions-work) for the list and how to restrict them.
 
 :::note
-Tool filtering is based on role permissions, not org licensing. If a capability isn't licensed for your org (for example, Cloud SIEM), its tools may still appear in your client's tool list even though calling them fails.
+Tool filtering is based on role permissions, not org licensing. If a capability is not licensed for your org (for example, Cloud SIEM), its tools may still appear in your client's tool list even though calling them fails.
 :::
 
 ### Utility tools

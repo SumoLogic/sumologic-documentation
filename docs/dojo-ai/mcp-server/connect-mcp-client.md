@@ -2,7 +2,7 @@
 id: connect-mcp-client
 title: Connect an MCP Client
 sidebar_label: Connect an MCP Client ✨
-description: Find your deployment's MCP server endpoint and connect Claude Code or another MCP client to Sumo Logic.
+description: Find your deployment's MCP server endpoint and connect Claude Code or another MCP client to Sumo Logic so your AI tools can use your Sumo Logic data.
 keywords:
   - mcp server
   - claude code
@@ -62,7 +62,7 @@ For client compatibility questions, contact [Sumo Logic Support](https://support
 
 :::training Micro Lesson
 
-Watch this micro lesson to learn how to connect an MCP-compatible AI client, such as Claude Code or GitHub Copilot, to Sumo Logic — bringing Sumo Logic data and functionality into your AI-driven tools to support agentic AI workflows for your organization.
+Watch this micro lesson to learn how to connect an MCP-compatible AI client, such as Claude Code or GitHub Copilot, to Sumo Logic. This brings Sumo Logic data and functionality into your AI-driven tools to support agentic AI workflows for your organization.
 
 <Iframe url="https://fast.wistia.net/embed/iframe/ej2qcjc6l7?web_component=true&seo=true&videoFoam=false"
   width="854px"

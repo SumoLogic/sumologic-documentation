@@ -106,7 +106,7 @@ Use the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) to get an AI
 * [AI Capabilities](/docs/dojo-ai). Find every Sumo Logic AI capability in one place.
 * [Feature Management](/docs/dojo-ai/about/#feature-management). Turn AI features on or off and audit DojoAI activity.
 * [Hands on with Mobot and DojoAI](https://learn.sumologic.com/hands-on-with-mobot-and-dojo-ai). Self-paced training course covering Mobot and the DojoAI agents.
-* [Mobot](/docs/dojo-ai/mobot). The conversational interface for DojoAI — ask questions in plain language to analyze log data, investigate incidents, and get answers sourced from official documentation.
+* [Mobot](/docs/dojo-ai/mobot). The conversational interface for DojoAI. Ask questions in plain language to analyze log data, investigate incidents, and get answers sourced from official documentation.
 * [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts). A library of example prompts covering security and observability investigations, platform administration, and how-to questions.
 * [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent). Investigate Cloud SIEM insights faster with evidence-backed AI verdicts, correlated entities, and recommended actions.
 * [Sumo Logic MCP server](/docs/dojo-ai/mcp-server). Connect MCP-compatible AI clients, such as Claude Code and GitHub Copilot, to your Sumo Logic data using natural language.

@@ -41,7 +41,7 @@ When Mobot runs a log analysis, the underlying data scan is charged the same way
 
 If your organization previously turned off Sumo Logic AI or an earlier version of Mobot, an administrator needs to turn it back on before you can use it. See [Opting out](/docs/dojo-ai/mobot/about#opting-out).
 
-### Can Mobot detect what sources or integrations I don't have set up?
+### Can Mobot detect what sources or integrations I do not have set up?
 
 Mobot can detect missing sources or partitions reactively. When you ask a question that requires a specific data source, Mobot attempts the query and detects if the partition or data doesn't exist, then lets you know. Mobot cannot proactively scan your environment and generate a list of all unconfigured integrations.
 
@@ -114,7 +114,7 @@ If a result is not what you expected, use natural language to correct it. Common
 * **Unexpected numbers**. Be more explicit. For example, "show in milliseconds" or "use P90 instead of P50."
 * **Wrong query logic**. Tell Mobot what to change. For example, "Do not filter by namespace, group by error type instead."
 
-### Why doesn't Mobot always give the same answer to a similar question?
+### Why does Mobot not always give the same answer to a similar question?
 
 AI is not deterministic. Mobot generates responses based on probability, context, and intent rather than retrieving fixed answers, so phrasing may vary between similar questions. The core guidance and accuracy stay consistent, and Mobot grounds how-to answers in official Sumo Logic documentation to help ensure reliability. If an answer seems incorrect or unclear, use the [feedback](/docs/dojo-ai/mobot/about#feedback) buttons to help us improve quality.
 

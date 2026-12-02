@@ -2,7 +2,7 @@
 id: enable-mcp-server
 title: Enable the MCP Server
 sidebar_label: Enable the MCP Server ✨
-description: Turn on MCP server access for your organization in Feature Management and enable CIMD so MCP clients can authenticate.
+description: Turn on MCP server access for your organization in Feature Management and enable CIMD so MCP clients can authenticate with OAuth 2.0 without manual setup.
 keywords:
   - feature management
   - mcp server

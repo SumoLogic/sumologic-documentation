@@ -13,7 +13,7 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-DojoAI agents investigate alerts on your behalf and return evidence-backed findings, with a human in the loop at every step. Each agent is purpose-built for its domain — security or observability — and works in the product area it serves. Any investigation can continue conversationally in [Mobot](/docs/dojo-ai/mobot), DojoAI's chat interface.
+DojoAI agents investigate alerts on your behalf and return evidence-backed findings, with a human in the loop at every step. Each agent is purpose-built for its domain, security or observability, and works in the product area it serves. Any investigation can continue conversationally in [Mobot](/docs/dojo-ai/mobot), DojoAI's chat interface.
 
 DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), these capabilities are unavailable until it's turned back on.
 
@@ -31,5 +31,7 @@ DojoAI is on by default. If an administrator has turned off **AI features** in [
   </div>
 </div>
 </div>
+
+To create a custom agent or configure an existing one, see [Configure Agents in Dojo Studio](/docs/dojo-ai/dojo-studio).
 
 To see the time the agents save your team, see [Value Overview](/docs/manage/manage-subscription/value-overview).
