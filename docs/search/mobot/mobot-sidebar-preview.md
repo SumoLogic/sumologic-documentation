@@ -41,9 +41,7 @@ With the sidebar, you can:
 
 Mobot runs the analysis and returns the results, including the queries it ran and a summary of what it found, in the sidebar.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top nav bar" style={{border: '1px solid gray'}} width="400" />
-
-For example, while viewing a dashboard of Amazon Bedrock AgentCore gateway metrics, you ask `Why do invocations drop on Nov 8th?` Mobot queries the invocations metric around that date, shows hourly invocation counts in a table, and explains that the drop reflects a weekend traffic pattern rather than an outage.
+<img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top navigation bar" style={{border: '1px solid gray'}} width="400" />
 
 ## Page context
 
@@ -74,6 +72,36 @@ The top of the sidebar shows the title of the current conversation, with control
 Mobot can analyze, create, and debug as you work on any page. For example, you can ask about a dashboard, a query, a monitor, or a collector.
 
 Mobot asks for the same confirmation before creating content as it does on the Mobot page. After Mobot creates or changes content from the sidebar, refresh the page to see the updated content.
+
+## Example: investigate a latency spike from a dashboard
+
+Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as context, so you don't switch to Log Search, a separate chat window, or another page.
+
+**Scenario**: The **Kubernetes - Checkout Service Health** dashboard shows a p99 latency spike on Nov 18. You need to know whether the cause was a traffic increase, a failing dependency, or a change your team made. Once you know, you want a monitor that catches it sooner next time.
+
+### Compare the workflows
+
+| Task | Without the sidebar | With the sidebar |
+|:--|:--|:--|
+| Set context | Match the time range and service in Log Search, then describe them again in chat | Mobot uses the open dashboard |
+| Find the cause | Write and run queries by pod, status code, and service | Ask one question, and Mobot runs the queries |
+| Check the answer | Compare results across tabs | Review the queries Mobot shows |
+| Ask a follow-up | Write new queries, or re-paste into chat | Ask in the same conversation |
+| Create a monitor | Leave the dashboard and build the monitor yourself | Ask Mobot in the same conversation |
+
+### Steps
+
+1. Click **Ask Mobot** in the top navigation bar (callout 1).
+1. Check that the **Context** chip shows **Kubernetes - Checkout Service Health** (callout 2).
+1. At the bottom right of the question field, select an agent. This example uses **Personal Assistant** (callout 3).
+1. In **Ask Something**, enter `why did p99 latency spike on nov 18th` and press Enter (callout 4).
+1. Review the queries and summary Mobot returns (callout 5).
+1. In the same conversation, ask Mobot to create a monitor on p99 latency for the checkout service.
+1. Confirm when Mobot asks.
+
+<img src={useBaseUrl('img/search/mobot/mobot-sidebar-example-dashboard.png')} alt="Mobot sidebar open beside the Kubernetes - Checkout Service Health dashboard, with numbered callouts 1 to 5 on the Ask Mobot button, Context chip, Personal Assistant selector, question, and Mobot summary, matching the steps" style={{border: '1px solid gray'}} width="800" />
+
+**Result**: The spike came from a deploy, not a traffic increase. Version 2.14.3 of payment-gateway used up its database connection pool, and latency returned to normal after the rollback. Mobot creates the monitor from these findings, and you stay on the dashboard.
 
 ## Limitations
 
