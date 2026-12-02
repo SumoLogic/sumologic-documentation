@@ -86,7 +86,7 @@ Administrators can edit the scopes of an existing CIMD client on the **OAuth Cli
 
 The **Client Type** and **Client ID URL** of a CIMD client cannot be changed after it's created.
 
-<!-- placeholder: once this merges, add a link back from docs/dojo-ai/mcp-server/mcp-tools-reference.md (DOCS-1909's API-only-scopes note) to this section, pointing out that admins can remove manageLibrary/runLogSearch/viewLibrary/runMetricsQuery/viewUsersAndRoles here to restrict those MCP tools -->
+<!-- placeholder: once this merges, add a link back from docs/dojo-ai/mcp-server/index.md (DOCS-1909's API-only-scopes note) to this section, pointing out that admins can remove manageLibrary/runLogSearch/viewLibrary/runMetricsQuery/viewUsersAndRoles here to restrict those MCP tools -->
 
 ### Clear scopes on the consent page
 
@@ -98,7 +98,7 @@ Effective permissions remain the intersection of the user's roles and the grante
 
 Sumo Logic displays a client's icon next to its name on the **OAuth Clients**, consent, and **Personal Authorized Apps** pages, if the client's metadata document includes a `logo_uri` field (a URL pointing to an icon image). This depends on the client, not on any Sumo Logic setting; clients that don't publish a `logo_uri` show no icon.<br/><img src={useBaseUrl('img/api/mcp/oauth-clients-icons.png')} alt="OAuth Clients list showing icons next to Visual Studio Code, Codex, and Google Antigravity, and no icon next to Claude Code" style={{border: '1px solid gray'}} width="800" />
 
-Clients that do not support CIMD can connect with a pre-registered OAuth client instead, using either the [Authorization Code flow](#authorization-code-flow) or the [Client Credentials flow](#client-credentials-flow). See [How to set up MCP without CIMD](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-set-up-mcp-without-cimd) for the MCP server.
+Clients that do not support CIMD can connect with a pre-registered OAuth client instead, using either the [Authorization Code flow](#authorization-code-flow) or the [Client Credentials flow](#client-credentials-flow). See [How to set up MCP without CIMD](/docs/dojo-ai/mcp-server#how-to-set-up-mcp-without-cimd) for the MCP server.
 
 ## Authorization Code flow
 
@@ -328,7 +328,7 @@ Sumo Logic publishes OAuth 2.0 and OpenID Connect discovery documents so clients
 
 * **Authorization server metadata** returns the `authorization_endpoint`, `token_endpoint`, and other supported OAuth 2.0 parameters, such as scopes, grant types, and response types.
 * **OpenID Connect configuration** returns the OpenID Provider configuration, including the `issuer`, endpoint URLs, and supported claims.
-* **Protected resource metadata** advertises which authorization server issues tokens for a given resource. The API endpoint and the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) each publish their own. Replace `[api-endpoint]` with your [deployment-specific API endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) (for example, `api.sumologic.com` for US1) and `[mcp-server-endpoint]` with your [deployment's MCP server endpoint](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
+* **Protected resource metadata** advertises which authorization server issues tokens for a given resource. The API endpoint and the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) each publish their own. Replace `[api-endpoint]` with your [deployment-specific API endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) (for example, `api.sumologic.com` for US1) and `[mcp-server-endpoint]` with your [deployment's MCP server endpoint](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
 
 For example, to retrieve the authorization server metadata:
 

@@ -1,7 +1,7 @@
 ---
 id: mobot-in-mcp-server
 title: Use Mobot in the Sumo Logic MCP Server
-sidebar_label: Mobot in the MCP Server
+sidebar_label: Mobot in the MCP Server ✨
 description: Run Mobot investigations from Claude Code, GitHub Copilot, and other MCP clients through the Sumo Logic MCP server, with the same functionality as the UI.
 keywords:
   - mobot
@@ -20,7 +20,7 @@ Mobot in the MCP server uses the same engine, toolset, and functionality as Mobo
 ## Prerequisites
 
 - The Sumo Logic MCP server connected to your MCP client. See [Sumo Logic MCP Server](/docs/dojo-ai/mcp-server).
-- MCP Server access turned on for your org. It is on by default. See [How to enable or disable the MCP server](/docs/dojo-ai/mcp-server/enable-mcp-server#enable-or-disable-the-mcp-server).
+- MCP Server access turned on for your org. It is on by default. See [How to enable or disable the MCP server](/docs/dojo-ai/mcp-server#how-to-enable-or-disable-the-mcp-server).
 - **AI features** turned on for your org. The Mobot tools use the same **AI features** setting as Mobot in the UI.
 
 ## Set up Mobot with the Sumo Logic plugin
@@ -93,7 +93,7 @@ Conversations you start through the MCP server appear in the **My Conversations*
 
 Mobot in the MCP server shares the daily Mobot prompt limit with the Sumo Logic UI and any other place you use Mobot. There is no separate MCP limit. For credit-based customers, Mobot usage through the MCP server also counts toward overall credit usage. When you reach the limit, your MCP client shows an error message. See [Is there a limit to how many prompts I can send?](/docs/dojo-ai/mobot/faq#is-there-a-limit-to-how-many-prompts-i-can-send) for the current limit and when it resets.
 
-Mobot calls are also subject to the [MCP server rate limits](/docs/dojo-ai/mcp-server/usage-costs-rate-limits#what-are-the-mcp-server-rate-limits) that apply to all MCP tools. Clients poll about once a minute, so polling is unlikely to approach those limits.
+Mobot calls are also subject to the [MCP server rate limits](/docs/dojo-ai/mcp-server#what-are-the-mcp-server-rate-limits) that apply to all MCP tools. Clients poll about once a minute, so polling is unlikely to approach those limits.
 
 ## Audit Mobot activity from the MCP server
 

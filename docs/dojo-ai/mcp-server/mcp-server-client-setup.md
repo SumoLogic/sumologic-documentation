@@ -1,7 +1,7 @@
 ---
 id: mcp-server-client-setup
 title: Set Up MCP Clients for Sumo Logic
-sidebar_label: Client Setup Guides
+sidebar_label: Client Setup Guides ✨
 description: Connect GitHub Copilot, Claude Code, Kiro, AWS DevOps Agent, and other AI clients to the Sumo Logic MCP server with the plugin, or set up a client manually.
 keywords:
   - mcp server
@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Connect your AI client to the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server) to query logs, review Cloud SIEM insights, and run [Mobot](/docs/dojo-ai/mcp-server/mobot-in-mcp-server) investigations without leaving your integrated development environment (IDE) or terminal.
 
-The Sumo Logic plugin is the recommended setup path. It connects the client to the MCP server and adds the [sumo-investigator skill](/docs/dojo-ai/mcp-server/investigate-with-mcp#improve-investigations-with-the-sumo-investigator-skill), which guides the client through log searches, alerts, insights, and dashboards.
+The Sumo Logic plugin is the recommended setup path. It connects the client to the MCP server and adds the [sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill), which guides the client through log searches, alerts, insights, and dashboards.
 
 :::note
 The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. To use [Mobot](/docs/dojo-ai/mcp-server/mobot-in-mcp-server) with AWS DevOps Agent in the meantime, connect to the MCP server and include "use Mobot" in your query.
@@ -29,8 +29,8 @@ The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS D
 
 You need:
 
-- The MCP server endpoint for your deployment. See [MCP server endpoints](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
-- An administrator to [enable Client ID Metadata Document (CIMD)](/docs/dojo-ai/mcp-server/enable-mcp-server#how-to-enable-cimd-for-mcp-clients) support for your org, which GitHub Copilot, Claude Code, Kiro, and most other clients use to authenticate with OAuth 2.0. You do not need to create OAuth credentials for these clients.
+- The MCP server endpoint for your deployment. See [MCP server endpoints](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
+- An administrator to [enable Client ID Metadata Document (CIMD)](/docs/dojo-ai/mcp-server#how-to-enable-cimd-for-mcp-clients) support for your org, which GitHub Copilot, Claude Code, Kiro, and most other clients use to authenticate with OAuth 2.0. You do not need to create OAuth credentials for these clients.
 - A Sumo Logic account. The plugin does not require the Administrator role.
 
 AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrator creates in Sumo Logic. See [Set up AWS DevOps Agent](#set-up-aws-devops-agent).
@@ -78,7 +78,7 @@ To invoke the investigation skill directly, use `/sumo-investigator`, for exampl
 - **Claude Code**. Run `/plugin`, search for `sumologic-mcp`, and install it.
 - **Claude Cowork**. Select **Customize** > **Plugins** > **Discover**, search for `sumologic-mcp`, and add it.
 
-When you first enable the plugin, you are prompted for your MCP server URL. Use the endpoint for your deployment from the [MCP server endpoints](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
+When you first enable the plugin, you are prompted for your MCP server URL. Use the endpoint for your deployment from the [MCP server endpoints](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
 
 ### Authenticate
 
@@ -88,12 +88,12 @@ When you first enable the plugin, you are prompted for your MCP server URL. Use 
 1. In the browser window that opens, log in with your Sumo Logic credentials. If your org uses an identity provider, click **Sign in with your identity provider**.
 1. Run `/mcp` again to confirm that **sumo-logic** shows as connected.
 
-To connect to a different Sumo Logic org, see [How to switch Sumo Logic organizations](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-switch-sumo-logic-organizations).
+To connect to a different Sumo Logic org, see [How to switch Sumo Logic organizations](/docs/dojo-ai/mcp-server#how-to-switch-sumo-logic-organizations).
 
 <details>
 <summary>Set up Claude Code manually without the plugin</summary>
 
-If you cannot use the plugin, register the MCP server directly. Replace `<MCP-server-URL>` with the [endpoint for your deployment](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
+If you cannot use the plugin, register the MCP server directly. Replace `<MCP-server-URL>` with the [endpoint for your deployment](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
 
 1. In a terminal, register the server for all directories:
    ```bash
@@ -102,9 +102,9 @@ If you cannot use the plugin, register the MCP server directly. Replace `<MCP-se
    ```
    To register it for the current directory only, use `--scope project` instead.
 1. Launch Claude Code, run `/mcp`, and select **sumo-logic** > **Authenticate**.
-1. Install the [sumo-investigator skill](/docs/dojo-ai/mcp-server/investigate-with-mcp#improve-investigations-with-the-sumo-investigator-skill) so Claude Code can route investigative questions.
+1. Install the [sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill) so Claude Code can route investigative questions.
 
-For more detail, see [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-configure-the-mcp-server-in-claude-code-cli).
+For more detail, see [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli).
 
 </details>
 
@@ -134,7 +134,7 @@ Kiro uses a Sumo Logic power, which is built to the [Agent Plugins](https://agen
 ### Connect Kiro to your deployment
 
 1. Ask Kiro to set up Sumo Logic. The built-in `sumosetup` skill asks which deployment you use and adds a `sumo-logic` server to your Kiro MCP settings.
-1. If Kiro cannot edit the settings file, add the following entry under the top-level `mcpServers` key in `~/.kiro/settings/mcp.json`. Replace `<mcp-domain>` with the domain for your deployment, for example `mcp.sumologic.com`. If your org uses a [subdomain](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-use-your-org-subdomain-in-mcp-server-endpoints), add it to the front of the domain in both URLs.
+1. If Kiro cannot edit the settings file, add the following entry under the top-level `mcpServers` key in `~/.kiro/settings/mcp.json`. Replace `<mcp-domain>` with the domain for your deployment, for example `mcp.sumologic.com`. If your org uses a [subdomain](/docs/dojo-ai/mcp-server#how-to-use-your-org-subdomain-in-mcp-server-endpoints), add it to the front of the domain in both URLs.
    ```json
    "sumo-logic": {
      "url": "https://<mcp-domain>/mcp",
@@ -166,7 +166,7 @@ In Sumo Logic, open your profile menu and note the deployment in your URL. For e
 
 You need the Administrator role, or a role that can manage OAuth clients.
 
-1. Create an **Authorization Code** OAuth client. See [How to create an OAuth client](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-create-an-oauth-client).
+1. Create an **Authorization Code** OAuth client. See [How to create an OAuth client](/docs/dojo-ai/mcp-server#how-to-create-an-oauth-client).
 1. For **Redirect URI**, add the callback URL that the DevOps Agent console shows in the **Configure allowed Callback URL** box on the **Authentication configuration** step. See [Register the Sumo Logic capability provider](#register-the-sumo-logic-capability-provider).
 1. Under **Scopes**, expand each category and select only the **View** check boxes for the resources listed in [Check permissions](#check-permissions), plus **Run Log Search**. Leave every **Manage** check box cleared.
 1. Copy the **Client ID** and **Client Secret**. The secret is shown only once.
@@ -214,10 +214,10 @@ DevOps Agent then shows the tools that are available from the Sumo Logic MCP ser
 
 For a client without a Sumo Logic plugin, such as Cursor, Codex, or ChatGPT, connect to the MCP server manually and install the skill file yourself:
 
-1. Register the MCP server in your client. See [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-configure-the-mcp-server-in-claude-code-cli) for an example, and use the [endpoint for your deployment](/docs/dojo-ai/mcp-server/connect-mcp-client#mcp-server-endpoints).
-1. Download and install the sumo-investigator skill. See [Improve investigations with the sumo-investigator skill](/docs/dojo-ai/mcp-server/investigate-with-mcp#improve-investigations-with-the-sumo-investigator-skill).
+1. Register the MCP server in your client. See [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli) for an example, and use the [endpoint for your deployment](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
+1. Download and install the sumo-investigator skill. See [Improve investigations with the sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill).
 
-If your client does not support CIMD, see [How to set up MCP without CIMD](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-set-up-mcp-without-cimd).
+If your client does not support CIMD, see [How to set up MCP without CIMD](/docs/dojo-ai/mcp-server#how-to-set-up-mcp-without-cimd).
 
 ## Troubleshooting
 
@@ -229,8 +229,8 @@ Your org has not enabled CIMD, or your client does not support it.
 
 #### Resolution
 
-1. Ask an administrator to [enable CIMD](/docs/dojo-ai/mcp-server/enable-mcp-server#how-to-enable-cimd-for-mcp-clients).
-1. If your client does not support CIMD, [set up MCP without CIMD](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-set-up-mcp-without-cimd).
+1. Ask an administrator to [enable CIMD](/docs/dojo-ai/mcp-server#how-to-enable-cimd-for-mcp-clients).
+1. If your client does not support CIMD, [set up MCP without CIMD](/docs/dojo-ai/mcp-server#how-to-set-up-mcp-without-cimd).
 
 ### Kiro shows an Incompatible auth server error
 
@@ -254,7 +254,7 @@ Your client lists only the tools that your role allows. If your role does not in
 
 #### Resolution
 
-Confirm that your role includes the capability each tool requires. See [What MCP tools are available?](/docs/dojo-ai/mcp-server/mcp-tools-reference#what-mcp-tools-are-available).
+Confirm that your role includes the capability each tool requires. See [What MCP tools are available?](/docs/dojo-ai/mcp-server#what-mcp-tools-are-available).
 
 ### You connect to the wrong deployment
 
@@ -264,9 +264,9 @@ OAuth tokens are bound to a single Sumo Logic deployment, so a client that authe
 
 #### Resolution
 
-Clear the client's stored authentication for the `sumo-logic` server, and then authenticate again against the correct MCP server URL. See [How to switch Sumo Logic organizations](/docs/dojo-ai/mcp-server/connect-mcp-client#how-to-switch-sumo-logic-organizations).
+Clear the client's stored authentication for the `sumo-logic` server, and then authenticate again against the correct MCP server URL. See [How to switch Sumo Logic organizations](/docs/dojo-ai/mcp-server#how-to-switch-sumo-logic-organizations).
 
-For other errors, such as `401 Request blocked by IP allowlist policy`, see [Troubleshooting](/docs/dojo-ai/mcp-server/troubleshooting-faq#troubleshooting) on the MCP server page.
+For other errors, such as `401 Request blocked by IP allowlist policy`, see [Troubleshooting](/docs/dojo-ai/mcp-server#troubleshooting) on the MCP server page.
 
 ## Additional resources
 
