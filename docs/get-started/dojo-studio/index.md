@@ -280,7 +280,7 @@ The standing facts about how your organization and systems are set up, how they 
 The procedures and standards your team follows when it investigates and resolves incidents.
 
 :::note
-Existing runbooks work here as they are. If you want the agent to follow a procedure in a consistent order and answer format, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
+Existing runbooks work here as they are. The impossible-travel runbook below is also shown as a skill, so you can compare the two. If you want the agent to follow a procedure in a consistent order and answer format, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
 :::
 
 **Security examples**
@@ -298,8 +298,6 @@ Existing runbooks work here as they are. If you want the agent to follow a proce
 
 | What to capture | Example knowledge entries |
 |:--|:--|
-| Investigation runbook | For a `CrashLoopBackOff` on any pod, read the last termination reason first. If it is `OOMKilled`, compare the memory limit to the 7-day p95 usage and recommend a new limit. If it is a non-zero exit code, pull the last 100 log lines from the previous container and look for config or startup errors. |
-| Latency investigation | For a p95 latency alert on `cart-service`, first compare the start time to the last deploy and last config change. If either falls within 30 minutes, pull the diff from Argo CD and treat it as the leading hypothesis. If neither does, break latency down by `http.route` to see whether one endpoint or all of them are slow. Then open the slowest traces and name the span that accounts for most of the time. |
 | Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
 | Escalation path | If an RCA points to a third party such as Cloudflare or Twilio, open a ticket in Jira project `VENDOR-INCIDENT`, link the vendor status page, and page the on-call incident commander. Do not page the internal service team. |
 
@@ -406,6 +404,8 @@ Each example shows the three fields you enter in **Add Skill**.
   1. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step.
 
 **Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected.
+
+**Same runbook as knowledge**. The same runbook, added as knowledge, is under [Operational workflows](#operational-workflows). As knowledge, the agent looks it up and cites it. As a skill, the agent follows it in the same order and answer format each time.
 
 **Phishing triage (SOC Analyst Agent)**
 
