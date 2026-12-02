@@ -91,11 +91,11 @@ Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as conte
 
 ### Steps
 
-1. Click **Ask Mobot** in the top navigation bar.
-1. Check that the **Context** chip shows **Kubernetes - Checkout Service Health**.
-1. At the bottom right of the question field, select an agent. This example uses **Personal Assistant**.
-1. In **Ask Something**, enter `why did p99 latency spike on nov 18th` and press Enter.
-1. Review the queries and summary Mobot returns.
+1. Click **Ask Mobot** in the top navigation bar (callout 1).
+1. Check that the **Context** chip shows **Kubernetes - Checkout Service Health** (callout 2).
+1. At the bottom right of the question field, select an agent. This example uses **Personal Assistant** (callout 3).
+1. In **Ask Something**, enter `why did p99 latency spike on nov 18th` and press Enter (callout 4).
+1. Review the queries and summary Mobot returns (callout 5).
 1. In the same conversation, ask Mobot to create a monitor on p99 latency for the checkout service.
 1. Confirm when Mobot asks.
 
