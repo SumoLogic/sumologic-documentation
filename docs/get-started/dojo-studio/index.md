@@ -16,7 +16,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and manage the AI agents that work as teammates on your team. Each agent runs the tasks you give it, such as investigating observability alerts and Cloud SIEM Insights. Sumo Logic provides two agents, the SOC Analyst Agent and the Root Cause Agent, and you can also create your own [custom agent](#custom-agents), which is in public preview.
 
-In Dojo Studio, you manage each agent's settings, instructions, knowledge, memories, skills, permissions, sharing, integrations and third-party actions, and tasks and triggers. Add tasks as an agent's responsibilities grow, and tune how it works with your own instructions, knowledge, and integrations.
+In Dojo Studio, you set up each agent's identity, context, access, and operations. Tune how it works with your own instructions, knowledge, and integrations, and add tasks as its responsibilities grow.
 
 <img src={useBaseUrl('img/get-started/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
 
@@ -42,7 +42,7 @@ Sumo Logic provides two agents:
 * **SOC Analyst Agent**. Investigates and triages security signals, such as Cloud SIEM Insights, and recommends next steps.
 * **Root Cause Agent**. Investigates observability alerts and delivers an evidence-backed root cause.
 
-You can configure how each agent works, but you cannot change its name or description. Select an agent in Dojo Studio to open its settings.
+You can configure how each agent works, but you cannot change its name, description, or avatar. Select an agent in Dojo Studio to open its settings.
 
 ### Custom agents
 
@@ -93,7 +93,8 @@ The setting is a toggle with two states:
 #### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
-1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Add a name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Click **Create**.
 
 #### After you create a custom agent
 
