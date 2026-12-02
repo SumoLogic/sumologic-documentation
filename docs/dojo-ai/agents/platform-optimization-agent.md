@@ -15,6 +15,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   <meta name="robots" content="noindex" />
 </head>
 
+<img src={useBaseUrl('img/icons/operations/platform-optimization-agent.png')} alt="Platform Optimization Agent icon" width="40"/>
+
 <p><a href={useBaseUrl('docs/preview')}><span className="preview-extended">Extended Preview</span></a></p>
 
 :::info
