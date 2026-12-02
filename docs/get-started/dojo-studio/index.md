@@ -96,15 +96,7 @@ The setting is a toggle with two states:
 1. Add a name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
 1. Click **Create**.
 
-#### After you create a custom agent
-
-Set up the agent in this order:
-
-1. Add [instructions](#instructions) that describe how your team works.
-1. Add [knowledge](#knowledge) and [skills](#skills) that capture your environment and procedures.
-1. Connect [integrations](#integrations) so the agent can use your tools.
-1. [Add a task](#add-a-task) so the agent runs on the alerts or Insights you choose.
-1. [Share](#sharing) the agent with the people who should use or manage it.
+After you create the agent, set up its context and access and add a task. See [How an agent works](#how-an-agent-works).
 
 ## Agent settings
 
