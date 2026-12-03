@@ -32,7 +32,7 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 <div className="box-wrapper" markdown="1">
 <div className="box boxwidetop card">
   <div className="container">
-  <a href={useBaseUrl('docs/api/mcp-server')}><img src={useBaseUrl('img/icons/operations/mcp-server.png')} alt="MCP server icon" width="75"/><h4>Sumo Logic MCP Server ✨</h4></a>
+  <a href={useBaseUrl('docs/dojo-ai/mcp-server')}><img src={useBaseUrl('img/icons/operations/mcp-server.png')} alt="MCP server icon" width="75"/><h4>Sumo Logic MCP Server ✨</h4></a>
   <p>Connect AI tools to Sumo Logic via MCP to query logs, manage alerts and dashboards, and investigate security incidents using natural language.</p>
   </div>
 </div></div>
@@ -297,7 +297,17 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 </div>
 <div className="box smallbox card">
   <div className="container">
+  <a href={useBaseUrl('docs/api/usage-attribution')}><img src={useBaseUrl('img/icons/operations/data-volume.png')} alt="Data Volume icon" width="50"/><h4>Usage Attribution</h4></a>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
   <a href={useBaseUrl('docs/api/user-management')}><img src={useBaseUrl('img/icons/business/user-permissions.png')} alt="User Permissions icon" width="50"/><h4>Users</h4></a>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/api/value-realization')}><img src={useBaseUrl('img/icons/operations/value.png')} alt="Value icon" width="50"/><h4>Value Realization</h4></a>
   </div>
 </div>
 </div>

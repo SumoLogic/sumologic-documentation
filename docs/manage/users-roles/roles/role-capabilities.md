@@ -144,8 +144,10 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 
 | Capability | Description | <ApiCreateRole/> |
 | :-- | :-- | :-- |
-| View Usage Management | View [scan budget](/docs/manage/manage-subscription/scan-budgets/). | `viewUsageManagement` |
-| Manage Usage Management | Manage scan budget. | `manageUsageManagement` |
+| View Usage Management | View [scan budget](/docs/manage/manage-subscription/scan-budgets/) and the [Usage Attribution](/docs/manage/ingestion-volume/usage-attribution/) tab and data. | `viewUsageManagement` |
+| Manage Usage Management | Manage scan budget and change the [Usage Attribution](/docs/manage/ingestion-volume/usage-attribution/) configuration, such as custom tags and the lookup CSV. | `manageUsageManagement` |
+| View Value Overview | View the [Value Overview](/docs/manage/manage-subscription/value-overview/) tab and its metrics. Also requires the **View Account Overview** capability. | `viewValueOverview` |
+| Manage Value Overview | Change the assumptions that Value Overview uses to calculate hours saved. | `manageValueOverview` |
 
 ## Reliability Management
 
@@ -158,8 +160,8 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 
 | Capability | Description | <ApiCreateRole/> |
 | :-- | :-- | :-- |
-| View Threat Intel Data Store | View the [Threat Intelligence](/docs/security/threat-intelligence/about-threat-intelligence/) tab. | `viewThreatIntelDataStore` |
-| Manage Threat Intel Data Store | Create, edit, and delete threat intel sources. | `manageThreatIntelDataStore` |
+| View Threat Intel Data Store | View the [Threat Intelligence](/docs/security/threat-intelligence/about-threat-intelligence/) tab to explore threat intelligence indicators and their details. | `viewThreatIntelDataStore` |
+| Manage Threat Intel Data Store | Create, edit, and delete threat intel sources and indicators. | `manageThreatIntelDataStore` |
 
 ## Macros
 
@@ -264,6 +266,7 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 |Manage Insight Signals|Add/remove signals on an insight.|`cseManageInsightSignals`|
 |Manage Insight Status|Change an insight’s status.|`cseManageInsightStatus`|
 |Manage Insight Tags|Add/delete [tags](/docs/cse/records-signals-entities-insights/tags-insights-signals-entities-rules).|`cseManageInsightTags`|
+
 
 ### Content
 
