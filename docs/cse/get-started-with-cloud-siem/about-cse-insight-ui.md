@@ -28,9 +28,9 @@ Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM 
 To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#usage-management). Users without either capability do not see the card.
 :::
 
-The **Summary** card at the top of the **Insights** page gives you an at-a-glance view of insight volume and, if the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) is enabled, the agent's activity.
+The **Summary** card at the top of the **Insights** page gives you an at-a-glance view of insight volume and, if the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/) is enabled, the agent's activity.
 
-To manage SOC Analyst Agent settings, see [Configure SOC Analyst Agent settings](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#configure-soc-analyst-agent-settings).
+To manage SOC Analyst Agent settings, see [Configure SOC Analyst Agent settings](/docs/dojo-ai/agents/soc-analyst-agent/#configure-soc-analyst-agent-settings).
 
 <img src={useBaseUrl('img/cse/insights-page.png')} alt="Insights page" style={{border: '1px solid gray'}} width="800"/>
 
@@ -63,7 +63,7 @@ Following are the columns in the list view. The order of columns in your UI may 
 * **Status**. The [status](/docs/cse/administration/manage-custom-insight-statuses/) of the insight.
 * **ID**. The insight name, made up of the insight ID, and the MITRE stage or stages associated with the signals in the insight.
 * **Severity**. The severity of the insight. The value is a function of the configured entity activity score threshold for insight generation. For more information, see [About insight severity](/docs/cse/get-started-with-cloud-siem/insight-generation-process#about-insight-severity).
-* **AI Verdict**. The verdict from the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/), if the agent is enabled.
+* **AI Verdict**. The verdict from the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/), if the agent is enabled.
 * **Assignee**. The analyst assigned to the Incident.
 * **GCS**. If sufficient data is available, a [Global Confidence Score](/docs/cse/records-signals-entities-insights/global-intelligence-security-insights/) for the insight is shown.
 * **Entity**. The [entity](/docs/cse/records-signals-entities-insights/view-manage-entities/) associated with the insight.
