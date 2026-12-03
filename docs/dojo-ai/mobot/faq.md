@@ -43,7 +43,7 @@ If your organization previously turned off Sumo Logic AI or an earlier version o
 
 ### Can Mobot detect what sources or integrations I do not have set up?
 
-Mobot can detect missing sources or partitions reactively. When you ask a question that requires a specific data source, Mobot attempts the query and detects if the partition or data doesn't exist, then lets you know. Mobot cannot proactively scan your environment and generate a list of all unconfigured integrations.
+Mobot can detect missing sources or partitions reactively. When you ask a question that requires a specific data source, Mobot attempts the query and detects if the partition or data does not exist, then lets you know. Mobot cannot proactively scan your environment and generate a list of all unconfigured integrations.
 
 ### Can I use Mobot to analyze unstructured logs?
 

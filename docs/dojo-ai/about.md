@@ -2,7 +2,7 @@
 id: about
 title: About DojoAI
 sidebar_label: Overview ✨
-description: Learn what DojoAI includes, where to find each capability, and how to manage DojoAI Credits, Feature Management, and access to AI features.
+description: Learn what DojoAI includes, where to find each capability, and how to manage DojoAI Credits, Feature Management, and access to AI features in Sumo Logic.
 keywords:
   - ai
   - dojoai
@@ -149,7 +149,7 @@ The **AI features** toggle covers Dojo Studio, the DojoAI agents, and Mobot. MCP
 
 #### Control access to DojoAI
 
-DojoAI is enabled at the platform level. You cannot turn it on or off for individual users or roles. All AI interactions enforce user-level permissions, so users can't access data or run platform actions they aren't authorized to perform manually.
+DojoAI is enabled at the platform level. You cannot turn it on or off for individual users or roles. All AI interactions enforce user-level permissions, so users cannot access data or run platform actions they aren't authorized to perform manually.
 
 #### Audit DojoAI usage
 

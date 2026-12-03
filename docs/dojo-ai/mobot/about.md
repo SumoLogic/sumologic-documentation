@@ -262,7 +262,7 @@ New to Sumo Logic query language? [Learn more](/docs/search/search-query-languag
 
 Open your query in [Log Search](/docs/search) to access full search functionality, take action, or save the search for later. There are two ways to do this:
 
-From your conversation, click on a results bubble.<br/><img src={useBaseUrl('img/dojo-ai/mobot/open-in-log-search-view-results-mobotv2.png')} alt="Mobot conversation bubble showing clickable results to open in Log Search" style={{border: '1px solid gray'}} width="600" />
+From your conversation, click a results bubble.<br/><img src={useBaseUrl('img/dojo-ai/mobot/open-in-log-search-view-results-mobotv2.png')} alt="Mobot conversation bubble showing clickable results to open in Log Search" style={{border: '1px solid gray'}} width="600" />
 
 Or, from the query section, click **Open in Log Search**.<br/><img src={useBaseUrl('img/dojo-ai/mobot/open-in-log-search.png')} alt="Open in Log Search icon button in Mobot query section" style={{border: '1px solid gray'}} width="600" />
 

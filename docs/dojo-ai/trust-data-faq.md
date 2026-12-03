@@ -18,7 +18,7 @@ This page answers common questions about how Sumo Logic's AI and machine learnin
 
 ### Does the Log Analysis Agent make recommendations on its own?
 
-Yes. In the background, the Log Analysis Agent finds coverage gaps across the Sumo environment and suggests creating monitors on them to catch issues proactively. You review each recommendation and decide what to do, so nothing changes automatically.
+Yes. In the background, the Log Analysis Agent finds coverage gaps across the Sumo Logic environment and suggests creating monitors on them to catch issues proactively. You review each recommendation and decide what to do, so nothing changes automatically.
 
 The Recommendations feature is in Private Preview. To participate, contact your Sumo Logic account representative.
 
