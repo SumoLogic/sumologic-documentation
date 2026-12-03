@@ -202,7 +202,7 @@ Adding, changing, or deleting knowledge requires the Administrator role or Manag
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Without knowledge, an agent reasons from your telemetry and the foundational model's general awareness alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
+Without knowledge, an agent reasons from your telemetry and the model's general knowledge alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
 
 Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause Agent, and custom agents, in two places:
 
@@ -219,7 +219,7 @@ You can teach your DojoAI agents organizational information you want it to remem
 * **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](#operational-workflows).
 * **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](#historical-learning-and-team-judgment).
 
-Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates, or save a procedure as a [skill](#skills), a set of steps the agent follows, if you want it followed the same way each time.
+Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates. If you want a procedure followed the same way each time, save it as a [skill](#skills).
 
 #### How to add an agent knowledge source
 
@@ -366,12 +366,12 @@ A skill packages a procedure your team repeats, so the agent follows your approa
 
 Without a skill, the agent decides for itself which checks to run first and how to present the result, so two investigations of the same kind can take different routes. A skill tells the agent which route your team prefers.
 
-Skills are read as context when the agent runs. They don't change the underlying model, and your data isn't used to adjust it.
+Skills are read as context when the agent runs. They do not change the underlying model, and your data is not used to adjust it.
 
 Skills add value in three ways:
 
-* **Consistency**. The agent is guided to start with the same first check and to answer in the same shape, so analysts and on-call engineers know where to look. The agent still uses judgment, so results won't be identical on every run.
-* **Scope**. A skill is used when it is relevant to the investigation. A ten-step procedure for one scenario doesn't take up room in instructions that apply to every run.
+* **Consistency**. The agent is guided to start with the same first check and to answer in the same shape, so analysts and on-call engineers know where to look. The agent still uses judgment, so results will not be identical on every run.
+* **Scope**. A skill is used when it is relevant to the investigation. A 10-step procedure for one scenario does not take up room in instructions that apply to every run.
 * **Maintainability**. Your team can name, review, and update a procedure in one place.
 
 |  | Instructions | Knowledge | Skills |
@@ -453,7 +453,7 @@ Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries,
 
 #### Write effective skills
 
-* **One procedure per skill**. "Impossible travel review" works. "Identity investigations" doesn't.
+* **One procedure per skill**. "Impossible travel review" works. "Identity investigations" does not.
 * **Name the task, not the team**. The name should say when the skill applies.
 * **Say what should change the agent's next step**. For example, "If the ASN matches, conclude 'expected' and stop" is more useful than "check the ASN."
 * **Define the output**. Say what the answer should lead with and what it should include.
@@ -461,7 +461,7 @@ Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries,
 
 #### What skills do not do
 
-A skill tells the agent what to do, not what it is allowed to do. It is guidance the agent reads, not a rule the system enforces, so the agent may adapt the steps to what it finds. A skill also can't give the agent access it doesn't already have: a step that needs a tool still depends on the integration being connected and the tool being permitted, and the agent still runs within its owner's permissions. For hard limits such as "never change a flag," rely on those settings, not skill text.
+A skill tells the agent what to do, not what it is allowed to do. It is guidance the agent reads, not a rule the system enforces, so the agent may adapt the steps to what it finds. A skill also cannot give the agent access it does not already have: a step that needs a tool still depends on the integration being connected and the tool being permitted, and the agent still runs within its owner's permissions. For hard limits such as "never change a flag," rely on those settings, not skill text.
 
 ### Permissions
 
