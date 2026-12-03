@@ -7,11 +7,11 @@ description: You can trigger an AWS Lambda function directly from a Sumo Logic a
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<img src={useBaseUrl('img/connection-and-integration/aws-lambda.svg')} alt="Thumbnail icon" width="50"/>
+<img src={useBaseUrl('img/connection-and-integration/aws-lambda.svg')} alt="AWS Lambda icon" width="50"/>
 
-You can trigger an AWS Lambda function directly from a Monitor or Scheduled Search by configuring a webhook connection. You can use the Webhook Connection as the Connection Type in a [Monitor](/docs/alerts/monitors) or the Alert Type in a [Scheduled Search](schedule-searches-webhook-connections.md).
+You can trigger an AWS Lambda function directly from a monitor or scheduled search by configuring a webhook connection. You can use the webhook connection as the Connection Type in a [Monitor](/docs/alerts/monitors) or the Alert Type in a [Scheduled Search](schedule-searches-webhook-connections.md).
 
-For example, you can create a Monitor that triggers a Lambda function when too many requests are received from a suspicious IP address. The Lambda function can shut down additional requests from that IP address, while simultaneously sending a notification to the security team for review.
+For example, you can create a monitor that triggers a Lambda function when too many requests are received from a suspicious IP address. The Lambda function can shut down additional requests from that IP address, while simultaneously sending a notification to the security team for review.
 
 ## How to expose a Lambda function
 
@@ -27,7 +27,7 @@ Secure your Lambda Function URL or API Gateway method by selecting **AWS_IAM** f
 Have your webhook URL handy by copying and pasting it to a notepad. You'll need it to configure your webhook connection in the next section.
 :::
 
-To authenticate the Sumo Logic backend and allow webhook calls, you'll need to create in your AWS Account an IAM User account with very restricted privileges. Creating Lambda Function URL you need to create your own policy while building an API Gateway you can use AWS managed policy. In the following sections, you'll find detailed steps for both cases.
+To authenticate the Sumo Logic backend and allow webhook calls, you'll need to create in your AWS Account an IAM User account with restricted privileges. Creating Lambda Function URL you need to create your own policy while building an API Gateway you can use AWS managed policy. In the following sections, you'll find detailed steps for both cases.
 
 ### Lambda Function URL
 
@@ -69,20 +69,21 @@ You need the **Manage connections** [role capability](/docs/manage/users-roles
 
 Configure the webhook connection to trigger the AWS Lambda function.
 
-1. <!--Kanso [**Classic UI**](/docs/get-started/sumo-logic-ui/). Kanso--> In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. <!--Kanso <br/>[**New UI**](/docs/get-started/sumo-logic-ui-new/). In the top menu select **Configuration**, and then under **Monitoring** select **Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. Kanso-->
-1. On the **Connections** page, click **Add**.
-1. Click **AWS Lambda**.
-1. In the **Create Connection** dialog, enter:
-    * **Name.** Enter a name for the Connection.
-    * **Description.** Optional: Enter a Description for the Connection.
-    * **URL.** Enter the Invoke URL from the previous section.
-    * **Access Key ID** and **Secret Access Key.** Enter AWS Access key and Secret access key for the account with required IAM policy assigned created in previous section.
-    * **Region.** Select your region.
-    * **Service Name.**
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. On the **Connections** page, click **+ Add**.
+1. For **Connection Type**, select **AWS Lambda** from the dropdown.<br/><img src={useBaseUrl('img/connection-and-integration/aws-lambda-dropdown.png')} alt="AWS Lambda dropdown menu" style={{border: '1px solid gray'}} width="500" />
+1. In the **Connection Settings** dialog, enter:
+    * **Name**. Enter a name for the connection.
+    * (Optional) **Description**. Enter a description for the connection.
+    * **URL**. Enter the invoke URL from the previous section.
+    * **Access Key ID** and **Secret Access Key**. Enter AWS access key and secret access key for the account with required IAM policy assigned created in the previous section.
+    * **Region**. Select your region.
+    * **Service Name**:
       * For Lambda Function URL, enter **lambda** as the service name.
       * For API Gateway, enter **execute-api** as the service name.
-    * (Optional) **Custom Headers**, enter up to five comma separated key-value pairs.
-    * **Alert Payload.** Under Alert Payload, which allows you to customize the alert notification, enter a JSON object accepted by your Lambda function. For details on variables that can be used as parameters within your JSON object, see [Webhook Payload Variables](set-up-webhook-connections.md). 
-    * **Recovery Payload.** Under Recovery Payload, which allows you to customize the recovery notification, enter a JSON object accepted by your Lambda function. 
-1. Click **Test Alert or Test Recovery**. If the connection is made to your Lambda function successfully, you will see a `200 OK` response message.
+    * (Optional) **Custom Headers**. Enter up to five comma separated key-value pairs.
+        <img src={useBaseUrl('img/connection-and-integration/create-new-connection-aws-lambda.png')} alt="Create New Connection AWS Lambda icon" style={{border: '1px solid gray'}} width="500" />
+1. **Alert Payload**. Under Alert Payload, which allows you to customize the alert notification, enter a JSON object accepted by your Lambda function. For details on variables that can be used as parameters within your JSON object, see [Webhook Payload Variables](set-up-webhook-connections.md). 
+1. **Recovery Payload.** Under Recovery Payload, which allows you to customize the recovery notification, enter a JSON object accepted by your Lambda function. 
+1. Click **Test Alert** or **Test Recovery** to test the connection. If the connection is made to your Lambda function successfully, you will see a `200 OK` response message.
 1. Click **Save**.

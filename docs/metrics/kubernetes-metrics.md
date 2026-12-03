@@ -1,13 +1,12 @@
 ---
 id: kubernetes-metrics
 title: Kubernetes Metrics
-description: This page lists the Kubernetes metrics that are collected when you deploy the collection solution described in sumologic-kubernetes-collection deployment guide.
+description: Reference list of the Kubernetes metrics collected when you deploy the Sumo Logic Kubernetes collection solution.
 ---
 
-This page lists the Kubernetes metrics that are collected when you deploy the collection solution described in
-[sumologic-kubernetes-collection deployment guide](/docs/send-data/kubernetes/install-helm-chart).
+This page lists the Kubernetes metrics that are collected when you deploy the collection solution described in [Sumo Logic Kubernetes Helm Chart Installation](/docs/send-data/kubernetes/install-helm-chart).
 
-Information about filtering and relabeling metrics, and how to send custom Prometheus metrics to Sumo Logic, can be found in [Collecting Application Metrics](/docs/send-data/kubernetes/collecting-metrics).
+Information about filtering and relabeling metrics, and how to send custom Prometheus metrics to Sumo Logic, can be found in [Collecting Metrics](/docs/send-data/kubernetes/collecting-metrics).
 
 ## Kube state metrics (kube-state-metrics)
 
@@ -19,8 +18,7 @@ You can use kube-state-metrics in managed Kubernetes environments, such as GKE, 
 
 ### kube-state-metrics metrics to collect
 
-This section lists recommended metrics to collect. For information about all kube-state-metrics, and metric descriptions,
-see [kube-state-metrics docs](https://github.com/kubernetes/kube-state-metrics/tree/release-2.6/docs)
+This section lists recommended metrics to collect. For information about all kube-state-metrics, and metric descriptions, see [kube-state-metrics docs](https://github.com/kubernetes/kube-state-metrics/tree/release-2.6/docs).
 
 * kube_daemonset_status_current_number_scheduled
 * kube_daemonset_status_desired_number_scheduled
@@ -76,7 +74,7 @@ Controller manager metrics provide important insight into the performance and he
 
 Collection of controller manager metrics requires a service to be deployed to talk to controller manager. The [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection) creates this service.
 
-You can collect kube-scheduler metrics in a Kubernetes deployment you manage yourself. You can’t collect kube-scheduler metrics in managed Kubernetes environments, such as GKE, EKS, or AKS.  
+You can collect kube-scheduler metrics in a Kubernetes deployment you manage yourself. You cannot collect kube-scheduler metrics in managed Kubernetes environments, such as GKE, EKS, or AKS.  
 
 ### kube-controller-manager metrics to collect
 
@@ -96,7 +94,7 @@ curl -k --cert /tmp/server.crt --key /tmp/server.key https://localhost:10257/met
 
 Collection of scheduler metrics requires a service to be deployed to talk to scheduler. The [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection) creates this service.
 
-You can collect kube-scheduler metrics in a Kubernetes deployment you manage yourself. You can’t collect kube-scheduler metrics in managed Kubernetes environments, such as GKE, EKS, or AKS.  
+You can collect kube-scheduler metrics in a Kubernetes deployment you manage yourself. You cannot collect kube-scheduler metrics in managed Kubernetes environments, such as GKE, EKS, or AKS.  
 
 ### kube-scheduler metrics to collect
 
@@ -248,3 +246,8 @@ To view metrics, open your browser to:
 
 Where `SUMOLOGIC_HELM_CHART_NAMESPACE` is the namespace where the Sumo Logic Kubernetes Collection Helm Chart is installed and
 `SUMOLOGIC_HELM_CHART_RELEASE_NAME` is the the release name of the Sumo Logic Kubernetes Collection Helm Chart in your cluster.
+
+## Additional information
+
+* [Kubernetes Helm Chart](/docs/send-data/kubernetes)
+* [Kubernetes Observability](/docs/observability/kubernetes)

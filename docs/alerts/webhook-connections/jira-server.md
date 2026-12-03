@@ -7,13 +7,13 @@ description: Create Jira issues in Jira Server from alerts.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<img src={useBaseUrl('img/integrations/app-development/jira.png')} alt="Thumbnail icon" width="40"/>
+<img src={useBaseUrl('img/integrations/app-development/jira.png')} alt="Jira icon" width="40"/>
 
 You can send JSON payloads from Sumo Logic alerts as an HTTP POST request to create Jira issues in Jira Server. Learn more about the Jira REST API in their [Jira Cloud platform Developer Reference](https://developer.atlassian.com/cloud/jira/platform/rest/v2/).
 
 [Webhook connections](/docs/alerts/webhook-connections/set-up-webhook-connections) rely on HTTP endpoints that tell Sumo Logic where to send data. You can set up any number of connections.
 
-## Prerequisite
+## Prerequisites
 
 To send webhook alerts to Jira Server, you need to include a Basic Authentication Header with requests.
 
@@ -22,39 +22,41 @@ To send webhook alerts to Jira Server, you need to include a Basic Authenticatio
     ```bash
     curl -v https://mysite.atlassian.net --user <me@example.com>:<password>
     ```
-1. Your response should look like the following image. You'll need the **Authorization** value when configuring the connection in Sumo Logic.<br/> ![Atlassian Basic Authentication.png](/img/connection-and-integration/Atlassian-Basic-Authentication.png)
+1. Your response should look like the following image. You'll need the **Authorization** value when configuring the connection in Sumo Logic.<br/><img src={useBaseUrl('img/connection-and-integration/Atlassian-Basic-Authentication.png')} alt="Atlassian basic authentication" style={{border: '1px solid gray'}} width="800" />
 
 ## Configuration in Sumo Logic
 
-In Sumo Logic, Scheduled Searches and Monitors send alerts to other tools via webhook connections. To send alerts from Sumo Logic to Jira Server:
+In Sumo Logic, scheduled searches and monitors send alerts to other tools via webhook connections. To send alerts from Sumo Logic to Jira Server:
 
 1. [Create a Webhook Connection](#create-a-webhook-connection).
-1. Use the Webhook Connection as the Alert Type in a [Scheduled Search](/docs/alerts/webhook-connections/schedule-searches-webhook-connections) or the Connection Type in a [Monitor](/docs/alerts/monitors).
+1. Use the webhook connection as the Alert Type in a [Scheduled Search](/docs/alerts/webhook-connections/schedule-searches-webhook-connections) or the Connection Type in a [Monitor](/docs/alerts/monitors).
 
-## Create a Webhook Connection
+## Create a webhook connection
 
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to create webhook connections.
 
-1. <!--Kanso [**Classic UI**](/docs/get-started/sumo-logic-ui/). Kanso--> In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. <!--Kanso <br/>[**New UI**](/docs/get-started/sumo-logic-ui-new/). In the top menu select **Configuration**, and then under **Monitoring** select **Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. Kanso-->
-1. On the **Connections** page click the **+** icon at the top-right of the table.
-1. Select the **Jira** option. In the **Create Jira Connection** dialog, fill out connection information.<br/>  ![Jira webhook button.png](/img/connection-and-integration/Jira-webhook-button.png)
-1. Enter a **Name** for the Connection.
-1. (Optional) Enter a **Description** for the Connection.
-1. Enter a **URL** from the Jira REST API to create issues. For example, to create an issue:
-    ```
-    https://<jira_instance>/rest/api/2/issue
-    ```
-    :::note
-    See the [Jira Cloud platform Developer Reference](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-group-Issues) for details on acceptable request URLs.
-    :::
-1. Enter your **Authorization Header** from the prerequisite. It should be in the format: `Basic <random string>`
-1. (Optional) **Custom Headers**, enter up to five comma separated key-value pairs.
-1. The following input fields are automatically updated in the JSON **Payload** and vice versa. Update them to meet your requirements. At a minimum, you'll need to enter a valid Project Key.
-   * **Issue Type**
-   * **Project Key**
-   * **Issue Summary**
-   * **Priority** (optional)
-   * **Issue Description**
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. On the **Connections** page, click **+ Add**.
+1. For **Connection Type**, select **Jira** from the dropdown.<br/><img src={useBaseUrl('img/connection-and-integration/jira-cloud-dropdown.png')} alt="Jira Cloud dropdown menu" style={{border: '1px solid gray'}} width="500" />
+1. In the **Connection Settings** dialog, enter:
+   * **Name**. Enter a name for the connection.
+   * (Optional) **Description**. Enter a description for the connection.
+   * **URL**. Enter a **URL** from the Jira REST API to create issues. For example, to create an issue:
+      ```
+      https://<jira_cloud_instance>/rest/api/2/issue
+      ```
+      :::note
+      See the [Jira Cloud platform Developer Reference](https://developer.atlassian.com/cloud/jira/platform/rest/v2/#api-group-Issues) for details on acceptable request URLs.
+      :::
+   * **Authorization Header**. Enter your **Authorization Header** from the [prerequisites](#prerequisites). For example, `Basic <random string>`.
+   * (Optional) **Custom Headers**, enter up to five comma separated key-value pairs.
+   * The following input fields are automatically updated in the JSON **Payload** and vice versa. Update them to meet your requirements. At a minimum, you'll need to enter a valid project key.
+      * **Issue Type**
+      * **Project Key**
+      * **Issue Summary**
+      * (optional) **Priority**
+      * **Issue Description**
+      <img src={useBaseUrl('img/connection-and-integration/create-new-connection-jira-server.png')} alt="Create New Connection Jira Server icon" style={{border: '1px solid gray'}} width="500" />
 1. The following JSON is an example of the default **Alert Payload**, which you can customize. For details on the variables you can use as parameters within your JSON object, see [Webhook Payload Variables](/docs/alerts/webhook-connections/set-up-webhook-connections).
     ```
     {
@@ -77,7 +79,7 @@ You need the **Manage connections** [role capability](/docs/manage/users-roles/
 1. To test the connection, click **Test Alert**. If successful, you'll see a `200 OK` response message.
 1. Click **Save**.
 
-## Create a Scheduled Search
+## Create a scheduled search
 
 Scheduled searches are saved searches that run automatically at specified intervals. When a scheduled search is configured to send an alert, it can be sent to another tool using a webhook connection.
 

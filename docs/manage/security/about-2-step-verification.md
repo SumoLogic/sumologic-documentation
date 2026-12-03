@@ -1,5 +1,5 @@
 ---
-id: about-two-step-verification
+id: about-2-step-verification
 title: About 2-Step Verification
 description: Sumo Logic offers 2-Step Verification, also known as two-factor authentication, as an optional feature for customers to enhance security and secure sensitive data stored in Sumo Logic.
 ---
@@ -15,7 +15,7 @@ The following 2-Step Verification options are available:
 * Require all users to authenticate with 2-Step Verification.
 * Allow each user to decide whether to require 2-Step Verification when signing in.
 
-With multi-account access, user sign-in is governed by the strictest setting across all organizations. If a user has accounts in two organizations, one of which requires 2-Step Verification and one which doesn’t, the user will always be required to perform 2-Step Verification when signing in.
+With multi-account access, user sign-in is governed by the strictest setting across all organizations. If a user has accounts in two organizations, one of which requires 2-Step Verification and one which does not, the user will always be required to perform 2-Step Verification when signing in.
 
 To implement 2-Step Verification: 
 
