@@ -1,7 +1,7 @@
 ---
 id: mobot-in-mcp-server
 title: Use Mobot in the Sumo Logic MCP Server
-sidebar_label: Mobot in the MCP Server
+sidebar_label: Mobot in the MCP Server ✨
 description: Run Mobot investigations from Claude Code, GitHub Copilot, and other MCP clients through the Sumo Logic MCP server, with the same functionality as the UI.
 keywords:
   - mobot
@@ -13,24 +13,24 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/operations/mobot.png')} alt="Mobot icon" width="35"/>
 
-[Mobot](/docs/search/mobot), Sumo Logic's conversational AI assistant, is available as a tool in the [Sumo Logic MCP server](/docs/api/mcp-server). MCP-compatible clients such as Claude Code and GitHub Copilot can start, monitor, and cancel Mobot investigations across your logs, metrics, and telemetry, so you do not need to leave your integrated development environment (IDE) or terminal. Mobot's findings become part of the same session where you read source code, file Jira tickets, or check Slack threads.
+[Mobot](/docs/dojo-ai/mobot), Sumo Logic's conversational AI assistant, is available as a tool in the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server). MCP-compatible clients such as Claude Code and GitHub Copilot can start, monitor, and cancel Mobot investigations across your logs, metrics, and telemetry, so you do not need to leave your integrated development environment (IDE) or terminal. Mobot's findings become part of the same session where you read source code, file Jira tickets, or check Slack threads.
 
 Mobot in the MCP server uses the same engine, toolset, and functionality as Mobot in the Sumo Logic UI.
 
 ## Prerequisites
 
-- The Sumo Logic MCP server connected to your MCP client. See [Sumo Logic MCP Server](/docs/api/mcp-server).
-- MCP Server access turned on for your org. It is on by default. See [How to enable or disable the MCP server](/docs/api/mcp-server#how-to-enable-or-disable-the-mcp-server).
+- The Sumo Logic MCP server connected to your MCP client. See [Sumo Logic MCP Server](/docs/dojo-ai/mcp-server).
+- MCP Server access turned on for your org. It is on by default. See [How to enable or disable the MCP server](/docs/dojo-ai/mcp-server#how-to-enable-or-disable-the-mcp-server).
 - **AI features** turned on for your org. The Mobot tools use the same **AI features** setting as Mobot in the UI.
 
 ## Set up Mobot with the Sumo Logic plugin
 
 The Sumo Logic plugin bundles the sumo-investigator skill with the MCP server connection. With the Mobot skill updates, queries route to Mobot automatically, and conversations stay connected more reliably across multiple turns.
 
-For the clients that have a plugin, and how each one is set up, see [Choose a setup path](/docs/api/mcp-server/mcp-server-client-setup#choose-a-setup-path).
+For the clients that have a plugin, and how each one is set up, see [Choose a setup path](/docs/dojo-ai/mcp-server/mcp-server-client-setup#choose-a-setup-path).
 
 :::note
-The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. Until it is available, connect AWS DevOps Agent to the MCP server without the plugin and include "use Mobot" in your query, for example, "Use Mobot to investigate why errors are spiking." For setup steps, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup).
+The GitHub Copilot plugin and the Claude plugin include Mobot support. The AWS DevOps Agent update is in progress. Until it is available, connect AWS DevOps Agent to the MCP server without the plugin and include "use Mobot" in your query, for example, "Use Mobot to investigate why errors are spiking." For setup steps, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 :::
 
 Plugins for Cursor and Codex are coming soon.
@@ -87,13 +87,13 @@ For example, Mobot can pause before it creates or updates a monitor or dashboard
 
 ## Resume MCP conversations in the Sumo Logic UI
 
-Conversations you start through the MCP server appear in the **My Conversations** panel in Sumo Logic, next to conversations you started in the UI. To review or resume one, open Mobot and select it from the panel. See [Managing conversations](/docs/search/mobot/#managing-conversations).
+Conversations you start through the MCP server appear in the **My Conversations** panel in Sumo Logic, next to conversations you started in the UI. To review or resume one, open Mobot and select it from the panel. See [Managing conversations](/docs/dojo-ai/mobot/about#managing-conversations).
 
 ## Mobot usage limits in the MCP server
 
-Mobot in the MCP server shares the daily Mobot prompt limit with the Sumo Logic UI and any other place you use Mobot. There is no separate MCP limit. For credit-based customers, Mobot usage through the MCP server also counts toward overall credit usage. When you reach the limit, your MCP client shows an error message. See [Is there a limit to how many prompts I can send?](/docs/search/mobot/#is-there-a-limit-to-how-many-prompts-i-can-send) for the current limit and when it resets.
+Mobot in the MCP server shares the daily Mobot prompt limit with the Sumo Logic UI and any other place you use Mobot. There is no separate MCP limit. For credit-based customers, Mobot usage through the MCP server also counts toward overall credit usage. When you reach the limit, your MCP client shows an error message. See [Is there a limit to how many prompts I can send?](/docs/dojo-ai/mobot/faq#is-there-a-limit-to-how-many-prompts-i-can-send) for the current limit and when it resets.
 
-Mobot calls are also subject to the [MCP server rate limits](/docs/api/mcp-server#what-are-the-mcp-server-rate-limits) that apply to all MCP tools. Clients poll about once a minute, so polling is unlikely to approach those limits.
+Mobot calls are also subject to the [MCP server rate limits](/docs/dojo-ai/mcp-server#what-are-the-mcp-server-rate-limits) that apply to all MCP tools. Clients poll about once a minute, so polling is unlikely to approach those limits.
 
 ## Audit Mobot activity from the MCP server
 
@@ -106,7 +106,7 @@ _index=sumologic_audit_events
 | where iface = "MCP"
 ```
 
-For the prerequisites and other audit queries, see [Audit Mobot queries](/docs/search/mobot/#audit-mobot-queries).
+For the prerequisites and other audit queries, see [Audit Mobot queries](/docs/dojo-ai/mobot/about#audit-mobot-queries).
 
 ## FAQ
 
@@ -128,8 +128,8 @@ Yes. They are recorded in Sumo Logic audit logs the same way as Mobot interactio
 
 ## Additional resources
 
-- [Sumo Logic MCP Server](/docs/api/mcp-server)
-- [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup)
-- [Sumo Logic Mobot](/docs/search/mobot)
-- [Mobot Example Prompts](/docs/search/mobot/example-prompts)
-- [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning)
+- [Sumo Logic MCP Server](/docs/dojo-ai/mcp-server)
+- [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup)
+- [Sumo Logic Mobot](/docs/dojo-ai/mobot)
+- [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts)
+- [AI and Machine Learning with Sumo Logic](/docs/dojo-ai)

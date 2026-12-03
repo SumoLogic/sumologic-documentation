@@ -2,7 +2,13 @@
 id: soc-analyst-agent
 title: SOC Analyst Agent
 sidebar_label: SOC Analyst Agent ✨
-description: Use Sumo Logic's SOC Analyst Agent to investigate Cloud SIEM insights with AI verdicts, speed up threat resolution, and reduce false-positive noise for your team.
+description: Use the SOC Analyst Agent to investigate Cloud SIEM insights with AI verdicts, speed up threat resolution, and reduce false-positive noise for your team.
+keywords:
+  - soc analyst agent
+  - dojoai
+  - cloud siem
+  - ai verdict
+  - agentic ai
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -12,7 +18,7 @@ import MSSPfeatureMgmt from '../../reuse/mssp-feat-mgmt.md';
 
 <img src={useBaseUrl('img/icons/operations/soc-analyst-agent.png')} alt="SOC Analyst Agent icon" width="40"/>
 
-The SOC Analyst Agent automatically investigates Cloud SIEM insights and delivers an evidence-backed verdict on each one, so your analysts start every investigation with the groundwork already laid. Your team can continue any investigation conversationally with [Mobot](/docs/search/mobot/), DojoAI's chat interface.
+The SOC Analyst Agent automatically investigates Cloud SIEM insights and delivers an evidence-backed verdict on each one, so your analysts start every investigation with the groundwork already laid. Your team can continue any investigation conversationally with [Mobot](/docs/dojo-ai/mobot/), DojoAI's chat interface.
 
 By cutting manual triage and reducing mean time to resolution, the agent lets SOC teams focus on real threats instead of repetitive work. It shows the data it collected, the reasoning it applied, and the conclusion it reached, so you can interrogate any part of its analysis rather than take a black-box result on faith.
 
@@ -68,7 +74,7 @@ Parent and child orgs have the SOC Analyst Agent enabled by default. A parent or
 
 <MSSPfeatureMgmt/>
 
-<img src={useBaseUrl('img/search/mobot/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and SOC Analyst Agent toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, App Catalog, and MCP Server access toggles" style={{border: '1px solid gray'}} width="800" />
 
 
 ## View AI verdicts on insights
@@ -107,7 +113,7 @@ The **AI Investigation** tab in the details page of a Cloud SIEM insight is an a
       Help us refine the tool by using the thumbs-up or thumbs-down buttons to rate the effectiveness of the summary. Clicking the thumbs-down button allows you to provide additional feedback.
       :::
    1. **Key Findings**. The main points uncovered by AI analysis. Details about these findings can be found in the signals that fired for the insight.
-   1. **Recommended Actions**. Recommended response actions that you can review (see [Recommended actions](#recommended-actions)). Executing them is in [Private Preview](/docs/cse/get-started-with-cloud-siem/soc-recommendation-and-response/).
+   1. **Recommended Actions**. Recommended response actions that you can review (see [Recommended actions](#recommended-actions)). Executing them is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/).
 1. Click **Ask Mobot** to continue the investigation conversationally in [Mobot](#investigate-the-insight-in-mobot), with the full context of the AI analysis already loaded.
 
 ### View the investigation trace
@@ -124,7 +130,7 @@ The trace opens in a side panel next to the insight. Review the trace:
 
 ## Investigate the insight in Mobot
 
-Opening an insight investigation in [Mobot](/docs/search/mobot/), DojoAI's chat interface, lets you continue your investigation conversationally.
+Opening an insight investigation in [Mobot](/docs/dojo-ai/mobot), DojoAI's chat interface, lets you continue your investigation conversationally.
 
 1. From the insight's details page, click **Ask Mobot** to continue with the SOC Analyst Agent. To switch to a custom agent, click the dropdown next to **Ask Mobot** and select it.<br/><img src={useBaseUrl('img/cse/ask-mobot-buttons.png')} alt="Ask Mobot buttons" style={{border: '1px solid gray'}} width="800" />
 1. The full AI investigation appears in Mobot under the selected agent. For example, under each step in **Key Findings**, you can click the provided links to see more details.<br/><img src={useBaseUrl('img/cse/insight-agent-in-mobot.png')} alt="Mobot investigation" style={{border: '1px solid gray'}} width="800" />
@@ -169,7 +175,7 @@ The following are example questions you could try in the **Ask Something...** fi
 * `What actions do you recommend for remediation`
 * `Tell me how to create a monitor that will fire if any changes occur on this insight`
 
-For more example prompts, see [Security investigations](/docs/search/mobot/example-prompts#security-investigations) in the Mobot Example Prompts documentation.
+For more example prompts, see [Security investigations](/docs/dojo-ai/mobot/example-prompts#security-investigations) in the Mobot Example Prompts documentation.
 
 ### Generate dashboards
 
@@ -179,11 +185,11 @@ Click the provided link to view the dashboard:<br/><img src={useBaseUrl('img/cse
 
 ### Start a new investigation
 
-To start a new investigation, navigate back to Cloud SIEM, select another insight, and click **Ask Mobot**. To clear your current session instead, see [New conversation](/docs/search/mobot/#new-conversation).
+To start a new investigation, navigate back to Cloud SIEM, select another insight, and click **Ask Mobot**. To clear your current session instead, see [New conversation](/docs/dojo-ai/mobot/about#new-conversation).
 
 ### Share the conversation
 
-To share the current investigation with other users, see [Share conversation](/docs/search/mobot/#share-conversation).
+To share the current investigation with other users, see [Share conversation](/docs/dojo-ai/mobot/about#share-conversation).
 
 ## Recommended actions
 
@@ -196,7 +202,7 @@ After the SOC Analyst Agent completes an investigation, you can find recommendat
 * The insight's **Overview** tab.<br/><img src={useBaseUrl('img/cse/soc-rr-overview-tab.png')} alt="AI Recommended Actions panel on the Overview tab of an insight, showing one text-only card and two cards with Execute buttons" style={{border: '1px solid gray'}} width="700" />
 * The insight's **AI Investigation** tab.<br/><img src={useBaseUrl('img/cse/soc-rr-ai-inv-tab.png')} alt="AI Investigation tab of an insight showing the AI Verdict, the What Happened summary, and Recommended Actions with Execute buttons" style={{border: '1px solid gray'}} width="700" />
 
-Executing a recommended action directly from Cloud SIEM is in [Private Preview](/docs/cse/get-started-with-cloud-siem/soc-recommendation-and-response/).
+Executing a recommended action directly from Cloud SIEM is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/).
 
 ### Use investigation context with recommendations
 
@@ -206,13 +212,13 @@ If you investigate an insight by conversing with the SOC Analyst Agent or the Ro
 
 You manage SOC Analyst Agent settings, including tasks, triggers, volume, and overage, in Dojo Studio. Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**.
 
-For details, see [SOC Analyst settings in Dojo Studio](/docs/get-started/dojo-studio/#soc-analyst-settings-in-dojo-studio).
+For details, see [SOC Analyst settings in Dojo Studio](/docs/dojo-ai/dojo-studio/#soc-analyst-settings-in-dojo-studio).
 
 ## FAQ
 
 ### What is the Sumo Logic SOC Analyst Agent?
 
-The SOC Analyst Agent is part of the [Sumo Logic DojoAI](/docs/get-started/ai-machine-learning/#dojoai). The SOC Analyst Agent is an assistant that applies agentic AI reasoning to triage and investigation tasks. It correlates alerts, weighs patterns against frameworks such as MITRE ATT&CK, and renders evidence-backed verdicts, providing analysts with an immediate sense of threat impact. When deeper analysis is required, you continue the same investigation conversationally in [Mobot](/docs/search/mobot/), DojoAI's chat interface, to map relationships, connect entities, and summarize findings.
+The SOC Analyst Agent is part of the [Sumo Logic DojoAI](/docs/dojo-ai). The SOC Analyst Agent is an assistant that applies agentic AI reasoning to triage and investigation tasks. It correlates alerts, weighs patterns against frameworks such as MITRE ATT&CK, and renders evidence-backed verdicts, providing analysts with an immediate sense of threat impact. When deeper analysis is required, you continue the same investigation conversationally in [Mobot](/docs/dojo-ai/mobot/), DojoAI's chat interface, to map relationships, connect entities, and summarize findings.
 
 ### Will the agent increase scanning or data-processing costs?
 
@@ -232,7 +238,7 @@ Yes. Analysts can override verdicts and flag feedback within the UI. These actio
 
 ### Does the agent learn from past investigations?
 
-Yes, through memories and knowledge. The SOC Analyst Agent does not retrain its model, but it starts learning automatically from its runs and feedback with [Memory](/docs/get-started/dojo-studio#memories). To turn Memory on or off, go to **DojoAI** > **Studio** > **SOC Analyst Agent** > **General**. Administrators can also give the agent persistent [Agent Knowledge](/docs/get-started/dojo-studio#knowledge) about your environment, operational workflows, and past incidents, and the agent applies that knowledge to every investigation until someone updates or removes it.
+Yes, through memories and knowledge. The SOC Analyst Agent does not retrain its model, but it starts learning automatically from its runs and feedback with [Memory](/docs/dojo-ai/dojo-studio#memories). To turn Memory on or off, go to **DojoAI** > **Studio** > **SOC Analyst Agent** > **General**. Administrators can also give the agent persistent [Agent Knowledge](/docs/dojo-ai/dojo-studio#knowledge) about your environment, operational workflows, and past incidents, and the agent applies that knowledge to every investigation until someone updates or removes it.
 
 ### How does investigation rate limiting work?
 
@@ -244,7 +250,7 @@ If you have questions about your organization's investigation volume, ask your S
 
 ### Does continuing an investigation in Mobot count against Mobot's usage limits?
 
-Yes. Continuing an investigation in [Mobot](/docs/search/mobot) from an insight (via **Ask Mobot**) counts against Mobot's usage limits. There are 10 prompts per user per day across DojoAI agents.
+Yes. Continuing an investigation in [Mobot](/docs/dojo-ai/mobot) from an insight (via **Ask Mobot**) counts against Mobot's usage limits. There are 10 prompts per user per day across DojoAI agents.
 
 ### Does the agent automatically investigate things that are not entities in Cloud SIEM?
 
@@ -286,7 +292,7 @@ Verdicts draw on your normalized security data, correlated entities, threat inte
 
 ### What guardrails apply to autonomous action for an AI SOC?
 
-The agent does not take remediation or containment actions on its own. It recommends actions for you to review, and executing a recommended action, which requires your explicit approval, is in [Private Preview](/docs/cse/get-started-with-cloud-siem/soc-recommendation-and-response/). The agent also investigates insights only up to your organization's committed daily volume and lets you exclude insights from auto-investigation. See [Recommended actions](#recommended-actions) and [Configure SOC Analyst Agent settings](#configure-soc-analyst-agent-settings).
+The agent does not take remediation or containment actions on its own. It recommends actions for you to review, and executing a recommended action, which requires your explicit approval, is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/). The agent also investigates insights only up to your organization's committed daily volume and lets you exclude insights from auto-investigation. See [Recommended actions](#recommended-actions) and [Configure SOC Analyst Agent settings](#configure-soc-analyst-agent-settings).
 
 ### How much manual work is required with an AI SOC?
 
@@ -315,8 +321,9 @@ Cloud SIEM groups related signals for the same entity into insights, so analysts
 ## Additional resources
 
 * [Sumo Logic | DojoAI](https://www.sumologic.com/solutions/dojo-ai). Learn about DojoAI, Sumo Logic's multi-agent AI platform, and the other specialized agents alongside the SOC Analyst Agent.
-* [Agent Knowledge for SOC Analyst Agent](/docs/get-started/dojo-studio#knowledge). Teach SOC Analyst Agent your environment, operational workflows, and past incidents so its investigations reflect how your team works.
-* [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning). See how the SOC Analyst Agent fits alongside Mobot, the Sumo Logic MCP server, and Sumo Logic's classical machine learning capabilities.
+* [Agent Knowledge for SOC Analyst Agent](/docs/dojo-ai/dojo-studio#knowledge). Teach SOC Analyst Agent your environment, operational workflows, and past incidents so its investigations reflect how your team works.
+* [Value Overview](/docs/manage/manage-subscription/value-overview). See the estimated time the agent saves your team.
+* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). See how the SOC Analyst Agent fits alongside Mobot, the Sumo Logic MCP server, and Sumo Logic's classical machine learning capabilities.
 * [The SOC Analyst Agent: Bring an agentic approach to work with your SOC team](https://www.sumologic.com/blog/soc-analyst-agent-for-soc-team)
 * [The AI SOC explained: Intelligent security for modern threats](https://www.sumologic.com/blog/ai-soc-intelligent-security-for-modern-threats)
 * [AWS Case Studies | Accelerating security analytics using Amazon Nova with Sumo Logic](https://aws.amazon.com/solutions/case-studies/sumo-logic-nova-case-study/). Learn how security solutions provider Sumo Logic built an AI assistant by using Amazon Nova 2 Lite and Amazon Bedrock.
