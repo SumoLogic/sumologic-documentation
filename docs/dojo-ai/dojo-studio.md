@@ -36,6 +36,13 @@ An agent has four parts, which you set up in Dojo Studio:
 
 Together, these decide how an agent investigates. Its tasks decide when it runs, its context shapes what it does, and its access limits what it can reach.
 
+To set up an agent, work through the parts in this order:
+
+1. [Create or choose an agent](#types-of-agents).
+1. [Give it context](#agent-context): instructions, knowledge, and skills.
+1. [Set its access](#agent-access): owner, sharing, and integrations.
+1. [Add a task](#agent-operations) so it runs on the alerts or Insights you choose.
+
 ## Types of agents
 
 ### Sumo Logic-provided agents
@@ -53,7 +60,7 @@ You can configure how each agent works, but you cannot change its name, descript
 Custom agents are in public preview.
 :::
 
-Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template. To decide whether you need one, see [When to create a custom agent](#when-to-create-a-custom-agent).
+Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template. To decide whether you need one, see [When to create a custom agent](#when-to-create-a-custom-agent). For example scenarios, see [Examples of custom agents](/docs/dojo-ai/dojo-studio-examples/#examples-of-custom-agents).
 
 Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
 
@@ -69,20 +76,6 @@ A custom agent is a good fit when:
 * **Your team needs independent control**. A team can update its agent's instructions, knowledge, skills, and integrations as practices evolve, without coordinating changes with other teams that share a Sumo Logic-provided agent.
 * **Investigations benefit from focused memory**. Agents automatically retain memories from past runs. Keeping runs scoped to one domain keeps learned patterns relevant to that team's systems instead of mixing them with unrelated workloads.
 * **You need isolated data and tool access**. Separate customers, regions, or business units often need strict boundaries around what an agent knows and can access. Each custom agent has its own knowledge, memories, and integrations, and runs automated investigations with its owner's Sumo Logic role permissions. For how permissions work in interactive chats, see [Permissions](#permissions).
-
-#### Examples of custom agents
-
-The following scenarios show how teams use custom agents for observability and security.
-
-**Observability: service-owning teams**
-
-* **Checkout team**. Most checkout incidents trace back to feature flag changes. A custom agent configured with the Checkout team's dependency map and Slack integration checks recent flag changes first, drafts a post in the team's channel, and recommends paging the Checkout on-call.
-* **Platform team**. The Platform team manages shared Kubernetes clusters. Its agent references the team's runbooks in knowledge to check shared dependencies, such as DNS and the service mesh, before investigating individual services.
-
-**Security: customer, region, or business unit isolation**
-
-* **Managed Security Service Provider (MSSP)**. You manage several customers from a single org. Each customer has unique scanners, maintenance windows, and alert exceptions. A dedicated agent per customer makes investigations reflect that customer's environment and approved exceptions.
-* **Multi-SOC enterprise**. Regional Security Operations Centers (SOCs) use different on-call rotations, ticketing tools, and local exceptions. Each SOC manages its own agent, with localized integrations and sharing permissions, tuned to regional workflows.
 
 #### Roles and permissions
 
@@ -108,9 +101,7 @@ To open an agent's settings:
 1. Go to **Dojo AI** > **Studio**.
 1. Click an agent, such as **SOC Analyst Agent** or **Root Cause Agent**.
 
-The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation by the four parts in [How an agent works](#how-an-agent-works).
-
-Together, instructions, knowledge, memories, and skills make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
+The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation by the four parts in [How an agent works](#how-an-agent-works). The **General** page covers the agent's identity. The sections after it cover [context](#agent-context), [access](#agent-access), and [operations](#agent-operations).
 
 ### General settings
 
@@ -122,6 +113,21 @@ The **General** page shows the agent's basic profile information, visible to you
 For Sumo Logic-provided agents, the name, description, and avatar are set by Sumo Logic and cannot be edited. For custom agents, you can edit them.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/general.png')} alt="General settings page for the SOC Analyst Agent showing the Enabled and Memory toggles" style={{border: '1px solid gray'}} width="800" />
+
+## Agent context
+
+Context is what an agent knows and how it works. Instructions, knowledge, memories, and skills together make up an agent's context, and the agent uses it on each run to tailor its work to your environment and your team's practices.
+
+Use this table to decide where to put something:
+
+| | Instructions | Knowledge | Skills |
+|:--|:--|:--|:--|
+| **Answers** | How should the agent behave? | What should the agent know? | How does the agent do this task? |
+| **Applies** | Every run. | Retrieved at investigation time. | When relevant to the investigation. |
+| **Cited in results** | No. | Yes. | No. |
+| **Example** | "Lead every summary with the recommended next step." | "10.0.50.12 is our vulnerability scanner." | The steps to review an impossible-travel Insight. |
+
+Memories are different: the agent writes them itself from its runs and your feedback. See [Memories](#memories).
 
 ### Instructions
 
@@ -139,96 +145,11 @@ To add instructions:
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
 
-#### Write effective instructions
-
-Instructions have the highest priority among the context an agent uses, so keep them concise and specific. Instructions can be up to 12,000 characters, but shorter instructions are easier for the agent to follow and for your team to maintain.
-
-Good instructions:
-
-* **Describe behavior, not facts.** Tell the agent what to do, prioritize, or avoid.
-* **Are specific and actionable.** "Escalate Critical Insights on production hosts to the on-call lead" works better than "Be careful with important alerts."
-* **Stay consistent.** Instructions that conflict with each other make the agent's results less predictable.
-
-The following are examples of instructions:
-
-* "Put the recommended next step first in every summary, and write it in plain language."
-* "If the likely cause is a third-party service, recommend opening a vendor ticket instead of escalating to the internal on-call engineer."
-
-##### Sample instructions: customizing the SOC Analyst Agent
-
-```
-CONTEXT
-We are a mid-size fintech. Our crown jewels are the payment
-processing servers and the production customer database. Treat any
-alert touching these as one severity level higher than the default.
-
-EXCEPTIONS
-- Do not escalate failed logins for service accounts named
-  svc-batch-* unless failures exceed 50 in an hour.
-- Before calling any scanning or admin-tool activity malicious,
-  check it against the approved-activity knowledge.
-
-PRIORITIES
-- Alerts involving VIP or privileged accounts always get a full
-  investigation, even at low base severity.
-- If an alert involves possible data exfiltration from the
-  customer database, recommend paging the on-call incident
-  commander immediately.
-
-TOOLS
-- Slack (#soc-escalations): Draft a post tagging @soc-oncall when
-  the AI verdict is Malicious, or for any crown-jewel alert. Lead
-  with verdict, affected assets, and severity. Keep posts under
-  100 words. No customer PII. The analyst reviews and sends.
-```
-
-##### Sample instructions: creating a new agent for your team, based on the Root Cause Agent
-
-```
-ROLE
-You are the Checkout On-Call Triage agent. When a Checkout monitor
-fires, give the on-call engineer a likely cause and evidence in
-under two minutes.
-
-SCOPE
-In scope: checkout-api, payment-gateway, cart-service, auth-proxy
-(prod only). For anything else, name the owning team from the
-service map and stop.
-
-HOW TO INVESTIGATE
-1. Read the alert and its firing history with Monitor Reader.
-2. Check for deploys AND feature flag changes in the last 60
-   minutes. Flag changes cause more of our incidents than deploys.
-3. Check dependencies in this order: payment-gateway, cart-service
-   Redis, auth-proxy.
-4. Check the known-noise list before calling anything an anomaly.
-
-HOW TO ANSWER
-- Line 1: verdict (deploy/flag, dependency, load, or inconclusive)
-  and your confidence.
-- Then 2-3 pieces of evidence with query links.
-- End with one next step from the runbooks, and say who to page if
-  the SLO sheet marks this SEV1 or SEV2.
-- If evidence is thin, say "inconclusive" and list what you could
-  not check.
-
-GUARDRAILS
-- Read-only. Never roll back, change flags, or silence monitors.
-- Redact emails, card numbers, and user IDs from log excerpts.
-- Offer a most likely cause, not a confirmed root cause.
-```
+For guidance on writing instructions and for full samples, see [Write effective instructions](/docs/dojo-ai/dojo-studio-examples/#write-effective-instructions) and [Sample instructions](/docs/dojo-ai/dojo-studio-examples/#sample-instructions).
 
 #### Instructions and knowledge
 
-Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up. For a procedure you want the agent to follow the same way each time, use a [skill](#skills).
-
-| | Instructions | Knowledge |
-|:--|:--|:--|
-| **What it is** | Rules for how the agent behaves. | Facts, patterns, and practices the agent looks up. |
-| **Use it for** | Priorities, escalation paths, output style, and what to avoid. | Runbooks, lists of authorized scanners, maintenance windows, service dependencies, and past incidents. |
-| **When it applies** | On every run. | Retrieved as context at investigation time. |
-| **Cited in results** | No. | Yes. The agent shows which entries it used. |
-| **Example** | "Before calling scanning activity malicious, check whether the source is an approved scanner." | "10.0.50.12 is our vulnerability scanner. Do not flag brute-force alerts from this host." |
+Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up. For a procedure you want the agent to follow the same way each time, use a [skill](#skills). The table in [Agent context](#agent-context) compares all three.
 
 ### Knowledge
 
@@ -251,9 +172,9 @@ Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause 
 
 You can teach your DojoAI agents organizational information you want it to remember going forward, such as the following:
 
-* **Environment**. The standing facts about how your organization is set up, how it normally behaves, and what it is required to meet. [See example entries](#your-environment).
-* **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](#operational-workflows).
-* **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](#historical-learning-and-team-judgment).
+* **Environment**. The standing facts about how your organization is set up, how it normally behaves, and what it is required to meet. [See example entries](/docs/dojo-ai/dojo-studio-examples/#your-environment).
+* **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](/docs/dojo-ai/dojo-studio-examples/#operational-workflows).
+* **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](/docs/dojo-ai/dojo-studio-examples/#historical-learning-and-team-judgment).
 
 Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates. If you want a procedure followed the same way each time, save it as a [skill](#skills).
 
@@ -278,91 +199,7 @@ Knowledge does not retrain the agent's model. It is retrieved and applied as con
 
 #### Example knowledge sources
 
-The following examples show the kind of knowledge you can add for each category.
-
-##### Your environment
-
-The standing facts about how your organization and systems are set up, how they normally behave, and what they are required to meet.
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Vulnerability scanner | 10.0.50.12 is our Nessus scanner. We rotate the IP every 30 days. Do not flag high-severity brute-force or port-scan alerts from this host. |
-| Maintenance windows | Sunday maintenance windows run 0100–0500 UTC. Automated patching routinely triggers EDR alerts on Host-041 during this window. |
-| Known-safe user behavior | User jsmith is a penetration tester who routinely runs Kali Linux tools and Mimikatz from the 192.168.5.0/24 management subnet. This is authorized. |
-| Corporate VPN ranges | Our corporate VPN is Zscaler ZPA. Sign-ins from the ASN `Zscaler-ZPA-APAC` are expected, and they often geolocate to Singapore or Tokyo regardless of where the user is. |
-| Executive travel | Executive v_rossi travels frequently to APAC. Legitimate logins from Tokyo or Singapore IP blocks are expected during non-US business hours. |
-| Backup vendor activity | Backup vendor Datto uses account svc-datto-backup daily at 0200 UTC to modify shadow copies. Do not flag this as ransomware behavior. |
-| Legacy system exception | Host-102 is a legacy payroll server running an unpatchable OS. Isolate it from outbound internet traffic and ignore normal OS-version vulnerability flags. |
-| Policy exception | Remote root SSH access is forbidden by policy SEC-04 except on Host-009, which holds an approved regulatory waiver due to legacy hardware constraints. |
-| Recurring alert noise | Qualys triggers high-severity brute-force alerts on domain controllers every Tuesday at 2300 UTC during scheduled network discoveries. This is expected. |
-| Entity name mapping | The core payment processing API is tagged as pay-gateway-prod in application performance logs, but appears as pgw_v2 in API gateway logs and PAYMENT-SVC in incident tickets. Treat these three strings as the exact same entity to avoid missing cross-tier log events. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Known-noisy signals | TLS certificate expiry warnings for `*.staging.internal` are noise because staging certs are rotated manually each quarter. Only escalate warnings for `*.prod.internal`. |
-| Change windows | Kubernetes node upgrades run the first Wednesday of each month, 0300-0500 UTC. Brief pod restarts and short-lived 5xx bursts on any service during this window are expected. |
-| Silent dependencies | Every batch job (invoicing, reporting, data sync) runs on one scheduler, `batch-runner`. If it stalls, jobs go missing, and the logs show no errors, only an absence of expected runs. |
-| Entity name mapping | The payment API is `pay-gateway-prod` in APM, `pgw_v2` in API gateway logs, and `PAYMENT-SVC` in incident tickets. Treat all three as one service so cross-tier evidence is not missed. |
-| Service dependencies | `search-api` depends on `elasticsearch-prod` and `feature-flag-svc`. Slow or empty search results usually start with Elasticsearch JVM heap pressure, so check that before looking at the API. |
-| Services with no failover | `edge-proxy` and `orders-db` each run as a single primary with no automatic failover. Errors in their logs describe a full outage, not partial degradation. |
-| Data location quirks | Audit events for `export-service` are stored under `_sourceCategory=prod/export/audit`, not in the default application index. Kubernetes events stay in-cluster for only one hour, and older events are in the `k8s_events_archive` index. |
-| SLOs and thresholds | `auth-svc` has a 99.95% availability SLO. `image-resizer` p95 latency of 800 ms is normal because of cold starts. |
-
-##### Operational workflows
-
-The procedures and standards your team follows when it investigates and resolves incidents.
-
-:::note
-Existing runbooks work here as they are. The impossible-travel runbook below is also shown as a skill, so you can compare the two. If you want the agent to follow a procedure in a consistent order and answer format, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
-:::
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Postmortem requirements | Our postmortem process requires a root-cause writeup before closing any P1. |
-| Investigation steps | To investigate unauthorized AWS IAM creation alerts, run the CloudTrail query for EventName 'CreateUser', correlate with the source IP, and verify against the Jira change queue. |
-| Remediation workflow | To handle suspected phishing alerts, extract the header 'X-Distribution-List', check the attachment hash on VirusTotal, and run the O365 'Search-Mailbox' script to purge duplicates. |
-| Investigation runbook | For an impossible-travel alert, first pull the last five Okta sign-ins and record the ASN for each, not just the geolocation. If every ASN matches the approved corporate VPN ranges (listed on Confluence page NET-114), close as expected. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
-| Fraud investigation procedure | When triaging fraudulent B2B payout redirects, searching for standard webhook_updated events yields false negatives. Query tenant_config_change where attribute = "callback_endpoint_v2". Cross-reference b2b_admin_audit logs for the same session_id or user_id to check if the modification was preceded by mfa_bypass_flag = true or an MFA-skipped session event within 30 minutes prior to the change. |
-| Data exfiltration detection | When investigating mass data exfiltration on cloud storage, querying standard CloudTrail GetObject logs returns zero results because applications access storage through our custom proxy. Always search data_proxy_access where operation_type = "stream_export", and aggregate sum(bytes_sent) > 5 GB per session_token (or user_id) over a rolling 1-hour window to detect unauthorized bulk exports. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Change correlation | `cart-service` deploys go through Argo CD. Treat any deploy or config change within 30 minutes of a latency alert as the leading hypothesis, and pull the diff from Argo CD. |
-| Crash loop sizing | For a pod in `CrashLoopBackOff`, a last termination reason of `OOMKilled` means the memory limit is too low. Size the new limit from the 7-day p95 memory usage. |
-| Route-level latency | `cart-service` traces record the HTTP route in the `http.route` attribute. When latency is high, break it down by `http.route` to see whether one endpoint or all of them are slow. |
-| Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
-| Escalation path | If an RCA points to a third party such as Cloudflare or Twilio, open a ticket in Jira project `VENDOR-INCIDENT`, link the vendor status page, and page the on-call incident commander. Do not page the internal service team. |
-
-##### Historical learning and team judgment
-
-Specific past incidents, and the recurring patterns your team has learned to recognize.
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Past incident resolution | The Nov 12 authentication spike was resolved by rotating the API credentials for svc-deploy. Any similar spike on that account should check for stale credentials first. |
-| Known false-positive pattern | Friday brute-force spikes on domain controllers are usually the scheduled pentest run by the security team. Confirm timing before escalating. |
-| Post-mortem lesson | INC-2025-089: A rogue scheduled task named OneDriveUpdate bypassed triage because analysts assumed it was a native app. Inspect all newly registered tasks regardless of naming conventions. |
-| Forensic heuristic | TrueBot campaigns consistently use renamed 7z.exe binaries for exfiltration. Check file entropy and headers, not just the extension. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Past incident resolution | The Aug 19 burst of 502s on `mobile-gateway` was fixed by raising the load balancer idle timeout from 60s to 120s. For short, repeating 502 bursts on long-lived connections, check idle timeouts first. |
-| Post-mortem lesson | INC-2026-031: Dashboards stayed green while `notification-worker` silently stopped sending, because the health check only tested that the process was up. When users report missing emails or pushes but health is green, check queue depth and consumer lag directly. |
-| Failure signature | A sudden drop in log volume from a service usually means the service or its log shipper stopped, not that errors went away. Check agent heartbeat before concluding it is healthy. |
-| Correlation heuristic | Simultaneous 5xx spikes across unrelated services point to a shared dependency such as CoreDNS, the service mesh, or the identity provider. Check those before investigating each service separately. |
-| Slow-burn pattern | Query latency on `orders-db` that creeps up over weeks while traffic stays flat has historically meant table bloat after autovacuum fell behind. Dead tuple counts on the largest tables were elevated each time. |
+For sample entries for each category, see [Example knowledge sources](#example-knowledge-sources).
 
 #### Limitations
 
@@ -410,13 +247,7 @@ Skills add value in three ways:
 * **Scope**. A skill is used when it is relevant to the investigation. A 10-step procedure for one scenario does not take up room in instructions that apply to every run.
 * **Maintainability**. Your team can name, review, and update a procedure in one place.
 
-|  | Instructions | Knowledge | Skills |
-|:--|:--|:--|:--|
-| **Answers** | How should the agent behave? | What should the agent know? | How does the agent do this task? |
-| **Applies** | Every run. | Retrieved at investigation time. | When relevant to the investigation. |
-| **Example** | "Lead every summary with the recommended next step." | "10.0.50.12 is our vulnerability scanner." | The steps to review an impossible-travel Insight. |
-
-A useful test: knowledge is what the agent looks up, and a skill is what the agent carries out. Skills can point to knowledge, so the facts stay in one place. For example, a skill can say "compare the ASN to the approved VPN ranges in knowledge" without copying the ranges.
+To compare skills with instructions and knowledge, see the table in [Agent context](#agent-context). A useful test: knowledge is what the agent looks up, and a skill is what the agent carries out. Skills can point to knowledge, so the facts stay in one place. For example, a skill can say "compare the ASN to the approved VPN ranges in knowledge" without copying the ranges.
 
 #### View and add skills
 
@@ -429,75 +260,17 @@ The **Skills** page lists the skills available to the agent, along with each ski
 
 #### Example skills
 
-Each example shows the three fields you enter in **Add Skill**.
+For sample skills for security and observability, see [Example skills](#example-skills).
 
-##### Security examples
-
-**Impossible-travel review (SOC Analyst Agent)**
-
-| Field | What to enter |
-|:--|:--|
-| **Name** | Impossible travel review |
-| **Short description** | Decide whether an impossible-travel Insight is a compromised account or expected VPN behavior. |
-| **What the skill does** | 1. Pull the user's last five Okta sign-ins and record the ASN for each, not just the geolocation.<br/>2. Compare each ASN to the approved corporate VPN ranges in knowledge. If all match, conclude "expected" and stop.<br/>3. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour.<br/>4. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
-
-**Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected.
-
-**Same runbook as knowledge**. The same runbook, added as knowledge, is under [Operational workflows](#operational-workflows). As knowledge, the agent looks it up and cites it. As a skill, the agent follows it in the same order and answer format each time.
-
-**Phishing triage (SOC Analyst Agent)**
-
-| Field | What to enter |
-|:--|:--|
-| **Name** | Phishing triage |
-| **Short description** | Size the blast radius of a suspected phishing email. |
-| **What the skill does** | 1. Extract the sender, reply-to, subject, and any URLs or attachment hashes.<br/>2. Check URLs and hashes against available reputation sources. If none are connected, say so.<br/>3. Find every other recipient of the same message.<br/>4. Check proxy and DNS logs for clicks from those recipients.<br/>5. Report the verdict, the number of recipients and clicks, and the accounts to review first. |
-
-**Value added**. "Is this email bad?" is rarely the question that sets severity. "Who else got it, and who clicked?" is. The skill steers the agent to answer that second question in every investigation.
-
-##### Observability examples
-
-**Post-deploy regression check (Root Cause Agent)**
-
-| Field | What to enter |
-|:--|:--|
-| **Name** | Post-deploy regression check |
-| **Short description** | Find out whether a latency or error alert was caused by a recent change. |
-| **What the skill does** | 1. Compare the alert start time to the last deploy and the last feature flag change.<br/>2. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.<br/>3. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.<br/>4. Open the slowest traces and name the span that accounts for most of the time.<br/>5. Report the likely cause, your confidence, and what you could not check. |
-
-**Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause.
-
-**Crash loop diagnosis (Root Cause Agent)**
-
-| Field | What to enter |
-|:--|:--|
-| **Name** | Crash loop diagnosis |
-| **Short description** | Explain why a pod is restarting and recommend a fix. |
-| **What the skill does** | 1. Read the last termination reason first.<br/>2. If it is `OOMKilled`, compare the memory limit to 7-day p95 usage and recommend a new limit.<br/>3. If it is a non-zero exit code, read the last 100 log lines from the previous container and look for config or startup errors.<br/>4. Check whether the restarts fall inside a known change window in knowledge before calling them abnormal.<br/>5. Report the cause and one recommended action. |
-
-**Value added**. The skill guides the agent to start from the termination reason, which separates a sizing problem from a bad config, so the answer ends with a concrete recommendation.
-
-#### Turn a runbook into a skill
-
-Consider a skill when:
-
-* **You want a consistent route**. The same first check and the same answer shape on a recurring kind of investigation.
-* **The runbook mixes facts and steps**. Put the steps in the skill and the facts in knowledge.
-* **The runbook is written for a person**. Background, screenshots, and history help a reader but add length for the agent. A skill is a short version of the steps.
-
-Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries, names, and thresholds, or when you want the agent to cite it in its results.
-
-#### Write effective skills
-
-* **One procedure per skill**. "Impossible travel review" works. "Identity investigations" does not.
-* **Name the task, not the team**. The name should say when the skill applies.
-* **Say what should change the agent's next step**. For example, "If the ASN matches, conclude 'expected' and stop" is more useful than "check the ASN."
-* **Define the output**. Say what the answer should lead with and what it should include.
-* **Reference knowledge instead of copying it**. Facts that change belong in knowledge, so you update them once.
+For guidance on turning a runbook into a skill and writing effective skills, see [Turn a runbook into a skill](/docs/dojo-ai/dojo-studio-examples/#turn-a-runbook-into-a-skill) and [Write effective skills](/docs/dojo-ai/dojo-studio-examples/#write-effective-skills).
 
 #### What skills do not do
 
 A skill tells the agent what to do, not what it is allowed to do. It is guidance the agent reads, not a rule the system enforces, so the agent may adapt the steps to what it finds. A skill also cannot give the agent access it does not already have: a step that needs a tool still depends on the integration being connected and the tool being permitted, and the agent still runs within its owner's permissions. For hard limits such as "never change a flag," rely on those settings, not skill text.
+
+## Agent access
+
+Access decides who can use or manage an agent, and what the agent can reach. An agent never has more access than the person it acts for.
 
 ### Permissions
 
@@ -594,6 +367,10 @@ These settings apply only to ambient runs. In Mobot conversations, a human alway
 ##### How will I know if an integration connection fails?
 
 If credentials expire, a connection drops, or an integration fails for any other reason, the agent does not show an alert. Sumo Logic is adding these failures to the audit logs so you can find them. To search the audit logs, use `_index=sumologic_audit_events`. Until the failures are logged, check your integration connections from time to time, especially for agents that run ambiently.
+
+## Agent operations
+
+Operations decide when an agent runs and how much it can run.
 
 ### Tasks
 
