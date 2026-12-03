@@ -20,7 +20,7 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Value Overview shows the estimated time that Mobot, the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/), and the Root Cause Agent save your team. Use it to see how much time each agent gives back, review supporting activity and performance metrics, and adjust the assumptions behind each estimate to match your team's workflow.
+Value Overview shows the estimated time that Mobot, the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/), and the Root Cause Agent save your team. Use it to see how much time each agent gives back, review supporting activity and performance metrics, and adjust the assumptions behind each estimate to match your team's workflow.
 
 The page displays the **Combined Time Reclaimed**, which is the total of the hours saved by the three agents for the date range you select. A color bar beside the headline shows how much each agent contributes.
 
@@ -144,7 +144,7 @@ Assumptions are the manual-time values used in hours saved calculations. You can
 
 ### SOC Analyst Agent metrics
 
-These metrics describe how the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) investigates Cloud SIEM insights. If the SOC Analyst Agent is not enabled for your organization, its metrics and assumptions are excluded from the dashboard.
+These metrics describe how the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/) investigates Cloud SIEM insights. If the SOC Analyst Agent is not enabled for your organization, its metrics and assumptions are excluded from the dashboard.
 
 <img src={useBaseUrl('img/manage/value-overview/value-overview-show-more.png')} alt="Expanded SOC Analyst Agent section showing all metric tiles, including time to verdict, coverage, verdicts by type, and insights by severity" style={{border: '1px solid gray'}} width="800" />
 
@@ -163,7 +163,7 @@ These metrics describe how the [SOC Analyst Agent](/docs/cse/get-started-with-cl
 
 ### Root Cause Agent metrics
 
-These metrics describe how the Root Cause Agent investigates alerts. Learn more about the agent in [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/).
+These metrics describe how the Root Cause Agent investigates alerts. Learn more about the agent in [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent/).
 
 <img src={useBaseUrl('img/manage/value-overview/value-overview-show-more-rca.png')} alt="Expanded Root Cause Agent section showing time saved, MTTR, time to verdict, auto investigations, and alert coverage tiles" style={{border: '1px solid gray'}} width="800" />
 
@@ -177,7 +177,7 @@ These metrics describe how the Root Cause Agent investigates alerts. Learn more 
 
 ### Mobot metrics
 
-These metrics describe the time Mobot saves when you author content with it, and how much content it helped you author. Learn more in [Sumo Logic Mobot](/docs/search/mobot/).
+These metrics describe the time Mobot saves when you author content with it, and how much content it helped you author. Learn more in [Sumo Logic Mobot](/docs/dojo-ai/mobot).
 
 <img src={useBaseUrl('img/manage/value-overview/value-overview-show-more-mobot.png')} alt="Expanded Mobot section showing playbook, dashboard, and monitor time saved tiles and the assisted count tiles" style={{border: '1px solid gray'}} width="800" />
 
@@ -198,8 +198,8 @@ These metrics describe the time Mobot saves when you author content with it, and
 
 ## Related topics
 
-- [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/)
-- [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/)
-- [Sumo Logic Mobot](/docs/search/mobot/)
+- [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/)
+- [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent/)
+- [Sumo Logic Mobot](/docs/dojo-ai/mobot)
 - [Value Realization APIs](/docs/api/value-realization/)
 - [Role capabilities](/docs/manage/users-roles/roles/role-capabilities/)

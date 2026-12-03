@@ -1,6 +1,7 @@
 ---
-slug: /get-started/dojo-studio
+id: dojo-studio
 title: Dojo Studio
+sidebar_label: Configure Agents in Dojo Studio ✨
 description: Use Dojo Studio to create and configure Sumo Logic agents, including their instructions, knowledge, memories, access, integrations, and tasks.
 keywords:
   - Dojo Studio
@@ -14,11 +15,13 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and manage the AI agents that work as teammates on your team. Each agent runs the tasks you give it, such as investigating observability alerts and Cloud SIEM Insights. Sumo Logic provides two agents, the SOC Analyst Agent and the Root Cause Agent, and you can also create your own [custom agent](#custom-agents), which is in public preview.
+Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and manage the AI agents that work as teammates on your team. To open it, go to **Dojo AI** > **Studio**. Each agent runs the tasks you give it, such as investigating observability alerts and Cloud SIEM Insights. Sumo Logic provides two agents, the SOC Analyst Agent and the Root Cause Agent, and you can also create your own [custom agent](#custom-agents), which is in public preview.
+
+DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), these capabilities are unavailable until it's turned back on.
 
 In Dojo Studio, you manage each agent's settings, instructions, knowledge, memories, skills, permissions, sharing, integrations and third-party actions, and tasks and triggers. Add tasks as an agent's responsibilities grow, and tune how it works with your own instructions, knowledge, and integrations.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
 
 ## Types of agents
 
@@ -43,17 +46,17 @@ Like the Sumo Logic-provided agents, a custom agent has its own instructions, kn
 
 #### Roles and permissions
 
-By default, everyone in your org can create custom agents. To control who can create them, an administrator can turn on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
+By default, everyone in your org can create custom agents. To control who can create them, an administrator can turn on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
 
 The setting is a toggle with two states:
 
 * **Off (default)**. Everyone in your org can create agents.
-* **On**. You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
+* **On**. You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
 
 #### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
-1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/get-started/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
 
 ## Agent settings
 
@@ -82,7 +85,7 @@ The **General** page shows the agent's basic profile information, visible to you
 
 For Sumo Logic-provided agents, the name, description, and avatar are set by Sumo Logic and cannot be edited. For custom agents, you can edit them.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/general.png')} alt="General settings page for the SOC Analyst Agent showing the Enabled and Memory toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/general.png')} alt="General settings page for the SOC Analyst Agent showing the Enabled and Memory toggles" style={{border: '1px solid gray'}} width="800" />
 
 ### Instructions
 
@@ -98,7 +101,7 @@ To add instructions:
 1. In **Additional instructions**, enter your guidance.
 1. **Save** your changes.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
 
 #### Write effective instructions
 
@@ -208,7 +211,7 @@ Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause 
 * **Auto-investigation**. The knowledge is applied automatically as the agent investigates each alert or Insight that triggers one of its tasks.
 * **Manual investigation**. When a user manually triggers an investigation, such as from a Cloud SIEM Insight, the same knowledge is in context.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/knowledge.png')} alt="Knowledge page showing the item count, suggestions for what to add, and a table of knowledge items" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/knowledge.png')} alt="Knowledge page showing the item count, suggestions for what to add, and a table of knowledge items" style={{border: '1px solid gray'}} width="800" />
 
 #### What you can teach your DojoAI agents
 
@@ -233,7 +236,7 @@ See [Example knowledge sources](#example-knowledge-sources) for more sample know
 
 Whenever your knowledge shapes an investigation, the agent surfaces which entries it drew on so a verdict is never a black box. Open the alert or Insight the agent investigated and scroll down in the agent's analysis, such as the **AI Analysis** panel of a Cloud SIEM Insight. A **Knowledge used** section lists every entry the agent applied, with a short description of each. Click any entry to page through the full set.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/knowledge-used.png')} alt="Cloud SIEM Insight with the Knowledge used section listing the knowledge entries the agent applied" style={{border: '1px solid gray'}} width="500" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/knowledge-used.png')} alt="Cloud SIEM Insight with the Knowledge used section listing the knowledge entries the agent applied" style={{border: '1px solid gray'}} width="500" />
 
 #### How knowledge changes take effect
 
@@ -326,7 +329,7 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 * **Plain text entry limit**. For the **Add text** source option, only plain text is supported. Up to 10,000 characters per entry. Each knowledge source item works best when it covers one concept and references specific names, IPs, patterns, or procedures your team actually uses.
 * **File types and limits**. For the **Upload file** source option, only TXT, MD, PDF, and CSV files are supported. Up to 5 MB per file and up to 50 files in total.
 * **Security guardrails**. Security guardrails on knowledge content are planned for upcoming phases.
-* **No containment actions**. The agent does not take or execute containment or remediation actions based on knowledge. See [Can the agent take containment actions on its own?](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#can-the-agent-take-containment-actions-on-its-own) in the SOC Analyst Agent documentation.
+* **No containment actions**. The agent does not take or execute containment or remediation actions based on knowledge. See [Can the agent take containment actions on its own?](/docs/dojo-ai/agents/soc-analyst-agent/#can-the-agent-take-containment-actions-on-its-own) in the SOC Analyst Agent documentation.
 * **Scoped to the agent**. Knowledge belongs to the agent you add it to, and only that agent can use it. For example, if your organization has a custom Root Cause Agent for the payments service and another for the platform service, knowledge added to one is not available to the other. To use the same information in more than one agent, add it to each agent.
 * **Audit logging for knowledge**. A comprehensive record of who added or changed a fact, and when, is not yet available. Planned for a later phase.
 
@@ -343,11 +346,11 @@ Memories are what an agent learns from its runs and from feedback. When memory i
 * **Available in conversations**. An agent's memories are available when you talk to that agent, including in Mobot, the personal assistant.
 * **Scoped to the agent**. Each agent uses only the memories it created.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/memory-created.png')} alt="Memory created card showing the memory title, summary, saved date, and Update and Forget buttons" style={{border: '1px solid gray'}} width="400" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/memory-created.png')} alt="Memory created card showing the memory title, summary, saved date, and Update and Forget buttons" style={{border: '1px solid gray'}} width="400" />
 
 To review what an agent has learned, ask directly in conversation with an agent, or go to **DojoAI** > **Studio**, click the agent, and then click **Memories** in the left navigation. The **Memories** page on Dojo Studio shows an AI-generated summary of what the agent has learned over time, organized by topic. Click the refresh icon to refresh the summary. To explore or change what the agent has learned, click **Ask Mobot**, or select a suggested question, such as "What has it learned this week?" or "Are any of its memories out of date?" In the Mobot conversation, you can ask Mobot to update or delete a memory.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/memories.png')} alt="Memories page showing an AI summary of what the agent has learned and suggested questions to ask Mobot" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/memories.png')} alt="Memories page showing an AI summary of what the agent has learned and suggested questions to ask Mobot" style={{border: '1px solid gray'}} width="800" />
 
 :::note
 To stop an agent from using and adding memories, turn off **Memory** in [General settings](#general-settings).
@@ -357,7 +360,7 @@ To stop an agent from using and adding memories, turn off **Memory** in [General
 
 Skills are procedures an agent can run. The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/skills.png')} alt="Skills page listing the Sumo Logic Core skill managed by Sumo Logic" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/skills.png')} alt="Skills page listing the Sumo Logic Core skill managed by Sumo Logic" style={{border: '1px solid gray'}} width="800" />
 
 * **Sumo Logic Core**. Managed by Sumo Logic and available to all agents. It covers capabilities every agent draws on for security and observability work. Sumo Logic maintains and expands it over time. You cannot edit it.
 * **Custom skills**. Skills you write yourself. Click **Add Skill**, then enter a name, a short description, and what the skill does.
@@ -368,7 +371,7 @@ If a custom skill is relevant to an investigation, for example it lists steps to
 
 The **Permissions** page shows the roles an agent works with in Sumo Logic and the permissions those roles grant. To control who can use or manage an agent, see [Sharing](#sharing).
 
-<img src={useBaseUrl('img/get-started/dojo-studio/permissions.png')} alt="Permissions page for the Root Cause Agent showing the owner, the Change Ownership button, and a table of roles and permissions" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/permissions.png')} alt="Permissions page for the Root Cause Agent showing the owner, the Change Ownership button, and a table of roles and permissions" style={{border: '1px solid gray'}} width="800" />
 
 An agent never has more access than the person it acts for:
 
@@ -388,7 +391,7 @@ Anyone with Manage access to the agent or the Administrator role can claim owner
 Before you claim ownership, make sure you have all the access the agent needs to perform investigations, because the agent runs with your permissions.
 :::
 
-<img src={useBaseUrl('img/get-started/dojo-studio/change-ownership.png')} alt="Change Ownership dialog showing the current owner, the new owner, and a warning that the agent's integrations are disconnected" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/change-ownership.png')} alt="Change Ownership dialog showing the current owner, the new owner, and a warning that the agent's integrations are disconnected" style={{border: '1px solid gray'}} width="800" />
 
 ### Sharing
 
@@ -399,7 +402,7 @@ The **Sharing** page shows who can use or manage the agent. Each person or role 
 
 By default, **Your Entire Organization** has **Use** access, and the owner has **Manage** access.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/sharing.png')} alt="Sharing page for the Root Cause Agent listing the owner, the entire organization, and other users with their access levels" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/sharing.png')} alt="Sharing page for the Root Cause Agent listing the owner, the entire organization, and other users with their access levels" style={{border: '1px solid gray'}} width="800" />
 
 To share an agent:
 
@@ -408,7 +411,7 @@ To share an agent:
 1. Select **Manage** or **Use** from the access dropdown menu.
 1. Click **Done**.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/share-agent.png')} alt="Share Agent dialog with the Manage and Use access levels in the dropdown menu" style={{border: '1px solid gray'}} width="500" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/share-agent.png')} alt="Share Agent dialog with the Manage and Use access levels in the dropdown menu" style={{border: '1px solid gray'}} width="500" />
 
 To change someone's access, select a different level in the **Access** column of the **See who has access** list in the Share dialog. To remove a user's or role's access, click **Sharing** > **Share**, then remove them from the **See who has access** list. To transfer ownership of the agent, click **Change Ownership** next to the owner. Learn more in [Permissions](#change-the-owner).
 
@@ -464,7 +467,7 @@ If credentials expire, a connection drops, or an integration fails for any other
 
 Tasks are the jobs an agent runs. Each task has its own instructions and trigger. Sumo Logic provides two built-in tasks, **Investigate new alerts** and **Triage new Insights**, and manages them for you. The **Tasks** page lists each task with its trigger, when it last ran, whether it is enabled, and when it was last updated.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/tasks.png')} alt="Tasks page listing a custom task and a task managed by Sumo Logic, with the Edit and Delete menu open" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/tasks.png')} alt="Tasks page listing a custom task and a task managed by Sumo Logic, with the Edit and Delete menu open" style={{border: '1px solid gray'}} width="800" />
 
 * **Sumo Logic-managed tasks**. These show a **Managed by Sumo** label. You can edit only the trigger, for example to run the task only when an alert or Insight matches conditions you set.
 * **Custom tasks**. To have an agent do more than a built-in task does, add a task based on a built-in task and provide additional instructions. For example, "When the investigation is complete, send a message to the #soc-alerts Slack channel."
@@ -474,12 +477,12 @@ Tasks are the jobs an agent runs. Each task has its own instructions and trigger
 To add a task:
 
 1. Click **Tasks** > **Add Task**.
-1. Pick a pre-defined task from the library, then click **Next**.<br/><img src={useBaseUrl('img/get-started/dojo-studio/add-task-library.png')} alt="Add Task dialog showing the task library with the Investigate new alerts and Triage new insights tasks" style={{border: '1px solid gray'}} width="500" />
-1. Enter a **Name** for the task. In **Instructions**, add anything you want the agent to do on top of Sumo Logic's built-in instructions for the task. Your instructions run after the built-in instructions, which are not shown, and can be up to 12,000 characters.<br/><img src={useBaseUrl('img/get-started/dojo-studio/add-task-details.png')} alt="Add Task dialog showing the Name and Instructions text boxes and the trigger" style={{border: '1px solid gray'}} width="500" />
+1. Pick a pre-defined task from the library, then click **Next**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/add-task-library.png')} alt="Add Task dialog showing the task library with the Investigate new alerts and Triage new insights tasks" style={{border: '1px solid gray'}} width="500" />
+1. Enter a **Name** for the task. In **Instructions**, add anything you want the agent to do on top of Sumo Logic's built-in instructions for the task. Your instructions run after the built-in instructions, which are not shown, and can be up to 12,000 characters.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/add-task-details.png')} alt="Add Task dialog showing the Name and Instructions text boxes and the trigger" style={{border: '1px solid gray'}} width="500" />
 1. Set the **Trigger**, which is the event that starts the task. Choose how to apply it:
    * **Only run when matched**. The task runs only for alerts or Insights that match the conditions you add.
-   * **Run on everything except**. The task runs on every alert or Insight except those that match the conditions you add.<br/><img src={useBaseUrl('img/get-started/dojo-studio/add-task-trigger.png')} alt="Add Task dialog showing trigger options Only run when matched and Run on everything except, with the Add condition button and the Enabled toggle" style={{border: '1px solid gray'}} width="500" />
-   * Click **Add condition** to add a condition. Select the condition field and its value from the dropdown menus. For example, the SOC Analyst Agent can run only when the Insight severity is Critical or High.<br/><img src={useBaseUrl('img/get-started/dojo-studio/add-task-trigger-condition.png')} alt="Edit Task panel with a trigger set to run only when the Insight severity equals Critical or High" style={{border: '1px solid gray'}} width="800" />
+   * **Run on everything except**. The task runs on every alert or Insight except those that match the conditions you add.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/add-task-trigger.png')} alt="Add Task dialog showing trigger options Only run when matched and Run on everything except, with the Add condition button and the Enabled toggle" style={{border: '1px solid gray'}} width="500" />
+   * Click **Add condition** to add a condition. Select the condition field and its value from the dropdown menus. For example, the SOC Analyst Agent can run only when the Insight severity is Critical or High.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/add-task-trigger-condition.png')} alt="Edit Task panel with a trigger set to run only when the Insight severity equals Critical or High" style={{border: '1px solid gray'}} width="800" />
 1. Turn on **Enabled** to start running the task. New tasks are off by default.
 1. Click **Save**.
 
@@ -493,7 +496,7 @@ Tasks cannot have conflicting triggers. For example, if a task already runs on C
 
 To edit or delete a task, click the three-dot menu at the end of its row, then click **Edit** or **Delete**. In the **Edit Task** panel you can change the name, instructions, and trigger of a custom task, or click **Delete** to remove it.
 
-<img src={useBaseUrl('img/get-started/dojo-studio/edit-task.png')} alt="Edit Task panel showing the name and instructions of a custom task with Delete, Cancel, and Save buttons" style={{border: '1px solid gray'}} width="500" />
+<img src={useBaseUrl('img/dojo-ai/dojo-studio/edit-task.png')} alt="Edit Task panel showing the name and instructions of a custom task with Delete, Cancel, and Save buttons" style={{border: '1px solid gray'}} width="500" />
 
 ### Volume and overage
 
@@ -556,6 +559,6 @@ Edit the trigger of the agent's task on the **Tasks** page. You can set the task
 
 ## Additional resources
 
-* [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/). The agent that Knowledge extends.
-* [Mobot](/docs/search/mobot/). The conversational interface for Sumo Logic's AI agents.
-* [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning/). How the SOC Analyst Agent fits alongside Mobot, the Sumo Logic MCP server, and Sumo Logic's classical machine learning capabilities.
+* [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/). The agent that Knowledge extends.
+* [Mobot](/docs/dojo-ai/mobot). The conversational interface for Sumo Logic's AI agents.
+* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How the SOC Analyst Agent fits alongside Mobot, the Sumo Logic MCP server, and Sumo Logic's classical machine learning capabilities.

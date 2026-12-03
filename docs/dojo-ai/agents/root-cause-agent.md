@@ -2,7 +2,7 @@
 id: root-cause-agent
 title: Root Cause Agent
 sidebar_label: Root Cause Agent ✨
-description: Root Cause Agent, one of Sumo Logic's DojoAI agents, investigates observability alerts automatically (if configured) or on demand and returns evidence-backed root causes based on relevant telemetry across your logs and metrics.
+description: Root Cause Agent investigates observability alerts automatically or on demand and returns evidence-backed root causes from your logs and metrics.
 keywords:
   - mobot
   - dojoai
@@ -21,9 +21,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/operations/root-cause-agent.png')} alt="Root Cause Agent icon" width="40"/>
 
-The Root Cause Agent is one of the specialized agents in [Sumo Logic DojoAI](/docs/get-started/ai-machine-learning/#dojoai). It investigates [observability alerts](/docs/alerts) for DevOps and SRE teams. The agent gathers telemetry from your logs and metrics, follows the signal to a likely cause, and posts its findings, with supporting evidence, to the **AI Investigation** tab of the alert.
+The Root Cause Agent is one of the specialized agents in [Sumo Logic DojoAI](/docs/dojo-ai/about). It investigates [observability alerts](/docs/alerts) for DevOps and SRE teams. The agent gathers telemetry from your logs and metrics, follows the signal to a likely cause, and posts its findings, with supporting evidence, to the **AI Investigation** tab of the alert.
 
-You can start an investigation from an alert, or you can have Dojo Studio start one automatically when an alert is created. After an investigation, you can continue the conversation in [Mobot](/docs/search/mobot/) with the full context already loaded.
+You can start an investigation from an alert, or you can have Dojo Studio start one automatically when an alert is created. After an investigation, you can continue the conversation in [Mobot](/docs/dojo-ai/mobot) with the full context already loaded.
 
 A monitor tells you that something happened. The Root Cause Agent takes that alert as a starting point and helps you understand why it happened. It complements your monitors and does not replace them.
 
@@ -114,7 +114,7 @@ This section lists the main points uncovered by the investigation, each with a s
 
 ### Recommended Actions
 
-After the Root Cause Agent investigates an alert, it generates contextually appropriate **Recommended Actions** that you can review without leaving the alert page. Each action has a title and an explanation, such as adding a time range to a query or reviewing a monitor definition. The agent generates recommendations for every investigated alert, and they update as the agent uncovers more context when you continue the investigation in Mobot. The agent does not take remediation actions on its own. Executing a recommended action by clicking **Execute**, which requires your explicit approval, is in [Private Preview](/docs/cse/get-started-with-cloud-siem/soc-recommendation-and-response/).
+After the Root Cause Agent investigates an alert, it generates contextually appropriate **Recommended Actions** that you can review without leaving the alert page. Each action has a title and an explanation, such as adding a time range to a query or reviewing a monitor definition. The agent generates recommendations for every investigated alert, and they update as the agent uncovers more context when you continue the investigation in Mobot. The agent does not take remediation actions on its own. Executing a recommended action by clicking **Execute**, which requires your explicit approval, is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/).
 
 <img src={useBaseUrl('img/alerts/monitors/root-cause-agent-rec-actions.png')} alt="Recommended Actions list with suggested next steps" style={{border: '1px solid gray'}} width="800" />
 
@@ -139,7 +139,7 @@ Learn more about these tabs in [Alert Response](/docs/alerts/monitors/alert-resp
 
 ## Continue investigating in Mobot
 
-From the **AI Investigation** tab, you can continue the investigation conversationally in [Mobot](/docs/search/mobot/), with the full context of the investigation already loaded.
+From the **AI Investigation** tab, you can continue the investigation conversationally in [Mobot](/docs/dojo-ai/mobot), with the full context of the investigation already loaded.
 
 <img src={useBaseUrl('img/alerts/monitors/root-cause-agent-mobot.png')} alt="Continuing an investigation conversationally in Mobot" style={{border: '1px solid gray'}} width="800" />
 
@@ -166,7 +166,7 @@ After each response, Mobot retains the context of your investigation and present
 
 * **Traces and APM-based investigation**. Investigations run across logs and metrics. Distributed trace reasoning and service map awareness are not currently part of the investigation.
 * **Deduplication of investigations**. If the same incident arrives through more than one alert, you may see more than one investigation.
-* **External alerts**. The **AI Investigation** tab covers alerts from Sumo Logic monitors. You can investigate alerts from external alerting systems in [Mobot](/docs/search/mobot/), but those investigations do not appear on the alert response page.
+* **External alerts**. The **AI Investigation** tab covers alerts from Sumo Logic monitors. You can investigate alerts from external alerting systems in [Mobot](/docs/dojo-ai/mobot), but those investigations do not appear on the alert response page.
 * **Investigation limit**. Your organization can run 5 investigations per day, shared between automatic and manual investigations.
 
 ## FAQ
@@ -177,21 +177,22 @@ With a chat assistant like Mobot, you ask a question and it answers. The Root Ca
 
 ### How is this different from the SOC Analyst Agent?
 
-Both are agentic investigators in DojoAI, aimed at different workflows. The [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent) triages Cloud SIEM insights for security teams and returns malicious, suspicious, or benign verdicts. The Root Cause Agent triages observability alerts for DevOps and SRE teams, investigates across logs and metrics, and returns a root cause. Both let you continue the investigation in Mobot.
+Both are agentic investigators in DojoAI, aimed at different workflows. The [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) triages Cloud SIEM insights for security teams and returns malicious, suspicious, or benign verdicts. The Root Cause Agent triages observability alerts for DevOps and SRE teams, investigates across logs and metrics, and returns a root cause. Both let you continue the investigation in Mobot.
 
 ### How is it priced?
 
-Root Cause Agent investigations draw from your organization's [DojoAI Credits](/docs/get-started/ai-machine-learning/#dojoai-credits) pool, the same shared pool Mobot and the SOC Analyst Agent use. Contact your account team for pricing and promotional details.
+Root Cause Agent investigations draw from your organization's [DojoAI Credits](/docs/dojo-ai/about#dojoai-credits) pool, the same shared pool Mobot and the SOC Analyst Agent use. Contact your account team for pricing and promotional details.
 
 ### Is my data used to train AI models?
 
-No. See [Is customer data or PII used to train AI models?](/docs/get-started/ai-machine-learning/#is-customer-data-or-pii-used-to-train-ai-models) in our AI FAQ.
+No. See [Is customer data or PII used to train AI models?](/docs/dojo-ai/trust-data-faq#is-customer-data-or-pii-used-to-train-ai-models) in our AI FAQ.
 
 ## Additional resources
 
-* [Example Prompts for Mobot](/docs/search/mobot/example-prompts). Find more example prompts here to continue your root cause observability investigation.
+* [Value Overview](/docs/manage/manage-subscription/value-overview). See the estimated time the agent saves your team.
+* [Example Prompts for Mobot](/docs/dojo-ai/mobot/example-prompts). Find more example prompts here to continue your root cause observability investigation.
 * [Sumo Logic | DojoAI](https://www.sumologic.com/solutions/dojo-ai). Learn about DojoAI, Sumo Logic's multi-agent AI platform, and the other specialized agents alongside the Root Cause Agent.
-* [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning). How Sumo Logic's AI agents fit alongside Mobot, the SOC Analyst Agent, and the Sumo Logic MCP server.
+* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How Sumo Logic's AI agents fit alongside Mobot, the SOC Analyst Agent, and the Sumo Logic MCP server.
 * [Alert Response](/docs/alerts/monitors/alert-response/). The alert page that hosts the AI Investigation tab.
-* [Mobot](/docs/search/mobot/). The conversational interface for Sumo Logic's AI agents.
-* [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent). The security counterpart to the Root Cause Agent. Investigates Cloud SIEM insights for security teams.
+* [Mobot](/docs/dojo-ai/mobot). The conversational interface for Sumo Logic's AI agents.
+* [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent). The security counterpart to the Root Cause Agent. Investigates Cloud SIEM insights for security teams.

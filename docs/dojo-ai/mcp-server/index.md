@@ -1,12 +1,13 @@
 ---
-slug: /api/mcp-server
+slug: /dojo-ai/mcp-server
 title: Sumo Logic MCP Server
 sidebar_label: Sumo Logic MCP Server ✨
 description: Connect your AI tools to Sumo Logic via MCP to query logs, manage insights, and investigate security incidents using plugins for Claude Code, GitHub Copilot, and more.
 keywords:
   - mcp server
-  - dojoai
   - claude code
+  - ai tools
+  - log search
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -21,14 +22,14 @@ The Sumo Logic MCP Server lets MCP clients (external AI models) connect to Sumo 
 ## At a glance
 
 - **What it does**. Lets external AI clients query Sumo Logic logs, Cloud SIEM insights, alerts, and dashboards using natural language, through a set of MCP tools.
-- **How it works**. MCP clients authenticate over OAuth 2.0 (CIMD recommended) and call MCP tools that are scoped to your Sumo Logic role permissions.
+- **How it works**. MCP clients authenticate over OAuth 2.0 (CIMD recommended) and call MCP tools that are scoped to your Sumo Logic role permissions. MCP actions run in your own environment, not inside Sumo Logic's infrastructure, and your AI client determines what data it sends to its AI provider.
 - **Supported deployments**. All commercial Sumo Logic deployments except Zurich and AWS European Sovereign Cloud. See [MCP server endpoints](#mcp-server-endpoints) for your deployment.
 - **Subdomain endpoints**. Add your org's subdomain to the MCP server endpoint so CIMD clients go straight to your org's login page. See [How to use your org subdomain in the MCP server endpoint](#how-to-use-your-org-subdomain-in-mcp-server-endpoints).
 - **Prerequisites**. An MCP-compatible client that supports HTTP/SSE transport and OAuth 2.0; MCP Server access enabled (on by default); CIMD enabled by an administrator (recommended).
 - **Limitations**. Not intended for bulk data extraction, model training, or high-volume automated queries, and is subject to rate limits (4 requests per second, 10 concurrent).
 
 :::note
-Prefer a built-in conversational experience? Use [Mobot](/docs/search/mobot), Sumo Logic's AI assistant, in the product or from your MCP client. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+Prefer a built-in conversational experience? Use [Mobot](/docs/dojo-ai/mobot), Sumo Logic's AI assistant, in the product or from your MCP client. See [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
 :::
 
 :::training Sumo Logic Academy
@@ -68,7 +69,7 @@ Subdomain endpoints are available in all deployments that support the MCP server
 
 ## Requirements for MCP-compatible clients
 
-The client must support remote HTTP/SSE transport and OAuth 2.0. For plugin-based setup guides for GitHub Copilot, Claude Code, Kiro, and other clients, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup).
+The client must support remote HTTP/SSE transport and OAuth 2.0. For plugin-based setup guides for GitHub Copilot, Claude Code, Kiro, and other clients, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 
 CIMD ([Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)) is the recommended authentication mechanism for MCP clients. To learn how CIMD works, see [client.dev](https://client.dev/); for how Sumo Logic implements OAuth 2.0 and CIMD, including how an administrator enables it, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
 
@@ -80,7 +81,7 @@ For client compatibility questions, contact [Sumo Logic Support](https://support
 
 :::training Micro Lesson
 
-Watch this micro lesson to learn how to connect an MCP-compatible AI client, such as Claude Code or GitHub Copilot, to Sumo Logic — bringing Sumo Logic data and functionality into your AI-driven tools to support agentic AI workflows for your organization.
+Watch this micro lesson to learn how to connect an MCP-compatible AI client, such as Claude Code or GitHub Copilot, to Sumo Logic. This brings Sumo Logic data and functionality into your AI-driven tools to support agentic AI workflows for your organization.
 
 <Iframe url="https://fast.wistia.net/embed/iframe/ej2qcjc6l7?web_component=true&seo=true&videoFoam=false"
   width="854px"
@@ -176,7 +177,7 @@ Both require the **Sumo Logic Administrator role** to create the OAuth client an
        sumo-logic "<mcp-server-endpoint>"
      ```
 1. Run one of the above commands. Claude Code then prompts you to enter the client secret securely.
-1. Launch Claude Code, run `/mcp`, and authenticate. For other clients, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup).
+1. Launch Claude Code, run `/mcp`, and authenticate. For other clients, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 
 :::note
 Recent VS Code releases do not work with explicit client credentials. Use the default CIMD setup above for VS Code.
@@ -191,7 +192,7 @@ Our MCP server provides access to Sumo Logic through these tool categories:
 * **Cloud SIEM**. Manage insights, detection rules, and status updates.
 * **Log search**. Run log search queries and retrieve results.
 * **Discovery**. List custom fields, field extraction rules, and partitions to help scope log searches.
-* **Mobot**. Start, monitor, and cancel Mobot investigations, and respond to human-in-the-loop approval requests. See [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+* **Mobot**. Start, monitor, and cancel Mobot investigations, and respond to human-in-the-loop approval requests. See [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
 
 All tools respect your Sumo Logic permission controls and access policies. See [Role capabilities](/docs/manage/users-roles/roles/role-capabilities) for details on each required scope.
 
@@ -200,7 +201,7 @@ The tools your MCP client reports as available are filtered by the scopes in you
 A few scopes are granted regardless of user role, so tools that require only those scopes appear for everyone. See [How permissions work](/docs/manage/security/oauth#how-permissions-work) for the list and how to restrict them.
 
 :::note
-Tool filtering is based on role permissions, not org licensing. If a capability isn't licensed for your org (for example, Cloud SIEM), its tools may still appear in your client's tool list even though calling them fails.
+Tool filtering is based on role permissions, not org licensing. If a capability is not licensed for your org (for example, Cloud SIEM), its tools may still appear in your client's tool list even though calling them fails.
 :::
 
 ### Utility tools
@@ -303,7 +304,7 @@ Before running an unscoped query, the model first calls the Discovery tools belo
 | `mobot_cancel` | Cancel a Mobot investigation that is in progress. |
 | `submit_hitl_feedback` | Approve or reject a Mobot step that is paused for human review. |
 
-Your MCP client calls these tools for you. For routing, plugin setup, rate limits, and audit logging, see [Mobot in the MCP Server](/docs/api/mcp-server/mobot-in-mcp-server).
+Your MCP client calls these tools for you. For routing, plugin setup, rate limits, and audit logging, see [Mobot in the MCP Server](/docs/dojo-ai/mcp-server/mobot-in-mcp-server).
 
 #### Example prompts
 
@@ -321,7 +322,7 @@ Claude Code can invoke a skill in two ways:
 The sumo-investigator skill is a starting point based on Sumo Logic's internal testing of MCP tool workflows. It defines the agent's tool-use workflow (discover → sample → target) for log searches, plus guidance for triaging alerts, insights, and detection rules. Treat it as a foundation you can customize for your environment, or use as a model for additional skills of your own.
 
 :::note
-The Sumo Logic plugins for GitHub Copilot and Claude already include this skill, so you do not need to install it yourself. Follow these steps only if your MCP client does not have a Sumo Logic plugin. For client-specific setup, see [Set Up MCP Clients for Sumo Logic](/docs/api/mcp-server/mcp-server-client-setup).
+The Sumo Logic plugins for GitHub Copilot and Claude already include this skill, so you do not need to install it yourself. Follow these steps only if your MCP client does not have a Sumo Logic plugin. For client-specific setup, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 :::
 
 The skill is maintained in the [sumologic-ai-plugins](https://github.com/SumoLogic/sumologic-ai-plugins/tree/main/skills/sumo-investigator) repository on GitHub, so it stays in sync with the MCP server as tools are added, removed, or renamed.
@@ -447,7 +448,7 @@ MCP endpoints are cost-amplifying by design. A single conversational request can
 MCP is designed for conversational, agent-level interaction where cost per request is understood and monitored. For raw data access or high-volume operations, standard APIs remain more efficient and cost-effective.
 
 :::note
-If you're on [Flex pricing](/docs/manage/partitions/flex), cost-amplifying patterns in log search tool calls — broad queries, multi-step investigations, retries — translate directly into scan costs. Monitor usage closely when connecting MCP clients to a Flex account.
+If you are on [Flex pricing](/docs/manage/partitions/flex), cost-amplifying patterns in log search tool calls, such as broad queries, multi-step investigations, and retries, translate directly into scan costs. Monitor usage closely when connecting MCP clients to a Flex account.
 :::
 
 For detailed guidance on securing MCP against cost-based attacks, see our blog post: [Token Torching: How I'd burn your AI budget (so you can fix it)](https://www.sumologic.com/blog/token-torching-ai-attack).
@@ -497,7 +498,7 @@ Rate limits may be increased for customers with higher needs. Contact your Sumo 
 
 ### IP allowlisting and MCP tools
 
-All MCP tools forward your original client IP to Sumo Logic, so IP allowlisting works consistently across all tools, including log search (`runLogSearch`) and [Mobot](/docs/search/mobot).
+All MCP tools forward your original client IP to Sumo Logic, so IP allowlisting works consistently across all tools, including log search (`runLogSearch`) and [Mobot](/docs/dojo-ai/mobot).
 
 ## Troubleshooting
 
@@ -573,9 +574,9 @@ Access uses OAuth 2.0, and tools are scoped to the connecting user's role permis
 
 ### How do I build guardrails for agents using MCP?
 
-Use OAuth scopes and role permissions to limit which tools an agent can call. Remove scopes you don't want the client to have, and use a dedicated role for the client's user or service account. Rate limits of 4 requests per second per user and 10 concurrent requests per access key also cap how fast an agent can act. See [What are the MCP server rate limits?](#what-are-the-mcp-server-rate-limits).
+Use OAuth scopes and role permissions to limit which tools an agent can call. Remove scopes you do not want the client to have, and use a dedicated role for the client's user or service account. Rate limits of 4 requests per second per user and 10 concurrent requests per access key also cap how fast an agent can act. See [What are the MCP server rate limits?](#what-are-the-mcp-server-rate-limits).
 
-### Can MCP servers or agents access data they shouldn't?
+### Can MCP servers or agents access data they should not?
 
 Access is limited to what the user's roles and the OAuth client's scopes allow. Effective permissions are the intersection of the two, and the MCP server hides tools that require a scope the client doesn't have. See [How permissions work](/docs/manage/security/oauth/#how-permissions-work).
 
@@ -589,7 +590,7 @@ Yes. Permissions are set per OAuth client, so each agent that uses its own clien
 
 ### What are the security considerations for MCP servers?
 
-Review the scopes you grant each client, the roles of the connecting users or service accounts, whether to restrict CIMD to pre-registered clients, and your IP allowlist. See [How do I secure access to the Sumo Logic MCP server?](#how-do-i-secure-access-to-the-sumo-logic-mcp-server) and [How do I build guardrails for agents using MCP?](#how-do-i-build-guardrails-for-agents-using-mcp). Also review the [rate limits](#what-are-the-mcp-server-rate-limits) and the [limitations](#at-a-glance), because the server isn't intended for bulk data extraction.
+Review the scopes you grant each client, the roles of the connecting users or service accounts, whether to restrict CIMD to pre-registered clients, and your IP allowlist. See [How do I secure access to the Sumo Logic MCP server?](#how-do-i-secure-access-to-the-sumo-logic-mcp-server) and [How do I build guardrails for agents using MCP?](#how-do-i-build-guardrails-for-agents-using-mcp). Also review the [rate limits](#what-are-the-mcp-server-rate-limits) and the [limitations](#at-a-glance), because the server is not intended for bulk data extraction.
 
 ## Additional resources
 
