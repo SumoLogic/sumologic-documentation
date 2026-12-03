@@ -436,7 +436,7 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 
 ### What is the difference between a Sumo Logic-provided agent and a custom agent?
 
-Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, which you can configure but not rename. A custom agent is one you build for your team, and you can also edit its name, description, and avatar. See [Types of agents](#types-of-agents).
+Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, which you can configure but not rename or restyle. A custom agent is one you build for your team, and you can also edit its name, description, and avatar. See [Types of agents](#types-of-agents).
 
 ### How do I create a custom agent?
 
@@ -444,7 +444,7 @@ Go to **Dojo AI** > **Studio** > **Create Agent**. See [Create a custom agent](#
 
 ### Who can create custom agents?
 
-By default, everyone in your org. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
+By default, everyone in your org can. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
 
 ### What is the difference between instructions and knowledge?
 
