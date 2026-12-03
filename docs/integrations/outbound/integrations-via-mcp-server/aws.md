@@ -48,7 +48,6 @@ You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Lo
 
 The one exception is an organization that limits where AWS may send tokens with the `signin:OAuthRedirectUri` IAM condition key. If your policies use it, your AWS administrator needs to also allow the Sumo Logic redirect URL for your deployment there.
 
-
 ## Connection setup in Sumo Logic
 
 ### OAuth 2.0 (Authorization code) - Auto-register (Dynamic Client Registration)
