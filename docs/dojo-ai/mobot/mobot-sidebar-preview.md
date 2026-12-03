@@ -33,7 +33,7 @@ With the sidebar, you can:
 
 ## Open the sidebar
 
-1. Click **Ask Mobot** in the top nav bar on any page.
+1. Click **Ask Mobot** in the top navigation bar on any page.
 1. Use the agent selector at the bottom right of the question field to choose who you talk to:
    * Mobot, as a personal assistant.
    * A Dojo Studio agent, such as the SOC Analyst Agent, Root Cause Agent, or a custom agent.
@@ -42,8 +42,6 @@ With the sidebar, you can:
 Mobot runs the analysis and returns the results, including the queries it ran and a summary of what it found, in the sidebar.
 
 <img src={useBaseUrl('img/dojo-ai/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top navigation bar" style={{border: '1px solid gray'}} width="400" />
-
-For example, while viewing a dashboard of Amazon Bedrock AgentCore gateway metrics, you ask `Why do invocations drop on Nov 8th?` Mobot queries the invocations metric around that date, shows hourly invocation counts in a table, and explains that the drop reflects a weekend traffic pattern rather than an outage.
 
 ## Page context
 
@@ -77,7 +75,7 @@ Mobot asks for the same confirmation before creating content as it does on the M
 
 ## Example: investigate a latency spike from a dashboard
 
-Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as context, so you don't switch to Log Search, a separate chat window, or another page.
+Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as context, so you do not switch to Log Search, a separate chat window, or another page.
 
 **Scenario**: The **Kubernetes - Checkout Service Health** dashboard shows a p99 latency spike on Nov 18. You need to know whether the cause was a traffic increase, a failing dependency, or a change your team made. Once you know, you want a monitor that catches it sooner next time.
 
@@ -118,10 +116,10 @@ Both use the same agent architecture. The sidebar stays open beside the page you
 
 ### Can I turn off Mobot?
 
-Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Opt out of DojoAI features](/docs/dojo-ai/about#opt-out-of-dojoai-features)
+Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Opt out of DojoAI features](/docs/dojo-ai/about#opt-out-of-dojoai-features).
 
 ## Additional resources
 
 * [Sumo Logic Mobot](/docs/dojo-ai/mobot). Learn how Mobot answers log questions and how-to questions.
 * [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts). Find starting points grouped by task.
-* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). See how Mobot fits alongside the DojoAI agents.
+* [Sumo Logic DojoAI](/docs/dojo-ai). See how Mobot fits alongside the DojoAI agents.
