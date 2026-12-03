@@ -230,9 +230,9 @@ export const Home = () => {
                 value={tab}
               >
                 {[
+                  'DojoAI',
                   'Security',
                   'Log Search',
-                  'DojoAI',
                   'Observability',
                   'Alerts, Apps, Dashboards',
                 ].map((label, index) => (
