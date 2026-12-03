@@ -18,7 +18,7 @@ This page lists the maximum limits and quotas for various features, services, an
 * **Search Job API limit parameter**. Up to 10,000 records.
 * **Pinned searches**. Up to 10 per user.
 
-Learn more about [search query syntax](/docs/search/get-started-with-search/build-search/search-syntax), the [Search Job API](/docs/api/search-job), and [pinned searches](/docs/get-started/sumo-logic-ui-classic).
+Learn more about [search query syntax](/docs/search/get-started-with-search/build-search/search-syntax-overview), the [Search Job API](/docs/api/search-job), and [pinned searches](/docs/get-started/sumo-logic-ui-classic).
 
 ### Subquery limits
 
