@@ -105,7 +105,7 @@ Complementary to the [cause](/docs/cse/schema/schema-attributes) field, this fi
 
 True or false showing whether or not an action or event recorded in a log was successful. This field is either defined as a constant or based on a lookup in a mapping.
 
-Network traffic control events are an exception. For logs from devices that allow or deny network traffic, such as firewalls, proxies, and web application firewalls, `success` reflects whether the traffic or transaction itself was permitted to complete, not whether the device successfully enforced its policy. Traffic that is denied, blocked, dropped, or reset has `success` set to `false`, even though the device carried out the block as intended. Traffic that is allowed has `success` set to `true`. For these Records, a `normalizedAction` of `allow` pairs with `success=true`, and `deny` pairs with `success=false`, as shown in [Firewall Denied Traffic](#firewall-denied-traffic) below.
+Network traffic control events are an exception. For devices that allow or deny traffic, such as firewalls, proxies, and web application firewalls, `success` reflects whether the traffic was permitted to complete, not whether the device enforced its policy. Allowed traffic has `success` set to `true` and a `normalizedAction` of `allow`. Denied, blocked, dropped, or reset traffic has `success` set to `false` and a `normalizedAction` of `deny`. For an example, see [Firewall Denied Traffic](#firewall-denied-traffic).
 
 ## normalizedSeverity
 
