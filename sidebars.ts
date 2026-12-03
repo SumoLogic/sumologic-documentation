@@ -28,29 +28,21 @@ module.exports = {
         'get-started/onboarding-checklists',
         'get-started/training-certification-faq',
         'get-started/account-settings-preferences',
+        'dojo-ai/index',
         'get-started/sumo-logic-ui',
-        'get-started/sumo-logic-ui-classic',
         'get-started/apps-integrations',
         'get-started/library',
         'get-started/system-requirements',
-        'get-started/ai-machine-learning',
         'get-started/keyboard-shortcuts',
+        'preview/index',
         'get-started/help',
         'get-started/faq',
       ],
     },
-    {
-      type: 'category',
-      label: 'Preview Releases',
-      collapsible: true,
-      collapsed: true,
-      link: {type: 'doc', id: 'preview/index'},
-      items: [],
-    },
     //Contribution guide for documentation
     {
       type: 'category',
-      label: 'Contribution Guide',
+      label: 'Docs Contribution Guide',
       collapsible: true,
       collapsed: true,
       link: {type: 'doc', id: 'contributing/index'},
@@ -478,7 +470,6 @@ module.exports = {
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/automox-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/aws-cost-explorer-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/aws-iam-users-source',
-                'send-data/hosted-collectors/cloud-to-cloud-integration-framework/azure-event-hubs-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/bitwarden-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/box-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/carbon-black-cloud-source',
@@ -515,6 +506,7 @@ module.exports = {
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/gmail-tracelogs-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-bigquery-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-threat-intel-source',
+                'send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-workspace-activities',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-workspace-alertcenter',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-workspace-source',
                 'send-data/hosted-collectors/cloud-to-cloud-integration-framework/intel471-threat-intel-source',
@@ -935,6 +927,7 @@ module.exports = {
         'manage/field-extractions/field-naming-convention',
         'manage/field-extractions/create-field-extraction-rule',
         'manage/field-extractions/edit-field-extraction-rules',
+        'manage/field-extractions/migrate-fers-to-data-pipelines',
         {
           type: 'category',
           label: 'FER Templates',
@@ -961,6 +954,7 @@ module.exports = {
         'manage/field-extractions/safend-field-extraction',
       ]
     },
+    'manage/data-pipelines',
     {
       type: 'category',
       label: 'Partitions',
@@ -1098,6 +1092,7 @@ module.exports = {
         },
         'manage/manage-subscription/collection-overview',
         'manage/manage-subscription/manage-billing-information',
+        'manage/manage-subscription/value-overview',
         'manage/manage-subscription/organization-usage-limits',
         'manage/manage-subscription/scan-budgets',
         'manage/manage-subscription/fedramp-capabilities',
@@ -1128,7 +1123,7 @@ module.exports = {
         'manage/ingestion-volume/collection-status-page',
         {
           type: 'category',
-          label: 'Data Volume Index',
+          label: 'Data Volume Index ✨',
           collapsible: true,
           collapsed: true,
           link: {type: 'doc', id: 'manage/ingestion-volume/data-volume-index/index'},
@@ -1148,6 +1143,7 @@ module.exports = {
             'manage/ingestion-volume/ingest-budgets/minute-volume',
         ]
         },
+        'manage/ingestion-volume/usage-attribution',
         'manage/ingestion-volume/monitor-ingestion-receive-alerts',
       ]
     },
@@ -1199,6 +1195,7 @@ module.exports = {
             'manage/security/saml/manage-permissions-with-adfs',
             'manage/security/saml/set-up-adfs-authenticate-users',
             'manage/security/saml/view-saml-debug-information',
+            'manage/security/saml/saml-destination-url-mismatch',
           ]
         },
         {
@@ -1247,12 +1244,12 @@ module.exports = {
   },
 ],
 // **ALERTS:
-  alerts: [
+  alertsdashboards: [
     {
       type: 'category',
       label: 'Alerts',
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       link: {type: 'doc', id: 'alerts/index'},
       items: [
         'alerts/difference-from-scheduled-searches',
@@ -1263,7 +1260,7 @@ module.exports = {
           collapsed: true,
           link: {type: 'doc', id: 'alerts/monitors/index'},
           items: [
-            'alerts/monitors/overview',
+            'alerts/monitors/about',
             'alerts/monitors/create-monitor',
             'alerts/monitors/create-monitor-with-mobot',
             'alerts/monitors/settings',
@@ -1271,6 +1268,7 @@ module.exports = {
             'alerts/monitors/alert-variables',
             'alerts/monitors/alert-response',
             'alerts/monitors/alert-response-faq',
+            'dojo-ai/agents/root-cause-agent',
             'alerts/monitors/alert-grouping',
             'alerts/monitors/muting-schedules',
             'manage/ingestion-volume/monitor-ingestion-receive-alerts',
@@ -1334,14 +1332,11 @@ module.exports = {
         },
       ],
     },
-  ],
-  // ** DASHBOARDS:
-  dashboards: [
     {
       type: 'category',
       label: 'Dashboards',
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       link: {type: 'doc', id: 'dashboards/index'},
       items: [
         'dashboards/about',
@@ -1358,6 +1353,7 @@ module.exports = {
           link: {type: 'doc', id: 'dashboards/panels/index'},
           items: [
             'dashboards/panels/modify-chart',
+            'dashboards/panels/section',
             'dashboards/panels/area-charts',
             'dashboards/panels/bar-charts',
             'dashboards/panels/box-plot-charts',
@@ -1370,7 +1366,6 @@ module.exports = {
             'dashboards/panels/pie-charts',
             'dashboards/panels/sankey-charts',
             'dashboards/panels/scatter-charts',
-            'dashboards/panels/section',
             'dashboards/panels/single-value-charts',
             'dashboards/panels/table-charts',
           ],
@@ -1387,7 +1382,7 @@ module.exports = {
         'dashboards/filter-template-variables',
         {
           type: 'category',
-          label: 'Migrate to Dashboard',
+          label: 'Migrate to Dashboards',
           collapsible: true,
           collapsed: true,
           link: {type: 'doc', id: 'dashboards/dashboards-migration/index'},
@@ -1470,7 +1465,6 @@ module.exports = {
             'search/get-started-with-search/search-page/navigate-through-search-results',
             'search/get-started-with-search/search-page/search-highlighting',
             'search/get-started-with-search/search-page/search-load-indicator',
-            'search/get-started-with-search/search-page/search-modes',
             'search/get-started-with-search/search-page/set-messages-tab-preferences',
             'search/get-started-with-search/search-page/wildcards-in-full-text-searches',
           ],
@@ -1507,19 +1501,6 @@ module.exports = {
             'search/get-started-with-search/suggested-searches/windows-events',
           ],
         },
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Mobot ✨',
-      collapsible: true,
-      collapsed: true,
-      link: {type: 'doc', id: 'search/mobot/index'},
-      items: [
-          'search/mobot/example-prompts',
-          'dashboards/create-panel-with-mobot',
-          'alerts/monitors/create-monitor-with-mobot',
-          'platform-services/automation-service/playbooks/create-playbooks-with-mobot',
       ],
     },
     {
@@ -1783,9 +1764,6 @@ module.exports = {
     'search/faq',
     ],
   },
-],
-// *** METRICS & LOGS: all metrics content
-  metricslogs: [
     {
       type: 'category',
       label: 'Metrics',
@@ -1897,7 +1875,7 @@ module.exports = {
       type: 'category',
       label: 'Traces',
       collapsible: true,
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'apm/traces/index'},
       items: [
         'apm/traces/quickstart',
@@ -2026,9 +2004,6 @@ module.exports = {
    'apm/services-list-map',
  ],
 },
-],
-// *** OBSERVABILITY: aws, kubernetes, root cause analysis
-  observability: [
     {
       type: 'category',
       label: 'Observability',
@@ -2214,31 +2189,31 @@ module.exports = {
           ],
         },
         'observability/work-from-home-vpn',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Software Dev Optimization (SDO)',
-      collapsible: true,
-      collapsed: true,
-      link: {type: 'doc', id: 'observability/sdo/index'},
-      items: [
-        'observability/sdo/about-sdo',
         {
           type: 'category',
-          label: 'Setting Up SDO',
+          label: 'Software Dev Optimization (SDO)',
           collapsible: true,
           collapsed: true,
-          link: {type: 'doc', id: 'observability/sdo/set-up-sdo/index'},
+          link: {type: 'doc', id: 'observability/sdo/index'},
           items: [
-            'observability/sdo/set-up-sdo/sdo-manual-configuration',
-            'observability/sdo/set-up-sdo/sdo-setup-with-terraform-script',
+            'observability/sdo/about-sdo',
+            {
+              type: 'category',
+              label: 'Setting Up SDO',
+              collapsible: true,
+              collapsed: true,
+              link: {type: 'doc', id: 'observability/sdo/set-up-sdo/index'},
+              items: [
+                'observability/sdo/set-up-sdo/sdo-manual-configuration',
+                'observability/sdo/set-up-sdo/sdo-setup-with-terraform-script',
+              ],
+            },
+            'observability/sdo/install-sdo-app-view-dashboards',
+            'observability/sdo/supported-tools-schema',
+            'observability/sdo/jenkins-plugin-build-deploy-events',
+            'observability/sdo/integrate-tools-with-sdo',
           ],
         },
-        'observability/sdo/install-sdo-app-view-dashboards',
-        'observability/sdo/supported-tools-schema',
-        'observability/sdo/jenkins-plugin-build-deploy-events',
-        'observability/sdo/integrate-tools-with-sdo',
       ],
     },
   ],
@@ -2253,13 +2228,46 @@ integrations: [
     items: [
       {
         type: 'category',
-        label: 'Product List',
+        label: 'Vendors and Products',
         collapsible: true,
         collapsed: true,
-        link: {type: 'doc', id: 'integrations/product-list/index'},
+        link: {type: 'doc', id: 'integrations/vendors-content-matrix/index'},
         items: [
-          'integrations/product-list/product-list-a-l',
-          'integrations/product-list/product-list-m-z',
+          'integrations/vendors-content-matrix/vendors-content-matrix-a-z',
+          'integrations/vendors-content-matrix/faq',
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Apps',
+        collapsible: true,
+        collapsed: true,
+        link: {type: 'doc', id: 'integrations/apps'},
+        items: [
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Integrations',
+        collapsible: true,
+        collapsed: true,
+        link: {type: 'doc', id: 'integrations/automation-integrations/index'},
+        items: [
+          'integrations/automation-integrations/install-automation-integrations',
+          'integrations/automation-integrations/configure-authentication',
+          {
+            type: 'autogenerated',
+            dirName: 'integrations/automation-integrations'
+          },
+        ],
+      },
+      {
+        type: 'category',
+        label: 'Playbook Templates',
+        collapsible: true,
+        collapsed: true,
+        link: {type: 'doc', id: 'integrations/playbook-templates'},
+        items: [
         ],
       },
       {
@@ -2349,9 +2357,6 @@ integrations: [
         'integrations/amazon-aws/waf',
         'integrations/amazon-aws/cis-aws-foundations-benchmark',
         'security/additional-security-features/cloud-infrastructure-security/cloud-infrastructure-security-for-aws',
-        'integrations/amazon-aws/global-intelligence-guardduty',
-        'integrations/amazon-aws/global-intelligence-cloudtrail-devops',
-        'integrations/amazon-aws/global-intelligence-cloudtrail-secops',
         'integrations/amazon-aws/vpc-flow-logs-pci-compliance',
         'integrations/amazon-aws/cloudtrail-pci-compliance'
       ],
@@ -2501,6 +2506,7 @@ integrations: [
           'integrations/google/cloud-vpc',
           'integrations/google/compute-engine',
           'integrations/google/kubernetes-engine',
+          'integrations/google/workspace-activities',
           {
             type: 'category',
             label: 'Google Workspace',
@@ -2522,6 +2528,19 @@ integrations: [
         collapsed: true,
         link: {type: 'doc', id: 'integrations/aiml/index'},
         items: [
+          {
+            type: 'category',
+            label: 'AI Observability',
+            collapsible: true,
+            collapsed: true,
+            link: {type: 'doc', id: 'integrations/aiml/ai-observability/index'},
+            items: [
+              'integrations/aiml/ai-observability/ai-observability-app',
+              'integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry',
+              'integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry',
+              'integrations/aiml/ai-observability/troubleshoot-ai-observability',
+            ],
+          },
           {
             type: 'category',
             label: 'OpenTelemetry',
@@ -2696,9 +2715,6 @@ integrations: [
         collapsed: true,
         link: {type: 'doc', id: 'integrations/global-intelligence/index'},
         items: [
-          'integrations/amazon-aws/global-intelligence-guardduty',
-          'integrations/amazon-aws/global-intelligence-cloudtrail-devops',
-          'integrations/amazon-aws/global-intelligence-cloudtrail-secops',
           'cse/records-signals-entities-insights/global-intelligence-security-insights',
         ],
       },
@@ -3062,8 +3078,8 @@ integrations: [
             'cse/get-started-with-cloud-siem/intro-for-administrators',
             'cse/get-started-with-cloud-siem/cse-heads-up-display',
             'cse/get-started-with-cloud-siem/insight-generation-process',
+            'dojo-ai/agents/soc-analyst-agent',
             'cse/get-started-with-cloud-siem/about-cse-insight-ui',
-            'cse/get-started-with-cloud-siem/soc-analyst-agent',
             'cse/get-started-with-cloud-siem/cloud-siem-content-catalog',
             'cse/get-started-with-cloud-siem/onboarding-checklist-cse',
           ],
@@ -3083,6 +3099,7 @@ integrations: [
             'cse/records-signals-entities-insights/create-custom-entity-type',
             'cse/records-signals-entities-insights/create-an-entity-group',
             'cse/records-signals-entities-insights/configure-entity-lookup-table',
+            'cse/records-signals-entities-insights/signals-ui',
             'cse/records-signals-entities-insights/view-records-signal',
             'cse/records-signals-entities-insights/about-signal-suppression',
             'cse/records-signals-entities-insights/search-cse-records-in-sumo',
@@ -3148,6 +3165,7 @@ integrations: [
           link: {type: 'doc', id: 'cse/rules/index'},
           items: [
             'cse/rules/about-cse-rules',
+            'cse/rules/create-rules-with-mobot',
             'cse/rules/rules-status',
             'cse/rules/before-writing-custom-rule',
             'cse/rules/cse-rules-syntax',
@@ -3163,6 +3181,7 @@ integrations: [
             'cse/rules/rule-tuning-expressions',
             'cse/rules/tailor-global-rule',
             'cse/rules/insight-trainer',
+            'cse/rules/convert-sigma-rules',
           ],
         },
         {
@@ -3183,20 +3202,6 @@ integrations: [
             'cse/schema/parsing-language-reference-guide',
             'cse/schema/parsing-patterns',
             'cse/schema/username-and-hostname-normalization',
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Sensors',
-          collapsible: true,
-          collapsed: true,
-          link: {type: 'doc', id: 'cse/sensors/index'},
-          items: [
-            'cse/sensors/ingest-zeek-logs',
-            'cse/sensors/sensor-download-locations',
-            'cse/sensors/network-sensor-deployment-guide',
-            'cse/sensors/network-sensor-troubleshooting',
-            'cse/sensors/log-sensor-troubleshooting',
           ],
         },
         {
@@ -3335,7 +3340,7 @@ integrations: [
             'api/about-apis/troubleshooting',
           ],
         },
-        'api/mcp-server',
+        'dojo-ai/mcp-server/index',
         'api/access-keys',
         'api/account-management',
         'api/app-management',
@@ -3398,7 +3403,71 @@ integrations: [
         'api/threat-intel-ingest',
         'api/token-management',
         'api/tracing',
+        'api/usage-attribution',
         'api/user-management',
+        'api/value-realization',
+      ],
+    },
+  ],
+  // AI
+  ai: [
+    {
+      type: 'category',
+      label: 'DojoAI ✨',
+      collapsible: true,
+      collapsed: false,
+      link: {type: 'doc', id: 'dojo-ai/index'},
+      items: [
+        'dojo-ai/about',
+        {
+          type: 'category',
+          label: 'DojoAI Agents ✨',
+          collapsible: true,
+          collapsed: true,
+          link: {type: 'doc', id: 'dojo-ai/agents/index'},
+          items: [
+            'dojo-ai/agents/soc-analyst-agent',
+            'dojo-ai/agents/root-cause-agent',
+        //  'dojo-ai/agents/log-analysis-agent',
+        //  'dojo-ai/agents/platform-optimization-agent',
+          ],
+        },
+        'dojo-ai/dojo-studio',
+     // 'dojo-ai/dojoai-recommendations-preview',
+        {
+          type: 'category',
+          label: 'Mobot ✨',
+          collapsible: true,
+          collapsed: true,
+          link: {type: 'doc', id: 'dojo-ai/mobot/index'},
+          items: [
+            'dojo-ai/mobot/about',
+            'dojo-ai/mobot/faq',
+            'dojo-ai/mobot/example-prompts',
+            'alerts/monitors/create-monitor-with-mobot',
+            'dashboards/create-panel-with-mobot',
+            'platform-services/automation-service/playbooks/create-playbooks-with-mobot',
+            'cse/rules/create-rules-with-mobot',
+            {
+              type: 'link',
+              label: 'Ask Mobot about Data Volume ✨',
+              href: '/docs/manage/ingestion-volume/data-volume-index/#ask-mobot-about-data-volume',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Sumo Logic MCP Server ✨',
+          collapsible: true,
+          collapsed: true,
+          link: {type: 'doc', id: 'dojo-ai/mcp-server/index'},
+          items: [
+            'dojo-ai/mcp-server/mcp-server-client-setup',
+            'dojo-ai/mcp-server/mobot-in-mcp-server',
+          ],
+        },
+        'dojo-ai/other-ai-features',
+        'dojo-ai/trust-data-faq',
       ],
     },
   ],
@@ -3420,31 +3489,6 @@ integrations: [
           items: [
             'platform-services/automation-service/about-automation-service',
             'platform-services/automation-service/intro-to-automation-service',
-            {
-              type: 'category',
-              label: 'App Central',
-              collapsible: true,
-              collapsed: true,
-              link: {type: 'doc', id: 'platform-services/automation-service/app-central/index'},
-              items: [
-                'platform-services/automation-service/automation-service-app-central',
-                'platform-services/automation-service/playbooks-in-app-central',
-                'platform-services/automation-service/configure-authentication-for-integrations',
-                {
-                  type: 'category',
-                  label: 'Automation Integrations in App Central',
-                  collapsible: true,
-                  collapsed: true,
-                  link: {type: 'doc', id: 'platform-services/automation-service/app-central/integrations/index'},
-                  items: [
-                    {
-                      type: 'autogenerated',
-                      dirName: 'platform-services/automation-service/app-central/integrations'
-                    }
-                  ],
-                }
-              ],
-            },
             {
               type: 'category',
               label: 'Playbooks',

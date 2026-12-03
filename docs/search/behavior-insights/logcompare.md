@@ -2,11 +2,15 @@
 id: logcompare
 title: LogCompare
 description: LogCompare allows you to easily compare log data from different time periods to detect major changes or anomalies.
+keywords:
+  - machine learning
+  - logcompare
+  - log comparison
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-LogCompare allows you to easily compare log data from different time periods to detect major changes or anomalies. LogCompare runs a delta analysis that helps you troubleshoot and discover root causes.
+LogCompare allows you to easily compare log data from different time periods to detect major changes or anomalies. LogCompare uses machine learning to cluster logs into patterns before comparing them. LogCompare runs a delta analysis that helps you troubleshoot and discover root causes.
 
 For example, you could determine what was different right before a failure compared to the previous day or previous week. Or, you could easily check if a new release introduced a new issue by reviewing the difference in log streams across time.
 
@@ -276,7 +280,7 @@ To prevent gaps in your LogCompare results, configure the **time range** of your
 When selecting the time range of your search, keep in mind:
 
 *   With a smaller time range, more emails will be generated, unless you configure it so that an email is only sent when there are results.
-*   When the time range is smaller, the LogReduce results are also less accurate. For example, if you were to use a 1s time range, any new signature information would likely be useless.
+*   When the time range is smaller, the LogReduce® results are also less accurate. For example, if you were to use a 1s time range, any new signature information would likely be useless.
 *   The larger the time range, the longer it takes for the email alert to be generated.
 
 By default, LogCompare email notifications provide details on the **Score**, **Count**, and **Signature**, as shown in the following email example. This is not configurable.
