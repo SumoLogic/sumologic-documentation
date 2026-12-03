@@ -8,7 +8,7 @@ description: Reference the maximum limits and quotas across Sumo Logic, includin
 import LookupTableLimits from '../reuse/lookup-table-limits.md';
 import MonitorLimits from '../reuse/monitor-limits.md';
 
-This page lists the maximum limits and quotas for various features, services, and components within Sumo Logic.
+This page lists the maximum limits and quotas for various features, services, and components within Sumo Logic. Limits can often be increased if needed. To see if a limit can be increased, contact Sumo Logic Support or your account team.
 
 ## Log search
 
@@ -46,7 +46,7 @@ Learn more about [search query syntax](/docs/search/get-started-with-search/buil
 
 ## Alerts and monitors
 
-* **Maximum number of monitors (active and inactive)**. Up to 5,000 (can be increased by contacting Sumo Logic Support).
+* **Maximum number of monitors (active and inactive)**. Up to 5,000.
 
 <MonitorLimits/>
 
