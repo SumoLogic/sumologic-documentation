@@ -125,7 +125,7 @@ For how Sumo Logic implements OAuth 2.0 and CIMD in more detail, see [OAuth Clie
 
 ## How to switch Sumo Logic organizations
 
-To connect to a different Sumo Logic org:
+If you connected with Claude Code, you can switch to a different Sumo Logic org as follows:
 1. In Claude Code, run `/mcp`.
 1. Select **sumo-logic** > **Clear authentication**.
 1. Select **Authenticate** and log in to the new org.
