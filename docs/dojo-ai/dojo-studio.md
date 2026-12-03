@@ -74,7 +74,7 @@ The settings page shows the agent's **Status**, **Owner**, and **Publisher** at 
 | Access | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
 | Operations | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
 
-Together, instructions, knowledge, and memories make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
+Together, instructions, knowledge, memories, and skills make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
 
 ### General settings
 
@@ -184,7 +184,7 @@ GUARDRAILS
 
 #### Instructions and knowledge
 
-Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up.
+Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up. For a procedure you want the agent to follow the same way each time, use a [skill](#skills).
 
 | | Instructions | Knowledge |
 |:--|:--|:--|
@@ -202,9 +202,7 @@ Adding, changing, or deleting knowledge requires the Administrator role or Manag
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Knowledge is scoped to the agent. Knowledge belongs to the agent you add it to. For example, knowledge added to Root Cause Agent - Team X is not available to Root Cause Agent - Team Y, and the reverse is also true.
-
-Without this context, an agent reasons from your telemetry and its general training alone. A security agent does not know that a particular IP address is your vulnerability scanner, or that a Friday spike in authentication failures is your scheduled penetration test. An observability agent does not know that a burst of pod restarts is your monthly node upgrade, or that two different service names refer to the same system. Knowledge closes that gap and keeps it closed. Over time, the agent's verdicts and follow-ups reflect your environment and your team's judgment rather than a generic baseline.
+Without knowledge, an agent reasons from your telemetry and the model's general knowledge alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
 
 Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause Agent, and custom agents, in two places:
 
@@ -221,7 +219,7 @@ You can teach your DojoAI agents organizational information you want it to remem
 * **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](#operational-workflows).
 * **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](#historical-learning-and-team-judgment).
 
-Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates.
+Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates. If you want a procedure followed the same way each time, save it as a [skill](#skills).
 
 #### How to add an agent knowledge source
 
@@ -257,6 +255,7 @@ The standing facts about how your organization and systems are set up, how they 
 | Vulnerability scanner | 10.0.50.12 is our Nessus scanner. We rotate the IP every 30 days. Do not flag high-severity brute-force or port-scan alerts from this host. |
 | Maintenance windows | Sunday maintenance windows run 0100–0500 UTC. Automated patching routinely triggers EDR alerts on Host-041 during this window. |
 | Known-safe user behavior | User jsmith is a penetration tester who routinely runs Kali Linux tools and Mimikatz from the 192.168.5.0/24 management subnet. This is authorized. |
+| Corporate VPN ranges | Our corporate VPN is Zscaler ZPA. Sign-ins from the ASN `Zscaler-ZPA-APAC` are expected, and they often geolocate to Singapore or Tokyo regardless of where the user is. |
 | Executive travel | Executive v_rossi travels frequently to APAC. Legitimate logins from Tokyo or Singapore IP blocks are expected during non-US business hours. |
 | Backup vendor activity | Backup vendor Datto uses account svc-datto-backup daily at 0200 UTC to modify shadow copies. Do not flag this as ransomware behavior. |
 | Legacy system exception | Host-102 is a legacy payroll server running an unpatchable OS. Isolate it from outbound internet traffic and ignore normal OS-version vulnerability flags. |
@@ -281,6 +280,10 @@ The standing facts about how your organization and systems are set up, how they 
 
 The procedures and standards your team follows when it investigates and resolves incidents.
 
+:::note
+Existing runbooks work here as they are. The impossible-travel runbook below is also shown as a skill, so you can compare the two. If you want the agent to follow a procedure in a consistent order and answer format, see [Turn a runbook into a skill](#turn-a-runbook-into-a-skill).
+:::
+
 **Security examples**
 
 | What to capture | Example knowledge entries |
@@ -288,7 +291,7 @@ The procedures and standards your team follows when it investigates and resolves
 | Postmortem requirements | Our postmortem process requires a root-cause writeup before closing any P1. |
 | Investigation steps | To investigate unauthorized AWS IAM creation alerts, run the CloudTrail query for EventName 'CreateUser', correlate with the source IP, and verify against the Jira change queue. |
 | Remediation workflow | To handle suspected phishing alerts, extract the header 'X-Distribution-List', check the attachment hash on VirusTotal, and run the O365 'Search-Mailbox' script to purge duplicates. |
-| Investigation runbook | For an impossible-travel alert, first pull the last five Okta logins and check the ASN, not just geolocation. If the ASN matches `Zscaler-ZPA-APAC` (our corporate VPN range, listed on Confluence page NET-114), close as expected — Zscaler's APAC nodes often geolocate to Singapore/Tokyo regardless of the user's real location. If the ASN does not match, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
+| Investigation runbook | For an impossible-travel alert, first pull the last five Okta sign-ins and record the ASN for each, not just the geolocation. If every ASN matches the approved corporate VPN ranges (listed on Confluence page NET-114), close as expected. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
 | Fraud investigation procedure | When triaging fraudulent B2B payout redirects, searching for standard webhook_updated events yields false negatives. Query tenant_config_change where attribute = "callback_endpoint_v2". Cross-reference b2b_admin_audit logs for the same session_id or user_id to check if the modification was preceded by mfa_bypass_flag = true or an MFA-skipped session event within 30 minutes prior to the change. |
 | Data exfiltration detection | When investigating mass data exfiltration on cloud storage, querying standard CloudTrail GetObject logs returns zero results because applications access storage through our custom proxy. Always search data_proxy_access where operation_type = "stream_export", and aggregate sum(bytes_sent) > 5 GB per session_token (or user_id) over a rolling 1-hour window to detect unauthorized bulk exports. |
 
@@ -296,8 +299,9 @@ The procedures and standards your team follows when it investigates and resolves
 
 | What to capture | Example knowledge entries |
 |:--|:--|
-| Investigation runbook | For a `CrashLoopBackOff` on any pod, read the last termination reason first. If it is `OOMKilled`, compare the memory limit to the 7-day p95 usage and recommend a new limit. If it is a non-zero exit code, pull the last 100 log lines from the previous container and look for config or startup errors. |
-| Latency investigation | For a p95 latency alert on `cart-service`, first compare the start time to the last deploy and last config change. If either falls within 30 minutes, pull the diff from Argo CD and treat it as the leading hypothesis. If neither does, break latency down by `http.route` to see whether one endpoint or all of them are slow. Then open the slowest traces and name the span that accounts for most of the time. |
+| Change correlation | `cart-service` deploys go through Argo CD. Treat any deploy or config change within 30 minutes of a latency alert as the leading hypothesis, and pull the diff from Argo CD. |
+| Crash loop sizing | For a pod in `CrashLoopBackOff`, a last termination reason of `OOMKilled` means the memory limit is too low. Size the new limit from the 7-day p95 memory usage. |
+| Route-level latency | `cart-service` traces record the HTTP route in the `http.route` attribute. When latency is high, break it down by `http.route` to see whether one endpoint or all of them are slow. |
 | Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
 | Escalation path | If an RCA points to a third party such as Cloudflare or Twilio, open a ticket in Jira project `VENDOR-INCIDENT`, link the vendor status page, and page the on-call incident commander. Do not page the internal service team. |
 
@@ -358,14 +362,106 @@ To stop an agent from using and adding memories, turn off **Memory** in [General
 
 ### Skills
 
-Skills are procedures an agent can run. The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
+A skill packages a procedure your team repeats, so the agent follows your approach whenever it is relevant instead of working out the steps on its own.
+
+Without a skill, the agent decides for itself which checks to run first and how to present the result, so two investigations of the same kind can take different routes. A skill tells the agent which route your team prefers.
+
+Skills are read as context when the agent runs. They do not change the underlying model, and your data is not used to adjust it.
+
+Skills add value in three ways:
+
+* **Consistency**. The agent is guided to start with the same first check and to answer in the same shape, so analysts and on-call engineers know where to look. The agent still uses judgment, so results will not be identical on every run.
+* **Scope**. A skill is used when it is relevant to the investigation. A 10-step procedure for one scenario does not take up room in instructions that apply to every run.
+* **Maintainability**. Your team can name, review, and update a procedure in one place.
+
+|  | Instructions | Knowledge | Skills |
+|:--|:--|:--|:--|
+| **Answers** | How should the agent behave? | What should the agent know? | How does the agent do this task? |
+| **Applies** | Every run. | Retrieved at investigation time. | When relevant to the investigation. |
+| **Example** | "Lead every summary with the recommended next step." | "10.0.50.12 is our vulnerability scanner." | The steps to review an impossible-travel Insight. |
+
+A useful test: knowledge is what the agent looks up, and a skill is what the agent carries out. Skills can point to knowledge, so the facts stay in one place. For example, a skill can say "compare the ASN to the approved VPN ranges in knowledge" without copying the ranges.
+
+#### View and add skills
+
+The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/skills.png')} alt="Skills page listing the Sumo Logic Core skill managed by Sumo Logic" style={{border: '1px solid gray'}} width="800" />
 
 * **Sumo Logic Core**. Managed by Sumo Logic and available to all agents. It covers capabilities every agent draws on for security and observability work. Sumo Logic maintains and expands it over time. You cannot edit it.
 * **Custom skills**. Skills you write yourself. Click **Add Skill**, then enter a name, a short description, and what the skill does.
 
-If a custom skill is relevant to an investigation, for example it lists steps to include, the agent uses it.
+#### Example skills
+
+Each example shows the three fields you enter in **Add Skill**.
+
+##### Security examples
+
+**Impossible-travel review (SOC Analyst Agent)**
+
+| Field | What to enter |
+|:--|:--|
+| **Name** | Impossible travel review |
+| **Short description** | Decide whether an impossible-travel Insight is a compromised account or expected VPN behavior. |
+| **What the skill does** | 1. Pull the user's last five Okta sign-ins and record the ASN for each, not just the geolocation.<br/>2. Compare each ASN to the approved corporate VPN ranges in knowledge. If all match, conclude "expected" and stop.<br/>3. Otherwise, check whether MFA was satisfied, whether a new device appeared, and whether privileged actions followed within an hour.<br/>4. Report the verdict (expected, suspicious, or compromised), the two strongest pieces of evidence, and one next step. If the verdict is suspicious or compromised, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
+
+**Value added**. The skill guides the agent to check the ASN first, so a login that geolocates to Singapore but comes from your VPN exit node is quickly recognized as expected.
+
+**Same runbook as knowledge**. The same runbook, added as knowledge, is under [Operational workflows](#operational-workflows). As knowledge, the agent looks it up and cites it. As a skill, the agent follows it in the same order and answer format each time.
+
+**Phishing triage (SOC Analyst Agent)**
+
+| Field | What to enter |
+|:--|:--|
+| **Name** | Phishing triage |
+| **Short description** | Size the blast radius of a suspected phishing email. |
+| **What the skill does** | 1. Extract the sender, reply-to, subject, and any URLs or attachment hashes.<br/>2. Check URLs and hashes against available reputation sources. If none are connected, say so.<br/>3. Find every other recipient of the same message.<br/>4. Check proxy and DNS logs for clicks from those recipients.<br/>5. Report the verdict, the number of recipients and clicks, and the accounts to review first. |
+
+**Value added**. "Is this email bad?" is rarely the question that sets severity. "Who else got it, and who clicked?" is. The skill steers the agent to answer that second question in every investigation.
+
+##### Observability examples
+
+**Post-deploy regression check (Root Cause Agent)**
+
+| Field | What to enter |
+|:--|:--|
+| **Name** | Post-deploy regression check |
+| **Short description** | Find out whether a latency or error alert was caused by a recent change. |
+| **What the skill does** | 1. Compare the alert start time to the last deploy and the last feature flag change.<br/>2. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.<br/>3. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.<br/>4. Open the slowest traces and name the span that accounts for most of the time.<br/>5. Report the likely cause, your confidence, and what you could not check. |
+
+**Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause.
+
+**Crash loop diagnosis (Root Cause Agent)**
+
+| Field | What to enter |
+|:--|:--|
+| **Name** | Crash loop diagnosis |
+| **Short description** | Explain why a pod is restarting and recommend a fix. |
+| **What the skill does** | 1. Read the last termination reason first.<br/>2. If it is `OOMKilled`, compare the memory limit to 7-day p95 usage and recommend a new limit.<br/>3. If it is a non-zero exit code, read the last 100 log lines from the previous container and look for config or startup errors.<br/>4. Check whether the restarts fall inside a known change window in knowledge before calling them abnormal.<br/>5. Report the cause and one recommended action. |
+
+**Value added**. The skill guides the agent to start from the termination reason, which separates a sizing problem from a bad config, so the answer ends with a concrete recommendation.
+
+#### Turn a runbook into a skill
+
+Consider a skill when:
+
+* **You want a consistent route**. The same first check and the same answer shape on a recurring kind of investigation.
+* **The runbook mixes facts and steps**. Put the steps in the skill and the facts in knowledge.
+* **The runbook is written for a person**. Background, screenshots, and history help a reader but add length for the agent. A skill is a short version of the steps.
+
+Keep it as [knowledge](#knowledge) when it is mostly reference, such as queries, names, and thresholds, or when you want the agent to cite it in its results.
+
+#### Write effective skills
+
+* **One procedure per skill**. "Impossible travel review" works. "Identity investigations" does not.
+* **Name the task, not the team**. The name should say when the skill applies.
+* **Say what should change the agent's next step**. For example, "If the ASN matches, conclude 'expected' and stop" is more useful than "check the ASN."
+* **Define the output**. Say what the answer should lead with and what it should include.
+* **Reference knowledge instead of copying it**. Facts that change belong in knowledge, so you update them once.
+
+#### What skills do not do
+
+A skill tells the agent what to do, not what it is allowed to do. It is guidance the agent reads, not a rule the system enforces, so the agent may adapt the steps to what it finds. A skill also cannot give the agent access it does not already have: a step that needs a tool still depends on the integration being connected and the tool being permitted, and the agent still runs within its owner's permissions. For hard limits such as "never change a flag," rely on those settings, not skill text.
 
 ### Permissions
 
@@ -539,7 +635,11 @@ By default, everyone in your org can create custom agents. If an administrator t
 
 ### What is the difference between instructions and knowledge?
 
-Instructions are rules for how an agent behaves, such as priorities, escalation paths, and what to avoid, and they apply on every run. Knowledge is reference material the agent looks up at investigation time, such as runbooks, approved scanners, and maintenance windows, and the agent cites the entries it uses.
+Instructions are rules for how an agent behaves, such as priorities, escalation paths, and what to avoid, and they apply on every run. Knowledge is reference material the agent looks up at investigation time, such as runbooks, approved scanners, and maintenance windows, and the agent cites the entries it uses. For a procedure the agent should follow the same way each time, see [What is the difference between knowledge and skills?](#what-is-the-difference-between-knowledge-and-skills).
+
+### What is the difference between knowledge and skills?
+
+Knowledge is what the agent looks up, such as facts, patterns, and runbooks, and the agent cites the entries it uses. A skill is a procedure the agent carries out, and the agent uses it when it is relevant to the investigation. Skills can point to knowledge, so facts such as VPN ranges stay in one place. See [Skills](#skills).
 
 ### Can I use the same knowledge in more than one agent?
 
