@@ -11,8 +11,8 @@ This documentation walks you through migrating an existing [AWS Observability Cl
 
 :::danger
 - This guide supports only active AWSO versions listed [here](/docs/observability/aws/deploy-use-aws-observability/changelog/#awso-lifecycle)
-- Migration script generates a params or state file. Please do not delete or lose this file until the migration is complete.
-- Ensure that the account aliases used in your v2.x.x deployment are carried over during migration. The same aliases will be reused in v3.0.0.
+- The migration script generates a params or state file. Do not delete or lose this file until the migration is complete.
+- Ensure that the account aliases used in your v2.x deployment are carried over during migration. The same aliases will be reused in v3.0.0.
 
 - During the migration of the AWSO solution, the allowlist for login and APIs must remain disabled. Please refer to the [documentation](/docs/observability/aws/deploy-use-aws-observability/v3.0.0/before-you-deploy#prerequisites) for the required prerequisites and [instructions on disabling the allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses/#disable-allowlist-settings).
 :::
@@ -103,7 +103,7 @@ Before running the migration, ensure the following are in place.
 
 Your AWS credentials must have permissions to:
 - Read and update CloudFormation stacks (`cloudformation:DescribeStacks`, `cloudformation:UpdateStack`, `cloudformation:DeleteStack`, `cloudformation:CreateStack`).
-- Read S3 bucket metadata (`s3:HeadBucket`, `s3:GetBucketPolicy`, `s3:GetBucketNotificationConfiguration`).
+- Read S3 bucket metadata (`s3:ListBucket`, `s3:GetBucketPolicy`, `s3:GetBucketNotificationConfiguration`).
 - Read IAM roles (`iam:GetRole`).
 - Read CloudTrail trails (`cloudtrail:DescribeTrails`, `cloudtrail:GetTrailStatus`).
 - Read SNS topic attributes (`sns:GetTopicAttributes`).
@@ -157,13 +157,14 @@ chmod +x MigrateAWSOStackToV300.sh
 ./MigrateAWSOStackToV300.sh \
   -d <deployment> \
   -i <access_id> \
+  -k <access_key> \
   -o <org_id> \
-  -s <v2x_stack_name> \
   -r <aws_region> \
+  -s <v2x_stack_name> \
   -n <v300_stack_name>
 ```
 
-The script will prompt you interactively for your access key (input is hidden and not saved to shell history).
+If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history).
 
 :::note
 `--install-apps` defaults to `Yes`. Pass `--install-apps No` only if you want to skip app installation, FER cleanup (phase 7), and Metric Rules cleanup (phase 8).
@@ -175,9 +176,10 @@ The script will prompt you interactively for your access key (input is hidden an
 ./MigrateAWSOStackToV300.sh \
   -d us2 \
   -i <your_access_id> \
+  -k <your_access_key> \
   -o <your_org_id> \
-  -s my-awso-production \
   -r us-east-1 \
+  -s my-awso-production \
   -n my-awso-production-v300
 ```
 
@@ -402,7 +404,7 @@ Validate > Patch Roles > Report
 Use this script [`MigrateAWSOStackSetToV300.sh`](https://raw.githubusercontent.com/SumoLogic/sumologic-solution-templates/master-v3x/cloudformation-sumologic-aws-observability/scripts/MigrateAWSOStackSetToV300.sh) when AWSO was deployed via a CloudFormation StackSet — typically through AWS Control Tower or manual StackSet management — spanning multiple AWS accounts and/or regions.
 
 :::note
-* Multi-region and multi-account migrations can take a significant amount of time, so it would be better to set up a pipeline to automate the process.
+* Multi-region and multi-account migrations can take a significant amount of time, so consider setting up a pipeline to automate the process.
 * It is recommended to use **Select mode** when there are more than three stack instances in a StackSet.
 :::
 
@@ -513,11 +515,12 @@ chmod +x MigrateAWSOStackSetToV300.sh
 ./MigrateAWSOStackSetToV300.sh \
   -d <deployment> \
   -i <access_id> \
+  -k <access_key> \
   -o <org_id> \
   -r <home_region>
 ```
 
-The script will prompt you interactively for your access key (input is hidden and not saved to shell history).
+If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history).
 
 If your StackSet is not named `SUMO-LOGIC-AWS-OBSERVABILITY`, add `-s YOUR_STACKSET_NAME`. **It is recommended to always pass `-s` explicitly to avoid any ambiguity**:
 
@@ -545,10 +548,12 @@ If your StackSet is not named `SUMO-LOGIC-AWS-OBSERVABILITY`, add `-s YOUR_STACK
 ```bash
 ./MigrateAWSOStackSetToV300.sh \
   -d us2 \
-  -i suXXXXXXXXXXXX \
-  -o 00000000XXXXXXXX \
+  -i <your_access_id> \
+  -k <your_access_key> \
+  -o <your_org_id> \
   -r us-east-1 \
-  -n MY-AWSO-V300
+  -s SUMO-LOGIC-AWS-OBSERVABILITY \
+  -n sumologic-awso-v300
 ```
 
 #### Script parameters
@@ -589,8 +594,12 @@ At the start of Phase 2, after all instances are enumerated, the script asks:
   Migrate all instances or select specific ones? (all/select) [all]:
 ```
 
-- **`all`** (or press Enter): all eligible instances are migrated.
-- **`select`**: the script presents a numbered table — one row per account/region — and you type `y` or `n` for each row.
+- **`all`** (or press Enter): all eligible instances are migrated. Only stack instances whose status is `SUCCEEDED` are eligible. Instances in any other status are skipped, as described for `select` below.
+- **`select`**: the script presents a numbered table, one row per account/region, and you type `y` or `n` for each row. Only stack instances whose status is `SUCCEEDED` are offered. Instances in any other status (for example `FAILED`, `CANCELLED`, `PENDING`) are shown as **Unsupported** and are skipped, whatever their version. Instances already on v3.x are shown as **Migrated**, and instances on an unsupported or undetected version are also shown as **Unsupported**.
+
+:::note
+Fix any `FAILED` or `OUTDATED` instances in the StackSet before you run the script in `select` or `all` mode if you want to migrate them.
+:::
 
 If you select 0 instances, the script exits cleanly without making any changes.
 
