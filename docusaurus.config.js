@@ -104,7 +104,7 @@ module.exports = {
           async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
             const items = await defaultSidebarItemsGenerator(args);
             return items.filter((item) => !(item.type === 'doc' && item.id.endsWith('/index')));
-          },        
+          },
           editUrl: 'https://github.com/SumoLogic/sumologic-documentation/edit/main/',
           //sidebarCollapsible: true,
           //sidebarCollapsed: false,
@@ -386,6 +386,12 @@ module.exports = {
                 sidebarId: 'searchlogs',
                 label: 'Log Search',
                 svgIcon: 'M84 0H12A12 12 0 0 0 0 12v72a12 12 0 0 0 12 12h72a12 12 0 0 0 12-12V12A12 12 0 0 0 84 0M56 74a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h34a4 4 0 0 1 4 4Zm14-24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4Zm12-24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h60a4 4 0 0 1 4 4Z',
+              },
+              {
+                type: 'docSidebar',
+                sidebarId: 'ai',
+                label: 'DojoAI',
+                icon: 'auto_awesome',
               },
               {
                 type: 'docSidebar',

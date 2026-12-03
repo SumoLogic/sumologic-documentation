@@ -23,7 +23,7 @@ This feature is in Private Preview. To participate, contact your Sumo Logic acco
 
 <img src={useBaseUrl('img/icons/operations/mobot.png')} alt="Mobot icon" width="35"/>
 
-The Sumo Logic Slack integration brings [Mobot](/docs/search/mobot/), Sumo Logic's AI assistant, into your Slack workspace. Investigate alerts, query logs, and analyze security insights by mentioning `@Sumo` in any channel or thread. Responses are scoped to your Sumo Logic role and org, and include direct links to the relevant entities in Sumo Logic.
+The Sumo Logic Slack integration brings [Mobot](/docs/dojo-ai/mobot), Sumo Logic's AI assistant, into your Slack workspace. Investigate alerts, query logs, and analyze security insights by mentioning `@Sumo` in any channel or thread. Responses are scoped to your Sumo Logic role and org, and include direct links to the relevant entities in Sumo Logic.
 
 Sumo Logic passes the full thread context to Mobot automatically, so you do not need to re-explain what your team has already discussed.
 
@@ -56,16 +56,16 @@ Connect your Slack workspace to your Sumo Logic org so your team can use Mobot i
 
 1. In Sumo Logic, hover over **App Catalog** in the navigation menu, and then select the **Integrations** tab.
 1. In the left pane, select **Inbound Integrations**.
-1. Find the **Sumo Logic Slack Extension** tile. You can search with a keyword to find it faster.<br/><img src={useBaseUrl('img/search/mobot/slack-inbound-integrations.png')} alt="Inbound Integrations page with the Sumo Logic Slack Extension tile highlighted" style={{border: '1px solid gray'}} width="800" />
+1. Find the **Sumo Logic Slack Extension** tile. You can search with a keyword to find it faster.<br/><img src={useBaseUrl('img/dojo-ai/mobot/slack-inbound-integrations.png')} alt="Inbound Integrations page with the Sumo Logic Slack Extension tile highlighted" style={{border: '1px solid gray'}} width="800" />
 1. Click the tile, and then click the **Workspaces** tab.
-1. Click **+ Connect Workspace**. You are redirected to Slack.<br/><img src={useBaseUrl('img/search/mobot/slack-connect-workspace.png')} alt="Workspaces tab of the Sumo Logic Slack Extension with the Connect Workspace button highlighted" style={{border: '1px solid gray'}} width="800" />
-1. If you are not already signed in to Slack, enter your Slack workspace URL, click **Continue**, and then sign in.<br/><img src={useBaseUrl('img/search/mobot/slack-sign-in-workspace.png')} alt="Slack sign-in page asking for the Slack workspace URL" style={{border: '1px solid gray'}} width="400" />
-1. On the Slack authorization screen, use the dropdown menu to confirm the correct Slack workspace, review the permissions, and then click **Allow**. See [Slack permissions](#slack-permissions) for the scopes Sumo Logic requests.<br/><img src={useBaseUrl('img/search/mobot/slack-authorize-app.png')} alt="Slack authorization screen with the workspace dropdown and Allow button highlighted" style={{border: '1px solid gray'}} width="600" />
+1. Click **+ Connect Workspace**. You are redirected to Slack.<br/><img src={useBaseUrl('img/dojo-ai/mobot/slack-connect-workspace.png')} alt="Workspaces tab of the Sumo Logic Slack Extension with the Connect Workspace button highlighted" style={{border: '1px solid gray'}} width="800" />
+1. If you are not already signed in to Slack, enter your Slack workspace URL, click **Continue**, and then sign in.<br/><img src={useBaseUrl('img/dojo-ai/mobot/slack-sign-in-workspace.png')} alt="Slack sign-in page asking for the Slack workspace URL" style={{border: '1px solid gray'}} width="400" />
+1. On the Slack authorization screen, use the dropdown menu to confirm the correct Slack workspace, review the permissions, and then click **Allow**. See [Slack permissions](#slack-permissions) for the scopes Sumo Logic requests.<br/><img src={useBaseUrl('img/dojo-ai/mobot/slack-authorize-app.png')} alt="Slack authorization screen with the workspace dropdown and Allow button highlighted" style={{border: '1px solid gray'}} width="600" />
 1. Back in Sumo Logic, confirm that the Slack workspace appears in the **Workspaces** tab with the status **Connected**.
 
 If your Slack workspace restricts app installs, the authorization screen shows a **Send request to admin** form instead of **Allow**. Optionally, explain why you need the app, and then click **Submit Request** to send the request to your Slack Admin. You only need to send it once. After the Slack Admin approves the request, connect the Slack workspace again from Sumo Logic to finish the setup. Until then, the Slack workspace is not linked to your Sumo Logic org.
 
-<img src={useBaseUrl('img/search/mobot/slack-request-app-approval.png')} alt="Slack screen titled Allow Sumo Logic to access Slack with a Send request to admin text box and a Submit Request button" style={{border: '1px solid gray'}} width="600" />
+<img src={useBaseUrl('img/dojo-ai/mobot/slack-request-app-approval.png')} alt="Slack screen titled Allow Sumo Logic to access Slack with a Send request to admin text box and a Submit Request button" style={{border: '1px solid gray'}} width="600" />
 
 ### Disconnect a workspace
 
@@ -74,7 +74,7 @@ Disconnect a Slack workspace when you no longer want your team to use Mobot in S
 1. In Sumo Logic, hover over **App Catalog** in the navigation menu, select **Apps**, and then click the **Integrations** tab.
 1. Select **Inbound Integrations**, and then click the **Sumo Logic Slack Extension** tile.
 1. In the **Workspaces** tab, click the three-dot menu on the Slack workspace row.
-1. Select **Disconnect**.<br/><img src={useBaseUrl('img/search/mobot/slack-disconnect-workspace.png')} alt="Workspaces tab of the Slack extension with the three-dot menu and Disconnect option highlighted" style={{border: '1px solid gray'}} width="800" />
+1. Select **Disconnect**.<br/><img src={useBaseUrl('img/dojo-ai/mobot/slack-disconnect-workspace.png')} alt="Workspaces tab of the Slack extension with the three-dot menu and Disconnect option highlighted" style={{border: '1px solid gray'}} width="800" />
 
 ## Link your account
 
@@ -92,7 +92,7 @@ The first time you mention `@Sumo`, you need to connect your Sumo Logic account 
 
 Type `@Sumo` followed by your question in any channel. If Sumo Logic has not joined the channel, Slack prompts you to add it. Confirm the prompt, and Sumo Logic joins the channel and processes your question. Sumo Logic responds in a thread with a footer that shows which org was queried, for example `<org-name>(us2) · <org-id>`, and links to the relevant entities in Sumo Logic. If you mention Sumo Logic inside an existing thread, Sumo Logic reads all prior messages in the thread for context before it responds.
 
-<img src={useBaseUrl('img/search/mobot/slack-mobot-thread.png')} alt="Slack thread in an incident channel where a user mentions Sumo Logic and receives a root cause analysis with recommended actions" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/mobot/slack-mobot-thread.png')} alt="Slack thread in an incident channel where a user mentions Sumo Logic and receives a root cause analysis with recommended actions" style={{border: '1px solid gray'}} width="800" />
 
 ### Ask in a direct message
 
@@ -125,7 +125,7 @@ Sumo Logic requests the following Slack OAuth scopes when you connect a Slack wo
 
 ## Rate limits
 
-Mobot in Slack shares the same daily quota as Mobot in the UI. There is no separate Slack allowance. A user's prompt limit is shared across all surfaces. Learn more in [Is there a limit to how many prompts I can send?](/docs/search/mobot/#is-there-a-limit-to-how-many-prompts-i-can-send)
+Mobot in Slack shares the same daily quota as Mobot in the UI. There is no separate Slack allowance. A user's prompt limit is shared across all surfaces. Learn more in [Is there a limit to how many prompts I can send?](/docs/dojo-ai/mobot/faq#is-there-a-limit-to-how-many-prompts-i-can-send)
 
 ## FAQ
 
