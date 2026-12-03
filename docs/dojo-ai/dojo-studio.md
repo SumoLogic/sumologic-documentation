@@ -19,9 +19,22 @@ Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and m
 
 DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), these capabilities are unavailable until it's turned back on.
 
-In Dojo Studio, you manage each agent's settings, instructions, knowledge, memories, skills, permissions, sharing, integrations and third-party actions, and tasks and triggers. Add tasks as an agent's responsibilities grow, and tune how it works with your own instructions, knowledge, and integrations.
+In Dojo Studio, you set up each agent's identity, context, access, and operations. Tune how it works with your own instructions, knowledge, and integrations, and add tasks as its responsibilities grow.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
+
+## How an agent works
+
+An agent has four parts, which you set up in Dojo Studio:
+
+| Part | What it does | Settings |
+|:--|:--|:--|
+| **Identity** | Who the agent is, and whether it is on. | [General](#general-settings) |
+| **Context** | What the agent knows and how it works. | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
+| **Access** | Who can use or manage the agent, and what it can reach. | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
+| **Operations** | When the agent runs, and how much. | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
+
+Together, these decide how an agent investigates. Its tasks decide when it runs, its context shapes what it does, and its access limits what it can reach.
 
 ## Types of agents
 
@@ -32,7 +45,7 @@ Sumo Logic provides two agents:
 * **SOC Analyst Agent**. Investigates and triages security signals, such as Cloud SIEM Insights, and recommends next steps.
 * **Root Cause Agent**. Investigates observability alerts and delivers an evidence-backed root cause.
 
-You can configure how each agent works, but you cannot change its name or description. Select an agent in Dojo Studio to open its settings.
+You can configure how each agent works, but you cannot change its name, description, or avatar. Select an agent in Dojo Studio to open its settings.
 
 ### Custom agents
 
@@ -40,9 +53,36 @@ You can configure how each agent works, but you cannot change its name or descri
 Custom agents are in public preview.
 :::
 
-Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template.
+Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template. To decide whether you need one, see [When to create a custom agent](#when-to-create-a-custom-agent).
 
 Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
+
+#### When to create a custom agent
+
+Create a custom agent when a team, business unit, or customer environment needs an agent dedicated to its own domain and access boundaries.
+
+If you only want an existing agent to handle additional workloads, such as monitoring more alerts or posting to another channel, update that agent's [tasks](#tasks) or [integrations](#integrations) instead.
+
+A custom agent is a good fit when:
+
+* **Your team owns a specific domain**. When a team manages distinct services or customer environments with dedicated runbooks, escalation paths, and triage criteria, a custom agent works from those rules rather than generic defaults.
+* **Your team needs independent control**. A team can update its agent's instructions, knowledge, skills, and integrations as practices evolve, without coordinating changes with other teams that share a Sumo Logic-provided agent.
+* **Investigations benefit from focused memory**. Agents automatically retain memories from past runs. Keeping runs scoped to one domain keeps learned patterns relevant to that team's systems instead of mixing them with unrelated workloads.
+* **You need isolated data and tool access**. Separate customers, regions, or business units often need strict boundaries around what an agent knows and can access. Each custom agent has its own knowledge, memories, and integrations, and runs automated investigations with its owner's Sumo Logic role permissions. For how permissions work in interactive chats, see [Permissions](#permissions).
+
+#### Examples of custom agents
+
+The following scenarios show how teams use custom agents for observability and security.
+
+**Observability: service-owning teams**
+
+* **Checkout team**. Most checkout incidents trace back to feature flag changes. A custom agent configured with the Checkout team's dependency map and Slack integration checks recent flag changes first, drafts a post in the team's channel, and recommends paging the Checkout on-call.
+* **Platform team**. The Platform team manages shared Kubernetes clusters. Its agent references the team's runbooks in knowledge to check shared dependencies, such as DNS and the service mesh, before investigating individual services.
+
+**Security: customer, region, or business unit isolation**
+
+* **Managed Security Service Provider (MSSP)**. You manage several customers from a single org. Each customer has unique scanners, maintenance windows, and alert exceptions. A dedicated agent per customer makes investigations reflect that customer's environment and approved exceptions.
+* **Multi-SOC enterprise**. Regional Security Operations Centers (SOCs) use different on-call rotations, ticketing tools, and local exceptions. Each SOC manages its own agent, with localized integrations and sharing permissions, tuned to regional workflows.
 
 #### Roles and permissions
 
@@ -56,7 +96,10 @@ The setting is a toggle with two states:
 #### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
-1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Add a name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Click **Create**.
+
+After you create the agent, set up its context and access and add a task. See [How an agent works](#how-an-agent-works).
 
 ## Agent settings
 
@@ -65,20 +108,13 @@ To open an agent's settings:
 1. Go to **Dojo AI** > **Studio**.
 1. Click an agent, such as **SOC Analyst Agent** or **Root Cause Agent**.
 
-The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation:
-
-| Group | Settings |
-|:--|:--|
-| Identity | [General](#general-settings) |
-| Context | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
-| Access | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
-| Operations | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
+The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation by the four parts in [How an agent works](#how-an-agent-works).
 
 Together, instructions, knowledge, memories, and skills make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
 
 ### General settings
 
-The **General** page shows the agent's basic profile information, visible to your team. For Sumo Logic-provided agents, you can change the following settings:
+The **General** page shows the agent's basic profile information, visible to your team. For any agent, Sumo Logic-provided or custom, you can change the following settings:
 
 * **Enabled**. Turns the agent on or off. A disabled agent stops chatting and running its tasks. Its settings and activity history are preserved.
 * **Memory**. Controls whether the agent uses and adds [memories](#memories). When off, the agent does not use or add memories. Existing memories are kept.
@@ -623,15 +659,15 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 
 ### What is the difference between a Sumo Logic-provided agent and a custom agent?
 
-Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, and you can configure how they work but cannot change their name, description, or avatar. A custom agent is one you build for your own team, and you can also edit its name, description, and avatar. Custom agents are in public preview.
+Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, which you can configure but not rename. A custom agent is one you build for your team, and you can also edit its name, description, and avatar. See [Types of agents](#types-of-agents).
 
 ### How do I create a custom agent?
 
-Go to **Dojo AI** > **Studio** > **Create Agent**, then add a name, description, and avatar image. You can optionally start from an existing template.
+Go to **Dojo AI** > **Studio** > **Create Agent**. See [Create a custom agent](#create-a-custom-agent).
 
 ### Who can create custom agents?
 
-By default, everyone in your org can create custom agents. If an administrator turns on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**, you need the **Administer Dojo AI** capability to create one.
+By default, everyone in your org. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
 
 ### What is the difference between instructions and knowledge?
 
