@@ -12,7 +12,7 @@ hide_table_of_contents: true
 
 ## Insights Summary card
 
-The Insights page now shows a **Summary** card above the Insights list. It gives you an at-a-glance view of insight volume and, when the [SOC Analyst Agent](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/) is enabled, the agent's activity. [Learn more](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card).
+The Insights page now shows a **Summary** card above the Insights list. It gives you an at-a-glance view of insight volume and, when the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent/) is enabled, the agent's activity. [Learn more](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card).
 
 When the SOC Analyst Agent is enabled, the card shows these widgets:
 

@@ -23,7 +23,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 This feature is in Extended Preview. To participate, contact your Sumo Logic account team.
 :::
 
-The Mobot sidebar brings [Mobot](/docs/search/mobot) to the page you are already working on. Instead of switching to a separate chat window and copying queries, errors, and screen details into it, you open Mobot beside your work. Mobot sees the page you are on and can use that context to answer your questions.
+The Mobot sidebar brings [Mobot](/docs/dojo-ai/mobot) to the page you are already working on. Instead of switching to a separate chat window and copying queries, errors, and screen details into it, you open Mobot beside your work. Mobot sees the page you are on and can use that context to answer your questions.
 
 With the sidebar, you can:
 
@@ -41,7 +41,9 @@ With the sidebar, you can:
 
 Mobot runs the analysis and returns the results, including the queries it ran and a summary of what it found, in the sidebar.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top navigation bar" style={{border: '1px solid gray'}} width="400" />
+<img src={useBaseUrl('img/dojo-ai/mobot/mobot-sidebar-open.png')} alt="Mobot sidebar open beside a page, with the Ask Mobot button highlighted in the top navigation bar" style={{border: '1px solid gray'}} width="400" />
+
+For example, while viewing a dashboard of Amazon Bedrock AgentCore gateway metrics, you ask `Why do invocations drop on Nov 8th?` Mobot queries the invocations metric around that date, shows hourly invocation counts in a table, and explains that the drop reflects a weekend traffic pattern rather than an outage.
 
 ## Page context
 
@@ -49,7 +51,7 @@ Mobot uses the page you are on as context for your conversation. Every page prov
 
 To stop Mobot from using the page as context, click the **X** on the chip.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-context-chip.png')} alt="Mobot sidebar with the Context chip, showing the Learn page, highlighted above the question field" style={{border: '1px solid gray'}} width="400" />
+<img src={useBaseUrl('img/dojo-ai/mobot/mobot-sidebar-context-chip.png')} alt="Mobot sidebar with the Context chip, showing the Learn page, highlighted above the question field" style={{border: '1px solid gray'}} width="400" />
 
 When you move to another page:
 
@@ -60,7 +62,7 @@ When you move to another page:
 
 The top of the sidebar shows the title of the current conversation, with controls to:
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-controls.png')} alt="Mobot sidebar header with the menu (a), plus (b), layout (c), and close (d) icons labeled" style={{border: '1px solid gray'}} width="400" />
+<img src={useBaseUrl('img/dojo-ai/mobot/mobot-sidebar-controls.png')} alt="Mobot sidebar header with the menu (a), plus (b), layout (c), and close (d) icons labeled" style={{border: '1px solid gray'}} width="400" />
 
 * **a. Menu icon**. View your conversation history.
 * **b. Plus icon**. Start a new conversation.
@@ -99,7 +101,7 @@ Ask Mobot about a dashboard while you view it. Mobot uses the dashboard as conte
 1. In the same conversation, ask Mobot to create a monitor on p99 latency for the checkout service.
 1. Confirm when Mobot asks.
 
-<img src={useBaseUrl('img/search/mobot/mobot-sidebar-example-dashboard.png')} alt="Mobot sidebar open beside the Kubernetes - Checkout Service Health dashboard, with numbered callouts 1 to 5 on the Ask Mobot button, Context chip, Personal Assistant selector, question, and Mobot summary, matching the steps" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/mobot/mobot-sidebar-example-dashboard.png')} alt="Mobot sidebar open beside the Kubernetes - Checkout Service Health dashboard, with numbered callouts 1 to 5 on the Ask Mobot button, Context chip, Personal Assistant selector, question, and Mobot summary, matching the steps" style={{border: '1px solid gray'}} width="800" />
 
 **Result**: The spike came from a deploy, not a traffic increase. Version 2.14.3 of payment-gateway used up its database connection pool, and latency returned to normal after the rollback. Mobot creates the monitor from these findings, and you stay on the dashboard.
 
@@ -116,10 +118,10 @@ Both use the same agent architecture. The sidebar stays open beside the page you
 
 ### Can I turn off Mobot?
 
-Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Can I opt out of AI features?](/docs/get-started/ai-machine-learning/#can-i-opt-out-of-ai-features)
+Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Opt out of DojoAI features](/docs/dojo-ai/about#opt-out-of-dojoai-features)
 
 ## Additional resources
 
-* [Sumo Logic Mobot](/docs/search/mobot). Learn how Mobot answers log questions and how-to questions.
-* [Mobot Example Prompts](/docs/search/mobot/example-prompts). Find starting points grouped by task.
-* [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning). See how Mobot fits alongside the DojoAI agents.
+* [Sumo Logic Mobot](/docs/dojo-ai/mobot). Learn how Mobot answers log questions and how-to questions.
+* [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts). Find starting points grouped by task.
+* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). See how Mobot fits alongside the DojoAI agents.

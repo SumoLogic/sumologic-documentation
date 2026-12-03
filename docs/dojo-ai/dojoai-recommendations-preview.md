@@ -23,7 +23,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 This feature is in Extended Preview. For more information, contact your Sumo Logic account representative.
 :::
 
-Recommendations is a [DojoAI](/docs/get-started/ai-machine-learning/#dojoai) capability powered by the [DojoAI agents](/docs/search/mobot/platform-optimization-agent). It continuously monitors your environment and surfaces performance issues, such as slow queries and dashboard sprawl, before they affect your workflows.
+Recommendations is a [DojoAI](/docs/dojo-ai/about) capability powered by the [DojoAI agents](/docs/dojo-ai/agents/platform-optimization-agent). It continuously monitors your environment and surfaces performance issues, such as slow queries and dashboard sprawl, before they affect your workflows.
 
 Use Recommendations to find opportunities to work faster and run your environment better. These proactive insights live on the **Recommendations** page: a single list of issues to review and fix, each with a plain-language explanation and a previewable fix. Practitioners, admins, and power users, such as dashboard owners and query and monitor authors, can act on individual recommendations.
 
@@ -37,9 +37,15 @@ Recommendations fall into two operational areas, matching the **Category** you s
 * **Reliability**
    * **Data source gaps**. Scans your telemetry environment to pinpoint missing sources, so you have complete observability across critical infrastructure and services. Shown in the UI as **Add Missing Telemetry**.
 
+<!-- Uncomment when the Efficiency category is released. Also update the intro sentence above from "two operational areas" to three, and add "reducing wasted ingest" to the list of areas.
+* **Efficiency**
+   * **Remove duplicate logs**. Detects identical log streams that are ingested more than once, so you can eliminate redundant spend. Shown in the UI as **Remove Duplicate Logs**.
+   * **Reduce debug log ingestion**. Flags production debug logs that run continuously, so you can trim unnecessary log volume. Shown in the UI as **Reduce Debug Log Ingestion**.
+-->
+
 ## View your recommendations
 
-1. In the left nav, click **DojoAI** > **Recommendations**.<br/><img src={useBaseUrl('img/search/mobot/recommendations-list.png')} alt="Recommendations page showing the Recommendation, Category, Impact, Status, and Generated columns, with a tooltip on the Recommendations tab" style={{border: '1px solid gray'}} width="800" /><br/>The list is ranked automatically by confidence, impact, and relevance to you, and each row shows:
+1. In the left nav, click **Dojo AI** > **Recommendations**.<br/><img src={useBaseUrl('img/dojo-ai/mobot/recommendations-list.png')} alt="Recommendations page showing the Recommendation, Category, Impact, Status, and Generated columns, with a tooltip on the Recommendations tab" style={{border: '1px solid gray'}} width="800" /><br/>The list is ranked automatically by confidence, impact, and relevance to you, and each row shows:
    - **Recommendation**. The issue and the specific resource it affects, for example **Reduce Query Latency | MySQL - Excessive Slow Query Detected**, with a short description of the expected outcome, such as a percentage reduction in query latency.
    - **Category**. **Performance** or **Reliability**. See [Recommendation types](#recommendation-types).
    - **Impact**. The expected impact of applying the fix, based on improvement percentage: **High** or **Medium**.
@@ -61,7 +67,7 @@ All active recommendations across types are ranked by a single, unified score th
 
 ## Review a recommendation
 
-Click **Preview** in the **Actions** column, or click anywhere on a recommendation, to open its detail panel.<br/><img src={useBaseUrl('img/search/mobot/recommendations-list-preview-click.png')} alt="Recommendations list with the Preview link in the Actions column highlighted" style={{border: '1px solid gray'}} width="800" />
+Click **Preview** in the **Actions** column, or click anywhere on a recommendation, to open its detail panel.<br/><img src={useBaseUrl('img/dojo-ai/mobot/recommendations-list-preview-click.png')} alt="Recommendations list with the Preview link in the Actions column highlighted" style={{border: '1px solid gray'}} width="800" />
 
 The panel shows:
 
@@ -69,8 +75,8 @@ The panel shows:
 * **Expected Outcome**. The measurable benefit of applying the fix.
 * **Recommended Actions**. A plain-language explanation of what the fix changes and why, including which monitor, dashboard, or other resource it affects, and whether applying it changes query results.
 * **Recommended Query or Dashboard Layout**. A diff of the current query and the recommended view that you toggle between.
-   * **Combined**. One query, with removed lines in red and added lines in green.<br/><img src={useBaseUrl('img/search/mobot/recommendation-preview.png')} alt="Recommendation detail panel showing the expected outcome, recommended actions, a query diff, and Apply, Change at Source, and Reject buttons" style={{border: '1px solid gray'}} width="800" />
-   * **Side-by-side**. The **Current Query** and **Recommended Query** shown in separate columns.<br/><img src={useBaseUrl('img/search/mobot/recommendation-preview-side-by-side.png')} alt="Recommended Query shown in Side-by-side view, with Current Query and Recommended Query in separate columns" style={{border: '1px solid gray'}} width="800" />
+   * **Combined**. One query, with removed lines in red and added lines in green.<br/><img src={useBaseUrl('img/dojo-ai/mobot/recommendation-preview.png')} alt="Recommendation detail panel showing the expected outcome, recommended actions, a query diff, and Apply, Change at Source, and Reject buttons" style={{border: '1px solid gray'}} width="800" />
+   * **Side-by-side**. The **Current Query** and **Recommended Query** shown in separate columns.<br/><img src={useBaseUrl('img/dojo-ai/mobot/recommendation-preview-side-by-side.png')} alt="Recommended Query shown in Side-by-side view, with Current Query and Recommended Query in separate columns" style={{border: '1px solid gray'}} width="800" />
    * Click **Copy Recommended Query** to copy it without applying it.
 
 ## Apply a recommendation fix
@@ -90,7 +96,7 @@ If you have edit access, you see **Apply** and **Change at Source** buttons:
 
 If you do not have edit access, you see **Contact Owner** instead, which shows the name of the resource's owner so you can ask them to apply the fix.
 
-Everyone, regardless of permissions, can click **Reject**. This opens a confirmation dialog where you can optionally select a reason (**Not relevant**, **Already handled**, **Incorrect recommendation**, **Don't want this change**, or **Other**) before clicking **Confirm Rejection**.<br/><img src={useBaseUrl('img/search/mobot/reject-recommendation-dialog.png')} alt="Reject Recommendation confirmation dialog with optional rejection reasons and a warning that rejecting is irreversible and org-wide" style={{border: '1px solid gray'}} width="700" />
+Everyone, regardless of permissions, can click **Reject**. This opens a confirmation dialog where you can optionally select a reason (**Not relevant**, **Already handled**, **Incorrect recommendation**, **Don't want this change**, or **Other**) before clicking **Confirm Rejection**.<br/><img src={useBaseUrl('img/dojo-ai/mobot/reject-recommendation-dialog.png')} alt="Reject Recommendation confirmation dialog with optional rejection reasons and a warning that rejecting is irreversible and org-wide" style={{border: '1px solid gray'}} width="700" />
 
 :::warning
 Rejecting a recommendation makes it unavailable for your entire organization, not just for you. This action is irreversible.
@@ -139,9 +145,9 @@ Not yet. During Extended Preview, you can only view and act on recommendations f
 
 ### Can I turn off DojoAI Recommendations?
 
-Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Can I opt out of AI features?](/docs/get-started/ai-machine-learning/#can-i-opt-out-of-ai-features)
+Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Opt out of DojoAI features](/docs/dojo-ai/about#opt-out-of-dojoai-features)
 
 ## Additional resources
 
-* [Platform Optimization Agent](/docs/search/mobot/platform-optimization-agent). Learn about the DojoAI agent that generates recommendations.
-* [AI and Machine Learning with Sumo Logic](/docs/get-started/ai-machine-learning). How DojoAI Recommendations fits alongside Mobot, the Root Cause Agent, the SOC Analyst Agent, and the Sumo Logic MCP server.
+* [Platform Optimization Agent](/docs/dojo-ai/agents/platform-optimization-agent). Learn about the DojoAI agent that generates recommendations.
+* [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). How DojoAI Recommendations fits alongside Mobot, the Root Cause Agent, the SOC Analyst Agent, and the Sumo Logic MCP server.
