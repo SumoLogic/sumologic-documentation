@@ -59,7 +59,7 @@ Sumo Logic's AI capabilities show up in several places in the product. Use this 
 | Review a root cause investigation for a monitor alert | The alert's **AI Investigation** tab | [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) |
 | Teach an agent my team's facts, patterns, and practices | **Dojo AI** > **Studio** | [Knowledge in Dojo Studio](/docs/dojo-ai/dojo-studio#knowledge) |
 | See how much time Mobot and the agents save my team | **Administration** > **Account Overview** > **Value Overview** tab | [Value Overview](/docs/manage/manage-subscription/value-overview) |
-| Turn AI features on or off, or audit AI activity | **Administration** > **Feature Management** | [Feature Management](/docs/dojo-ai/about/#feature-management) |
+| Turn AI features on or off, or audit AI activity | **Administration** > **Account** > **Feature Management** | [Feature Management](/docs/dojo-ai/about/#feature-management) |
 | Connect Claude Code, GitHub Copilot, or another AI client to my data | Your AI client | [MCP server](/docs/dojo-ai/mcp-server) |
 | Understand how AI features handle my data | | [AI Trust and Data FAQ](/docs/dojo-ai/trust-data-faq) |
 
@@ -132,24 +132,52 @@ You can also create your own custom agents, which are in public preview.
 
 ### Feature Management
 
-**Feature Management** (**Administration** > **Feature Management**) is where administrators can turn Dojo Studio, the DojoAI agents, Mobot, and MCP server access on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
+**Feature Management** (**Administration** > **Account** > **Feature Management**) is where administrators turn AI features on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, App Catalog, and MCP Server access toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
+
+The page lists each feature with its status, when it was last modified, who modified it, and an **Enabled** toggle. It has these features:
+
+* **AI features**. The single master toggle for DojoAI. It covers Dojo Studio, the Root Cause Agent, the SOC Analyst Agent, Mobot, and Parse Assist. The SOC Analyst Agent no longer has a separate toggle.
+* **MCP Server access**. Controls whether MCP clients can connect to the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server). It is a separate setting.
+* **Dojo AI role-based access**. A sub-toggle that applies only while **AI features** is on. See [Control access to DojoAI](#control-access-to-dojoai).
 
 <MSSPfeatureMgmt/>
 
-#### Opt out of DojoAI features
+#### Turn AI features on or off
 
-AI features are on by default. You can opt out in two ways:
+AI features are on by default. To turn them off for your organization, go to **Administration** > **Account** > **Feature Management** and turn off the **AI features** toggle. Turning a feature off does not delete data. It only prevents new usage.
 
-* **Through your account team or support**. Contact your Sumo Logic account team or open a support ticket to opt out of specific AI features or all AI features. If you opt out of all AI features, your tenant is automatically exempted from future AI feature releases.
-* **In the product**. Turn off the **AI features** toggle. Disabling AI at the admin level automatically exempts your tenant from future AI feature rollouts.
+When **AI features** is off, no DojoAI capability is available to your organization. This includes Dojo Studio, all agents, Mobot, and Parse Assist. Requests from the product, Slack, MCP clients, and the API are rejected, and blocked requests return a message that AI features are turned off for the organization.
 
-The **AI features** toggle covers Dojo Studio, the DojoAI agents, and Mobot. MCP server access has its own toggle. You can also manage the **AI features** toggle for your own organization (or, if you administer child organizations, for each of them individually) from **Administration** > **Organizations** > **Manage Account**. See [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
+Turning **AI features** off does not delete any settings, data, or history. When you turn it back on, Sumo Logic restores your saved **Dojo AI role-based access** setting and each agent's enabled or disabled state.
+
+Turning **AI features** off also exempts your organization from future AI feature rollouts. If you prefer, contact your Sumo Logic account team or open a support ticket to opt out of specific AI features or all of them.
+
+You can read and set **AI features** and **Dojo AI role-based access** through the API and Terraform, including for child organizations.
+
+#### Turn an agent on or off
+
+With **AI features** on, you turn each agent on or off individually in [Dojo Studio](/docs/dojo-ai/dojo-studio). This applies to the SOC Analyst Agent, the Root Cause Agent, and custom agents. The agent's **Enabled** setting is in its [General settings](/docs/dojo-ai/dojo-studio#general-settings). To turn off every agent at once, turn off **AI features**.
+
+#### Changes to existing settings
+
+Existing organizations keep the same effective behavior. Sumo Logic combined the old **AI features** and **SOC Analyst Agent** toggles as follows:
+
+| Before | After |
+|:--|:--|
+| **AI features** on, **SOC Analyst Agent** on | **AI features** on, SOC Analyst Agent enabled in Dojo Studio |
+| **AI features** on, **SOC Analyst Agent** off | **AI features** on, SOC Analyst Agent disabled in Dojo Studio |
+| **AI features** off, **SOC Analyst Agent** on | **AI features** on, SOC Analyst Agent enabled in Dojo Studio |
+| **AI features** off, **SOC Analyst Agent** off | **AI features** off |
+
+If either toggle was on, **AI features** is on. If you had turned off the **SOC Analyst Agent**, it stays off in Dojo Studio.
 
 #### Control access to DojoAI
 
-DojoAI is enabled at the platform level. You cannot turn it on or off for individual users or roles. All AI interactions enforce user-level permissions, so users cannot access data or run platform actions they aren't authorized to perform manually.
+DojoAI is enabled at the organization level. You cannot turn it on or off for individual users. All AI interactions enforce user-level permissions, so no one can access data or run platform actions they aren't authorized to perform manually.
+
+To limit who can use DojoAI by role, turn on **Dojo AI role-based access**. You then need the **Administer Dojo AI** capability to create a custom agent. The Administrator role always keeps every DojoAI capability. When the setting is off, every user can use DojoAI and create agents. See [Dojo Studio](/docs/dojo-ai/dojo-studio#custom-agents).
 
 #### Audit DojoAI usage
 

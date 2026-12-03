@@ -31,7 +31,11 @@ To be able to see insights in child organizations, add child organizations that 
 
 As an MSSP administrator, you can manage feature availability for your child organizations directly from the Organizations UI. This allows you to opt in or opt out individual child organizations from specific Sumo Logic features without needing to contact Sumo Logic support.
 
-This includes the **AI features** toggle (Mobot and Parse Assist), the **SOC Analyst Agent** toggle, and the **MCP Server access** toggle. See [Feature Management](/docs/dojo-ai/about/#feature-management) for details. It also includes the **App Catalog** toggle, which controls whether the child org can browse and install pre-built integrations and applications. Unlike standalone orgs, MSSP parent orgs do not see these toggles on their own **Feature Management** page; manage them per child org here instead.
+This includes the **AI features** toggle (Dojo Studio, agents, Mobot, and Parse Assist), the **MCP Server access** toggle, and the **Dojo AI role-based access** toggle. The **SOC Analyst Agent** toggle is no longer listed. See [Feature Management](/docs/dojo-ai/about/#feature-management) for details. It also includes the **App Catalog** toggle, which controls whether the child org can browse and install pre-built integrations and applications. Unlike standalone orgs, MSSP parent orgs do not see these toggles on their own **Feature Management** page; manage them per child org here instead.
+
+When **AI features** is off for a child org, agents are unavailable for that org's data, even when you access it through the parent org. Both the child org administrator and the MSSP parent org administrator can change the **AI features** toggle, and the most recent change applies. The audit log records both the user who made a parent-made change and the parent org.
+
+You no longer turn the SOC Analyst Agent, Root Cause Agent, or custom agents on or off from the parent org. Turn each one on or off in the child org's [Dojo Studio](/docs/dojo-ai/dojo-studio), in each child org individually. Bulk updates are not supported.
 
 :::note
 Support account users cannot manage child-org features from an MSSP parent org, even with the Administrator role.

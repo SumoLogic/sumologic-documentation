@@ -103,14 +103,14 @@ Watch this micro lesson to learn how to connect an MCP-compatible AI client, suc
 
 MCP server access is enabled by default. An administrator can turn it on or off for your entire organization.
 
-1. In the main Sumo Logic menu, select **Administration** > **Feature Management**.
-1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/api/mcp/mcp-feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and SOC Analyst Agent toggles" style={{border: '1px solid gray'}} width="800" />
+1. In the main Sumo Logic menu, select **Administration** > **Account** > **Feature Management**.
+1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/api/mcp/mcp-feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
 
 <MSSPfeatureMgmt/>
 
 Enabling MCP Server access makes the server available for connection. Clients still authenticate with OAuth 2.0, and CIMD is enabled separately on the Policies page. See the prerequisites in [At a glance](#at-a-glance) and [How to enable CIMD for MCP clients](#how-to-enable-cimd-for-mcp-clients).
 
-Disabling the MCP server prevents MCP clients from connecting, but does not delete any data. MCP Server access is a separate setting from the **AI features** toggle, which governs Mobot and Parse Assist, and from the **SOC Analyst Agent** toggle, so you can enable or disable the MCP server independently of those capabilities.
+Disabling the MCP server prevents MCP clients from connecting, but does not delete any data. MCP Server access is a separate setting from the **AI features** toggle, which governs Mobot, Parse Assist, Dojo Studio, and all agents, so you can enable or disable the MCP server independently of those capabilities.
 
 ## How to enable CIMD for MCP clients
 
@@ -567,7 +567,7 @@ Agents connected via MCP run in your own environment, not within Sumo Logic infr
 
 ### What happens if you disable the MCP server?
 
-MCP clients can no longer connect, but no data is deleted. Disabling MCP Server access does not affect Mobot, Parse Assist, or the SOC Analyst Agent, since each has its own toggle.
+MCP clients can no longer connect, but no data is deleted. Disabling MCP Server access does not affect Mobot, Parse Assist, or the agents, since they are controlled by the **AI features** toggle.
 
 ### Is customer data used to train AI models?
 
