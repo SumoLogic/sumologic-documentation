@@ -65,8 +65,6 @@ You must be an owner of the GitHub organization to create the app.
 1. On the app page, copy the **Client ID**, then click **Generate a new client secret** and copy the secret. GitHub shows it only once.
 1. Leave **Expire user access tokens** enabled. GitHub then issues a refresh token, which Sumo Logic uses to keep users connected.
 
-{/* Screenshot placeholders: the registration form filled in; the app page showing the Client ID and the client secret button. */}
-
 ### Personal access token
 
 1. On GitHub, navigate to **Settings > Developer settings > Personal access tokens** and create a token. A fine-grained token lets you limit which repositories and permissions it has.
@@ -89,8 +87,6 @@ Follow the steps below to configure the connection:
 
 If your organization restricts OAuth Apps, an owner needs to [approve the app](#approve-the-app-for-your-organization).
 
-{/* Screenshot placeholders: the GitHub card form with the managed app selected; the GitHub approval screen. */}
-
 ### Option 2: OAuth 2.0 (Authorization code) - Use your own credentials
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
@@ -106,8 +102,6 @@ If your organization restricts OAuth Apps, an owner needs to [approve the app](#
 1. On GitHub, review and approve access.
 
 Each user connects with their own GitHub account. The [organization approval](#approve-the-app-for-your-organization) applies to your own app too.
-
-{/* TO CONFIRM: the scopes the GitHub MCP tools need. */}
 
 ### Option 3: Bearer token (personal access token)
 

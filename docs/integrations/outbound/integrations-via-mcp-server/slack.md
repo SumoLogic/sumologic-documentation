@@ -35,17 +35,13 @@ Slack signs each person in with their own account, using OAuth 2.0 (Authorizatio
 
 1. Sign in to the [Slack API apps page](https://api.slack.com/apps) as a workspace owner (or a member allowed to create apps) of the workspace you want to connect, and click **Create New App**.
 1. Choose **From scratch** (or **From a manifest** if your team provides one). Enter an app name and pick the workspace.
-1. Open **Agents** (or the MCP settings of the app) and turn on the **Slack Model Context Protocol (MCP) Server** toggle.
+1. Open **Agents** and turn on the **Slack Model Context Protocol (MCP) Server** toggle.
 1. Open **OAuth & Permissions** and configure the following:
     | Where in Slack | What to enter |
     |:--|:--|
     | **Redirect URLs** | Click **Add New Redirect URL** and enter the redirect URL for your Sumo Logic deployment, copied exactly from the redirect URL table on the [parent page](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). It must be HTTPS and match exactly. Then click **Save URLs**. |
     | **User Token Scopes** | Add the [scopes](#scopes) for the tools you want. |
-    | **Proof Key for Code Exchange (PKCE)** | Turn on if the setting is offered. |
-
-{/* TO CONFIRM: the exact menu name for the MCP toggle in the current Slack app settings, and whether the PKCE setting is offered. */}
-
-{/* Screenshot placeholders: Create New App dialog; OAuth & Permissions with the redirect URL; User Token Scopes list; the MCP toggle. */}
+    | **Proof Key for Code Exchange (PKCE)** | (Optional) Turn on. The app works without it. |
 
 #### Scopes
 
@@ -62,8 +58,6 @@ Add these as **User Token Scopes**, not Bot Token Scopes. Add only what your use
 | Files | `files:read`, `files:write` |
 | Reactions | `reactions:read`, `reactions:write` |
 | Emoji | `emoji:read` |
-
-{/* TO CONFIRM: the minimum scope set the Slack MCP tools require. Check the Slack tool list for the tools you plan to use. */}
 
 ### Client ID and secret
 

@@ -1,6 +1,6 @@
 ---
 id: setup-integration-via-mcp
-title: Set up an integration via MCP
+title: Set Up an Integration via MCP
 sidebar_label: Set up an Integration via MCP
 description: Learn how to set up an integration that connects your own MCP server to Sumo Logic, choose an authentication method, and manage its connections.
 ---
@@ -90,7 +90,7 @@ Click any connection row to open its panel for a detailed view and a list of too
 
 ## Add a custom MCP server
 
-You can add a custom MCP server of your own. A custom server’s URL must be a public HTTPS address.
+You can add a custom MCP server of your own. A custom server's URL must be a public HTTPS address.
 
 Use this for a server that is not in the catalog, such as one your own team runs.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu, select **App Catalog > Integrations > Outbound Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
@@ -142,7 +142,7 @@ This method auto-detects OAuth endpoints from the server.
 
 Enter the OAuth endpoints yourself. Use this method if discovery fails or finds nothing usable.
 
-1. Enter the **Authorization URL**, **Token URL**, and (Optional) **Revocation URL** from the vendor's platform.
+1. Enter the **Authorization URL**, **Token URL**, and (optional) **Revocation URL** from the vendor's platform.
 1. Under **Grant Type**, select one of the following options:
     - **Client Credentials**. Use server-to-server authentication for AI agents and background automation that access MCP servers without user context. All users who access the connection share the application's identity.
     - **Authorization code**. Use per-user authentication when actions need to run with each user's own permissions. Each user must authorize access using their vendor account after the connection is saved. For more information, see [Connect your account](#connect-your-account-per-user-oauth).
@@ -168,9 +168,9 @@ With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 
 
 Stay signed in to Sumo Logic as the same user throughout. If a different user finishes the flow, it is refused and nothing is saved.
 
-### Bearer Token
+### Bearer token
 
-Use the bearer token which is a static token shared across all users.<br/><img src={useBaseUrl('img/integrations/bearer-token.png')} alt="Bearer token" style={{border: '1px solid gray'}} width="500" />
+A bearer token is a static token shared across all users.<br/><img src={useBaseUrl('img/integrations/bearer-token.png')} alt="Bearer token" style={{border: '1px solid gray'}} width="500" />
 
 ### Basic Auth
 

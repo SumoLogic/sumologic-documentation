@@ -46,14 +46,8 @@ The AWS DevOps Agent MCP server supports one method.
     |:--|:--|
     | `read` | View investigations, recommendations, chats, and Agent Space resources. Use this unless you need more. |
     | `operate` | Everything in `read`, plus sending messages, creating chats, and managing backlog tasks and recommendations. |
-1. Choose a client type: **human** for interactive tools, or **agent** for autonomous integrations and programmatic agents.
 1. Set an expiration of 1 to 60 days.
-1. (Optional) Set an IP allowlist. If you do, the token can only be used from those addresses, and the outgoing addresses of Sumo Logic need to be included.
 1. Copy the token and store it safely. You cannot see it again.
-
-{/* TO CONFIRM: which client type Sumo Logic should use, and the Sumo Logic outgoing addresses for the IP allowlist. */}
-
-{/* Screenshot placeholders: the Access tokens section; the Generate token form; the copied token. */}
 
 ## Connection setup in Sumo Logic
 
@@ -74,8 +68,6 @@ Follow the steps below to configure the connection:
 
 Sumo Logic checks the connection when you save. Responses can take 5 to 30 seconds the first time, and longer for chats.
 
-{/* TO CONFIRM: whether the Sumo Logic request time limit is long enough, since AWS recommends at least 120 seconds. */}
-
 #### Keep the connection working
 
 - Tokens expire after 60 days at most, and there is no automatic renewal. Replace the token before it expires. Add a new connection with the new token, make it the default if needed, and then delete the old one.
@@ -89,6 +81,5 @@ Sumo Logic checks the connection when you save. Responses can take 5 to 30 secon
 |:--|:--|
 | Saving fails with an authentication error. | The token is wrong, expired, or revoked, or access tokens are not enabled on the Agent Space. |
 | Saving fails with a connection error. | Check the region in the server address matches the region of the Agent Space. |
-| Requests are denied from Sumo Logic only. | The token has an IP allowlist that does not include the Sumo Logic addresses. |
 | Some actions fail with a permission error. | The token has the `read` scope. Create one with the `operate` scope if you need to send messages or manage tasks. |
 | It worked and then stopped. | The token expired or was rotated. |
