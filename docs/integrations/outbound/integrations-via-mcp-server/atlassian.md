@@ -41,7 +41,6 @@ Sumo Logic registers an OAuth app with Atlassian for you and no credentials are 
 1. Sign in to the [Atlassian Administration](https://id.atlassian.com/login?continue=https%3A%2F%2Fadmin.atlassian.com%2F%3Fare%3Daid) platform and navigate to **Rovo > Atlassian MCP server > Domain settings**.
 1. Add either the host of your Sumo Logic deployment with a wildcard path, for example `https://service.us2.sumologic.com/**`, or the full redirect URL for your deployment. Use the host or URL from the [redirect URL table](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/#redirect-callback-urls). Without this, sign in fails with **The redirect URI is not allowed** message.
 
-{/* TO CONFIRM: the full admin menu path for Atlassian MCP server domain settings, and which formats Atlassian accepts (host with wildcard path, or full redirect URL). */}
 
 ### Client ID and secret
 

@@ -48,7 +48,6 @@ You do not enter or allow the redirect URL anywhere in your AWS account. Sumo Lo
 
 The one exception is an organization that limits where AWS may send tokens with the `signin:OAuthRedirectUri` IAM condition key. If your policies use it, your AWS administrator needs to also allow the Sumo Logic redirect URL for your deployment there.
 
-<!-- TO CONFIRM: that AWS has approved the redirect URL of every Sumo Logic deployment in the table, including Fed and ESC. Earlier testing found AWS rejecting a staging address with invalid_redirect_uri, and AWS does not accept private or non-production addresses. -->
 
 ## Connection setup in Sumo Logic
 
