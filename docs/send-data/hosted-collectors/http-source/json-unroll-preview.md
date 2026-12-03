@@ -40,7 +40,7 @@ To configure JSON Unroll on an HTTP Logs source:
 1. Expand **Advanced Options for Logs (Optional)**.<br/><img src={useBaseUrl('img/send-data/json-unroll-advanced-options-for-logs.png')} alt="Advanced Options for Logs section showing the JSON Unroll check box under Message Processing" style={{border: '1px solid gray'}} width="400"/>
 1. Under **Message Processing**, select **JSON Unroll**.
 1. Choose how to unroll the payload:
-   * **Default**. Uses the JSON path `$` to unroll an array at the root of the JSON payload.<br/><img src={useBaseUrl('img/send-data/default-JSON-unroll.png')} alt="Default JSON Unroll configuration" style={{border: '1px solid gray'}} width="600"/>
+   * **Default**. Uses the JSON path `$` to unroll an array at the root of the JSON payload.<br/><img src={useBaseUrl('img/send-data/default-json-unroll.png')} alt="Default JSON Unroll configuration" style={{border: '1px solid gray'}} width="600"/>
    * **Custom Unrolling**. Specify the JSON path of the array you want to unroll.
      * **JSON Path**. Enter the [JSON path](https://github.com/json-path/jsonpath) of the array, such as `$.Records`. If you leave this field blank, `$` is used, which refers to the root of the JSON payload.
      * (Optional) **New Field Name**. Enter a field name to wrap each unrolled item, such as `record`. If you leave this field blank, the field name is derived from the JSON path. For example, `$.Records` uses `Records` as the field name. If the JSON path is `$`, no wrapper field is added.<br/><img src={useBaseUrl('img/send-data/custom-json-unroll.png')} alt="Custom JSON Unroll configuration" style={{border: '1px solid gray'}} width="600"/>
