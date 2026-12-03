@@ -3,6 +3,12 @@ id: soc-recommendation-and-response
 title: SOC Recommendation and Response
 sidebar_label: SOC Recommendation and Response ✨
 description: Execute recommended actions from the SOC Analyst Agent to respond to Cloud SIEM insights, with explicit analyst approval and your own credentials.
+keywords:
+  - soc recommendation and response
+  - soc analyst agent
+  - dojoai
+  - recommended actions
+  - cloud siem
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -14,7 +20,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <p><a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a></p>
 
 :::info
-Executing a recommended action is in Private Preview. For more information, contact your Sumo Logic account representative. [Recommended Actions](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#recommended-actions) themselves are generally available.
+Executing a recommended action is in Private Preview. For more information, contact your Sumo Logic account representative. [Recommended Actions](/docs/dojo-ai/agents/soc-analyst-agent/#recommended-actions) themselves are generally available.
 :::
 
 Each recommended action appears as a card with a title and a rationale. A card is one of two types:
@@ -33,7 +39,7 @@ When you click **Execute**, the action runs with your credentials and access in 
 
 ## Prerequisites
 
-* Your org has a Cloud SIEM subscription with the SOC Analyst Agent enabled. See [Availability](/docs/cse/get-started-with-cloud-siem/soc-analyst-agent/#availability).
+* Your org has a Cloud SIEM subscription with the SOC Analyst Agent enabled. See [Availability](/docs/dojo-ai/agents/soc-analyst-agent/#availability).
 * SOC analysts have a role with the **Manage Integrations** [role capability](/docs/manage/users-roles/roles/role-capabilities/#automation-service), which is required to execute response actions.
 * Executing recommended actions has been enabled for your org by your Sumo Logic representative.
 * Someone in your org has taken ownership of the agent in Dojo Studio.

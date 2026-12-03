@@ -267,6 +267,7 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 |Manage Insight Status|Change an insight’s status.|`cseManageInsightStatus`|
 |Manage Insight Tags|Add/delete [tags](/docs/cse/records-signals-entities-insights/tags-insights-signals-entities-rules).|`cseManageInsightTags`|
 
+
 ### Content
 
 | Capability| Description | <ApiCreateRole/> |
