@@ -348,13 +348,13 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
   </details>
 
-  ### Track conversations (optional)
+  ### Track conversations in Python (optional)
 
   The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
 
   Import `set_conversation_id` from `traceloop.sdk.tracing`, then call `set_conversation_id("<ID>")` before your LLM calls.
 
-  ### Other providers (optional)
+  ### Other providers in Python (optional)
 
   If OpenLLMetry doesn't cover your provider, call `Traceloop.init()` as in the [Python exporter setup](#set-up-the-exporter-for-python), and then set the `gen_ai.*` attributes on your own span:
 
@@ -432,6 +432,12 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
       ```
       await provider.shutdown();
+      ```
+
+      In CommonJS, top-level `await` fails when this snippet runs on its own. Call it from inside an async function, as the examples below do. Alternatively, use this form:
+
+      ```
+      provider.shutdown().then(() => process.exit(0));
       ```
 
       In a long-running service, skip the shutdown call. Spans are sent in batches.
@@ -627,7 +633,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
   </details>
 
-  ### Track conversations (optional)
+  ### Track conversations in Nodejs (optional)
 
   The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
 
@@ -671,7 +677,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
   Spans created outside the wrapper have no conversation ID. LangGraph's `thread_id` doesn't set it either.
 
-  ### Other providers (optional)
+  ### Other providers in Nodejs (optional)
 
   If OpenLLMetry doesn't cover your provider or SDK, create a span yourself with the `@opentelemetry/api` tracer, which the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) already installs, and set the `gen_ai.*` attributes on it:
 
