@@ -1,18 +1,23 @@
 ---
 slug: /get-started
 title: Welcome to Sumo Logic
+description: Get started with Sumo Logic, an AI-powered security and observability platform. Set up your account, connect your data, and investigate issues with DojoAI.
+keywords:
+  - Sumo Logic
+  - security
+  - observability
+  - DojoAI
+  - telemetry
+  - Cloud SIEM
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic is an all-in-one cloud data analytics platform focused on Security, Operations, and Business Intelligence use cases. We provide:
+Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to manage the entire telemetry pipeline and lifecycle, while DojoAI agents help detect, investigate, and resolve issues with less manual effort. The platform includes:
 
-* Monitoring, analyzing, troubleshooting, and visualizing data from your application and network environment.
-* Elastic processing to collect, manage, and analyze the log data, regardless of type, volume, or location.
-* Real-time insights into online operations, customer behavior, and security operations, helping you to protect against evolving security threats.
-
-<!--  is an ingest and storage platform. Its intuitive web-based interface makes it easy to visualize, query, and analyze all kinds of observability data. It's highly customizable and flexible, allowing you to build detailed dashboards, and alerts and integrate external workflows. It’s a proven platform known for its excellent handling of log-based data with OpenTelemetry, metrics, and tracing.
--->
+* **[Data Pipelines](/docs/manage/data-pipelines)**. Collect, enrich, reduce, and route telemetry before it reaches its destination.
+* **[Log Analytics](/docs/search) and [Cloud SIEM](/docs/cse)**. Search logs, monitor application health, and detect and investigate threats across security and operational data.
+* **[DojoAI](/docs/dojo-ai)**. Put agents to work to investigate threats and incidents, analyze logs, and optimize your platform, or build your own agents in DojoAI Studio.
 
 Let's get started!
 
