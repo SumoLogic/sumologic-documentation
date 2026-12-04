@@ -1,0 +1,48 @@
+name: Stale Pull Requests
+
+# Labels PRs with no activity as stale, then closes them if the author stays silent.
+# Issues are ignored. Closing a PR triggers delete-branch-on-close.yml, which removes
+# the head branch, so this workflow does not delete branches itself.
+
+on:
+  schedule:
+    - cron: '0 14 * * 1-5' # Weekdays at 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v11
+        with:
+          # Dry run: logs what would change without labeling, commenting, or closing.
+          # Review the first run's log, then set this to false.
+          debug-only: true
+
+          # PRs only.
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+
+          # Days with no commits, comments, or reviews.
+          days-before-pr-stale: 30
+          days-before-pr-close: 14
+
+          stale-pr-label: stale
+          # Add this label to a PR that should never be marked stale.
+          exempt-pr-labels: keep-open
+          exempt-all-pr-milestones: true
+
+          # Oldest first, so the backlog is cleared before newer PRs.
+          ascending: true
+          operations-per-run: 200
+
+          stale-pr-message: >
+            This PR has had no activity for 30 days. Push a commit or leave a comment
+            to keep it open. Without activity in the next 14 days, it will be closed.
+          close-pr-message: >
+            Closing this PR after 14 days with no activity. To continue, restore the
+            branch and reopen the PR from this page.
