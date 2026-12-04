@@ -43,7 +43,7 @@ OpenTelemetry and OpenLLMetry can name a provider differently, for example `gemi
 
 ### Conversation Analytics is empty
 
-`gen_ai.conversation.id` isn't set. See Track conversations for [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry/#track-conversations) and [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry/#track-conversations).
+`gen_ai.conversation.id` isn't set. See Track conversations for [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry/#track-conversations-in-python-optional) and [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry/#track-conversations).
 
 ### Prompts and responses are blank
 
