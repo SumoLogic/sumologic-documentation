@@ -1,0 +1,23 @@
+---
+title: Integrations via MCP
+sidebar_label: Integrations via MCP
+sidebar_position: 2
+description: Learn about the Sumo Logic integrations delivered through MCP servers, and how to connect your own MCP server for DojoAI agents.
+---
+
+import DocCardList from '@theme/DocCardList';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
+MCP integrations connect Sumo Logic to other tools through MCP servers. The tools a server offers become available automatically, and you can use them with DojoAI agents.
+
+You can add a server from the catalog, where Sumo Logic has pre-filled the URL and sign-in methods. To connect your own MCP server, add a custom MCP Server integration from the Integrations tab in App Catalog. To learn more, see [Set up an integration via MCP](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
+
+The catalog includes these MCP servers:
+
+- [Atlassian](/docs/integrations/outbound/integrations-via-mcp-server/atlassian/)
+- [AWS](/docs/integrations/outbound/integrations-via-mcp-server/aws/)
+- [AWS DevOps Agent](/docs/integrations/outbound/integrations-via-mcp-server/aws-devops-agent/)
+- [GitHub](/docs/integrations/outbound/integrations-via-mcp-server/github/)
+- [Slack](/docs/integrations/outbound/integrations-via-mcp-server/slack/)
+
+<DocCardList items={useCurrentSidebarCategory().items} />
