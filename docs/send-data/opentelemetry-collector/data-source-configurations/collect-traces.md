@@ -5,12 +5,7 @@ sidebar_label: Collect Traces
 description: Learn how to collecting traces using the Sumo Logic OpenTelemetry Collector.
 ---
 
-Default installation of the Sumo Logic Distribution for OpenTelemetry Collector goes with default endpoints for tracing collection in OTLP format:
-
-* `localhost:4317` for GRPC
-* `localhost:4318` for HTTP
-
-The way to change these depends on how the collector is managed:
+The way to collect traces depends on how the collector is managed:
 
 * [Locally managed collectors](#locally-managed-collectors) read their configuration from local files, including `conf.d`.
 * [Remotely managed collectors](#remotely-managed-collectors) receive their whole configuration from Sumo Logic, so the `conf.d` directory is not read.
@@ -18,6 +13,11 @@ The way to change these depends on how the collector is managed:
 ## Locally managed collectors
 
 The steps in this section apply to locally managed collectors.
+
+Default installation of the Sumo Logic Distribution for OpenTelemetry Collector as a locally managed collector goes with default endpoints for tracing collection in OTLP format:
+
+* `localhost:4317` for GRPC
+* `localhost:4318` for HTTP
 
 ### Run collection on different ports
 
