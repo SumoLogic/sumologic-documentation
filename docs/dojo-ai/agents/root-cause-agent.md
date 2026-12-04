@@ -46,7 +46,7 @@ Get to know the Root Cause Agent through our video, "Root Cause Agent".
 
 ## Run a root cause analysis
 
-Investigations start in one of two ways. You can start one on demand from an alert's sidebar or details page, or you can use Triggers in Dojo Studio to start them automatically. The agent runs one investigation per alert.
+Investigations start in one of two ways. You can start one on demand from an alert's sidebar or details page, or you can use triggers in [Dojo Studio](#configure-the-agent-in-dojo-studio) to start them automatically. The agent runs one investigation per alert.
 
 Follow these steps to start an investigation on demand.
 
@@ -117,6 +117,14 @@ This section lists the main points uncovered by the investigation, each with a s
 After the Root Cause Agent investigates an alert, it generates contextually appropriate **Recommended Actions** that you can review without leaving the alert page. Each action has a title and an explanation, such as adding a time range to a query or reviewing a monitor definition. The agent generates recommendations for every investigated alert, and they update as the agent uncovers more context when you continue the investigation in Mobot. The agent does not take remediation actions on its own. Executing a recommended action by clicking **Execute**, which requires your explicit approval, is in [Private Preview](/docs/dojo-ai/agents/soc-recommendation-and-response/).
 
 <img src={useBaseUrl('img/alerts/monitors/root-cause-agent-rec-actions.png')} alt="Recommended Actions list with suggested next steps" style={{border: '1px solid gray'}} width="800" />
+
+## Configure the agent in Dojo Studio
+
+[Dojo Studio](/docs/dojo-ai/dojo-studio/) is where you customize how the Root Cause Agent works in your organization. To open its settings, click **DojoAI** > **Studio** > **Root Cause Agent**. You can configure the following.
+
+* **Tasks**. Add a task to give the agent extra instructions when it investigates an alert, or set a trigger that controls which alerts start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/dojo-studio/#add-a-task).
+* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/dojo-studio/#skills).
+* **Instructions and knowledge**. Tell the agent how your team works and give it reference material, such as runbooks. Learn more about [instructions](/docs/dojo-ai/dojo-studio/#instructions) and [knowledge](/docs/dojo-ai/dojo-studio/#knowledge).
 
 ## Permissions and data access
 

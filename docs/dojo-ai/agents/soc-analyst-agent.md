@@ -210,7 +210,12 @@ If you investigate an insight by conversing with the SOC Analyst Agent or the Ro
 
 ## Configure SOC Analyst Agent settings
 
-You manage SOC Analyst Agent settings, including tasks, triggers, volume, and overage, in Dojo Studio. Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**.
+You manage SOC Analyst Agent settings in [Dojo Studio](/docs/dojo-ai/dojo-studio/). Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**. You can configure the following.
+
+* **Tasks**. Add a task to give the agent extra instructions when it triages an insight, or set a trigger that controls which insights start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/dojo-studio/#add-a-task).
+* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/dojo-studio/#skills).
+* **Instructions and knowledge**. Tell the agent how your team works and give it reference material. Learn more about [instructions](/docs/dojo-ai/dojo-studio/#instructions) and [knowledge](/docs/dojo-ai/dojo-studio/#knowledge).
+* **Volume and overage**. Control how many insights the agent investigates.
 
 For details, see [SOC Analyst settings in Dojo Studio](/docs/dojo-ai/dojo-studio/#soc-analyst-settings-in-dojo-studio).
 
