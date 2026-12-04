@@ -14,7 +14,7 @@ This documentation walks you through migrating an existing [AWS Observability Cl
 - The migration script generates a params or state file. Do not delete or lose this file until the migration is complete.
 - Ensure that the account aliases used in your v2.x deployment are carried over during migration. The same aliases will be reused in v3.0.0.
 
-- During the migration of the AWSO solution, the allowlist for login and APIs must remain disabled. Please refer to the [documentation](/docs/observability/aws/deploy-use-aws-observability/v3.0.0/before-you-deploy#prerequisites) for the required prerequisites and [instructions on disabling the allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses/#disable-allowlist-settings).
+- During the migration of the AWSO solution, the allowlist for login and APIs must remain disabled. Refer to the [documentation](/docs/observability/aws/deploy-use-aws-observability/v3.0.0/before-you-deploy#prerequisites) for the required prerequisites and [instructions on disabling the allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses/#disable-allowlist-settings).
 :::
 
 :::warning
@@ -164,7 +164,7 @@ chmod +x MigrateAWSOStackToV300.sh
   -n <v300_stack_name>
 ```
 
-If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history).
+If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history). Passing `-k` on the command line stores the key in your shell history, so use the prompt when possible.
 
 :::note
 `--install-apps` defaults to `Yes`. Pass `--install-apps No` only if you want to skip app installation, FER cleanup (phase 7), and Metric Rules cleanup (phase 8).
@@ -217,7 +217,7 @@ The script pauses twice and asks for your approval before making any changes.
 
 Before touching any infrastructure, the script displays a summary of what it found and what it will do:
 
-```
+```text
   Stack to migrate:
     Name:    my-awso-production
     Region:  us-east-1
@@ -270,7 +270,7 @@ Type `yes` to proceed. Anything else aborts safely with no changes made.
 
 Just before deploying v3.0.0, the script displays every parameter that will be used. Access credentials are masked:
 
-```
+```text
   v3.0.0 parameters to be deployed:
     Section1aSumoLogicDeployment = us2
     Section1bSumoLogicAccessID = suXXXXXXXXXXXX
@@ -520,7 +520,7 @@ chmod +x MigrateAWSOStackSetToV300.sh
   -r <home_region>
 ```
 
-If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history).
+If you omit `-k`, the script prompts you interactively for your access key (input is hidden and not saved to shell history). Passing `-k` on the command line stores the key in your shell history, so use the prompt when possible.
 
 If your StackSet is not named `SUMO-LOGIC-AWS-OBSERVABILITY`, add `-s YOUR_STACKSET_NAME`. **It is recommended to always pass `-s` explicitly to avoid any ambiguity**:
 
@@ -590,11 +590,11 @@ If your StackSet is not named `SUMO-LOGIC-AWS-OBSERVABILITY`, add `-s YOUR_STACK
 
 At the start of Phase 2, after all instances are enumerated, the script asks:
 
-```
+```text
   Migrate all instances or select specific ones? (all/select) [all]:
 ```
 
-- **`all`** (or press Enter): all eligible instances are migrated. Only stack instances whose status is `SUCCEEDED` are eligible. Instances in any other status are skipped, as described for `select` below.
+- **`all`** (or press Enter): all eligible instances are migrated. Only stack instances whose status is `SUCCEEDED` are eligible. Instances in any other status are skipped.
 - **`select`**: the script presents a numbered table, one row per account/region, and you type `y` or `n` for each row. Only stack instances whose status is `SUCCEEDED` are offered. Instances in any other status (for example `FAILED`, `CANCELLED`, `PENDING`) are shown as **Unsupported** and are skipped, whatever their version. Instances already on v3.x are shown as **Migrated**, and instances on an unsupported or undetected version are also shown as **Unsupported**.
 
 :::note
@@ -652,7 +652,7 @@ Before touching any infrastructure, the script displays a full summary and requi
 
 **`all` mode without `-n` — update in-place:**
 
-```
+```text
 ════ MIGRATION SUMMARY ════
 
   Mode           : all (update existing StackSet in-place)
@@ -681,7 +681,7 @@ Type 'yes' to proceed:
 
 **`select` mode or `-n` provided — create new StackSet:**
 
-```
+```text
 ════ MIGRATION SUMMARY ════
 
   Mode           : select (create new StackSet)
@@ -704,7 +704,7 @@ Type 'yes' to proceed:
 
 Every run writes a state file that captures all phases completed, instance list, account aliases, per-region bucket names, and mapped parameters:
 
-```
+```text
 ./awso_stackset_migration_<YYYYMMDD_HHMMSS>.json
 ```
 
@@ -759,7 +759,7 @@ After the role ARNs are patched, the script reads the sources back and checks ea
 
 Checks only **warn**; they never stop the migration. Every line is tagged `[VERIFY]`:
 
-```
+```text
 >>> [VERIFY] [2026-11-25 12:16:02] 285573938264/us-east-1: checking stack, Sumo sources and S3/CloudTrail wiring
 [INFO]  [VERIFY]   285573938264/us-east-1: Role ARN — 3/3 source(s) use arn:aws:iam::285573938264:role/... ✓
 [WARN]  [VERIFY] 285573938264/us-east-2: Role ARN stale — cloudtrail-logs-us-east-2 (arn:...:role/old) (expected arn:...)
@@ -769,7 +769,7 @@ The final report shows how many instances passed the role ARN check, lists any s
 
 ### Reading the log output
 
-Console output is colour-coded, and the log file has the same text without colour codes. Every line has a timestamp.
+Console output is color-coded, and the log file has the same text without color codes. Every line has a timestamp.
 
 | Line | Meaning |
 |:--|:--|
