@@ -2,7 +2,7 @@ import React from 'react';
 import Translate, { translate } from '@docusaurus/Translate';
 
 
-// Tab 1: Security
+// Tab 2: Security
 export const features1 = [
   {
     title: translate({
@@ -63,7 +63,7 @@ export const features1 = [
 ];
 
 
-// Tab 2: Log Search
+// Tab 3: Log Search
 export const features2 = [
   {
     title: translate({
@@ -110,51 +110,51 @@ export const features2 = [
 ];
 
 
-// Tab 3: DojoAI
+// Tab 1: DojoAI
 export const features3 = [
   {
     title: translate({
-      id: 'landing.feature.mobot.title',
-      message: 'Mobot (DojoAI)',
-      description: 'Title for DojoAI / Mobot',
-    }),
-    imageUrl: 'img/icons/operations/human-to-machine.png',
-    description: (<Translate
-      id='landing.feature.mobot.desc'
-      description='Mobot description'>
-      Our AI-powered log assistant allows you to ask questions in plain English and get accurate log queries without writing code.
-    </Translate>),
-    link: 'docs/search/mobot',
-  },
-  {
-    title: translate({
       id: 'landing.feature.dojo-ai.title',
-      message: 'DojoAI Platform',
-      description: 'Title for DojoAI platform overview',
+      message: 'DojoAI',
+      description: 'Title for DojoAI overview',
     }),
-    imageUrl: 'img/icons/operations/human-to-machine.png',
+    imageUrl: 'img/icons/operations/dojo-ai.png',
     description: (
       <Translate
         id='landing.feature.dojo-ai.desc'
-        description='DojoAI platform teaser description'>
-        Explore our evolving AI capabilities built to accelerate investigation, automate workflows, and surface insights across your observability and security data.
+        description='DojoAI overview description'>
+        Sumo Logic's multi-agent AI platform: autonomous AI teammates for security and cloud operations.
       </Translate>
     ),
-    link: 'https://www.sumologic.com/solutions/dojo-ai',
+    link: 'docs/dojo-ai',
   },
   {
     title: translate({
-      id: 'landing.feature.soc-analyst-agent.title',
-      message: 'SOC Analyst Agent',
-      description: 'Title for SOC Analyst Agent',
+      id: 'landing.feature.agents.title',
+      message: 'DojoAI Agents',
+      description: 'Title for DojoAI agents',
     }),
-    imageUrl: 'img/icons/operations/soc-analyst-agent.png',
+    imageUrl: 'img/icons/operations/generic-agent.png',
     description: (<Translate
-      id='landing.feature.soc-analyst-agent.desc'
-      description='SOC Analyst Agent description'>
-      Automatically investigate Cloud SIEM insights and get an AI verdict with supporting evidence.
+      id='landing.feature.agents.desc'
+      description='DojoAI agents description'>
+      Investigate security and observability alerts, guide log analysis, and find ways to optimize your platform.
     </Translate>),
-    link: 'docs/cse/get-started-with-cloud-siem/soc-analyst-agent',
+    link: 'docs/dojo-ai/agents',
+  },
+  {
+    title: translate({
+      id: 'landing.feature.mobot.title',
+      message: 'Mobot',
+      description: 'Title for Mobot',
+    }),
+    imageUrl: 'img/icons/operations/mobot.png',
+    description: (<Translate
+      id='landing.feature.mobot.desc'
+      description='Mobot description'>
+      The conversational assistant for DojoAI. Ask questions and take action in plain language.
+    </Translate>),
+    link: 'docs/dojo-ai/mobot',
   },
   {
     title: translate({
@@ -168,7 +168,7 @@ export const features3 = [
       description='MCP Server description'>
       Connect external AI tools to Sumo Logic to query logs, investigate insights, and manage alerts and dashboards.
     </Translate>),
-    link: 'docs/api/mcp-server',
+    link: 'docs/dojo-ai/mcp-server',
   },
 ];
 
@@ -266,10 +266,11 @@ export const features5 = [
 ];
 
 
+// Order must match the tab labels in src/pages/index.tsx.
 export const features = [
+  features3, // DojoAI
   features1, // Security
   features2, // Log Search
-  features3, // DojoAI
   features4, // Observability
   features5, // Alerts, Dashboards, and Apps
 ];
