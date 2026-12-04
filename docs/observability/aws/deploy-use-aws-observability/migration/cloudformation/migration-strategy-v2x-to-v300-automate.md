@@ -639,7 +639,7 @@ The order of a `select` mode run is: Phases 1 to 5, FER cleanup, Metric Rule cle
 **Resume.** Progress is saved per instance (`deleted`, `created`, `done`). After an interruption the script continues at the exact instance and step. It waits for any StackSet operation still running from the earlier run, skips a delete if the instance is already gone, and skips a create if the v3.0.0 instance is already `CURRENT`. A v3.0.0 instance that exists in any other status stops the run so you can fix it manually.
 
 :::note
-When `--install-apps Yes` is used, the Field Extraction Rules are disabled before the first instance is migrated and recreated by v3.0.0. Instances that have not been migrated yet have no field extraction until the first v3.0.0 instance is created, roughly 20–25 minutes.
+When `--install-apps Yes` is used, the Field Extraction Rules are disabled before the first instance is migrated and recreated by v3.0.0. Instances that have not been migrated yet have no field extraction until the first v3.0.0 instance is created, roughly 20 to 25 minutes.
 :::
 
 :::note
