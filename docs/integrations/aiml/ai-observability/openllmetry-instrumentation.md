@@ -215,7 +215,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
     ```
     OpenLLMetry emits an `execute_task` span for each LangGraph node. A plain LangChain chain appears as a `RunnableSequence.workflow` span with `execute_task` and `ChatOpenAI.chat` child spans.
 
-    LangGraph's `thread_id` doesn't set the conversation ID with OpenLLMetry. Call `set_conversation_id()` instead. For more information, see [Track conversations](#track-conversations-optional).
+    LangGraph's `thread_id` doesn't set the conversation ID with OpenLLMetry. Call `set_conversation_id()` instead. For more information, see [Track conversations](#track-conversations-in-python-optional).
     
     **Additional resources**:
     - [OpenLLMetry LangChain](https://github.com/traceloop/openllmetry/tree/main/packages/opentelemetry-instrumentation-langchain)
