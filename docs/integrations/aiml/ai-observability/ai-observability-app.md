@@ -233,7 +233,7 @@ The service name comes from the `service.name` resource attribute (or the `OTEL_
 
 ## Illustrative collection architecture
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Collection-Architecture.png')} alt="AI Observability collection architecture" style={{border: '1px solid gray'}} width="600" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Collection-Architecture.png' alt="AI Observability collection architecture" style={{border: '1px solid gray'}} width="600" />
 
 ## Installing the AI Observability app
 
@@ -268,37 +268,37 @@ Each dashboard also includes `_sourceCategory` comparison panels, so you can com
 
 The **AI Observability - Overview** dashboard provides a single-pane view of AI workload health across all LLM providers. Use the source category scorecard to compare every `_sourceCategory` side by side by requests, unique traces and conversations, errors and error rate, average and P95 latency, tokens, models, and services, along with requests, traces, and average latency by `_sourceCategory`. Use this dashboard to monitor total LLM requests, total traces, errors, success rate, average and P95 latency, total tokens, estimated cost, and average evaluation score. Identify active models and services, requests and cost by provider, operation type distribution, finish reasons, and the model, source category, and service scorecards to understand usage patterns. Analyze requests and errors over time with outlier detection, the streaming versus non-streaming split, spans per trace, and recent LLM requests for troubleshooting.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Overview.png')} alt="AI Observability - Overview dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Overview.png' alt="AI Observability - Overview dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Agent and Workflow Intelligence
 
 The **AI Observability - Agent and Workflow Intelligence** dashboard provides visibility into tool and function calling and agent workflows. Use this dashboard to monitor total tool calls, tool call rate, tool success rate, and unique tools used. Identify tool calls by name and over time, and tool latency and failure rate by tool name, to troubleshoot unreliable tool integrations. Track finish reason trends over time. Review the tool definitions inventory, the system instructions inventory, and recent tool executions for workflow auditing and optimization.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Agent-and-Workflow-Intelligence.png')} alt="AI Observability - Agent and Workflow Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Agent-and-Workflow-Intelligence.png' alt="AI Observability - Agent and Workflow Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Cost Analytics
 
 The **AI Observability - Cost Analytics** dashboard provides estimated LLM spend by model, provider, and time using a per-model list-price mapping for 18 or more models. Use this dashboard to monitor total estimated cost, average cost per request, and daily and monthly cost projections. Identify top cost consumers, cost over time by model, cost by provider, and the input versus output cost split. Detect cost outliers, and analyze estimated cache savings, reasoning cost, and reasoning cost as a percentage of total spend for budgeting and cost optimization.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Cost-Analytics.png')} alt="AI Observability - Cost Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Cost-Analytics.png' alt="AI Observability - Cost Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Developer and Service Observability
 
 The **AI Observability - Developer and Service Observability** dashboard provides visibility into instrumentation health and service topology across LLM applications. Use this dashboard to monitor active services and environments, and SDK language and version distribution, to ensure consistent instrumentation. Identify service activity across your LLM applications. Analyze requests and error rate by environment and the service by environment matrix for coverage validation and telemetry quality assessment.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Developer-and-Service-Observability.png')} alt="AI Observability - Developer and Service Observability dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Developer-and-Service-Observability.png' alt="AI Observability - Developer and Service Observability dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Errors and Reliability
 
 The **AI Observability - Errors and Reliability** dashboard provides visibility into LLM error patterns and reliability across models and providers. Use this dashboard to monitor total errors and error rate. Identify authentication (401) and rate-limit or quota (429) errors, and analyze errors over time and by model, provider, type, and endpoint to troubleshoot failures. Track error outliers, top error messages, and recent error details for incident response.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Errors-and-Reliability.png')} alt="AI Observability - Errors and Reliability dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Errors-and-Reliability.png' alt="AI Observability - Errors and Reliability dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Model and Provider Intelligence
 
 The **AI Observability - Model and Provider Intelligence** dashboard provides a governance view of model adoption and provider distribution across LLM workloads. Use this dashboard to monitor model adoption trends and provider distribution. Compare latency and token efficiency across models, and streaming versus non-streaming latency. Analyze temperature distribution, max tokens utilization, gateway and API base distribution, requests by environment, and error rate by environment for governance and optimization.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Model-and-Provider-Intelligence.png')} alt="AI Observability - Model and Provider Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Model-and-Provider-Intelligence.png' alt="AI Observability - Model and Provider Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Performance and Latency
 
@@ -310,25 +310,25 @@ The time to first token (TTFT) panels show how long users wait before a streamin
 Time to first token comes from `gen_ai.response.time_to_first_chunk`, which OpenTelemetry GenAI instrumentations set on streaming calls only. OpenLLMetry does not emit it, so these panels stay empty for OpenLLMetry data. Check the **TTFT Coverage (%)** panel before you read an empty panel as good news.
 :::
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Performance-and-Latency.png')} alt="AI Observability - Performance and Latency dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Performance-and-Latency.png' alt="AI Observability - Performance and Latency dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Prompt and Response Analytics
 
 The **AI Observability - Prompt and Response Analytics** dashboard provides visibility into prompt and response content for debugging, auditing, and quality review. Use this dashboard to monitor requests with prompts captured, requests with system instructions, average input and output message lengths, and message length trends over time. Browse prompts and responses in the viewer and review the system prompt catalog to understand application behavior. Identify duplicate response IDs and their details to detect retries.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Prompt-and-Response-Analytics.png')} alt="AI Observability - Prompt and Response Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Prompt-and-Response-Analytics.png' alt="AI Observability - Prompt and Response Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Token Usage
 
 The **AI Observability - Token Usage** dashboard provides deep token consumption analysis by model, provider, and time. Use this dashboard to monitor total input, output, and combined tokens, average tokens per request, and input and output token usage over time. Identify top token consumers, tokens by model, provider, and `_sourceCategory`, and average token usage outliers for capacity planning. Track cache read tokens, cache hit rate, reasoning tokens, reasoning share of output, and cache and reasoning tokens by model for cost and efficiency optimization.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Token-Usage.png')} alt="AI Observability - Token Usage dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Token-Usage.png' alt="AI Observability - Token Usage dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Conversation Analytics
 
 The **AI Observability - Conversation Analytics** dashboard provides session-level visibility into multi-turn conversations using `gen_ai.conversation.id`. Use this dashboard to monitor total conversations, conversation ID instrumentation coverage, and average turns, tokens, cost, and duration per conversation. Identify conversations over time and by `_sourceCategory`, the turns per conversation distribution, and the top conversations by cost and tokens. Analyze failed conversations with their error messages and conversations that switch between models, and drill down from a conversation to the Prompt and Response Analytics dashboard to review its messages.
 
-<img src={useBaseUrl('img/observability/ai-observability/AI-Observability-Conversation-Analytics.png')} alt="AI Observability - Conversation Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Conversation-Analytics.png' alt="AI Observability - Conversation Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
 :::note
 Only spans that carry `gen_ai.conversation.id` appear in this dashboard. Use the **Conversation ID Coverage (%)** panel to check what share of your LLM requests are instrumented with a conversation ID. A turn counts each LLM call, so agent and tool-calling flows can show more turns than user messages.
