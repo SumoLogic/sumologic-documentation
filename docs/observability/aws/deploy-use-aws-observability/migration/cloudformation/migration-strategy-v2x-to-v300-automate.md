@@ -630,7 +630,7 @@ In `select` mode, v3.0.0 is always created in a **separate** StackSet, so the ol
 | R4 | [Verify](#post-migration-verification) role ARNs, source health, S3 wiring, and CloudTrail. |
 | R5 | Save progress and the time taken for the instance. |
 
-Collection for an instance is interrupted from R1 until the end of R3, about **20–25 minutes**, regardless of how many instances you selected. Verification (R4) runs after collection has resumed and is not part of that time. Instances that have not been reached yet keep running on v2.x.
+Collection for an instance is interrupted from R1 until the end of R3, about **20 to 25 minutes**, regardless of how many instances you selected. Verification (R4) runs after collection has resumed and is not part of that time. Instances that have not been reached yet keep running on v2.x.
 
 The order of a `select` mode run is: Phases 1 to 5, FER cleanup, Metric Rule cleanup, create the new StackSet, rolling migration, then the report.
 
