@@ -25,7 +25,7 @@ As part of unifying integration management within the App Catalog, we have also 
 * **MCP integrations**. Use MCP integrations with DojoAI agents. Existing API integrations continue to power playbooks and can also be used by DojoAI agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/).
 * **Enhanced search and filtering**. Find integrations faster with multi-select filtering by integration type, connection status, and certification level.
 * **In-catalog resource configuration and testing**. Configure, edit, and test API integration resources in the App Catalog without leaving the page. [Learn more](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/).
-* **Connection access management**. Control which roles and users can run tools through a specific integration connection when using Dojo agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
+* **Connection access management**. Control which roles and users can run tools through a specific MCP connection when using DojoAI agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
 
 ### Integrations
 
