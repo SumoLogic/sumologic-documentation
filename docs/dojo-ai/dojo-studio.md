@@ -64,6 +64,10 @@ Custom agents are agents you build for your own team's work, alongside the Sumo 
 
 Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
 
+#### Use a custom agent
+
+To talk to a custom agent, open Mobot anywhere in the Sumo Logic UI, then select the agent from the agent selector dropdown menu at the top of the conversation. The selector lists the agents you have access to, including custom agents. It works the same way wherever you open Mobot. Learn more in [Mobot](/docs/dojo-ai/mobot).
+
 #### When to create a custom agent
 
 Create a custom agent when a team, business unit, or customer environment needs an agent dedicated to its own domain and access boundaries.
@@ -258,6 +262,15 @@ The **Skills** page lists the skills available to the agent, along with each ski
 * **Sumo Logic Core**. Managed by Sumo Logic and available to all agents. It covers capabilities every agent draws on for security and observability work. Sumo Logic maintains and expands it over time. You cannot edit it.
 * **Custom skills**. Skills you write yourself. Click **Add Skill**, then enter a name, a short description, and what the skill does.
 
+#### Who can manage skills
+
+Adding, changing, or deleting a skill requires the Administrator role or Manage access to the agent. This is the same access you need to edit the agent's other settings. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
+
+#### Skill limits
+
+* **Length**. A skill can be up to 12,000 characters.
+* **Scoped to the agent**. A skill belongs to the agent you add it to, and only that agent can use it. To use the same skill in more than one agent, add it to each agent. The Sumo Logic Core skill is the exception, because it is available to all agents.
+
 #### Example skills
 
 For sample skills for security and observability, see [Example skills](#example-skills).
@@ -445,6 +458,18 @@ Go to **Dojo AI** > **Studio** > **Create Agent**. See [Create a custom agent](#
 ### Who can create custom agents?
 
 By default, everyone in your org can. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
+
+### How do I talk to a custom agent?
+
+Open Mobot anywhere in the Sumo Logic UI and select the custom agent from the agent selector dropdown menu. You see agents you own or that have been [shared](#sharing) with you.
+
+### Who can add, edit, or delete a skill?
+
+Users with the Administrator role or Manage access to the agent. See [Who can manage skills](#who-can-manage-skills).
+
+### What are the limits for skills?
+
+A skill can be up to 12,000 characters, and skills belong to a single agent. See [Skill limits](#skill-limits).
 
 ### What is the difference between instructions and knowledge?
 
