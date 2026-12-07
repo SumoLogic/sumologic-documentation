@@ -22,7 +22,7 @@ The following updates were made in November 2026.
 As part of unifying integration management within the App Catalog, we have also introduced the following updates:
 
 * **Unified installation**. Discover and install integrations and playbooks from the App Catalog instead of App Central. [Learn more](/docs/integrations/).
-* **Model Context Protocol (MCP) integrations**. Use MCP integrations with Dojo agents. Existing API integrations continue to power playbooks and can also be used by Dojo agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/).
+* **MCP integrations**. Use MCP integrations with DojoAI agents. Existing API integrations continue to power playbooks and can also be used by DojoAI agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/).
 * **Enhanced search and filtering**. Find integrations faster with multi-select filtering by integration type, connection status, and certification level.
 * **In-catalog resource configuration and testing**. Configure, edit, and test API integration resources in the App Catalog without leaving the page. [Learn more](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/).
 * **Connection access management**. Control which roles and users can run tools through a specific integration connection when using Dojo agents. [Learn more](/docs/integrations/outbound/integrations-via-mcp-server/setup-integration-via-mcp/).
