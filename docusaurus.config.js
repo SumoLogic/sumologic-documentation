@@ -319,7 +319,7 @@ module.exports = {
     ],
     announcementBar: {
       id: 'dojoai-banner-v1',
-      content: `<strong>Meet DojoAI:</strong> agent teammates for security and observability. <a href="${process.env.BASE_URL || "/"}docs/dojo-ai"><strong>Learn more →</strong></a>`,
+      content: `<strong>Meet DojoAI:</strong> agent teammates for security and observability. Investigate alerts, find root causes, and ask questions in plain language. <a href="${process.env.BASE_URL || "/"}docs/dojo-ai"><strong>Learn more →</strong></a>`,
       backgroundColor: '#020146',
       textColor: '#fff',
     },
