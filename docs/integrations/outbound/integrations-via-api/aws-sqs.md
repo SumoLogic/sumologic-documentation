@@ -6,14 +6,14 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/aws.png')} alt="aws" width="50"/>
 
-***Version: 1.3  
-Updated: August 19, 2025***
+***Version: 1.4.0  
+Updated: December 9, 2026***
 
-Using the integration with SQS, you can gather current queues, add a new queue, delete and purge existing queues during an active investigation.
+Using the integration with [SQS](https://docs.aws.amazon.com/sqs/), you can gather current queues, add a new queue, delete and purge existing queues during an active investigation.
 
 ## Actions
 
-* **List Queues** (*Enrichment*) - List of all queues (Max 1,000 queues).
+* **List Queues** (*Enrichment*) - List of all queues (Max 1,000 queues). Supports pagination with the optional **Max Results** and **Next Token** fields.
 * **Get Queue URL** (*Enrichment*) - Returns the URL of an existing Amazon SQS queue.
 * **Create Queue** (*Containment*) - Creates a new standard or FIFO queue.
 * **Delete Queue** (*Containment*) - Deletes the queue specified by the *QueueUrl*, regardless of the queue's contents.
@@ -36,7 +36,6 @@ import IntegrationCertificate from '../../../reuse/automation-service/integratio
 import IntegrationEngine from '../../../reuse/automation-service/integration-engine.md';
 import IntegrationLabel from '../../../reuse/automation-service/integration-label.md';
 import IntegrationProxy from '../../../reuse/automation-service/integration-proxy.md';
-import IntegrationTimeout from '../../../reuse/automation-service/integration-timeout.md';
 import IAMConfiguration from '../../../reuse/automation-service/aws/iam-configuration.md';
 
 <IntegrationsAuth/>
@@ -59,6 +58,10 @@ For information about AWS SQS, see [SQS documentation](https://docs.aws.amazon.c
 
 <IAMConfiguration/>
 
+## Pagination
+
+The **List Queues** action returns up to the number of queues set in **Max Results** (1 to 1,000). If more queues exist, the response includes a `NextToken` output field. To get the next page, enter that value in **Next Token** on the next **List Queues** call.
+
 ## Limitations
 
 Local [Automation Bridge](/docs/platform-services/automation-service/automation-service-bridge/) is not supported in this version.
@@ -75,9 +78,10 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 ## Change Log
 
-| Version | Date | Description |
-|:--|:--|:--|
-| v1.3 | August 19, 2025 | Added support for IAM role authentication. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
+| Version | Date              | Description |
+|:--|:------------------|:--|
+| v1.4.0 | December 9, 2026  | <ul><li>Added the optional **Max Results** and **Next Token** fields and a `NextToken` output to the **List Queues** action.</li><li>Added 11 AWS regions.</li></ul> |
+| v1.3 | August 19, 2025   | Added support for IAM role authentication. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
 | v1.2 | June 15, 2023 | Updated the integration with Environmental Variables. |
 | | March 10, 2022 | Updated the logo in AWS SQS integration. |
 | | January 16, 2020 | Initial release of the AWS SQS integration. |
