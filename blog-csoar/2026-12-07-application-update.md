@@ -35,4 +35,4 @@ For details on Automation Service Integrations updates, see [Automation Service 
 
 #### Playbooks
 
-Fixed an issue where Playbooks agent tool execution did not fully enforce access key scopes and role permissions. Agent tool execution now enforces both across all playbook interactions.
+Fixed an issue where agent tool execution in Playbooks did not fully enforce access key scopes and role permissions.
