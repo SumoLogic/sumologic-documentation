@@ -2,7 +2,7 @@
 slug: /dojo-ai/mcp-server
 title: Sumo Logic MCP Server
 sidebar_label: Sumo Logic MCP Server ✨
-description: Connect your AI tools to Sumo Logic via MCP to query logs, manage insights, and investigate security incidents using plugins for Claude Code, GitHub Copilot, and more.
+description: Connect your AI tools to Sumo Logic through MCP to query logs, manage insights, and investigate security incidents using plugins for Claude Code, GitHub Copilot, and more.
 keywords:
   - mcp server
   - claude code
