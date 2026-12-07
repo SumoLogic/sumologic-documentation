@@ -1,8 +1,8 @@
 ---
 id: limitations
 title: Limits and Quotas
-sidebar_label: Limits and Quotas
 description: Reference the maximum limits and quotas across Sumo Logic, including log search, monitors, collectors, dashboards, metrics, Cloud SIEM, and Cloud SOAR.
+unlisted: true
 ---
 
 import LookupTableLimits from '../reuse/lookup-table-limits.md';

@@ -170,7 +170,7 @@ The following visual indicators apply:
 
 To switch between views and time interval displays, do the following:
 
-1. Sign in to Sumo Logic. 
+1. Sign in to Sumo Logic.
 1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Account** select **Account Overview**. You can also click the **Go To...** menu at the top of the screen and select **Account Overview**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Account Overview**. <br/>The Account page appears with the Account Overview tab shown by default. The top panel shows account details and the bottom panel displays usage analytics. <br/><img src={useBaseUrl('img/manage/subscriptions/pqs.png')} alt="Cloud Flex account page" style={{border: '1px solid gray'}} width="800" />
 1. To change the type of analytics you are viewing, in the **Usage (Daily Capacity)** panel click the arrow next to the view name and select the analytics type from the dropdown list. The display data changes accordingly. Repeat as needed to monitor all the areas of your account usage.
 1. To view data from a different billing period, click the arrow next to the **Billing period** and choose another period from the dropdown list.<br/><img src={useBaseUrl('img/manage/subscriptions/uage-billing-period.png')} alt="Cloud Flex usage billing period menu" style={{border: '1px solid gray'}} width="800" />
@@ -190,7 +190,3 @@ To drill into usage data, do the following:
 1. To return to the original data display, click the Reset icon.<br/><img src={useBaseUrl('img/manage/subscriptions/reset-icon.png')} alt="Cloud Flex drilldown reset" style={{border: '1px solid gray'}} width="800" />
 
     The display changes accordingly.
-
-## See also
-
-* [Limits and Quotas](/docs/get-started/limitations) — a full reference of maximum values and quotas across Sumo Logic features and services.

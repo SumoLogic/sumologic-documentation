@@ -34,7 +34,6 @@ module.exports = {
         'get-started/library',
         'get-started/system-requirements',
         'get-started/keyboard-shortcuts',
-        'get-started/limitations',
         'preview/index',
         'get-started/help',
         'get-started/faq',
