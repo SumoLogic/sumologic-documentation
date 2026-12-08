@@ -13,7 +13,7 @@ Using the integration with [SQS](https://docs.aws.amazon.com/sqs/), you can gath
 
 ## Actions
 
-* **List Queues** (*Enrichment*) - List of all queues (Max 1,000 queues). Supports pagination with the optional **Max Results** and **Next Token** fields.
+* **List Queues** (*Enrichment*) - Lists queues, up to 1,000 per call. Supports pagination with the optional **Max Results** and **Next Token** fields.
 * **Get Queue URL** (*Enrichment*) - Returns the URL of an existing Amazon SQS queue.
 * **Create Queue** (*Containment*) - Creates a new standard or FIFO queue.
 * **Delete Queue** (*Containment*) - Deletes the queue specified by the *QueueUrl*, regardless of the queue's contents.
@@ -60,7 +60,7 @@ For information about AWS SQS, see [SQS documentation](https://docs.aws.amazon.c
 
 ## Pagination
 
-The **List Queues** action returns up to the number of queues set in **Max Results** (1 to 1,000). If more queues exist, the response includes a `NextToken` output field. To get the next page, enter that value in **Next Token** on the next **List Queues** call.
+The **List Queues** action returns up to 1,000 queues per call. To page through results, enter a value from 1 to 1,000 in **Max Results**. If more queues exist, the response includes a `NextToken` output field. To get the next page, enter that value in **Next Token** on the next **List Queues** call.
 
 ## Limitations
 
