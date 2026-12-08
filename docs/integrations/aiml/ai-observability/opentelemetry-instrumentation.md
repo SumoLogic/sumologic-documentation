@@ -436,7 +436,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     **Install**:
 
-    `npm install @opentelemetry/instrumentation-anthropic @anthropic-ai/sdk`
+    `npm install @opentelemetry/instrumentation-anthropic "@anthropic-ai/sdk@<0.134.0"`
 
     **Run the following code after the [Node.js exporter setup](#set-up-the-exporter-for-nodejs)**:
 
