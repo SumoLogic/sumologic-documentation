@@ -16,6 +16,10 @@ Given that we use an account alias, we recommend you use StackSets to automati
 * If this is the first time you've deployed our AWS Observability solution, read the [Before You Deploy](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/before-you-deploy/) topic for more information.
 * Complete the prerequisites for StackSets as described in the [AWS documentation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-prereqs.html).
 
+:::note
+If the [Sumo Logic API allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses/) is enabled for your organization, deploy a static outbound IP in each account and region first. See [Multiple accounts and regions](/docs/observability/aws/other-configurations-tools/static-outbound-ip-api-allowlist/#multiple-accounts-and-regions).
+:::
+
 ## Step 0: Open the CloudFormation template
 
 1. Sign in to the AWS Management console.

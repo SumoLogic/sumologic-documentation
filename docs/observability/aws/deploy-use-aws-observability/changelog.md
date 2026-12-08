@@ -29,7 +29,7 @@ To install or upgrade to the required version of the CloudFormation template, u
 AWS Observability Solution (S3 Link for CloudFormation template): `https://sumologic-appdev-aws-sam-apps.s3.us-east-1.amazonaws.com/aws-observability-versions/v3.1.0/templates/sumologic_observability.master.template.yaml`
 
 New Features:
-* Supports installing and upgrading AWS Observability with the Sumo Logic API allowlist enabled. Deploy the new `static_outbound_ip.template.yaml` network template first, add its `NatPublicIp` output to the allowlist, then deploy AWS Observability, which attaches the Lambda functions that call Sumo Logic APIs to the VPC automatically. See [Deploy AWS Observability with the Sumo Logic API Allowlist](/docs/observability/aws/other-configurations-tools/static-outbound-ip-api-allowlist/).
+* Supports installing and upgrading AWS Observability with the Sumo Logic API allowlist enabled. Deploy the new `static_outbound_ip.template.yaml` network template first, add the IP from its `SSMNatPublicIpParameter` output to the allowlist, then deploy AWS Observability, which attaches the Lambda functions that call Sumo Logic APIs to the VPC automatically. See [Deploy AWS Observability with the Sumo Logic API Allowlist](/docs/observability/aws/other-configurations-tools/static-outbound-ip-api-allowlist/).
 * Log groups are now subscribed when a matching tag is added to an existing log group, not only when the log group is created with the tag.
 
 Updates:

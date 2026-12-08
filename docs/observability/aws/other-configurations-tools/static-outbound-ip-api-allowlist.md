@@ -58,7 +58,6 @@ If a parameter with one of those names already exists in the account and region,
 * Set different **SSM Parameter Name** values for the new stack, and use the same names in AWS Observability.
 * Use `ExistingVPC` instead.
 
-The stack writes `nat-public-ip` last.
 
 ### Use a pre-allocated Elastic IP (optional)
 
@@ -141,7 +140,7 @@ Do this **before** Step 3. AWS Observability attaches its Lambda functions to th
 
 ### Step 3: Deploy or update AWS Observability
 
-Deploy AWS Observability as described in [Deploy AWS Observability](/docs/observability/aws/deploy-use-aws-observability/). It reads the private subnet IDs and the security group ID from SSM on every install, update, and upgrade.
+Deploy AWS Observability as described in [Deploy with AWS CloudFormation](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-aws-cloudformation/). It reads the private subnet IDs and the security group ID from SSM on every install, update, and upgrade.
 
 If you changed the SSM parameter names in the network stack, set **SSM Parameter Name for Lambda Private Subnet IDs** and **SSM Parameter Name for Lambda Security Group ID** to the names shown in the **SSMPrivateSubnetIdsParameter** and **SSMSecurityGroupIdParameter** outputs. With the default names, leave them as they are.
 

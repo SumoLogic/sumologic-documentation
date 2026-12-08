@@ -11,6 +11,10 @@ Use a new version or the same version of the AWS CloudFormation template to upda
 
 Before starting with the stack update, make sure no resource has been deleted manually as it can lead to failures in the stack update procedure.
 
+:::note
+If the [Sumo Logic API allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses/) is enabled for your organization, deploy a static outbound IP before you update the stack. See [Deploy AWS Observability with the Sumo Logic API Allowlist](/docs/observability/aws/other-configurations-tools/static-outbound-ip-api-allowlist/).
+:::
+
 To update an existing stack to the latest version:
 
 1. Locate the **Main Stack** created using the AWS CloudFormation template and click **Update**. <br/><img src={useBaseUrl('img/observability/Stack_Step1.png')} alt="Stack step 1" style={{border: '1px solid gray'}} width="800" />
