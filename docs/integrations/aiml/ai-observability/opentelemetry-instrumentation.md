@@ -274,7 +274,6 @@ Do this once per application. Every example below assumes it has run first.
     **Additional resources**:
     - [OpenTelemetry LlamaIndex package](https://github.com/open-telemetry/opentelemetry-python-genai/tree/main/instrumentation/opentelemetry-instrumentation-genai-llama-index)
     - [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
-- [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 </details>
 
