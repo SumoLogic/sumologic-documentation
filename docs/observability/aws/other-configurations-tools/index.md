@@ -4,7 +4,7 @@ title: Other Configurations and Tools
 description: Learn how to update the  AWS Observability view hierarchy,  updating existing host metric sources to work with AWS Observability, how to use the solution with Control Tower accounts, and how to deploy with the Sumo Logic API allowlist enabled.
 ---
 
-These topics have information about adding AWS services to the [AWS Observability view](/docs/dashboards/explore-view/#aws-observability) resource hierarchy, updating existing host metric sources to work with the AWS Observability Solution, and how to use the solution with Control Tower accounts.
+These topics have information about adding AWS services to the [AWS Observability view](/docs/dashboards/explore-view/#aws-observability) resource hierarchy, updating existing host metric sources to work with the AWS Observability Solution, how to use the solution with Control Tower accounts, and how to deploy with the Sumo Logic API allowlist enabled.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 

@@ -13,7 +13,7 @@ To install or upgrade to the required version of the CloudFormation template, u
 
 | Release (AWSO) | Release Date   | Active Support | Additional Notes |
 |:---------------|:---------------|:--|:--|
-| 3.1.0          | TBD            | Yes | Adds support for the Sumo Logic API allowlist (static outbound IP). |
+| 3.1.0          | 27th Jan, 2027 | Yes | Adds support for the Sumo Logic API allowlist (static outbound IP). |
 | 3.0.0          | 23rd Sep, 2026 | Yes | AWSO deployment is not supported in the AWS European Sovereign Cloud and Sumo Logic ESC environments due to the unavailability of the Serverless Application Repository.                         |
 | 2.15.0         | 28th May, 2026 | Yes | AWSO deployment is not supported in the AWS European Sovereign Cloud and Sumo Logic ESC environments due to the unavailability of the Serverless Application Repository.                         |
 | 2.14.0         | 14th Apr, 2026 | Yes - Ends on 1st May, 2027 | AWSO is not supported in the AWS Zurich region, as the Serverless Application Repository is not available there.<br /><br />AWS Lambda runtime Node.js 22.x will be deprecated by AWS ([Lambda Runtimes Documentation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html)) on 30th Apr, 2027                                                                 |
@@ -25,7 +25,7 @@ To install or upgrade to the required version of the CloudFormation template, u
 | 2.8.0 or Less  | 17th May, 2024 | No | AWS Lambda runtime Node.js 18.x was deprecated by AWS ([Lambda Runtimes Documentation](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-deprecated)) |
 
 
-## v3.1.0, TBD
+## v3.1.0, 27th Jan, 2027
 AWS Observability Solution (S3 Link for CloudFormation template): `https://sumologic-appdev-aws-sam-apps.s3.us-east-1.amazonaws.com/aws-observability-versions/v3.1.0/templates/sumologic_observability.master.template.yaml`
 
 New Features:
