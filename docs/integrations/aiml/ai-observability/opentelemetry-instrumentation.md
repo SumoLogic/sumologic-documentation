@@ -508,7 +508,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     })();
     ```
 
-    The span carries `gen_ai.system: openai` for every gateway, and no `gen_ai.provider.name`. It names the SDK that made the call, not the service behind `baseURL`.
+    The span carries `gen_ai.system: openai` for every gateway, and no `gen_ai.provider.name`. It names the SDK that made the call, not the service behind `baseURL`. Because of this, provider panels are empty for these calls.
 
     This package sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup above exports traces only, content isn't sent for OpenAI calls. To capture it on the span, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
 
