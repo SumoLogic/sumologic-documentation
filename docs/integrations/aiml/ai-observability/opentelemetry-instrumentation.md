@@ -331,7 +331,6 @@ Do this once per application. Every example below assumes it has run first.
 
     **Additional resources**:
     - [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
-- [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 </details>
 
