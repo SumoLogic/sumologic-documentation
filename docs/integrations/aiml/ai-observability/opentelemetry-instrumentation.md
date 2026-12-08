@@ -55,67 +55,70 @@ The following providers and frameworks have been tested with OpenTelemetry. any 
 ### Prerequisites
 
 - Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
-- Use Python 3.10 or later.
-- Use one virtual environment per method. Don't install OpenTelemetry and OpenLLMetry together.
+- Use Python 3.10 or later, or Node.js 22.15 or later.
+- Use one virtual environment (Python) or one project (Node.js) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
 
-### Step 1. Set up the exporter
+### Step 1. Set the environment variables
 
-Set up the exporter only once in your application, using OpenTelemetry. Every example in [Instrument your application](#step-2-instrument-your-application) assumes it has run first, so none of them repeats it.
+Set the following environment variables once for your application, along with your LLM provider's API key:
 
-1. Set the following environment variables, along with your LLM provider's API key:
-        
-        ```
-        export OTEL_EXPORTER_OTLP_ENDPOINT="<YOUR_SOURCE_URL>"
+```
+export OTEL_EXPORTER_OTLP_ENDPOINT="<YOUR_SOURCE_URL>"
 
-        export OTEL_SERVICE_NAME="<YOUR_SERVICE_NAME>"
-        export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=<YOUR_ENVIRONMENT>"
-        export OTEL_METRICS_EXPORTER=none  # Sumo Logic drops OTLP histogram metrics, so send traces only
-        export OTEL_LOGS_EXPORTER=none
-        ```
+export OTEL_SERVICE_NAME="<YOUR_SERVICE_NAME>"
+export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=<YOUR_ENVIRONMENT>"
+export OTEL_METRICS_EXPORTER=none  # Sumo Logic drops OTLP histogram metrics, so send traces only
+export OTEL_LOGS_EXPORTER=none
+```
 
-        `OTEL_SERVICE_NAME` becomes the service filter in the dashboards and `deployment.environment` becomes the environment filter.
-
-2. Install packages:
-
-        ```
-        pip install "opentelemetry-sdk>=1.43" "opentelemetry-exporter-otlp-proto-http>=1.43" "opentelemetry-util-genai==1.3b0"
-        ```
-
-3. Initialize the exporter by adding the following code at the start of your application, before you import any LLM library:
-
-        ```
-        from opentelemetry import trace
-        from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
-        from opentelemetry.sdk.resources import Resource
-        from opentelemetry.sdk.trace import TracerProvider
-        from opentelemetry.sdk.trace.export import BatchSpanProcessor
-
-        # Endpoint, service.name and deployment.environment come from the
-        # OTEL_EXPORTER_OTLP_*, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES env vars.
-        provider = TracerProvider(resource=Resource.create())
-        provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
-        trace.set_tracer_provider(provider)
-        ```
-
-4. Flush spans before the process exits. This matters for short-lived scripts:
-
-        ```
-        provider.shutdown()
-        ```
-
-        In a long-running service, skip the shutdown call. Spans are sent in batches.
+`OTEL_SERVICE_NAME` becomes the service filter in the dashboards, and `deployment.environment` becomes the environment filter.
 
 ### Step 2. Instrument your application
 
-You can use Python to instrument your LLM application directly with OpenTelemetry.
+You can use Python or Node.js to instrument your LLM application directly with OpenTelemetry.
 
 <Tabs
   values={[
     {label: 'Python', value: 'Python'},
-    // {label: 'Node.js', value: 'Node.js'},
+    {label: 'Node.js', value: 'Node.js'},
   ]}>
 
 <TabItem value="Python">
+
+### Set up the exporter for Python
+
+Do this once per application. Every example below assumes it has run first.
+
+1. Install packages:
+
+    ```
+    pip install "opentelemetry-sdk>=1.43" "opentelemetry-exporter-otlp-proto-http>=1.43" "opentelemetry-util-genai==1.3b0"
+    ```
+
+2. Initialize the exporter by adding the following code at the start of your application, before you import any LLM library:
+
+    ```
+    from opentelemetry import trace
+    from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.sdk.resources import Resource
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+    # Endpoint, service.name and deployment.environment come from the
+    # OTEL_EXPORTER_OTLP_*, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES env vars.
+    provider = TracerProvider(resource=Resource.create())
+    provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+    trace.set_tracer_provider(provider)
+    ```
+
+3. Flush spans before the process exits. This matters for short-lived scripts:
+
+    ```
+    provider.shutdown()
+    ```
+
+    In a long-running service, skip the shutdown call. Spans are sent in batches.
+
 
 <details>
     <summary>Google Gemini</summary>
@@ -130,7 +133,7 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
     The instrumentor supports `google-genai` versions earlier than 3.0. With 3.x installed, it logs a warning and emits no spans.
 
-    **Run the following code after the [OpenTelemetry setup](#step-1-set-up-the-exporter)**:
+    **Run the following code after the [OpenTelemetry setup](#set-up-the-exporter-for-python)**:
 
     ```
     import os
@@ -165,7 +168,7 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
     `pip install "opentelemetry-instrumentation-genai-openai==1.3b0" openai`
 
-    **Run the following code after the [OpenTelemetry setup](#step-1-set-up-the-exporter)**:
+    **Run the following code after the [OpenTelemetry setup](#set-up-the-exporter-for-python)**:
 
     ```
     import os
@@ -201,7 +204,7 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
     `pip install "opentelemetry-instrumentation-genai-langchain==1.3b0" "langchain<2" langchain-openai`
 
-    **Run the following code after the [OpenTelemetry setup](#step-1-set-up-the-exporter)**:
+    **Run the following code after the [OpenTelemetry setup](#set-up-the-exporter-for-python)**:
 
     ```
     import os
@@ -243,7 +246,7 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
     `pip install "opentelemetry-instrumentation-genai-llama-index==1.3b0" "opentelemetry-instrumentation-genai-openai==1.3b0" llama-index-core llama-index-llms-openai llama-index-embeddings-openai`
 
-    **Run the following code after the [OpenTelemetry setup](#step-1-set-up-the-exporter)**:
+    **Run the following code after the [OpenTelemetry setup](#set-up-the-exporter-for-python)**:
 
     ```
     from opentelemetry.instrumentation.genai.llama_index import LlamaIndexInstrumentor
@@ -290,7 +293,7 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
     `pip install "opentelemetry-instrumentation-genai-openai==1.3b0" openai`
 
-    **Run the following code after the [OpenTelemetry setup](#step-1-set-up-the-exporter)**:
+    **Run the following code after the [OpenTelemetry setup](#set-up-the-exporter-for-python)**:
 
     ```
     import os
@@ -331,63 +334,9 @@ You can use Python to instrument your LLM application directly with OpenTelemetr
 
 </details>
 
-</TabItem>
-
-{/*
-<TabItem value="Node.js">
-
-  <details>
-  <summary>Google Gemini</summary>
-
-  This is the detailed content.
-
-  </details>
-
-    <details>
-    <summary>Groq</summary>
-
-    This is the detailed content.
-
-  </details>
-
-  <details>
-    <summary>LangChain and LangGraph</summary>
-
-    This is the detailed content.
-
-  </details>
-
-  <details>
-    <summary>LlamaIndex</summary>
-
-    This is the detailed content.
-
-  </details>
-
-  <details>
-    <summary>Haystack</summary>
-
-    This is the detailed content.
-
-  </details>
-
-  <details>
-    <summary>OpenAI and AI gateways</summary>
-
-    This is the detailed content.
-
-  </details>
-
-</TabItem>
-*/}
-</Tabs>
-
-## Optional settings
-
-### Track conversations
+### Track conversations in Python (optional)
 
 The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
-
 
 | Method | How to set the conversation ID |
 |:--|:--|
@@ -404,7 +353,7 @@ with handler.workflow("chat_session", conversation_id="<ID>"):
     response = client.chat.completions.create(...)  # nested LLM spans inherit the ID
 ```
 
-### Capture prompts and responses
+### Capture prompts and responses in Python (optional)
 
 :::info
 Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
@@ -419,9 +368,9 @@ Only the **Prompt and Response Analytics** dashboard and the tool input and outp
 
 OpenTelemetry doesn't capture content by default. To turn it on, set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`. See [GenAI configuration](https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/util/opentelemetry-util-genai/README.rst).
 
-### Other providers
+### Other providers in Python (optional)
 
-If no package covers your provider, use the OpenTelemetry setup from any example above and set the `gen_ai.*` attributes on your own span:
+If no package covers your provider, use the OpenTelemetry setup above and set the `gen_ai.*` attributes on your own span:
 
 ```
 tracer = trace.get_tracer(__name__)
@@ -438,6 +387,267 @@ with tracer.start_as_current_span("chat my-model", kind=trace.SpanKind.CLIENT) a
 
 For every attribute, see [GenAI client spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) and [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md).
 
+</TabItem>
+
+<TabItem value="Node.js">
+
+  ### Set up the exporter for Node.js
+
+  Do this once per application. Every example below assumes it has run first.
+
+  1. Install the OpenTelemetry SDK:
+
+      ```
+      npm install @opentelemetry/sdk-node @opentelemetry/instrumentation
+      ```
+
+  2. Add the following code at the start of your application, before you load any LLM or framework library. These packages patch a library when it is first loaded, so a client created earlier isn't traced:
+
+      ```
+      const { NodeSDK } = require("@opentelemetry/sdk-node");
+      const { registerInstrumentations } = require("@opentelemetry/instrumentation");
+
+      // Endpoint, service.name and deployment.environment come from the
+      // OTEL_EXPORTER_OTLP_ENDPOINT, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES env vars.
+      const sdk = new NodeSDK();
+      sdk.start();
+      ```
+
+  3. Flush spans before the process exits. This matters for short-lived scripts:
+
+      ```
+      await sdk.shutdown();
+      ```
+
+      In CommonJS, top-level `await` fails when this snippet runs on its own. Call it from inside an async function, as the examples below do.
+
+      In a long-running service, skip the shutdown call. Spans are sent in batches.
+
+  Node.js doesn't read a `.env` file by itself. Start your application with `node --env-file=.env`, or set the variables in your process manager.
+
+  Each example below starts with a `registerInstrumentations` call that you add after this setup and before you load the library.
+
+  If your startup file is an ES module, `require` isn't available. Add `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` above the snippets.
+
+  <details>
+    <summary>Anthropic</summary>
+
+    Traces Messages API calls made with the [Anthropic Node.js SDK](https://github.com/anthropics/anthropic-sdk-typescript) (`@anthropic-ai/sdk`), including streamed calls. The instrumentation doesn't record token usage, so token and cost panels stay empty for these calls.
+
+    **Install**:
+
+    `npm install @opentelemetry/instrumentation-anthropic "@anthropic-ai/sdk@<0.134.0"`
+
+    **Run the following code after the [Node.js exporter setup](#set-up-the-exporter-for-nodejs)**:
+
+    ```
+    const { AnthropicInstrumentation } = require("@opentelemetry/instrumentation-anthropic");
+    registerInstrumentations({ instrumentations: [new AnthropicInstrumentation()] });
+
+    const Anthropic = require("@anthropic-ai/sdk");
+
+    const client = new Anthropic(); // reads ANTHROPIC_API_KEY
+
+    (async () => {
+      const response = await client.messages.create({
+        model: "claude-haiku-4-5",
+        max_tokens: 100,
+        messages: [{ role: "user", content: "What is 15 multiplied by 7?" }],
+      });
+      console.log(response.content[0].text);
+      await sdk.shutdown();
+    })();
+    ```
+
+    Load the instrumentation before `@anthropic-ai/sdk`. If you call Anthropic through LangChain's `ChatAnthropic`, don't also enable this instrumentation in the same process, because the call can be traced twice.
+
+    **Additional resources**:
+    - [OpenTelemetry Anthropic package](https://www.npmjs.com/package/@opentelemetry/instrumentation-anthropic)
+    - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
+
+  </details>
+
+  <details>
+    <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
+
+    Traces chat completions and Responses API calls made with the [OpenAI Node.js SDK](https://github.com/openai/openai-node), directly or through an OpenAI-compatible gateway. To use a gateway, set `baseURL` to it. There is no OpenTelemetry package for the native `groq-sdk`, so call Groq through its OpenAI-compatible endpoint.
+
+    Only `openai` 4.x to 6.x is supported. Version 7 and later produces no spans.
+
+    **Related sources**:
+    - [OpenRouter](https://openrouter.ai/docs/quickstart)
+    - [Groq](https://console.groq.com/docs/openai)
+    - [xAI](https://docs.x.ai/)
+
+    **Install**:
+
+    `npm install @opentelemetry/instrumentation-openai "openai@6"`
+
+    **Run the following code after the [Node.js exporter setup](#set-up-the-exporter-for-nodejs)**:
+
+    ```
+    const { OpenAIInstrumentation } = require("@opentelemetry/instrumentation-openai");
+    registerInstrumentations({ instrumentations: [new OpenAIInstrumentation()] });
+
+    const OpenAI = require("openai");
+
+    // Pick your gateway's base URL and key:
+    //   OpenRouter https://openrouter.ai/api/v1
+    //   Groq       https://api.groq.com/openai/v1
+    //   xAI        https://api.x.ai/v1
+    const client = new OpenAI({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: "https://openrouter.ai/api/v1" });
+
+    (async () => {
+      const response = await client.chat.completions.create({
+        model: "openai/gpt-4o-mini",
+        messages: [{ role: "user", content: "What is 15 multiplied by 7?" }],
+        max_tokens: 100,
+      });
+      console.log(response.choices[0].message.content);
+      await sdk.shutdown();
+    })();
+    ```
+
+    The span carries `gen_ai.system: openai` for every gateway, and no `gen_ai.provider.name`. It names the SDK that made the call, not the service behind `baseURL`. Because of this, provider panels are empty for these calls.
+
+    This package sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup above exports traces only, content isn't sent for OpenAI calls. To capture it on the span, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
+
+    **Additional resources**:
+    - [OpenTelemetry OpenAI package](https://www.npmjs.com/package/@opentelemetry/instrumentation-openai)
+    - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
+
+  </details>
+
+  <details>
+    <summary>Vercel AI SDK</summary>
+
+    Traces `generateText`, `streamText`, `generateObject`, `embed`, tool calls, and agent steps made with the [Vercel AI SDK](https://ai-sdk.dev/) and any provider package used through it, such as `@ai-sdk/xai`. Each agent run appears as an `invoke_agent` span with `step` and `chat` child spans, plus `execute_tool` spans for tool calls. You don't set `experimental_telemetry` on each call.
+
+    This needs `ai` 7.x. Versions 5 and 6 have no global switch. For those, pass `experimental_telemetry: { isEnabled: true }` on each call instead.
+
+    **Install**:
+
+    `npm install @ai-sdk/otel ai @ai-sdk/xai`
+
+    **Run the following code after the [Node.js exporter setup](#set-up-the-exporter-for-nodejs)**:
+
+    ```
+    const { registerTelemetry, generateText } = require("ai");
+    const { OpenTelemetry } = require("@ai-sdk/otel");
+    registerTelemetry(new OpenTelemetry());
+
+    const { xai } = require("@ai-sdk/xai"); // reads XAI_API_KEY
+
+    (async () => {
+      const { text } = await generateText({
+        model: xai("grok-4"),
+        prompt: "What is 15 multiplied by 7?",
+      });
+      console.log(text);
+      await sdk.shutdown();
+    })();
+    ```
+
+    `@ai-sdk/otel` records prompts and responses on the spans by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't turn this off. To turn it off, set `recordInputs: false` and `recordOutputs: false` in the call's `telemetry` settings.
+
+    **Additional resources**:
+    - [Vercel AI SDK telemetry](https://ai-sdk.dev/docs/ai-sdk-core/telemetry)
+    - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
+
+  </details>
+
+  ### Track conversations in Node.js (optional)
+
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
+
+  The Node.js instrumentation packages don't set this attribute. To add it, replace the `NodeSDK` setup in the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) with the following. It adds a span processor that copies the ID onto every span that starts inside `runWithConversation`:
+
+  ```
+  const { NodeSDK } = require("@opentelemetry/sdk-node");
+  const { registerInstrumentations } = require("@opentelemetry/instrumentation");
+  const { context, createContextKey } = require("@opentelemetry/api");
+  const { BatchSpanProcessor } = require("@opentelemetry/sdk-trace");
+  const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-proto");
+
+  const CONVERSATION_KEY = createContextKey("conversation_id");
+  const runWithConversation = (id, fn) => context.with(context.active().setValue(CONVERSATION_KEY, id), fn);
+
+  const sdk = new NodeSDK({
+    spanProcessors: [
+      {
+        onStart(span, ctx) {
+          const id = ctx.getValue(CONVERSATION_KEY);
+          if (id) span.setAttribute("gen_ai.conversation.id", id);
+        },
+        onEnd() {},
+        forceFlush: () => Promise.resolve(),
+        shutdown: () => Promise.resolve(),
+      },
+      new BatchSpanProcessor({ exporter: new OTLPTraceExporter() }),
+    ],
+  });
+  sdk.start();
+  ```
+
+  Install the extra packages with `npm install @opentelemetry/api @opentelemetry/sdk-trace @opentelemetry/exporter-trace-otlp-proto`. Then wrap the calls that belong to one conversation:
+
+  ```
+  await runWithConversation("session-123", async () => {
+    // every LLM call in here gets gen_ai.conversation.id = "session-123"
+    await client.chat.completions.create({ /* ... */ });
+  });
+  ```
+
+  Spans created outside the wrapper have no conversation ID.
+
+  ### Other providers in Node.js (optional)
+
+  If no package covers your provider or SDK, create a span yourself with the `@opentelemetry/api` tracer and set the `gen_ai.*` attributes on it:
+
+  ```
+  const { trace, SpanKind } = require("@opentelemetry/api");
+
+  const tracer = trace.getTracer("my-app");
+
+  const response = await tracer.startActiveSpan("chat my-model", { kind: SpanKind.CLIENT }, async (span) => {
+    span.setAttribute("gen_ai.operation.name", "chat");
+    span.setAttribute("gen_ai.provider.name", "my-provider");
+    span.setAttribute("gen_ai.request.model", "my-model");
+    try {
+      const response = await callMyModel(prompt);
+      span.setAttribute("gen_ai.usage.input_tokens", response.inputTokens);
+      span.setAttribute("gen_ai.usage.output_tokens", response.outputTokens);
+      span.setAttribute("gen_ai.response.finish_reasons", [response.finishReason]);
+      return response;
+    } catch (err) {
+      span.recordException(err);
+      span.setStatus({ code: 2, message: String(err) }); // 2 = ERROR
+      throw err;
+    } finally {
+      span.end();
+    }
+  });
+  ```
+
+  For every attribute, see [GenAI client spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) and [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md).
+
+  ### Capture prompts and responses in Node.js
+
+  :::info
+  Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
+  :::
+
+  With this setup, the OpenTelemetry Anthropic and OpenAI packages don't send prompts and responses, but the Vercel AI SDK records them by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't change this:
+
+  * `@opentelemetry/instrumentation-anthropic` never records content.
+  * `@opentelemetry/instrumentation-openai` sends content only as log events, which the Node.js setup doesn't export.
+  * `@ai-sdk/otel` ignores the setting and records content on the spans by default.
+
+  To capture prompts and responses from Anthropic or OpenAI calls in Node.js, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
+
+</TabItem>
+</Tabs>
+
 ## Verify data collection
 
 Run your application, send a few requests, and then run this log search in Sumo Logic:
@@ -451,3 +661,4 @@ Within a few minutes, you should see one row per provider, model, and operation.
 - [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
 - [OpenTelemetry GenAI Python instrumentations](https://github.com/open-telemetry/opentelemetry-python-genai)
 - [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
+- [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
