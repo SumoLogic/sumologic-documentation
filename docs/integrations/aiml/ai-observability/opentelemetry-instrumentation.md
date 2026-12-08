@@ -633,7 +633,11 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   ### Capture prompts and responses in Node.js
 
-  Capturing prompts and responses isn't supported with the OpenTelemetry Node.js instrumentation. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't add content to Node.js spans:
+  :::info
+  Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
+  :::
+
+  With this setup, the OpenTelemetry Anthropic and OpenAI packages don't send prompts and responses, but the Vercel AI SDK records them by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't change this:
 
   * `@opentelemetry/instrumentation-anthropic` never records content.
   * `@opentelemetry/instrumentation-openai` sends content only as log events, which the Node.js setup doesn't export.
