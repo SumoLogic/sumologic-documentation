@@ -74,9 +74,9 @@ This is also the way to collect traces when the default ports `4317` and `4318` 
      otlp/exposed:
        protocols:
          grpc:
-           endpoint: localhost:14317
+           endpoint: localhost:4317
          http:
-           endpoint: localhost:14318
+           endpoint: localhost:4318
    service:
      pipelines:
        traces/exposed:
