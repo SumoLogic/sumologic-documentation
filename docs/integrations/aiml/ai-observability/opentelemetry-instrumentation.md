@@ -643,7 +643,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   * `@opentelemetry/instrumentation-openai` sends content only as log events, which the Node.js setup doesn't export.
   * `@ai-sdk/otel` ignores the setting and records content on the spans by default.
 
-  To capture prompts and responses in Node.js, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
+  To capture prompts and responses from Anthropic or OpenAI calls in Node.js, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
 
 </TabItem>
 </Tabs>
