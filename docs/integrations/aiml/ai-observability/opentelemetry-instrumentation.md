@@ -432,7 +432,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>Anthropic</summary>
 
-    Traces Messages API calls made with the [Anthropic Node.js SDK](https://github.com/anthropics/anthropic-sdk-typescript) (`@anthropic-ai/sdk`), including streamed calls.
+    Traces Messages API calls made with the [Anthropic Node.js SDK](https://github.com/anthropics/anthropic-sdk-typescript) (`@anthropic-ai/sdk`), including streamed calls. The instrumentation doesn't record token usage, so token and cost panels stay empty for these calls.
 
     **Install**:
 
