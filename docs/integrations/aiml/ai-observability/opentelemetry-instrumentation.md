@@ -548,7 +548,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     })();
     ```
 
-    `@ai-sdk/otel` always records prompts and responses on the spans. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't turn this off.
+    `@ai-sdk/otel` records prompts and responses on the spans by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't turn this off. To turn it off, set `recordInputs: false` and `recordOutputs: false` in the call's `telemetry` settings.
 
     **Additional resources**:
     - [Vercel AI SDK telemetry](https://ai-sdk.dev/docs/ai-sdk-core/telemetry)
