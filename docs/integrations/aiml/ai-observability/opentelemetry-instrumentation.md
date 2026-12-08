@@ -563,6 +563,8 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   The Node.js instrumentation packages don't set this attribute. To add it, replace the `NodeSDK` setup in the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) with the following. It adds a span processor that copies the ID onto every span that starts inside `runWithConversation`:
 
   ```
+  const { NodeSDK } = require("@opentelemetry/sdk-node");
+  const { registerInstrumentations } = require("@opentelemetry/instrumentation");
   const { context, createContextKey } = require("@opentelemetry/api");
   const { BatchSpanProcessor } = require("@opentelemetry/sdk-trace");
   const { OTLPTraceExporter } = require("@opentelemetry/exporter-trace-otlp-proto");
