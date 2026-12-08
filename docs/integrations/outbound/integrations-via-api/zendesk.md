@@ -7,10 +7,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/zendesk.png')} alt="Zendesk icon" width="100"/>
 
-***Version: 1.5  
-Updated: April 30, 2026***
+***Version: 1.6.0  
+Updated: December 10, 2026***
 
-Zendesk enhances customer service security with advanced encryption and access controls to safeguard interactions.
+[Zendesk](https://www.zendesk.com/) enhances customer service security with advanced encryption and access controls to safeguard interactions.
 This integration streamlines ticket lifecycle management, from creation to restoration, and enriches user engagement with comprehensive data retrieval.
 
 ## Actions
@@ -25,12 +25,17 @@ This integration streamlines ticket lifecycle management, from creation to resto
 
 ## Zendesk configuration
 
-This integration supports two primary authentication methods:
+This integration supports the following authentication methods:
 
-* Username and API Token - For instructions on setting up authentication using a username and API token, please refer to [Managing API token access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_tcb_fk1_2yb).
-* Username and Password - To configure authentication with a username and password, follow the steps outlined in [Managing password access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_zbv_ck1_2yb).
+* OAuth. Recommended. For setup instructions, see [Using OAuth authentication with your application](https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application).
+* Username and API token. For setup instructions, see [Managing API token access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_tcb_fk1_2yb).
+* Username and password. For setup instructions, see [Managing password access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_zbv_ck1_2yb).
 
-Please ensure that you consult the corresponding guide to activate the API and generate the necessary credentials for your chosen method of authentication.
+:::important
+Zendesk is deprecating API token authentication. Use OAuth for new connections, and update existing connections to OAuth to avoid disruption. Username with API token or password remains available for backward compatibility.
+:::
+
+Consult the guide for your chosen authentication method to activate the API and generate the necessary credentials.
 
 ## Configure Zendesk in Automation Service and Cloud SOAR
 
@@ -45,7 +50,11 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 * <IntegrationLabel/>
 * **URL**. Enter your Zendesk URL, for example, `https://your-domain.zendesk.com`.
 
-* **Username**. Enter the username of a Zendesk admin user authorized to authenticate the integration.
+* **Client ID**. Enter the client ID of your Zendesk OAuth client. Required for OAuth authentication.
+
+* **Client Secret**. Enter the client secret of your Zendesk OAuth client. Required for OAuth authentication.
+
+* **Username**. Enter the username of a Zendesk admin user authorized to authenticate the integration. Required for API token or password authentication.
 
 * **API Token**. Enter your [Zendesk API token](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_bsw_lfg_mmb).
 
@@ -63,6 +72,7 @@ For information about Zendesk, see [Zendesk documentation](https://www.zendesk.c
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.6.0 | December 10, 2026 | Added OAuth authentication for the integration and all of its actions. Zendesk is deprecating API token authentication, so use OAuth for new and existing connections. Username with API token or password remains available for backward compatibility. |
 | v1.5 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.4 | March 21, 2024 | <ul><li>Changed the "Description" field type to textarea in the **Create Ticket** action.</li><li>Changed the "Comment" field type to textarea in the **Update Ticket** action.</li></ul> |
 | v1.3 | July 6, 2023 | Updated the **Create Ticket** and **Update Ticket** actions. |
