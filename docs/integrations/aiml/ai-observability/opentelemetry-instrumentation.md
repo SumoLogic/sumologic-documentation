@@ -55,7 +55,7 @@ The following providers and frameworks have been tested with OpenTelemetry. any 
 ### Prerequisites
 
 - Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
-- Use Python 3.10 or later, or Node.js 22.15 or later.
+- Use Python 3.10 or later, Node.js 22.15 or later, or Java 17 or later.
 - Use one virtual environment (Python) or one project (Node.js) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
 
 ### Step 1. Set the environment variables
@@ -75,12 +75,13 @@ export OTEL_LOGS_EXPORTER=none
 
 ### Step 2. Instrument your application
 
-You can use Python or Node.js to instrument your LLM application directly with OpenTelemetry.
+You can use Python, Node.js, or Java to instrument your LLM application directly with OpenTelemetry.
 
 <Tabs
   values={[
     {label: 'Python', value: 'Python'},
     {label: 'Node.js', value: 'Node.js'},
+    {label: 'Java', value: 'Java'},
   ]}>
 
 <TabItem value="Python">
@@ -425,7 +426,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   Node.js doesn't read a `.env` file by itself. Start your application with `node --env-file=.env`, or set the variables in your process manager.
 
-  Each example below starts with a `registerInstrumentations` call that you add after this setup and before you load the library.
+  Each example below starts with a `registerInstrumentations` call that you add after this setup and before you load the library. The Vercel AI SDK is the exception. It registers itself with `registerTelemetry` and doesn't use `registerInstrumentations`.
 
   If your startup file is an ES module, `require` isn't available. Add `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` above the snippets.
 
@@ -462,7 +463,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     Load the instrumentation before `@anthropic-ai/sdk`. If you call Anthropic through LangChain's `ChatAnthropic`, don't also enable this instrumentation in the same process, because the call can be traced twice.
 
     **Additional resources**:
-    - [OpenTelemetry Anthropic package](https://www.npmjs.com/package/@opentelemetry/instrumentation-anthropic)
+    - [OpenTelemetry Anthropic instrumentation](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-anthropic)
     - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 
   </details>
@@ -513,7 +514,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     This package sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup above exports traces only, content isn't sent for OpenAI calls. To capture it on the span, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
 
     **Additional resources**:
-    - [OpenTelemetry OpenAI package](https://www.npmjs.com/package/@opentelemetry/instrumentation-openai)
+    - [OpenTelemetry OpenAI instrumentation](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-openai)
     - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 
   </details>
@@ -532,13 +533,14 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     **Run the following code after the [Node.js exporter setup](#set-up-the-exporter-for-nodejs)**:
 
     ```
-    const { registerTelemetry, generateText } = require("ai");
-    const { OpenTelemetry } = require("@ai-sdk/otel");
-    registerTelemetry(new OpenTelemetry());
-
-    const { xai } = require("@ai-sdk/xai"); // reads XAI_API_KEY
-
     (async () => {
+      // `ai` and `@ai-sdk/otel` are ES modules, so load them with import() instead of require().
+      const { registerTelemetry, generateText } = await import("ai");
+      const { OpenTelemetry } = await import("@ai-sdk/otel");
+      registerTelemetry(new OpenTelemetry());
+
+      const { xai } = await import("@ai-sdk/xai"); // reads XAI_API_KEY
+
       const { text } = await generateText({
         model: xai("grok-4"),
         prompt: "What is 15 multiplied by 7?",
@@ -552,6 +554,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     **Additional resources**:
     - [Vercel AI SDK telemetry](https://ai-sdk.dev/docs/ai-sdk-core/telemetry)
+    - [AI SDK OpenTelemetry package](https://github.com/vercel/ai/tree/main/packages/otel)
     - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 
   </details>
@@ -646,6 +649,456 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   To capture prompts and responses from Anthropic or OpenAI calls in Node.js, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
 
 </TabItem>
+
+<TabItem value="Java">
+
+  <details>
+    <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
+
+    Traces chat completions, streamed chat completions, Responses API calls, and embeddings made with the [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`). The agent's `openai-java-1.1` module emits `gen_ai.*` client spans. Sumo Logic drops OTLP histogram metrics, so only the spans reach the app.
+
+    **Requirements**:
+
+    | Library | Version |
+    |:--|:--|
+    | [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`) | 1.1.0 or later, earlier than 3.0.0 |
+    | OpenTelemetry Java agent | 2.34.0 |
+    | Java | 17 |
+
+    To use a gateway, set the base URL on the client. For Groq, call its OpenAI-compatible endpoint with the OpenAI Java SDK.
+
+    **Related sources**:
+    - [OpenRouter](https://openrouter.ai/docs/quickstart)
+    - [Groq](https://console.groq.com/docs/openai)
+    - [xAI](https://docs.x.ai/)
+
+    **Install**:
+
+    Add the following to your `pom.xml`:
+
+    ```xml
+    <dependency>
+      <groupId>com.openai</groupId>
+      <artifactId>openai-java</artifactId>
+      <version>2.20.1</version>
+    </dependency>
+    ```
+
+    **Set up the Java agent**:
+
+    1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
+
+    1. Set the environment variables from [Step 1](#step-1-set-the-environment-variables), and add the following:
+
+        ```
+        export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+        ```
+
+    1. Start your application with the agent. The agent reads the endpoint, service name, and resource attributes from the environment variables:
+
+        ```
+        java -javaagent:/path/to/opentelemetry-javaagent.jar -cp <YOUR_CLASSPATH> <YOUR_MAIN_CLASS>
+        ```
+
+        For a JAR, use `java -javaagent:/path/to/opentelemetry-javaagent.jar -jar your-app.jar`.
+
+    **Run the following code**:
+
+    ```java
+    import com.openai.client.OpenAIClient;
+    import com.openai.client.okhttp.OpenAIOkHttpClient;
+    import com.openai.models.chat.completions.ChatCompletionCreateParams;
+    import com.openai.models.embeddings.EmbeddingCreateParams;
+    import com.openai.models.responses.ResponseCreateParams;
+
+    public class App {
+      public static void main(String[] args) {
+        // Reads OPENAI_API_KEY. For a gateway, use OpenAIOkHttpClient.builder()
+        // .apiKey(...).baseUrl("https://openrouter.ai/api/v1").build() instead.
+        OpenAIClient client = OpenAIOkHttpClient.fromEnv();
+
+        // Chat completion
+        var chat = client.chat().completions().create(
+            ChatCompletionCreateParams.builder().model("gpt-4o-mini")
+                .addSystemMessage("Answer in one short sentence.")
+                .addUserMessage("What is the capital of Japan?").build());
+        System.out.println(chat.choices().get(0).message().content().orElse(""));
+
+        // Streaming chat completion
+        try (var stream = client.chat().completions().createStreaming(
+            ChatCompletionCreateParams.builder().model("gpt-4o-mini")
+                .addUserMessage("Give me a haiku about autumn.").build())) {
+          stream.stream().forEach(c -> c.choices().forEach(ch ->
+              ch.delta().content().ifPresent(System.out::print)));
+        }
+
+        // Responses API
+        System.out.println(client.responses().create(
+            ResponseCreateParams.builder().model("gpt-4o-mini")
+                .input("Name three primary colors.").build()).output());
+
+        // Embeddings
+        System.out.println(client.embeddings().create(
+            EmbeddingCreateParams.builder().model("text-embedding-3-small")
+                .input("hello world").build()).data().get(0).embedding().size());
+      }
+    }
+    ```
+
+    Failed calls, such as an unknown model name, appear as error spans.
+
+    By default, the agent sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup on this page exports traces only, content isn't sent for these calls.
+
+    **Additional resources**:
+    - [OpenTelemetry Java agent: OpenAI Java SDK](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/openai/openai-java-1.1)
+    - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
+
+  </details>
+
+  <details>
+    <summary>Amazon Bedrock</summary>
+
+    Traces calls made with the AWS SDK for Java v2 `bedrockruntime` client, which the agent instruments through its AWS SDK module. The example covers `converse`, streamed `converseStream` on the async client, `invokeModel`, and tool use.
+
+    **Requirements**:
+
+    | Library | Version |
+    |:--|:--|
+    | [AWS SDK for Java v2](https://github.com/aws/aws-sdk-java-v2) (`software.amazon.awssdk:bedrockruntime`) | 2.30.0 |
+    | OpenTelemetry Java agent | 2.34.0 |
+    | Java | 17 |
+
+    **Install**:
+
+    Add the following to your `pom.xml`:
+
+    ```xml
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>bedrockruntime</artifactId>
+      <version>2.30.0</version>
+    </dependency>
+    ```
+
+    Set your AWS credentials, `AWS_REGION`, and the model ID in `BEDROCK_MODEL_ID`. The AWS credential chain, such as `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`, finds the credentials. Your account needs access to the model in Amazon Bedrock.
+
+    **Set up the Java agent**:
+
+    1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
+
+    1. Set the environment variables from [Step 1](#step-1-set-the-environment-variables), and add the following:
+
+        ```
+        export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+        ```
+
+    1. Start your application with the agent. The agent reads the endpoint, service name, and resource attributes from the environment variables:
+
+        ```
+        java -javaagent:/path/to/opentelemetry-javaagent.jar -cp <YOUR_CLASSPATH> <YOUR_MAIN_CLASS>
+        ```
+
+        For a JAR, use `java -javaagent:/path/to/opentelemetry-javaagent.jar -jar your-app.jar`.
+
+    **Run the following code**:
+
+    ```java
+    import software.amazon.awssdk.core.SdkBytes;
+    import software.amazon.awssdk.regions.Region;
+    import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeAsyncClient;
+    import software.amazon.awssdk.services.bedrockruntime.BedrockRuntimeClient;
+    import software.amazon.awssdk.services.bedrockruntime.model.*;
+
+    public class App {
+      static final String MODEL = System.getenv("BEDROCK_MODEL_ID"); // for example, apac.amazon.nova-micro-v1:0
+
+      static Message user(String text) {
+        return Message.builder().role(ConversationRole.USER)
+            .content(ContentBlock.fromText(text)).build();
+      }
+
+      public static void main(String[] args) {
+        Region region = Region.of(System.getenv("AWS_REGION"));
+        BedrockRuntimeClient client = BedrockRuntimeClient.builder().region(region).build();
+        BedrockRuntimeAsyncClient async = BedrockRuntimeAsyncClient.builder().region(region).build();
+
+        // Converse
+        System.out.println(client.converse(r -> r.modelId(MODEL)
+            .system(SystemContentBlock.fromText("Answer in one short sentence."))
+            .messages(user("What is the capital of Japan?"))
+            .inferenceConfig(c -> c.maxTokens(100).temperature(0.2f)))
+            .output().message().content().get(0).text());
+
+        // Converse stream
+        StringBuilder out = new StringBuilder();
+        ConverseStreamResponseHandler handler = ConverseStreamResponseHandler.builder()
+            .subscriber(ConverseStreamResponseHandler.Visitor.builder()
+                .onContentBlockDelta(d -> out.append(d.delta().text())).build())
+            .build();
+        async.converseStream(r -> r.modelId(MODEL)
+            .messages(user("Give me a haiku about autumn."))
+            .inferenceConfig(c -> c.maxTokens(100)), handler).join();
+        System.out.println(out);
+
+        // InvokeModel with the model's native request format (Amazon Nova)
+        String body = "{\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"Say hi in 3 words.\"}]}],"
+            + "\"inferenceConfig\":{\"max_new_tokens\":50}}";
+        System.out.println(client.invokeModel(r -> r.modelId(MODEL)
+            .contentType("application/json").body(SdkBytes.fromUtf8String(body)))
+            .body().asUtf8String());
+
+        async.close();
+        client.close();
+      }
+    }
+    ```
+
+    For tool use, add a `toolConfig` with your tool specification to the `converse` request. A response with `stopReason=tool_use` means the model requested a tool call.
+
+    **Additional resources**:
+    - [OpenTelemetry Java agent: AWS SDK 2.x](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-openai)
+    - [OpenTelemetry Java agent supported libraries](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/docs/supported-libraries.md)
+    - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
+
+  </details>
+
+  <details>
+    <summary>Spring AI</summary>
+
+    Traces chat calls made with [Spring AI](https://github.com/spring-projects/spring-ai). Spring AI emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
+
+    Spring AI reports the provider in `gen_ai.system` and names its spans `gen_ai.client.operation`.
+
+    **Requirements**:
+
+    | Library | Version |
+    |:--|:--|
+    | [Spring AI](https://github.com/spring-projects/spring-ai) (`org.springframework.ai:spring-ai-bom`) | 2.1.0 |
+    | Spring Boot (`spring-boot-starter-actuator`, `spring-boot-starter-opentelemetry`) | 4.2.0 |
+    | Java | 17 |
+
+    **Install**:
+
+    Add the following to your `pom.xml`:
+
+    ```xml
+    <dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>org.springframework.ai</groupId>
+          <artifactId>spring-ai-bom</artifactId>
+          <version>2.1.0</version>
+          <type>pom</type>
+          <scope>import</scope>
+        </dependency>
+      </dependencies>
+    </dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-starter-model-openai</artifactId>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-actuator</artifactId>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-opentelemetry</artifactId>
+      </dependency>
+    </dependencies>
+    ```
+
+    **Add the following to `application.properties`**:
+
+    ```properties
+    spring.application.name=<YOUR_SERVICE_NAME>
+    spring.ai.openai.api-key=${OPENAI_API_KEY}
+    spring.ai.openai.chat.options.model=gpt-4o-mini
+
+    # Keep every trace. The Spring Boot default samples 10%.
+    management.tracing.sampling.probability=1.0
+
+    # Send traces to your Sumo Logic OTLP/HTTP source.
+    management.opentelemetry.tracing.export.otlp.endpoint=${OTEL_EXPORTER_OTLP_ENDPOINT}/v1/traces
+    management.opentelemetry.tracing.export.otlp.transport=http-protobuf
+    ```
+
+    **Run the following code**:
+
+    ```java
+    import org.springframework.ai.chat.client.ChatClient;
+    import org.springframework.boot.CommandLineRunner;
+    import org.springframework.boot.SpringApplication;
+    import org.springframework.boot.autoconfigure.SpringBootApplication;
+    import org.springframework.context.annotation.Bean;
+
+    @SpringBootApplication
+    public class App {
+      public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+      }
+
+      @Bean
+      CommandLineRunner run(ChatClient.Builder builder) {
+        return args -> System.out.println(
+            builder.build().prompt().user("Say hello in five words.").call().content());
+      }
+    }
+    ```
+
+    :::note
+    Of the [Step 1](#step-1-set-the-environment-variables) variables, this example uses only `OTEL_EXPORTER_OTLP_ENDPOINT`. The service name comes from `spring.application.name`, so `OTEL_SERVICE_NAME` has no effect. `OTEL_METRICS_EXPORTER` and `OTEL_LOGS_EXPORTER` have no effect because Spring Boot exports traces only.
+    :::
+
+    **Additional resources**:
+    - [Spring AI observability](https://docs.spring.io/spring-ai/reference/observability/index.html)
+    - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
+
+  </details>
+
+  <details>
+    <summary>LangChain4j</summary>
+
+    Traces chat model calls made with [LangChain4j](https://github.com/langchain4j/langchain4j), the Java counterpart to LangChain. The `langchain4j-observation` module is in beta. It adds a listener that emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
+
+    The listener reports `gen_ai.provider.name`.
+
+    **Requirements**:
+
+    | Library | Version |
+    |:--|:--|
+    | [LangChain4j](https://github.com/langchain4j/langchain4j) (`dev.langchain4j:langchain4j-open-ai`) | 1.24.1 |
+    | LangChain4j observation (`dev.langchain4j:langchain4j-observation`) | 1.24.1-beta34 |
+    | Spring Boot (`spring-boot-starter-actuator`, `spring-boot-starter-opentelemetry`) | 4.2.0 |
+    | Java | 17 |
+
+    **Install**:
+
+    Add the following to your `pom.xml`:
+
+    ```xml
+    <dependencies>
+      <dependency>
+        <groupId>dev.langchain4j</groupId>
+        <artifactId>langchain4j-open-ai</artifactId>
+        <version>1.24.1</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.langchain4j</groupId>
+        <artifactId>langchain4j-observation</artifactId>
+        <version>1.24.1-beta34</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-actuator</artifactId>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-opentelemetry</artifactId>
+      </dependency>
+    </dependencies>
+    ```
+
+    **Add the following to `application.properties`**:
+
+    ```properties
+    spring.application.name=<YOUR_SERVICE_NAME>
+    spring.main.web-application-type=none
+
+    # Keep every trace. The Spring Boot default samples 10%.
+    management.tracing.sampling.probability=1.0
+
+    # Send traces to your Sumo Logic OTLP/HTTP source.
+    management.opentelemetry.tracing.export.otlp.endpoint=${OTEL_EXPORTER_OTLP_ENDPOINT}/v1/traces
+    management.opentelemetry.tracing.export.otlp.transport=http-protobuf
+    ```
+
+    **Run the following code**:
+
+    ```java
+    import dev.langchain4j.model.chat.ChatModel;
+    import dev.langchain4j.model.openai.OpenAiChatModel;
+    import dev.langchain4j.observation.listener.ObservationChatModelListener;
+    import io.micrometer.core.instrument.MeterRegistry;
+    import io.micrometer.observation.ObservationRegistry;
+    import java.util.List;
+    import org.springframework.boot.CommandLineRunner;
+    import org.springframework.boot.SpringApplication;
+    import org.springframework.boot.autoconfigure.SpringBootApplication;
+    import org.springframework.context.annotation.Bean;
+
+    @SpringBootApplication
+    public class App {
+      public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+      }
+
+      @Bean
+      ChatModel chatModel(ObservationRegistry observationRegistry, MeterRegistry meterRegistry) {
+        return OpenAiChatModel.builder()
+            .apiKey(System.getenv("OPENAI_API_KEY"))
+            .modelName("gpt-4o-mini")
+            .listeners(List.of(new ObservationChatModelListener(observationRegistry, meterRegistry)))
+            .build();
+      }
+
+      @Bean
+      CommandLineRunner run(ChatModel model) {
+        return args -> System.out.println(model.chat("Say hello in five words."));
+      }
+    }
+    ```
+
+    Add the listener to each chat model you want to trace.
+
+    :::note
+    Of the [Step 1](#step-1-set-the-environment-variables) variables, this example uses only `OTEL_EXPORTER_OTLP_ENDPOINT`. The service name comes from `spring.application.name`, so `OTEL_SERVICE_NAME` has no effect. `OTEL_METRICS_EXPORTER` and `OTEL_LOGS_EXPORTER` have no effect because Spring Boot exports traces only.
+    :::
+
+    **Additional resources**:
+    - [LangChain4j observability](https://docs.langchain4j.dev/tutorials/observability)
+    - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
+
+  </details>
+
+  ### Other providers in Java (optional)
+
+  If no package covers your provider or SDK, such as the [Anthropic Java SDK](https://github.com/anthropics/anthropic-sdk-java) or the [Google Gen AI Java SDK](https://github.com/googleapis/java-genai), create a span with the OpenTelemetry API and set the `gen_ai.*` attributes on it. Add `io.opentelemetry:opentelemetry-api` to your project. The Java agent supplies the SDK at runtime, so run the application with the agent.
+
+  ```java
+  import io.opentelemetry.api.GlobalOpenTelemetry;
+  import io.opentelemetry.api.common.AttributeKey;
+  import io.opentelemetry.api.trace.Span;
+  import io.opentelemetry.api.trace.SpanKind;
+  import io.opentelemetry.api.trace.StatusCode;
+  import io.opentelemetry.api.trace.Tracer;
+  import io.opentelemetry.context.Scope;
+  import java.util.List;
+
+  Tracer tracer = GlobalOpenTelemetry.getTracer("my-app");
+
+  Span span = tracer.spanBuilder("chat my-model").setSpanKind(SpanKind.CLIENT).startSpan();
+  try (Scope scope = span.makeCurrent()) {
+    span.setAttribute("gen_ai.operation.name", "chat");
+    span.setAttribute("gen_ai.provider.name", "my-provider");
+    span.setAttribute("gen_ai.request.model", "my-model");
+    MyResponse response = callMyModel(prompt);
+    span.setAttribute("gen_ai.usage.input_tokens", response.inputTokens());
+    span.setAttribute("gen_ai.usage.output_tokens", response.outputTokens());
+    span.setAttribute(AttributeKey.stringArrayKey("gen_ai.response.finish_reasons"), List.of(response.finishReason()));
+  } catch (Exception e) {
+    span.recordException(e);
+    span.setStatus(StatusCode.ERROR, e.getMessage());
+    throw e;
+  } finally {
+    span.end();
+  }
+  ```
+
+  For every attribute, see [GenAI client spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) and [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md).
+
+</TabItem>
 </Tabs>
 
 ## Verify data collection
@@ -662,3 +1115,5 @@ Within a few minutes, you should see one row per provider, model, and operation.
 - [OpenTelemetry GenAI Python instrumentations](https://github.com/open-telemetry/opentelemetry-python-genai)
 - [OpenTelemetry Python](https://opentelemetry.io/docs/languages/python/)
 - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
+- [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
+- [OpenTelemetry Java agent](https://github.com/open-telemetry/opentelemetry-java-instrumentation)
