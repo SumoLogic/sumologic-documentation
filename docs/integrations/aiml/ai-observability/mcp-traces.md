@@ -33,52 +33,48 @@ Each MCP call produces two spans in the same trace:
 
 ## Send MCP traces to Sumo Logic
 
-1. In the environment of your MCP server, install the OpenTelemetry packages:
+1. Install the OpenTelemetry packages:
    ```bash
-   pip install "mcp>=2.3.0" opentelemetry-distro opentelemetry-exporter-otlp-proto-http
+   pip install opentelemetry-distro opentelemetry-exporter-otlp-proto-http
    ```
 1. Set the export settings:
    ```bash
    export OTEL_EXPORTER_OTLP_ENDPOINT="<your source URL>"
    export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-   export OTEL_TRACES_EXPORTER=otlp
-   export OTEL_METRICS_EXPORTER=none
-   export OTEL_LOGS_EXPORTER=none
-   export OTEL_RESOURCE_ATTRIBUTES=deployment.environment=production
    ```
-1. Start the MCP server with `opentelemetry-instrument` and a stable service name:
+1. Start the MCP server and client with `opentelemetry-instrument`, each with its own service name:
    ```bash
    OTEL_SERVICE_NAME=weather-mcp-server opentelemetry-instrument python server.py
-   ```
-1. Optional. To also send client spans, start the MCP client or agent the same way, with its own service name:
-   ```bash
    OTEL_SERVICE_NAME=support-agent opentelemetry-instrument python client.py
    ```
 
 ### stdio servers
 
-When an MCP server uses the stdio transport, the client or host application starts it as a subprocess. The MCP SDK passes only a few environment variables to that subprocess, such as `PATH` and `HOME`, so the `OTEL_*` settings from your shell don't reach the server and it sends no spans. Set them in the server configuration instead. For example, in the MCP configuration of an application such as Claude Desktop or an IDE:
+A stdio server is started by its client, which passes it only a few environment variables such as `PATH` and `HOME`. Variables you export in your shell don't reach it. Pass them to the server where it's started:
 
-```json
-{
-  "mcpServers": {
-    "weather": {
-      "command": "opentelemetry-instrument",
-      "args": ["python", "server.py"],
-      "env": {
-        "OTEL_SERVICE_NAME": "weather-mcp-server",
-        "OTEL_EXPORTER_OTLP_ENDPOINT": "<your source URL>",
-        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
-        "OTEL_TRACES_EXPORTER": "otlp",
-        "OTEL_METRICS_EXPORTER": "none",
-        "OTEL_LOGS_EXPORTER": "none"
+- **Your own client code:** pass the environment in `StdioServerParameters`:
+  ```python
+  StdioServerParameters(command="opentelemetry-instrument", args=["python", "server.py"],
+                        env={**os.environ, "OTEL_SERVICE_NAME": "weather-mcp-server"})
+  ```
+- **An application such as Claude Desktop or an IDE:** set them in the `env` block of the server's MCP configuration:
+  ```json
+  {
+    "mcpServers": {
+      "weather": {
+        "command": "/path/to/venv/bin/opentelemetry-instrument",
+        "args": ["/path/to/venv/bin/python", "/path/to/server.py"],
+        "env": {
+          "OTEL_SERVICE_NAME": "weather-mcp-server",
+          "OTEL_EXPORTER_OTLP_ENDPOINT": "<your source URL>",
+          "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf"
+        }
       }
     }
   }
-}
-```
+  ```
 
-Use the full path to `opentelemetry-instrument` and `python` in your virtual environment if the application can't find them, for example `/path/to/venv/bin/opentelemetry-instrument`. If your own code starts the server, pass the same variables in the `env` argument of `StdioServerParameters`.
+In both cases, the client still runs with `opentelemetry-instrument` and the exports from step 2.
 
 :::note
 If you call a third-party MCP server that you don't run, only your client spans reach Sumo Logic. Client spans don't carry the error type, and the **Active MCP Servers** and **MCP Server Scorecard** panels stay empty because they count server spans.
@@ -96,7 +92,7 @@ The command detects the installed libraries, such as `sqlite3`, `psycopg`, `requ
 
 To find out why a tool failed or was slow, copy the `traceid` of the call from **Recent MCP Errors** or **Recent MCP Requests**, and open the trace in Sumo Logic.
 
-To also send the server's application logs, set `OTEL_LOGS_EXPORTER=otlp`. Each log record then carries the trace ID and span ID of the tool call it was written in.
+The server's application logs are also sent, and each log record carries the trace ID and span ID of the tool call it was written in.
 
 ## See MCP calls in the other dashboards
 
