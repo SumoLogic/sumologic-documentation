@@ -929,7 +929,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     ```
 
     :::note
-    Of the [Step 1](#step-1-set-the-environment-variables) variables, this example uses only `OTEL_EXPORTER_OTLP_ENDPOINT`. The service name comes from `spring.application.name`, so `OTEL_SERVICE_NAME` has no effect. `OTEL_METRICS_EXPORTER` and `OTEL_LOGS_EXPORTER` have no effect because Spring Boot exports traces only.
+    Of the [Step 1](#step-1-set-the-environment-variables) variables, this example uses `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME`, and `OTEL_RESOURCE_ATTRIBUTES`. If set, `OTEL_SERVICE_NAME` overrides `spring.application.name`. `OTEL_METRICS_EXPORTER` and `OTEL_LOGS_EXPORTER` have no effect.
     :::
 
     **Additional resources**:
