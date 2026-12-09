@@ -709,7 +709,6 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     import com.openai.client.okhttp.OpenAIOkHttpClient;
     import com.openai.models.chat.completions.ChatCompletionCreateParams;
     import com.openai.models.embeddings.EmbeddingCreateParams;
-    import com.openai.models.responses.ResponseCreateParams;
 
     public class App {
       public static void main(String[] args) {
