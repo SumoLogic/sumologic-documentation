@@ -16,9 +16,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to manage the entire telemetry pipeline and lifecycle. That same data powers DojoAI agents that help detect, investigate, and resolve issues with less manual effort, and it reaches the AI tools you already use through [MCP](/docs/dojo-ai/mcp-server). The platform includes:
 
-* **[Data Pipelines](/docs/manage/data-pipelines)**. Collect, enrich, reduce, and route telemetry before it reaches its destination.
+* **[Data Pipelines](/docs/manage/data-pipelines)**. Collect, enrich, reduce, and route telemetry before it lands, so your data is clean, governed, and cost-controlled.
 * **[Log Analytics](/docs/search) and [Cloud SIEM](/docs/cse)**. Search logs, monitor application health, and detect and investigate threats across security and operational data.
-* **[DojoAI](/docs/dojo-ai)**. Put agents to work to investigate threats and incidents, analyze logs, and optimize your platform, or build your own agents in DojoAI Studio.
+* **[DojoAI](/docs/dojo-ai)**. Put agents to work to investigate threats and incidents, analyze logs, and optimize your platform, or build your own agents in [Dojo Studio](/docs/dojo-ai/dojo-studio).
 
 Let's get started!
 
