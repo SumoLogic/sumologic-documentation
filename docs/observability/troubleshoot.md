@@ -23,4 +23,6 @@ You can also leverage [Behavior Insights](/docs/search/behavior-insights) to und
 
 You can use [Log Search](/docs/search/get-started-with-search/search-page) to do ad hoc searches on your data to quickly validate or debunk hypotheses and narrow down your investigation scope. You can also do rich analytics on unstructured data to uncover patterns that will help you find interesting insights that help you find the root cause. 
 
+You can also ask [Mobot](/docs/dojo-ai/mobot) questions about your log data in plain language, without writing a query. For example, `Are there any error spikes happening in the last 15 minutes?`
+
 <img src={useBaseUrl('img/observability/log-search-example.png')} alt="Log search example" style={{border: '1px solid gray'}} width="800" />

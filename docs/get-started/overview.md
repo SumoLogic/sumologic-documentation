@@ -2,18 +2,23 @@
 id: overview
 title: Introduction to Sumo Logic
 sidebar_label: Intro to Sumo Logic
+description: Learn how Sumo Logic collects, analyzes, and acts on your telemetry, from collectors and sources to account setup, with DojoAI agents and MCP on the same data.
+keywords:
+  - sumo logic
+  - collectors
+  - sources
+  - telemetry
+  - dojoai
+  - mcp server
+  - account setup
 ---
 
 import Iframe from 'react-iframe';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic puts the power of data analytics at the fingertips of everyone on your team. Our pre-configured searches and at-a-glance visual dashboards make it easy to search, filter, and analyze your data.
+Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to search, detect, and investigate across security and operational data. [DojoAI](/docs/dojo-ai) agents help investigate and resolve issues on that same data, and [MCP](/docs/dojo-ai/mcp-server) brings it to the AI tools you already use.
 
-Sumo Logic empowers your team with advanced data analytics, making it simple to transform complex data into actionable insights. With pre-configured searches and intuitive, visual dashboards, anyone on your team can quickly search, filter, and analyze data without requiring deep technical expertise.
-
-Our real-time, at-a-glance visualizations provide continuous monitoring of your application and network health, security, and performance. These insights enable proactive troubleshooting and faster resolution of issues, helping your team stay ahead in an ever-changing digital landscape.
-
-Visual displays of real-time data allow you to monitor the health, fitness, and security of your application and network, providing insights for troubleshooting and timely resolutions.
+Pre-configured searches and real-time dashboards let anyone on your team search, filter, and analyze data without deep technical expertise. You can monitor the health, security, and performance of your applications and network, troubleshoot proactively, and resolve issues faster. Read on to learn how data gets from your environment into Sumo Logic and how to set up your account.
 
 ## Overview
 
@@ -95,7 +100,7 @@ Sumo Logic provides access from anywhere since it is fully browser-based. It als
 
 ## Data Collection strategies
 
-This section describes local collection, centralized collection, and data collection best practices.
+Local collection installs a collector on each machine. Centralized collection uses dedicated machines that gather logs from many hosts. This section describes both, plus data collection best practices.
 
 * [Basics](/docs/send-data/best-practices#local-and-centralized-data-collection). Review the installed collector and its basic concepts. This is a software agent that can be installed on a machine (physical or virtual) to collect logs. The installed collector can be used to collect logs and metrics from the host machine, or from those within the same network as the host machine.
 * [Local Collection](/docs/send-data/best-practices#local-and-centralized-data-collection). Review local collection and its pros and cons. Local collector installation is the concept of installing a collector agent onto each and every target machine (a 1-to-1 relationship between collectors and hosts). This concept is usually accomplished using some level of automation tooling (Chef, Puppet, Terraform, Ansible, Shell Scripting, and so on). The collectors will use the compute and memory resources from their host machines and will require outbound internet access in order to send the logs to Sumo Logic.

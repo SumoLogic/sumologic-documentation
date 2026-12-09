@@ -3503,7 +3503,7 @@ integrations: [
         },
         {
           type: 'category',
-          label: 'Sumo Logic MCP Server ✨',
+          label: 'MCP Server ✨',
           collapsible: true,
           collapsed: true,
           link: {type: 'doc', id: 'dojo-ai/mcp-server/index'},

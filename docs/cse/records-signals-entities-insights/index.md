@@ -6,6 +6,8 @@ description: Understand how Sumo Logic Cloud SIEM uses records, signals, and ent
 
 Learn about insight generation, working with entities, and how to query Cloud SIEM records. 
 
+The [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) automatically investigates Cloud SIEM insights and delivers an evidence-backed verdict on each one.
+
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 In this section, we'll introduce the following concepts:
