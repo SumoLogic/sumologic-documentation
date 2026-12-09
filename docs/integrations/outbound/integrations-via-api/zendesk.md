@@ -27,12 +27,12 @@ This integration streamlines ticket lifecycle management, from creation to resto
 
 This integration supports the following authentication methods:
 
-* OAuth. Recommended. For setup instructions, see [Using OAuth authentication with your application](https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application).
+* OAuth (recommended). This method uses the client credentials grant, which requires a confidential OAuth client. Actions are performed as the user who created the client. To create a client, see [Using OAuth authentication with your application](https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application). To learn about the grant type, see [OAuth Tokens for Grant Types](https://developer.zendesk.com/api-reference/ticketing/oauth/grant_type_tokens/).
 * Username and API token. For setup instructions, see [Managing API token access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_tcb_fk1_2yb).
 * Username and password. For setup instructions, see [Managing password access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_zbv_ck1_2yb).
 
 :::important
-Zendesk is deprecating API token authentication. Use OAuth for new connections, and update existing connections to OAuth to avoid disruption. Username with API token or password remains available for backward compatibility.
+Zendesk is deprecating basic authentication (username with an API token or password). Use OAuth for new connections, and update existing connections to OAuth to avoid disruption. Basic authentication remains available for backward compatibility.
 :::
 
 Consult the guide for your chosen authentication method to activate the API and generate the necessary credentials.
@@ -50,13 +50,17 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 * <IntegrationLabel/>
 * **URL**. Enter your Zendesk URL, for example, `https://your-domain.zendesk.com`.
 
+* **Authentication Type**. Select the authentication method. For OAuth, select **OAuth (Client Credentials)**.
+
 * **Client ID**. Enter the client ID of your Zendesk OAuth client. Required for OAuth authentication.
 
 * **Client Secret**. Enter the client secret of your Zendesk OAuth client. Required for OAuth authentication.
 
+* **Scope**. Enter a space-separated list of OAuth scopes, for example, `tickets:read tickets:write users:read`. Required for OAuth authentication. A scope that is too narrow causes `403` or `invalid_scope` errors.
+
 * **Username**. Enter the username of a Zendesk admin user authorized to authenticate the integration. Required for API token or password authentication.
 
-* **API Token**. Enter your [Zendesk API token](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_bsw_lfg_mmb).
+* **API Token**. Enter your [Zendesk API token](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_bsw_lfg_mmb). For API token or password authentication, enter either an API token or a password.
 
 * **Password**. Enter the password for the admin user.
 * <IntegrationTimeout/>
@@ -72,7 +76,7 @@ For information about Zendesk, see [Zendesk documentation](https://www.zendesk.c
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.6.0 | December 10, 2026 | Added OAuth authentication for the integration and all of its actions. Zendesk is deprecating API token authentication, so use OAuth for new and existing connections. Username with API token or password remains available for backward compatibility. |
+| v1.6.0 | December 10, 2026 | Added OAuth authentication for the integration and all of its actions. Zendesk is deprecating basic authentication (username with an API token or password), so use OAuth for new and existing connections. Username with API token or password remains available for backward compatibility. |
 | v1.5 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.4 | March 21, 2024 | <ul><li>Changed the "Description" field type to textarea in the **Create Ticket** action.</li><li>Changed the "Comment" field type to textarea in the **Update Ticket** action.</li></ul> |
 | v1.3 | July 6, 2023 | Updated the **Create Ticket** and **Update Ticket** actions. |
