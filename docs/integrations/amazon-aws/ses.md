@@ -1,7 +1,7 @@
 ---
 id: ses
 title: Amazon SES
-description: The Sumo Logic App for Amazon SES provides operational insight into Amazon Simple Email Service. The app includes dashboards that allow you to  view information about bounced notifications, delivered notifications, and CloudTrail events.
+description: The Sumo Logic App for Amazon SES provides operational insight into Amazon Simple Email Service. View bounced, delivered, and complaint notifications and CloudTrail events.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -9,7 +9,7 @@ import CollBegin from '../../reuse/collection-should-begin-note.md';
 
 <img src={useBaseUrl('img/integrations/amazon-aws/ses.png')} alt="SES icon" width="50"/>
 
-Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and receiving service. The Sumo Logic App for Amazon SES helps you monitor the email platform activities. The app uses CloudTrail events and SES notifications, and provides pre-configured dashboards that provide insights on the status of the email delivery including bounced notifications, delivered notifications, and various SES CloudTrail events.
+Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and receiving service. The Sumo Logic App for Amazon SES helps you monitor the email platform activities. The app uses CloudTrail events and SES notifications (identity notifications and configuration set events), and provides pre-configured dashboards that provide insights on the status of the email delivery including bounced notifications, delivered notifications, and various SES CloudTrail events.
 
 ## Log types
 
@@ -19,6 +19,26 @@ The Amazon SES App uses:
 
 Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and receiving service. The Amazon SES App helps you monitor the email platform activities, utilizing CloudTrail events and SES notifications (via SNS).
 
+### SES notification formats
+
+Amazon SES publishes notifications in two formats, depending on where you configure the notifications. The app supports both formats.
+
+| | Identity notifications | Configuration set event destinations |
+|:--|:--|:--|
+| Where to configure | **Identities** > your domain or email address > **Notifications** tab | **Configuration sets** > your configuration set > **Event destinations** tab |
+| Event type field | `notificationType` | `eventType` |
+| Supported events for the app | Bounce, Complaint, Delivery | Bounce, Complaint, Delivery |
+| Other events published | None | Send, Open, Click, Reject, DeliveryDelay, RenderingFailure, Subscription |
+| Extra metadata | None | Headers, tags (for example, configuration set, TLS version, recipient internet service provider, caller identity) |
+| Destinations | SNS topic | SNS, Amazon Data Firehose, CloudWatch, EventBridge |
+
+The `bounce`, `complaint`, and `delivery` blocks have the same structure in both formats. The dashboards read either `notificationType` or `eventType`, so panels show data whichever format your logs use.
+
+:::note
+If you enable both settings for the same identity, SES publishes two log entries for each event, one in each format. Dashboard counts include both entries. To avoid duplicate counts, send notifications to Sumo Logic using only one of the two settings.
+:::
+
+In configuration set logs, `mail.sourceIp` is not present. SES records the sending IP address in `mail.tags` as `ses:source-ip`, so panels that use the source IP address show no value for these logs.
 
 ### Sample log messages
 
@@ -69,24 +89,32 @@ Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and rece
 }
 ```
 
-```json title="SES log"
+```json title="SES log (identity notifications, notificationType)"
 {"notificationType":"Delivery","mail":{"timestamp":"2018-02-08T18:18:09.060Z","source":"Sumo Logic <service@sumologic.com>","sourceArn":"arn:aws:ses:us-west-3:123456789029:identity/service@sumologic.com","sourceIp":"19.171.22.2","sendingAccountId":"122226337001","messageId":"010001606dc7dea0-91abab6b-b5fc-47as-921f-813c92ac40ud-000000","destination":["bob@example.com"]},"delivery":{"timestamp":"2017-12-19T07:58:23.735Z","processingTimeMillis":865,"recipients":["jason@sumo.com"],"smtpResponse":"250 2.0.0 OK 1513670303 h58si3264405qta.418 - gsmtp","remoteMtaIp":"169.107.162.237","reportingMTA":"a9-19.smtp-out.amazonses.com"}}
 {"notificationType":"Bounce","bounce":{"bounceType":"Permanent","bounceSubType":"Suppressed","bouncedRecipients":[{"emailAddress":"larry@customer.com","action":"failed","status":"5.1.1","diagnosticCode":"Amazon SES has suppressed sending to this address because it has a recent history of bouncing as an invalid address. For more information about how to remove an address from the suppression list, see the Amazon SES Developer Guide: http://docs.aws.amazon.com/ses/latest...ssionlist.html "}],"timestamp":"2018-04-12T11:46:41.807Z","feedbackId":"010001606e10a2db-3807dda0-4311-4b62-b883-8e0cb4122954-000000","reportingMTA":"dns; amazonses.com"},"mail":{"timestamp":"2017-12-19T09:17:52.309Z","source":"Sumo Logic <service@sumologic.com>","sourceArn":"arn:aws:ses:us-east-3:123456789029:identity/service@sumologic.com","sourceIp":"169.107.162.237","sendingAccountId":"123456789029","messageId":"010001606e109e93-29782834-7101-4a4a-abbd-2d3e971d1173-000000","destination":["naren@demo.com"]}}
 {"notificationType":"Complaint","complaint":{"complainedRecipients":[{"emailAddress":"nathan@sumodemoacme.com"}],"timestamp":"2018-04-12T12:25:07.641Z","feedbackId":"01000162b539f06b-d701b0a8-bde5-48ea-85b2-a8a58e4de012-000000","userAgent":"AOL SComp","complaintFeedbackType":"abuse","arrivalDate":"2018-04-12T12:25:07.641Z"},"mail":{"timestamp":"2018-04-12T12:25:07.641Z","source":"Sumo Logic Information <service@sumologic.com>","sourceArn":"arn:aws:ses:us-west-2:123456789029:identity/service@sumologic.com","sourceIp":"147.106.118.104","sendingAccountId":"123456789029","messageId":"0100016292d33f2f-6a6d0111-cfb3-499b-a667-9edae2d901c5-000000","destination":(["jackson@longsumo.com"]}}
 ```
 
+```json title="SES log (configuration set event destination, eventType)"
+{"eventType":"Bounce","bounce":{"feedbackId":"0100019308627b77-16a95a58-59ff-4cde-b67e-8df13839e2f7-000000","bounceType":"Transient","bounceSubType":"MailboxFull","bouncedRecipients":[{"emailAddress":"john.doe@example.com","action":"failed","status":"4.2.2","diagnosticCode":"smtp; 452 4.2.2 Mailbox full"}],"timestamp":"2024-11-08T14:35:10.000Z","reportingMTA":"dns; amazonses.com"},"mail":{"timestamp":"2024-11-08T14:35:07.000Z","source":"service@sumologic.com","sourceArn":"arn:aws:ses:us-east-1:123456789029:identity/sumologic.com","sendingAccountId":"123456789029","messageId":"01000194086374b5-b1ed3gfd-fg10-541f-b650-d8091ed7e2284-000000","destination":["john.doe@example.com"],"headersTruncated":false,"headers":[{"name":"From","value":"service@sumologic.com"},{"name":"To","value":"john.doe@example.com"},{"name":"Subject","value":"Account notification"}],"commonHeaders":{"from":["service@sumologic.com"],"to":["john.doe@example.com"],"subject":"Account notification"},"tags":{"ses:configuration-set":["my-config-set"],"ses:source-ip":["192.0.2.10"],"ses:from-domain":["sumologic.com"],"ses:caller-identity":["ses-sender-role"],"ses:operation":["SendEmail"],"ses:source-tls-version":["TLSv1.2"],"ses:recipient-isp":["Gmail"],"ses:sender-identity":["sumologic.com"]}}}
+```
+
 
 ### Sample queries
 
+The following query works with both log formats. It reads `notificationType` or `eventType` and uses whichever field is present.
+
 ```sumo title="Top bounced email addresses"
-(_sourceCategory=aws-ses or _sourceCategory=AWS/SES/Notifications) "\"notificationType\":\"Bounce\""
+(_sourceCategory=aws-ses or _sourceCategory=AWS/SES/Notifications) "Bounce"
 | json "notificationType" nodrop
+| json "eventType" nodrop
+| if(isNull(notificationType) OR notificationType="", eventType, notificationType) as eventtype
 | json "bounce.bounceSubType" as bounceSubType nodrop
 | json "bounce.bounceType" as bounceType nodrop
 | json "bounce.bouncedRecipients" as bouncedRecipients nodrop
-| parse regex field=bouncedRecipients "\"emailAddress\":\"(?[^\"]*)\"" multi
+| parse regex field=bouncedRecipients "\"emailAddress\":\"(?<BouncedemailAddress>[^\"]*)\"" multi
 | parse field=BouncedemailAddress "*@*" as name, domain
-| where notificationType="Bounce"
+| where eventtype="Bounce"
 | count as eventCount by BouncedemailAddress
 | sort by eventCount, BouncedemailAddress
 | limit 10
@@ -225,6 +253,10 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
     * Go to **AWS Account > SNS service**, and select the subscription you just created. Then, choose **Confirm Subscription**, paste the SubscribeURL, and click **Confirm Subscription**.
 7. Select the subscription, then under **Other Subscription actions** or **Actions**, select **Edit Subscription Attributes**, check the check box for **Raw message delivery**, and click **Set Subscription attributes**. This delivers a message to Sumo Logic source with only one field as raw.
 8. After completing successful subscription, Configure Notifications Using the Amazon SES Console. For detailed instructions, see the [Amazon documentation](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/configure-sns-notifications.html#configure-feedback-notifications-console).
+
+:::note
+To collect configuration set events instead of identity notifications, add an SNS event destination to your configuration set (**Configuration sets** > your configuration set > **Event destinations**), and select the SNS topic you subscribed to Sumo Logic. Select the **Bounce**, **Complaint**, and **Delivery** event types at a minimum. For details, see the [Amazon documentation](https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications-sns.html). Use only one of the two settings for the same identity to avoid duplicate logs.
+:::
 
 :::note
 SES sends notifications to SNS in a JSON format. Any notification sent through SNS is by default wrapped into a JSON message. This then creates a nested JSON that is a nearly unreadable message. To prevent the problem of nested JSON messages, we highly recommend configuring SNS to use [raw message ](https://docs.aws.amazon.com/sns/latest/dg/large-payload-raw-message.html)delivery option.
