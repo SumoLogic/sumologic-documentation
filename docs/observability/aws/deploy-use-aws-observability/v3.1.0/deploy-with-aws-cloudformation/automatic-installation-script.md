@@ -123,6 +123,7 @@ chmod +x DeployAWSOPosix.sh
 | Auto Subscribe Log Groups | Both |
 | Auto Subscribe Log Group Pattern | `\/aws\/(lambda\|apigateway\|rds)` |
 | Auto Subscribe Log Group By Tags | empty |
+| Enable S3 auto replay for the Kinesis Firehose Log Source | Yes |
 
 ### Section 8: Sumo Logic AWS ELB Classic Log Source
 

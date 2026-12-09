@@ -111,6 +111,25 @@ The Terraform solution gives you the option to install the solution apps using a
 
 In the sections of the Terraform scripts or CloudFormation template that relate to creating Sumo Logic sources, you can specify an existing S3 bucket to store the logs that the source collects. If you don’t supply a bucket name, the template will create a new one. We recommend you use an existing bucket if possible. 
 
+#### Failed logs bucket for the Kinesis Firehose Log Source
+
+When you collect CloudWatch logs with the Kinesis Firehose Log Source, Amazon Kinesis Data Firehose writes any log messages that it fails to deliver to Sumo Logic into an S3 bucket. The bucket is empty until a delivery fails.
+
+By default, the solution configures S3 auto replay on the source, so Sumo Logic reads these failed messages from the bucket and ingests them automatically. It scans the bucket every 5 minutes, so a replayed message can take several minutes to appear after Firehose writes it. The source reads the following location:
+
+| Deployment | Failed logs location |
+|:--|:--|
+| CloudFormation | `SumoLogic-Kinesis-Failed-Logs/http-endpoint-failed/*` |
+| Terraform | `http-endpoint-failed/*` at the root of the bucket |
+
+Sumo Logic assumes an IAM role to read the bucket. The solution creates this role for you. It has read-only access to the failed logs bucket. You can turn replay off during deployment. For the options, see [CloudFormation](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-aws-cloudformation/#step-7-sumo-logic-aws-cloudwatch-logs) and [Terraform](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-terraform/#cloudwatch_logs_source_details).
+
+:::important
+Neither Amazon Kinesis Data Firehose nor Sumo Logic deletes the failed log objects from the bucket, including after they are ingested. The bucket keeps growing for as long as deliveries fail, and you pay for the S3 storage. Monitor the size of the bucket and decide how long you need to retain these objects. Do not apply an S3 lifecycle rule to the whole bucket if the same bucket also holds logs for other Sumo Logic sources, such as Application Load Balancer, Classic Load Balancer, or CloudTrail logs. Limit any rule to the prefix that holds the failed logs.
+:::
+
+Because the bucket may contain objects, deleting the CloudFormation stack fails until you empty the bucket. Empty the bucket, then delete the stack again.
+
 ### Do you use AWS Control Tower?
 
 If you use AWS Control Tower to manage your accounts, see the [Sumo Logic-AWS Control Tower integration guide](https://d1.awsstatic.com/Marketplace/solutions-center/downloads/SumoLogic-AWS-ControlTower-Implementation%20Guide-v2.0.pdf)
