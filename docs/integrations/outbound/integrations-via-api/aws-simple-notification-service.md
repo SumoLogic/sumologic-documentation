@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/aws.png')} alt="aws" width="50"/>
 
 ***Version: 1.6.0  
-Updated: December 8, 2026***
+Updated: December 9, 2026***
 
 [Amazon Simple Notification Service (SNS)](https://docs.aws.amazon.com/sns/) is a pub/sub messaging and mobile notifications service for coordinating the delivery of messages to subscribing endpoints and clients.
 
@@ -91,11 +91,11 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 ## Change Log
 
-| Version | Date | Description |
-|:--|:--|:--|
-| v1.6.0 | December 8, 2026 | <ul><li>Added pagination support (`NextToken`) to **List Topics** and **List Sandbox Phone Numbers**.</li><li>Added input validation and clearer error messages for required ARN fields and **Send Message** payloads.</li><li>Added a read timeout and improved proxy and session token handling.</li><li>Fixed JSON output for responses that contain date and time values.</li><li>Added a message ID table view to **Send Message**.</li></ul> |
-| v1.4 | July 23, 2026 | Resolved an issue where the integration fails due to deprecated dependency warnings. |
-| v1.3 | August 19, 2025 | Added IAM Role Support. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
-| v1.2 | June 15, 2023 | Updated the integration with Environmental Variables. |
-| v1.1 | March 3, 2023 | Updated the integration field labels. |
+| Version | Date             | Description |
+|:--|:-----------------|:--|
+| v1.6.0 | December 9, 2026 | <ul><li>Added pagination support (`NextToken`) to **List Topics** and **List Sandbox Phone Numbers**.</li><li>Added input validation and clearer error messages for required ARN fields and **Send Message** payloads.</li><li>Added a read timeout and improved proxy and session token handling.</li><li>Fixed JSON output for responses that contain date and time values.</li><li>Added a message ID table view to **Send Message**.</li></ul> |
+| v1.4 | July 23, 2026    | Resolved an issue where the integration fails due to deprecated dependency warnings. |
+| v1.3 | August 19, 2025  | Added IAM Role Support. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
+| v1.2 | June 15, 2023    | Updated the integration with Environmental Variables. |
+| v1.1 | March 3, 2023    | Updated the integration field labels. |
 | | January 30, 2023 | Initial release of the AWS Simple Notification Service integration. |
