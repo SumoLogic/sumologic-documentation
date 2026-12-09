@@ -834,7 +834,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     For tool use, add a `toolConfig` with your tool specification to the `converse` request. A response with `stopReason=tool_use` means the model requested a tool call.
 
     **Additional resources**:
-    - [OpenTelemetry Java agent: AWS SDK 2.x](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-openai)
+    - [OpenTelemetry Java agent: AWS SDK 2.x](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/aws-sdk/aws-sdk-2.2)
     - [OpenTelemetry Java agent supported libraries](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/docs/supported-libraries.md)
     - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
 
