@@ -55,8 +55,8 @@ The following providers and frameworks have been tested with OpenTelemetry. any 
 ### Prerequisites
 
 - Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
-- Use Python 3.10 or later, Node.js 22.15 or later, or Java 17 or later.
-- Use one virtual environment (Python) or one project (Node.js) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
+- Use Python 3.10 or later, Node.js 22.15 or later, Java 17 or later, or .NET 8 or later.
+- Use one virtual environment (Python) or one project (Node.js or .NET) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
 
 ### Step 1. Set the environment variables
 
@@ -75,13 +75,14 @@ export OTEL_LOGS_EXPORTER=none
 
 ### Step 2. Instrument your application
 
-You can use Python, Node.js, or Java to instrument your LLM application directly with OpenTelemetry.
+You can use Python, Node.js, Java, or .NET to instrument your LLM application directly with OpenTelemetry.
 
 <Tabs
   values={[
     {label: 'Python', value: 'Python'},
     {label: 'Node.js', value: 'Node.js'},
     {label: 'Java', value: 'Java'},
+    {label: '.NET', value: 'DotNet'},
   ]}>
 
 <TabItem value="Python">
@@ -1118,6 +1119,171 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   For every attribute, see [GenAI client spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) and [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md).
 
 </TabItem>
+
+<TabItem value="DotNet">
+
+  ### Set up the exporter for .NET
+
+  .NET applications use the [Microsoft.Extensions.AI](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai) (MEAI) abstractions. Its `UseOpenTelemetry` middleware emits `gen_ai.*` client spans for chat calls and `execute_tool` spans for function calls, so you don't need a separate instrumentation package.
+
+  1. Add the packages to your project:
+
+      ```
+      dotnet add package Microsoft.Extensions.AI
+      dotnet add package Microsoft.Extensions.AI.OpenAI
+      dotnet add package OpenTelemetry
+      dotnet add package OpenTelemetry.Exporter.OpenTelemetryProtocol
+      ```
+
+      `Microsoft.Extensions.AI.OpenAI` is the provider package for OpenAI. Use the matching package for your provider, such as `Microsoft.Extensions.AI.AzureAIInference`.
+
+  1. Set the OTLP protocol, in addition to the variables from [Step 1](#step-1-set-the-environment-variables). The .NET exporter defaults to gRPC, but Sumo Logic accepts OTLP over HTTP:
+
+      ```
+      export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+      ```
+
+  1. Register a tracer provider that subscribes to the MEAI activity source. Add this code at the start of your application:
+
+      ```csharp
+      using OpenTelemetry;
+      using OpenTelemetry.Trace;
+
+      const string SourceName = "Microsoft.Extensions.AI";
+
+      // Endpoint, service.name and deployment.environment come from the
+      // OTEL_EXPORTER_OTLP_ENDPOINT, OTEL_SERVICE_NAME and OTEL_RESOURCE_ATTRIBUTES env vars.
+      using var tracerProvider = Sdk.CreateTracerProviderBuilder()
+          .AddSource(SourceName)
+          .AddOtlpExporter()
+          .Build();
+      ```
+
+      The name in `AddSource` must match the `sourceName` you pass to `UseOpenTelemetry`. Otherwise the spans are created but never exported. Don't register a meter provider. Sumo Logic drops OTLP histogram metrics, so send traces only.
+
+  1. Flush spans before the process exits. This matters for short-lived programs:
+
+      ```csharp
+      tracerProvider.ForceFlush();
+      ```
+
+      In a long-running service, skip the flush. Spans are sent in batches.
+
+  .NET doesn't read a `.env` file by itself. Set the variables in your shell, launch profile, or container.
+
+  <details>
+    <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
+
+    Traces chat calls, streamed chat calls, and tool calls made through an `IChatClient` built with [Microsoft.Extensions.AI](https://www.nuget.org/packages/Microsoft.Extensions.AI).
+
+    **Run the following code after the [.NET exporter setup](#set-up-the-exporter-for-net)**:
+
+    ```csharp
+    using System.ComponentModel;
+    using Microsoft.Extensions.AI;
+    using OpenAI;
+
+    var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+
+    // For a gateway, pass OpenAIClientOptions { Endpoint = new Uri("https://openrouter.ai/api/v1") }
+    // as the second argument: new OpenAIClient(new ApiKeyCredential(apiKey), options).
+    using IChatClient client = new ChatClientBuilder(
+            new OpenAIClient(apiKey).GetChatClient("gpt-4o-mini").AsIChatClient())
+        .UseFunctionInvocation()
+        .UseOpenTelemetry(sourceName: SourceName)
+        .Build();
+
+    [Description("Gets the current weather for a city")]
+    static string GetWeather([Description("City name")] string city) => $"It is 21C and sunny in {city}.";
+
+    // Chat
+    var response = await client.GetResponseAsync("In one sentence, what is OpenTelemetry?");
+    Console.WriteLine(response.Text);
+
+    // Streaming
+    await foreach (var update in client.GetStreamingResponseAsync("Count from 1 to 5."))
+        Console.Write(update.Text);
+
+    // Tool call: produces a chat span and an execute_tool span
+    var options = new ChatOptions { Tools = [AIFunctionFactory.Create(GetWeather)] };
+    var toolResponse = await client.GetResponseAsync("What's the weather in Pune?", options);
+    Console.WriteLine(toolResponse.Text);
+
+    tracerProvider.ForceFlush();
+    ```
+
+    Keep `UseOpenTelemetry` after `UseFunctionInvocation` in the builder. That order puts the whole tool loop inside the trace and gives each model call its own span. Make every model call through the built `IChatClient`. A call made directly on `OpenAIClient` or `HttpClient` isn't traced.
+
+    **Additional resources**:
+    - [Microsoft.Extensions.AI libraries](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai)
+    - [OpenTelemetry .NET](https://opentelemetry.io/docs/languages/dotnet/)
+
+  </details>
+
+  ### Track conversations in .NET (optional)
+
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
+
+  Set `ConversationId` on the `ChatOptions` you pass to the client. The MEAI middleware copies it to `gen_ai.conversation.id` on the chat span:
+
+  ```csharp
+  var options = new ChatOptions { ConversationId = "<ID>" };
+  var reply = await client.GetResponseAsync("Hello", options);
+  ```
+
+  Calls made without `ConversationId` have no conversation ID.
+
+  ### Capture prompts and responses in .NET (optional)
+
+  :::info
+  Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
+  :::
+
+  Content is the text your application exchanges with the model:
+  * Prompts and system instructions.
+  * Model responses.
+  * Tool call arguments and results.
+
+  Only the **Prompt and Response Analytics** dashboard and the tool input and output panels use content. All other panels work without it.
+
+  MEAI doesn't capture content by default. Set the following environment variable to record prompts, responses, system instructions, and tool call content as span attributes:
+
+  ```
+  export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true
+  ```
+
+  You can also set `EnableSensitiveData` in code, for example `.UseOpenTelemetry(sourceName: SourceName, configure: c => c.EnableSensitiveData = true)`. Don't hardcode it to `true` in production. Prefer the environment variable so you can turn capture off without a redeploy.
+
+  ### Other providers in .NET (optional)
+
+  Any provider that has a Microsoft.Extensions.AI `IChatClient` implementation works with the same `ChatClientBuilder` pipeline. If none exists for your SDK, wrap it in your own `IChatClient`, or create a span with `ActivitySource` and set the `gen_ai.*` attributes on it. Subscribe your source name with `AddSource`:
+
+  ```csharp
+  using System.Diagnostics;
+
+  var source = new ActivitySource("my-app");
+
+  using var activity = source.StartActivity("chat my-model", ActivityKind.Client);
+  activity?.SetTag("gen_ai.operation.name", "chat");
+  activity?.SetTag("gen_ai.provider.name", "my-provider");
+  activity?.SetTag("gen_ai.request.model", "my-model");
+  try
+  {
+      var response = await CallMyModel(prompt);
+      activity?.SetTag("gen_ai.usage.input_tokens", response.InputTokens);
+      activity?.SetTag("gen_ai.usage.output_tokens", response.OutputTokens);
+      activity?.SetTag("gen_ai.response.finish_reasons", new[] { response.FinishReason });
+  }
+  catch (Exception e)
+  {
+      activity?.SetStatus(ActivityStatusCode.Error, e.Message);
+      throw;
+  }
+  ```
+
+  For every attribute, see [GenAI client spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) and [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md).
+
+</TabItem>
 </Tabs>
 
 ## Verify data collection
@@ -1136,3 +1302,5 @@ Within a few minutes, you should see one row per provider, model, and operation.
 - [OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/)
 - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
 - [OpenTelemetry Java agent](https://github.com/open-telemetry/opentelemetry-java-instrumentation)
+- [OpenTelemetry .NET](https://opentelemetry.io/docs/languages/dotnet/)
+- [Microsoft.Extensions.AI libraries](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai)
