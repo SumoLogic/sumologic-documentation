@@ -1,6 +1,7 @@
 ---
 slug: /dojo-ai
 title: DojoAI
+sidebar_label: DojoAI ✨
 description: Find Sumo Logic's AI capabilities in one place, including Mobot, the DojoAI agents, tools, and skills, and the MCP server for connecting external AI clients.
 keywords:
   - ai
