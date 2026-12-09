@@ -31,8 +31,10 @@ AWS Observability Solution (S3 Link for CloudFormation template): `https://sumol
 New Features:
 * Supports installing and upgrading AWS Observability with the Sumo Logic API allowlist enabled. Deploy the new `static_outbound_ip.template.yaml` network template first, add the IP from its `SSMNatPublicIpParameter` output to the allowlist, then deploy AWS Observability, which attaches the Lambda functions that call Sumo Logic APIs to the VPC automatically. See [Deploy AWS Observability with the Sumo Logic API Allowlist](/docs/observability/aws/other-configurations-tools/static-outbound-ip-api-allowlist/).
 * Log groups are now subscribed when a matching tag is added to an existing log group, not only when the log group is created with the tag.
+* Supports S3 auto replay for the Kinesis Firehose Log Source (CloudFormation and Terraform). Sumo Logic now ingests the logs that Kinesis Firehose failed to deliver and stored in the failed logs S3 bucket. It is on by default and can be turned off with the **Enable S3 auto replay for the Kinesis Firehose Log Source** parameter (CloudFormation) or `enable_s3_auto_replay` in `bucket_details` (Terraform). For more information, see [Failed logs bucket for the Kinesis Firehose Log Source](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/before-you-deploy/#failed-logs-bucket-for-the-kinesis-firehose-log-source).
 
 Updates:
+* **Terraform:** The Kinesis Firehose Log Source is now created as a `sumologic_kinesis_log_source` resource, so by default an update recreates the source with a new ID and URL. To keep the existing source, follow the steps in [Update the AWS Observability Stack with Terraform](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-terraform/update-aws-observability-stack-terraform/#updating-the-kinesis-firehose-log-source-s3-auto-replay).
 * Changing **Tags for filtering CloudWatch Log Groups** now subscribes existing log groups that match the new tags, when **Subscribe log groups to destination** is **Existing** or **Both**.
 * The log group connector Lambda function now writes its own logs to CloudWatch.
 * Upgraded SAM app versions:
