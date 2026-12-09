@@ -899,7 +899,10 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     # Send traces to your Sumo Logic OTLP/HTTP source.
     management.opentelemetry.tracing.export.otlp.endpoint=${OTEL_EXPORTER_OTLP_ENDPOINT}/v1/traces
-    management.opentelemetry.tracing.export.otlp.transport=http-protobuf
+    management.opentelemetry.tracing.export.otlp.transport=http
+
+    # Sumo Logic drops OTLP histogram metrics, so send traces only.
+    management.otlp.metrics.export.enabled=false
     ```
 
     **Run the following code**:
