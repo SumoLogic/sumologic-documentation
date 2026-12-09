@@ -1,19 +1,20 @@
 ---
 slug: /get-started
 title: Welcome to Sumo Logic
-description: Get started with Sumo Logic, an AI-powered security and observability platform. Set up your account, connect your data, and investigate issues with DojoAI.
+description: Get started with Sumo Logic, an AI-powered security and observability platform. Set up your account, connect your data, and investigate with DojoAI and MCP.
 keywords:
-  - Sumo Logic
+  - sumo logic
   - security
   - observability
-  - DojoAI
+  - dojoai
+  - mcp server
   - telemetry
-  - Cloud SIEM
+  - cloud siem
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to manage the entire telemetry pipeline and lifecycle, while DojoAI agents help detect, investigate, and resolve issues with less manual effort. The platform includes:
+Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to manage the entire telemetry pipeline and lifecycle. That same data powers DojoAI agents that help detect, investigate, and resolve issues with less manual effort, and it reaches the AI tools you already use through [MCP](/docs/dojo-ai/mcp-server). The platform includes:
 
 * **[Data Pipelines](/docs/manage/data-pipelines)**. Collect, enrich, reduce, and route telemetry before it reaches its destination.
 * **[Log Analytics](/docs/search) and [Cloud SIEM](/docs/cse)**. Search logs, monitor application health, and detect and investigate threats across security and operational data.

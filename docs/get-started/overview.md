@@ -2,20 +2,21 @@
 id: overview
 title: Introduction to Sumo Logic
 sidebar_label: Intro to Sumo Logic
-description: Learn how Sumo Logic collects, analyzes, and acts on your telemetry, from collectors and sources to account setup, with DojoAI agents working on the same data.
+description: Learn how Sumo Logic collects, analyzes, and acts on your telemetry, from collectors and sources to account setup, with DojoAI agents and MCP on the same data.
 keywords:
-  - Sumo Logic
+  - sumo logic
   - collectors
   - sources
   - telemetry
-  - DojoAI
+  - dojoai
+  - mcp server
   - account setup
 ---
 
 import Iframe from 'react-iframe';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to search, detect, and investigate across security and operational data, while [DojoAI](/docs/dojo-ai) agents help investigate and resolve issues on the same data.
+Sumo Logic is an AI-powered security and observability platform that transforms your telemetry into trusted, AI-ready data. Security and cloud operations teams use one unified platform to search, detect, and investigate across security and operational data. [DojoAI](/docs/dojo-ai) agents help investigate and resolve issues on that same data, and [MCP](/docs/dojo-ai/mcp-server) brings it to the AI tools you already use.
 
 Pre-configured searches and real-time dashboards let anyone on your team search, filter, and analyze data without deep technical expertise. You can monitor the health, security, and performance of your applications and network, troubleshoot proactively, and resolve issues faster. Read on to learn how data gets from your environment into Sumo Logic and how to set up your account.
 
