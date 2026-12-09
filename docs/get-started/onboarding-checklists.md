@@ -20,6 +20,13 @@ This section provides basic information about non-admin Sumo Logic accounts.
 * [Sumo Logic Account Types](/docs/manage/manage-subscription). The feature set of your Sumo Logic organization will depend on what type of Sumo Logic account you have. Review the list to make sure your account fits your use case. You can upgrade at any time.
 * [Preferences](/docs/get-started/account-settings-preferences). Set the Preferences on your personal Sumo Logic account for settings such as your password, web session timeout, default time zone, and more. 
 
+### AI tools for analysts
+
+* [Mobot](/docs/dojo-ai/mobot). Ask about your log data or the platform in plain language, without writing a query.
+* [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts). Find prompts to try for security, observability, and platform administration tasks.
+* [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent). If your organization uses it with Cloud SIEM, review the agent's verdict on an insight.
+* [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent). Review the agent's investigation of a monitor alert.
+
 ### Searching log data
 
 After configuring Sources to collect the logs you need, you can begin using search within minutes. Sumo Logic search syntax uses logical and familiar operators allowing you to create ad hoc queries quickly and efficiently.
@@ -90,6 +97,14 @@ These topics provide basic information about administrator Sumo Logic accounts, 
 * [Best Practices: Local and Centralized Data Collection](/docs/send-data/best-practices#local-and-centralized-data-collection). Which method is right for you? 
 * [System Requirements](system-requirements.md). These topics include information on basic hardware requirements for Sumo Logic Collectors, supported web browsers for best performance, and supported log encoding.
 * [Preferences Page](/docs/get-started/account-settings-preferences). Set the Preferences on your personal Sumo Logic account for settings such as your password, web session timeout, default time zone, and more.
+
+### AI features and access
+
+* [Feature Management](/docs/dojo-ai/about/#feature-management). AI features are on by default. To turn them or MCP server access on or off, go to **Administration** > **Feature Management**.
+* [Dojo Studio](/docs/dojo-ai/dojo-studio). Configure DojoAI agents with your team's instructions and knowledge.
+* [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits). Learn how DojoAI usage is metered.
+* [Audit DojoAI usage](/docs/dojo-ai/about/#audit-dojoai-usage). Review user prompts and agent actions with the Audit Event Index.
+* [MCP server](/docs/dojo-ai/mcp-server). Connect external AI clients to your Sumo Logic data.
 
 ### Collecting logs and metrics
 
