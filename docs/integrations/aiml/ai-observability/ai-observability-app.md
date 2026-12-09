@@ -22,9 +22,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 This app is in **Limited Availability**, providing early access to observability capabilities designed to monitor and understand AI workloads. This release offers an opportunity to explore the capabilities and share feedback as we continue to enhance the experience ahead of its planned transition to an in-product experience.
 :::
 
-The Sumo Logic app for AI Observability provides preconfigured dashboards and monitors to track the health, performance, cost, and behavior of your AI and LLM applications. Use the app to monitor request volume, error rate, latency, and token consumption; estimate LLM spend; troubleshoot authentication errors, rate limits, and truncated responses; understand agent workflows and tool usage; analyze multi-turn conversations; and review prompts and responses.
+The Sumo Logic app for AI Observability provides preconfigured dashboards and monitors to track the health, performance, cost, and behavior of your AI and LLM applications. Use the app to monitor request volume, error rate, latency, and token consumption; estimate LLM spend; troubleshoot authentication errors, rate limits, and truncated responses; understand agent workflows and tool usage; monitor Model Context Protocol (MCP) servers and tools; analyze multi-turn conversations; and review prompts and responses.
 
-The app analyzes OpenTelemetry trace spans that carry [GenAI Semantic Convention](https://github.com/open-telemetry/semantic-conventions-genai) (`gen_ai.*`) attributes. It works across LLM providers such as OpenAI, Google Gemini, and Groq, across AI gateways such as Helicone, OpenRouter, and Braintrust, and across frameworks such as LangChain, LangGraph, LlamaIndex, and Haystack.
+The app analyzes OpenTelemetry trace spans that carry [GenAI Semantic Convention](https://github.com/open-telemetry/semantic-conventions-genai) (`gen_ai.*`) attributes. It works across LLM providers such as OpenAI, Google Gemini, and Groq, across AI gateways such as Helicone, OpenRouter, and Braintrust, and across frameworks such as LangChain, LangGraph, LlamaIndex, and Haystack. It also analyzes the spans that MCP servers and clients emit under the [OpenTelemetry MCP semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/model/mcp) (`mcp.*` attributes).
 
 :::note
 Any vendor, SDK, or framework that emits spans using the GenAI Semantic Conventions (`gen_ai.*` attributes) is supported.
@@ -35,6 +35,7 @@ Use this app to:
 * Estimate LLM spend and identify the top cost consumers.
 * Troubleshoot authentication errors, rate limits, truncated responses, and slow requests.
 * Understand agent workflows, tool usage, and tool failures.
+* Monitor MCP servers: requests by MCP method, tool calls, tool error rate and latency, and MCP errors.
 * Analyze multi-turn conversations: turns, tokens, cost, duration, and failures per conversation.
 * Review prompts and responses for debugging and auditing.
 * Check instrumentation health by SDK, language, and semantic convention version.
@@ -96,6 +97,7 @@ Your application emits OTel trace spans with `gen_ai.*` attributes, the spans ar
 | LLM span | A span representing a direct call to a language model. Key attributes: `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.response.finish_reasons`. |
 | Tool span | A span representing a tool or function execution triggered by the LLM. Key attributes: `gen_ai.tool.name`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.task.status`. |
 | Workflow span | A span representing an agent or chain orchestration that groups multiple LLM and tool spans. |
+| MCP span | A span representing one Model Context Protocol request or notification, such as `tools/call`, `tools/list`, `resources/read`, or `prompts/get`. Each MCP call produces a client span in the calling application and a server span in the MCP server, in the same trace. Key attributes: `mcp.method.name`, `gen_ai.tool.name`, `error.type`. |
 | Conversation | A multi-turn session made up of several LLM calls, possibly across multiple traces, linked by a shared `gen_ai.conversation.id`. Your application must set this attribute; it is not populated by default. |
 | Turn | One LLM call (span with `gen_ai.request.model`) within a conversation. In agent flows, a single user message can produce several turns. |
 | Provider | The LLM backend serving the request, such as OpenAI, Gemini, or Groq. Captured in `gen_ai.provider.name`. |
@@ -128,6 +130,12 @@ Your application emits OTel trace spans with `gen_ai.*` attributes, the spans ar
 | `gen_ai.tool.call.arguments` | Arguments passed to the tool. |
 | `gen_ai.tool.call.result` | Tool execution result. |
 | `gen_ai.task.status` | Task execution status. |
+| `mcp.method.name` | MCP method (for example, `tools/call`, `tools/list`, `resources/read`, `prompts/get`). Identifies MCP spans. |
+| `mcp.protocol.version` | MCP protocol version negotiated between client and server. |
+| `mcp.session.id` | MCP session identifier. Set only on session-based protocol versions over Streamable HTTP. |
+| `mcp.resource.uri` | URI of the MCP resource read by `resources/read`. |
+| `gen_ai.prompt.name` | Name of the MCP prompt template requested by `prompts/get`. |
+| `error.type` | Error type on failed spans. For MCP, `tool_error` when a tool returns an error result, or the JSON-RPC error code (for example, `-32602`). |
 | `server.address` | API endpoint hostname. |
 | `deployment.environment` | Deployment environment (for example, `production`, `staging`). |
 | `_sourcecategory` | Source category of the OTLP/HTTP source that received the span. Used by the `_sourceCategory` filter and comparison panels. |
@@ -155,6 +163,7 @@ Create one OTLP/HTTP source for each LLM vendor or instrumentation method, and g
 | Groq (native SDK) | OpenLLMetry | `ai/groq/openllmetry` |
 | LangGraph agent | OpenLLMetry | `ai/langgraph/openllmetry` |
 | OpenRouter gateway | OpenTelemetry | `ai/openrouter/opentelemetry` |
+| MCP servers and clients | MCP SDK tracing | `ai/mcp/opentelemetry` |
 
 You can then use the `_sourceCategory` filter on any AI Observability dashboard to view one vendor or method, or use a wildcard such as `ai/*/openllmetry` to view every OpenLLMetry workload. The `_sourceCategory` comparison panels show requests, errors, latency, tokens, and cost for each category side by side.
 
@@ -176,7 +185,7 @@ export TRACELOOP_BASE_URL="<your source URL>"
 
 ### Step 3: Instrument your application
 
-Instrument your application using either [plain OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) or [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry). Both produce `gen_ai.*` attributes.
+Instrument your application using either [plain OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) or [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry). Both produce `gen_ai.*` attributes. To populate the MCP Observability dashboard, also [send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
 
 To populate the Conversation Analytics dashboard, set `gen_ai.conversation.id` on each LLM span with an identifier shared by all calls in the same conversation or session. Do not put personal data or secrets in this ID.
 
@@ -218,6 +227,7 @@ LangChain and LangGraph take the ID from the run config instead. See Track conve
 | LangGraph | Yes | Yes |
 | LlamaIndex | Yes | Yes |
 | Haystack | No | Yes |
+| MCP Python SDK (servers and clients) | Yes (built-in SDK tracing) | No |
 
 AI gateways report the provider as `openai`. Use the **Gateway / API Base Distribution** panel (`server.address`) to split traffic by gateway.
 
@@ -247,7 +257,7 @@ import ViewDashboards from '../../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-All dashboards include the following filters:
+All dashboards except MCP Observability include the following filters:
 
 | Filter | Description |
 | :--- | :--- |
@@ -260,7 +270,7 @@ All dashboards include the following filters:
 | `span_id` | Scope a dashboard to a single span. Lists the 100 most frequent span IDs; you can also type a span ID. |
 | `statuscode` | Span status (for example, `OK`, `ERROR`, `UNSET`). |
 
-The Overview, Agent and Workflow Intelligence, Cost Analytics, Errors and Reliability, Performance and Latency, Prompt and Response Analytics, Token Usage, and Conversation Analytics dashboards also include a `conversation_id` filter, so you can scope a dashboard to a single conversation. The Agent and Workflow Intelligence dashboard additionally includes `tool_name` and `workflow_name` filters. The Performance and Latency dashboard includes a `percentile` filter (50, 75, 90, 95, 99, 99.9; default 95) that controls the percentile used by the **Slowest Workflows (Selected Percentile)** panel.
+The Overview, Agent and Workflow Intelligence, Cost Analytics, Errors and Reliability, Performance and Latency, Prompt and Response Analytics, Token Usage, and Conversation Analytics dashboards also include a `conversation_id` filter, so you can scope a dashboard to a single conversation. The Agent and Workflow Intelligence dashboard additionally includes `tool_name` and `workflow_name` filters. The MCP Observability dashboard uses its own filters instead of `model`, `provider`, and `conversation_id`, because MCP spans don't carry those attributes: `service`, `span_kind` (client or server), `environment`, `mcp_method`, `tool_name`, `session_id`, `_sourceCategory`, `span_id`, `trace_id`, and `statuscode`. The Performance and Latency dashboard includes a `percentile` filter (50, 75, 90, 95, 99, 99.9; default 95) that controls the percentile used by the **Slowest Workflows (Selected Percentile)** panel.
 
 Each dashboard also includes `_sourceCategory` comparison panels, so you can compare requests, traces, latency, errors, cost, tokens, conversations, tool failures, and model usage across source categories without leaving the dashboard.
 
@@ -273,6 +283,10 @@ The **AI Observability - Overview** dashboard provides a single-pane view of AI 
 ### Agent and Workflow Intelligence
 
 The **AI Observability - Agent and Workflow Intelligence** dashboard provides visibility into tool and function calling and agent workflows. Use this dashboard to monitor total tool calls, tool call rate, tool success rate, and unique tools used. Identify tool calls by name and over time, and tool latency and failure rate by tool name, to troubleshoot unreliable tool integrations. Track finish reason trends over time. Review the tool definitions inventory, the system instructions inventory, and recent tool executions for workflow auditing and optimization.
+
+:::note
+The tool panels count the agent's own tool spans. The MCP server's span for the same tool call is counted on the MCP Observability dashboard, so one tool call isn't counted twice. For OpenTelemetry tool spans that don't set `gen_ai.task.status`, a tool call counts as a failure when its span status is `ERROR`.
+:::
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Agent-and-Workflow-Intelligence.png' alt="AI Observability - Agent and Workflow Intelligence dashboard" style={{border: '1px solid gray'}} width="800" />
 
@@ -293,6 +307,16 @@ The **AI Observability - Developer and Service Observability** dashboard provide
 The **AI Observability - Errors and Reliability** dashboard provides visibility into LLM error patterns and reliability across models and providers. Use this dashboard to monitor total errors and error rate. Identify authentication (401) and rate-limit or quota (429) errors, and analyze errors over time and by model, provider, type, and endpoint to troubleshoot failures. Track error outliers, top error messages, and recent error details for incident response.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Errors-and-Reliability.png' alt="AI Observability - Errors and Reliability dashboard" style={{border: '1px solid gray'}} width="800" />
+
+### MCP Observability
+
+The **AI Observability - MCP Observability** dashboard provides visibility into Model Context Protocol (MCP) servers and clients. Use this dashboard to monitor total MCP requests, MCP error rate, average and P95 latency, active MCP servers, and unique MCP tools. Track MCP requests and errors over time, requests by MCP method, and tool calls by tool and span kind to understand how agents use your MCP servers. Analyze tool error rate and latency by tool, MCP errors by type, MCP error rate by `_sourceCategory`, and the number of discovery calls per tool call to spot clients that list tools on every call. Use the MCP server scorecard to compare servers by requests, errors, latency, tools, and last seen time, and the recent MCP requests and errors tables, with trace IDs, to drill down into the trace view or into the LLM spans in the same trace.
+
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-MCP-Observability.png' alt="AI Observability - MCP Observability dashboard" style={{border: '1px solid gray'}} width="800" />
+
+:::note
+Panels count both client and server MCP spans. A call that is traced on both sides is counted once on each side, and client span latency includes network time. Use the `span_kind` filter to view one side, for example `server` for tool execution time only. Latency panels leave out connection setup calls (`server/discover` and `initialize`). The **Active MCP Servers** and **MCP Server Scorecard** panels count server spans only.
+:::
 
 ### Model and Provider Intelligence
 
@@ -347,6 +371,8 @@ import CreateMonitors from '../../../reuse/apps/create-monitors.md';
 | `AI Observability - Auth Errors (401) Spike` | This alert is triggered when LLM provider authentication errors (HTTP 401) exceed 5 within a 15-minute window. Spikes typically indicate expired or rotated API keys. | Count > 5 | Count < = 5 |
 | `AI Observability - High Latency Detected` | This alert is triggered when more than 5 LLM requests exceed 10 seconds end to end within a 15-minute window. Sustained high latency can indicate overloaded providers or inefficient prompt patterns. | Count > 5 | Count < = 5 |
 | `AI Observability - LLM Error Rate Spike` | This alert is triggered when the LLM API error count exceeds 10 within a 15-minute window. A sudden spike can indicate provider outages, invalid credentials, or malformed requests. | Count > 10 | Count < = 10 |
+| `AI Observability - MCP Error Rate Spike` | This alert is triggered when an MCP server fails more than 10 requests within a 15-minute window. Failures include tool errors (`error.type=tool_error`) and JSON-RPC errors. A spike can indicate a broken tool integration, an unavailable backend behind the MCP server, or clients sending invalid requests. | Count > 10 | Count < = 10 |
+| `AI Observability - MCP High Latency` | This alert is triggered when the P95 latency of an MCP server tool call exceeds 5 seconds within a 15-minute window. Slow tools delay every agent step that uses them and can point to a slow backend behind the MCP server. | P95 latency > 5000 ms | P95 latency < = 5000 ms |
 | `AI Observability - Runaway Agent Detected` | This alert is triggered when any single trace accumulates more than 50 agent spans, indicating a runaway agentic loop that can exhaust token budgets. | Count > 50 | Count < = 50 |
 | `AI Observability - Token Limit Breached` | This alert is triggered when more than 5 LLM responses are truncated because of token limits (finish reason `max_tokens` or `length`) within a 15-minute window. | Count > 5 | Count < = 5 |
 
