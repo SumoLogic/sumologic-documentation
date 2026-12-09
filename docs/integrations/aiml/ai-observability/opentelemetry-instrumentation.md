@@ -943,7 +943,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     Traces chat model calls made with [LangChain4j](https://github.com/langchain4j/langchain4j), the Java counterpart to LangChain. The `langchain4j-observation` module is in beta. It adds a listener that emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
 
-    The listener reports `gen_ai.provider.name`.
+    The listener reports `gen_ai.provider.name` as `OPEN_AI`. It records token counts as `input_tokens` and `output_tokens` instead of `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens`, so the app's token panels don't include these calls.
 
     **Requirements**:
 
