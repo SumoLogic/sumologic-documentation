@@ -6,7 +6,8 @@ Checks each image path passed on the command line:
     (the middle should be cropped out).
   * File size over 2MB.
 
-Emits GitHub Actions warning annotations. Exits 0 unless --strict is passed.
+Emits GitHub Actions annotations: errors with --strict (exit 1 if anything is
+flagged), warnings without it (exit 0).
 """
 import os
 import sys
@@ -68,13 +69,14 @@ def check(path):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     strict = "--strict" in sys.argv
+    level = "error" if strict else "warning"
     flagged = 0
     for path in args:
         if os.path.splitext(path)[1].lower() not in IMAGE_EXTS or not os.path.isfile(path):
             continue
         problems = check(path)
         for problem in problems:
-            print(f"::warning file={path}::{problem} See https://www.sumologic.com/help/docs/contributing/style-guide/#screenshots")
+            print(f"::{level} file={path}::{path}: {problem} See https://www.sumologic.com/help/docs/contributing/style-guide/#screenshots")
         if problems:
             flagged += 1
         else:
