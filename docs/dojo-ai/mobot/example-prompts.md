@@ -197,6 +197,8 @@ Use Mobot to understand an unfamiliar log source before you build content for it
 
 Ask Mobot to review your saved content and search activity and report on how your org uses Sumo Logic.
 
+Prompts about search activity require the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
+
 * `Review our dashboards, monitors, and scheduled searches. Group them into use case themes, and describe what each theme monitors and which data sources it uses.`
 * `Analyze search activity from the last 7 days. Which teams and applications drive the most usage, and what telemetry do they depend on? Write the results as an executive report.`
 
@@ -210,6 +212,8 @@ Build training content from your own log data and search practices.
 ### Optimize billable scans
 
 Find the searches that drive your billable scan costs and reduce them. Which scans are billable depends on your account type, so Mobot first checks whether your account uses Flex or tiered pricing.
+
+These prompts require the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
 
 * `Which users had the most billable scan volume in the last 7 days, and what is driving those scans?`
 * `For the top scanning users, find searches that cover many partitions, scan long time ranges, or repeat through automation. Recommend how to reduce the scan for each.`
