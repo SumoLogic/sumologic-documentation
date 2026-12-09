@@ -7,7 +7,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/aws.png')} alt="aws" width="50"/>
 
 ***Version: 1.4.0  
-Updated: December 9, 2026***
+Updated: December 10, 2026***
 
 Using the integration with [SQS](https://docs.aws.amazon.com/sqs/), you can gather current queues, add a new queue, delete and purge existing queues during an active investigation.
 
@@ -75,6 +75,15 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
   sqs:PurgeQueue
   sqs:SendMessage
 ```
+
+## Troubleshooting
+
+* `Queue URL is required`. Provide a value in the **Queue URL** field. Use **List Queues** or **Get Queue URL** to find a valid queue URL.
+* `Queue name is invalid`. Check the queue name in **Create Queue**. Names can have up to 80 characters and can contain only alphanumeric characters, hyphens, and underscores. The name of a FIFO queue also needs to end with `.fifo`.
+* `Message body is required`. Provide a value in the **Message** field of **Send Message**.
+* `AccessDenied` or `AuthorizationError`. Confirm the credentials or IAM role have the permissions listed in [Required Permissions](#required-permissions). Also confirm the queue is in the region set in the integration configuration.
+* **List Queues** does not return all queues. The action returns up to 1,000 queues per call. Enter the `NextToken` value from the response in **Next Token** on the next call. See [Pagination](#pagination).
+* `PurgeQueueInProgress`. AWS allows one **Purge Queue** call per queue every 60 seconds. Wait 60 seconds and run the action again.
 
 ## Change Log
 
