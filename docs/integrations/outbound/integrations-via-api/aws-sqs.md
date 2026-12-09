@@ -89,7 +89,7 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 | Version | Date              | Description |
 |:--|:------------------|:--|
-| v1.4.0 | December 9, 2026  | <ul><li>Added the optional **Max Results** and **Next Token** fields and a `NextToken` output to the **List Queues** action.</li><li>Added 11 AWS regions.</li></ul> |
+| v1.4.0 | December 10, 2026  | <ul><li>Added the optional **Max Results** and **Next Token** fields and a `NextToken` output to the **List Queues** action.</li><li>Added 11 AWS regions.</li></ul> |
 | v1.3 | August 19, 2025   | Added support for IAM role authentication. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
 | v1.2 | June 15, 2023 | Updated the integration with Environmental Variables. |
 | | March 10, 2022 | Updated the logo in AWS SQS integration. |
