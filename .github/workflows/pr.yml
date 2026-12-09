@@ -174,6 +174,7 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install pillow numpy --quiet
+      # Style guide "Don't" examples (img/contributing/*-no.*) are bad on purpose, so skip them.
       - name: Check added and changed screenshots
         shell: bash
         run: |
@@ -182,7 +183,8 @@ jobs:
             FILES+=("$file")
           done < <(
             git diff --name-only --diff-filter=AM -z origin/main...HEAD -- static/img |
-            grep -ziE '\.(png|jpe?g|webp)$' || true
+            grep -ziE '\.(png|jpe?g|webp)$' |
+            grep -zvE '^static/img/contributing/[^/]*-no\.(png|jpe?g|webp)$' || true
           )
           if [ "${#FILES[@]}" -eq 0 ]; then
             echo "No added or changed images; skipping."
