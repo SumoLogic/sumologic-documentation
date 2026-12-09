@@ -754,7 +754,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>Amazon Bedrock</summary>
 
-    Traces calls made with the AWS SDK for Java v2 `bedrockruntime` client, which the agent instruments through its AWS SDK module. The example covers `converse`, streamed `converseStream` on the async client, `invokeModel`, and tool use.
+    Traces calls made with the AWS SDK for Java v2 `bedrockruntime` client, which the agent instruments through its AWS SDK module. The example covers `converse`, streamed `converseStream` on the async client, and `invokeModel`.
 
     **Requirements**:
 
