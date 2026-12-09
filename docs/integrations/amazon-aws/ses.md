@@ -1,7 +1,7 @@
 ---
 id: ses
 title: Amazon SES
-description: The Sumo Logic App for Amazon SES provides operational insight into Amazon Simple Email Service. View bounced, delivered, and complaint notifications and CloudTrail events.
+description: The Sumo Logic app for Amazon SES gives you insight into email delivery. View bounce, delivery, and complaint notifications and CloudTrail events.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
