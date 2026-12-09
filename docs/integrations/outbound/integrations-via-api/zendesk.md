@@ -72,6 +72,39 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 For information about Zendesk, see [Zendesk documentation](https://www.zendesk.com/service/ticketing-system/documentation/).
 
+## Troubleshooting
+
+If the connection test or an action fails, the integration returns the error message from Zendesk when one is available. Use the following to resolve common errors.
+
+### Connection and authentication errors
+
+| Error | Cause and fix |
+|:--|:--|
+| `Client ID and Client Secret are required for OAuth (Client Credentials) authentication` | **Authentication Type** is set to **OAuth (Client Credentials)**, but **Client ID** or **Client Secret** is empty. Enter both values. |
+| `Scope is required for OAuth (Client Credentials) authentication` | **Scope** is empty. Enter a space-separated list of scopes, for example, `tickets:read tickets:write users:read`. |
+| `invalid_scope` or `403` | The scopes in **Scope** are too narrow for the action, or the scope is not allowed for your OAuth client. Add the scopes the action needs. For example, add `tickets:write` to create, update, delete, or restore tickets, and `users:read` to list users. |
+| `401` or `invalid_client` | The client ID or client secret is incorrect, or the OAuth client is not a confidential client. Verify the values, and confirm the client is confidential. |
+| `Authentication failed: no access token returned` | Zendesk accepted the request but did not return an access token. Verify your Zendesk URL, client ID, client secret, and scopes, and try again. |
+| `Username is required for Basic authentication` | **Authentication Type** is set to **Basic (API Token / Password)**, but **Username** is empty. Enter the email address of the Zendesk admin user. |
+| `Please provide either token or password` | Basic authentication needs an API token or a password. Enter one in **API Token** or **Password**. |
+| `Invalid auth_type` | **Authentication Type** has an unsupported value. Select **Basic (API Token / Password)** or **OAuth (Client Credentials)**. |
+
+:::tip
+Actions run as the Zendesk user who created the OAuth client. If an action returns a permission error, check that this user has the Zendesk role permissions needed for the action, such as permission to delete tickets.
+:::
+
+### Action input errors
+
+| Action | Error | Cause and fix |
+|:--|:--|:--|
+| Get Ticket Details, Update Ticket, Delete Ticket, Restore Deleted Ticket | `Please provide integer value for Ticket ID field` | **Ticket ID** must be a whole number, for example, `1234`. |
+| List Tickets, List Users | `Please provide integer value for Page field` | **Page** must be a whole number. |
+| List Tickets, List Users | `Max Records must be at least 1` | Enter a **Max Records** value of 1 or higher. If you leave it empty, the action returns up to 100 records. |
+
+### Existing connections after upgrading
+
+Existing connections keep working after you upgrade to version 1.6.0. **Authentication Type** defaults to **Basic (API Token / Password)**. To move a connection to OAuth, edit it, set **Authentication Type** to **OAuth (Client Credentials)**, and enter the **Client ID**, **Client Secret**, and **Scope**.
+
 ## Change Log
 
 | Version | Date | Description |
