@@ -845,7 +845,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     Traces chat calls made with [Spring AI](https://github.com/spring-projects/spring-ai). Spring AI emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
 
-    Spring AI reports the provider in `gen_ai.system` and names its spans `gen_ai.client.operation`.
+    Spring AI reports the provider in `gen_ai.system`, not `gen_ai.provider.name`, so the app's provider panels don't show it. Span names look like `chat gpt-4o-mini`.
 
     **Requirements**:
 
