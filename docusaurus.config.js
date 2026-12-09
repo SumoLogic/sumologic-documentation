@@ -318,8 +318,8 @@ module.exports = {
       { property: 'og:type', content: 'article' },
     ],
     announcementBar: {
-      id: 'aws-reinvent-banner-v1',
-      content: `Heading to AWS re:Invent? Visit Sumo Logic at booth #587 to see AI Driven Telemetry, Data Pipelines, and DojoAI features. <a href="https://www.sumologic.com/events/aws-reinvent"><strong>Book a meeting</strong></a>`,
+      id: 'dojoai-banner-v1',
+      content: `<strong>Meet DojoAI:</strong> agent teammates for security and observability. Detect, investigate, and resolve faster, with you in control. <a href="${process.env.BASE_URL || "/"}docs/dojo-ai"><strong>Learn more →</strong></a>`,
       backgroundColor: '#020146',
       textColor: '#fff',
     },
