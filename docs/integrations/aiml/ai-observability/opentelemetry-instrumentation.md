@@ -655,7 +655,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
 
-    Traces chat completions, streamed chat completions, Responses API calls, and embeddings made with the [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`). The agent's `openai-java-1.1` module emits `gen_ai.*` client spans. Sumo Logic drops OTLP histogram metrics, so only the spans reach the app.
+    Traces chat completions, streamed chat completions, and embeddings made with the [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`). The agent's `openai-java-1.1` module emits `gen_ai.*` client spans. Sumo Logic drops OTLP histogram metrics, so only the spans reach the app.
 
     **Requirements**:
 
