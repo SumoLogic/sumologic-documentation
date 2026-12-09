@@ -79,14 +79,35 @@ id: page-slug          # required for content pages; kebab-case, short
 title: Page Title      # required; Title Case; max 60 chars for SEO; include keywords
 sidebar_label: Label   # optional; what appears in sidebar nav
 description: One or two sentences for search engines. 140–160 characters. Plain text only — no backticks or Markdown. Do not start with "This page" or "This doc."
-keywords:              # optional but recommended
-  - keyword1
-  - keyword2
+keywords:              # optional; 3-5 single words or short terms
+  - feature or technology name
+  - alternate name or acronym
+  - related concept
 ---
 ```
 
 - **Use `slug:`** instead of `id:` for index/hub pages that need a custom URL path.
 - **Use `id:`** for all regular content pages.
+
+### Keywords
+
+Keywords are optional and a weak ranking signal, so write the title, description, headings, and body text first. When you add keywords:
+
+- **Use three to five.**
+- **Use single words or short terms** (one or two words), not phrases or sentences. For example: `SAML`, `OAuth`, `CSV`, `throttling`.
+- **Name what the page covers.** Choose the specific feature, technology, vendor, protocol, or concept.
+- **Use the terms people search for.** When readers use both an acronym and its spelled-out name, include both, such as `SSO` and `single sign-on`.
+- **Choose terms that tell this page apart from its neighbors.** A term shared by many pages, such as `apps`, `ui`, or `mobot`, can't do that, so replace it with the specific feature the page covers.
+
+Example, for a page on authenticating a source with OAuth:
+
+```yaml
+keywords:
+  - oauth
+  - authentication
+  - token
+  - client credentials
+```
 
 ## Emphasis
 
@@ -228,7 +249,7 @@ Every post filename must start with `YYYY-MM-DD-`. Docusaurus takes the publish 
 - Copy frontmatter from a recent post in the same folder. Two fields matter for every release note:
   - `hide_table_of_contents: true` — renders the note clean and full-width.
   - `image` — used by the RSS feed and social card. Use a screenshot from the note if it has one, otherwise the Sumo Logic logo: `https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg`
-- Add `keywords` when they aid discoverability.
+- Add `keywords` when they aid discoverability. Follow the [Keywords](#keywords) rule: three to five single words or short terms that name what the note covers.
 
 ### Per-folder conventions
 

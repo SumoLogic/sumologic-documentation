@@ -83,8 +83,9 @@ Examples:
 title: {Feature Description} ({Category})
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - {keyword1}
-  - {keyword2}
+  - {feature or technology name}
+  - {alternate name or acronym}
+  - {related concept}
 hide_table_of_contents: true
 ---
 ```
@@ -112,15 +113,18 @@ hide_table_of_contents: true
 
 **Keywords:**
 * **Always ask user to confirm keywords before creating file**
-* Suggest keywords based on content:
-  * Feature-specific terms (e.g., "Microsoft 365 Audit", "authentication")
-  * Category keywords (e.g., "apps", "ui", "collection")
-  * Product names or technologies mentioned
+* Use three to five single words or short terms (one or two words), not phrases
+* Suggest terms that name what the note covers:
+  * The feature (e.g., "app registration", "context menu")
+  * The technology or source (e.g., "microsoft 365", "oauth")
+  * An alternate name or acronym readers use (e.g., "office 365")
+* Choose terms that tell this note apart from others. The category already appears in the title
 * Format:
   ```yaml
   keywords:
-    - keyword1
-    - keyword2
+    - feature name
+    - technology name
+    - alternate name or acronym
   ```
 * User can customize the list
 
@@ -143,8 +147,9 @@ Content goes directly after frontmatter (and optional import). No H3 heading nee
 title: Feature Name (Category)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - keyword1
-  - keyword2
+  - feature name
+  - technology name
+  - alternate name or acronym
 hide_table_of_contents: true
 ---
 
@@ -163,8 +168,10 @@ For straightforward feature updates:
 title: App Registration Authentication for Microsoft 365 Audit Source (Collection)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - Microsoft 365 Audit
-  - authentication
+  - microsoft 365
+  - office 365
+  - app registration
+  - azure ad
 hide_table_of_contents: true
 ---
 
@@ -181,7 +188,9 @@ For features with multiple specific changes:
 title: Content Item Actions Available Directly From Navigation Menus (New UI)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - ui
+  - context menu
+  - sidebar
+  - content library
 hide_table_of_contents: true
 ---
 
@@ -221,8 +230,9 @@ This enhancement streamlines your workflow by providing quick access to frequent
 title: Data Volume for MSSP (Apps)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - data-volume-for-mssp
-  - apps
+  - mssp
+  - data volume
+  - ingestion
 hide_table_of_contents: true
 ---
 
@@ -237,9 +247,9 @@ The Data Volume for MSSP app is now available, providing managed security servic
 title: Enhanced Authentication Options for Cloud Sources (Collection)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - authentication
-  - cloud-to-cloud
-  - collection
+  - oauth
+  - service account
+  - token rotation
 hide_table_of_contents: true
 ---
 
@@ -260,9 +270,9 @@ Cloud-to-Cloud sources now support additional authentication methods including O
 title: Improved Dashboard Loading Performance (New UI)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - ui
   - dashboards
-  - performance
+  - load time
+  - progressive rendering
 hide_table_of_contents: true
 ---
 
@@ -296,11 +306,11 @@ User: "Create a Service release note for Microsoft 365 Audit Source App Registra
 Claude:
 1. Confirms category: Collection
 2. Confirms date: 2026-03-20
-3. Asks for keywords (suggests: "Microsoft 365 Audit", "authentication")
+3. Asks for keywords (suggests: "microsoft 365", "office 365", "app registration", "azure ad")
 4. Creates: blog-service/2026-03-20-collection.md
 5. Generates frontmatter:
    - title: "App Registration Authentication for Microsoft 365 Audit Source (Collection)"
-   - keywords: Microsoft 365 Audit, authentication
+   - keywords: microsoft 365, office 365, app registration, azure ad
 6. Writes content with:
    - Description of new authentication method
    - Business value
@@ -316,11 +326,11 @@ User: "Create a Service release note for new context menu actions in the sidebar
 Claude:
 1. Confirms category: UI
 2. Confirms date: 2026-02-12
-3. Asks for keywords (suggests: "ui", "navigation")
+3. Asks for keywords (suggests: "context menu", "sidebar", "content library")
 4. Creates: blog-service/2026-02-12-ui.md
 5. Generates frontmatter:
    - title: "Content Item Actions Available Directly From Navigation Menus (New UI)"
-   - keywords: ui
+   - keywords: context menu, sidebar, content library
 6. Writes content with:
    - Feature description
    - "What's new" section with bullets
@@ -461,10 +471,9 @@ Would you like me to help refine the content or add additional details?
 * Final element: "Learn more" link to docs
 
 **Keywords:**
-* Include feature-specific terms
-* Add category keyword (apps, ui, collection, etc.)
-* Mention product names or technologies
-* Keep list focused (2-5 keywords)
+* Use three to five single words or short terms
+* Name the feature and the technology or source it covers
+* Include an alternate name or acronym when readers use one
 
 ## References
 

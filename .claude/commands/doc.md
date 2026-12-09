@@ -56,7 +56,7 @@ Ask the user for:
 * **Description**: One or two sentences for search engines and metadata.
 
 **Optional:**
-* **Keywords**: Terms for SEO and search (3-5 recommended).
+* **Keywords**: Three to five single words or short terms that name what the page covers. See [Keywords best practices](#keywords-best-practices).
 * **Sidebar label**: Alternative text for sidebar navigation (if different from title).
 * **CID needed**: Whether this doc needs a permanent URL for UI links.
 * **Hub page**: Whether to add a card to a parent index page.
@@ -65,7 +65,7 @@ Ask the user for:
 * Title is under 60 characters.
 * File path follows repo conventions (`docs/{category}/{filename}.md`).
 * File does not already exist.
-* Keywords are relevant and not duplicated.
+* Keywords follow the keywords rule: three to five single words or short terms that name what the page covers, with no duplicates.
 
 ### Step 2: Create the markdown file
 
@@ -91,9 +91,9 @@ title: Page Title in Title Case
 sidebar_label: Short Label
 description: One or two sentences describing what this page covers.
 keywords:
-  - keyword1
-  - keyword2
-  - keyword3
+  - feature or technology name
+  - alternate name or acronym
+  - related concept
 ---
 ```
 
@@ -102,7 +102,7 @@ keywords:
 * **title**: Required. Title Case, under 60 characters, includes main keywords.
 * **sidebar_label**: Optional. Use if title is too long for sidebar.
 * **description**: Required for SEO. 140–160 characters. Plain text only — no backticks or Markdown syntax. Do not start with "This page" or "This doc." Lead with an action verb or the product/feature name.
-* **keywords**: Optional but recommended. 3-5 relevant terms for search.
+* **keywords**: Optional. Three to five single words or short terms that name what the page covers. See [Keywords best practices](#keywords-best-practices).
 
 **Special frontmatter cases:**
 
@@ -403,26 +403,27 @@ Before finishing, verify:
 
 ### Keywords best practices
 
-* Include the main product or feature name.
-* Add relevant use cases or actions.
-* Use terms customers search for.
-* Avoid overly generic terms.
-* Typically 3-5 keywords per doc.
+Keywords are optional and a weak ranking signal, so write the title, description, headings, and body text first. When you add keywords:
+
+* Use three to five.
+* Use single words or short terms (one or two words), not phrases or sentences.
+* Name what the page covers: the specific feature, technology, vendor, protocol, or concept.
+* Use the terms people search for. When readers use both an acronym and its spelled-out name, include both (`SSO` and `single sign-on`).
+* Choose terms that tell this page apart from its neighbors. A term shared by many pages, such as `apps`, `ui`, or `mobot`, can't do that, so replace it with the specific feature the page covers.
 
 **Examples:**
 ```yaml
-# Good keywords for a chart panel feature doc
+# Chart panel feature doc
 keywords:
-  - metrics
-  - visualization
   - chart panel
   - time series
+  - line chart
+  - bar chart
 
-# Good keywords for a how-to guide
+# How-to guide for exporting dashboard data
 keywords:
-  - export data
-  - dashboard
   - csv
-  - reports
+  - export
+  - download
 ```
 

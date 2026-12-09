@@ -103,7 +103,7 @@ Ask the user which type of release:
 
 **Keywords (for both types):**
 * Ask user to confirm or customize keywords
-* Suggested defaults (see frontmatter section below)
+* Keywords are optional. When you add them, follow the keywords rule: three to five single words or short terms (one or two words) that name what the note covers, such as the feature, technology, or protocol. Choose terms that tell this note apart from others
 
 **Validate:**
 * Check that date is not in the future
@@ -140,9 +140,9 @@ title: {Month D, YYYY} - Content Release
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - automation service
-  - cloud soar
-  - soar
+  - {feature or technology name}
+  - {alternate name or acronym}
+  - {related concept}
 ---
 ```
 
@@ -153,8 +153,9 @@ title: {Month D, YYYY} - Application Update
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - automation service
-  - cloud soar
+  - {feature or technology name}
+  - {alternate name or acronym}
+  - {related concept}
 ---
 ```
 
@@ -164,10 +165,8 @@ keywords:
 
 **Keywords:**
 * **Always ask user to confirm keywords before creating file**
-* Suggested defaults:
-  * Content Release: `automation service`, `cloud soar`, `soar` (three keywords)
-  * Application Update: `automation service`, `cloud soar` (two keywords)
-* User may want to add additional keywords based on specific content (e.g., `integrations`, `playbooks`, `api`, `platform`)
+* Suggest terms from the release content: the names of the integrations or playbooks it covers (e.g., `aws waf`, `okta`, `eks insights`)
+* User may want to add or swap terms based on specific content
 
 **Image:**
 * Both types use the same standard Sumo Logic preview image:
@@ -189,9 +188,9 @@ title: June 5, 2024 - Content Release
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - automation service
-  - cloud soar
-  - soar
+  - aws waf
+  - okta
+  - eks insights
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -216,8 +215,9 @@ title: March 6, 2026 - Application Update
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - automation service
-  - cloud soar
+  - okta
+  - playbooks
+  - bug fixes
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -375,7 +375,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Content Release" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "June 5")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: automation service, cloud soar, soar (three keywords)
+* [ ] Keywords: three to five single words or short terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] Simple intro paragraph present
@@ -390,7 +390,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Application Update" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "March 6")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: automation service, cloud soar (two keywords)
+* [ ] Keywords: three to five single words or short terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] H2 header: "## {Month} release"
@@ -415,7 +415,7 @@ Claude:
 4. Generates frontmatter:
    - title: "June 5, 2024 - Content Release"
    - image: Standard Sumo Logic preview image
-   - keywords: automation service, cloud soar, soar
+   - keywords: aws waf, okta, eks insights
 5. Writes content with:
    - Simple intro: "This release introduces new integrations, new playbooks, and several updates."
    - Integrations section with [New]/[Updated] tags (no descriptions)
@@ -435,7 +435,7 @@ Claude:
 4. Creates: blog-csoar/2026-03-06-application-update.md
 5. Generates frontmatter:
    - title: "March 6, 2026 - Application Update"
-   - keywords: automation service, cloud soar
+   - keywords: okta, playbooks, bug fixes
 6. Writes content with:
    - H2: "## February release"
    - Intro: "Following are the updates made in February 2026."
@@ -499,7 +499,7 @@ Titles use the [style guide](/docs/contributing/style-guide/#release-notes) date
 * **Validate release month alignment** with publication date
 * **Verify integration links** exist before including them
 * **Use consistent formatting** for all integration changes
-* **Include both keywords**. Automation service and cloud soar
+* **Name what the release covers**. Three to five single words or short terms, such as integration names
 * **Group bug fixes by category** for clarity
 * **Keep descriptions concise** but informative
 
@@ -533,7 +533,7 @@ Checklist:
 * [ ] H2 header is "## {Month} release"
 * [ ] Integration changes use [Added]/[Updated] tags
 * [ ] All integration links are valid
-* [ ] Keywords include automation service and cloud soar
+* [ ] Keywords name what the release covers (three to five single words or short terms)
 * [ ] Bug fixes grouped by category
 
 The release note will appear on the Cloud SOAR release notes page in reverse chronological order (newest first).
