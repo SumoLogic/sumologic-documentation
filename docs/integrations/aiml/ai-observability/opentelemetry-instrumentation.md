@@ -860,6 +860,11 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     Add the following to your `pom.xml`:
 
     ```xml
+    <parent>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-parent</artifactId>
+      <version>4.2.0</version>
+    </parent>
     <dependencyManagement>
       <dependencies>
         <dependency>
@@ -959,6 +964,11 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     Add the following to your `pom.xml`:
 
     ```xml
+    <parent>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-parent</artifactId>
+      <version>4.2.0</version>
+    </parent>
     <dependencies>
       <dependency>
         <groupId>dev.langchain4j</groupId>
