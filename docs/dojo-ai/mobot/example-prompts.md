@@ -195,17 +195,17 @@ Use Mobot to understand an unfamiliar log source before you build content for it
 
 ### Business impact evaluation
 
-Ask Mobot to translate operational findings into a summary for business stakeholders.
+Ask Mobot to review your saved content and search activity and report on how your org uses Sumo Logic.
 
-* `Summarize yesterday's checkout service outage in terms of customer impact and business risk. Write it for an executive audience.`
-* `Review our dashboards, monitors, and search activity from the last 30 days. Which applications and teams rely on Sumo Logic the most, and what telemetry do they depend on?`
+* `Review our dashboards, monitors, and scheduled searches. Group them into use case themes, and describe what each theme monitors and which data sources it uses.`
+* `Analyze search activity from the last 7 days. Which teams and applications drive the most usage, and what telemetry do they depend on? Write the results as an executive report.`
 
 ### Training lab creation
 
-Build training scenarios from your own data and incidents.
+Build training content from your own log data and search practices.
 
 * `Create a hands-on training lab for new analysts using our AWS CloudTrail logs. Include step-by-step exercises and follow query best practices.`
-* `Turn last week's brute force investigation into a training scenario with discussion questions and an answer key.`
+* `Review the queries other users run against our AWS CloudTrail logs and the metadata standards we use. Write a beginner guide to scoping and writing effective searches.`
 
 ### Optimize billable scans
 
