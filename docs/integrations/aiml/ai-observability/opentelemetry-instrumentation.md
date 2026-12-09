@@ -743,7 +743,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     Failed calls, such as an unknown model name, appear as error spans.
 
-    By default, the agent sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup on this page exports traces only, content isn't sent for these calls.
+    The agent doesn't capture prompts or responses by default. If you turn capture on, the content goes to OpenTelemetry log events, which this setup doesn't export.
 
     **Additional resources**:
     - [OpenTelemetry Java agent: OpenAI Java SDK](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/openai/openai-java-1.1)
