@@ -652,10 +652,30 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
 <TabItem value="Java">
 
+  ### Set up the Java agent
+
+  Do this once per application. The OpenAI and Amazon Bedrock examples below assume it has run first. Spring AI and LangChain4j export traces through Spring Boot, so they don't use the agent.
+
+  1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
+
+  1. Set the environment variables from [Step 1](#step-1-set-the-environment-variables), and add the following:
+
+      ```
+      export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+      ```
+
+  1. Start your application with the agent. The agent reads the endpoint, service name, and resource attributes from the environment variables:
+
+      ```
+      java -javaagent:/path/to/opentelemetry-javaagent.jar -cp <YOUR_CLASSPATH> <YOUR_MAIN_CLASS>
+      ```
+
+      For a JAR, use `java -javaagent:/path/to/opentelemetry-javaagent.jar -jar your-app.jar`.
+
   <details>
     <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
 
-    Traces chat completions, streamed chat completions, Responses API calls, and embeddings made with the [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`). The agent's `openai-java-1.1` module emits `gen_ai.*` client spans. Sumo Logic drops OTLP histogram metrics, so only the spans reach the app.
+    Traces chat completions, streamed chat completions, and embeddings made with the [OpenAI Java SDK](https://github.com/openai/openai-java) (`com.openai:openai-java`). The agent's `openai-java-1.1` module emits `gen_ai.*` client spans. Sumo Logic drops OTLP histogram metrics, so only the spans reach the app.
 
     **Requirements**:
 
@@ -684,32 +704,13 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     </dependency>
     ```
 
-    **Set up the Java agent**:
-
-    1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
-
-    1. Set the environment variables from [Step 1](#step-1-set-the-environment-variables), and add the following:
-
-        ```
-        export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-        ```
-
-    1. Start your application with the agent. The agent reads the endpoint, service name, and resource attributes from the environment variables:
-
-        ```
-        java -javaagent:/path/to/opentelemetry-javaagent.jar -cp <YOUR_CLASSPATH> <YOUR_MAIN_CLASS>
-        ```
-
-        For a JAR, use `java -javaagent:/path/to/opentelemetry-javaagent.jar -jar your-app.jar`.
-
-    **Run the following code**:
+    **Run the following code after the [Java agent setup](#set-up-the-java-agent)**:
 
     ```java
     import com.openai.client.OpenAIClient;
     import com.openai.client.okhttp.OpenAIOkHttpClient;
     import com.openai.models.chat.completions.ChatCompletionCreateParams;
     import com.openai.models.embeddings.EmbeddingCreateParams;
-    import com.openai.models.responses.ResponseCreateParams;
 
     public class App {
       public static void main(String[] args) {
@@ -731,11 +732,6 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
           stream.stream().forEach(c -> c.choices().forEach(ch ->
               ch.delta().content().ifPresent(System.out::print)));
         }
-
-        // Responses API
-        System.out.println(client.responses().create(
-            ResponseCreateParams.builder().model("gpt-4o-mini")
-                .input("Name three primary colors.").build()).output());
 
         // Embeddings
         System.out.println(client.embeddings().create(
@@ -782,25 +778,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     Set your AWS credentials, `AWS_REGION`, and the model ID in `BEDROCK_MODEL_ID`. The AWS credential chain, such as `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`, finds the credentials. Your account needs access to the model in Amazon Bedrock.
 
-    **Set up the Java agent**:
-
-    1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
-
-    1. Set the environment variables from [Step 1](#step-1-set-the-environment-variables), and add the following:
-
-        ```
-        export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-        ```
-
-    1. Start your application with the agent. The agent reads the endpoint, service name, and resource attributes from the environment variables:
-
-        ```
-        java -javaagent:/path/to/opentelemetry-javaagent.jar -cp <YOUR_CLASSPATH> <YOUR_MAIN_CLASS>
-        ```
-
-        For a JAR, use `java -javaagent:/path/to/opentelemetry-javaagent.jar -jar your-app.jar`.
-
-    **Run the following code**:
+    **Run the following code after the [Java agent setup](#set-up-the-java-agent)**:
 
     ```java
     import software.amazon.awssdk.core.SdkBytes;
@@ -1061,6 +1039,31 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     - [OpenTelemetry Java](https://opentelemetry.io/docs/languages/java/)
 
   </details>
+
+  ### Track conversations in Java (optional)
+
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
+
+  For spans you create yourself, as in [Other providers in Java](#other-providers-in-java-optional), set the attribute on the span:
+
+  ```java
+  span.setAttribute("gen_ai.conversation.id", "<ID>");
+  ```
+
+  ### Capture prompts and responses in Java (optional)
+
+  :::info
+  Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
+  :::
+
+  Content is the text your application exchanges with the model:
+  * Prompts and system instructions.
+  * Model responses.
+  * Tool call arguments and results.
+
+  Only the **Prompt and Response Analytics** dashboard and the tool input and output panels use content. All other panels work without it.
+
+  The Java agent does not capture content by default, and it sends content as OpenTelemetry log events, not on the span. Because the setup on this page exports traces only, these dashboards stay empty for agent-instrumented calls. For spans you create yourself, set the content attributes on the span.
 
   ### Other providers in Java (optional)
 
