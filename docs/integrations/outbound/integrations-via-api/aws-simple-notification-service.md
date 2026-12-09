@@ -15,11 +15,11 @@ Updated: December 8, 2026***
 ## Actions
 
 * **Send Message** (*Notification*) - Sends a message to an Amazon SNS Topic, a text message (SMS message) directly to a phone number.
-* **List Subscriptions** (*Enrichment*) - List of the requester's subscriptions.
+* **List Subscriptions** (*Enrichment*) - List of the requester's subscriptions. Returns up to 100 subscriptions per call and a `NextToken` when more are available.
 * **List Topics** (*Enrichment*) - List of the requester's topics. Returns a `NextToken` when more results are available.
 * **Get Subscription Attributes** (*Enrichment*) - Returns all of the properties of a subscription.
 * **Get Topic Attributes** (*Enrichment*) - Returns all of the properties of a topic. Topic properties returned might differ based on the authorization of the user.
-* **List Sandbox Phone Numbers** (Enrichment) - Lists the calling AWS account's current verified and pending destination phone numbers in the SMS sandbox. Use **Max Results** (1 to 100, default 20) and **Next Token** to page through results.
+* **List Sandbox Phone Numbers** (*Enrichment*) - Lists the calling AWS account's current verified and pending destination phone numbers in the SMS sandbox. Use **Max Results** (1 to 100, default 20) and **Next Token** to page through results.
 
 ## Configure Amazon Simple Notification Service in Automation Service and Cloud SOAR
 
@@ -60,9 +60,11 @@ For information about Amazon Simple Notification Service, see [Amazon Simple Not
 
 ## Pagination
 
-**List Topics** and **List Sandbox Phone Numbers** return a `NextToken` output when more results are available. To get the next page, pass that value to the **Next Token** field of the same action. Leave **Next Token** empty to get the first page.
+**List Subscriptions**, **List Topics**, and **List Sandbox Phone Numbers** return a `NextToken` output when more results are available. Each call returns a single page, and the action does not fetch further pages automatically. **List Subscriptions** returns up to 100 subscriptions per call. To get the next page, pass the `NextToken` value to the **Next Token** field of the same action. Leave **Next Token** empty to get the first page.
 
 ## Limitations
+
+The **List Subscriptions**, **List Topics**, and **List Sandbox Phone Numbers** actions return one page of results per call. Use the `NextToken` output to retrieve additional pages.
 
 Local [Automation Bridge](/docs/platform-services/automation-service/automation-service-bridge/) is not supported in this version.
 
@@ -78,10 +80,10 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 ## Troubleshooting
 
-* **Subscription ARN is required** or **Topic ARN is required**. Provide a value in the **Subscription ARN** or **Topic ARN** field. Use **List Subscriptions** or **List Topics** to find valid ARNs.
-* **Message Output parameter JSON is invalid**. Check that the message output parameter is valid JSON. If the payload does not include a `Message` value, the action fails.
-* **AuthFailure** or access denied errors. Confirm the credentials or IAM role have the permissions listed in [Required Permissions](#required-permissions).
-* **Timeouts**. Increase the **Connection Timeout** value in the integration configuration. The timeout applies to both connect and read operations.
+* `Subscription ARN is required` or `Topic ARN is required`. Provide a value in the **Subscription ARN** or **Topic ARN** field. Use **List Subscriptions** or **List Topics** to find valid ARNs.
+* `Message Output parameter JSON is invalid`. Check that the **Message Raw Output (JSON)** field in **Send Message** contains valid JSON. If the JSON is invalid and the **Message** field is empty, the action fails.
+* `AuthorizationError` or `AccessDeniedException`. Confirm the credentials or IAM role have the permissions listed in [Required Permissions](#required-permissions).
+* Timeouts. Increase the **Connection Timeout (s)** value in the integration configuration. The timeout applies to both connect and read operations.
 
 ## External Libraries
 
