@@ -77,7 +77,7 @@ A stdio server is started by its client, which passes it only a few environment 
 In both cases, the client still runs with `opentelemetry-instrument` and the exports from step 2.
 
 :::note
-If you call a third-party MCP server that you don't run, only your client spans reach Sumo Logic. Client spans don't carry the error type, and the **Active MCP Servers** and **MCP Server Scorecard** panels stay empty because they count server spans.
+If you call a third-party MCP server that you don't run, only your client spans reach Sumo Logic. Client spans don't carry the error type, and the **MCP Error Rate by Server**, **MCP Server Scorecard**, and **Resources and Prompts Usage** panels stay empty because they count server spans.
 :::
 
 ## See what happens inside an MCP tool
@@ -90,7 +90,7 @@ opentelemetry-bootstrap -a install
 
 The command detects the installed libraries, such as `sqlite3`, `psycopg`, `requests`, or `httpx`, and installs the matching instrumentation. After you restart the server, each query or call appears under its tool call in the same trace. For example, the `tools/call get_order_status` span shows the SQL query it ran.
 
-To find out why a tool failed or was slow, copy the `traceid` of the call from **Recent MCP Errors** or **Recent MCP Requests**, and open the trace in Sumo Logic.
+The **Downstream Dependencies Inside Tools** panel then shows these calls for each tool, with their errors, latency, and share of the tool's time. To look at one call, copy its `traceid` from **Recent MCP Errors** or **Slowest MCP Calls**, and open the trace in Sumo Logic.
 
 The server's application logs are also sent, and each log record carries the trace ID and span ID of the tool call it was written in.
 
@@ -111,7 +111,7 @@ To follow one run across dashboards, set the `trace_id` filter to its trace ID. 
 Run your server and client, send a few requests, and then run this log search in Sumo Logic:
 
 ```sql
-_index=_trace_spans mcp method name
+_index=_trace_spans "mcp.method.name"
 | json field=tags "['mcp.method.name']", "['gen_ai.tool.name']", "['error.type']" as mcp_method, tool_name, error_type nodrop
 | count by service, kind, mcp_method, tool_name, error_type, statuscode
 ```

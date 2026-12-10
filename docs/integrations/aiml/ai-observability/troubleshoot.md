@@ -61,9 +61,9 @@ Both OpenTelemetry and OpenLLMetry are enabled. Remove one.
 
 Your MCP server or client isn't exporting spans. Install the OpenTelemetry packages, set `OTEL_EXPORTER_OTLP_ENDPOINT`, and start it with `opentelemetry-instrument`. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
 
-### Active MCP Servers and MCP Server Scorecard are empty
+### MCP Error Rate by Server and MCP Server Scorecard are empty
 
-Only client spans are arriving, for example because you call a third-party MCP server. These two panels count server spans. Send traces from the MCP server too, if you run it.
+Only client spans are arriving, for example because you call a third-party MCP server. These panels count server spans. Send traces from the MCP server too, if you run it.
 
 ### MCP request counts look doubled
 
@@ -72,3 +72,11 @@ Expected when both the MCP client and server send traces: each call has a client
 ### The session_id filter is empty on MCP Observability
 
 `mcp.session.id` is set only on session-based protocol versions over Streamable HTTP. stdio and stateless protocol versions have no session ID.
+
+### Downstream Dependencies Inside Tools is empty
+
+The MCP server doesn't trace the libraries its tools use. Run `opentelemetry-bootstrap -a install` in the server's environment and restart the server.
+
+### Client vs Server Latency by Method is empty
+
+The panel needs traces from both the MCP client and the MCP server for the same calls. Send traces from both.
