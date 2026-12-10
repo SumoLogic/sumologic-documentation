@@ -104,7 +104,7 @@ module.exports = {
           async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
             const items = await defaultSidebarItemsGenerator(args);
             return items.filter((item) => !(item.type === 'doc' && item.id.endsWith('/index')));
-          },        
+          },
           editUrl: 'https://github.com/SumoLogic/sumologic-documentation/edit/main/',
           //sidebarCollapsible: true,
           //sidebarCollapsed: false,
@@ -318,8 +318,8 @@ module.exports = {
       { property: 'og:type', content: 'article' },
     ],
     announcementBar: {
-      id: 'aws-reinvent-banner-v1',
-      content: `Heading to AWS re:Invent? Visit Sumo Logic at booth #587 to see AI Driven Telemetry, Data Pipelines, and DojoAI features. <a href="https://www.sumologic.com/events/aws-reinvent"><strong>Book a meeting</strong></a>`,
+      id: 'dojoai-banner-v1',
+      content: `<strong>Meet DojoAI:</strong> agent teammates for security and observability. Detect, investigate, and resolve faster, with you in control. <a href="${process.env.BASE_URL || "/"}docs/dojo-ai"><strong>Learn more →</strong></a>`,
       backgroundColor: '#020146',
       textColor: '#fff',
     },
@@ -389,6 +389,12 @@ module.exports = {
               },
               {
                 type: 'docSidebar',
+                sidebarId: 'ai',
+                label: 'DojoAI ✨',
+                icon: 'auto_awesome',
+              },
+              {
+                type: 'docSidebar',
                 sidebarId: 'integrations',
                 label: 'Apps & Integrations',
                 svgIcon: 'M5.714 6.476H.762A.764.764 0 0 1 0 5.714V.762C0 .342.343 0 .762 0h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M15.238 6.476h-4.952a.764.764 0 0 1-.762-.762V.762c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M5.714 16H.762A.764.764 0 0 1 0 15.238v-4.952c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M15.238 16h-4.952a.764.764 0 0 1-.762-.762v-4.952c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762',
@@ -412,7 +418,7 @@ module.exports = {
               {
                 type: 'docSidebar',
                 sidebarId: 'alertsdashboards',
-                label: 'Alerts and Dashboards',
+                label: 'Alerts & Dashboards',
                 svgIcon: 'M15.32 12.8s-2.62-1.886-2.82-5.429c-.2-3.295-.18-5.485-3.84-5.79.12-.171.2-.362.2-.571 0-.553-.46-.991-1.04-.991s-1.04.438-1.04.99c0 .21.08.42.2.591-3.56.305-3.3 2.495-3.48 5.771C3.3 10.914.68 12.8.68 12.8c-.84.59-.66 1.105.38 1.105H5.9v.038C5.9 15.086 6.88 16 8.08 16s2.18-.914 2.18-2.057v-.038h4.7c1.02 0 1.2-.514.36-1.105',
                 svgViewBox: '0 0 16 16',
               },

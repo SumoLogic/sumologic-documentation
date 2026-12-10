@@ -136,7 +136,7 @@ The following lists describe the elements on the page.
 <img src={useBaseUrl('img/alerts/alert-details-header.png')} alt="Header of the alert details page" style={{border: '1px solid gray'}} width="800"/>
 
 - **Alert name**. Click the link icon next to the name to copy the link to the opened alert page.
-- **Investigate** or **Ask Mobot**. If the alert has not been investigated, the **Investigate** button starts an AI investigation. After an AI investigation has run, automatically or when you start one, **Ask Mobot** appears instead. It lets you troubleshoot the alert directly in [Mobot](/docs/search/mobot/) while preserving alert context, so you can jump into Mobot and perform context-aware troubleshooting while maintaining alert details.
+- **Investigate** or **Ask Mobot**. If the alert has not been investigated, the **Investigate** button starts an AI investigation. After an AI investigation has run, automatically or when you start one, **Ask Mobot** appears instead. It lets you troubleshoot the alert directly in [Mobot](/docs/dojo-ai/mobot) while preserving alert context, so you can jump into Mobot and perform context-aware troubleshooting while maintaining alert details.
 - **Resolve**. Resolves the alert. This will also resolve the monitor that generated the alert. The monitor will fire again when the alert condition is met.
   :::note
   Sumo Logic automatically resolves alerts when the monitor's recovery condition is met. This behavior cannot be modified or disabled. While you could configure a recovery condition that prevents Sumo Logic from resolving a monitor, this is not recommended, as it may suppress unrelated alerts from being triggered.
@@ -154,7 +154,7 @@ The following lists describe the elements on the page.
 
 <img src={useBaseUrl('img/alerts/alert-details-ai-verdict.png')} alt="AI Verdict on the Alert Details tab with the View AI Investigation link highlighted" style={{border: '1px solid gray'}} width="800"/>
 
-- **AI Verdict**. Shows the result of the AI investigation of the alert. The investigation runs automatically if it is configured, or when someone manually starts it. While the analysis is running, the verdict shows **In Progress**. If the alert has not been investigated, the verdict shows **Not Investigated**. Click **View AI Investigation** to open the **AI Investigation** tab. For what each verdict means, see [AI Verdict](/docs/alerts/monitors/root-cause-agent/#ai-verdict).
+- **AI Verdict**. Shows the result of the AI investigation of the alert. The investigation runs automatically if it is configured, or when someone manually starts it. While the analysis is running, the verdict shows **In Progress**. If the alert has not been investigated, the verdict shows **Not Investigated**. Click **View AI Investigation** to open the **AI Investigation** tab. For what each verdict means, see [AI Verdict](/docs/dojo-ai/agents/root-cause-agent/#ai-verdict).
 - **Trigger Condition**. The condition that caused the alert, for example, `Log field percent_increase for group collector=my-collector violates the alert condition "percent_increase is Greater than or equal to 100.0 in the last 1440 minutes"`.
 - **Trigger Value**. The value that violated the trigger condition.
 - **Triggered Query (Logs)**. The query of the monitor. Click **View Query Content** to expand or collapse the query, and click **View in Log Search** to open the query in Log Search. For metrics monitors, the section is labeled **Triggered Query (Metrics)** and the button is **View in Metrics Explorer**.
@@ -170,12 +170,12 @@ The **AI Investigation** tab explains what caused the alert, so you do not have 
 
 When an investigation has run:
 
-- It shows an [AI Verdict](/docs/alerts/monitors/root-cause-agent/#ai-verdict) (for example, Root Cause Identified) with a short summary and the time the investigation finished. Click **View Full Investigation Process** to see each step the agent took. See [View the investigation trace](/docs/alerts/monitors/root-cause-agent/#view-the-investigation-trace).
-- [**What Happened**](/docs/alerts/monitors/root-cause-agent/#what-happened) describes the findings, including what was ruled out, the potential blast radius, and the Knowledge used to reach the conclusion.
-- [**Recommended Actions**](/docs/alerts/monitors/root-cause-agent/#recommended-actions) lists suggested next steps.
-- Click one of the suggested prompts in **Continue investigating in Mobot** to continue the investigation in Mobot with the alert context. See [Continue investigating in Mobot](/docs/alerts/monitors/root-cause-agent/#continue-investigating-in-mobot).
+- It shows an [AI Verdict](/docs/dojo-ai/agents/root-cause-agent/#ai-verdict) (for example, Root Cause Identified) with a short summary and the time the investigation finished. Click **View Full Investigation Process** to see each step the agent took. See [View the investigation trace](/docs/dojo-ai/agents/root-cause-agent/#view-the-investigation-trace).
+- [**What Happened**](/docs/dojo-ai/agents/root-cause-agent/#what-happened) describes the findings, including what was ruled out, the potential blast radius, and the Knowledge used to reach the conclusion.
+- [**Recommended Actions**](/docs/dojo-ai/agents/root-cause-agent/#recommended-actions) lists suggested next steps.
+- Click one of the suggested prompts in **Continue investigating in Mobot** to continue the investigation in Mobot with the alert context. See [Continue investigating in Mobot](/docs/dojo-ai/agents/root-cause-agent/#continue-investigating-in-mobot).
 
-To learn more about AI Investigation for alerts, see [Root Cause Agent](/docs/alerts/monitors/root-cause-agent/).
+To learn more about AI Investigation for alerts, see [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent/).
 
 ### Relevant Alerts
 
