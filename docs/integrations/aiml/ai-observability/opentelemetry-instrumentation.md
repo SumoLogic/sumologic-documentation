@@ -56,7 +56,7 @@ The following providers and frameworks have been tested with OpenTelemetry. any 
 
 - Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
 - Use Python 3.10 or later, Node.js 22.15 or later, Java 17 or later, or .NET 8 or later.
-- Use one virtual environment (Python) or one project (Node.js or .NET) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
+- Use one virtual environment (Python) or one project (Node.js, Java, or .NET) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
 
 ### Step 1. Set the environment variables
 
