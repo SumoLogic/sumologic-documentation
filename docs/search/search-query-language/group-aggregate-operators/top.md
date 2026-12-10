@@ -1,6 +1,6 @@
 ---
 id: top
-title: top Search Operator
+title: top Grouping Operator
 sidebar_label: top
 description: Use the top operator with the sort operator to reduce the number of sorted results returned.
 ---
