@@ -9,15 +9,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import ApiIntro from '../reuse/api-intro.md';
 import ApiRoles from '../reuse/api-roles.md';
 
-<p> <a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a> </p>
-
-:::info
-This feature is in Private Preview. For more information, contact your Sumo Logic account representative.
-:::
-
 <img src={useBaseUrl('img/icons/security/security.png')} alt="Security icon" width="40"/>
 
-Use Data Masking Management APIs to automatically redact or replace sensitive information in your logs at ingest time while enforcing data protection standards consistently across your organization.
+Use Data Masking Management APIs to automatically redact or replace sensitive information in your logs at query time while enforcing data protection standards consistently across your organization.
 
 For more information, see [Data Masking](/docs/manage/data-masking).
 
