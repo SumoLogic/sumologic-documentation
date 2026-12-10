@@ -1080,7 +1080,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   Only the **Prompt and Response Analytics** dashboard and the tool input and output panels use content. All other panels work without it.
 
-  The Java agent does not capture content by default, and it sends content as OpenTelemetry log events, not on the span. Because the setup on this page exports traces only, these dashboards stay empty for agent-instrumented calls. For spans you create yourself, set the content attributes on the span.
+  The Java agent does not capture content by default, and it sends content as OpenTelemetry log events, not on the span. Because the setup on this page exports traces only, these dashboards stay empty for agent-instrumented calls. To capture content, set the content attributes on spans you create yourself, as in [Other providers in Java](#other-providers-in-java-optional).
 
   ### Other providers in Java (optional)
 
