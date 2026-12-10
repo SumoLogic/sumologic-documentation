@@ -132,15 +132,16 @@ You can also create your own custom agents, which are in public preview.
 
 ### Feature Management
 
-**Feature Management** (**Administration** > **Account** > **Feature Management**) is where administrators turn AI features on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
+**Feature Management** (**Administration** > **Account** > **Feature Management**) is where administrators turn features, including AI features and data masking, on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, Dojo AI role-based access, MCP Server access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800" />
 
 The page lists each feature with its status, when it was last modified, who modified it, and an **Enabled** toggle. It has these features:
 
 * **AI features**. The single master toggle for DojoAI. It covers Dojo Studio, the Root Cause Agent, the SOC Analyst Agent, Mobot, and Parse Assist. The SOC Analyst Agent no longer has a separate toggle.
 * **MCP Server access**. Controls whether MCP clients can connect to the [Sumo Logic MCP server](/docs/dojo-ai/mcp-server). It is a separate setting.
 * **Dojo AI role-based access**. A sub-toggle that applies only while **AI features** is on. See [Control access to DojoAI](#control-access-to-dojoai).
+* **Data Masking**. Controls whether you can create and use [data masking rules](/docs/manage/data-masking) to hide sensitive values in log search results.
 
 <MSSPfeatureMgmt/>
 
