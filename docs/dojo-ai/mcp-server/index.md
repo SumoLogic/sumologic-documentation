@@ -104,7 +104,7 @@ Watch this micro lesson to learn how to connect an MCP-compatible AI client, suc
 MCP server access is enabled by default. An administrator can turn it on or off for your entire organization.
 
 1. In the main Sumo Logic menu, select **Administration** > **Account** > **Feature Management**.
-1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/api/mcp/mcp-feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
+1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
 
 <MSSPfeatureMgmt/>
 
