@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.6.0  
 Updated: December 10, 2026***
 
-Gather detonation data for files and URL using `ANY.RUN`.
+Gather detonation data for files and URL using [ANY.RUN](https://any.run/api-documentation/).
 
 ## Actions
 
