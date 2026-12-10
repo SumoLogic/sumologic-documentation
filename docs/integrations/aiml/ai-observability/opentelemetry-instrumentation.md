@@ -1067,6 +1067,10 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   span.setAttribute("gen_ai.conversation.id", "<ID>");
   ```
 
+  :::note
+  Spans created by the Java agent, Spring AI, or LangChain4j do not carry a conversation ID. These libraries create the spans internally, so your code cannot set the attribute on them.
+  :::
+
   ### Capture prompts and responses in Java (optional)
 
   :::info
