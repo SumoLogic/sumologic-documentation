@@ -8,19 +8,30 @@ keywords:
 description: Data masking rules dynamically redact sensitive values from your logs at query time, based on each user's role. Create, review, and manage rules from one place.
 ---
 
-<head>
-  <meta name="robots" content="noindex" />
-</head>
-
-<p><a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a></p>
-
-:::info
-This feature is in Private Preview. For more information, contact your Sumo Logic account representative.
-:::
-
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Data masking dynamically redacts sensitive values from your log data at query time. Logs are stored unmasked, and what each user sees depends on their role. The **Data Masking** page gives you one place to create, review, and manage masking rules across your organization, so sensitive information stays hidden from users who should not see it.
+
+## Turn on data masking
+
+Data masking is available to all organizations. An administrator needs to turn it on before the **Data Masking** page and rules take effect. How you reach the setting depends on whether you are a Non-MSSP or MSSP customer.
+
+**Non-MSSP customers**
+
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Feature Management**.
+1. Turn on the **Data Masking** toggle.<br/><img src={useBaseUrl('img/manage/data-masking-rule/feature-management-data-masking.png')} alt="Feature Management page with the Data Masking toggle" style={{border: '1px solid gray'}} width="800"/>
+
+**MSSP customers**
+
+An MSSP parent organization does not see these toggles on its own **Feature Management** page. Turn on data masking for each child organization instead.
+
+1. In the main Sumo Logic menu, select **Organizations**, and then click the **Manage Accounts** tab.
+1. Select the child organization from the list.
+1. In the right pane, click **More Actions** and select **Manage Features**.
+1. In the **Manage Features for** panel, turn on the **Data Masking** toggle.
+1. Click **Save**.
+
+Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management) and [managing features for child organizations](/docs/manage/manage-subscription/create-and-manage-orgs/manage-orgs-for-mssps/#manage-features).
 
 ## How does data masking work?
 
@@ -158,6 +169,10 @@ Yes. An organization can have a maximum of **50 data masking rules**. To add a n
 ### At what point is a data masking rule applied?
 
 Data masking rules are applied as the final step during query processing. Logs are stored in their original form, and masking is applied dynamically when a query runs. To mask logs during ingestion instead, use [Mask Rules](/docs/send-data/collection/processing-rules/mask-rules/) within Processing Rules.
+
+### How do I turn on data masking?
+
+An administrator turns on the **Data Masking** toggle in **Administration** > **Feature Management**. MSSP customers turn it on for each child organization from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**. See [Turn on data masking](#turn-on-data-masking).
 
 ### Can I manage data masking rules programmatically?
 
