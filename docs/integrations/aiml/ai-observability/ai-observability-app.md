@@ -197,7 +197,7 @@ set_conversation_id("session-123")
 response = client.chat.completions.create(...)
 ```
 
-LangChain and LangGraph take the ID from the run config instead. See Track conversations for [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry#track-conversations) and [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry#track-conversations-in-python-optional).
+LangChain and LangGraph take the ID from the run config instead. See Track conversations for [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry#track-conversations-in-python-optional) and [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry#track-conversations-in-python-optional).
 
 #### Instrumentation methods
 
