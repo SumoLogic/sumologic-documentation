@@ -183,7 +183,7 @@ Ask Mobot to write or refine a prompt for a specific task. Mobot can review exis
 
 * `Review the searches in the Network Overview dashboard and write a standalone prompt that a security analyst could use to report on risky network activity.`
 * `Help me improve this prompt: "Tell me about errors." I want a report on the top five error sources in the last 24 hours, with suggested fixes.`
-* `Start with the searches in the dashboard named Checkout Service Health, analyze the results, and summarize them in a table.`
+* `Start with the searches in the dashboard named Checkout Service Health, then write a reusable prompt that analyzes their results and summarizes them in a table.`
 
 ### Profile a new log source
 
@@ -206,12 +206,14 @@ Prompts about search activity require the [Search Audit Index](/docs/manage/secu
 
 Build training content from your own log data and search practices.
 
+The second prompt requires the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
+
 * `Create a hands-on training lab for new analysts using our AWS CloudTrail logs. Include step-by-step exercises and follow query best practices.`
 * `Review the queries other users run against our AWS CloudTrail logs and the metadata standards we use. Write a beginner guide to scoping and writing effective searches.`
 
 ### Optimize billable scans
 
-Find the searches that drive your billable scan costs and reduce them. Which scans are billable depends on your account type, so Mobot first checks whether your account uses Flex or tiered pricing.
+Find the searches that drive your billable scan costs and reduce them. Which scans are billable depends on your account type, so include whether you use Flex or tiered pricing in your prompt.
 
 These prompts require the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
 
@@ -222,6 +224,6 @@ These prompts require the [Search Audit Index](/docs/manage/security/audit-index
 
 Surface gaps in your detection rules.
 
-* `Audit our Cloud SIEM detection coverage. Map the telemetry we ingest to categories such as endpoint, identity, and cloud audit, and identify gaps in rule coverage.`
+* `Act as a security architect. Audit our Cloud SIEM detection coverage. Map the telemetry we ingest to categories such as endpoint, identity, and cloud audit, and identify gaps in rule coverage.`
 * `Which log sources do we ingest into Sumo Logic but do not send to Cloud SIEM?`
 * `Which telemetry categories have records in Cloud SIEM but no rules generating signals or insights?`
