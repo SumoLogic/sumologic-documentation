@@ -2,7 +2,7 @@
 slug: /dojo-ai/mcp-server
 title: Sumo Logic MCP Server
 sidebar_label: Sumo Logic MCP Server ✨
-description: Connect your AI tools to Sumo Logic via MCP to query logs, manage insights, and investigate security incidents using Claude Code CLI.
+description: Connect your AI tools to Sumo Logic through MCP to query logs, manage insights, and investigate security incidents using plugins for Claude Code, GitHub Copilot, and more.
 keywords:
   - mcp server
   - claude code
@@ -69,7 +69,7 @@ Subdomain endpoints are available in all deployments that support the MCP server
 
 ## Requirements for MCP-compatible clients
 
-The client must support remote HTTP/SSE transport and OAuth 2.0. For plugin-based setup guides for GitHub Copilot, Claude Code, Kiro, and other clients, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup). The setup steps below use the [Claude Code CLI](https://code.claude.com/docs/en/quickstart), which requires a paid Claude subscription or an Anthropic Console account.
+The client must support remote HTTP/SSE transport and OAuth 2.0. For plugin-based setup guides for GitHub Copilot, Claude Code, Kiro, and other clients, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 
 CIMD ([Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)) is the recommended authentication mechanism for MCP clients. To learn how CIMD works, see [client.dev](https://client.dev/); for how Sumo Logic implements OAuth 2.0 and CIMD, including how an administrator enables it, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
 
@@ -123,40 +123,34 @@ To allow only specific MCP clients, select **Restrict to pre-registered clients 
 
 For how Sumo Logic implements OAuth 2.0 and CIMD in more detail, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
 
-## How to configure the MCP server in Claude Code CLI
+## How to securely set up MCP OAuth clients
 
-Claude Code CLI uses OAuth 2.0 with CIMD. Before proceeding, make sure an administrator has [enabled CIMD](#how-to-enable-cimd-for-mcp-clients) on the Policies page. You do not need to create OAuth credentials; browser-based login handles authentication and token refresh automatically.
+By default, Sumo Logic creates a CIMD client the first time a user connects with a new client metadata URL, and that client has all scopes. To control which MCP clients can connect and what they can do, an administrator can create each client in advance with only the scopes it needs.
 
-### Setup
+1. In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. Confirm that the **MCP Server access** toggle is set to **Enabled**.
+1. Go to **Administration** > **Account Security Settings** > **Policies**.
+1. Under **OAuth Clients**, select the **Enable CIMD Clients** and **Restrict to pre-registered clients only** check boxes, and then click **Save**.
+1. Go to **Administration** > **Account Security Settings** > **OAuth Clients**, and click **+ Add OAuth Client**.
+1. For **Client Type**, select **CIMD Authorization Code**.
+1. For **Client ID URL**, enter the URL of the client's metadata document. See [CIMD URLs for common clients](/docs/manage/security/oauth#manually-create-a-cimd-client).
+1. Under **Scopes**, click **Apply MCP Scopes**.
+1. Review the selected scopes, clear any that the client does not need, and then click **Save**.
 
-1. In a Terminal window, register the MCP server. Replace `<MCP-server-endpoint>` with your deployment's endpoint from the [MCP server endpoints](#mcp-server-endpoints). Choose a scope:
-   * **User scope** (available in all directories, recommended).
-     ```bash
-     claude mcp add --scope user --transport http \
-       sumo-logic "<MCP-server-endpoint>"
-     ```
-   * **Project scope** (available only in the current directory, writes to `.mcp.json`).
-     ```bash
-     claude mcp add --scope project --transport http \
-       sumo-logic "<MCP-server-endpoint>"
-     ```
-1. Launch Claude Code. With **user scope**, run `claude` from any directory. With **project scope**, run it from the directory where you registered the server.
-   ```bash
-   claude
-   ```
-1. In Claude Code, run `/mcp`.
-1. Select **sumo-logic** and then **Authenticate**.
-1. Claude Code opens a browser window. Log in with your Sumo Logic credentials. If you registered the server with a [subdomain endpoint](#how-to-use-your-org-subdomain-in-mcp-server-endpoints), the browser opens your org's login page directly. Otherwise, if your org uses an identity provider, click **Sign in with your identity provider**, navigate to your org, and complete sign-in.
-1. Verify the connection with `/mcp` to confirm the server is connected.<br/><img src={useBaseUrl('img/api/mcp/claude-mcp-connected.png')} alt="Claude Code CLI showing Sumo Logic MCP server connected" width="600"/>
-1. Prompt Claude Code to `List my available MCP tools` to see what you can do. You can also refer to [What MCP tools are available?](#what-mcp-tools-are-available)
+If your organization already has CIMD clients, [review and edit their scopes](/docs/manage/security/oauth#edit-cimd-scopes).
 
-:::tip
-For more consistent investigation results, set up the [sumo-investigator skill for Claude Code](#improve-investigations-with-the-sumo-investigator-skill).
-:::
+### What permissions does an MCP access token have?
 
-### How to switch Sumo Logic organizations
+The effective permissions of a token are the intersection of:
 
-To connect to a different Sumo Logic org:
+* The scopes configured on the OAuth client.
+* The roles of the user who authorizes the client (role-based access control).
+* The scopes requested during authorization.
+
+A few scopes are granted whenever they are configured on the client, regardless of the user's role. See [How permissions work](/docs/manage/security/oauth#how-permissions-work).
+
+## How to switch Sumo Logic organizations
+
+If you connected with Claude Code, you can switch to a different Sumo Logic org as follows:
 1. In Claude Code, run `/mcp`.
 1. Select **sumo-logic** > **Clear authentication**.
 1. Select **Authenticate** and log in to the new org.
@@ -165,7 +159,7 @@ To connect to a different Sumo Logic org:
 If you previously granted consent for an org, you will not be prompted again. To revoke consent, go to your Sumo Logic user settings and remove the app under **Personal Authorized Apps** (next to Personal Access Tokens).
 :::
 
-### How to set up MCP without CIMD
+## How to set up MCP without CIMD
 
 CIMD is the default, recommended setup for most MCP server users. If your MCP client does not support CIMD, you'll need to connect with a manually created, pre-registered OAuth client instead. Sumo Logic supports two OAuth 2.0 flows for this:
 
@@ -174,7 +168,7 @@ CIMD is the default, recommended setup for most MCP server users. If your MCP cl
 
 Both require the **Sumo Logic Administrator role** to create the OAuth client and its [OAuth credentials](/docs/manage/security/oauth) (a client ID and client secret).
 
-#### How to create an OAuth client
+## How to create an OAuth client
 
 1. In Sumo Logic, go to **Administration** > **Security** > **OAuth Clients**.
 1. Click **+ Add OAuth Client**.
@@ -190,9 +184,9 @@ Both require the **Sumo Logic Administrator role** to create the OAuth client an
    * Click **Save**.
 1. Copy the **Client ID** and **Client Secret**. You'll use these in the next step.
 
-#### How to register the MCP server
+## How to register the MCP server
 
-1. Open a Terminal window (not inside the Claude Code CLI session) and copy one of the snippets below, replacing `<client-id>` with the Client ID from the [OAuth client you created above](#how-to-create-an-oauth-client), and replacing `<mcp-server-endpoint>` with your [Sumo Logic deployment's MCP server endpoint](#mcp-server-endpoints).
+1. Open a Terminal window (not inside a Claude Code session) and copy one of the snippets below, replacing `<client-id>` with the Client ID from the [OAuth client you created above](#how-to-create-an-oauth-client), and replacing `<mcp-server-endpoint>` with your [Sumo Logic deployment's MCP server endpoint](#mcp-server-endpoints).
    * **User scope** (available in all directories, recommended).
      ```bash
      claude mcp add --transport http \
@@ -208,7 +202,7 @@ Both require the **Sumo Logic Administrator role** to create the OAuth client an
        sumo-logic "<mcp-server-endpoint>"
      ```
 1. Run one of the above commands. Claude Code then prompts you to enter the client secret securely.
-1. Continue with the remaining steps in [Setup](#setup) above: launch Claude Code, run `/mcp`, and authenticate.
+1. Launch Claude Code, run `/mcp`, and authenticate. For other clients, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 
 :::note
 Recent VS Code releases do not work with explicit client credentials. Use the default CIMD setup above for VS Code.
@@ -350,14 +344,16 @@ Claude Code can invoke a skill in two ways:
 * **Automatically**. Claude matches your question against the `description` and `when_to_use` context defined in the skill's frontmatter and invokes the skill without you needing to reference it directly.
 * **Explicitly**. Type a slash command that matches the skill's folder name, for example, `/sumo-investigator`.
 
-The skill linked below is a starting point based on Sumo Logic's internal testing of MCP tool workflows. It defines the agent's tool-use workflow (discover → sample → target) for log searches, plus guidance for triaging alerts, insights, and detection rules. Treat it as a foundation you can customize for your environment, or use as a model for additional skills of your own.
+The sumo-investigator skill is a starting point based on Sumo Logic's internal testing of MCP tool workflows. It defines the agent's tool-use workflow (discover → sample → target) for log searches, plus guidance for triaging alerts, insights, and detection rules. Treat it as a foundation you can customize for your environment, or use as a model for additional skills of your own.
 
 :::note
-As the Sumo Logic MCP server evolves, for example, as tools are added, removed, or renamed, you may need to update this skill to match.
+The Sumo Logic plugins for GitHub Copilot and Claude already include this skill, so you do not need to install it yourself. Follow these steps only if your MCP client does not have a Sumo Logic plugin. For client-specific setup, see [Set Up MCP Clients for Sumo Logic](/docs/dojo-ai/mcp-server/mcp-server-client-setup).
 :::
 
-1. Download <a href={useBaseUrl('files/sumo-investigator/SKILL.md')} download="SKILL.md" target="_blank">SKILL.md</a>.
-1. In Claude Code, create a `sumo-investigator` folder in your skills directory: `.claude/skills/` for a project-specific skill available only in the current directory, or `~/.claude/skills/` to make it available across all projects. Move the downloaded file into that folder. The result should be a `SKILL.md` file at `.claude/skills/sumo-investigator/SKILL.md` (or the equivalent path under `~/.claude/skills/`).
+The skill is maintained in the [sumologic-ai-plugins](https://github.com/SumoLogic/sumologic-ai-plugins/tree/main/skills/sumo-investigator) repository on GitHub, so it stays in sync with the MCP server as tools are added, removed, or renamed.
+
+1. Get the whole `sumo-investigator` folder, including its `references` folder, from the [sumologic-ai-plugins repository](https://github.com/SumoLogic/sumologic-ai-plugins/tree/main/skills/sumo-investigator). Clone the repository or download it as a ZIP file (**Code** > **Download ZIP**), and copy the `skills/sumo-investigator` folder.
+1. In Claude Code, locate your skills directory: `.claude/skills/` for a project-specific skill available only in the current directory, or `~/.claude/skills/` to make it available across all projects. Copy the folder you downloaded into that directory. The result should be `.claude/skills/sumo-investigator/SKILL.md` and `.claude/skills/sumo-investigator/references/` (or the equivalent paths under `~/.claude/skills/`).
 1. If this is the first skill you've added, restart Claude Code so it picks up the new skills directory. Otherwise, run `/mcp` to confirm the Sumo Logic MCP server is still connected.
 1. Invoke the skill automatically by asking an investigation question, or explicitly with `/sumo-investigator`.
 
@@ -599,7 +595,7 @@ The agent needs an MCP client that supports HTTP/SSE transport and OAuth 2.0. Cl
 
 ### How do I secure access to the Sumo Logic MCP server?
 
-Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [OAuth clients](/docs/manage/security/oauth/) and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
+Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [How to securely set up MCP OAuth clients](#how-to-securely-set-up-mcp-oauth-clients), [OAuth clients](/docs/manage/security/oauth/), and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
 
 ### How do I build guardrails for agents using MCP?
 
