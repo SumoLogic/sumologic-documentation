@@ -68,13 +68,15 @@ The SOC Analyst Agent requires a Cloud SIEM subscription and is opt-in. See [How
 
 ### Feature Management
 
-To disable the SOC Analyst Agent for your entire organization, an administrator can turn it off on the **Feature Management** page (**Administration** > **Feature Management**). This page is available to any user with the Administrator role or the **Manage Organization Settings** permission. The SOC Analyst Agent has its own **SOC Analyst Agent** toggle, independent of the **AI features** toggle that governs Mobot and Parse Assist, and the **MCP Server access** toggle.
+The SOC Analyst Agent is available while the **AI features** toggle is on. To turn off only the SOC Analyst Agent, use its **Enabled** setting in [Dojo Studio](/docs/dojo-ai/dojo-studio#general-settings). To turn off all DojoAI capabilities, including every agent, an administrator can turn off **AI features** on the **Feature Management** page (**Administration** > **Account** > **Feature Management**). This page is available to any user with the Administrator role or the **Manage Organization Settings** permission. The SOC Analyst Agent no longer has its own toggle on this page.
 
-Parent and child orgs have the SOC Analyst Agent enabled by default. A parent org administrator can toggle it for the parent org and for its child orgs. Child org administrators cannot toggle it for their own org or for other child orgs.
+If you previously turned off the SOC Analyst Agent, it stays off in Dojo Studio. See [Feature Management](/docs/dojo-ai/about/#feature-management) for how existing settings carried over.
+
+Parent and child orgs have AI features enabled by default. A parent org administrator and a child org administrator can both change the **AI features** toggle for a child org, and the most recent change applies. A parent org administrator turns the SOC Analyst Agent on or off for a child org in that child org's Dojo Studio.
 
 <MSSPfeatureMgmt/>
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, App Catalog, and MCP Server access toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
 
 
 ## View AI verdicts on insights

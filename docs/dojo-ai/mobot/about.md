@@ -494,17 +494,17 @@ Let us know what you think by clicking the thumbs up icon to confirm a useful re
 
 ### Feature Management
 
-An administrator can turn Mobot off for your entire organization from the **Feature Management** page (**Administration** > **Feature Management**). This page is available to all paid customers (not free or trial accounts) to any user with the Administrator role or the **Manage Organization Settings** permission.
+An administrator can turn Mobot off for your entire organization from the **Feature Management** page (**Administration** > **Account** > **Feature Management**). This page is available to all paid customers (not free or trial accounts) to any user with the Administrator role or the **Manage Organization Settings** permission.
 
-Mobot shares a single **AI features** toggle with Parse Assist — turning it off disables both together. The SOC Analyst Agent has its own independent **SOC Analyst Agent** toggle and is not affected by the **AI features** toggle.
+Mobot is part of the single **AI features** toggle, along with Parse Assist, Dojo Studio, and all agents. Turning it off disables all of them together, and Mobot requests return a message that AI features are turned off for your organization. Turning it back on restores your previous settings. To turn off only an agent, such as the SOC Analyst Agent, use its **Enabled** setting in [Dojo Studio](/docs/dojo-ai/dojo-studio). See [Feature Management](/docs/dojo-ai/about/#feature-management) for details.
 
-Parent and child orgs have AI features enabled by default. A parent org administrator can toggle AI features for the parent org and for its child orgs. Child org administrators cannot toggle AI features for their own org or for other child orgs.
+Parent and child orgs have AI features enabled by default. A parent org administrator and a child org administrator can both change the **AI features** toggle for a child org. The most recent change applies.
 
 <MSSPfeatureMgmt/>
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, App Catalog, and MCP Server access toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
 
-You can toggle features for child orgs from **Administration > Organizations**; see [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
+You can toggle features for child orgs from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**; see [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
 
 If you previously opted out of Mobot, you'll need to opt back in from this page to regain access at GA, or contact your account team. Trial accounts do not have Mobot enabled by default.
 
