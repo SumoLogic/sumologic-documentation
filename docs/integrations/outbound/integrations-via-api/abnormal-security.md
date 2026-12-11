@@ -7,10 +7,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/abnormal-security.png')} alt="Abnormal security" width="90"/>
 
-***Version: 1.3  
-Updated: April 13, 2026***
+***Version: 1.4.0  
+Updated: December 11, 2026***
 
-Abnormal Security provides advanced email security to prevent credential phishing, business email compromise, account takeover, and more.
+[Abnormal Security](https://abnormal.ai/) provides advanced email security to prevent credential phishing, business email compromise, account takeover, and more.
 
 ## Actions
 
@@ -53,10 +53,18 @@ For information about Abnormal Security, see [Abnormal Security documentation](h
 
 Email Security
 
+## Troubleshooting
+
+* Authentication errors (401 or 403). Confirm the **Token** in the integration configuration is valid and has the permissions required by the action. Also confirm the IP address of the engine running the action is on the allowlist in Abnormal Security.
+* Connection errors or `404`. Confirm the **URL API** value is `https://api.abnormalplatform.com` or the URL for your Abnormal Security region, with no trailing path.
+* `Page Size must be 1 or greater` or `Please provide integer value`. In the list actions, enter whole numbers of 1 or greater in **Page Size** and **Page Number**, or leave them blank.
+* Other errors from Abnormal Security. The action returns the message from the Abnormal Security API. Check the message, and review the [Abnormal Security REST API documentation](https://abnormalsecurity.my.site.com/knowledgebase/s/article/Abnormal-REST-API-Integration).
+
 ## Change Log
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.4.0 | December 11, 2026 | Fixed an issue where Abnormal Security actions failed with a `src property must be a valid json object` error. Improved the reliability of all actions and the error messages returned when a request fails. |
 | v1.3 | April 13, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.2 | June 21, 2023 | Removed trailing spaces from the integration. |
 | v1.1 | May 18, 2023 | Updated the integration fields with environmental variables and improved error handling. |
