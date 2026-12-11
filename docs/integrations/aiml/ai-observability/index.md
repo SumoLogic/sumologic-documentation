@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   <meta name="robots" content="noindex" />
 </head>
 
-In this section, we'll walk you through the Sumo Logic AI Observability solution, from data collection and app installation to monitoring and troubleshooting your AI and LLM applications. The solution analyzes OpenTelemetry trace spans that carry GenAI semantic convention (`gen_ai.*`) attributes, so you can track request volume, latency, errors, token usage, cost, agent workflows, and conversations across LLM providers and frameworks.
+In this section, we'll walk you through the Sumo Logic AI Observability solution, from data collection and app installation to monitoring and troubleshooting your AI and LLM applications. The solution analyzes OpenTelemetry trace spans that carry GenAI semantic convention (`gen_ai.*`) attributes, so you can track request volume, latency, errors, token usage, cost, agent workflows, MCP servers and tools, and conversations across LLM providers and frameworks.
 
 <div className="box-wrapper">
 <div className="box smallbox card">
@@ -29,6 +29,12 @@ In this section, we'll walk you through the Sumo Logic AI Observability solution
   <div className="container">
   <a href={useBaseUrl('docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry')}><img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="OpenLLMetry instrumentation icon" width="40"/><h4>Send GenAI Traces with OpenLLMetry</h4></a>
   <p>Instrument your LLM application with the open-source Traceloop SDK and send traces to Sumo Logic.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic')}><img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="Send MCP traces icon" width="40"/><h4>Send MCP Traces</h4></a>
+  <p>Set up the prerequisites to send traces from your Model Context Protocol (MCP) servers and clients to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">

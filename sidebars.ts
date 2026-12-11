@@ -2584,6 +2584,7 @@ integrations: [
               'integrations/aiml/ai-observability/ai-observability-app',
               'integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry',
               'integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry',
+              'integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic',
               'integrations/aiml/ai-observability/troubleshoot-ai-observability',
             ],
           },
