@@ -109,6 +109,7 @@ keywords:
 * Installed Collector: Always use `installed-collector`
 * OpenTelemetry: Always use `opentelemetry-collector`
 * These keywords are standard and do not need user confirmation
+* If you add other keywords, follow the keywords rule: single words or short terms (one or two words) that name what the note covers
 
 ### Step 4: Add required import
 

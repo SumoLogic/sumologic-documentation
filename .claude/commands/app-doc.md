@@ -69,7 +69,7 @@ Read `docs/contributing/templates/app-template-v2.md` and use it as the exact st
 **Required substitutions and rules:**
 - **`id`**: lowercase, hyphenated slug (e.g., `acme`)
 - **`image`**: S3 icon URL (e.g., `https://app_icons.s3.amazonaws.com/acme.svg`) or placeholder if unavailable
-- **`keywords`**: must include both `apps` and the vendor slug
+- **`keywords`**: replace the template's keywords with three to five single words or short terms: the vendor name, any alias or acronym, and the main data type or use case the app covers (e.g., `postgresql`, `postgres`, `slow queries`)
 - **`description`**: must start with `"The Sumo Logic app for {Vendor} analyzes..."`
 - **Intro paragraph**: must start with `"The Sumo Logic app for {Vendor Name}..."`
 - **Install section**: the template uses `<AppInstall2/>` — never replace this with manually written steps
@@ -182,7 +182,7 @@ Before finishing, verify:
 * [ ] `id` present (lowercase, hyphenated vendor slug).
 * [ ] `title` present, Title Case, under 60 characters.
 * [ ] `image` present (S3 URL or placeholder).
-* [ ] `keywords` present and includes both `apps` and the vendor slug.
+* [ ] `keywords` present with three to five single words or short terms that include the vendor name.
 * [ ] `description` starts with `"The Sumo Logic app for {Vendor}..."`.
 
 **Content**
@@ -221,7 +221,7 @@ Claude:
 3. Generates frontmatter:
    - id: postgresql
    - title: PostgreSQL
-   - keywords: [apps, postgresql]
+   - keywords: [postgresql, postgres, slow queries, connections]
 4. Adds template structure with all sections
 5. Updates sidebars.ts: integrations.databases array
 6. Adds card to docs/integrations/databases/index.md

@@ -68,7 +68,7 @@ Ask the user for:
 
 **Keywords (for both types):**
 * Ask user to confirm or customize keywords
-* Suggest defaults based on release type (see frontmatter section below)
+* Keywords are optional. When you add them, follow the keywords rule: three to five single words or short terms (one or two words) that name what the note covers, such as the feature, technology, or protocol. Choose terms that tell this note apart from others
 
 **Validate:**
 * Check that date is not in the future (use today's date if not specified).
@@ -97,9 +97,9 @@ Examples:
 title: {Month} {D}, {Year} - Content Release
 hide_table_of_contents: true
 keywords:
-  - rules
-  - log mappers
-  - parsers
+  - {feature or technology name}
+  - {alternate name or acronym}
+  - {related concept}
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 ---
 ```
@@ -110,16 +110,16 @@ image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-cente
 title: {Month} {D}, {Year} - Application Update
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - {relevant-keyword}
+  - {feature or technology name}
+  - {alternate name or acronym}
+  - {related concept}
 hide_table_of_contents: true
 ---
 ```
 
 **Keywords guidance:**
 * **Always ask user to confirm keywords before creating file**
-* Suggested defaults:
-  * Content releases: `rules`, `log mappers`, `parsers`
-  * Application releases: Feature-specific keywords (e.g., `insights`, `entities`, `signals`, `cloud siem`)
+* Suggest terms from the release content: the feature, rule source, parser, or log mapper it covers (e.g., `okta`, `sigma`, `insights`, `entities`)
 * User may want to add or modify keywords based on specific content
 
 **Title and date formatting:**
@@ -299,7 +299,7 @@ Use standard vendor names:
 ```markdown
 ---
 title: {Year} Release Notes Archive - Cloud SIEM
-keywords: [rules, signals, schema, log mappers, parsers, cloud siem]
+keywords: [siem, changelog, archive]
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 ---
 

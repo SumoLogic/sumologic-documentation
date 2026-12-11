@@ -24,9 +24,10 @@ slug: /section/subsection
 title: Section Title
 sidebar_label: Section Title
 description: Description of this section.
-keywords:
-  - keyword1
-  - keyword2
+keywords:                      # optional; 3-5 single words or short terms
+  - feature or technology name
+  - alternate name or acronym
+  - related concept
 ---
 ```
 
