@@ -172,3 +172,58 @@ For more information, see [Create Playbooks with Mobot](/docs/platform-services/
 * `Summarize what this rule detects, step by step.`
 
 For more information, see [Create Rules with Mobot](/docs/cse/rules/create-rules-with-mobot/).
+
+## Advanced prompt patterns
+
+After you are comfortable with the basic prompts, use these patterns to get more from Mobot. They work best when your org has well-organized saved content, such as dashboards, searches, and monitors, because Mobot can use that content as context. For the best results, assign Mobot a role such as security architect or platform administrator, give it full context about the task, and specify the output you want, such as an executive summary or a ranked table.
+
+### Prompt architect
+
+Ask Mobot to write or refine a prompt for a specific task. Mobot can review existing content in your org, such as a dashboard, and turn it into a reusable prompt.
+
+* `Review the searches in the Network Overview dashboard and write a standalone prompt that a security analyst could use to report on risky network activity.`
+* `Help me improve this prompt: "Tell me about errors." I want a report on the top five error sources in the last 24 hours, with suggested fixes.`
+* `Start with the searches in the dashboard named Checkout Service Health, then write a reusable prompt that analyzes their results and summarizes them in a table.`
+
+### Profile a new log source
+
+Use Mobot to understand an unfamiliar log source before you build content for it.
+
+* `Profile the logs in the source category prod/okta. Sample recent events and identify the key fields.`
+* `Which collector and partition handle prod/okta, and how is the data collected?`
+* `What dashboards, searches, and monitors already use the prod/okta source category?`
+
+### Business impact evaluation
+
+Ask Mobot to review your saved content and search activity and report on how your org uses Sumo Logic.
+
+Prompts about search activity require the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
+
+* `Review our dashboards, monitors, and scheduled searches. Group them into use case themes, and describe what each theme monitors and which data sources it uses.`
+* `Analyze search activity from the last 7 days. Which teams and applications drive the most usage, and what telemetry do they depend on? Write the results as an executive report.`
+
+### Training lab creation
+
+Build training content from your own log data and search practices.
+
+The second prompt requires the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
+
+* `Create a hands-on training lab for new analysts using our AWS CloudTrail logs. Include step-by-step exercises and follow query best practices.`
+* `Review the queries other users run against our AWS CloudTrail logs and the metadata standards we use. Write a beginner guide to scoping and writing effective searches.`
+
+### Optimize billable scans
+
+Find the searches that drive your billable scan costs and reduce them. Which scans are billable depends on your account type, so include whether you use Flex or tiered pricing in your prompt.
+
+These prompts require the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/), which is not enabled by default.
+
+* `Which users had the most billable scan volume in the last 7 days, and what is driving those scans?`
+* `For the top scanning users, find searches that cover many partitions, scan long time ranges, or repeat through automation. Recommend how to reduce the scan for each.`
+
+### Audit Cloud SIEM detection coverage
+
+Surface gaps in your detection rules.
+
+* `Act as a security architect. Audit our Cloud SIEM detection coverage. Map the telemetry we ingest to categories such as endpoint, identity, and cloud audit, and identify gaps in rule coverage.`
+* `Which log sources do we ingest into Sumo Logic but do not send to Cloud SIEM?`
+* `Which telemetry categories have records in Cloud SIEM but no rules generating signals or insights?`
