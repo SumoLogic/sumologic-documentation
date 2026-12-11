@@ -19,9 +19,29 @@ Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and m
 
 DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), these capabilities are unavailable until it's turned back on.
 
-In Dojo Studio, you manage each agent's settings, instructions, knowledge, memories, skills, permissions, sharing, integrations and third-party actions, and tasks and triggers. Add tasks as an agent's responsibilities grow, and tune how it works with your own instructions, knowledge, and integrations.
+In Dojo Studio, you set up each agent's identity, context, access, and operations. Tune how it works with your own instructions, knowledge, and integrations, and add tasks as its responsibilities grow.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/studio.png')} alt="Dojo Studio page showing the SOC Analyst Agent and Root Cause Agent cards" style={{border: '1px solid gray'}} width="800" />
+
+## How an agent works
+
+An agent has four parts, which you set up in Dojo Studio:
+
+| Part | What it does | Settings |
+|:--|:--|:--|
+| **Identity** | Who the agent is, and whether it is on. | [General](#general-settings) |
+| **Context** | What the agent knows and how it works. | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
+| **Access** | Who can use or manage the agent, and what it can reach. | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
+| **Operations** | When the agent runs, and how much. | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
+
+Together, these decide how an agent investigates. Its tasks decide when it runs, its context shapes what it does, and its access limits what it can reach.
+
+To set up an agent, work through the parts in this order:
+
+1. [Create or choose an agent](#types-of-agents).
+1. [Give it context](#agent-context): instructions, knowledge, and skills.
+1. [Set its access](#agent-access): owner, sharing, and integrations.
+1. [Add a task](#agent-operations) so it runs on the alerts or Insights you choose.
 
 ## Types of agents
 
@@ -32,7 +52,7 @@ Sumo Logic provides two agents:
 * **SOC Analyst Agent**. Investigates and triages security signals, such as Cloud SIEM Insights, and recommends next steps.
 * **Root Cause Agent**. Investigates observability alerts and delivers an evidence-backed root cause.
 
-You can configure how each agent works, but you cannot change its name or description. Select an agent in Dojo Studio to open its settings.
+You can configure how each agent works, but you cannot change its name, description, or avatar. Select an agent in Dojo Studio to open its settings.
 
 ### Custom agents
 
@@ -40,9 +60,26 @@ You can configure how each agent works, but you cannot change its name or descri
 Custom agents are in public preview.
 :::
 
-Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template.
+Custom agents are agents you build for your own team's work, alongside the Sumo Logic-provided SOC Analyst Agent and Root Cause Agent. For example, you might create an agent that triages alerts for one service or follows your team's escalation process. You can start from scratch or from an existing template. To decide whether you need one, see [When to create a custom agent](#when-to-create-a-custom-agent). For example scenarios, see [Examples of custom agents](/docs/dojo-ai/dojo-studio-examples/#examples-of-custom-agents).
 
 Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
+
+#### Use a custom agent
+
+To talk to a custom agent, open Mobot anywhere in the Sumo Logic UI, then select the agent from the agent selector dropdown menu at the top of the conversation. The selector lists the agents you have access to, including custom agents. It works the same way wherever you open Mobot. Learn more in [Mobot](/docs/dojo-ai/mobot).
+
+#### When to create a custom agent
+
+Create a custom agent when a team, business unit, or customer environment needs an agent dedicated to its own domain and access boundaries.
+
+If you only want an existing agent to handle additional workloads, such as monitoring more alerts or posting to another channel, update that agent's [tasks](#tasks) or [integrations](#integrations) instead.
+
+A custom agent is a good fit when:
+
+* **Your team owns a specific domain**. When a team manages distinct services or customer environments with dedicated runbooks, escalation paths, and triage criteria, a custom agent works from those rules rather than generic defaults.
+* **Your team needs independent control**. A team can update its agent's instructions, knowledge, skills, and integrations as practices evolve, without coordinating changes with other teams that share a Sumo Logic-provided agent.
+* **Investigations benefit from focused memory**. Agents automatically retain memories from past runs. Keeping runs scoped to one domain keeps learned patterns relevant to that team's systems instead of mixing them with unrelated workloads.
+* **You need isolated data and tool access**. Separate customers, regions, or business units often need strict boundaries around what an agent knows and can access. Each custom agent has its own knowledge, memories, and integrations, and runs automated investigations with its owner's Sumo Logic role permissions. For how permissions work in interactive chats, see [Permissions](#permissions).
 
 #### Roles and permissions
 
@@ -56,7 +93,10 @@ The setting is a toggle with two states:
 #### Create a custom agent
 
 1. Go to **Dojo AI** > **Studio** > **Create Agent**.
-1. Add name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Add a name, description, and avatar image. Optionally, start from an existing template.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/create-agent.png')} alt="Create Agent dialog with Name, Description, optional Template, and Avatar fields and the Create button" style={{border: '1px solid gray'}} width="500" />
+1. Click **Create**.
+
+After you create the agent, set up its context and access and add a task. See [How an agent works](#how-an-agent-works).
 
 ## Agent settings
 
@@ -65,20 +105,11 @@ To open an agent's settings:
 1. Go to **Dojo AI** > **Studio**.
 1. Click an agent, such as **SOC Analyst Agent** or **Root Cause Agent**.
 
-The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation:
-
-| Group | Settings |
-|:--|:--|
-| Identity | [General](#general-settings) |
-| Context | [Instructions](#instructions), [Knowledge](#knowledge), [Memories](#memories), [Skills](#skills) |
-| Access | [Permissions](#permissions), [Sharing](#sharing), [Integrations](#integrations) |
-| Operations | [Tasks](#tasks), [Volume & Overage](#volume-and-overage) (SOC Analyst Agent only) |
-
-Together, instructions, knowledge, and memories make up an agent's context. The agent uses this context on each run to tailor its work to your environment and your team's practices.
+The settings page shows the agent's **Status**, **Owner**, and **Publisher** at the top. Settings are grouped in the left navigation by the four parts in [How an agent works](#how-an-agent-works). The **General** page covers the agent's identity. The sections after it cover [context](#agent-context), [access](#agent-access), and [operations](#agent-operations).
 
 ### General settings
 
-The **General** page shows the agent's basic profile information, visible to your team. For Sumo Logic-provided agents, you can change the following settings:
+The **General** page shows the agent's basic profile information, visible to your team. For any agent, Sumo Logic-provided or custom, you can change the following settings:
 
 * **Enabled**. Turns the agent on or off. A disabled agent stops chatting and running its tasks. Its settings and activity history are preserved.
 * **Memory**. Controls whether the agent uses and adds [memories](#memories). When off, the agent does not use or add memories. Existing memories are kept.
@@ -86,6 +117,21 @@ The **General** page shows the agent's basic profile information, visible to you
 For Sumo Logic-provided agents, the name, description, and avatar are set by Sumo Logic and cannot be edited. For custom agents, you can edit them.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/general.png')} alt="General settings page for the SOC Analyst Agent showing the Enabled and Memory toggles" style={{border: '1px solid gray'}} width="800" />
+
+## Agent context
+
+Context is what an agent knows and how it works. Instructions, knowledge, memories, and skills together make up an agent's context, and the agent uses it on each run to tailor its work to your environment and your team's practices.
+
+Use this table to decide where to put something:
+
+| | Instructions | Knowledge | Skills |
+|:--|:--|:--|:--|
+| **Answers** | How should the agent behave? | What should the agent know? | How does the agent do this task? |
+| **Applies** | Every run. | Retrieved at investigation time. | When relevant to the investigation. |
+| **Cited in results** | No. | Yes. | No. |
+| **Example** | "Lead every summary with the recommended next step." | "10.0.50.12 is our vulnerability scanner." | The steps to review an impossible-travel Insight. |
+
+Memories are different: the agent writes them itself from its runs and your feedback. See [Memories](#memories).
 
 ### Instructions
 
@@ -103,96 +149,11 @@ To add instructions:
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
 
-#### Write effective instructions
-
-Instructions have the highest priority among the context an agent uses, so keep them concise and specific. Instructions can be up to 12,000 characters, but shorter instructions are easier for the agent to follow and for your team to maintain.
-
-Good instructions:
-
-* **Describe behavior, not facts.** Tell the agent what to do, prioritize, or avoid.
-* **Are specific and actionable.** "Escalate Critical Insights on production hosts to the on-call lead" works better than "Be careful with important alerts."
-* **Stay consistent.** Instructions that conflict with each other make the agent's results less predictable.
-
-The following are examples of instructions:
-
-* "Put the recommended next step first in every summary, and write it in plain language."
-* "If the likely cause is a third-party service, recommend opening a vendor ticket instead of escalating to the internal on-call engineer."
-
-##### Sample instructions: customizing the SOC Analyst Agent
-
-```
-CONTEXT
-We are a mid-size fintech. Our crown jewels are the payment
-processing servers and the production customer database. Treat any
-alert touching these as one severity level higher than the default.
-
-EXCEPTIONS
-- Do not escalate failed logins for service accounts named
-  svc-batch-* unless failures exceed 50 in an hour.
-- Before calling any scanning or admin-tool activity malicious,
-  check it against the approved-activity knowledge.
-
-PRIORITIES
-- Alerts involving VIP or privileged accounts always get a full
-  investigation, even at low base severity.
-- If an alert involves possible data exfiltration from the
-  customer database, recommend paging the on-call incident
-  commander immediately.
-
-TOOLS
-- Slack (#soc-escalations): Draft a post tagging @soc-oncall when
-  the AI verdict is Malicious, or for any crown-jewel alert. Lead
-  with verdict, affected assets, and severity. Keep posts under
-  100 words. No customer PII. The analyst reviews and sends.
-```
-
-##### Sample instructions: creating a new agent for your team, based on the Root Cause Agent
-
-```
-ROLE
-You are the Checkout On-Call Triage agent. When a Checkout monitor
-fires, give the on-call engineer a likely cause and evidence in
-under two minutes.
-
-SCOPE
-In scope: checkout-api, payment-gateway, cart-service, auth-proxy
-(prod only). For anything else, name the owning team from the
-service map and stop.
-
-HOW TO INVESTIGATE
-1. Read the alert and its firing history with Monitor Reader.
-2. Check for deploys AND feature flag changes in the last 60
-   minutes. Flag changes cause more of our incidents than deploys.
-3. Check dependencies in this order: payment-gateway, cart-service
-   Redis, auth-proxy.
-4. Check the known-noise list before calling anything an anomaly.
-
-HOW TO ANSWER
-- Line 1: verdict (deploy/flag, dependency, load, or inconclusive)
-  and your confidence.
-- Then 2-3 pieces of evidence with query links.
-- End with one next step from the runbooks, and say who to page if
-  the SLO sheet marks this SEV1 or SEV2.
-- If evidence is thin, say "inconclusive" and list what you could
-  not check.
-
-GUARDRAILS
-- Read-only. Never roll back, change flags, or silence monitors.
-- Redact emails, card numbers, and user IDs from log excerpts.
-- Offer a most likely cause, not a confirmed root cause.
-```
+For guidance on writing instructions and for full samples, see [Write effective instructions](/docs/dojo-ai/dojo-studio-examples/#write-effective-instructions) and [Sample instructions](/docs/dojo-ai/dojo-studio-examples/#sample-instructions).
 
 #### Instructions and knowledge
 
-Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up.
-
-| | Instructions | Knowledge |
-|:--|:--|:--|
-| **What it is** | Rules for how the agent behaves. | Facts, patterns, and practices the agent looks up. |
-| **Use it for** | Priorities, escalation paths, output style, and what to avoid. | Runbooks, lists of authorized scanners, maintenance windows, service dependencies, and past incidents. |
-| **When it applies** | On every run. | Retrieved as context at investigation time. |
-| **Cited in results** | No. | Yes. The agent shows which entries it used. |
-| **Example** | "Before calling scanning activity malicious, check whether the source is an approved scanner." | "10.0.50.12 is our vulnerability scanner. Do not flag brute-force alerts from this host." |
+Use instructions for behavior, and use [knowledge](#knowledge) for reference material. To decide where something belongs, ask whether it changes how the agent behaves or gives the agent something to look up. For a procedure you want the agent to follow the same way each time, use a [skill](#skills). The table in [Agent context](#agent-context) compares all three.
 
 ### Knowledge
 
@@ -202,9 +163,7 @@ Adding, changing, or deleting knowledge requires the Administrator role or Manag
 
 Agent Knowledge lets administrators and users with Manage access give DojoAI agents the facts, patterns, and practices that normally live only in your team's heads. You teach the agent once, and it keeps that context across sessions and applies it to every investigation. Agent Knowledge is part of Dojo Studio, where you manage your DojoAI agents. It is available for the SOC Analyst Agent, the Root Cause Agent, and custom agents (public preview).
 
-Knowledge is scoped to the agent. Knowledge belongs to the agent you add it to. For example, knowledge added to Root Cause Agent - Team X is not available to Root Cause Agent - Team Y, and the reverse is also true.
-
-Without this context, an agent reasons from your telemetry and its general training alone. A security agent does not know that a particular IP address is your vulnerability scanner, or that a Friday spike in authentication failures is your scheduled penetration test. An observability agent does not know that a burst of pod restarts is your monthly node upgrade, or that two different service names refer to the same system. Knowledge closes that gap and keeps it closed. Over time, the agent's verdicts and follow-ups reflect your environment and your team's judgment rather than a generic baseline.
+Without knowledge, an agent reasons from your telemetry and the model's general knowledge alone, so it cannot know your environment, such as which IP address is your vulnerability scanner or which service names refer to the same system.
 
 Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause Agent, and custom agents, in two places:
 
@@ -217,11 +176,11 @@ Knowledge applies to any agent, including the SOC Analyst Agent, the Root Cause 
 
 You can teach your DojoAI agents organizational information you want it to remember going forward, such as the following:
 
-* **Environment**. The standing facts about how your organization is set up, how it normally behaves, and what it is required to meet. [See example entries](#your-environment).
-* **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](#operational-workflows).
-* **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](#historical-learning-and-team-judgment).
+* **Environment**. The standing facts about how your organization is set up, how it normally behaves, and what it is required to meet. [See example entries](/docs/dojo-ai/dojo-studio-examples/#your-environment).
+* **Operational workflows**. The procedures and standards your team follows when it investigates and resolves incidents. [See example entries](/docs/dojo-ai/dojo-studio-examples/#operational-workflows).
+* **Historical learning and team judgment**. Specific past incidents, and the recurring patterns your team has learned to recognize. [See example entries](/docs/dojo-ai/dojo-studio-examples/#historical-learning-and-team-judgment).
 
-Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates.
+Start with the facts that most often send an investigation the wrong way: which internal IP addresses, accounts, and services are expected to behave unusually, your maintenance and deploy windows, and the alert patterns your team already knows the cause of. Then add the runbooks that define how your team investigates. If you want a procedure followed the same way each time, save it as a [skill](#skills).
 
 #### How to add an agent knowledge source
 
@@ -244,85 +203,7 @@ Knowledge does not retrain the agent's model. It is retrieved and applied as con
 
 #### Example knowledge sources
 
-The following examples show the kind of knowledge you can add for each category.
-
-##### Your environment
-
-The standing facts about how your organization and systems are set up, how they normally behave, and what they are required to meet.
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Vulnerability scanner | 10.0.50.12 is our Nessus scanner. We rotate the IP every 30 days. Do not flag high-severity brute-force or port-scan alerts from this host. |
-| Maintenance windows | Sunday maintenance windows run 0100–0500 UTC. Automated patching routinely triggers EDR alerts on Host-041 during this window. |
-| Known-safe user behavior | User jsmith is a penetration tester who routinely runs Kali Linux tools and Mimikatz from the 192.168.5.0/24 management subnet. This is authorized. |
-| Executive travel | Executive v_rossi travels frequently to APAC. Legitimate logins from Tokyo or Singapore IP blocks are expected during non-US business hours. |
-| Backup vendor activity | Backup vendor Datto uses account svc-datto-backup daily at 0200 UTC to modify shadow copies. Do not flag this as ransomware behavior. |
-| Legacy system exception | Host-102 is a legacy payroll server running an unpatchable OS. Isolate it from outbound internet traffic and ignore normal OS-version vulnerability flags. |
-| Policy exception | Remote root SSH access is forbidden by policy SEC-04 except on Host-009, which holds an approved regulatory waiver due to legacy hardware constraints. |
-| Recurring alert noise | Qualys triggers high-severity brute-force alerts on domain controllers every Tuesday at 2300 UTC during scheduled network discoveries. This is expected. |
-| Entity name mapping | The core payment processing API is tagged as pay-gateway-prod in application performance logs, but appears as pgw_v2 in API gateway logs and PAYMENT-SVC in incident tickets. Treat these three strings as the exact same entity to avoid missing cross-tier log events. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Known-noisy signals | TLS certificate expiry warnings for `*.staging.internal` are noise because staging certs are rotated manually each quarter. Only escalate warnings for `*.prod.internal`. |
-| Change windows | Kubernetes node upgrades run the first Wednesday of each month, 0300-0500 UTC. Brief pod restarts and short-lived 5xx bursts on any service during this window are expected. |
-| Silent dependencies | Every batch job (invoicing, reporting, data sync) runs on one scheduler, `batch-runner`. If it stalls, jobs go missing, and the logs show no errors, only an absence of expected runs. |
-| Entity name mapping | The payment API is `pay-gateway-prod` in APM, `pgw_v2` in API gateway logs, and `PAYMENT-SVC` in incident tickets. Treat all three as one service so cross-tier evidence is not missed. |
-| Service dependencies | `search-api` depends on `elasticsearch-prod` and `feature-flag-svc`. Slow or empty search results usually start with Elasticsearch JVM heap pressure, so check that before looking at the API. |
-| Services with no failover | `edge-proxy` and `orders-db` each run as a single primary with no automatic failover. Errors in their logs describe a full outage, not partial degradation. |
-| Data location quirks | Audit events for `export-service` are stored under `_sourceCategory=prod/export/audit`, not in the default application index. Kubernetes events stay in-cluster for only one hour, and older events are in the `k8s_events_archive` index. |
-| SLOs and thresholds | `auth-svc` has a 99.95% availability SLO. `image-resizer` p95 latency of 800 ms is normal because of cold starts. |
-
-##### Operational workflows
-
-The procedures and standards your team follows when it investigates and resolves incidents.
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Postmortem requirements | Our postmortem process requires a root-cause writeup before closing any P1. |
-| Investigation steps | To investigate unauthorized AWS IAM creation alerts, run the CloudTrail query for EventName 'CreateUser', correlate with the source IP, and verify against the Jira change queue. |
-| Remediation workflow | To handle suspected phishing alerts, extract the header 'X-Distribution-List', check the attachment hash on VirusTotal, and run the O365 'Search-Mailbox' script to purge duplicates. |
-| Investigation runbook | For an impossible-travel alert, first pull the last five Okta logins and check the ASN, not just geolocation. If the ASN matches `Zscaler-ZPA-APAC` (our corporate VPN range, listed on Confluence page NET-114), close as expected — Zscaler's APAC nodes often geolocate to Singapore/Tokyo regardless of the user's real location. If the ASN does not match, open a ticket in Jira project `SEC-INCIDENT` and page the on-call lead. |
-| Fraud investigation procedure | When triaging fraudulent B2B payout redirects, searching for standard webhook_updated events yields false negatives. Query tenant_config_change where attribute = "callback_endpoint_v2". Cross-reference b2b_admin_audit logs for the same session_id or user_id to check if the modification was preceded by mfa_bypass_flag = true or an MFA-skipped session event within 30 minutes prior to the change. |
-| Data exfiltration detection | When investigating mass data exfiltration on cloud storage, querying standard CloudTrail GetObject logs returns zero results because applications access storage through our custom proxy. Always search data_proxy_access where operation_type = "stream_export", and aggregate sum(bytes_sent) > 5 GB per session_token (or user_id) over a rolling 1-hour window to detect unauthorized bulk exports. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Investigation runbook | For a `CrashLoopBackOff` on any pod, read the last termination reason first. If it is `OOMKilled`, compare the memory limit to the 7-day p95 usage and recommend a new limit. If it is a non-zero exit code, pull the last 100 log lines from the previous container and look for config or startup errors. |
-| Latency investigation | For a p95 latency alert on `cart-service`, first compare the start time to the last deploy and last config change. If either falls within 30 minutes, pull the diff from Argo CD and treat it as the leading hypothesis. If neither does, break latency down by `http.route` to see whether one endpoint or all of them are slow. Then open the slowest traces and name the span that accounts for most of the time. |
-| Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
-| Escalation path | If an RCA points to a third party such as Cloudflare or Twilio, open a ticket in Jira project `VENDOR-INCIDENT`, link the vendor status page, and page the on-call incident commander. Do not page the internal service team. |
-
-##### Historical learning and team judgment
-
-Specific past incidents, and the recurring patterns your team has learned to recognize.
-
-**Security examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Past incident resolution | The Nov 12 authentication spike was resolved by rotating the API credentials for svc-deploy. Any similar spike on that account should check for stale credentials first. |
-| Known false-positive pattern | Friday brute-force spikes on domain controllers are usually the scheduled pentest run by the security team. Confirm timing before escalating. |
-| Post-mortem lesson | INC-2025-089: A rogue scheduled task named OneDriveUpdate bypassed triage because analysts assumed it was a native app. Inspect all newly registered tasks regardless of naming conventions. |
-| Forensic heuristic | TrueBot campaigns consistently use renamed 7z.exe binaries for exfiltration. Check file entropy and headers, not just the extension. |
-
-**Observability examples**
-
-| What to capture | Example knowledge entries |
-|:--|:--|
-| Past incident resolution | The Aug 19 burst of 502s on `mobile-gateway` was fixed by raising the load balancer idle timeout from 60s to 120s. For short, repeating 502 bursts on long-lived connections, check idle timeouts first. |
-| Post-mortem lesson | INC-2026-031: Dashboards stayed green while `notification-worker` silently stopped sending, because the health check only tested that the process was up. When users report missing emails or pushes but health is green, check queue depth and consumer lag directly. |
-| Failure signature | A sudden drop in log volume from a service usually means the service or its log shipper stopped, not that errors went away. Check agent heartbeat before concluding it is healthy. |
-| Correlation heuristic | Simultaneous 5xx spikes across unrelated services point to a shared dependency such as CoreDNS, the service mesh, or the identity provider. Check those before investigating each service separately. |
-| Slow-burn pattern | Query latency on `orders-db` that creeps up over weeks while traffic stays flat has historically meant table bloat after autovacuum fell behind. Dead tuple counts on the largest tables were elevated each time. |
+For sample entries for each category, see [Example knowledge sources](#example-knowledge-sources).
 
 #### Limitations
 
@@ -358,14 +239,51 @@ To stop an agent from using and adding memories, turn off **Memory** in [General
 
 ### Skills
 
-Skills are procedures an agent can run. The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
+A skill packages a procedure your team repeats, so the agent follows your approach whenever it is relevant instead of working out the steps on its own.
+
+Without a skill, the agent decides for itself which checks to run first and how to present the result, so two investigations of the same kind can take different routes. A skill tells the agent which route your team prefers.
+
+Skills are read as context when the agent runs. They do not change the underlying model, and your data is not used to adjust it.
+
+Skills add value in three ways:
+
+* **Consistency**. The agent is guided to start with the same first check and to answer in the same shape, so analysts and on-call engineers know where to look. The agent still uses judgment, so results will not be identical on every run.
+* **Scope**. A skill is used when it is relevant to the investigation. A 10-step procedure for one scenario does not take up room in instructions that apply to every run.
+* **Maintainability**. Your team can name, review, and update a procedure in one place.
+
+To compare skills with instructions and knowledge, see the table in [Agent context](#agent-context). A useful test: knowledge is what the agent looks up, and a skill is what the agent carries out. Skills can point to knowledge, so the facts stay in one place. For example, a skill can say "compare the ASN to the approved VPN ranges in knowledge" without copying the ranges.
+
+#### View and add skills
+
+The **Skills** page lists the skills available to the agent, along with each skill's origin, scope, and last update.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/skills.png')} alt="Skills page listing the Sumo Logic Core skill managed by Sumo Logic" style={{border: '1px solid gray'}} width="800" />
 
 * **Sumo Logic Core**. Managed by Sumo Logic and available to all agents. It covers capabilities every agent draws on for security and observability work. Sumo Logic maintains and expands it over time. You cannot edit it.
 * **Custom skills**. Skills you write yourself. Click **Add Skill**, then enter a name, a short description, and what the skill does.
 
-If a custom skill is relevant to an investigation, for example it lists steps to include, the agent uses it.
+#### Who can manage skills
+
+Adding, changing, or deleting a skill requires the Administrator role or Manage access to the agent. This is the same access you need to edit the agent's other settings. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
+
+#### Skill limits
+
+* **Length**. A skill can be up to 12,000 characters.
+* **Scoped to the agent**. A skill belongs to the agent you add it to, and only that agent can use it. To use the same skill in more than one agent, add it to each agent. The Sumo Logic Core skill is the exception, because it is available to all agents.
+
+#### Example skills
+
+For sample skills for security and observability, see [Example skills](#example-skills).
+
+For guidance on turning a runbook into a skill and writing effective skills, see [Turn a runbook into a skill](/docs/dojo-ai/dojo-studio-examples/#turn-a-runbook-into-a-skill) and [Write effective skills](/docs/dojo-ai/dojo-studio-examples/#write-effective-skills).
+
+#### What skills do not do
+
+A skill tells the agent what to do, not what it is allowed to do. It is guidance the agent reads, not a rule the system enforces, so the agent may adapt the steps to what it finds. A skill also cannot give the agent access it does not already have: a step that needs a tool still depends on the integration being connected and the tool being permitted, and the agent still runs within its owner's permissions. For hard limits such as "never change a flag," rely on those settings, not skill text.
+
+## Agent access
+
+Access decides who can use or manage an agent, and what the agent can reach. An agent never has more access than the person it acts for.
 
 ### Permissions
 
@@ -463,6 +381,10 @@ These settings apply only to ambient runs. In Mobot conversations, a human alway
 
 If credentials expire, a connection drops, or an integration fails for any other reason, the agent does not show an alert. Sumo Logic is adding these failures to the audit logs so you can find them. To search the audit logs, use `_index=sumologic_audit_events`. Until the failures are logged, check your integration connections from time to time, especially for agents that run ambiently.
 
+## Agent operations
+
+Operations decide when an agent runs and how much it can run.
+
 ### Tasks
 
 Tasks are the jobs an agent runs. Each task has its own instructions and trigger. Sumo Logic provides two built-in tasks, **Investigate new alerts** and **Triage new Insights**, and manages them for you. The **Tasks** page lists each task with its trigger, when it last ran, whether it is enabled, and when it was last updated.
@@ -527,19 +449,35 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 
 ### What is the difference between a Sumo Logic-provided agent and a custom agent?
 
-Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, and you can configure how they work but cannot change their name, description, or avatar. A custom agent is one you build for your own team, and you can also edit its name, description, and avatar. Custom agents are in public preview.
+Sumo Logic provides the SOC Analyst Agent and the Root Cause Agent, which you can configure but not rename or restyle. A custom agent is one you build for your team, and you can also edit its name, description, and avatar. See [Types of agents](#types-of-agents).
 
 ### How do I create a custom agent?
 
-Go to **Dojo AI** > **Studio** > **Create Agent**, then add a name, description, and avatar image. You can optionally start from an existing template.
+Go to **Dojo AI** > **Studio** > **Create Agent**. See [Create a custom agent](#create-a-custom-agent).
 
 ### Who can create custom agents?
 
-By default, everyone in your org can create custom agents. If an administrator turns on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**, you need the **Administer Dojo AI** capability to create one.
+By default, everyone in your org can. An administrator can limit it to users with the **Administer Dojo AI** capability. See [Roles and permissions](#roles-and-permissions).
+
+### How do I talk to a custom agent?
+
+Open Mobot anywhere in the Sumo Logic UI and select the custom agent from the agent selector dropdown menu. You see agents you own or that have been [shared](#sharing) with you.
+
+### Who can add, edit, or delete a skill?
+
+Users with the Administrator role or Manage access to the agent. See [Who can manage skills](#who-can-manage-skills).
+
+### What are the limits for skills?
+
+A skill can be up to 12,000 characters, and skills belong to a single agent. See [Skill limits](#skill-limits).
 
 ### What is the difference between instructions and knowledge?
 
-Instructions are rules for how an agent behaves, such as priorities, escalation paths, and what to avoid, and they apply on every run. Knowledge is reference material the agent looks up at investigation time, such as runbooks, approved scanners, and maintenance windows, and the agent cites the entries it uses.
+Instructions are rules for how an agent behaves, such as priorities, escalation paths, and what to avoid, and they apply on every run. Knowledge is reference material the agent looks up at investigation time, such as runbooks, approved scanners, and maintenance windows, and the agent cites the entries it uses. For a procedure the agent should follow the same way each time, see [What is the difference between knowledge and skills?](#what-is-the-difference-between-knowledge-and-skills).
+
+### What is the difference between knowledge and skills?
+
+Knowledge is what the agent looks up, such as facts, patterns, and runbooks, and the agent cites the entries it uses. A skill is a procedure the agent carries out, and the agent uses it when it is relevant to the investigation. Skills can point to knowledge, so facts such as VPN ranges stay in one place. See [Skills](#skills).
 
 ### Can I use the same knowledge in more than one agent?
 
