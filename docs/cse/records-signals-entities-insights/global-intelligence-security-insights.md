@@ -9,6 +9,8 @@ import Iframe from 'react-iframe';
 
 This page describes Global Intelligence for security insights, implemented in Cloud SIEM as Global Confidence Scores. This feature helps security analysts triage and prioritize insights.
 
+For an evidence-backed verdict on each insight, see the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent).
+
 :::training Micro Lesson
 
 Watch this micro lesson to learn more about Global Intelligence for insights.
