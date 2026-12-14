@@ -203,7 +203,7 @@ Knowledge does not retrain the agent's model. It is retrieved and applied as con
 
 #### Example knowledge sources
 
-For sample entries for each category, see [Example knowledge sources](#example-knowledge-sources).
+For sample entries for each category, see [Example knowledge sources](/docs/dojo-ai/dojo-studio-examples/#example-knowledge-sources).
 
 #### Limitations
 
