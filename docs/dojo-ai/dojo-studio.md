@@ -66,7 +66,7 @@ Like the Sumo Logic-provided agents, a custom agent has its own instructions, kn
 
 #### Use a custom agent
 
-To talk to a custom agent, open Mobot anywhere in the Sumo Logic UI, then select the agent from the agent selector dropdown menu at the top of the conversation. The selector lists the agents you have access to, including custom agents. It works the same way wherever you open Mobot. Learn more in [Mobot](/docs/dojo-ai/mobot).
+To talk to a custom agent, open Mobot, then select the agent from the dropdown menu. The menu lists the agents you have access to, including custom agents. Learn more in [Mobot](/docs/dojo-ai/mobot).
 
 #### When to create a custom agent
 
