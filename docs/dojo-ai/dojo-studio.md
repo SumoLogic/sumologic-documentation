@@ -283,7 +283,7 @@ A skill tells the agent what to do, not what it is allowed to do. It is guidance
 
 ## Agent access
 
-Access decides who can use or manage an agent, and what the agent can reach. An agent never has more access than the person it acts for.
+Access decides who can use or manage an agent, and what the agent can reach.
 
 ### Permissions
 
