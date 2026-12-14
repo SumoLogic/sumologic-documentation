@@ -273,7 +273,7 @@ Adding, changing, or deleting a skill requires the Administrator role or Manage 
 
 #### Example skills
 
-For sample skills for security and observability, see [Example skills](#example-skills).
+For sample skills for security and observability, see [Example skills](/docs/dojo-ai/dojo-studio-examples/#example-skills).
 
 For guidance on turning a runbook into a skill and writing effective skills, see [Turn a runbook into a skill](/docs/dojo-ai/dojo-studio-examples/#turn-a-runbook-into-a-skill) and [Write effective skills](/docs/dojo-ai/dojo-studio-examples/#write-effective-skills).
 
