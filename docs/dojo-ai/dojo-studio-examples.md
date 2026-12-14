@@ -29,7 +29,7 @@ To set up a working agent, create it, give it context, set its access, and add a
 | 4. Add a skill | **Skills** > **Add Skill** | Add the [Post-deploy regression check](#observability-examples) skill, so the agent checks deploys and feature flag changes first. |
 | 5. Set the owner and connect integrations | **Permissions** and **Integrations** | Make sure the owner has the access the agent needs, then connect Slack as the owner. |
 | 6. Add a task | **Tasks** > **Add Task** | Pick **Investigate new alerts**, add a condition so it runs only for the alerts you want, turn on **Enabled**, and click **Save**. |
-| 7. Share the agent | **Sharing** > **Share** | Give the Checkout team **Use** access, and give the people who maintain the agent **Manage** access. |
+| 7. Share the agent | **Sharing** > **Share** | Remove **Use** access for **Your Entire Organization**, give the Checkout team **Use** access, and give the people who maintain the agent **Manage** access. |
 
 After the task runs on an alert, open the alert and scroll down in the agent's analysis. The **Knowledge used** section lists the knowledge entries the agent applied. Learn more in [How to add an agent knowledge source](/docs/dojo-ai/dojo-studio/#how-to-add-an-agent-knowledge-source) and [Memories](/docs/dojo-ai/dojo-studio/#memories).
 
