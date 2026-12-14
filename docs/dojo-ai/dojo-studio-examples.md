@@ -175,7 +175,7 @@ Existing runbooks work here as they are. The impossible-travel runbook below is 
 
 | What to capture | Example knowledge entries |
 |:--|:--|
-| Change correlation | `cart-service` deploys go through Argo CD. Treat any deploy or config change within 30 minutes of a latency alert as the leading hypothesis, and pull the diff from Argo CD. |
+| Change correlation | `cart-service` deploys go through Argo CD. Treat any deploy or config change within 60 minutes of a latency alert as the leading hypothesis, and pull the diff from Argo CD. |
 | Crash loop sizing | For a pod in `CrashLoopBackOff`, a last termination reason of `OOMKilled` means the memory limit is too low. Size the new limit from the 7-day p95 memory usage. |
 | Route-level latency | `cart-service` traces record the HTTP route in the `http.route` attribute. When latency is high, break it down by `http.route` to see whether one endpoint or all of them are slow. |
 | Rollback criteria | If a feature-flagged release pushes error rate above 2% for 5 minutes, recommend disabling the flag in LaunchDarkly first and confirm recovery before considering a redeploy. Notify the flag owner in the Slack channel #releases. |
