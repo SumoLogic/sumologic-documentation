@@ -240,7 +240,7 @@ Each example shows the three fields you enter in **Add Skill**.
 |:--|:--|
 | **Name** | Post-deploy regression check |
 | **Short description** | Find out whether a latency or error alert was caused by a recent change. |
-| **What the skill does** | 1. Compare the alert start time to the last deploy and the last feature flag change.<br/>2. If either falls within the change window set in knowledge, treat it as the leading hypothesis and pull the diff.<br/>3. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.<br/>4. Open the slowest traces and name the span that accounts for most of the time.<br/>5. Report the likely cause, your confidence, and what you could not check. |
+| **What the skill does** | 1. Compare the alert start time to the last deploy and the last feature flag change.<br/>2. If either falls within the change correlation window set in knowledge, treat it as the leading hypothesis and pull the diff.<br/>3. If neither does, break the metric down by route to see whether one endpoint or all of them are affected.<br/>4. Open the slowest traces and name the span that accounts for most of the time.<br/>5. Report the likely cause, your confidence, and what you could not check. |
 
 **Value added**. Changes are a common cause of incidents, so the skill directs the agent to check them first. The investigation starts with the most likely cause.
 
