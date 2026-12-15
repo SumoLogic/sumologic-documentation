@@ -42,7 +42,7 @@ For more in-depth information, see [Endpoint Standard](https://developer.carbonb
 
 ### Step 1: Add a hosted collector
 
-**To add a hosted collector**, perform the steps as defined on the page[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+**To add a hosted collector**, perform the steps as defined on the page[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Step 2: Configure collection for VMware Carbon Black EDR
 
@@ -80,7 +80,7 @@ To configure the collection of VMware Carbon Black EDR events:
    ```
 1. Configure [cb-event-forwarder](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/)
    * If installing on a machine _other than the_ Carbon Black EDR server, copy the RabbitMQ username and password into the rabbit_mq_username and rabbit_mq_password variables in /etc/cb/integrations/event-forwarder/cb-event-forwarder.conf file. Also fill out the cb_server_hostname with the hostname or IP address where the Carbon Black EDR server can be reached.
-   * If the cb-event-forwarder is forwarding events from a Carbon Black EDR cluster, the cb_server_hostname should be set to the hostname or IP address of the Carbon Black EDR master node. More details [here](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/).
+   * If the cb-event-forwarder is forwarding events from a Carbon Black EDR cluster, the cb_server_hostname should be set to the hostname or IP address of the Carbon Black EDR master node. For more details, see [Event Forwarder](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/).
    * Additionally set the following variables in the cb-event-forwarder.conf:
         - `output_type` as http
         - `output_format` as JSON or LEEF as required
@@ -116,7 +116,7 @@ To add an S3 source for VMware Carbon Black Cloud Endpoint Standard, do the foll
 
 **VMware Carbon Black Cloud Endpoint Standard** events will be pushed to S3 via VMware Carbon Black [Event Forwarder S3](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/data-forwarder-api/) and will be collected via [Sumo Logic S3](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) source.
 
-To configure the Event Forwarder, follow the steps mentioned [here](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
+To configure the Event Forwarder, follow the steps in [Event Forwarder configuration](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
 
 Utilize the S3 bucket created in the previous steps while configuring the Event Forwarder.
 

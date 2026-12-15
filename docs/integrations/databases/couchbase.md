@@ -52,7 +52,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version if not, upgrade using the instructions [here](/docs/send-data/kubernetes). When you upgrade the helm chart, you need to upgrade telegraf version to 1.21.1 by adding the statement below in the upgrade command helm chart:
+It’s assumed that you are using the latest helm chart version if not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes). When you upgrade the helm chart, you need to upgrade telegraf version to 1.21.1 by adding the statement below in the upgrade command helm chart:
 ```bash
 --set telegraf-operator.image.sidecarImage=telegraf:1.21.1
 ```
@@ -60,7 +60,7 @@ It’s assumed that you are using the latest helm chart version if not, upgrade 
 
 #### Configure metrics collection
 
-To collect Couchbase metrics from a Kubernetes environment, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
+To collect Couchbase metrics from a Kubernetes environment, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
 1. [Set up Kubernetes Collection with the Telegraf Operator](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf).
 2. On your Couchbase Pods, add the following annotations:
@@ -171,7 +171,7 @@ This section explains the steps to collect Couchbase logs from a Kubernetes envi
 </TabItem>
 <TabItem value="non-k8s">
 
-For non-Kubernetes environments, we use the Telegraf operator for Couchbase metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting Couchbase logs. The diagram below illustrates the components of the Couchbase collection in a non-Kubernetes environment. Telegraf uses the [Couchbase input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/couchbase) to obtain Couchbase metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Couchbase are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<img src={useBaseUrl('img/integrations/databases/couchbase2.png')} alt="couchbase2" />
+For non-Kubernetes environments, we use the Telegraf operator for Couchbase metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting Couchbase logs. The diagram below illustrates the components of the Couchbase collection in a non-Kubernetes environment. Telegraf uses the [Couchbase input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/couchbase) to obtain Couchbase metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Couchbase are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<img src={useBaseUrl('img/integrations/databases/couchbase2.png')} alt="couchbase2" />
 
 The process to set up collection for Couchbase data is done through the following steps.
 
@@ -181,14 +181,14 @@ The Sumo Logic Couchbase app supports the audit log, query log, error log, acces
 
 1. **Configure logging in Couchbase**. By default, the Couchbase will write the log to the log directory that was configured during installation. For example, on Linux, the log directory would be `/opt/couchbase/var/lib/couchbase/logs`. By default, the Audit log is disabled, you need to enable the audit log following [these instructions](https://docs.couchbase.com/server/current/manage/manage-security/manage-auditing.html). Query log, error log, the access log will be enabled by default.
 2. **Configure a Collector**. Use one of the following Sumo Logic Collector options:
-   1. To collect logs directly from the Couchbase machine, configure an [Installed Collector](/docs/send-data/installed-collectors).
-   2. If you're using a service like Fluentd, or you would like to upload your logs manually, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+   1. To collect logs directly from the Couchbase machine, configure an [installed collector](/docs/send-data/installed-collectors).
+   2. If you're using a service like Fluentd, or you would like to upload your logs manually, configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 3. **Configure a local file source**. Choose one of the options:
 
 <details>
-<summary>3A. <strong>For an Installed Collector</strong> (click to expand)</summary>
+<summary>3A. <strong>For an installed collector</strong> (click to expand)</summary>
 
-To collect logs directly from your Couchbase machine, use an Installed Collector and Multi Local File Source. Repeat the below steps for each log source: audit log, query log, error log, access log.
+To collect logs directly from your Couchbase machine, use an installed collector and Multi Local File Source. Repeat the below steps for each log source: audit log, query log, error log, access log.
 
 1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Configure the Local File Source fields as follows:
@@ -229,9 +229,9 @@ To collect logs directly from your Couchbase machine, use an Installed Collector
 </details>
 
 <details>
-<summary>3B. <strong>For a Hosted Collector</strong> (click to expand)</summary>
+<summary>3B. <strong>For a hosted collector</strong> (click to expand)</summary>
 
-If you're using a service like Fluentd, or you would like to upload your logs manually, use a Hosted Collector and an HTTP Source.
+If you're using a service like Fluentd, or you would like to upload your logs manually, use a hosted collector and an HTTP Source.
 
 1. Add an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 2. Configure the HTTP Source fields as follows:
@@ -262,9 +262,9 @@ If you're using a service like Fluentd, or you would like to upload your logs ma
 
 #### Configure metrics collection
 
-1. To set up a Sumo Logic HTTP Source, you'll need to configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. To set up a Sumo Logic HTTP Source, you'll need to configure a hosted collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. **Configure an HTTP Logs and Metrics source**:
-    1. On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+    1. On the created hosted collector on the Collection Management screen, select **Add Source**.
     2. Select **HTTP Logs & Metrics.**
         1. **Name.** (Required). Enter a name for the source.
         2. **Description.** (Optional).

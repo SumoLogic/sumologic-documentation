@@ -37,7 +37,7 @@ Sumo Logic supports the collection of logs and metrics data from MariaDB in both
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from MariaDB in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline:
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from MariaDB in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline:
 Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/databases/mariadbk8s.png')} alt="mariadb" />
@@ -49,7 +49,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-These instructions assume that you are using the latest Helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+These instructions assume that you are using the latest Helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 #### Configure metrics collection
@@ -171,7 +171,7 @@ This section explains the steps to collect MariaDB logs from a Kubernetes enviro
 </TabItem>
 <TabItem value="non-k8s">
 
-For non-Kubernetes environments, Sumo Logic uses the Telegraf operator for MariaDB metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting MariaDB logs. The diagram below illustrates the components of the MariaDB collection in a non-Kubernetes environment.<br/><img src={useBaseUrl('img/integrations/databases/mariadbnonk8s.png')} alt="mariadb" />
+For non-Kubernetes environments, Sumo Logic uses the Telegraf operator for MariaDB metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting MariaDB logs. The diagram below illustrates the components of the MariaDB collection in a non-Kubernetes environment.<br/><img src={useBaseUrl('img/integrations/databases/mariadbnonk8s.png')} alt="mariadb" />
 
 Telegraf uses the [MySQL Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain MariaDB metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from MariaDB are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 
@@ -181,14 +181,14 @@ The process to set up collection for MariaDB data is done through the following 
 
 This section provides instructions for configuring log collection for MariaDB running on a non-Kubernetes environment for the Sumo Logic app for MariaDB. By default, MariaDB logs are stored in a log file. MariaDB also supports forwarding logs via Syslog Audit Logs.
 
-Sumo Logic supports collecting logs both via Syslog and a local log file. Utilizing Sumo Logic [Cloud Syslog](/docs/send-data/hosted-collectors/cloud-syslog-source) will require TCP TLS Port 6514 to be open in your network. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors) or [FluentD](https://www.fluentd.org/). Installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. To view more requirements, see [Installed Collector requirements](/docs/get-started/system-requirements#installed-collector-requirements).
+Sumo Logic supports collecting logs both via Syslog and a local log file. Utilizing Sumo Logic [Cloud Syslog](/docs/send-data/hosted-collectors/cloud-syslog-source) will require TCP TLS Port 6514 to be open in your network. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors) or [FluentD](https://www.fluentd.org/). Installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. To view more requirements, see [installed collector requirements](/docs/get-started/system-requirements#installed-collector-requirements).
 
 Based on your infrastructure and networking setup, choose one of these methods to collect MariaDB logs and follow the instructions below to set up log collection:
 
 <details>
 <summary>Method A: Configure MariaDB to log to a local file.</summary>
 
-MariaDB logs written to a log file can be collected via the Local File Source of a Sumo Logic Installed Collector.
+MariaDB logs written to a log file can be collected via the Local File Source of a Sumo Logic installed collector.
 
 1. To configure the MariaDB log file(s), locate your local server.cnf configuration file in the database directory.
 2. Open server.cnf in a text editor.
@@ -215,7 +215,7 @@ long_query_time=2
 <details>
 <summary>Method B: Configure a Sumo Logic Collector</summary>
 
-To collect logs directly from the MariaDB machine, configure an [Installed Collector](/docs/send-data/installed-collectors).
+To collect logs directly from the MariaDB machine, configure an [installed collector](/docs/send-data/installed-collectors).
 
 </details>
 
@@ -226,7 +226,7 @@ This section demonstrates how to configure sources for Error Logs and Slow Query
 
 #### Configure source for MariaDB error logs
 
-This section demonstrates how to configure a Local File Source for MariaDB Error Logs, for use with an [Installed Collector](/docs/send-data/installed-collectors). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible.
+This section demonstrates how to configure a Local File Source for MariaDB Error Logs, for use with an [installed collector](/docs/send-data/installed-collectors). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible.
 1. On the Collection Management screen, click **Add**, next to the collector, then select **Add Source**.
 2. Select **Local File** as the source type.
 3. Configure the Local File Source fields as follows:
@@ -268,7 +268,7 @@ After a few minutes, your new Source should be propagated down to the Collector 
 
 #### Configure source for MariaDB slow query logs
 
-This section demonstrates how to configure a Local File Source for MariaDB Slow Query Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10).
+This section demonstrates how to configure a Local File Source for MariaDB Slow Query Logs, for use with an [installed collector](/docs/integrations/web-servers/iis-10).
 
 1. On the Collection Management screen, click **Add**, next to the collector, then select **Add Source**.
 2. Select **Local File** as the source type.
@@ -303,8 +303,8 @@ After a few minutes, your new Source should be propagated down to the Collector 
 #### Configure metrics collection
 
 1. **Set up a Sumo Logic HTTP Source**.
-   1. Configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
-   2. Configure an HTTP Logs & Metrics source. On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+   1. Configure a hosted collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+   2. Configure an HTTP Logs & Metrics source. On the created hosted collector on the Collection Management screen, select **Add Source**.
       * Select **HTTP Logs & Metrics.**
          * **Name.** (Required). Enter a name for the source.
          * **Description.** (Optional).

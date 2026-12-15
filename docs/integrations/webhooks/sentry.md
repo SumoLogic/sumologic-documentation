@@ -78,9 +78,9 @@ This section provides instructions for collecting logs from Sentry's internal in
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Sentry events.
+Follow the below steps to configure the hosted collector to receive Sentry events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Set the **Source Category** as `webhook/sentry` in the HTTP Source, `webhook/sentry` to be used with the Sentry integration.
 3. Copy and save the endpoint URL of the source.
 

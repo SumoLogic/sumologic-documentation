@@ -53,7 +53,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 #### Configure metrics collection
@@ -64,7 +64,7 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
 
 **Step 1. Configure Oracle pod to send metrics to Sumo Logic**
 
-We use custom Python script which sends Oracle metrics into Sumo Logic as mentioned [here](https://github.com/SumoLogic/sumologic-integrations/tree/main/Oracle#step-4-create-a-script-to-gather-oracle-rdbms-metrics). There are two methods to execute the script in pod:
+We use custom Python script which sends Oracle metrics into Sumo Logic as mentioned in [Create a script to gather Oracle metrics](https://github.com/SumoLogic/sumologic-integrations/tree/main/Oracle#step-4-create-a-script-to-gather-oracle-rdbms-metrics). There are two methods to execute the script in pod:
 
 1. Use [Config Map to execute the script.](https://github.com/kubernetes/kubernetes/issues/71356#issuecomment-441169334)
 2. Modify existing dockerfile and update the Pod definition:
@@ -214,7 +214,7 @@ annotations:
 </TabItem>
 <TabItem value="non-k8s">
 
-Sumo Logic uses the Telegraf operator for Oracle metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting Oracle logs. The diagram below illustrates the components of the Oracle collection in a non-Kubernetes environment. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain Oracle metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Oracle are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<br/><img src={useBaseUrl('img/integrations/databases/oracle1.png')} alt="oracle" />
+Sumo Logic uses the Telegraf operator for Oracle metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting Oracle logs. The diagram below illustrates the components of the Oracle collection in a non-Kubernetes environment. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain Oracle metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Oracle are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<br/><img src={useBaseUrl('img/integrations/databases/oracle1.png')} alt="oracle" />
 
 The process to set up collection for Oracle data is done through the following steps:
 
@@ -224,7 +224,7 @@ The process to set up collection for Oracle data is done through the following s
     3. Configure three Local log file Sources.
     4. Set Up Oracle Performance Metrics Script
 2. Configure Metrics Collection
-    1. Configure a Hosted Collector
+    1. Configure a hosted collector
     2. Configure an HTTP Logs and Metrics Source
     3. Install Telegraf
     4. Configure, and start Telegraf
@@ -308,9 +308,9 @@ The instructions for setting up the Oracle performance metrics script vary by op
 #### Configure metrics collection
 
 1. **Set up a Sumo Logic HTTP Source**.
-   1. Configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+   1. Configure a hosted collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. **Configure an HTTP Logs & Metrics source**.
-   1. On the created Hosted Collector on the Collection Management screen, select Add Source.
+   1. On the created hosted collector on the Collection Management screen, select Add Source.
    2. Select **HTTP Logs & Metrics**.
       1. **Name** (Required). Enter a name for the source.
       2. **Description** (Optional).
@@ -699,7 +699,7 @@ oracle_script/sumooracle>python3 oracle-perf-monitor.py
 #### Configure the Sumo Logic script source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. Find the name of the Installed Collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
+2. Find the name of the installed collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
 3. Select **Script** for the Source type. Collectors using version 19.245-4 and later do not allow Script Sources to run by default. To allow Script Sources you need to set the Collector parameter `enableScriptSource` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties) to true and [restart](/docs/send-data/collection/start-stop-collector-using-scripts) the Collector.
     * For **Name** enter any name you like, for instance, **Oracle Server Script**.
     * The **Description** is optional.

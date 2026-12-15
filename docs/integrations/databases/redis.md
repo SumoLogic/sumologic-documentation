@@ -209,13 +209,13 @@ This section explains the steps to collect Redis logs from a Kubernetes environm
 </TabItem>
 <TabItem value="non-k8s">
 
-For Non-Kubernetes environments, we use the Telegraf Operator for Redis metric collection and Sumo Logic Installed Collector for collecting Redis logs. The diagram below illustrates the components of the Redis collection in a non-Kubernetes environment. Telegraf runs on the same system as Redis, and uses the Redis input plugin to obtain Redis metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Redis on the other hand are sent to either a Sumo Logic Local File or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/redis-nonk8.png')} alt="Redis non-Kubernetes" />
+For Non-Kubernetes environments, we use the Telegraf Operator for Redis metric collection and Sumo Logic installed collector for collecting Redis logs. The diagram below illustrates the components of the Redis collection in a non-Kubernetes environment. Telegraf runs on the same system as Redis, and uses the Redis input plugin to obtain Redis metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Redis on the other hand are sent to either a Sumo Logic Local File or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/redis-nonk8.png')} alt="Redis non-Kubernetes" />
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Redis. Follow the instructions below to set up metrics and logs collection for a given Redis cluster:
 
 #### Configure metrics collection
 
-1. Configure a Hosted Collector. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. Configure a hosted collector. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 3. Install Telegraf. Follow the steps in [this document ](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md)Use the [in this document following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 4. Configure and start Telegraf. As part of collecting metrics data from Telegraf, we will use the [Redis input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.  
@@ -305,7 +305,7 @@ After determining the location of conf file modify the **redis.conf** configurat
 <details>
 <summary>Option B: Configure Redis logs to stream data to a Syslog source</summary>
 
-With this option, Redis logs can be streamed to the [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) of a Sumo Logic Installed Collector.
+With this option, Redis logs can be streamed to the [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) of a Sumo Logic installed collector.
 
 To configure the Redis syslog, locate your local **redis.conf** configuration file in the database directory.
 
@@ -333,7 +333,7 @@ After determining the location of conf file, modify the **redis.conf** configura
 
 </details>
 
-3. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector.](/docs/send-data/installed-collectors)
+3. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an installed collector.](/docs/send-data/installed-collectors)
 4. **Configure a Source**. To add a Local File Source source for Redis, do the following:
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) in the installed collector configured in the previous step.
    2. Configure the Local File Source fields as follows:

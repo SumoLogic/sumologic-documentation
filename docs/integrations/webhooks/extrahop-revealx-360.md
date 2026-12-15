@@ -111,9 +111,9 @@ _sourceCategory=Labs/extraHop
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive ExtraHop RevealX 360 events:
+Follow the below steps to configure the hosted collector to receive ExtraHop RevealX 360 events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP source. Make a note of the Source Category and use the same while installing the app.
 3. When you are finished configuring the Source, copy and save the endpoint URL of the source.
 

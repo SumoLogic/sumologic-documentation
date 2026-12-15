@@ -41,7 +41,7 @@ From your Observable Networks portal, click **Settings** (gear icon) > **Integra
 
 ### Configure a collector
 
-Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Name the collector "observable" (case-sensitive).
+Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Name the collector "observable" (case-sensitive).
 
 Create an access key:
 

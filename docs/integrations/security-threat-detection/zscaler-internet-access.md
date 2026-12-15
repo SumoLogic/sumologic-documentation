@@ -14,7 +14,7 @@ The Sumo Logic app for Zscaler Internet Access (ZIA) collects logs via Cloud Nan
 
 ## Log types
 
-The Sumo Logic app for Zscaler uses NSS feed output logs (Web, Tunnel, DNS, and Firewall), as documented [here](https://help.zscaler.com/zia/documentation-knowledgebase/analytics/nss/nss-feeds/formatting-nss-feeds).
+The Sumo Logic app for Zscaler uses NSS feed output logs (Web, Tunnel, DNS, and Firewall), as documented in [NSS feed output format](https://help.zscaler.com/zia/documentation-knowledgebase/analytics/nss/nss-feeds/formatting-nss-feeds).
 
 ## Sample log messages
 
@@ -90,7 +90,7 @@ To collect logs for Zscaler, perform these steps, detailed in the following sect
 
 To collect logs for Zscaler, do the following in Sumo Logic:
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
     1. For the Source Category, enter any string to tag the output collected from this Source, such as **ZIA**.
     1. Click **Save** and make note of the HTTP address for the Source. You will need it when you configure the Zscaler Cloud NSS in the next section.
@@ -143,7 +143,7 @@ If you are not able to use Zscaler Cloud NSS, you can collect logs for the ZIA a
 1. In the **Add NSS Feed** dialog:
     1. **Feed Name**. Enter a name for your NSS feed.
     1. **NSS Server**. Select the NSS Server.
-    1. **SIEM IP Address**. Enter the Sumo Logic Installed Collector IP address.
+    1. **SIEM IP Address**. Enter the Sumo Logic installed collector IP address.
     1. **Log Type**. Select Web Log.
     1. **Feed Output Type**. Custom.
     1. **NSS Type**. NSS for Web is the default.

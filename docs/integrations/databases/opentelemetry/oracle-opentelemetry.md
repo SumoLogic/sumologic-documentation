@@ -111,7 +111,7 @@ To set up the performance metrics script on Linux and Windows for the Oracle app
     ]}>
 
 <TabItem value="Linux">
-  Configure a cron job to trigger the python script using crontab. Frequency of this job can be set following the instructions from [here](https://www.python-engineer.com/posts/cron-jobs-for-python/#crontab).
+  Configure a cron job to trigger the python script using crontab. Frequency of this job can be set following the instructions in [Cron jobs for Python](https://www.python-engineer.com/posts/cron-jobs-for-python/#crontab).
 
   * To find the python3 path, you can run: 
 
@@ -138,7 +138,7 @@ To set up the performance metrics script on Linux and Windows for the Oracle app
     <output_of_where_python3> <path_to_cronJob.py> <path_to_oracle-perf-monitor.py> <timeout_in_seconds> <output_location_of_file>
     ```
 
-  The `.bat` file created above can then be triggered periodically using windows Task Scheduler following an example [here](https://www.thewindowsclub.com/how-to-schedule-batch-file-run-automatically-windows-7).
+  The `.bat` file created above can then be triggered periodically using windows Task Scheduler following an example in [Schedule batch files with Task Scheduler](https://www.thewindowsclub.com/how-to-schedule-batch-file-run-automatically-windows-7).
 
 </TabItem>
 </Tabs>

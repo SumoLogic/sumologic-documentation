@@ -82,9 +82,9 @@ This section has instructions for collecting logs for the Sumo Logic Postman web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Postman events.
+Follow the below steps to configure the hosted collector to receive Postman events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source - for example, `webhook/postman` - for the Postman integration.
 4. Expand **Advanced Options for Logs (Optional)** section in the HTTP Source, then uncheck **Multiline Processing** option and check **One Message Per Request**.

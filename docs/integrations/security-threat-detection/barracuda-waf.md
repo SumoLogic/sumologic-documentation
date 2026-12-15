@@ -61,7 +61,7 @@ The Barracuda WAF App provides detailed analytics on system, firewall, and netwo
 
 ### Step 1: Configure a collector
 
-To create a new Sumo Logic Hosted Collector, perform the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+To create a new Sumo Logic hosted collector, perform the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
 ### Step 2: Configure a source

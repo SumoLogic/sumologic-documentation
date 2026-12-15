@@ -57,9 +57,9 @@ This section has instructions for collecting logs for the Sumo Logic NeoLoad web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive NeoLoad events:
+Follow the below steps to configure the hosted collector to receive NeoLoad events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source - for example, `webhook/neoload` - for the NeoLoad integration.
 4. Expand **Advanced Options for Logs (Optional)** section in the HTTP Source, then uncheck the **Multiline Processing** option and check **One Message Per Request**.

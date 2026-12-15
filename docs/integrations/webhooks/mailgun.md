@@ -80,9 +80,9 @@ This section has instructions for collecting logs for the Sumo Logic Mailgun web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Mailgun events:
+Follow the below steps to configure the hosted collector to receive Mailgun events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP source - for example, `webhook/mailgun` - for the Mailgun integration.
 3. Copy and save the endpoint URL of the source.
 

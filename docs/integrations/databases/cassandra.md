@@ -39,7 +39,7 @@ This section provides instructions for configuring log and metric collection for
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
 The diagram below illustrates how data is collected from Cassandra in a Kubernetes environment. In the architecture shown below, make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
@@ -51,7 +51,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you're using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you're using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 ### Configure metrics collection
@@ -232,7 +232,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Cassandra
 <TabItem value="non-k8s">
 
 1. Configure Jolokia JVM Agent in Cassandra to collect metrics:
-   1. Download the latest Jolokia JVM agent jar file (example: `jolokia-jvm-1.3.3-agent.jar`) from [here](https://jolokia.org/download.html).
+   1. Download the latest Jolokia JVM agent jar file (example: `jolokia-jvm-1.3.3-agent.jar`) from the [Jolokia download page](https://jolokia.org/download.html).
    2. Copy the downloaded jar file to Cassandra’s lib folder (example: `/usr/share/cassandra/lib`).
    3. In `cassandra-env.sh` file, enable/add the following lines:
     ```bash
@@ -243,9 +243,9 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Cassandra
 2. Choose one of the two methods below to configure Casssandra metrics collection:
 
 <details>
-<summary>Method A: Using Telegraf and Installed Collector</summary>
+<summary>Method A: Using Telegraf and installed collector</summary>
 
-We use the Telegraf operator for Cassandra metric collection and Sumo Logic Installed Collector for collecting Cassandra logs. The diagram below illustrates the components of the Cassandra collection in a non-Kubernetes environment. Telegraf runs on the same system as Cassandra, and uses the [Jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) to obtain Cassandra metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Cassandra on the other hand are sent to a Sumo Logic Local File source.
+We use the Telegraf operator for Cassandra metric collection and Sumo Logic installed collector for collecting Cassandra logs. The diagram below illustrates the components of the Cassandra collection in a non-Kubernetes environment. Telegraf runs on the same system as Cassandra, and uses the [Jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) to obtain Cassandra metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Cassandra on the other hand are sent to a Sumo Logic Local File source.
 
 <img src={useBaseUrl('img/integrations/databases/cassandra-nonk8s.png')} alt="non k8s" />
 
@@ -253,7 +253,7 @@ We use the Telegraf operator for Cassandra metric collection and Sumo Logic Inst
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Cassandra.
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source). Make a note of the **HTTP Source URL**.
 3. **Install Telegraf**. Use the[ following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to install Telegraf.
 4. **Configure and start Telegraf**. As part of collecting metrics data from Telegraf, we will use the [jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.
@@ -400,8 +400,8 @@ Based on your infrastructure and networking setup choose one of these methods to
     * Use the [JConsole](https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/operations/opsMonitoring.html#opsMonitoringJconsole) tool to configure logging through JMX.
 
   Logs from the Cassandra log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
-3. **Configure a Collector** To add an Installed collector, perform the steps as defined on the page[ Configure an Installed Collector.](/docs/send-data/installed-collectors)
-4. **Configure a Local File Source**. To collect logs directly from your Cassandra machine, use an Installed Collector and a Local File Source.
+3. **Configure a Collector** To add an Installed collector, perform the steps as defined on the page[ Configure an installed collector.](/docs/send-data/installed-collectors)
+4. **Configure a Local File Source**. To collect logs directly from your Cassandra machine, use an installed collector and a Local File Source.
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
    2. Configure the Local File Source fields as follows:
       * **Name.** (Required)
@@ -440,7 +440,7 @@ We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](http
    * [Linux](/docs/send-data/opentelemetry-collector/install-collector/linux)
    * [macOS](/docs/send-data/opentelemetry-collector/install-collector/macos)
    * [Windows](/docs/send-data/opentelemetry-collector/install-collector/windows)
-2. Configure and start sumologic-otel-collector. As part of collecting metrics data from Cassandra, we will use the [jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for Telegraf to get data from otel and then send data to Sumo Logic. Create or modify config.yaml. Sample config is [here](https://ot-distro.s3.amazonaws.com/config_cassandra.yaml). Enter values for the following parameters.
+2. Configure and start sumologic-otel-collector. As part of collecting metrics data from Cassandra, we will use the [jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for Telegraf to get data from otel and then send data to Sumo Logic. Create or modify config.yaml. See the [sample config](https://ot-distro.s3.amazonaws.com/config_cassandra.yaml). Enter values for the following parameters.
    * Enter Sumo Logic collection details in the section; extensions > sumologic by referring to [these](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/extension/sumologicextension) instructions. Configure details like collector name, category, install token, endpoint and so on.
    * In the input plugins section, that is `[[inputs.jolokia2_agent]]`:
      * **`urls`** - The URL to the jolokia server. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Cassandra input plugin for Telegraf.

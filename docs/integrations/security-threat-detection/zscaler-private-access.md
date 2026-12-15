@@ -26,7 +26,7 @@ This app uses LSS to send the following logs:
 
 ## Collect logs for the Zscaler Private Access app
 
-ZPA uses the LSS to stream logs from the Zscaler service and delivers them to the Sumo Logic Hosted Collector via Syslog.
+ZPA uses the LSS to stream logs from the Zscaler service and delivers them to the Sumo Logic hosted collector via Syslog.
 
 LSS is deployed using two components, a log receiver and a ZPA App Connector. LSS resides in ZPA and initiates a log stream through a ZPA Public Service Edge (formerly Zscaler Enforcement Node or ZEN). The App Connector resides in your company's enterprise environment. It receives the log stream and then forwards it to Sumo Logic Cloud Syslog.
 
@@ -34,7 +34,7 @@ To collect logs for ZPA, follow the below steps in Sumo Logic.
 
 ### Step 1: Configure Sumo Logic hosted collector and a Cloud Syslog source
 
-1. Configure a [Sumo Logic Hosted Collector](/docs/send-data/hosted-collectors).
+1. Configure a [Sumo Logic hosted collector](/docs/send-data/hosted-collectors).
 2. Perform the steps in [Configure a Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source#configure-a-cloudsyslogsource) and configure the following Source fields:
     * **Name**. (Required) A name is required. Description is optional.
     * **Source Category**. (Required) Provide a realistic Source Category example for this data type. The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see [Best Practices](/docs/send-data/best-practices).

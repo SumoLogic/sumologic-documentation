@@ -201,7 +201,7 @@ This page demonstrates how to configure log collection for the Evident.io ESP Ap
 
 ### Step 1. Add a Sumo Logic collector and source
 
-1. In Sumo Logic, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. In Sumo Logic, configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
     1. **Name.** Enter Evident.io SNS Integration.  
     2. **Source Category.** Enter security_evident.
@@ -229,9 +229,9 @@ To configure an Evident.IO Integration with Amazon SNS:
 
 ### Step 3. Subscribe to SNS notifications
 
-Once the Hosted Collector and HTTP Source are configured, subscribe your Hosted Collector to the topic collecting data from Evident.io.
+Once the hosted collector and HTTP Source are configured, subscribe your hosted collector to the topic collecting data from Evident.io.
 
-If this is a new SNS topic, first subscribe an email address to it to make sure the path from ESP to the SNS topic works correctly before subscribing the Hosted Collector.
+If this is a new SNS topic, first subscribe an email address to it to make sure the path from ESP to the SNS topic works correctly before subscribing the hosted collector.
 
 1. In the **AWS Management Console**, go to **SNS > Topics**, and find the topic you created in Configure an Evident.IO Integration with Amazon SNS.
 2. Select the checkbox for the topic.

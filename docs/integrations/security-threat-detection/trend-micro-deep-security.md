@@ -31,7 +31,7 @@ This section provides instructions for configuring on-prem log collection for th
 
 To collect logs for Deep Security, do the following:
 
-1. Configure a [Installed Collector](/docs/send-data/installed-collectors).
+1. Configure a [installed collector](/docs/send-data/installed-collectors).
 2. Configure a [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source).
 
 When you configure the Syslog Sources, for Protocol, select UDP.
@@ -47,7 +47,7 @@ To forward Deep Security system events to Sumo Logic, do the following:
 1. In Deep Security, go to **Administration > System Settings > SIEM**.
 2. Configure **SIEM**:
     1. **Forward System Events to a remote computer (via Syslog).** Activate this checkbox.
-    2. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    2. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     3. **UDP port to which events should be sent.** Enter 514.
     4. **Syslog Facility.** Select Local 0.
     5. **Syslog Format.** Select Common Event Format.
@@ -60,12 +60,12 @@ Now you need to add the Syslog Source to your Policy configuration. Set the inte
 
 1. Go to **Settings > SIEM**.
 2. For **Anti-Malware Event Forwarding**, select **Forward Events To:** and **Relay via the Manager**.
-    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     1. **UPD port to which events should be sent.**  Enter **514**.
     1. **Syslog Facility.** Select **Local 1**.
     1. **Syslog Format.** Select **Common Event Format**.
 3. For **Web Reputation Event Forwarding**, select **Forward Events To:** and **Relay via the Manager**.
-    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     1. **UPD port to which events should be sent.**  Enter **514**.
     1. **Syslog Facility.** Select **Local 1**.
     1. **Syslog Format.** Select **Common Event Format**.

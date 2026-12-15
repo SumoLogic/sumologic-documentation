@@ -64,9 +64,9 @@ This section includes instructions for collecting logs for the Sumo Logic Upwind
 
 ### Source configuration
 
-Follow the steps below to configure the Hosted Collector to receive Upwind events.
+Follow the steps below to configure the hosted collector to receive Upwind events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source, for example, `webhook/upwind`.
 4. Copy and save the endpoint URL of the source.
