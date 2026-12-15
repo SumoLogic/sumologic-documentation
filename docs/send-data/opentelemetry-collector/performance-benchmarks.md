@@ -45,7 +45,7 @@ Using the information from the above table, if you had an average CPU usage of 5
 * 10 KB logs can be ingested at 200 logs/sec (2000 KB/sec).
 * 1 KB logs can be ingested at 1000 logs/sec (1000 KB/sec).
 
-This shows that the collector performs better when it is made to ingest bigger log entries (which is expected due to less overhead coming from timestamp parsing, etc.).
+This shows that the collector performs better when it is made to ingest bigger log entries (which is expected due to less overhead coming from timestamp parsing, and so on).
 
 ## Memory usage guidelines
 

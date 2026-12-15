@@ -38,7 +38,7 @@ where files reside.
    * Set the permissions for **Everyone** to **Read**.
 
       :::note
-      The collector runs in the System context and cannot use drive mappings created by users who logon via interactive login. For example, if you map the network drive **\\\\192.168.0.16\\logs** to**Z:\\logs**, the collector will not be able to access the **Z:\\** drive. Instead, specify the full UNC path in your Source Path Expression (i.e., **\\\\192.168.0.16\\logs\\filename.log**) and set the permissions on the remote share to allow **Read** access to **Everyone**.  
+      The collector runs in the System context and cannot use drive mappings created by users who logon via interactive login. For example, if you map the network drive **\\\\192.168.0.16\\logs** to**Z:\\logs**, the collector will not be able to access the **Z:\\** drive. Instead, specify the full UNC path in your Source Path Expression (that is, **\\\\192.168.0.16\\logs\\filename.log**) and set the permissions on the remote share to allow **Read** access to **Everyone**.  
       :::
 
     <img src={useBaseUrl('img/send-data/Win-UNC-share-permissions-sm.png')} alt="Set UNC share permissions" style={{border: '1px solid gray'}} width="300" />

@@ -299,7 +299,7 @@ export HTTP_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 export HTTPS_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 ```
 
-or make them available globally for all users, e.g.
+or make them available globally for all users, for example:
 
 ```bash
 tee -a /etc/profile << END

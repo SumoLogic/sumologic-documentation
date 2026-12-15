@@ -89,7 +89,7 @@ Following configuration demonstrates:
 Configuration details:
 
 * **receivers**:
-  * `filelog/custom_files:` Unique name defined for the filelog receiver. You can add multiple filelog receivers as `filelog/2`, `filelog/prod` etc.
+  * `filelog/custom_files:` Unique name defined for the filelog receiver. You can add multiple filelog receivers as `filelog/2`, `filelog/prod`, and so on.
     * `include` Lets the Filelog receiver know where the log files are placed. Make sure that the collector has permissions to read the files; otherwise, the logs will not be collected.
     * `include_file_path_resolved: true` Adds a `log.file.path_resolved` attribute to the logs that contain the whole path of the file.
     * `storage: file_storage` Prevents the receiver from reading the same data over and over again on each otelcol restart. The `file_storage` extension is defined in the default `/etc/otelcol-sumo/sumologic.yaml` file.
@@ -338,7 +338,7 @@ service:
         - sumologic
 ```
 
-1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, e.g. `local_syslog.yaml`.
+1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, for example, `local_syslog.yaml`.
 2. Paste the above content to `local_syslog.yaml`
 3. Restart collector with following command:
    ```bash title="Linux"
@@ -394,7 +394,7 @@ service:
         - sumologic
 ```
 
-1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, e.g. `tcp_udp_log.yaml`.
+1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, for example, `tcp_udp_log.yaml`.
 2. Paste the above content to `tcp_udp_log.yaml`
 3. Restart collector with following command:
    ```bash title="Linux"

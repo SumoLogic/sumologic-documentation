@@ -28,7 +28,7 @@ You can use Terraform to provide a Google Cloud Platform source with the [`sumol
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
 :::note
-Although you can use the same GCP Source to receive log data collected from multiple GCP services (i.e., sending logs collected from Google Cloud App Engine, Google Cloud IAM), this is not recommended since you cannot define specific Source Category values to each GCP service. If you create a GCP Source for each service, you can define a specific Source Category to each service.
+Although you can use the same GCP Source to receive log data collected from multiple GCP services (that is, sending logs collected from Google Cloud App Engine, Google Cloud IAM), this is not recommended since you cannot define specific Source Category values to each GCP service. If you create a GCP Source for each service, you can define a specific Source Category to each service.
 :::
 
 This Source will be a Google Pub/Sub-only Source, which means that it will only be usable for log data formatted as data coming from Google Pub/Sub.

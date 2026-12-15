@@ -14,7 +14,7 @@ Starting with collector 19.170+, the installation directory is secured to users 
 
 ## Creating user.properties
 
-After downloading the collector binary package (e.g., tarball), create the `user.properties` file in a specific directory.
+After downloading the collector binary package (for example, tarball), create the `user.properties` file in a specific directory.
 
 To create `user.properties` manually:
 

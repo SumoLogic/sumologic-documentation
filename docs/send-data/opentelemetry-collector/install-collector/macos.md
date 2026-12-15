@@ -175,7 +175,7 @@ Exporters leverage the HTTP communication and respect the following proxy enviro
 * `HTTPS_PROXY`
 * `NO_PROXY`
 
-You can either export proxy environment variables locally, e.g.
+You can either export proxy environment variables locally, for example:
 
 ```bash
 export FTP_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
@@ -183,7 +183,7 @@ export HTTP_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 export HTTPS_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 ```
 
-or make them available globally for all users, e.g.
+or make them available globally for all users, for example:
 
 ```bash
 tee -a /etc/profile << END
