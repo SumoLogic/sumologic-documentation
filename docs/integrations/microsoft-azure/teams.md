@@ -54,7 +54,7 @@ This section has instructions for collecting logs for the Sumo Logic app for Tea
 
 ### Collection process overview
 
-To collect logs for Microsoft Teams, please configure an Office 365 Audit Source. The Teams logs will be present in the “Office 365 General Logs” context. Note, that if you are already collecting logs for Office 365, you can simply make note of the source category configured for the aforementioned context.
+To collect logs for Microsoft Teams, configure an Office 365 Audit Source. The Teams logs will be present in the “Office 365 General Logs” context. Note, that if you are already collecting logs for Office 365, you can simply make note of the source category configured for the aforementioned context.
 
 ## Installing the Microsoft Teams app   
 
