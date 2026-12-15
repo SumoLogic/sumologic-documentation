@@ -64,7 +64,7 @@ Email Security
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.4.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.4.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.4.0 | December 14, 2026 | Fixed an issue where Abnormal Security actions failed with a `src property must be a valid json object` error. Improved the reliability of all actions and the error messages returned when a request fails. |
 | v1.3 | April 13, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.2 | June 21, 2023 | Removed trailing spaces from the integration. |

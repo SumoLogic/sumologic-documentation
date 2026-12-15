@@ -52,7 +52,7 @@ For information about Proofpoint, see the [Proofpoint website](https://www.proof
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.3.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.3.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.3 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.1, v1.2 | March 31, 2023 | Refined the integration. |
 | | February 4, 2022 | Initial release of the Proofpoint TAP integration. |

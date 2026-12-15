@@ -105,7 +105,7 @@ SIEM
 
 | Version | Date               | Description |
 |:--|:-------------------|:--|
-| v1.20.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.20.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.20.0 | October 19, 2026   | Enhanced the **Get Insight V2** action by adding summary, sub-resolution, and confidence to its output schema and updating the involved entity field. |
 | v1.19 | September 21, 2026  | Added new actions: **Get Insight Triage** and **Check Insight Triage Schedule**. |
 | v1.18 | July 22, 2026      | <ul><li>Improved integration reliability and handling of API rate limits with better edge case support.</li><li>Enhanced error messages with more descriptive details for easier troubleshooting.</li><li>Deprecated the **Add Relation To Insight** action.</li></ul> |

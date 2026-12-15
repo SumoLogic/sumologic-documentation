@@ -47,7 +47,7 @@ For information about ThreatConnect, see [ThreatConnect documentation](https://d
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.5.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.5.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.5.0 | November 20, 2026 | <ul><li>Added **ATT&CK Tags**, **Description**, and **Additional Analysis and Context** fields to the **Update Intelligence** action. You can now add MITRE ATT&CK techniques as tags and add descriptive attributes to an indicator.</li><li>Improved the **Update Intelligence** action to avoid adding duplicate attributes when it runs more than once on the same indicator.</li></ul> |
 | v1.4 | October 15, 2026 | <ul><li>Added **Tags** and **Tags Mode** fields to the **Update Intelligence** action. You can now add, replace, or remove tags on an indicator.</li><li>Added the **Owner** field to the **Update Intelligence** action, matching the **Search Intelligence** action, so you can specify the owner of the indicator you want to update.</li><li>Fixed an issue where the **Search Intelligence** action could fail when you didn't select an indicator type.</li></ul> |
 | v1.3 | March 23, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |

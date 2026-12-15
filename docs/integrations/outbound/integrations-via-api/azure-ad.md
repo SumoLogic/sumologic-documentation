@@ -129,7 +129,7 @@ For information about Microsoft Entra ID (formerly Azure AD), see [Entra ID docu
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.17.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.17.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.17 | September 3, 2026 | <ul><li>Added Delegated (Device Code Flow) authentication support alongside existing Application (Client Credentials) auth.</li><li>Added new actions (Delegated auth only): **Initiate Delegated Auth**, **Exchange Device Code**, and **Reset User Password With Writeback**.</li><li>Added new integration resource fields: Authentication Type, Delegated Refresh Token.</li></ul> |
 | v1.15 | July 31, 2026 | <ul><li>Added new actions: **Confirm User Compromised**, **Dismiss Risky User**, **Enable User**, **Get Risky User**, and **List Risky Users**.</li><li>Improved integration reliability, enhanced error handling, better edge case support, and more user-friendly error messages.</li></ul> |
 | v1.14 | May 7, 2026 | Fixed an issue in the Reset User Password and Remove Member From Group actions that caused errors when processing the response. |

@@ -72,7 +72,7 @@ For information about CrowdStrike Falcon, see [CrowdStrike documentation](https:
 
 | Version | Date              | Description |
 |:--|:------------------|:--|
-| v1.22.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v1.22.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v1.22 | October 01, 2026  | CrowdStrike deprecated the Incident module. Deprecated incident-related actions and added Case Management actions as replacements. <ul><li>Deprecated the **Close CrowdStrike Incident**, **Get Incident Info**, **Incidents CrowdStrike Falcon Daemon**, and **Search into Incidents** actions.</li><li>Added new actions: **Cases Daemon**, **Create Case**, **Get Case Details**, **List Cases**, **Search Cases**, and **Update Case**.</li></ul> |
 | v1.21 | March 31, 2026    | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.20 | Dec 05, 2025      | Added a new action: **On Demand Device Scan**. |

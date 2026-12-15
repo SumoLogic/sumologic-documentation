@@ -508,4 +508,4 @@ No authentication configuration is needed. Sumo Logic Automation Tools executes 
 * Feb 25, 2026 (v1.4) - Added "Count Occurrence Of Value" action to count the occurrence of a specified value in texts.
 * Feb 26, 2026 (v1.5) - Added a new output path to enable easier data consumption in playbook workflows.
 * April 30, 2026 (v1.6) - Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance.
-* December 15, 2026 (v1.6.1) - Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials.
+* December 15, 2026 (v1.6.1) - Improved field hints for the integration and its actions.

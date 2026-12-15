@@ -102,7 +102,7 @@ Ticketing System
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v2.7.1 | December 15, 2026 | Improved field hints for the integration and its actions. Hints now cover accepted formats and examples, allowed values, defaults, limits, and where to find IDs and credentials. |
+| v2.7.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
 | v2.7 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v2.6 | Jan 13, 2025 | Modified the hint for the **query** field because it was misleading. |
 | v2.5 | May 31, 2024 | Fixed an issue in the **Create Ticket** and **Update Ticket** actions in which the JSON Query field was not visible. |
