@@ -13,7 +13,7 @@ This document provides static URLs to download our [Installed Collector](/docs/s
 ## How to download
 
 1. Open a terminal window or command prompt, depending on your host type.
-1. Invoke a web request utility such as `wget` or `Invoke-WebRequest`. For example, if you're on a Linux 64-bit host, you can `wget` the Collector from the command line:
+1. Invoke a web request utility such as `wget` or `Invoke-WebRequest`. For example, if you're on a Linux 64-bit host, you can `wget` the collector from the command line:
    ```bash
    wget "https://download-collector.sumologic.com/rest/download/linux/64" -O SumoCollector.sh && chmod +x SumoCollector.sh
    ```
@@ -30,7 +30,7 @@ This document provides static URLs to download our [Installed Collector](/docs/s
    Invoke-WebRequest 'https://download-collector.sumologic.com/rest/download/win64' -outfile $home\Desktop\SumoCollector.exe
    ```
 
-   Replace the `<download_path>` with the location where you want to download the Collector. For example, `C:\user\download\sumouser\SumoCollector.exe`.
+   Replace the `<download_path>` with the location where you want to download the collector. For example, `C:\user\download\sumouser\SumoCollector.exe`.
 
 :::important
 Older versions of PowerShell might fail to download the installer executable with a message "Could not create SSL/TLS secure channel." In such cases, we recommended upgrading to the latest version of PowerShell or use an alternative utility, such as "grep," to perform the download.
@@ -38,9 +38,9 @@ Older versions of PowerShell might fail to download the installer executable wit
 
 ## Download URLs for each pod by host type
 
-Each Sumo Logic deployment has URLs used to download Collector software. See how to determine which endpoint to use if you are unsure.
+Each Sumo Logic deployment has URLs used to download collector software. See how to determine which endpoint to use if you are unsure.
 
-The latest release of the Sumo Logic Collector targets the Java 17 runtime. Java runtime versions less than 17 are no longer supported as the Collector runtime, and Solaris is no longer supported. When you upgrade Collectors, JRE 17 or later is required. The Sumo Logic Collector with a bundled JRE now ships with JRE 17, so in this case no action is required.
+The latest release of the Sumo Logic collector targets the Java 17 runtime. Java runtime versions less than 17 are no longer supported as the collector runtime, and Solaris is no longer supported. When you upgrade collectors, JRE 17 or later is required. The Sumo Logic collector with a bundled JRE now ships with JRE 17, so in this case no action is required.
 
 ### AU Collector
 

@@ -4,7 +4,7 @@ title: Add a Collector to a Linux Machine Image
 description: You can build a Sumo Logic Collector into a Linux machine image such as an Amazon AMI or VMware image.
 ---
 
-You can build a Sumo Logic Collector into a Linux machine image such as an Amazon AMI or VMware image.
+You can build a Sumo Logic collector into a Linux machine image such as an Amazon AMI or VMware image.
 
 Collectors will normally register with Sumo Logic during the
 installation process, but you can pass the `‑VskipRegistration=true`
@@ -68,7 +68,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
     }
     ```
 
-1. Set up auto-registration details for the Collector:  
+1. Set up auto-registration details for the collector:  
 
    * [Create a New User account](/docs/manage/users-roles/users/create-edit-users) with Administrator permissions or a role with permissions to "Manage Collectors".
    * Create an [installation token](/docs/manage/security/installation-tokens).
@@ -78,7 +78,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
 
    * `q` starts the installer in quiet mode (no UI)  
    * `-VskipRegistration=true` to skip collector registration during installation  
-   * `-Vephemeral=true` to set the Collector as ephemeral (will be removed after 12 hours offline)  
+   * `-Vephemeral=true` to set the collector as ephemeral (will be removed after 12 hours offline)  
    * `-Vsumo.token_and_url=<installationToken>` to use an installation token, or:
    * `-Vsumo.accessid=<access_id>` to specify access id generated above  
    * `-Vsumo.accesskey=<access_key>` to specify access key generated above  
@@ -102,7 +102,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
     To ensure collectors created using this image will use the correct hostname, you can modify the user.properties file, located at `/opt/SumoCollector/config/user.properties` or `/usr/local/SumoCollector/user.properties`. Remove the line that specifies `"hostName = <hostname>"` and save the file.
 
 :::note
-Do not start the collector before building the image, if you're using `-VskipRegistration=true`. Starting the collector prematurely will register the collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the Collector and it registered you can remove the Collector's registration by navigating to the Collector's installation directory under `/config/creds/` and deleting all of its contents, and then add the Accesskey parameter in the `user.properties` file to bake the AMI.
+Do not start the collector before building the image, if you're using `-VskipRegistration=true`. Starting the collector prematurely will register the collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the collector and it registered you can remove the collector's registration by navigating to the collector's installation directory under `/config/creds/` and deleting all of its contents, and then add the Accesskey parameter in the `user.properties` file to bake the AMI.
 :::
 
 ## Build your image

@@ -5,7 +5,7 @@ description: This file allows you to tune the internal processes of Installed Co
 ---
 
 
-For Collector versions 19.182-25 and later the `collector.properties` file can be modified on existing Collectors allowing you to configure its internal processes for specific uses. This file is generated automatically when installing a Collector.
+For collector versions 19.182-25 and later the `collector.properties` file can be modified on existing collectors allowing you to configure its internal processes for specific uses. This file is generated automatically when installing a collector.
 
 :::note
 Starting with collector 19.170+, the installation directory is secured to users belonging to the sumologic_collector group. Modifying `collector.properties` may require sudo privileges. For more information, see [Enhanced File System Security for Installed Collectors](enhanced-file-system-security-installed-collectors.md).
@@ -13,7 +13,7 @@ Starting with collector 19.170+, the installation directory is secured to users 
 
 ## Configure collector.properties
 
-1. Stop the Sumo Logic Collector service.
+1. Stop the Sumo Logic collector service.
 
     * On Windows: `net stop sumo-collector`      
     * On Linux: `sudo ./collector stop`    
@@ -21,11 +21,11 @@ Starting with collector 19.170+, the installation directory is secured to users 
 1. Add the parameters you need, see all of the available parameters in the [collector.properties parameters](#collectorproperties-parameters) table below.
 
     :::important
-    Keep all of the existing parameters already in the file. If you remove any, the Collector will not be able to restore them and could result in collection issues.
+    Keep all of the existing parameters already in the file. If you remove any, the collector will not be able to restore them and could result in collection issues.
     :::
 
 1. Save the file in the same location. Maintain UTF-8 format.
-1. Start the Sumo Logic Collector service.
+1. Start the Sumo Logic collector service.
 
     * On Windows: `net start sumo-collector`
     * On Linux: `sudo ./collector start`
@@ -45,9 +45,9 @@ Windows:
 
 ### collector.properties example
 
-The example below has parameters that were automatically added by the Collector based on the configuration of the [user.properties](user-properties.md) file, such as `cpuTarget`. The collector.properties file is different, only modify parameters found in the [parameters table](#collectorproperties-parameters) below. If you see another parameter you want to adjust, check user.properties to see if it's an available configuration parameter.
+The example below has parameters that were automatically added by the collector based on the configuration of the [user.properties](user-properties.md) file, such as `cpuTarget`. The collector.properties file is different, only modify parameters found in the [parameters table](#collectorproperties-parameters) below. If you see another parameter you want to adjust, check user.properties to see if it's an available configuration parameter.
 
-The collector.properties parameter `collector.localfile.inputType` has been added and set to `nonblocking` to tell the Collector to use the [Windows Rollable path for UNC file paths](/docs/send-data/collector-faq#file-locking-problems-when-using-windows-unc-with-local-file-sources). That is the only collector.properties parameter in this example.
+The collector.properties parameter `collector.localfile.inputType` has been added and set to `nonblocking` to tell the collector to use the [Windows Rollable path for UNC file paths](/docs/send-data/collector-faq#file-locking-problems-when-using-windows-unc-with-local-file-sources). That is the only collector.properties parameter in this example.
 
 ```sumo
 receiver.url = https://collectors.sumologic.com

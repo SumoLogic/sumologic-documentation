@@ -4,13 +4,13 @@ title: Parameters for the Command Line Installer
 description: This topic lists the parameters that are available when installing a Sumo Logic collector using the command line installer.
 ---
 
-This page provides the available parameters for Collector installation using the command line installer.
+This page provides the available parameters for collector installation using the command line installer.
 
 :::important
 Collector versions 19.253-26+ support wrapper configuration parameters.
 :::
 
-For details and example commands on Collector installation, see [Install a Collector on Linux](../linux.md), [Install a Collector on macOS](../macos.md), and [Install a Collector on Windows](../windows.md).
+For details and example commands on collector installation, see [Install a Collector on Linux](../linux.md), [Install a Collector on macOS](../macos.md), and [Install a Collector on Windows](../windows.md).
 
 ## Unique parameters
 
@@ -34,14 +34,14 @@ Sets a different installation directory than the default.
 ### `-q`
 Causes the installer to run silently, which means you won't be prompted to supply installation parameters. For any installation parameter that you do not define at the command line, Sumo Logic will use a default value. No output is sent to the console during installation, unless you also use the `-console` parameter.
 
-Note that for a new Collector installation, even during a silent installation, you will be prompted to provide an authorization token, or an Access ID and Access Key.
+Note that for a new collector installation, even during a silent installation, you will be prompted to provide an authorization token, or an Access ID and Access Key.
 
 ---
 ### `-varfile [fileName]`
 
 Instead of passing arguments via the command line, you can specify a file that contains the arguments (without the `-V` flag). Since many operating systems allow a user to list information about processes that are owned by other users, we recommend using the `-varfile` option to specify Sumo Logic credentials.
 
-Example: To pass credentials when installing the Collector, you can create a file called **sumo_credentials.txt** with the following contents:
+Example: To pass credentials when installing the collector, you can create a file called **sumo_credentials.txt** with the following contents:
 
 `sumo.accessid=<access id>
 sumo.accesskey=<access key>
@@ -57,30 +57,30 @@ Parameters for `-q` and `-dir` must be passed in the command line and cannot be 
 ---
 ### `-Vcollector.secureFiles=[true|false]`
 
-By default, new Collector installations will use [enhanced file system security](enhanced-file-system-security-installed-collectors.md). To disable this feature during installation, use the command line argument: `-Vcollector.secureFiles=false`.
+By default, new collector installations will use [enhanced file system security](enhanced-file-system-security-installed-collectors.md). To disable this feature during installation, use the command line argument: `-Vcollector.secureFiles=false`.
 
 ---
 ### `-VrunAs.username=[username]`
 
-When set, the Collector will run as the specified user (Windows and Linux). For Windows, the user account needs `Log on as a Service` permission.
+When set, the collector will run as the specified user (Windows and Linux). For Windows, the user account needs `Log on as a Service` permission.
 
 ---
 ### `-VwinRunAs.password=[password]`
 
-(Windows only) When set in conjunction with `-VrunAs.username`, the Collector will run as the specified user with the specified password.
+(Windows only) When set in conjunction with `-VrunAs.username`, the collector will run as the specified user with the specified password.
 
 Many operating systems allow a user to list information about processes that are owned by other users. This information could include command line arguments. For enhanced security, we recommend using the `-varfile` option to specify Windows RunAs password.
 
 ## Authentication parameters
 
-Following are parameters that relate to authenticating the Collector.
+Following are parameters that relate to authenticating the collector.
 
 ---
 ### `-VskipRegistration=[boolean]`
 
 When specified as `true`, the installer will skip registration.
 
-Collectors will normally register with Sumo Logic during the installation process, but you can pass the `‑VskipRegistration=true` flag to skip registration. This way, the Collector is installed as a service that will start and register automatically when the instance is launched.
+Collectors will normally register with Sumo Logic during the installation process, but you can pass the `‑VskipRegistration=true` flag to skip registration. This way, the collector is installed as a service that will start and register automatically when the instance is launched.
 
 ---
 ### `-Vsumo.accessid=[accessId] -Vsumo.accesskey=[accessKey]`

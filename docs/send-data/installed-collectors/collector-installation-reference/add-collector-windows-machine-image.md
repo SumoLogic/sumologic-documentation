@@ -6,7 +6,7 @@ description: You can build a Sumo Logic Collector into a Windows machine image s
 
 
 
-Use the information in this topic to build a Sumo Logic Collector into a Windows machine image such as an Amazon AMI, a VMware image, or Azure virtual machine.
+Use the information in this topic to build a Sumo Logic collector into a Windows machine image such as an Amazon AMI, a VMware image, or Azure virtual machine.
 
 Collectors normally register with Sumo Logic during the installation process, but users can pass the `‑VskipRegistration=true` flag to skip registration. This way, the collector is installed as a service that will start and register automatically when the image is launched.
 
@@ -48,7 +48,7 @@ Download the appropriate collector from the [**Collection**](/docs/send-data/col
     }
     ```
 
-1. Set up auto-registration details for the Collector:  
+1. Set up auto-registration details for the collector:  
 
    * [Create a New User](/docs/manage/users-roles/users/) account with Administrator permissions or a role with permissions to "Manage Collectors."
    * Create an [Access Key and Access Id](/docs/manage/security/access-keys.md) for this user, which will be used to register the collector.
@@ -79,7 +79,7 @@ Download the appropriate collector from the [**Collection**](/docs/send-data/col
     ```
 
 :::note
-Do not start the Collector before building the image If you're using `-VskipRegistration=true`. Starting the Collector prematurely will register the Collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the Collector and it registered you can remove the Collector's registration by navigating to the Collector's installation directory under `/config/creds/` and deleting all of its contents.
+Do not start the collector before building the image If you're using `-VskipRegistration=true`. Starting the collector prematurely will register the collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the collector and it registered you can remove the collector's registration by navigating to the collector's installation directory under `/config/creds/` and deleting all of its contents.
 :::
 
 ## Build your image

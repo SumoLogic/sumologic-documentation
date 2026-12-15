@@ -7,7 +7,7 @@ description: During the installation process, use the clobber flag in situations
 
 Each collector name must be unique. If you are installing a collector that would have the same name as an existing collector, the system automatically appends a 13-digit unix timestamp to the collector name. If you do not want to use the timestamp in a collector name, you can do either of the following:
 
- * Specify a unique name for the collector. You can do so during installation, or by editing the collector configuration following installation. In Sumo Logic, on the [**Collection**](/docs/send-data/collection/) page click **Edit** for the Collector.
+ * Specify a unique name for the collector. You can do so during installation, or by editing the collector configuration following installation. In Sumo Logic, on the [**Collection**](/docs/send-data/collection/) page click **Edit** for the collector.
  * During installation, use the clobber option described in this topic to replace the existing collector with the one that you are installing. 
 
 :::important
@@ -29,7 +29,7 @@ Using the clobber flag deletes (clobbers) any existing collector with the same n
 
 1. Create the configuration file.
 
-   * (Collector version 19.137 and newer) Create and edit the `user.properties` file (in the `config` directory of your Collector installation).
+   * (Collector version 19.137 and newer) Create and edit the `user.properties` file (in the `config` directory of your collector installation).
    * (Collector version 19.127 and older) Create and edit the `sumo.conf` (in the `/etc/sumo.conf` directory on Mac or Linux; in the `C:\sumo ` directory on Windows).
 
 1. Type `clobber=true` in the file, then save and close it.

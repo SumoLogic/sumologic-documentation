@@ -8,21 +8,21 @@ During the installation of the collector, you may encounter various issues or er
 
 **Unable to start Sumo Logic Collector service**
 
-* This happens when the Collector installer is unable to set up the Sumo Logic Collector as a service and then successfully run it.
+* This happens when the collector installer is unable to set up the Sumo Logic collector as a service and then successfully run it.
 * Verify that no previous installation exists. Delete previous installation directories manually if necessary.
-* Verify that you are running the Collector as root (run it as sudo on Unix) / Administrator.
+* Verify that you are running the collector as root (run it as sudo on Unix) / Administrator.
 * Read the logs under **$SUMO_INSTALL_DIRECTORY/.install4j/installation.log** for more information.
 
 **An unknown error occurred while attempting to reach Sumo Logic. Please try again.**
 
-This happens when the Collector installer is unable to successfully reach Sumo Logic to translate a customer's username and password to obtain a one-time registration token.
+This happens when the collector installer is unable to successfully reach Sumo Logic to translate a customer's username and password to obtain a one-time registration token.
 
 * Verify Internet connectivity / proxy / URL settings are correct.
 * Attempt to access the appropriate [Sumo Logic endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) manually.
 
 **It's taking longer than expected to register your Collector with Sumo Logic. Please check your settings and try again.**
 
-This happens when the Installer has successfully installed the Collector, but the Collector has not yet been able to register with Sumo Logic.
+This happens when the Installer has successfully installed the collector, but the collector has not yet been able to register with Sumo Logic.
 
 * Verify Internet connectivity / proxy / URL settings are correct (as above).
 * Verify that the Service is up (visit status.sumologic.com for more information)
@@ -30,7 +30,7 @@ This happens when the Installer has successfully installed the Collector, but th
 
 **Startup failed: Timed out waiting for a signal from the JVM**
 
-The Tanuki wrapper that starts the Collector application uses ports 31000 - 32000 to start up the Java Virtual Machine (JVM). If these ports are unavailable because they are bound to other applications or are disabled due to firewall configuration, the JVM or the Collector fails to start up.
+The Tanuki wrapper that starts the collector application uses ports 31000 - 32000 to start up the Java Virtual Machine (JVM). If these ports are unavailable because they are bound to other applications or are disabled due to firewall configuration, the JVM or the collector fails to start up.
 
 To solve the problem, update the firewall settings or update the port range to a different unused port range as follows.
 
@@ -69,7 +69,7 @@ Visit [status.sumologic.com](https://status.sumologic.com/). The Service might b
 
 **collectors.forbidden**
 
-Attempt to register a Collector when a Customer's account is disabled or their ingestion is disabled. Fixing this requires an account change in Zuora.
+Attempt to register a collector when a Customer's account is disabled or their ingestion is disabled. Fixing this requires an account change in Zuora.
 
 **collector.error.401**
 
@@ -77,13 +77,13 @@ Make sure your credentials are correct. Verify your access ID/access key combina
 
 **collectors.ambiguous.identify**
 
-Due to multi-account support, if the same e-mail address is used on multiple accounts, it cannot be used to register a Collector.
+Due to multi-account support, if the same e-mail address is used on multiple accounts, it cannot be used to register a collector.
 
-Instead, you must use an access ID/access key to register the Collector.
+Instead, you must use an access ID/access key to register the collector.
 
 **collectors.collector.forbidden**
 
-The user is not authorized to modify the specified Collector. The user account must have the Collector Management or Admin role to be able to create a Collector.
+The user is not authorized to modify the specified collector. The user account must have the Collector Management or Admin role to be able to create a collector.
 
 **Wrapper Process has not received any CPU time for x seconds**
 
