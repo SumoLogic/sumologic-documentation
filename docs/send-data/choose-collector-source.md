@@ -106,7 +106,7 @@ The following table shows the comparison between the installed collector and Ope
   </thead>
   <tbody>
     <tr>
-      <td style={{verticalAlign: 'top', textAlign: 'left'}}>Installed Collector</td>
+      <td style={{verticalAlign: 'top', textAlign: 'left'}}>Installed collector</td>
       <td style={{verticalAlign: 'top'}}>Linux, MacOS, Kubernetes, Windows</td>
       <td style={{verticalAlign: 'top'}}>
         <ul>

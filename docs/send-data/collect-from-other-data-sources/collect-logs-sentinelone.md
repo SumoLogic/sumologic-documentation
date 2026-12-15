@@ -55,5 +55,5 @@ To configure syslog messages, do the following:
    * **SIEM Token**: Paste the Cloud Syslog Source Token generated from Sumo Logic. <br/><img src={useBaseUrl('img/send-data/SentinelOne_SYSLOG_dialog.png')} alt="SentinelOne SYSLOG dialog" style={{border: '1px solid gray'}} width="800" />
 1. Click **Test**, and then click **Save**.
 1. In Sumo Logic, verify that the logs are being ingested by running a search against the Cloud Syslog source you configured in [Step 1](#step-1-geta-token-and-certificate-from-sumo-logic). If you do not see any data coming in after 2-3 minutes, check the following:
-   * that the Sumo Logic Collector has read access to the logs
+   * that the Sumo Logic collector has read access to the logs
    * that your time zone is configured correctly.

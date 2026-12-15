@@ -43,4 +43,4 @@ For more information, see [Getting Started](https://docs.aws.amazon.com/opsworks
     }
     }
     ```
-1. Deploy the Collector to AWS OpsWorks.
+1. Deploy the collector to AWS OpsWorks.
