@@ -80,16 +80,16 @@ Telemetry Streaming uses a declarative model, meaning you provide a JSON declara
    * Enable Application Visibility and Reporting (AVR)
    * Click **Submit.**
 
-### Collection Setup
+### Collection setup
 
 Perform the following tasks to configure log collection for the F5 - BIG-IP LTM App.
 
-#### Step 1: Create a Sumo Logic Hosted Collector
+#### Step 1: Create a Sumo Logic hosted collector
 
 1. Configure a Hosted Collector in Sumo Logic using [these instructions](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Add an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics), configuring the Source Category with the string f5 in it (for example, “f5/ltm”). Make a note of the URL for the HTTP source, as you will need it in the following steps. The URL for our example is: `https://collectors.us2.sumologic.com/receiver/v1/http/test-endpoint`.
 
-#### Step 2: Use AS3 Declarative language to define a logging profile on BIG-IP
+#### Step 2: Use AS3 declarative language to define a logging profile on BIG-IP
 
 Download [AS3Listener.json from here](https://sumologic-app-data.s3.us-east-1.amazonaws.com/F5LTM/V1/AS3Listener.json), and we will use it to define the logging profile on BIG IP.
 
@@ -99,7 +99,7 @@ Use the following curl command to set logging profile at BIG-IP. Replace `BIG-IP
 curl -k --user admin:<BIG-IP PWD> -H "Accept: application/json" -H "Content-Type:application/json" -X POST -d@AS3Listener.json https://<BIG-IP IP>:<PORT>/mgmt/shared/appsvcs/declare | python -m json.tool
 ```
 
-#### Step 3: Sumo Logic Consumer Set up using Telemetry  
+#### Step 3: Sumo Logic consumer set up using telemetry  
 
 Download the Sumo Logic `sumo.json` [here](https://sumologic-app-data.s3.us-east-1.amazonaws.com/F5LTM/V1/sumo..json), and replace `SUMOLOGIC_HOST` and `SUMOLOGIC_SECRET_KEY` with values from Sumo Logic HTTP URL created in step 1.
 
@@ -156,7 +156,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-Overview.png')} alt="F5 dashboards" />
 
-### Threat Analysis
+### Threat analysis
 
 the **F5 - BIG-IP LTM - Threat Analysis** dashboard provides an overview of the number of threats, their geographic location, and a breakdown by source using the Threat Intel app. This dashboard also provides details on the severity of threats, as well as the network, user name, and country of origin.
 
@@ -167,7 +167,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-ThreatAnalysis.png')} alt="F5 dashboards" />
 
-### Metrics and Connections
+### Metrics and connections
 
 The **F5 - BIG-IP LTM - Metrics and Connections** dashboard provides an at-a-glance view of TCP connections, network traffic by host, and Traffic Manager resource usage.
 
@@ -179,7 +179,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-Metrics-and-Connections.png')} alt="F5 dashboards" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **F5 - BIG-IP LTM - Outlier Analysis** dashboard provides an at-a-glance view of TCP connection and login request outliers, along with network traffic and Traffic Manager resource usage.
 
@@ -187,7 +187,7 @@ The **F5 - BIG-IP LTM - Outlier Analysis** dashboard provides an at-a-glance vie
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-OutlierAnalysis.png')} alt="F5 dashboards" />
 
-### User Session Events
+### User session events
 
 The **F5 - BIG-IP LTM - User Session Events** dashboard provides an at-a-glance view of user activity and their geographic location. This dashboard also provides information on login trends, operating systems used, user session IDs, and users by their application profile.
 
@@ -198,13 +198,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-UserSessionEvents.png')} alt="F5 dashboards" />
 
-## Upgrade/Downgrade the F5 - BIG-IP LTM app (Optional)
+## Upgrade/Downgrade the F5 - BIG-IP LTM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the F5 - BIG-IP LTM app (Optional)
+## Uninstalling the F5 - BIG-IP LTM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

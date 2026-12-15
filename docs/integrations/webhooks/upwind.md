@@ -157,13 +157,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Upwind - MITRE Credential Access Tactic Detected` | This alert is triggered when an Upwind threat is mapped to the MITRE ATT&CK Credential Access tactic (TA0006). This may indicate attempts to steal credentials and gain unauthorized access to systems or accounts. | Count > 0 | Count < = 0 |
 
 
-## Upgrade/Downgrade the Upwind app (Optional)
+## Upgrade/Downgrade the Upwind app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Upwind app (Optional)
+## Uninstalling the Upwind app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

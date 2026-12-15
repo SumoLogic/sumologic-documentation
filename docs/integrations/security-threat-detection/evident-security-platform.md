@@ -199,7 +199,7 @@ _sourceCategory=security_evident
 
 This page demonstrates how to configure log collection for the Evident.io ESP App, and provides an example log message and query.
 
-### Step 1. Add a Sumo Logic Collector and Source
+### Step 1. add a Sumo Logic collector and source
 
 1. In Sumo Logic, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
@@ -220,14 +220,14 @@ This page demonstrates how to configure log collection for the Evident.io ESP Ap
 6. Click **Save**.
 7. Copy the HTTP Source Address URL and use it in the following section.
 
-### Step 2. Configure an Evident.io Integration with Amazon SNS
+### Step 2. configure an Evident.io integration with Amazon SNS
 
 To configure an Evident.IO Integration with Amazon SNS:
 
 1. In Evident.io, [add an Integration](http://docs.evident.io/#to-add-an-integration).
 2. Enable an [Amazon SNS integration](http://docs.evident.io/#amazon-sns).
 
-### Step 3. Subscribe to SNS Notifications
+### Step 3. subscribe to SNS notifications
 
 Once the Hosted Collector and HTTP Source are configured, subscribe your Hosted Collector to the topic collecting data from Evident.io.
 
@@ -247,7 +247,7 @@ For example, use the query: `_sourceCategory=security_evident SubscribeURL`
 10. Under **Amazon SNS > Actions**, select **Confirm a subscription**.
 11. Paste the `SubscribeURL` into the field **Subscription confirmation URL**, and click **Confirm subscription**.
 
-### Step 4. Enable Raw Message Delivery
+### Step 4. enable raw message delivery
 
 Enable Raw Message Delivery for the topic.
 
@@ -287,7 +287,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Total Risks over Time.** Shows a trendline of all alerts over the last 14 days in a stacked area chart.
 
-### Detailed Risks
+### Detailed risks
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Evident.ioESP_DetailedRisks_Dashboard.png')} alt="Evident.io ESP dashboards" />
 
@@ -303,13 +303,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Risks by Account.** Displays the total number of risks by account name over the last 24 hours in a column chart.
 
-## Upgrade/Downgrade the Evident.io ESP app (Optional)
+## Upgrade/Downgrade the Evident.io ESP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Evident.io ESP app (Optional)
+## Uninstalling the Evident.io ESP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

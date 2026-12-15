@@ -63,7 +63,7 @@ The Elasticsearch app is a unified logs and metrics app that helps you monitor t
 Configuring log and metric collection for the Elasticsearch app includes the following tasks.
 
 
-### Configure Collection for Elasticsearch
+### Configure collection for Elasticsearch
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -90,7 +90,7 @@ Follow the below instructions to set up the logs and metric collection:
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Elasticsearch logs from a Kubernetes environment.
 
@@ -161,7 +161,7 @@ This section explains the steps to collect Elasticsearch logs from a Kubernetes 
    5. Click **Save** to create the rule.
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect Elasticsearch metrics from a Kubernetes environment, where we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). Follow the steps listed below to collect metrics from a Kubernetes environment:
 
@@ -229,7 +229,7 @@ For non-Kubernetes environments, we use the Telegraf operator for Elasticsearch 
 
 This section provides instructions for configuring logs and metrics collection for the Sumo Logic app for Elasticsearch.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
@@ -286,7 +286,7 @@ At this point, Elasticsearch metrics should start flowing into Sumo Logic.
 
 <br/>
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for Sumo Logic app for Elasticsearch, running on a non-Kubernetes environment. By default, Elasticsearch logs are stored in a log file. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors). The installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. For detailed requirements for Installed collectors, see [this page](/docs/get-started/system-requirements#installed-collector-requirements).
 
@@ -372,13 +372,13 @@ The **Elasticsearch - Overview** dashboard provides the health of Elasticsearch 
 
 <img src={useBaseUrl('img/integrations/databases/Elasticsearch-Overview.png')} alt="elasticsearch dashboards" />
 
-### Total Operations Stats
+### Total operations stats
 
 The **Elasticsearch - Total Operations Stats** dashboard provides information on the operations of the Elasticsearch system.
 
 <img src={useBaseUrl('img/integrations/databases/ElasticSearch-Total.png')} alt="elasticsearch dashboards" />
 
-### Thread Pool
+### Thread pool
 
 The **Elasticsearch- Thread Pool** dashboard analyzes thread pools operations to manage memory consumption of nodes in the cluster.
 
@@ -390,7 +390,7 @@ The **Elasticsearch - Resource** dashboard monitors JVM Memory, Network, Disk, N
 
 <img src={useBaseUrl('img/integrations/databases/ElasticSearch-resource.png')} alt="elasticsearch dashboards" />
 
-### Performance Stats
+### Performance stats
 
 The **Elasticsearch - Performance Stats** dashboard performance statistics such as latency and Translog operations and size.
 
@@ -414,19 +414,19 @@ The **Elasticsearch - Caches** dashboard allows you to monitor query cache size,
 
 <img src={useBaseUrl('img/integrations/databases/elasticsearch-cache.png')} alt="elasticsearch dashboards" />
 
-### Errors And Warnings
+### Errors and warnings
 
 The **ElasticSearch - Errors And Warnings** dashboard shows errors and warnings by Elasticsearch components.
 
 <img src={useBaseUrl('img/integrations/databases/elasticsearch-err.png')} alt="elasticsearch dashboards" />
 
-### Garbage Collection
+### Garbage collection
 
 The **Elasticsearch - Garbage Collection** dashboard provides information on the garbage collection of the Java Virtual Machine.
 
 <img src={useBaseUrl('img/integrations/databases/elasticsearch-garbage.png')} alt="elasticsearch dashboards" />
 
-### Login And Connections
+### Login and connections
 
 The **ElasticSearch - Login And Connections** dashboard shows geo location of client connection requests, failed connection logins and count of failed login attempts.
 
@@ -450,7 +450,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Elasticsearch Alerts
+### Elasticsearch alerts
 
 | Alert Type (Metrics/Logs) | Alert Name | Alert Description | Trigger Type (Critical / Warning) | Alert Condition | Recover Condition |
 |---|---|---|---|---|---|

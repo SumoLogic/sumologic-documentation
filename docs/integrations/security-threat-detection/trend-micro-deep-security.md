@@ -27,7 +27,7 @@ For complete details on configuring your Deep Security system for use with Sumo 
 This section provides instructions for configuring on-prem log collection for the Trend Micro Deep Security app, as well as examples of relevant log and query samples.
 
 
-### Configure Collector and Sources
+### Configure collector and sources
 
 To collect logs for Deep Security, do the following:
 
@@ -37,7 +37,7 @@ To collect logs for Deep Security, do the following:
 When you configure the Syslog Sources, for Protocol, select UDP.
 
 
-### Configure Deep Security System Event Log Forwarding
+### Configure Deep Security system event log forwarding
 
 For complete details on configuring your Deep Security system for use with Sumo Logic, see the White Paper, “[Deep Security Integration with Sumo Logic](https://www.trendmicro.com/aws/wp-content/uploads/2016/06/Deep-Security-Sumo-Logic-Integration-Guide-FV1.62.pdf)”.
 
@@ -264,13 +264,13 @@ The Sumo Logic app for Trend Micro - Deep Security provides the following filter
 * severity
 * signature_id
 
-## Upgrade/Downgrade the Trend Micro Deep Security app (Optional)
+## Upgrade/Downgrade the Trend Micro Deep Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Trend Micro Deep Security app (Optional)
+## Uninstalling the Trend Micro Deep Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

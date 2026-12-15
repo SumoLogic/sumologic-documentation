@@ -22,12 +22,12 @@ The Netskope App provides a collector source for pulling all the events and aler
 
 For more information on Netskope, refer to the Netskope [documentation](https://www.netskope.com/platform/how-it-works).
 
-## Collect Logs for Netskope
+## Collect logs for Netskope
 
 The sections below are deprecated for non-FedRamp Sumo Logic deployments. If you're using the Sumo Logic FedRamp deployment, use the sections below to configure the collection for this app.
 
 
-### Collection Overview (DEPRECATED)
+### Collection overview (DEPRECATED)
 
 Sumo Logic provides a collector agent that pulls logs from Netskope with API calls. You can configure the list of events and alerts to be collected, but by default all events and alerts are collected.
 
@@ -39,7 +39,7 @@ The Netskope App has the following components:
 * **Security Alerts:** Visibility into Netskope security alerts and violations and the ability to identify effects of a breach.  
 
 
-### Step 1: Adding a Hosted Collector and HTTP Source (DEPRECATED)
+### Step 1: Adding a hosted collector and HTTP source (DEPRECATED)
 
 This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs and Metrics source, to collect events for Netskope
 
@@ -60,7 +60,7 @@ To add a hosted collector and HTTP source, do the following:
 4. Click **Add**.
 
 
-### Step 2: Getting a token from the Netskope Portal (DEPRECATED)
+### Step 2: Getting a token from the Netskope portal (DEPRECATED)
 
 Netskope REST APIs use an auth token to make authorized calls to the API. This section demonstrates how to obtain a token from the Netskope user interface (UI).
 
@@ -117,7 +117,7 @@ Sumo Logic periodically makes changes to the collector. To make sure your collec
    4. Enable the cron job.
 
 
-### Advanced Configuration (DEPRECATED)
+### Advanced configuration (DEPRECATED)
 
 The following table explains the configuration file parameters and their usage.
 
@@ -275,7 +275,7 @@ to_user, app_session_id  nodrop
 ```
 
 
-## Installing the Netskope App
+## Installing the Netskope app
 
 This section demonstrates how to install the Netskope App, and provides examples and descriptions for each of the dashboards. The Netskope App has the following components:
 
@@ -286,7 +286,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing Netskope Dashboards
+## Viewing Netskope dashboards
 
 The Netskope dashboards are grouped by their component in the following two category folders:
 
@@ -303,7 +303,7 @@ You can use filters to drill down and examine the data on a granular level.
 **Each panel has a set of filters** that are applied to the results for that panel only, as shown in the following example. Click the funnel icon in the top panel menu bar to display a list of panel-specific filters.
 
 
-### Application Overview
+### Application overview
 
 **Netskope - Application Overview Dashboard** provides a high-level view of user activity, user geographic location by source IP, total sessions, applications used, distribution and activity of applications, and application trends over time.
 
@@ -314,7 +314,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Overview.png')} alt="netskope dashboards" />
 
 
-### Application Users
+### Application users
 
 **Netskope - Application Users Dashboard** provides a high-level view of application events, total sessions, user activity and geographic location by source IP and destination IP. This dashboard also shows visual breakdowns of distributions by operating system, browser, device, and user activity.
 
@@ -325,7 +325,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Users.png')} alt="netskope dashboards" />
 
 
-### Application Details
+### Application details
 
 **Netskope - Application Details Dashboard** provides a high-level view of data for unique applications used, as well as top applications by alerts, bytes, and average page duration. This dashboard also provides a visual breakdown of applications by category, devices by user access, and network usage over time.
 
@@ -336,7 +336,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Detail.png')} alt="netskope dashboards" />
 
 
-### Alert Overview
+### Alert overview
 
 **Netskope - Alert Overview Dashboard** provides a high-level view of your alert data by type, geographic location of source IPs, total and top alerts, alerts by user, recent alerts, and alert trends over time.
 
@@ -347,7 +347,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Alert_Overview.png')} alt="netskope dashboards" />
 
 
-### Alert Details
+### Alert details
 
 **Netskope - Alert Details Dashboard** provides a visual presentation of alert analytics, including the geographic locations of suspicious source and destination IPs, a time compare of alters, alert outlier trends over time, alerts by application, and recent alerts with a poor cloud confidence level.
 
@@ -358,7 +358,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Alert_Details.png')} alt="netskope dashboards" />
 
 
-### Data Loss Prevention
+### Data loss prevention
 
 **Netskope - Data Loss Prevention Dashboard** provides a high-level view of data loss prevention (DLP) analytics, including incidents by policy over time, incidents by severity and application, incidents by operating system (OS) and browser. This dashboard also shows data on DLP rules, top profiles, incident count, and users affected.
 
@@ -371,7 +371,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Data_Loss_Prevention.png')} alt="netskope dashboards" />
 
 
-### Compromised Credentials
+### Compromised credentials
 
 **Netskope - Compromised Credentials Dashboard** provides easily accessible analytics on compromised credentials, including the number of users with compromised credentials, a breach count and top breaches, and source info. This dashboard also provides data on recent compromised credentials, apps used by users after a credentials breach, and user activities after a credentials breach.
 

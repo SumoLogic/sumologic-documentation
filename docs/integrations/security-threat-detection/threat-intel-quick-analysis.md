@@ -92,7 +92,7 @@ _sourceCategory=<source-category-name>
 ```
 -->
 
-### Field Extraction Rule
+### Field extraction rule
 
 Use [Field Extraction Rules (FER)](/docs/manage/field-extractions/create-field-extraction-rule) to parse fields from your log messages at the time the messages are ingested, which eliminates the need to parse fields at the query level. Use these parsed fields along with lookup operator.
 
@@ -181,11 +181,11 @@ Yes, you can search any log data that is still retained and searchable using the
 
 No. No results in your dashboards can mean that nothing has been identified as a threat, verified or unverified.
 
-#### I searched a threat feed for a hash IOC that I know exists, but it was not found. Why?
+#### I searched a threat feed for a hash IOC that I know exists, but it was not found. why?
 
 It could be a case-sensitivity issue. In Sumo Logic, the equal sign (`=`) and the not equal to sign (`!=`) conditions are case-sensitive; when you use them with Sumo Logic operators you may need to convert the string to which the condition is applied to upper or lower case. For more information, see [Using toLowerCase or toUpperCase with an equating condition](/docs/search/search-query-language/search-operators/tolowercase-touppercase).
 
-#### I already have parsed fields such as IPs, domain, URL, Email, or File Name. Can I use them with this app, instead of parsing each log line again?
+#### I already have parsed fields such as IPs, domain, URL, email, or file name. can I use them with this app, instead of parsing each log line again?
 Yes, you can customize the query in the app. For example:
 
 ```sumo
@@ -254,7 +254,7 @@ _sourceCategory= */*/FIREWALL or _sourceCategory=*/*/LB or _sourceCategory=*/*/R
 
 Threat Intel Quick Analysis app is a good starting point, but you will need to customize the queries powering the app for your own particular use.
 
-#### Can I use Scheduled Search with threat lookup service? If yes, what is the Run Frequency (time) I can use?
+#### Can I use scheduled search with threat lookup service? if yes, what is the run frequency (time) I can use?
 
 Yes, you can run scheduled searches that can be set up with a run frequency of Real Time or a longer time interval if desired.
 
@@ -354,7 +354,7 @@ See the frequency of SHA-256 threats by Actor, Log Source, Malicious Confidence,
 * **Threats by Actor.** Identifies Actors, if any, that can be attributed to SHA-256 threats over the last 15 minutes. Actors are identified individuals, groups or nation-states associated to threats.
 * **Threat Table.** Aggregation Table of SHA-256 threats over the last 15 minutes.
 
-## Upgrading the Threat Intel Quick Analysis app (Optional)
+## Upgrading the Threat Intel Quick Analysis app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 

@@ -224,13 +224,13 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Overview.png' alt="Collector" />
 
-### Cache Stats
+### Cache stats
 
 The **Cassandra - Cache Stats** dashboard provides insight into the database cache status, schedule, and items. Use this dashboard to monitor cache performance and identify cache usage statistics.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Cache-Stats.png' alt="Cache Stats" />
 
-### Errors and Warnings
+### Errors and warnings
 
 The **Cassandra - Errors and Warnings** dashboard provides details of the database errors and warnings.
 
@@ -258,7 +258,7 @@ The **Cassandra - Memtable** dashboard provides insights into memtable statistic
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Memtable.png' alt="Memtable" />
 
-### Resource Usage
+### Resource usage
 
 The **Cassandra - Resource Usage** dashboard provides details of resource utilization across Cassandra clusters. Use this dashboard to identify resource utilization. This can help you to determine whether resources are over-allocated or under-allocated.
 

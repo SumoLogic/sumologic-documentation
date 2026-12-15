@@ -132,13 +132,13 @@ The **iLert - Overview** dashboard presents a comprehensive insight into the ale
 
 <img src={useBaseUrl('img/integrations/webhooks/iLert_overview.png')} style={{border: '1px solid black'}} alt="iLert Overview"/>
 
-## Upgrade/Downgrade the iLert app (Optional)
+## Upgrade/Downgrade the iLert app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the iLert app (Optional)
+## Uninstalling the iLert app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

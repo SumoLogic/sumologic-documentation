@@ -120,13 +120,13 @@ The **Hasura - Overview** dashboard offers a comprehensive snapshot of data even
 
 <img src={useBaseUrl('img/integrations/webhooks/hasura_overview.png')} style={{border: '1px solid black'}} alt="Hasura - Overview"/>
 
-## Upgrade/Downgrade the Hasura app (Optional)
+## Upgrade/Downgrade the Hasura app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Hasura app (Optional)
+## Uninstalling the Hasura app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

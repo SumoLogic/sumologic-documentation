@@ -126,19 +126,19 @@ The **Stripe - Products** provides valuable insights and statistics concerning e
 
 <img src={useBaseUrl('img/integrations/webhooks/Stripe-Products.png')} style={{border: '1px solid black'}} alt="Stripe Products"/>
 
-### Customers and Billing
+### Customers and billing
 
 The **Stripe - Customers and Billing** offers valuable insights and statistical data about customer and billing-related events including subscriptions and invoices.
 
 <img src={useBaseUrl('img/integrations/webhooks/Stripe-Customers_and_Billing.png')} style={{border: '1px solid black'}} alt="Stripe Customers_and_Billing"/>
 
-## Upgrade/Downgrade the Stripe app (Optional)
+## Upgrade/Downgrade the Stripe app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Stripe app (Optional)
+## Uninstalling the Stripe app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

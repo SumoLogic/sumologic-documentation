@@ -136,19 +136,19 @@ The **NeoLoad - Overview** dashboard offers a comprehensive view of your perform
 
 <img src={useBaseUrl('img/integrations/webhooks/neoload_overview.png')} style={{border: '1px solid black'}} alt="NeoLoad - Overview"/>
 
-### Test Run Details
+### Test run details
 
 The **Neoload - Test Run Details** dashboard offers a comprehensive overview of performance testing initiatives, providing insights through multiple panels. It allows tracking Test Frequency, categorizing tests by Workspace and Projects, and monitoring trends in Status, Project-wise test trends, Quality status trends, and Test Scenario trends. Additionally, it provides visibility into tests correlated with Execution Time and Max#VUs, enabling in-depth analysis of test performance and informed decision-making for optimizing the testing strategy.
 
 <img src={useBaseUrl('img/integrations/webhooks/neoload_testRunDetails.png')} style={{border: '1px solid black'}} alt="Neoload - Test Run Details"/>
 
-## Upgrade/Downgrade the NeoLoad app (Optional)
+## Upgrade/Downgrade the NeoLoad app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the NeoLoad app (Optional)
+## Uninstalling the NeoLoad app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

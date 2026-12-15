@@ -247,13 +247,13 @@ The **Memcached - Operations** Dashboard provides detailed analysis on connectio
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Memcached-OpenTelemetry/Memcached-Operations.png' alt="Memcached dashboards" />
 
-### Command Stats
+### Command stats
 
 The **Memcached - Command Stats** dashboard provides detailed insights into the number of commands being performed.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Memcached-OpenTelemetry/Memcached-Command-Stats.png' alt="Memcached dashboards" />
 
-### Cache Information
+### Cache information
 
 The **Memcached - Cache Information** dashboard provides insight into cache states, cache hit, and miss rate over time.
 

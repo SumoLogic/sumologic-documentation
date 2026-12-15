@@ -53,7 +53,7 @@ Jun 23 07:35:01 node03 memcached: \
 Configuring log and metric collection for the Memcached app includes the following tasks.
 
 
-### Configure Logs and Metrics Collection for Memcached
+### Configure logs and metrics collection for Memcached
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -80,7 +80,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Follow the steps listed below to collect Memcached metrics from a Kubernetes environment.
 
@@ -132,7 +132,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Memcached
 4. Sumo Logic Kubernetes collection will automatically start collecting metrics from the pods having the labels and annotations defined in the previous step.
 5. Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Memcached logs from a Kubernetes environment.
 
@@ -195,7 +195,7 @@ Telegraf runs on the same system as Memcached and uses the [Memcached input plug
 
 This section provides instructions for configuring logs and metrics collection for the Sumo Logic app for Memcached. Follow the below instructions to set up the logs and metrics collection:
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
@@ -241,7 +241,7 @@ This section provides instructions for configuring logs and metrics collection f
 At this point, Memcached metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for Memcached running on a non-Kubernetes environment for the Sumo Logic app for Memcached.
 
@@ -328,7 +328,7 @@ Additionally, if you're using Memcached in the Kubernetes environment, the follo
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing Memcached Dashboards
+## Viewing Memcached dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -346,13 +346,13 @@ The **Memcached - Operations** Dashboard provides detailed analysis on connectio
 
 <img src={useBaseUrl('img/integrations/databases/Memcached-Operations.png')} alt="Memcached dashboards" />
 
-### Command Stats
+### Command stats
 
 The **Memcached - Command Stats** dashboard provides detailed insights into the number of commands being performed.
 
 <img src={useBaseUrl('img/integrations/databases/Memcached-Command-Stats.png')} alt="Memcached dashboards" />
 
-### Cache Information
+### Cache information
 
 The **Memcached - Cache Information** dashboard provides insight into cache states, cache hit, and miss rate over time.
 

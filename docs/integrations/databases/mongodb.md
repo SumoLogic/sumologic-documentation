@@ -71,7 +71,7 @@ environment=* db_cluster=* db_system=mongodb  | json "log" as _rawlog nodrop
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for MongoDB.
 
-### Configure Collection for MongoDB
+### Configure collection for MongoDB
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -96,7 +96,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect MongoDB metrics from a Kubernetes environment.
 
@@ -150,7 +150,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB a
 4. Sumo Logic Kubernetes collection will automatically start collecting metrics from the pods having the labels and annotations defined in the previous step.
 5. Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect MongoDB logs from a Kubernetes environment.
 
@@ -210,7 +210,7 @@ In non-Kubernetes environments, we use the Telegraf operator for MongoDB metric 
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for MongoDB.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make note of the **HTTP Source URL**.
@@ -262,7 +262,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB a
 At this point, MongoDB metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for MongoDB running on a non-Kubernetes environment for the Sumo Logic app for MongoDB. By default, MongoDB logs are stored in a log file. MongoDB also supports forwarding logs via Syslog.
 
@@ -381,7 +381,7 @@ Additionally, if you're using MongoDB in the Kubernetes environment, the followi
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing MongoDB Dashboards
+## Viewing MongoDB dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -408,7 +408,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Resource.png')} alt="MongoDB dashboards" />
 
-### Errors and Warnings
+### Errors and warnings
 
 The **MongoDB - Errors and Warnings** dashboard shows errors and warnings by the MongoDB component.
 
@@ -417,7 +417,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Errors-and-Warnings.png')} alt="MongoDB dashboards" />
 
-### Logins and Connections
+### Logins and connections
 
 The **MongoDB - Logins and Connections** dashboard shows geo location of client connection requests, failed connection logins by geo location, and count of failed login attempts.
 
@@ -427,7 +427,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Logins-and-Connections.png')} alt="MongoDB dashboards" />
 
-### Query Logs
+### Query logs
 
 
 The **MongoDB - Query Logs** dashboard shows read and write query trends.
@@ -439,7 +439,7 @@ ing or adjusting indexes to improve query performance.
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Queries.png')} alt="MongoDB dashboards" />
 
-### Replication Logs
+### Replication logs
 
 The **MongoDB - Replication Logs** dashboard shows replica deletes/updates/inserts trend and replica state.
 

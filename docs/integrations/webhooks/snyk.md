@@ -304,7 +304,7 @@ Follow the below steps for setting up the webhook integration between Snyk and S
 1. Configure the HTTP Logs and Metrics source, refer to [Configure an HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source). For example, set the **Source Category** to `webhook/snyk` for the Snyk webhook.
 1. Once configured, save the endpoint URL for future reference.
 
-### Step 2: Register the Webhook with Snyk
+### Step 2: Register the webhook with Snyk
 
 1. [Create the Snyk Webhook](https://docs.snyk.io/snyk-api/using-specific-snyk-apis/webhooks-apis/guides-to-webhooks/how-to-use-snyk-webhooks-to-connect-snyk-to-slack-with-aws-lambda/set-up-the-snyk-webhook) using the [Create a webhook API](https://docs.snyk.io/snyk-api/reference/webhooks-v1#org-orgid-webhooks). The API requires that you provide the Snyk Organization ID, the Snyk authentication token, the public URL for your Lambda function, and the value of your Lambda secret environment variable.
     - **SNYK-ORG-ID**. The Snyk organization ID is required to list projects. Ensure that the `API_KEY` has access to this organization.
@@ -359,13 +359,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Snyk - Malicious Package Detected` | This alert is triggered when when a malicious package is detected in the records. | Critical | Count > 0 |
 | `Snyk - High Priority Vulnerability Detected` | This alert is triggered when one or more high-priority vulnerabilities are detected, indicating significant security risks that require immediate attention. | Critical | Count > 0 |
 
-## Upgrading/Downgrading the Snyk app (Optional)
+## Upgrading/Downgrading the Snyk app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Snyk app (Optional)
+## Uninstalling the Snyk app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

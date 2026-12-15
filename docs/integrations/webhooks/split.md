@@ -153,19 +153,19 @@ The **Split - Overview** dashboard offers transparency into actions performed by
 
 <img src={useBaseUrl('img/integrations/webhooks/Split-Overview.png')} style={{border: '1px solid black'}} alt="Split Overview"/>
 
-### Users and Groups
+### Users and groups
 
 The **Split - Users and Groups** dashboard offers concise statistical summaries pertaining to Split users and groups, including administrative actions taken concerning them.
 
 <img src={useBaseUrl('img/integrations/webhooks/Split-Users_and_Groups.png')} style={{border: '1px solid black'}} alt="Split Users_and_Groups"/>
 
-## Upgrade/Downgrade the Split app (Optional)
+## Upgrade/Downgrade the Split app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Split app (Optional)
+## Uninstalling the Split app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

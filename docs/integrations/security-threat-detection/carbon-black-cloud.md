@@ -23,7 +23,7 @@ For sample log messages, see [Data Samples](https://developer.carbonblack.com/re
 
 ### Sample queries  
 
-#### Endpoint Standard
+#### Endpoint standard
 
 ```sumo title="Alerts"
 _sourceCategory=CBCloud
@@ -209,13 +209,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Enterprise-EDR-IOCs.png')} alt="Carbon_Black_Cloud dashboards" />
 
-## Upgrade/Downgrade the Carbon Black Cloud app (Optional)
+## Upgrade/Downgrade the Carbon Black Cloud app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Carbon Black Cloud app (Optional)
+## Uninstalling the Carbon Black Cloud app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

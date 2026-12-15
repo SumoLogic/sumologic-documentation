@@ -52,7 +52,7 @@ _sourceCategory=/PostgreSQL/*  db_system=postgresql db_cluster={{db_cluster}}
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for PostgreSQL. This app works for PostgreSQL database clusters running on PostgreSQL versions 11.x or 12.x.
 
-### Step 1: Configure Access
+### Step 1: Configure access
 
 On your PostgreSQL database cluster, create a user that has access to following tables:
 
@@ -68,7 +68,7 @@ On your PostgreSQL database cluster, create a user that has access to following 
 * `pg_class`
 
 
-### Step 2: Configure PostgreSQL Logs and Metrics Collection
+### Step 2: Configure PostgreSQL logs and metrics collection
 
 Sumo Logic supports collection of logs and metrics data from PostgreSQL in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your PostgreSQL clusters are hosted.
 
@@ -95,7 +95,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator -  If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to do so.
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Follow the steps below to collect metrics from a Kubernetes environment:
 1. On your PostgreSQL Pods, add the following annotations mentioned in [this file](https://sumologic-app-data.s3.amazonaws.com/dashboards/PostgreSQL/postgresql_annotations_kubernetes.txt).
@@ -131,12 +131,12 @@ Pivoting to Tracing data from Entity Inspector is possible only for “PostgreSQ
   component="database" and db_system="postgresql"
   ```
 
-#### Collecting Metrics from Multiple Databases (Optional)
+#### Collecting metrics from multiple databases (optional)
 
 If you want to monitor multiple databases, copy and paste the text from [this file](https://sumologic-app-data.s3.amazonaws.com/dashboards/PostgreSQL/postgresql_annotations_kubernetes_multiple_db.txt), create another `[[inputs.postgresql_extensible]]` section, and add it in your annotations. This section contains only those queries which are meant to be run for each database. [Click here for an example](https://sumologic-app-data.s3.amazonaws.com/dashboards/PostgreSQL/sample_postgresql_annotations_kubernetes_multiple_db.txt).
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect PostgreSQL logs from a Kubernetes environment.
 
@@ -235,7 +235,7 @@ We use the Telegraf Operator for PostgreSQL metric collection and the Sumo Logic
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for PostgreSQL. Follow the below instructions to set up the metric collection for a given node in a PostgreSQL cluster.
 
-#### Configure Metrics Collection  
+#### Configure metrics collection  
 
 1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure a HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the HTTP Source URL.
@@ -269,11 +269,11 @@ Pivoting to Tracing data from Entity Inspector is possible only for “PostgreSQ
      * See [this doc](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md#agent) for more parameters that can be configured in the Telegraf agent globally.
    3. Once you have finalized your telegraf.conf file, you can start or reload the telegraf service using instructions from the [doc](https://docs.influxdata.com/telegraf/v1.17/introduction/getting-started/#start-telegraf-service). At this point, PostgreSQL metrics should start flowing into Sumo Logic.
 
-#### Collecting Metrics from Multiple databases (optional)
+#### Collecting metrics from multiple databases (optional)
 
 If you want to monitor multiple databases, copy and paste the text from this [file](https://sumologic-app-data.s3.amazonaws.com/dashboards/PostgreSQL/postgresql_input_output_plugin_onprem_multiple_db.txt) and create another `[[inputs.postgresql_extensible]]` section. This section contains only those queries which are meant to be run for each database. [Click here to see an example](https://sumologic-app-data.s3.amazonaws.com/dashboards/PostgreSQL/sample_postgresql_onprem_telegraf_multiple_db.conf).
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 Perform the steps outlined below for each PostgreSQL database server.
 
@@ -412,7 +412,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-Overview.png')} alt="PostgreSQL dashboards" />
 
-### Query Execution
+### Query execution
 
 The **PostgreSQL Query Execution** dashboard gives you insights into the number and time taken to execute queries:
 
@@ -422,7 +422,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-Query-Execution.png')} alt="PostgreSQL dashboards" />
 
-### Database Metrics
+### Database metrics
 
 The **PostgreSQL - Database Metrics** dashboard allows you to monitor the database performance, which includes disk usage, deadlocks, buffer hits, server processes, commits, rollbacks, and scans.
 
@@ -433,7 +433,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-DatabaseMetrics.png')} alt="PostgreSQL dashboards" />
 
-### Relation and Schema Metrics
+### Relation and schema metrics
 
 The **PostgreSQL - Relation and Schema Metrics** dashboard allows you to view and analyze the metrics for monitoring the relations and schema in a cluster.
 
@@ -459,7 +459,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-Security.png')} alt="PostgreSQL dashboards" />
 
-### Error Logs
+### Error logs
 
 The **PostgreSQL - Error Logs** dashboard provides insight into database error  logs by specifically monitoring errors, user activity, database activity and database shutdown/start events.
 
@@ -470,7 +470,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-Error-Logs.png')} alt="PostgreSQL dashboards" />
 
-### Slow Queries
+### Slow queries
 
 The **PostgreSQL - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 
@@ -482,7 +482,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/PostgreSQL-Slow-Queries.png')} alt="PostgreSQL dashboards" />
 
-### Relation Metrics
+### Relation metrics
 
 The **PostgreSQL - Relation Metrics** dashboard allows you to view and analyze the metrics for monitoring the relations in a schema.
 
@@ -499,7 +499,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### PostgreSQL Alerts
+### PostgreSQL alerts
 
 | Alert Name                                        | Alert Description and conditions                                                                                                                                                                                                | Alert Condition                                                                                            | Recover Condition                 |
 |:---------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------|:-----------------------------------|
@@ -515,7 +515,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | PostgreSQL - Access from Highly Malicious Sources | This alert will fire when a Postgres instance is accessed from known malicious IP addresses.                                                                                                                                    | > 0                                                                                                        | \<= 0                              |
 
 
-## PostgreSQL Metrics
+## PostgreSQL metrics
 
 <details>
 <summary>Here are the metrics available for PostgreSQL (click to expand).</summary>

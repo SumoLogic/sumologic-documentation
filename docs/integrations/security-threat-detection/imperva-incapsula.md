@@ -129,7 +129,7 @@ See the overview of your WAF service including the source IP address, client app
 
 **Top Applied ADR Rules**. See the top 10 applied ADR rules by count in the last 14 days displayed in a table.
 
-### Blocked Countries
+### Blocked countries
 
 See the details of blocked countries in your WAF service including the source IP address, browser type, top countries, and user agent.
 
@@ -163,13 +163,13 @@ See the details of BOT access control in your WAF service including the city, co
 
 **Source IP Top Values**. See the top 10 source IP addresses by count in the last 14 days on a bar chart.
 
-## Upgrade/Downgrade the Imperva-Incapsula WAF app (Optional)
+## Upgrade/Downgrade the Imperva-Incapsula WAF app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Imperva-Incapsula WAF app (Optional)
+## Uninstalling the Imperva-Incapsula WAF app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

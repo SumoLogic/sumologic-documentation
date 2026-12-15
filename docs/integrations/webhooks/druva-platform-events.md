@@ -128,49 +128,49 @@ The **Druva - Platform Events - Overview** dashboard provides a high-level summa
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Overview.png' style={{border: '1px solid black'}} alt="Druva Overview"/>
 
-### Platform Access
+### Platform access
 
 The **Druva - Platform Events - Platform Access** dashboard tracks admin login activities, authentication methods, SSO providers, geo-locations, login from different locations, failed login detection, admin lifecycle events, and security configuration changes.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Platform-Access.png' style={{border: '1px solid black'}} alt="Druva Platform Access"/>
 
-### API Credentials and Access
+### API credentials and access
 
 The **Druva - Platform Events - API Credentials & Access** dashboard monitors API credential lifecycle (create, update, delete, key regeneration), API login success and failures, top source IPs, and credential change outlier detection.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-API-Credentials-%26-Access.png' style={{border: '1px solid black'}} alt="Druva API Credentials and Access"/>
 
-### Data Protection
+### Data protection
 
 The **Druva - Platform Events - Data Protection** dashboard monitors backup and system events, backup success rate, failure trends, top failed backup sources, restore success rate, and recovery events by type.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Data-Protection.png' style={{border: '1px solid black'}} alt="Druva Data Protection"/>
 
-### Enterprise Workloads
+### Enterprise workloads
 
 The **Druva - Platform Events - Enterprise Workloads** dashboard provides visibility into VM backup jobs (triggered and ended), job status distribution, failures by VM, and workload alerts.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Enterprise-Workloads.png' style={{border: '1px solid black'}} alt="Druva Enterprise Workloads"/>
 
-### Ransomware Recovery
+### Ransomware recovery
 
 The **Druva - Platform Events - Ransomware Recovery** dashboard provides insights into quarantine bay actions (add and remove), success vs failure rates, activity by platform and mode, top quarantined resources, and initiators.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Ransomware-Recovery.png' style={{border: '1px solid black'}} alt="Druva Ransomware Recovery"/>
 
-### Sensitive Data and Compliance
+### Sensitive data and compliance
 
 The **Druva - Platform Events - Sensitive Data & Compliance** dashboard monitors data access events, data volume tracking, geo-locations of access, high-risk country access, and large access events.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Sensitive-Data-%26-Compliance.png' style={{border: '1px solid black'}} alt="Druva Sensitive Data and Compliance"/>
 
-### Cyber Security
+### Cyber security
 
 The **Druva - Platform Events - Cyber Security** dashboard covers unusual data activities, malicious file scans, threat hunt (curated snapshots), safe mode and emergency response, and cyber recovery events over time.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/DruvaWebhook/Druva-Cyber-Security.png' style={{border: '1px solid black'}} alt="Druva Cyber Security"/>
 
-### Alerts and Notifications
+### Alerts and notifications
 
 The **Druva - Platform Events - Alerts & Notifications** dashboard provides an overview of alert events, including alert severity distribution, trends over time, UDA alerts, login from new location alerts, and recent event details.
 
@@ -192,13 +192,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Druva - Platform Events - Mass Delete Detected (Unusual Data Activity)` | This alert is triggered when an unusual data activity event is detected with more than 100 files deleted. Mass file deletion is a strong indicator of ransomware activity, insider threats, or compromised accounts attempting to destroy data. | Count > 0 | Count < = 0 |
 | `Druva - Platform Events - Multiple Failed Admin Logins` | This alert is triggered when more than 3 failed admin login attempts are detected within 15 minutes. This may indicate brute-force activity, credential stuffing, or unauthorized access attempts against administrative accounts. | Count > 3 | Count < = 3 |
 
-## Upgrade/Downgrade the Druva - Platform Events app (Optional)
+## Upgrade/Downgrade the Druva - Platform Events app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Druva - Platform Events app (Optional)
+## Uninstalling the Druva - Platform Events app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

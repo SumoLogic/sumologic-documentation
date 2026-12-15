@@ -26,7 +26,7 @@ To collect CloudPassage Halo logs for Sumo Logic you need to configure:
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage2.png')} alt="cloudpassage" />
 
 
-### Sumo Logic Collector Configuration
+### Sumo Logic collector configuration
 
 If this is the first time you are creating an HTTPS collector, review how to create an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Then, follow the instructions on how to [create a collector](#create-the-collector).
 
@@ -69,7 +69,7 @@ To set up CloudPassage Halo, do the following:
 2. Follow the instructions on how to create a [read-only API key](https://library.cloudpassage.com/help/working-with-groups#api-keys) for the app.
 
 
-### AWS Configuration
+### AWS configuration
 
 If this is the first time you are using the SQS, it is strongly recommended to go through [Quick start with SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html) first.
 
@@ -177,7 +177,7 @@ View counts of key information for you system as well as top and bottom 10 proce
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage_overview_dashboard.png')} alt="cloudpassage dashboards" />
 
-### Critical Events
+### Critical events
 
 View critical issues for the last 24 hours, outliers for the critical issues threshold during that time, and compare today's critical issues and outliers with the previous day.
 
@@ -187,13 +187,13 @@ View critical issues for the last 24 hours, outliers for the critical issues thr
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage_CriticalEvents_Dashboard.png')} alt="cloudpassage dashboards" />
 
-## Upgrade/Downgrade the CloudPassage Halo app (Optional)
+## Upgrade/Downgrade the CloudPassage Halo app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CloudPassage Halo app (Optional)
+## Uninstalling the CloudPassage Halo app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -18,10 +18,10 @@ The MySQL app supports following versions:
 * Percona MySQL 5.6.17 and later
 * MySQL 8.0.x
 
-## MySQL app Searches
+## MySQL app searches
 The predefined searches in the MySQL app are based on the following log types.
 
-### Searches based on Error logs
+### Searches based on error logs
 * MySQL - Crash Recovery Attempts by Host
 * MySQL - Number of Replication Completion Events by Host
 * MySQL - Replication Failures by Host
@@ -29,10 +29,10 @@ The predefined searches in the MySQL app are based on the following log types.
 * MySQL - Server Latest Running State
 * MySQL - Server Up-Down Events by Host
 
-### Searches based on Slow Query logs
+### Searches based on slow query logs
 * Slow Query Server Location. If your servers are not using private IP addresses, you can use the Slow Query Server Location search to visualize their locations on a map of the world.
 
-## Log and Metrics Types
+## Log and metrics types
 The Sumo Logic app for MySQL assumes the default MySQL Error log file format for error logs, and the MySQL Slow Query file format for slow query logs. For a list of metrics that are collected and used by the app, see [MySQL Metrics](#mysql-metrics).
 * The **MySQL - Overview** dashboard is based on logs from both the Error and Slow Query log formats, so as to correlate information between the two.
 * Dashboards in the Metrics folder are based on MySQL metrics.
@@ -167,7 +167,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator. If you're not, see [Install Telegraf](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md).  
 :::
 
-#### Step 1: Configure Metrics collection
+#### Step 1: Configure metrics collection
 
 This configures metrics collection from Kubernetes.
 
@@ -243,7 +243,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MySQL add
   db_cluster=<your_mysql_cluster_name> component="database" and db_system="mysql"
   ```
 
-#### Configure Logs collection
+#### Configure logs collection
 
 This section explains the steps to collect MySQL logs from a Kubernetes environment.
 
@@ -319,7 +319,7 @@ The diagram below illustrates the components of the MySQL collection in a non-Ku
 
 <img src={useBaseUrl('img/integrations/databases/non-k8s.png')} alt="non-K8s flow" />
 
-#### Configure Metrics collection
+#### Configure metrics collection
 
 1. **Configure a Hosted Collector**. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. **Configure an HTTP Logs and Metrics Source.** For instructions, see [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the HTTP Source URL.
@@ -396,7 +396,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MySQL add
 For information about properties that can be configured globally in the Telegraf agent, see the [Configuration](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md) documentation for Telegraf.
 
 
-#### Configure Log Collection
+#### Configure log collection
 
 This section provides instructions for configuring collection of logs for MySQL running on a non-Kubernetes environment. MySQL logs are stored in log files. Slow query logs need to be explicitly enabled to be able to be written to a log file.
 
@@ -539,7 +539,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MySQL-Overview.png')} alt="MySQL dashboard" />
 
-### Error Logs  
+### Error logs  
 
 The **MySQL - Error Logs** dashboard provides insight into database error logs by specifically monitoring database shutdown/start events, errors over time, errors, warnings, and crash recovery attempts.
 
@@ -552,7 +552,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/databases/MySQL-Error-Logs.png')} alt="MySQL dashboard" />
 
 
-### Failed Logins  
+### Failed logins  
 
 The **MySQL - Failed Logins** dashboard provides insights into all failed login attempts by location, users, and hosts.
 
@@ -571,7 +571,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MySQL-Replication.png')} alt="MySQL dashboard" />
 
-### Slow Queries
+### Slow queries
 
 The **MySQL - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 
@@ -586,7 +586,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MySQL-Slow-Queries.png')} alt="MySQL dashboard" />
 
-### Performance and Resource Metrics
+### Performance and resource metrics
 
 The **MySQL - Performance and Resource Metrics** dashboard allows you to monitor the performance and resource usage of your database clusters.
 
@@ -598,7 +598,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MySQL-Performance-and-Resource-Metrics.png')} alt="MySQL dashboard" />
 
-### Performance Schema Metrics
+### Performance schema metrics
 
 The **MySQL - Performance Schema Metrics** dashboard provides insights into the metrics provided by the MySQL Performance Schema, which is a feature for monitoring MySQL Server execution at a low level.
 
@@ -634,7 +634,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | MySQL - Instance down                 | This alert fires when we detect that a MySQL instance is down within the last 5-minute interval.                            | >= 1           | < 1                |
 
 
-## MySQL Metrics
+## MySQL metrics
 
 <details>
 <summary>Here are the Telegraf metrics for MySQL collected by the MySQL app (click to expand).</summary>

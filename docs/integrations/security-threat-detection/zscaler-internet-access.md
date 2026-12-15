@@ -86,7 +86,7 @@ Zscaler uses Cloud Nanolog Streaming Service (NSS), which allows direct cloud-to
 
 To collect logs for Zscaler, perform these steps, detailed in the following sections.
 
-### Step 1: Configure Sumo Logic Hosted Collector and an HTTP Source
+### Step 1: Configure Sumo Logic hosted collector and an HTTP source
 
 To collect logs for Zscaler, do the following in Sumo Logic:
 
@@ -204,13 +204,13 @@ The **Zscaler - Behavior** dashboard focuses on allowed traffic behaviors, showi
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/ZIA-Behavior.png')} alt="zscaler internet access Dashboard" />
 
-### Blocked Traffic  
+### Blocked traffic  
 
 The **Zscaler - Blocked Traffic** dashboard illustrates outliers in both blocked traffic peaks and multi-dimensional outliers for blocked activity specific to user.
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/ZIA-Blocked-Traffic.png')} alt="zscaler internet access Dashboard" />
 
-### File Classification Activity
+### File classification activity
 
 The **Zscaler - File Classification Activity** dashboard focuses on file-based threats by users, threat name, file types, and subtypes for a overarching view of blocked files across the Zscaler environment.
 
@@ -266,13 +266,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `ZIA - Blocked URL Category Policy Violations` | This alert is triggered when there is a spike in URL category policy violations, indicating users repeatedly attempting to access restricted content categories. | Count > 10 | Count < = 10 |
 | `ZIA - High Bandwidth Usage` | This alert is triggered when a user exceeds 500 MB of downloaded data within 15 minutes, which may indicate data exfiltration or unauthorized large file transfers. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Zscaler Internet Access app (Optional)
+## Upgrade/Downgrade the Zscaler Internet Access app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Zscaler Internet Access app (Optional)
+## Uninstalling the Zscaler Internet Access app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

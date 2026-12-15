@@ -203,7 +203,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MariaDB-OpenTelemetry/MariaDB-Overview.png' alt="Overview" />
 
-### Error Logs
+### Error logs
 
 The **MariaDB - Error Logs** dashboard provides insight into database error logs by specifically monitoring database shutdown/start events, errors over time, errors, warnings, and crash recovery attempts.
 
@@ -216,7 +216,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MariaDB-OpenTelemetry/MariaDB-Error-Logs.png' alt="Error Logs" />
 
-### Failed Logins
+### Failed logins
 
 The **MariaDB - Failed Logins** dashboard provides insights into all failed login attempts by location, users and hosts.
 
@@ -237,7 +237,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MariaDB-OpenTelemetry/MariaDB-Replication.png' alt="Replication" />
 
-### Slow Queries
+### Slow queries
 
 The **MariaDB - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 

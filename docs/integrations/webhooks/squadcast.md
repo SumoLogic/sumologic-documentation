@@ -224,13 +224,13 @@ The **Squadcast - Incidents** offers valuable statistics and insights regarding 
 
 <img src={useBaseUrl('img/integrations/webhooks/Squadcast-Incidents.png')} style={{border: '1px solid black'}} alt="Squadcast Incidents"/>
 
-## Upgrade/Downgrade the Squadcast app (Optional)
+## Upgrade/Downgrade the Squadcast app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Squadcast app (Optional)
+## Uninstalling the Squadcast app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -169,7 +169,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Overview.png' alt="Overview" />
 
-### Query Execution
+### Query execution
 
 The **PostgreSQL - Query Execution** dashboard gives you insights into the number and time taken to execute queries:
 
@@ -180,7 +180,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Query-Execution.png' alt="Query Execution" />
 
-### Database Metrics
+### Database metrics
 
 The **PostgreSQL - Database Metrics** dashboard allows you to monitor the database performance, which includes disk usage, commits, rollbacks, and scans.
 
@@ -195,7 +195,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Database-Metrics.png' alt="Database Metrics" />
 
-### Schema Metrics
+### Schema metrics
 
 The **PostgreSQL - Schema Metrics** dashboard allows you to view and analyze the metrics for monitoring the schema in a cluster.
 
@@ -223,7 +223,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Security.png' alt="Security" />
 
-### Error Logs
+### Error logs
 
 The **PostgreSQL - Error Logs** dashboard provides insight into database error logs by specifically monitoring errors, user activity, database activity, and database shutdown/start events.
 
@@ -235,7 +235,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Error-Logs.png' alt="Error Logs" />
 
-### Slow Queries
+### Slow queries
 
 The **PostgreSQL - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 
@@ -248,7 +248,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Postgresql-OpenTelemetry/PostgreSQL-Slow-Queries.png' alt="Slow Queries" />
 
-### Relation Metrics
+### Relation metrics
 
 The **PostgreSQL - Relation Metrics** dashboard allows you to view and analyze the metrics for monitoring the relations in a schema.
 

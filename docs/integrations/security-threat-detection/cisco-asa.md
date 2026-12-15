@@ -27,7 +27,7 @@ The Cisco ASA App assumes logs from the Cisco Adaptive Security Appliance (ASA) 
 Tue Aug 15 23:30:09 %ASA-6-302016: Teardown UDP connection 40 for outside:44.44.4.4/500 to inside:44.44.2.2/500 duration 0:02:02 bytes 1416
 ```
 
-## Configuring Log Collection for the Cisco ASA App
+## Configuring log collection for the Cisco ASA App
 
 This section provides instructions for configuring log collection for the Cisco ASA App, as well as a sample log and field extraction rule.
 
@@ -36,7 +36,7 @@ To configure log collection, do the following:
 2. Configure an [Installed Collector](/docs/send-data/installed-collectors) appropriate for right for your host environment.
 3. Configure a [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) to the same port and protocol used by your ASA.
 
-### Field Extraction Rule
+### Field extraction rule
 
 This Field Extraction Rule (FER) is provided as an example to help you reduce your overall parsing time. Note that not all parse operators are supported in FERs. For more information, see [Creating a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -121,7 +121,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-ASA-Overview.png')} alt="Cisco_ASA dashboards" />
 
-### Firewall Detail
+### Firewall detail
 
 **Connections Over Time.** Provides information on inbound, outbound, and denied connections over the past hour in increments of five minutes in a stacked area chart.
 
@@ -145,7 +145,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-ASA-Firewall-Detail.png')} alt="Cisco_ASA dashboards" />
 
-### Logs Analytics
+### Logs analytics
 
 **Count of ASA Logs by LogLevel.** Displays the logs by LogLevel and Severity.
 
@@ -155,13 +155,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-ASA-Logs-Analytics.png')} alt="Cisco_ASA dashboards" />
 
-## Upgrade/Downgrade the Cisco ASA app (Optional)
+## Upgrade/Downgrade the Cisco ASA app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cisco ASA app (Optional)
+## Uninstalling the Cisco ASA app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

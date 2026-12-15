@@ -23,7 +23,7 @@ This app is tested with the following MariaDB versions:
 Configuring log and metric collection for the MariaDB app includes the following tasks.
 
 
-### Configure Collection
+### Configure collection
 
 Sumo Logic supports the collection of logs and metrics data from MariaDB in both Kubernetes and non-Kubernetes environments. Click the appropriate links below based on the environment where your MariaDB clusters are hosted.
 
@@ -52,7 +52,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 These instructions assume that you are using the latest Helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect MariaDB metrics from a Kubernetes environment.
 
@@ -121,7 +121,7 @@ annotations:
 
 <br/>
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect MariaDB logs from a Kubernetes environment.
 
@@ -177,7 +177,7 @@ Telegraf uses the [MySQL Input Plugin](https://github.com/influxdata/telegraf/tr
 
 The process to set up collection for MariaDB data is done through the following steps.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for MariaDB running on a non-Kubernetes environment for the Sumo Logic app for MariaDB. By default, MariaDB logs are stored in a log file. MariaDB also supports forwarding logs via Syslog Audit Logs.
 
@@ -224,7 +224,7 @@ To collect logs directly from the MariaDB machine, configure an [Installed Colle
 
 This section demonstrates how to configure sources for Error Logs and Slow Query Logs.
 
-#### Configure Source for MariaDB Error Logs
+#### Configure source for MariaDB error logs
 
 This section demonstrates how to configure a Local File Source for MariaDB Error Logs, for use with an [Installed Collector](/docs/send-data/installed-collectors). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible.
 1. On the Collection Management screen, click **Add**, next to the collector, then select **Add Source**.
@@ -266,7 +266,7 @@ This section demonstrates how to configure a Local File Source for MariaDB Error
 
 After a few minutes, your new Source should be propagated down to the Collector and will begin submitting your MariaDB log files to the Sumo Logic service.
 
-#### Configure Source for MariaDB Slow Query Logs
+#### Configure source for MariaDB slow query logs
 
 This section demonstrates how to configure a Local File Source for MariaDB Slow Query Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10).
 
@@ -300,7 +300,7 @@ After a few minutes, your new Source should be propagated down to the Collector 
 
 </details>
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Set up a Sumo Logic HTTP Source**.
    1. Configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
@@ -401,7 +401,7 @@ Additionally, if you are using MariaDB in the Kubernetes environment, the follow
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing MariaDB Dashboards
+## Viewing MariaDB dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -416,7 +416,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Overview.png')} alt="mariadb dashboards" />
 
-### Error Logs
+### Error logs
 
 The **MariaDB - Error Logs** dashboard provides insight into database error logs by specifically monitoring database shutdown/start events, errors over time, errors, warnings, and crash recovery attempts.
 
@@ -428,7 +428,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Error-Logs.png')} alt="mariadb dashboards" />
 
-### Failed Logins
+### Failed logins
 
 The **MariaDB - Failed Logins** dashboard provides insights into all failed login attempts by location, users and hosts.
 
@@ -447,7 +447,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Replication.png')} alt="mariadb dashboards" />
 
-### Slow Queries
+### Slow queries
 
 The **MariaDB - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 
@@ -462,7 +462,7 @@ Use this dashboard to:
 * Determine which SQL commands are slower than others.
 * Examine slow query trends to determine if there are periodic performance bottlenecks in your database clusters.
 
-### Performance and Resource Metrics
+### Performance and resource metrics
 
 The **MariaDB - Performance and Resource Metrics** dashboard allows you to monitor the performance and resource usage of your database clusters.
 
@@ -474,7 +474,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Performance-and-Resource-Metrics.png')} alt="mariadb dashboards" />
 
-### Performance Schema Metrics
+### Performance schema metrics
 
 The **MariaDB - Performance Schema Metrics** Dashboard provides insights into the metrics provided by the MariaDB Performance Schema, which is a feature for monitoring MariaDB Server execution at a low level.
 
@@ -486,19 +486,19 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Performance-Schema-Metrics.png')} alt="mariadb dashboards" />
 
 
-### Replication Metrics
+### Replication metrics
 
 The **MariaDB - Replication Metrics** dashboard shows replication events, errors, warnings, and nodes.
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-Replication-Metrics.png')} alt="mariadb dashboards" />
 
-### InnoDB Metrics
+### InnoDB metrics
 
 The **MariaDB - InnoDB** Metrics dashboard shows replication events, errors, warnings, and nodes.
 
 <img src={useBaseUrl('img/integrations/databases/MariaDB-InnoDB-Metrics.png')} alt="mariadb dashboards" />
 
-### Table Performance Metrics
+### Table performance metrics
 
 The **MariaDB - Table Performance dashboard** provides insights into performance like table i/o wait and table lock waits.
 

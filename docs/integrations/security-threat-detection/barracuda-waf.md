@@ -59,12 +59,12 @@ This section shows you how to configure collection for the Barracuda WAF App to 
 
 The Barracuda WAF App provides detailed analytics on system, firewall, and network security so you can protect your environment from malicious attacks. Security Analysis dashboards provide insights into the types of attacks, severity, malicious IPs, blocked and allowed content, and attacks by services. Traffic Analysis dashboards provide detailed information on client, server, and service traffic, as well as errors, bandwidth trends, and service performance.
 
-### Step 1: Configure a Collector
+### Step 1: Configure a collector
 
 To create a new Sumo Logic Hosted Collector, perform the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
-### Step 2: Configure a Source
+### Step 2: Configure a source
 
 Cloud syslog collection supports Barracuda Firmware version 9.2.1 or later. You need to be running Barracuda Firmware version 9.2.1 or greater to use cloud syslog as an export server.
 
@@ -82,7 +82,7 @@ To configure a source, do the following:
 4. Copy and paste the **token** in a secure location. You will need this when you configure Barracuda Cloud Syslog Settings.
 
 
-### Step 3: Configure Logging in Barracuda WAF
+### Step 3: Configure logging in Barracuda WAF
 
 This section shows you how to configure logging in Barracuda WAF for use with the preconfigured searches and dashboards of the Sumo Logic App for Barracuda WAF.
 
@@ -117,7 +117,7 @@ To configure logging in Barracuda WAF, do the following:
 1. In the **Logs Format** tab, make sure every Log format is set to **default** as the app support Default log formats.
 
 
-### Field Extraction Rules
+### Field extraction rules
 
 The following shows field extraction rules for different log formats.
 
@@ -162,7 +162,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Admin Activities
+### Admin activities
 
 The **Barracuda WAF - Admin Activities** dashboard provides insights into all administrative activities performed on the WAF.
 
@@ -174,7 +174,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Admin_Activities.png')} alt="Barracuda WAF dashboards" />
 
-### System Activities
+### System activities
 
 The **Barracuda WAF - System Activities** dashboard provides insights into the performance of WAF units, cluster activities and recent alerts.
 
@@ -186,7 +186,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_System_Activities.png')} alt="Barracuda WAF dashboards" />
 
 
-### Network Activities
+### Network activities
 
 The **Barracuda WAF - Network Activities** dashboard provides insights into blocked/allowed network traffic, source and destination locations, network log level severity and ACL rules.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Network_Activities.png')} alt="Barracuda WAF dashboards" />
 
-### Security Overview
+### Security overview
 
 The **Barracuda WAF - Security Overview** dashboard provides an at-a-glance view of alerts, WAF rules triggered and attacks detected by both Sumo Logic Threat Intel and Barracuda WAF.
 
@@ -207,7 +207,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Security_Overview.png')} alt="Barracuda WAF dashboards" />
 
-### Threat Analysis
+### Threat analysis
 
 The **Barracuda WAF - Threat Analysis** dashboard provides detailed insights into attacks and rules triggered on the Barracuda WAF.
 
@@ -218,7 +218,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Threat_Analysis.png')} alt="Barracuda WAF dashboards" />
 
-### Traffic Overview
+### Traffic overview
 
 The **Barracuda WAF - Traffic Overview** dashboard provides an at-a-glance view of client geographic locations, performance, cache hit percentage, and unusual behaviors across the number of incoming requests and performance.
 
@@ -231,7 +231,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Traffic_Overview.png')} alt="Barracuda WAF dashboards" />
 
-### Service Traffic
+### Service traffic
 
 The **Barracuda WAF - Service Traffic** dashboard provides provides detailed insight into cache hit performance, request traffic and bandwidth.
 
@@ -243,7 +243,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Service_Traffic.png')} alt="Barracuda WAF dashboards" />
 
-### Server Traffic
+### Server traffic
 
 The **Barracuda WAF - Server Traffic** dashboard provides a detailed information on server traffic, such as client and server errors, and HTTP request and response information. The dashboard is divided into three parts so you can compare client errors, server errors, and HTTP protocol information.
 
@@ -254,7 +254,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Server_Traffic.png')} alt="Barracuda WAF dashboards" />
 
-### Client Traffic
+### Client traffic
 
 The **Barracuda WAF - Client Traffic** dashboard provides detailed information on clients, such as visits by country, user agent, platform, operating system (OS), devices, and top referrers.
 
@@ -265,13 +265,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/BarracudaWAF_Client_Traffic.png')} alt="Barracuda WAF dashboards" />
 
-## Upgrade/Downgrade the Barracuda WAF app (Optional)
+## Upgrade/Downgrade the Barracuda WAF app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Barracuda WAF app (Optional)
+## Uninstalling the Barracuda WAF app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

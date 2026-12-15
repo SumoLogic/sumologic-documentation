@@ -184,7 +184,7 @@ Following query is from **Average Latency of All HTTP Requests** panel from Couc
 | avg(latency)
 ```
 
-## Viewing Couchbase Dashboards
+## Viewing Couchbase dashboards
 
 ### Overview
 
@@ -221,7 +221,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Couchbase-OpenTelemetry/Couchbase-Events.png' alt="Events" />
 
 
-### HTTP Access
+### HTTP access
 
 The **Couchbase - HTTP Access** dashboard provides insights into HTTP Rest API requests from clients to couchbase servers and couchbase clusters: the latency, HTTP codes, client agents, IP clients, errors with 4XX 5XX response code.
 

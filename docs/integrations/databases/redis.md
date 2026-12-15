@@ -16,7 +16,7 @@ Redis is an in-memory data structure implementing a distributed, in-memory key-v
 The Sumo Logic app for Redis helps you monitor the state of the database cluster. The preconfigured dashboards provide information about cluster status, resource usage, commands running, and cache hit rate. You can easily determine the health of the cluster by just a glance at the dashboards.
 
 
-## Log and Metrics types
+## Log and metrics types
 
 This Sumo Logic app for Redis supports Metrics and Logs for Redis in Cluster or Standalone mode. The Redis logs are generated in files as configured in the cluster node configuration files in /etc/redis/redis.conf. For more details on Redis logs, [click here](https://redislabs.com/ebook/part-2-core-concepts/chapter-5-using-redis-for-application-support/5-1-logging-to-redis/).
 
@@ -71,7 +71,7 @@ This sample Query is from the the **Redis - Logs** dashboard > **Logs** panel.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Redis. Configuring log and metric collection for the Redis ULM app includes the following tasks:
 
-### Configure Collection for Redis
+### Configure collection for Redis
 
 Sumo Logic supports collection of logs and metrics data from Redis in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your Redis clusters are hosted.
 
@@ -94,7 +94,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 :::note prerequisites
 Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator. If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to do so.
@@ -151,7 +151,7 @@ Ensure that you are monitoring your Kubernetes clusters with the Telegraf operat
   and db_system="redis"
   ```
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Redis logs from a Kubernetes environment.
 
@@ -213,7 +213,7 @@ For Non-Kubernetes environments, we use the Telegraf Operator for Redis metric c
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Redis. Follow the instructions below to set up metrics and logs collection for a given Redis cluster:
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. Configure a Hosted Collector. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
@@ -264,7 +264,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Redis add
 At this point, Redis metrics should start flowing into Sumo Logic.
 
 
-#### Configure Redis Logs Collection
+#### Configure Redis logs collection
 
 This section provides instructions for configuring log collection for Redis running on a non-Kubernetes environment for the Sumo Logic app for Redis. By default, Redis logs are stored in a log file. Redis also supports forwarding of logs via Syslog.
 
@@ -415,7 +415,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Redis-Overview.png')} alt="Redis dashboards" />
 
-### Cluster Overview
+### Cluster overview
 
 The **Redis - Cluster Overview** dashboard provides a high-level view of cluster infrastructure, comparisons, and trends.
 
@@ -426,7 +426,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/redis-cluster-overview.png')} alt="Redis dashboards" />
 
-### Cluster Operations
+### Cluster operations
 
 The **Redis - Cluster Operations** dashboard provides a high-level view of the activity and health of Master and Slaves on your network. Dashboard panels display visual graphs and detailed information on replication offsets, cache rate, and most importantly, resource usage.
 
@@ -447,7 +447,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/redis-log.png')} alt="Redis dashboards" />
 
-### Command Stats Deltas
+### Command stats deltas
 
 The **Redis - Command Stats Deltas** dashboard provides an at-a-glance view of commands running on your Redis server.
 

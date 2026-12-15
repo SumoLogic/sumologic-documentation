@@ -22,11 +22,11 @@ This app is tested with the following Oracle versions:
 * Listener Logs
 * Audit Logs
 
-## Collect Logs and Metrics for the Oracle app
+## Collect logs and metrics for the Oracle app
 
 This section provides instructions for configuring logs and metrics collection for the Sumo Logic app for the Oracle.
 
-### Configure Oracle Logs and Metrics Collection  
+### Configure Oracle logs and metrics collection  
 
 Sumo Logic supports the collection of logs and metrics data from Oracle in both Kubernetes and non-Kubernetes environments.
 
@@ -56,7 +56,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains how to collect Oracle metrics from a Kubernetes environment.
 
@@ -145,7 +145,7 @@ Sumo Logic Kubernetes collection will automatically start collecting metrics fro
 
 Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Oracle logs from a Kubernetes environment.
 
@@ -230,7 +230,7 @@ The process to set up collection for Oracle data is done through the following s
     4. Configure, and start Telegraf
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for Oracle running on a non-Kubernetes environment.
 
@@ -305,7 +305,7 @@ The instructions for setting up the Oracle performance metrics script vary by op
 * For Windows, see [Set Up Oracle Performance Metrics Script on Windows](/docs/integrations/databases/oracle/#windows)
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Set up a Sumo Logic HTTP Source**.
    1. Configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
@@ -383,7 +383,7 @@ At this point, Telegraf should start collecting the Oracle metrics and forward t
 </Tabs>
 
 
-## Performance Metrics Script Setup
+## Performance metrics script setup
 
 This section describes how to set up the performance metrics script on Linux and Windows for the Oracle app.
 
@@ -471,7 +471,7 @@ In this step, you install Python 3.7.10 for Linux.
    You should see a message like this: `pip 20.2.2 from /usr/lib/python3.7/site-packages/pip (python 3.7)`.
 
 
-#### Install Oracle Instant Client on Linux 64bit OS
+#### Install Oracle instant client on Linux 64bit OS
 
 1. Install Oracle Instant Client packages.
   ```bash
@@ -516,7 +516,7 @@ In this step, you'll set up `cx_Oracle`, an open-source Python interface to Orac
    cx-Oracle (7.3.0)
    ```
 
-#### Set up and Configure Performance Metrics Script
+#### Set up and configure performance metrics script
 
 In this step, you set up the performance metrics script.
 
@@ -560,7 +560,7 @@ The script first tries to read the password from the config file, if the passwor
 $ python3 oracle-perf-monitor.py
 ```
 
-#### Configure the Sumo Logic Script Source
+#### Configure the Sumo Logic script source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Find the name of the installed collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
@@ -602,7 +602,7 @@ C:\Users\Administrator>python3 --version
 
 You should see this response: `Python 3.7.10`.
 
-#### Install Oracle Instant Client for Windows 64bit  
+#### Install Oracle instant client for Windows 64bit  
 
 1. Download and setup Oracle Instant Client for Win 64bit.
    * http://www.oracle.com/technetwork/topics/winx64soft-089540.html
@@ -652,7 +652,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
-#### Set up and Configure Performance Metrics Script
+#### Set up and configure performance metrics script
 
 In this step, you set up the performance metrics script.
 
@@ -696,7 +696,7 @@ The script first tries to read password from the config file, if the password is
 oracle_script/sumooracle>python3 oracle-perf-monitor.py
 ```
 
-#### Configure the Sumo Logic Script Source
+#### Configure the Sumo Logic script source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Find the name of the Installed Collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
@@ -736,7 +736,7 @@ Additionally, if you are using Oracle in the Kubernetes environment, the followi
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing Oracle Dashboards
+## Viewing Oracle dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -780,7 +780,7 @@ See an overview of Oracle listener process activity, including successful DB con
 **Top User Program Name**.  A table that shows the top 20 programs that initiated connections over the previous 24 hours.
 
 
-### Alert Analysis
+### Alert analysis
 
 See information about Oracle errors, including counts of various error types, ORA messages, oracle instance state, and other data derived from the Oracle Alert log.
 
@@ -818,7 +818,7 @@ See information about Oracle errors, including counts of various error types, OR
 
 **Instance Shutdown Complete**. A table that lists when shutdowns of database instances were initiated during the previous three days.
 
-### Listener Troubleshooting
+### Listener troubleshooting
 
 See details of Oracle listener process activity, including database connections by host and application, connection failures, command execution status and trends, and other data derived from the Oracle Listener log.
 
@@ -840,7 +840,7 @@ See details of Oracle listener process activity, including database connections 
 
 **SID or Service Name Detailed Breakup**. A table that shows the count of connections performed with sid or service name, by userhost, clienthost, and databaseuser.
 
-### Security Monitoring
+### Security monitoring
 
 See information about database connections established by privileged users, connection attempts from public IP addresses, attempts to execute unauthorized commands, and events that associated with potentially inappropriate activities as derived from Oracle Listener and Alert Logs.  
 
@@ -866,7 +866,7 @@ See information about database connections established by privileged users, conn
 
 **Failed DB Connections by Privileged Users**. A table that provides information about failed database connections from privileged user accounts, such as root and administrator, over the previous 24 hours.
 
-### Sys Audit Log
+### Sys audit log
 
 See information derived from the syslog audit trail, including successful and failed activities, and top usage by client, database user, and privileges used.
 
@@ -942,7 +942,7 @@ See information derived from the XML audit trail about user management, role man
 
 **TCL Activity Trend**.  A stacked column chart that shows the count of DML actions by action type per one hour timeslice over the last 7 days.
 
-### Monitor Performance by DB Script
+### Monitor performance by DB script
 
 See database usage information obtained by the Oracle script source, including tablespace and datafile utilization; recent active connections; wait times; and recent jobs.
 
@@ -966,13 +966,13 @@ See database usage information obtained by the Oracle script source, including t
 
 **Recent Jobs in the database**. A table of information about recent database jobs, including when each job ran, low long it ran, and when it will next run.
 
-### Wait Events
+### Wait events
 
 Every wait event belongs to a class of wait events. The following list describes each of the wait classes.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Wait-Class.png')} alt="Oracle dashboards" />
 
-### Wait Class
+### Wait class
 
 All the wait events are grouped under wait classes and here are the most important wait classes you need to know: Administrative, Application, Commit, Concurrency, Configuration, Idle, Network, Other, System I/O, User I/O.
 
@@ -991,25 +991,25 @@ The Oracle - Tablespaces dashboard provides an at-a-glance view of the tablespac
 <img src={useBaseUrl('img/integrations/databases/Oracle-Tablespaces.png')} alt="Oracle dashboards" />
 
 
-### System Global Area
+### System global area
 
 The Oracle - System Global Area dashboard provides an at-a-glance view of a group of shared memory structures, known as SGA components, that contain data and control information for one Oracle Database instance.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-System-Global-Area.png')} alt="Oracle dashboards" />
 
-### Response Time
+### Response time
 
 The Oracle - Response dashboard performance statistics such as database CPU Time, Wait Time Ratio, Response time, Soft Parse Radio, and Execute
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Response-Time.png')} alt="Oracle dashboards" />
 
-### Resource Utilization
+### Resource utilization
 
 The Oracle - Resource Utilization dashboard performance statistics such as Limit, OS load, CPU, Cursors, PGA, Physical, I/O and VM
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Resource-Utilization.png')} alt="Oracle dashboards" />
 
-### Parallel Execution
+### Parallel execution
 
 The **Oracle - Parallel Execution** dashboard performance statistics such as Sessions, DDL statements parallelized, PX downgraded, Background services
 

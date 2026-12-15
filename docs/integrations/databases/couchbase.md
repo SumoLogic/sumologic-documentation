@@ -27,7 +27,7 @@ Telegraf 1.14 default of Kubernetes Collection will not work.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Couchbase.
 
-### Configure Collection for Couchbase
+### Configure collection for Couchbase
 
 Sumo Logic supports the collection of logs and metrics data from Couchbase in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your Couchbase clusters are hosted.
 
@@ -58,7 +58,7 @@ It’s assumed that you are using the latest helm chart version if not, upgrade 
 ```
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 To collect Couchbase metrics from a Kubernetes environment, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
@@ -112,7 +112,7 @@ annotations:
 
 <br/>
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Couchbase logs from a Kubernetes environment.
 
@@ -175,7 +175,7 @@ For non-Kubernetes environments, we use the Telegraf operator for Couchbase metr
 
 The process to set up collection for Couchbase data is done through the following steps.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 The Sumo Logic Couchbase app supports the audit log, query log, error log, access log. For details, [refer to Couchbase logging documentation](https://docs.couchbase.com/server/current/manage/manage-logging/manage-logging.html#changing-log-file-locations).
 
@@ -260,7 +260,7 @@ If you're using a service like Fluentd, or you would like to upload your logs ma
 
 <br/>
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. To set up a Sumo Logic HTTP Source, you'll need to configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. **Configure an HTTP Logs and Metrics source**:
@@ -352,7 +352,7 @@ Additionally, if you're using Couchbase in the Kubernetes environment, the follo
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing Couchbase Dashboards
+## Viewing Couchbase dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -379,7 +379,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Couchbase-Bucket-I-O.png')} alt="Cassandra dashboards" />
 
-### Cluster Resources
+### Cluster resources
 
 The **Couchbase - Cluster Resources** dashboard provides an insight into the resources of clusters: the memory resource usage, the CPU resource usage, the disk resource usage.
 
@@ -390,7 +390,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Couchbase-Cluster-Resources.png')} alt="Cassandra dashboards" />
 
-### DCP Queues
+### DCP queues
 
 The **Couchbase - DCP Queues** dashboard provides an insight into the DCP queues of buckets in couchbase clusters: the number of DCP connections, DCP senders, the number of items in DCP Queues.
 
@@ -399,7 +399,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Couchbase-DCP-Queues.png')} alt="Cassandra dashboards" />
 
-### Disk Queues
+### Disk queues
 
 The **Couchbase - Disk Queues** dashboard provides an insight into the DCP queues of buckets in couchbase clusters: the number of active items waiting to be written to disk, the number of items being put to disk queue, the average age of items in queues.
 
@@ -445,7 +445,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Couchbase-Events.png')} alt="Couchbase dashboards" />
 
-### HTTP Access
+### HTTP access
 
 The **Couchbase -  HTTP Access** dashboard provides insights into HTTP Rest API requests from clients to couchbase servers and couchbase clusters: the latency, HTTP codes, client agents, IP clients, errors with 4XX 5XX response code.
 

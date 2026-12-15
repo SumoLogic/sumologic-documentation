@@ -92,7 +92,7 @@ _sourceCategory=Loggen/PAN* ",THREAT," !(",file," or ",url,")
 
 This section provides instructions for configuring log collection for the Sumo Logic app for Palo Alto Networks 9. You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks. Configuring log collection for Palo Alto Networks 9 includes the following tasks:
 
-### Step 1. Create a hosted collector and Cloud Syslog source
+### Step 1. create a hosted collector and Cloud Syslog source
 
 In this step you configure a hosted collector with a Cloud Syslog source that will act as Syslog server to receive logs and events from Palo Alto Networks devices.
 
@@ -106,7 +106,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 4. Copy the Token, host URL and TCP TLS Port to a safe place. You will need this information in the tasks that follow.
 
 
-### Step 2. Define the destination for the logs
+### Step 2. define the destination for the logs
 
 In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
@@ -152,12 +152,12 @@ To create a server profile specifying  the log destination, do the following:
 8. Commit the changes.
 
 
-### Step 3. Configure syslog forwarding
+### Step 3. configure syslog forwarding
 
 To configure syslog forwarding for each log type (`config`, `system`, `threat`, `traffic`, `HIPMatch`, `USERID`), follow the steps to [Configure Log Forwarding](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/monitoring/configure-log-forwarding) as described in the Palo Networks documentation.
 
 
-### Step 4. Verify logs in Palo Alto Networks
+### Step 4. verify logs in Palo Alto Networks
 
 In this step, you view logs using the Palo Alto Network Web interface to confirm the logs are generated on the firewall.
 
@@ -195,7 +195,7 @@ The **Palo Alto Networks 9 - Overview** dashboard provides an at-a-glance view o
 
 
 
-### Threat Overview
+### Threat overview
 
 The **Palo Alto Networks 9 - Threat Overview** dashboard provides insights into the types of threats on your network, threat severity, and threat comparisons over time. Panels also display information on threats impacting the most IPs, IPs receiving multiple threats, IPs generating threats, and users who are impacted by threats.
 
@@ -207,7 +207,7 @@ Use this dashboard to:
 
 
 
-### Threat Analysis
+### Threat analysis
 
 The **Palo Alto Networks 9 - Threat Analysis** dashboard provides detailed information on threats by type, severity, outliers, and trends over time. Panels also display details on non-critical and critical threat events, top source and destination IPs, as well as apps by severity, and threat categories.
 
@@ -219,7 +219,7 @@ Use this dashboard to:
 * Review rules fired and actions that were taken.
 * Analyze trends, threat outliers, and threat direction.
 
-### High Severity Threats
+### High severity threats
 
 The **Palo Alto Networks 9 - High Severity Threats** dashboard provides visibility into high severity threats that are coming from and impacting the most hosts.
 
@@ -255,7 +255,7 @@ Use this dashboard to:
 * Compare current activity trends with prior time intervals.
 
 
-### Traffic Monitoring
+### Traffic monitoring
 
 The **Palo Alto Networks 9 - Traffic Monitoring** dashboard provides insights into the traffic on your network, including protocol trends, top source and destination IPs, top app activities, geographic locations of public IPs, and top destination ports.
 
@@ -268,7 +268,7 @@ Use this dashboard to:
 * Use the geographic location map to track the source and destination locations and block certain locations or IP address ranges from your firewall if needed.
 
 
-### Configuration Analysis
+### Configuration analysis
 
 The **Palo Alto Networks 9 - Configuration Analysis** dashboard provides visibility into device configuration activity on your network.
 
@@ -282,7 +282,7 @@ Use this dashboard to:
 
 
 
-### HIPMatch Monitoring
+### HIPMatch monitoring
 
 The **Palo Alto Networks 9 - HIPMatch Monitoring** dashboard provides visibility into the number of HIP events, HIP name, HIP type, and firewall devices accessing your network. Panels also show information on active hosts and users, as well as users and systems with multiple policy violations.
 
@@ -296,7 +296,7 @@ Use this dashboard to:
 * Determine whether to allow or deny resource access to a specific host based on adherence to host policies.
 
 
-### System Monitoring
+### System monitoring
 
 The **Palo Alto Networks 9 - System Monitoring** dashboard provides insights into events on your network by type, severity, and trends. Panels also display data for objects by event type and severity level, and details on recent system feeds.
 
@@ -308,7 +308,7 @@ Use this dashboard to:
 * Monitor user activity, such as password change notifications, logon, logoff, administrator name or password changes, and configuration changes.
 
 
-### USERID Monitoring
+### USERID monitoring
 
 The **Palo Alto Networks 9 - USERID Monitoring** dashboard provides insights into user activity on your network, with information on authentication factor, content type, and trends for content and new user activity. Panels also show details on the top firewall devices, source IPs, active users, and users who connected from multiple IPs.
 
@@ -319,13 +319,13 @@ Use this dashboard to:
 * Detect which users are not using secure multi-factor authentication.
 * Get better visibility into the application activity at a user level so as to define policies based on users or groups of users.
 
-## Upgrade/Downgrade the Palo Alto Networks 9 app (Optional)
+## Upgrade/Downgrade the Palo Alto Networks 9 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Palo Alto Networks 9 app (Optional)
+## Uninstalling the Palo Alto Networks 9 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

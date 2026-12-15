@@ -106,7 +106,7 @@ _sourceCategory=*meraki* "security_event"
 This section provides instructions for configuring log collection for the Cisco Meraki app, as well as log and query examples.
 
 
-### Configure Log Collection
+### Configure log collection
 
 In this task, you configure an installed collector with a Syslog source that acts as a Syslog server to receive logs and events from Cisco Meraki.
 
@@ -120,7 +120,7 @@ In this task, you configure an installed collector with a Syslog source that act
 3. Click **Save**.
 
 
-### Configure Log Forwarding
+### Configure log forwarding
 
 On the Cisco Meraki platform, you can configure the export of syslog events under **Network-wide > General > Reporting > Syslog Servers**. The following task is an example of how to configure forwarding for syslog IDS/IPS events.
 
@@ -153,7 +153,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-Overview.png')} alt="Cisco Meraki dashboards" />
 
 
-### Security Threats
+### Security threats
 
 The **Cisco Meraki - Security Threats** dashboard provides a high-level view of events, event priority and type, security threat event trends, and hosts that have been impacted. The panels also show detailed information on IDS signatures that were matched, malicious files that were blocked, and files that were deemed malicious after further investigation.
 
@@ -166,7 +166,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-Security-Threats.png')} alt="Cisco Meraki dashboards" />
 
 
-### URLs Overview
+### URLs overview
 
 The **Cisco Meraki - URLs Overview** dashboard provides a high-level view of requests made, destination locations, and threats by URLs. The panels also display information on mac addresses, methods, OS platforms used, the top requested URLs and destination ports. Graphs for outlier trends and comparison graphs provide insights that enable proactive troubleshooting and root cause resolution.
 
@@ -180,7 +180,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-URLs-Overview.png')} alt="Cisco Meraki dashboards" />
 
 
-### URLs Content and Client Platform
+### URLs content and client platform
 
 The **Cisco Meraki - URLs Content and Client Platform** dashboard provides information on the top media types that are requested in your environment, trends on media types that are requested over time, and the top requested URLs. The panels also display information on the OS platforms used, the browsers used on the various operating systems, and the platform versions used.
 
@@ -191,7 +191,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-URLs-Content-and-Client-Platform.png')} alt="Cisco Meraki dashboards" />
 
 
-### URLs Threat Intel
+### URLs threat intel
 
 The **Cisco Meraki - URLs Threat Intel** dashboard provides a high-level view of the number of threats, their geographic locations, threats by actor, the malicious confidence, and details on IP destinations. The panels also show the number of threats by URL, their geographic locations, threats by actor, the malicious confidence, and the details on the URL threats.
 
@@ -202,7 +202,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-URLs-Threat-Intel.png')} alt="Cisco Meraki dashboards" />
 
 
-### Flows Overview
+### Flows overview
 
 
 The **Cisco Meraki - Flows Overview** dashboard provides a high-level view of traffic sources, destinations, protocols, and traffic action time comparisons. The panels also show detailed information on the top source IPs, destination ports, and possible port scan attacks for both allowed and denied traffic.
@@ -214,7 +214,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cisco-Meraki-Flows-Overview.png')} alt="Cisco Meraki dashboards" />
 
 
-### Flows Allowed and Rejected
+### Flows allowed and rejected
 
 The **Cisco Meraki - Flows Allowed and Rejected** dashboard provides a high-level view of the geographic locations and outlier graphs for allowed and denied traffic. Panels also show allowed and denied insecure traffic by protocol, allowed insecure traffic by application and host, allowed network activity on unencrypted ports, and a graph of flows by pattern.
 
@@ -255,13 +255,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cisco Meraki - Rogue SSID or SSID Spoofing Detected` | This alert is triggered when Air Marshal detects a rogue SSID or SSID spoofing attempt. These indicate a potential evil-twin attack or unauthorized access point attempting to intercept wireless traffic. | Count > 0 | Count < = 0 |
 | `Cisco Meraki - VPN Connectivity Down` | This alert is triggered when a VPN tunnel is disconnected. Loss of VPN connectivity can indicate a network failure, configuration issue, or a tunnel being torn down by an unauthorized actor. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Cisco Meraki app (Optional)
+## Upgrade/Downgrade the Cisco Meraki app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cisco Meraki app (Optional)
+## Uninstalling the Cisco Meraki app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

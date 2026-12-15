@@ -138,7 +138,7 @@ The **Postman - Overview** provides an overview of valuable insights and statist
 
 <img src={useBaseUrl('img/integrations/webhooks/Postman-Overview.png')} style={{border: '1px solid black'}} alt="Postman Overview"/>
 
-### Collections, Requests & Team Activity
+### Collections, requests & team activity
 
 The **Postman - Collections, Requests & Team Activity** provides valuable insights and statistical data concerning collections, including their requests, updates, and team activity feed events.
 
@@ -150,13 +150,13 @@ The **Postman - Monitors** provides immediate notifications and real-time data r
 
 <img src={useBaseUrl('img/integrations/webhooks/Postman-Monitors.png')} style={{border: '1px solid black'}} alt="Postman Monitors"/>
 
-## Upgrade/Downgrade the Postman app (Optional)
+## Upgrade/Downgrade the Postman app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Postman app (Optional)
+## Uninstalling the Postman app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
