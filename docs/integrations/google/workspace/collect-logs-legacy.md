@@ -84,8 +84,8 @@ Sumo Logic provides a serverless solution which pulls logs from Google Workspace
 
 This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs and Metrics source, to collect alerts for Google Workspace Alert Center.
 
-1. Identify the Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure in configuration file.
-1. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Identify the Sumo Logic hosted collector you want to use, or create a new hosted collector as described in the following task.When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure in configuration file.
+1. Create a new Sumo Logic hosted collector by performing the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Add an  HTTP Logs and Metrics Source.
 1. In the Advanced Options for Logs, under Timestamp Format, click **Specify a format** and enter the following information in the respective fields:
    * **Format:** `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`
@@ -132,7 +132,7 @@ This section explains how to configure Google Workspace Alert Center to allow AP
 
 Follow the step 2 and step 3 under “Set up the Alert Center API” [docs](https://developers.google.com/admin-sdk/alertcenter/guides/prerequisites) to enable alert center API and grant domain-wide access to the application.
 
-To configure GCP Collection for Google Workspace Alert Center, use the **Client ID** for the service account copied in Step 6 [here](#using-gcp-collection).
+To configure GCP Collection for Google Workspace Alert Center, use the **Client ID** for the service account copied in Step 6 of [Using GCP collection](#using-gcp-collection).
 
 If you're using the [Configure Script-Based Collection for Google Workspace Alert Center](#using-script-based-collection) use the **Client ID** present in the JSON generated after adding the key in the service account.
 

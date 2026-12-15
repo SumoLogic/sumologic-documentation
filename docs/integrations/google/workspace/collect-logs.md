@@ -73,12 +73,12 @@ Authentication needs to be with a new Google Workspace Audit Source app. We do n
 
 ### Configure a collector
 
-Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) for the Google workspace sources you will set up below.
+Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) for the Google workspace sources you will set up below.
 
 
 ### Configure Google Workspace apps audit sources  
 
-When you have set up a Hosted Collector and have your credentials ready, you're all set to configure the Sources. Perform the steps below for each Google Workspace App you want to monitor. Before you configure the Sources, choose one of the source category strategies described in [About Source Configuration](#about-source-configuration) above.
+When you have set up a hosted collector and have your credentials ready, you're all set to configure the Sources. Perform the steps below for each Google Workspace App you want to monitor. Before you configure the Sources, choose one of the source category strategies described in [About Source Configuration](#about-source-configuration) above.
 
 :::note
 We recommend that you use single source category for each Google Workspace Audit Source apps. For example, **google_apps**.
