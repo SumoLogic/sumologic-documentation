@@ -29,7 +29,7 @@ The Tenable source provides a secure endpoint to ingest audit-log events, vulner
 ## Setup
 
 :::note
-The Tenable source is configured with a Tenable IO Access and Secret Key. Your account must have `ADMINISTRATOR [64]` user permissions.
+The Tenable source is configured with a Tenable IO Access and Secret Key. Your account needs to have `ADMINISTRATOR [64]` user permissions.
 :::
 
 ### Vendor configuration

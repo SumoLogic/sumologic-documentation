@@ -46,20 +46,20 @@ To configure a Local Windows Event Log source:
      * **Collect using JSON format**. Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
 
      :::note
-     To **Collect using JSON format** the collector must have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
+     To **Collect using JSON format** the collector needs to have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
      :::
 
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types 2021 June" style={{border: '1px solid gray'}} width="500" />
      * **Standard Event Channels**. Select the main checkbox for all types, or individual checkboxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector](collect-forwarded-events-windows-event-collector.md). Note that this box is not selectable when **Standard Event Channels** is checked.
-     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event source, the collector must have version 19.118 or later installed.
+     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event source, the collector needs to have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
      * **Event Collection Level**. When JSON format is selected you have the option to select:<br/><img src={useBaseUrl('img/send-data/event-levels.png')} alt="Event levels" style={{border: '1px solid gray'}} width="500" />
      * **Complete Message** will ingest the entire event content along with metadata.
      * **Concise Message** will ingest the first line of event messages along with all of the metadata.
      * **Metadata Only** will ingest metadata fields from each event, including event ID and timestamp. The Windows JSON App requires **Complete Message**.
      * **Event IDs.** (Available in collector version 19.351-4 and later.) You can set allow and deny Windows Event ID filters to only collect important events. Select the checkbox next to the type of filter you want to set, we recommend only using one at a time. Your list needs to be a comma-separated list of event IDs.<br/><img src={useBaseUrl('img/send-data/windows-event-ID-filter-example.png')} alt="Windows event ID filter example" style={{border: '1px solid gray'}} width="500" />
-     * **Metadata.** When the legacy format is selected choose whether you would like the collector to minimize the amount of data collected by omitting the full message text of each event. Core metadata fields such as event ID, timestamp, user name, as well as the unformatted event data will still be present. This can reduce data usage and increase event throughput, but will prevent many dashboards and apps from correctly extracting data. To omit full event text and only collect event metadata, the collector must have version 19.155 or later installed.<br/><img src={useBaseUrl('img/send-data/legacy-metadata-option.png')} alt="Legacy metadata option" style={{border: '1px solid gray'}} width="500" />
+     * **Metadata.** When the legacy format is selected choose whether you would like the collector to minimize the amount of data collected by omitting the full message text of each event. Core metadata fields such as event ID, timestamp, user name, as well as the unformatted event data will still be present. This can reduce data usage and increase event throughput, but will prevent many dashboards and apps from correctly extracting data. To omit full event text and only collect event metadata, the collector needs to have version 19.155 or later installed.<br/><img src={useBaseUrl('img/send-data/legacy-metadata-option.png')} alt="Legacy metadata option" style={{border: '1px solid gray'}} width="500" />
    * **Collection should begin**. Choose or enter how far back you'd like to begin collecting historical logs. You can either:
 
      * Choose a predefined value from dropdown list, ranging from “Now” to “24 hours ago” to “All Time”.

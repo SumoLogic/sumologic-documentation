@@ -43,7 +43,7 @@ Use the following steps to create a service application:
 1. Copy the **Client Secret Value** (pictured below). It's needed later in Sumo Logic when creating the Microsoft Azure AD Inventory source.<br/><img src={useBaseUrl('img/send-data/Azure-AD-step-7.png')} alt="Client secret value" style={{border: '1px solid gray'}} width="800" />
 1. Request the appropriate permissions for the application. Click **API Permissions**, then **Add a permission** and select **Microsoft Graph**.
 
-From there, select (or search for) the following permissions under type **Application permissions**. An Administrator must approve (grant) these permissions before the integration will function.
+From there, select (or search for) the following permissions under type **Application permissions**. An Administrator needs to approve (grant) these permissions before the integration will function.
 
 | API | Account Type| Permissions |
 |:---------|:---------------------------------------------------|:------------------------------------|

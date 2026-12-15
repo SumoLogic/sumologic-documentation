@@ -36,7 +36,7 @@ The maximum data retention period for Proofpoint TAP is 7 days, as mentioned in 
 
 ### Vendor configuration
 
-The integration must be configured with a service credential (`Service Principal`) and API secret key. The service principal and secret are used to authenticate to the SIEM API.
+The integration needs to be configured with a service credential (`Service Principal`) and API secret key. The service principal and secret are used to authenticate to the SIEM API.
 
 1. Log in to the [TAP dashboard](https://threatinsight.proofpoint.com/auth/new).
 1. Generate TAP service credentials. For directions, see the [Proofpoint TAP documentation](https://ptr-docs.proofpoint.com/ptr-guides/integrations-files/ptr-tap/#generate-tap-service-credentials).

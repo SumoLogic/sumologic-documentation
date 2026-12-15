@@ -50,7 +50,7 @@ The following steps show you how to create a service application:
 1. Request the appropriate [permissions for the application](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis#application-permission-to-microsoft-graph). Click **API Permissions**, then **Add a permission** and select **Microsoft Graph**.
     You need to find and select the **SecurityAlert.Read.All**, **SecurityIncident.Read.All**, and **SecurityEvents.Read.All** permissions. See [this list](https://docs.microsoft.com/en-us/graph/permissions-reference#security-permissions) to view all available security permissions.
     :::note
-    An Administrator must approve (grant) these permissions before the source will function.
+    An Administrator needs to approve (grant) these permissions before the source will function.
     :::
     <img src={useBaseUrl('/img/send-data/6_ms_graph_app_add_permissions.png')} alt="6_ms_graph_app_add_permissions" width="800"style={{border: '1px solid gray'}} />
 1. Follow the steps below to enable the Application permission role.

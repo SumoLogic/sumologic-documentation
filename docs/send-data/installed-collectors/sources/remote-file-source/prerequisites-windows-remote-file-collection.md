@@ -20,7 +20,7 @@ Here is an overview of the required steps:
 * On the machine where the files reside (the target or remote machine), use Windows Advanced Sharing options to create a UNC share for the log directory.
 * [Set up a Local File Source](../local-file-source.md).
 
-The collector must reside within the same Active Directory domain as the target host, and the target host must allow access without requiring a password.
+The collector needs to reside within the same Active Directory domain as the target host, and the target host needs to allow access without requiring a password.
 
 ### Step 1. Install a Sumo Logic collector.
 

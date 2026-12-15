@@ -22,7 +22,7 @@ When you [install a Collector](/docs/send-data/installed-collectors) using the 
   * The user who launched the UI installer  
   * The Run As user, if provided
 
-If you install the collector using the binary package, you must explicitly enable enhanced file system security as described in the following section.
+If you install the collector using the binary package, you need to explicitly enable enhanced file system security as described in the following section.
 
 To disable enhanced file system security during new collector installation, use the command line argument:
 

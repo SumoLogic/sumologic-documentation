@@ -13,7 +13,7 @@ After you have added an [HTTP Logs and Metrics Source](/docs/send-data/hosted-c
 
 ## Metrics units requirements
 
-Metrics you upload to an HTTP source must be in seconds or milliseconds. Metrics in microseconds are not supported.
+Metrics you upload to an HTTP source needs to be in seconds or milliseconds. Metrics in microseconds are not supported.
 
 ## Content-Type headers for metrics
 

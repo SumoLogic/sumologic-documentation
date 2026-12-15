@@ -27,7 +27,7 @@ There are two ways to implement local configuration file management:
 * Specify all sources in a single UTF-8 encoded JSON file. 
 * Use multiple UTF-8 encoded JSON files to specify your sources, and put all of those files in a single folder. You can put each source definition in its own file, or define multiple sources per file if you like. 
 
-Each JSON file must have a `.json` extension, for example: `source1.json`
+Each JSON file needs to have a `.json` extension, for example: `source1.json`
 
 For example JSON configurations, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). The topic includes a table of common parameters that apply to all source types and links to the topics that describe the parameters for specific source types.
 

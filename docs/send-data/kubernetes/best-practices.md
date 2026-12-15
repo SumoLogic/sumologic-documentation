@@ -920,7 +920,7 @@ Each subchart can be independently configured. To make sure you do not miss anyt
 
 ### Node selectors
 
-These options allow you to set node selectors for whole subcharts. The values under these keys must be a map of node selectors. [More information about node selectors can be found here][k8s-node-selector].
+These options allow you to set node selectors for whole subcharts. The values under these keys need to be a map of node selectors. [More information about node selectors can be found here][k8s-node-selector].
 
 | subchart                 | key                                                            |
 | :------------------------ | :-------------------------------------------------------------- |
@@ -951,7 +951,7 @@ In the main `sumologic` chart, value specified in `sumologic.nodeSelector` can b
 
 ### Tolerations
 
-These options allow you to set tolerations for whole subcharts. The values under these keys must be a list of tolerations. [More information about node selectors can be found here][k8s-tolerations].
+These options allow you to set tolerations for whole subcharts. The values under these keys need to be a list of tolerations. [More information about node selectors can be found here][k8s-tolerations].
 
 | subchart                 | key                                                           |
 | :------------------------ | :------------------------------------------------------------- |
@@ -982,7 +982,7 @@ In the main `sumologic` chart, value specified in `sumologic.tolerations` can be
 
 ### Affinity
 
-These options allow you to set affinity for whole subcharts. The values under these keys must be a map of affinities and anti-affinities. [More information about affinity and anti-affinity can be found here][k8s-affinity].
+These options allow you to set affinity for whole subcharts. The values under these keys need to be a map of affinities and anti-affinities. [More information about affinity and anti-affinity can be found here][k8s-affinity].
 
 | subchart                 | key                                                        |
 | :------------------------ | :---------------------------------------------------------- |
@@ -1013,7 +1013,7 @@ In the main `sumologic` chart, value specified in `sumologic.affinity` can be ov
 
 ### Pod labels
 
-These options allow you to set pod labels for whole subcharts. The values under these keys must be a map of pod labels. [More information about labels can be found here][k8s-labels].
+These options allow you to set pod labels for whole subcharts. The values under these keys need to be a map of pod labels. [More information about labels can be found here][k8s-labels].
 
 | subchart     | key                           |
 | :------------- | :--------------------------------- |
@@ -1044,7 +1044,7 @@ In the main `sumologic` chart, you can specify additional pod labels for these p
 
 ### Pod annotations
 
-These options allow you to set pod annotations for whole subcharts. The values under these keys must be a map of pod annotations. [More information about annotations can be found here][k8s-annotations].
+These options allow you to set pod annotations for whole subcharts. The values under these keys need to be a map of pod annotations. [More information about annotations can be found here][k8s-annotations].
 
 | subchart                 | key                                                                       |
 | :------------------------ | :------------------------------------------------------------------------- |

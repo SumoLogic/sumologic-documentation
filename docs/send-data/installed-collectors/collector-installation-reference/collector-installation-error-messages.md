@@ -83,7 +83,7 @@ Instead, you need to use an access ID/access key to register the collector.
 
 **collectors.collector.forbidden**
 
-The user is not authorized to modify the specified collector. The user account must have the Collector Management or Admin role to be able to create a collector.
+The user is not authorized to modify the specified collector. The user account needs to have the Collector Management or Admin role to be able to create a collector.
 
 **Wrapper Process has not received any CPU time for x seconds**
 

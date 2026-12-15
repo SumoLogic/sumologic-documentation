@@ -362,7 +362,7 @@ sudo rm /usr/local/bin/otelcol-sumo
 
 ### Upgrade OpenTelemetry Collector
 
-First, you have to upgrade the Collector's version. The way you should do it, depends on how you installed it.
+First, you need to upgrade the Collector's version. The way you should do it, depends on how you installed it.
 
 #### Install Script
 

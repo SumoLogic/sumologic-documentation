@@ -17,7 +17,7 @@ To get the JSON configuration and create a configuration file:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Select the information icon to the right of the collector.
-1. Copy and paste the displayed JSON into a new text file. Name the text file `sources.json`, or any other name that makes sense. The file must have a `.json` extension
+1. Copy and paste the displayed JSON into a new text file. Name the text file `sources.json`, or any other name that makes sense. The file needs to have a `.json` extension
 1. Save the file to a location accessible by the collector and make a note of the file path.
 
 For more information on the configuration file see [Options for Specifying Sources in Local Configuration Files.](/docs/send-data/use-json-configure-sources/local-configuration-file-management)

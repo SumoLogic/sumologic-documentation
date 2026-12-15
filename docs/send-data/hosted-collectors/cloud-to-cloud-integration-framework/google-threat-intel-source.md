@@ -38,7 +38,7 @@ Before integrating with Sumo Logic, ensure that you have an active IOC stream. Y
 * Threats
 * Hunting Rulesets  
 
-At least one of these sources must be enabled to populate the IOC stream with data. For more detailed instructions on setting up your IOC stream, refer to the [IOC Stream](https://gtidocs.virustotal.com/docs/ioc-stream-guide) and [IOC Stream Subscriptions](https://gtidocs.virustotal.com/docs/sources-subscriptions) guides.  
+At least one of these sources need to be enabled to populate the IOC stream with data. For more detailed instructions on setting up your IOC stream, refer to the [IOC Stream](https://gtidocs.virustotal.com/docs/ioc-stream-guide) and [IOC Stream Subscriptions](https://gtidocs.virustotal.com/docs/sources-subscriptions) guides.  
 
 ### Obtain Google Threat Intelligence API key
 

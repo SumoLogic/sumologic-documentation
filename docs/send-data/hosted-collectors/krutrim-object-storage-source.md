@@ -26,7 +26,7 @@ S3 compatibility enables seamless interoperability across storage providers by a
 
 ## Supported ingestion behavior
 
-- If you're editing the `Collection should begin` date on a source the new date must be after the current `Collection should begin` date.
+- If you're editing the `Collection should begin` date on a source the new date needs to be after the current `Collection should begin` date.
 
  :::note
 

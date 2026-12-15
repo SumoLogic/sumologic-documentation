@@ -67,7 +67,7 @@ To configure a TAXII 2 Client source:
     1. **Collection Id(s)**. Enter the collection IDs for TAXII (optional).
 1. **Other Settings**:
     1. (Optional) **Set Indicators Limit Per Page**. Set the maximum number of indicators to return per page. The default is 99.
-    1. (Optional) **Polling Interval**. Set how frequently to poll for new or updated indicators. It must be between 5 minutes and 48 hours.
+    1. (Optional) **Polling Interval**. Set how frequently to poll for new or updated indicators. It needs to be between 5 minutes and 48 hours.
 1. When you are finished configuring the source, click **Save**.
 
 ### TAXII 2 sources

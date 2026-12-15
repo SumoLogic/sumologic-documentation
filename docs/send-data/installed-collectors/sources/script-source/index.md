@@ -16,7 +16,7 @@ Once a Script source is configured, access to the machine running the collector�
 
 Collecting from a Script source depends on a well-constructed script. When considering the data you'd like to collect through a script, keep the following in mind:
 
-* The script must run on the host computer; remote scripts will not result in data collection. The Script source assumes that the collector is running on the host where the script is executed. However, the script itself can connect to remote hosts to gather relevant information.
+* The script needs to run on the host computer; remote scripts will not result in data collection. The Script source assumes that the collector is running on the host where the script is executed. However, the script itself can connect to remote hosts to gather relevant information.
 * Supported script types:
 
   * .bat (Windows only)
@@ -54,7 +54,7 @@ To configure a Script source:
     See details below on the behavior of unfinished script executions related to its frequency.
 1. If you'd like to [set a timeout for your script](#when-should-i-set-a-timeout-for-my-script), select **Specify a timeout for your command**. If you do not need a timeout, or if you're running a script once daily, we recommend that you leave this option deselected. 
 1. For **Command**, select or type a custom command you're going to use.
-   * To provide a custom command use the delete or backspace key to clear out the selection, then type your command. The command must be in the format: `/path/to/command;file extension` Provide a path and an extension separated by a semicolon (`;`). For example, a Python command:  `/bin/python;py`
+   * To provide a custom command use the delete or backspace key to clear out the selection, then type your command. The command needs to be in the format: `/path/to/command;file extension` Provide a path and an extension separated by a semicolon (`;`). For example, a Python command:  `/bin/python;py`
    * If selecting a command, the provided options depend on the operating system you're using:
      * Mac/Linux Options<br/><img src={useBaseUrl('img/send-data/script-source-cmd-options.png')} alt="Script source cmd options" style={{border: '1px solid gray'}} width="300" />
      * Windows Options<br/><img src={useBaseUrl('img/send-data/script-source-win-cmds.png')} alt="Script source Windows commands" style={{border: '1px solid gray'}} width="300" />

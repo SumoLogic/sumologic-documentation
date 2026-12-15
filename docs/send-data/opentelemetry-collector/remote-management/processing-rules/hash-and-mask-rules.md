@@ -86,7 +86,7 @@ Any hashing expression should be tested and verified on a sample source file bef
 
 ### Rules and limitations
 
-* The regular expression must contain exactly **one capture group** enclosed in `( )`. Values inside this capture group will be hashed. If multiple parts of the string need to be hashed, add additional hashing rules for them.
+* The regular expression needs to contain exactly **one capture group** enclosed in `( )`. Values inside this capture group will be hashed. If multiple parts of the string need to be hashed, add additional hashing rules for them.
 
 * You can use an anchor to detect specific values in your logs. Only the value within the capture group will be hashed.
 
@@ -94,7 +94,7 @@ Any hashing expression should be tested and verified on a sample source file bef
 
 * Make sure you do not specify a regular expression that matches a full log line. Doing so will hash the entire log line.
 
-* The replacement format must include `%s` exactly once to reference the hashed value.
+* The replacement format needs to include `%s` exactly once to reference the hashed value.
 
 * Do not unnecessarily match on more of the log than needed. Use precise regular expressions to ensure that only the intended sensitive information is hashed, not the surrounding context.
 

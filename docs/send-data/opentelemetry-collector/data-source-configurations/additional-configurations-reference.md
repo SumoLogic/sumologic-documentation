@@ -45,7 +45,7 @@ Our [**App Catalog**](/docs/get-started/apps-integrations) provides a simple UI 
 
 ## Default collector name
 
-Each collector name must be unique. By default, the collector uses the hostname of the machine where it's installed as its name. If you install a collector with the same hostname as an existing collector, the system automatically appends a 13-digit Unix timestamp to the new collector's name.
+Each collector name needs to be unique. By default, the collector uses the hostname of the machine where it's installed as its name. If you install a collector with the same hostname as an existing collector, the system automatically appends a 13-digit Unix timestamp to the new collector's name.
 
 ## Forcing a collector's name with clobber
 

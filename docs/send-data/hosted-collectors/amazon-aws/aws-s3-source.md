@@ -50,7 +50,7 @@ When you create an Amazon source, you add it to a Sumo Logic hosted collector. B
 
 ## Rules
 
-* If you're editing the `Collection should begin` date on a source the new date must be after the current `Collection should begin` date.
+* If you're editing the `Collection should begin` date on a source the new date needs to be after the current `Collection should begin` date.
 
  :::note
 
@@ -71,7 +71,7 @@ When you create an Amazon source, you add it to a Sumo Logic hosted collector. B
 
 Cisco Umbrella offers logging to a Cisco-managed S3 bucket. Collection from these buckets has the following limitations:
 
-* AWS versioned APIs are not supported. The **Use AWS versioned APIs** setting on the source must be disabled.
+* AWS versioned APIs are not supported. The **Use AWS versioned APIs** setting on the source needs to be disabled.
 * S3 Event Notifications Integration is not supported, so you cannot use an SNS subscription endpoint.
 * Access must be provided with an Access ID and Key. Role-based access is not supported.
 * Use a prefix in the path expression so it does not point to the root directory.

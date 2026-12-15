@@ -147,7 +147,7 @@ The reason this is necessary is that the Service name for this StatefulSet has c
 
 **When?**: If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`.
 
-If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`, you have to remove all Sumo Logic related service monitors from the list, because they are now covered by `sumologic.metrics.serviceMonitors` configuration. This will make your configuration more clear.
+If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`, you need to remove all Sumo Logic related service monitors from the list, because they are now covered by `sumologic.metrics.serviceMonitors` configuration. This will make your configuration more clear.
 
 ### Remote write migration
 

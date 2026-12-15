@@ -27,8 +27,8 @@ you could use the following filter expression:
 
 When writing regular expression rules, you need to follow these rules:
 
-* Your rule must be [RE2 compliant](https://github.com/google/re2/wiki/Syntax).
-* Your rule must match the **entire message**, from the start to the end of any log message rather than addressing only a section.
+* Your rule needs to be [RE2 compliant](https://github.com/google/re2/wiki/Syntax).
+* Your rule needs to match the **entire message**, from the start to the end of any log message rather than addressing only a section.
 * For **single line messages**, you need to prefix and suffix the regex expression with .\* if the matching string pattern is not at the beginning or end of the line. For example, if you want to exclude any message containing the words "secure" or "security", write the rule: `.*secur.*`
 * For **multiline messages**, add single line modifiers (?s) to the beginning and end of the expression to simplify matching your string, regardless of where it occurs in the message. For example, if you want to exclude any Windows Event message containing the Event Code 5156, write the rule like this: `(?s).*EventCode = 5156.*(?s)`
 * Syslog UDP messages may contain a trailing newline character, which will require the above regular expression to properly match your string.

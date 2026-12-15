@@ -18,12 +18,12 @@ Once this is configured, see [Remote Windows Event Log Benchmarks](/docs/send-da
 
 There are two primary configuration requirements to enable remote event log collection:
 
-1. The user account specified in the source must have permissions to read the event log remotely
-1. The firewall on the remote machine must be configured to allow inbound connections for reading the event log
+1. The user account specified in the source needs to have permissions to read the event log remotely
+1. The firewall on the remote machine needs to be configured to allow inbound connections for reading the event log
 
 ## User account
 
-When configuring the source, you will enter a domain name, user name, and password. This user account will be used by the collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the collector's memory. The account must be configured such that it has permissions to read the event log from each of the specified remote systems.
+When configuring the source, you will enter a domain name, user name, and password. This user account will be used by the collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the collector's memory. The account needs to be configured such that it has permissions to read the event log from each of the specified remote systems.
 
 <img src={useBaseUrl('img/send-data/remotewin-sourceuser.png')} alt="User account configuration" style={{border: '1px solid gray'}} width="500" />
 

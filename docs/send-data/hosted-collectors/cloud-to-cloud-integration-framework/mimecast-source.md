@@ -32,7 +32,7 @@ Upgrade the Mimecast source to the latest version 2.x.x for seamless data collec
 
 ### Vendor configuration
 
-To configure the integration, you need to use a Client ID and Secret Key. Additionally, the user account associated with your Mimecast credentials must have `basic administrator` access.
+To configure the integration, you need to use a Client ID and Secret Key. Additionally, the user account associated with your Mimecast credentials need to have `basic administrator` access.
 
 Refer to the [Mimecast documentation](https://developer.services.mimecast.com/api-overview#application-registration-credential-management) for guidance to create the Client ID and Client Secret key.
 

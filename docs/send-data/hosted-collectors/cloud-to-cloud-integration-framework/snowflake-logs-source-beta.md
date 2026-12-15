@@ -112,7 +112,7 @@ GRANT ROLE SUMOLOGIC_C2C_ROLE TO USER <user_name>;
 ALTER USER <user_name> SET DEFAULT_WAREHOUSE = SUMOLOGIC_C2C_WH;
 ```
 
-`ACCOUNTADMIN`, `SECURITYADMIN`, and `ORGADMIN` are blocked for Snowflake OAuth by default, so the authorization request must name this role in its scope (see [Generate the authorization code](#generate-the-authorization-code)). Without it, Snowflake uses the user's default role and can reject the request with a message that the role has been blocked. For more information, see the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/oauth-custom#blocking-specific-roles-from-using-the-integration).
+`ACCOUNTADMIN`, `SECURITYADMIN`, and `ORGADMIN` are blocked for Snowflake OAuth by default, so the authorization request needs to name this role in its scope (see [Generate the authorization code](#generate-the-authorization-code)). Without it, Snowflake uses the user's default role and can reject the request with a message that the role has been blocked. For more information, see the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/oauth-custom#blocking-specific-roles-from-using-the-integration).
 
 ##### Grant access to custom event tables
 

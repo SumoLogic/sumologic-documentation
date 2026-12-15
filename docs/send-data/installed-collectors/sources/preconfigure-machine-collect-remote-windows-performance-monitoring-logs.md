@@ -14,7 +14,7 @@ with the Remote Windows Performance Monitor Log source.
 To setup the collector to pull windows perfmon logs, there
 are some prerequisite tasks you need to perform:
 
-* The collector must belong to the same domain as the systems it's going to collect from.
+* The collector needs to belong to the same domain as the systems it's going to collect from.
 * You need to create a domain user, who also belongs to local administrator group on the target machine.
 * Windows firewall must be configured to allow RPC connections inbound.
 * Remote Registry service must be running.

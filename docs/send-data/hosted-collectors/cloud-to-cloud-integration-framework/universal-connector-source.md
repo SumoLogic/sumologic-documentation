@@ -184,13 +184,13 @@ Use this option when the vendor API returns a JSON document with an array of log
 
 The source follows the [JSON Path standard defined here](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html).
 
-**Logs JPath**. Provide the JSON Path to the array of individual logs you want to ingest into Sumo Logic, starting at the root of the JSON response. This path must point to an array.
+**Logs JPath**. Provide the JSON Path to the array of individual logs you want to ingest into Sumo Logic, starting at the root of the JSON response. This path needs to point to an array.
 
 **Timestamp JPath**. Provide the JPath to the log timestamp, starting within an individual log. The source will use the current time if this field is not populated.
 
 **Timestamp Format**. Provide the timestamp format the logs use in the Go programming language format. [See our time formatting section for more details](#timestamp-formatting).
 
-**Time Value Regex (Optional)**. Use this field only when you need to extract the timestamp from a wrapper format. Provide a regular expression that extracts the timestamp value from a log entry when the timestamp is embedded within a complex string format. This expression must include at least one capture group. If you define multiple capture groups, only the first capture group will be used. Ensure the regular expression is valid, as invalid expressions will cause the source to return a `failed to validate data processor configs` error.
+**Time Value Regex (Optional)**. Use this field only when you need to extract the timestamp from a wrapper format. Provide a regular expression that extracts the timestamp value from a log entry when the timestamp is embedded within a complex string format. This expression needs to include at least one capture group. If you define multiple capture groups, only the first capture group will be used. Ensure the regular expression is valid, as invalid expressions will cause the source to return a `failed to validate data processor configs` error.
 
 **JSON with JPath Examples**
 
@@ -377,7 +377,7 @@ The client automatically handles HTTP 429 responses that include the [Retry-Afte
 
   </div>
 </details>
-10. (Optional) **Polling Interval**. Set how frequently to poll for new data. It must be between 5 minutes and 48 hours
+10. (Optional) **Polling Interval**. Set how frequently to poll for new data. It needs to be between 5 minutes and 48 hours
 11. When you are finished configuring the source, click **Save**.
 
 ## JSON schema

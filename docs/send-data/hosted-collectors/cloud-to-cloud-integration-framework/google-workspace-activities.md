@@ -50,7 +50,7 @@ Follow the steps below to create Google Workspace Activities service account cre
 1. For delegated user email, you need to add the email of the user whom you want to delegate for API calls.
 1. (Optional) **For the `vault` application only.** If you want to collect Google Vault audit logs, complete these additional steps for the delegated user account:
     1. **Assign a Vault admin role.** In the Google Workspace Admin console, go to **Directory > Users**, open the delegated user, and assign a role that includes the **Access All Logs** privilege under the Vault section. You can use the built-in **Vault Super Admin** role or a custom Vault admin role that contains this privilege.
-    1. **Ensure an active Vault license.** The delegated user must hold an active Google Vault license.
+    1. **Ensure an active Vault license.** The delegated user needs to hold an active Google Vault license.
    :::note
    If either requirement is missing, only the `vault` application returns an HTTP 401 `authError` (`Access denied. You are not authorized to read activity records.`).
    :::

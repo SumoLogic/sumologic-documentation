@@ -58,7 +58,7 @@ To configure a TAXII 1 Client source:
    * **HTTP Basic Auth User**. The threat intel API username
    * **HTTP Basic Auth Password**. The threat intel API password
 1. **Other Settings**:
-    1. (Optional) **Polling Interval**. Set how frequently to poll for new or updated indicators. It must be between 5 minutes and 48 hours.
+    1. (Optional) **Polling Interval**. Set how frequently to poll for new or updated indicators. It needs to be between 5 minutes and 48 hours.
 1. When you are finished configuring the source, click **Save**.
 
 ## JSON configuration

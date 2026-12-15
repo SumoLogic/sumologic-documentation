@@ -216,7 +216,7 @@ Whereas log line 2 will be displayed as JSON:
 }
 ```
 
-If you want to send metadata along with an unstructured log record, you have to use resource level attributes, because record level attributes are going to be removed before sending log to Sumo Logic. See [Mapping OpenTelemetry concepts to Sumo Logic][mapping] for more details.
+If you want to send metadata along with an unstructured log record, you need to use resource level attributes, because record level attributes are going to be removed before sending log to Sumo Logic. See [Mapping OpenTelemetry concepts to Sumo Logic][mapping] for more details.
 
 ## Systemd logs
 
