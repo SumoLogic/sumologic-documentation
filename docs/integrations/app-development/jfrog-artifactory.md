@@ -149,7 +149,7 @@ For complete instructions, see [Local File Source](/docs/send-data/installed-col
 4. Click **Save**.
 
 
-## Artifactory Online Sumo Logic integration
+## Artifactory online Sumo Logic integration
 
 The JFrog Artifactory Sumo Logic integration provides the ability to access preconfigured Sumo Logic Dashboards directly from Artifactory that will allow you to analyze data from your Artifactory logs.
 
@@ -200,7 +200,7 @@ If you already have an existing connection set up via Artifactory Online:
 1. The **Use Existing Client ID and Secret** radio button is selected, and keys will pre-populate automatically based on your previous configuration.
 1. Click Access Dashboards to view Dashboards as you did before.<br/><img src={useBaseUrl('img/connection-and-integration/jfrog6.png')} alt="Access Dashboards" style={{border: '1px solid gray'}} width="600" />
 
-## Field Extraction Rules
+## Field extraction rules
 
 Here are Artifactory extraction rules that use different approaches.
 
@@ -302,19 +302,19 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Artifactory (Classic) - High Denied Downloads` | This alert is triggered when there's a high number of denied download attempts. | Count > 5 | Count \<= 5 |
 | `Artifactory (Classic) - Slow HTTP Response Times` | This alert is triggered when Artifactory response times are high. | Count > 5 | Count \<= 5 |
 
-## Upgrade/Downgrade the Artifactory app (Optional)
+## Upgrade/Downgrade the Artifactory app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Artifactory app (Optional)
+## Uninstalling the Artifactory app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 <AppUninstall/>
 
-## More Information
+## More information
 
 For more information about JFrog Artifactory, see [Using Node.js npm with Artifactory via the API and CLI (Sumo Logic DevOps blog)](https://www.sumologic.com/blog/using-node-js-npm-with-jfrog-artifactory-via-the-api-and-cli/).
 

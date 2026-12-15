@@ -47,7 +47,7 @@ _sourceCategory="sumo/GitLab" and _collector="GitLab" %"x-GitLab-event"="Merge R
 ```
 
 
-## Collecting logs for the GitLab App
+## Collecting logs for the GitLab app
 
 This guide provides instructions for collecting logs for the Sumo Logic App for GitLab.
 
@@ -59,7 +59,7 @@ Configuring log collection consists of the following tasks:
 For information on GitLab webhooks, refer to [GitLab documentation](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html).
 
 
-### Step 1: Configure Hosted Collector to Receive Webhooks
+### Step 1: Configure hosted collector to receive webhooks
 
 Create a host collector to receive Webhooks from GitLab and set up an HTTP source on it.
 
@@ -72,7 +72,7 @@ Create a host collector to receive Webhooks from GitLab and set up an HTTP sourc
     * Make note of the HTTP address for the source. You will supply it when you configure a GitLab Webhook in the next step.
 
 
-### Step 2: Register Webhook in GitLab
+### Step 2: Register webhook in GitLab
 
 In GitLab, configure a Webhook to connect to your Sumo Logic HTTP Source. You can configure the Webhook at the Project or [Group](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html#group-webhooks) level. Once configured, it will trigger each time one or more subscribed events occur in that Project or Group.
 
@@ -91,11 +91,11 @@ You can register webhooks for a [Group](https://docs.gitlab.com/ee/user/project/
 Refer to the [GitLab Webhooks documentation](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html#configure-a-webhook) to understand more.
 
 
-### Step 3: GitLab Event tagging at Sumo Logic
+### Step 3: GitLab event tagging at Sumo Logic
 
 To properly identify the event type for incoming events, Sumo Logic automatically adds the [x-gitlab-event](https://docs.gitlab.com/ee/user/project/integrations/webhook_events.html#push-events) event type to the [Fields](/docs/manage/fields) during app installation.
 
-## Installing the GitLab App
+## Installing the GitLab app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
@@ -120,7 +120,7 @@ Do the following to resolve:
 1. Re-open GitLab dashboards.
 
 
-## Viewing GitLab Dashboards
+## Viewing GitLab dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -180,7 +180,7 @@ Use this dashboard to:
 
 
 
-### Merge Requests
+### Merge requests
 
 The **GitLab - Merge Requests** dashboard provides users with a high-level view of activities such as Merge Requests opened, closed, and merged.
 

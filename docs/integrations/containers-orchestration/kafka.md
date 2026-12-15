@@ -91,7 +91,7 @@ The first service in the pipeline is Telegraf. Telegraf collects metrics from Ka
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Follow these steps to collect metrics from a Kubernetes environment:
 
@@ -162,7 +162,7 @@ It should give you the following result:
  component="messaging" and messaging_system="kafka"
  ```
 
-#### Configure Logs Collection
+#### Configure logs collection
 This section explains the steps to collect Kafka logs from a Kubernetes environment.
 
 1. **Collect Kafka logs written to standard output**. If your Kafka helm chart/pod is writing the logs to standard output then follow the steps listed below to collect the logs:
@@ -224,13 +224,13 @@ export KAFKA_JMX_OPTS="-javaagent:/opt/kafka/libs/jolokia.jar=port=8778,host=$RM
   curl http://KAFKA_SERVER_IP_ADDRESS:8778/jolokia/
   ```
 
-#### Using Telegraf and Installed Collector
+#### Using Telegraf and installed Collector
 
 We use the Telegraf Operator for Kafka metric collection and the Sumo Logic Installed Collector for collecting Kafka logs. The diagram below illustrates the components of the Kafka collection in a non-Kubernetes environment. Telegraf runs on the same system as Kafka, and uses the Kafka Jolokia input plugin to obtain Kafka metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Kafka Logs are sent to Sumo Logic Local File Source on Installed Collector.
 
 This section provides instructions for configuring metrics collection for the Sumo Logic App for Kafka. Follow the instructions documented below to set up metrics collection for a given Broker in your Kafka Cluster:
 
-#### Configure Collection of Kafka Metrics
+#### Configure collection of Kafka metrics
 
 1. Configure a Hosted Collector. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source). Make a note of the **HTTP Source URL**.
@@ -258,7 +258,7 @@ For all other parameters see [this doc](https://github.com/influxdata/telegraf/b
 
 At this point, Kafka metrics should start flowing into Sumo Logic.
 
-#### Configure Collection of Kafka Logs on each Kafka Broker node
+#### Configure collection of Kafka logs on each Kafka broker node
 
 This section provides instructions for configuring log collection for Kafka running on a non-Kubernetes environment for the Sumo Logic App for Kafka. By default, Kafka logs are stored in a log file. Perform the steps outlined below for each Kafka Broker node.
 1. Configure logging in Kafka. By default Kafka logs (server.log and controller.log) are stored in the directory: `/opt/Kafka/kafka_<VERSION>/logs`. Make a note of the above logs directory.
@@ -294,7 +294,7 @@ At this point, Kafka logs should start flowing into Sumo Logic.
 
 We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](https://github.com/SumoLogic/sumologic-otel-collector) for Kafka metric collection and the Filelog receiver for collecting Kafka logs. Sumo Logic OT distro runs on the same system as Kafka, and uses the Kafka Jolokia input plugin for Telegraf to obtain Kafka metrics, and the Sumo Logic exporter to send the metrics to Sumo Logic. Kafka Logs are sent to Sumo Logic using the Filelog receiver.
 
-##### Configure Collection of Kafka Metrics and Logs  
+##### Configure collection of Kafka metrics and logs  
 
 * Install sumologic-otel-collector by following the instructions for your operating system:
   * [Linux](/docs/send-data/opentelemetry-collector/install-collector/linux)
@@ -354,7 +354,7 @@ If you're using Kafka in a Kubernetes environment, the following additional fiel
 * `pod_labels_messaging_system`
 * `pod_labels_messaging_cluster`
 
-## Viewing the Kafka Dashboards
+## Viewing the Kafka dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -600,7 +600,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 
 
-## Kafka Metrics
+## Kafka metrics
 
 Here's a list of available Kafka metrics.
 

@@ -21,7 +21,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Keywords and Metadata
+### Keywords and metadata
 
 This dashboard provides several ways to monitor your logs based on the metadata of your data. All of the panels include searches for specific issues. You can learn more about metadata options in [Built-In Metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata).
 
@@ -35,7 +35,7 @@ This dashboard provides several ways to monitor your logs based on the metadata 
 * **Issues by Host.** Displays the number of log messages that contain time out, error, exceptions, and failures broken down by Source Host over time.
 * **Issues by File Name.** Displays the number of log messages that contain error, exception, or failure terms issues by log file name over time.
 
-### Collectors and Source Monitoring
+### Collectors and source monitoring
 
 The panels in the Collector and Source Monitoring dashboard help you keep an eye on the machines running Collectors and Sources. If a machine begins to have issues (such as no logs being uploaded to Sumo Logic) you'll know at a glance.
 
@@ -43,13 +43,13 @@ The panels in the Collector and Source Monitoring dashboard help you keep an eye
 * **Issues by Source.** Shows the number of log messages that contain error, exception, or failure terms by each Collector's Source.
 * **Collector Issue Monitoring.** Displays warnings generated over time for each Collector in your deployment.
 
-## Upgrade/Downgrade the Log Analysis QuickStart app (Optional)
+## Upgrade/Downgrade the Log Analysis QuickStart app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Log Analysis QuickStart app (Optional)
+## Uninstalling the Log Analysis QuickStart app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

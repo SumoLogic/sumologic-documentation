@@ -68,7 +68,7 @@ getsockopt: connection refused"}
 | fields - message | count container | top 10 container by _count
 ```
 
-## Collecting Metrics and Logs for the Kubernetes app
+## Collecting metrics and logs for the Kubernetes app
 
 This section explains how to collect logs and metrics for the Sumo Logic Kubernetes app.
 
@@ -100,7 +100,7 @@ After you install the app, the app page provides these options:
   * **Uninstall**. See [Uninstalling the Kubernetes app](#uninstalling-the-kubernetes-app-optional).
   * **Upgrade** and **Revert**, when available. See [Upgrade/Downgrade the Kubernetes app](#upgradedowngrade-the-kubernetes-app-optional).
 
-#### Delete the content of the previous version (Classic App)
+#### Delete the content of the previous version (classic app)
 
 :::warning
 Installing the next-gen app does not remove the dashboards from the previous Classic version of the Kubernetes app. The next-gen app content is installed in the **Installed Apps** folder of your [Library](/docs/get-started/library). If you installed the Classic app, its dashboards remain in other Library folders.
@@ -135,7 +135,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Cluster Explorer
+### Cluster explorer
 
 The **Kubernetes - Cluster Explorer** dashboard provides a high-level view of cluster service health, along with details on each service's resource usage.
 
@@ -256,7 +256,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_Deployment_Overview.png')} alt="Kubernetes dashboards" />
 
-### Collection Health Check
+### Collection health check
 
 The **Kubernetes - Collection Health Check** dashboard displays collection status from OTel components in the Kubernetes cluster.
 
@@ -289,7 +289,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_Events.png')} alt="Kubernetes Events dashboard" />
 
-### Security Overview
+### Security overview
 
 :::note
 This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml, as described [here](/docs/send-data/kubernetes/install-helm-chart).
@@ -302,7 +302,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_Security_Overview.png')} alt="Kubernetes dashboards" />
 
-### Security Rules Triggered
+### Security rules triggered
 
 :::note
 This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml. For details, see the Sumo Logic Kubernetes Collection Helm Chart [documentation](https://github.com/SumoLogic/sumologic-kubernetes-collection#documentation).
@@ -389,13 +389,13 @@ The app includes the following monitors. New monitors include Node Disk Pressure
 | `Kubernetes - Node Filesystem Running Full` | This alert fires when a node's filesystem is predicted to run out of space. Critical at less than 5% free, Warning at less than 10% free. | Critical/Warning | Critical: \<5, Warning: \<10 | Critical: >=5, Warning: >=10 |
 | `Kubernetes - API Server Error Rate High` | This alert fires when the Kubernetes API server error rate (5xx responses) exceeds 5% of total requests. Critical at>10%, Warning at>5%. | Critical/Warning | Critical: >10, Warning: >5 | Critical: \<=10, Warning: \<=5 |
 
-## Upgrade/Downgrade the Kubernetes app (Optional)
+## Upgrade/Downgrade the Kubernetes app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Kubernetes app (Optional)
+## Uninstalling the Kubernetes app (optional)
 
 To uninstall the app, do the following:
 
@@ -425,7 +425,7 @@ The app supports the latest version of the Sumo Logic Kubernetes Collection Helm
 
 Yes. The Security Overview and Security Rules Triggered dashboards rely on Falco to show anomalous container, application, host, and network activity, and which out-of-the-box Falco rules were triggered.
 
-### What new fields appear in Hosted Kubernetes Collectors after v5.0.0?
+### What new fields appear in hosted Kubernetes collectors after v5.0.0?
 
 You will see the following new fields in the Hosted Kubernetes Collectors after upgrading or installing v5.0.0 of the Sumo Logic Kubernetes Collection.
 

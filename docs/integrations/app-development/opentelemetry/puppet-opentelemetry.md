@@ -267,17 +267,17 @@ This sample query is from the **Puppet - Overview** dashboard > **Node Requests 
 ```
 
 
-## Viewing Puppet Dashboards
+## Viewing Puppet dashboards
 
 ### Overview
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Overview.png' alt="Overview" />
 
-### Error Analysis: Puppet Server and Node Error Analysis
+### Error analysis: Puppet server and node error analysis
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Error-Analysis.png' alt="Error Analysis" />
 
-### Node Puppet Runs Analysis: Puppet Node Runs Analysis
+### Node Puppet runs analysis: Puppet node runs analysis
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Node-Puppet-Runs-Analysis.png' alt="Node Puppet Runs Analysis" />
 

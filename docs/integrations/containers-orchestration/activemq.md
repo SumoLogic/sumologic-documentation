@@ -77,7 +77,7 @@ In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collec
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect ActiveMQ metrics from a Kubernetes environment.
 
@@ -187,7 +187,7 @@ Enter values for the following parameters (marked `CHANGE_ME` above):
 5. Verify metrics in Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect ActiveMQ logs from a Kubernetes environment.
 
@@ -242,7 +242,7 @@ In non-Kubernetes environments, we use the Telegraf operator for ActiveMQ metric
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/nonk8s-diagram.png')} alt="non k8s-diagram" />
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section provides instructions for configuring metrics collection for the Sumo Logic App for ActiveMQ.
 
@@ -353,7 +353,7 @@ Once you have finalized your telegraf.conf file, you can start or reload the tel
 At this point, ActiveMQ metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for ActiveMQ running on a non-kubernetes environment for the Sumo Logic App for ActiveMQ.
 
@@ -419,7 +419,7 @@ If you're using ActiveMQ in a Kubernetes environment, the following additional f
 * `pod_labels_messaging_cluster`
 
 
-## Viewing the ActiveMQ Dashboards
+## Viewing the ActiveMQ dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -483,7 +483,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/containers-orchestration/ActiveMQ-topics.png')} alt="ActiveMQ dashboards" />
 
 
-### Resource Utilization
+### Resource utilization
 
 The **ActiveMQ - Resource** Utilization dashboard provides an at-a-glance view of the state of system loads in clusters: CPU usage, memory usage, Swap usage,  file descriptor usage, garbage collection rate, heap, and non-heap usage.
 

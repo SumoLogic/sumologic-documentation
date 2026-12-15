@@ -88,7 +88,7 @@ To install the app:
 
 Dashboard panels will automatically start to fill with data matching the time range query received since you installed the app. Results will not be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
 
-### View the app in the Installed Apps folder
+### View the app in the installed apps folder
 
 Once the app is installed, it will appear in the **Installed Apps** folder of your [library](/docs/get-started/library/). From there, you can share the app with other users in your organization. 
 
@@ -321,13 +321,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Enterprise Audit - Cloud SIEM - Privileged Account Activity Spike` | Detect anomalous admin/privileged account usage | Count > 0 | Count < = 0 |
 | `Enterprise Audit - Cloud SIEM - Remediation SLA Breach` | Critical incidents resolved beyond the expected SLA (>4 hours) | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Enterprise Audit - Cloud SIEM app (Optional)
+## Upgrade/Downgrade the Enterprise Audit - Cloud SIEM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Audit - Cloud SIEM app (Optional)
+## Uninstalling the Enterprise Audit - Cloud SIEM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

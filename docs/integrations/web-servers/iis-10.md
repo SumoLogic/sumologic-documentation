@@ -102,7 +102,7 @@ Perform the following task to enable HTTP Error Logs on your Windows Server that
 
 If you have not already done so, install and configure an installed collector for Windows by following the [Install a Collector on Windows](/docs/send-data/installed-collectors/windows) documentation.
 
-### Configure source for IIS Access logs
+### Configure source for IIS access logs
 
 This section demonstrates how to configure a Local File Source for IIS Access Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible. To configure a local file source for IIS Access Logs, do the following:
 
@@ -158,7 +158,7 @@ This section demonstrates how to configure a Local File Source for HTTP Error Lo
 
 After a few minutes, your new Source should be propagated down to the Collector and will begin submitting your IIS HTTP Error log files to the Sumo Logic service.
 
-### Configure source for IIS Performance (Perfmon) logs
+### Configure source for IIS performance (perfmon) logs
 
 This section demonstrates how to configure a Windows Performance Source, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). Use the appropriate source for your environment:
 * [Local Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/local-windows-performance-monitor-log-source) (**recommended**)
@@ -432,7 +432,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Overview.png')} alt="IIS Overview" />
 
-### HTTP Error
+### HTTP error
 
 The **IIS - HTTP Error** dashboard provides detailed information on IIS error logging in HTTP. Dashboard panels show details on error events, top client and server IP addresses, top protocol versions, and protocol status. Panels also show information on top reason phrases and verbs associated with HTTP errors, as well as top request details by reason.
 
@@ -443,7 +443,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-HTTP-Error.png')} alt="IIS HTTP Error" />
 
-### Performance Snapshot
+### Performance snapshot
 
 The **IIS - Performance Snapshot** dashboard provides detailed information on your IIS infrastructure integrity and performance. Dashboard panels show details on Web Service uptime, active connections, requests, user activity, and total bytes transferred. Panels also provide HTTP Service Request Queues details, such as arrivals, queue size, cache hit rate, and rejection rate.
 
@@ -456,7 +456,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Performance-Snapshot.png')} alt="IIS Performance Snapshot" />
 
-### Performance Trends
+### Performance trends
 
 The **IIS - Performance Trends** dashboard provides details on ISS infrastructure trends for requests, active connections, bytes received and sent, files received and sent, queue size, arrival rate, and cache hit rate.
 
@@ -466,7 +466,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Performance-Trends.png')} alt="IIS Performance Trends" />
 
-### Threat Analysis
+### Threat analysis
 
 The **IIS - Threat Analysis** dashboard provides high-level views of threats throughout your IIS network. Dashboard panels display visual graphs and detailed information on Threats by Client IP, Threats by Actors, and Threats by Malicious Confidence.
 
@@ -482,13 +482,13 @@ The **IIS - Latency** dashboard provides visual graphs and detailed information 
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Latency.png')} alt="IIS Latency" />
 
-### Web Server Operations
+### Web server operations
 
 The **IIS - Web Server Operations** dashboard provides visual graphs and detailed information on server operation errors in your IIS infrastructure. Dashboard panels show server errors by the server, server errors over time, server error outliers, and redirections by the server. Panels also show client errors by the server, client error outliers, top URLs with 404 errors, and response codes over time.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Web-Server-Operations.png')} alt="IIS Web Server Operations" />
 
-### Requests Stats
+### Requests stats
 
 The **IIS - Requests Stats** dashboard provides visual graphs and statistics for requests made throughout your IIS infrastructure. Dashboard panels show the number of requests, request methods, request outliers, and requests by server. Panels also show details on GET, PUT, POST, and DELETE requests, as well as requests time compare and unique visitors outlier.
 
@@ -500,25 +500,25 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Requests-Stats.png')} alt="IIS Requests Stats" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **IIS - Visitor Access Types** Dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Access-Types.png')} alt="IIS Visitor Access Types" />
 
-### Visitor Locations  
+### Visitor locations  
 
 The **IIS - Visitor Locations** Dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by US region over time.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Locations.png')} alt="IIS Visitor Locations" />
 
-### Visitor Traffic Insights
+### Visitor traffic insights
 
 The **IIS - Visitor Traffic Insights** Dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Traffic-Insights.png')} alt="IIS Visitor Traffic Insights" />
 
-### Application Pool
+### Application pool
 
 The **IIS - Application Pool** dashboard provides a high-level view of the Application Pool State, Information, and Worker Process Metrics.
 
@@ -536,7 +536,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-ASP.NET.png')} alt="IIS ASP.NET" />
 
-### ASP.NET Applications
+### ASP.NET applications
 
 The **IIS - ASP.NET Applications** dashboard provides a high-level view of the ASP.NET application performance counters.
 
@@ -553,7 +553,7 @@ Use this dashboard to monitor the following key metrics:
 <img src={useBaseUrl('img/integrations/web-servers/IIS-ASP.NET-Applications.png')} alt="IIS ASP.NET Applications" />
 
 
-### Cache Performance
+### Cache performance
 
 The **IIS - Cache Performance** dashboard provides a high-level view of the Web Service Cache Counters object including cache counters specific to the World Wide Web Publishing Service.
 
@@ -567,7 +567,7 @@ Use this dashboard to monitor the following key metrics:
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Cache-Performance.png')} alt="IIS Cache Performance" />
 
 
-### Web Service
+### Web service
 
 The **IIS - Web Service** dashboard provides a high-level view of the Web Service object including counters specific to the World Wide Web Publishing Service.
 

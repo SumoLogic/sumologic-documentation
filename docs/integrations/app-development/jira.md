@@ -401,7 +401,7 @@ You will configure an installed collector on your Jira host with three local fil
     * **Source Category**. Set to: `Atlassian/Jira/Server/Catalina`
 
 
-### Step 2: Configure hosted collector to receive Webhooks
+### Step 2: Configure hosted collector to receive webhooks
 
 In this step, you create a host collector to receive webhooks from Jira, and set up an HTTP source on it.
 
@@ -481,7 +481,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jira-catalina.png')} alt="Jira" />
 
-### Issue Overview
+### Issue overview
 
 The **Jira - Issue Overview** dashboard provides a high-level view of Jira issue activities, so you can monitor work from creation to completion. The panels display analytics for issues that have been created, closed, reopened, and still in progress.
 
@@ -493,7 +493,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/jira-overview1.png')} alt="Jira" />
 
 
-### Issues Details
+### Issues details
 
 The **Jira - Issues Details** dashboard provides insights into Jira issues, showing analytics on open, closed, and reopened issues. Panels also display details on issue assignments and escalations and the average time to close issues, allowing you to prioritize and strategize issue management.
 
@@ -506,7 +506,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/jira-issue-details.png')} alt="Jira" />
 
 
-### Recent Issue Changes
+### Recent issue changes
 
 The **Jira - Recent Issue Changes** dashboard tracks recent progress of Jira issues. You can view detailed information on the type of issue, including when it was created, its status, assignee, and a summary of the issue.
 
@@ -529,7 +529,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/jira-security.png')} alt="Jira" />
 
 
-### Sprints Events
+### Sprints events
 
 The **Jira - Sprints Events** dashboard provides insights on sprint events in Jira, including the number of sprint events, event trends, and sprints closed and created.
 
@@ -540,7 +540,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/jira-sprints-events.png')} alt="Jira" />
 
 
-### User Events
+### User events
 
 The **Jira - User Events** dashboard provides information about user events in Jira, including the number of user events, trends, and users that have been updated, created, and deleted.
 
@@ -550,13 +550,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jira-user-events.png')} alt="Jira" />
 
-## Upgrade/Downgrade the Jira app (Optional)
+## Upgrade/Downgrade the Jira app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Jira app (Optional)
+## Uninstalling the Jira app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

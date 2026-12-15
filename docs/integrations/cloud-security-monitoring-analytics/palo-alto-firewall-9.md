@@ -189,13 +189,13 @@ The **Palo Alto 9 - Security Monitoring - TRAFFIC Log Overview** dashboard provi
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Palo-Alto-Security-Monitoring-TRAFFIC-Log-Overview.png')} alt="Palo Alto 9 Security Dashboards" />
 
-## Upgrade/Downgrade the PAN Firewall 9 Security app (Optional)
+## Upgrade/Downgrade the PAN Firewall 9 Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PAN Firewall 9 Security app (Optional)
+## Uninstalling the PAN Firewall 9 Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

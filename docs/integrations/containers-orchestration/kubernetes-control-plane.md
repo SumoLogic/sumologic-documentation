@@ -162,7 +162,7 @@ To install the app, do the following:
 Template variables provide dynamic dashboards that can rescope data on the fly. As you apply variables to troubleshoot through your dashboard, you view dynamic changes to the data for a quicker resolution to the root cause. You can use template variables to drill down and examine the data on a granular level. For more information, see [Filter with template variables](/docs/dashboards/filter-template-variables.md).
 :::
 
-### API Server
+### API server
 
 The **Kubernetes - API Server** dashboard displays information on the API server logs, which is the control plane component that exposes the Kubernetes API. Panels show details on the API server errors, warnings, and activities.
 
@@ -176,7 +176,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_CP_API_Server.png')} alt="Kubernetes control plane dashboards" />
 
-### Controller Manager
+### Controller manager
 
 The **Kubernetes - Controller Manager** dashboard displays information on the controller manager, providing visibility into the core control loops for Kubernetes.
 
@@ -189,7 +189,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_CP_Controller_Manager.png')} alt="Kubernetes control plane dashboards" />
 
-### Kube System
+### Kube system
 
 The **Kubernetes - Kube System** dashboard provides insights into the health of the kube system, including details on resource utilization.
 
@@ -212,7 +212,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/K8s_CP_Scheduler.png')} alt="Kubernetes control plane dashboards" />
 
-### Security Audit Events
+### Security audit events
 
 This dashboard relies on Falco. If the Dashboard is not populated, enable Falco by setting the flag `"falco:enabled"` as `"true"` in values.yaml as described [on this page](/docs/send-data/kubernetes/install-helm-chart).
 

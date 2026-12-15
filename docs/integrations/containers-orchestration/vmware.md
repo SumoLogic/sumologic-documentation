@@ -91,7 +91,7 @@ pip install -r requirements.txt
 6. Edit the **cron_vcenter_events.sh** script, changing the `SCRIPT_PATH` variable to reflect the **absolute path** where the script resides. If you have multiple vCenter servers, create a new line for each one.
 
 
-### Step 2: Set up the Sumo Logic Installed Collector
+### Step 2: Set up the Sumo Logic installed collector
 
 Our Installed Collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
 
@@ -449,13 +449,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/VMware-CPU.png')} alt="VMware dashboards" />
 
-## Upgrade/Downgrade the VMware app (Optional)
+## Upgrade/Downgrade the VMware app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the VMware app (Optional)
+## Uninstalling the VMware app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

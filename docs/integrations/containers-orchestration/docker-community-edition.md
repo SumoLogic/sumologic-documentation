@@ -143,7 +143,7 @@ _sourceCategory=docker  ("\"status\":\"create\"" or "\"status\":\"start\"")  id 
 ```
 
 
-## Collecting Data from Docker Containers
+## Collecting data from Docker containers
 
 There are several ways you can use Sumo Logic with Docker:
 * Use Sumo Logic Collector's Docker sources for logs and stats. With this option, you can deploy a containers collector, or use an installed collector:
@@ -282,7 +282,7 @@ At this point, Sumo Logic should be receiving Docker data. For an example of log
 For information about the dashboards provided by the Sumo Logic app for Docker, see [Docker app Dashboards](#viewing-docker-ce-dashboards).
 
 
-## Defining Container Filters  
+## Defining container filters  
 
 In the **Container Filter** field, you can enter a comma-separated list of one or more of the following types of filters:
 * A specific container name, for example, `my-container`
@@ -390,7 +390,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Container Actions.** Displays the number of Container actions in a stacked column chart on a timeline for the last seven days.
 
 
-### CPU Performance
+### CPU performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_cpu_performance.png')} alt="Docker CE dashboards" />
 
@@ -405,7 +405,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Throttled Time (Second) by Container.** Shows the throttled time per second by Container on a line chart on a timeline for the last 15 minutes.
 
 
-### Memory Performance
+### Memory performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_memory_performance.png')} alt="Docker CE dashboards" />
 
@@ -422,7 +422,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Swap Size by Container.** Provides details on the swap size by Container in an area chart on a timeline for the last hour.
 
 
-### Network Performance
+### Network performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_network_performance.png')} alt="Docker CE dashboards" />
 
@@ -440,13 +440,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Receive Errors by Container.** Displays the number of received errors by container in a bar chart for the last hour.
 
-## Upgrade/Downgrade the Docker CE app (Optional)
+## Upgrade/Downgrade the Docker CE app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Docker CE app (Optional)
+## Uninstalling the Docker CE app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

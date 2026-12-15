@@ -148,13 +148,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/pci-compliance/PCI-Compliance-For-Palo-Alto-Networks-9-PCI-Req-02-04-Insecure-Data-In-Transit.png')} alt="Palo Alto 9 dashboards" />
 
-## Upgrade/Downgrade the PCI for Palo Alto Networks 9 app (Optional)
+## Upgrade/Downgrade the PCI for Palo Alto Networks 9 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI for Palo Alto Networks 9 app (Optional)
+## Uninstalling the PCI for Palo Alto Networks 9 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -174,14 +174,14 @@ The sections below provide instructions for installing a collector on a Puppet M
 Follow the instructions in [Access Keys](/docs/manage/security/access-keys) to create a Sumo Logic access ID and key. You’ll need to supply them when you set up a collector on the Puppet Master host in the following step.
 
 
-### Step 2: Install collector on Puppet Master
+### Step 2: Install collector on Puppet master
 
 In this step you install a collector on the Puppet Master host. Follow the instructions on [Install a Collector on Linux](/docs/send-data/installed-collectors/linux).
 
 Puppet Master only runs on Linux.
 
 
-### Step 3: Configure local file source for Puppet Server logs
+### Step 3: Configure local file source for Puppet server logs
 
 In this step, you add a local file source to the installed collector you created in [Step 2](#step-2-install-collector-on-puppet-master). The local file source will receive Puppet Server logs.  
 
@@ -192,7 +192,7 @@ Follow the steps on [Local File Source](/docs/send-data/installed-collectors/sou
 * For **Advanced Options**, accept the default values.
 
 
-### Step 4: Configure local file source for Puppet Server Access logs
+### Step 4: Configure local file source for Puppet server access logs
 
 In this step, you add another local file source to the installed collector you created in [Step 2](#step-2-install-collector-on-puppet-master). The local file source will receive Puppet Server Access logs.
 
@@ -203,7 +203,7 @@ Follow the steps on [Local File Source](/docs/send-data/installed-collectors/sou
 * For **Advanced Options**, accept the default values.
 
 
-### Step 5: Configure Puppet Reports script source
+### Step 5: Configure Puppet reports script source
 
 Puppet reports are in YAML format. They need to be converted into JSON format before Sumo Logic ingests them.
 
@@ -354,25 +354,25 @@ See an overview of Puppet activity, including puppet versions, environments, ser
 
 <img src={useBaseUrl('img/integrations/app-development/puppet-overview.png')} alt="puppet" />
 
-### Error Analysis
+### Error analysis
 
 See an analysis of errors in Puppet Master and nodes.
 
 <img src={useBaseUrl('img/integrations/app-development/puppet-error-analysis.png')} alt="puppet" />
 
-### Node Puppet Runs Analysis
+### Node Puppet runs analysis
 
 See an analysis of puppet runs on nodes, including resources analysis, average time to apply, node puppet activity.
 
 <img src={useBaseUrl('img/integrations/app-development/puppet-node-puppet-runs-analysis.png')} alt="puppet" />
 
-## Upgrade/Downgrade the Puppet app (Optional)
+## Upgrade/Downgrade the Puppet app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Puppet app (Optional)
+## Uninstalling the Puppet app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

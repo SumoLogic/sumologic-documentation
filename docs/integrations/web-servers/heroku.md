@@ -66,7 +66,7 @@ There are two ways to send Heroku logs to Sumo Logic.
 We recommended attaching a Heroku add-on just after creating an app or running the `heroku create` command to help observe Heroku logs for all events that may follow for the app.
 :::
 
-### Collecting logs via HTTPS Log Drain
+### Collecting logs via HTTPS log drain
 
 A HTTPS Log Drain can be attached to a Heroku application via the CLI.
 
@@ -152,12 +152,12 @@ In addition, the following features are not supported:
 * Password Policies
 * SAML
 
-#### Heroku Support
+#### Heroku support
 
 All Sumo Logic add-on for Heroku support questions should be submitted to a [Heroku Support Channel](https://devcenter.heroku.com/articles/support-channels).  
  
 
-## Collecting Metric Logs for Heroku
+## Collecting metric logs for Heroku
 
 The Heroku Labs log-runtime-metrics feature adds experimental support for enabling visibility into load and memory usage for running dynos. Per-dyno stats on memory use, swap use, and load average are inserted into the app’s log stream where they can be seen via `heroku logs --tail`, used for graphs or alerting via an add-on which consumes app logs, or sent to a log drain. There is no cost incurred by enabling this feature.
 
@@ -179,7 +179,7 @@ Disabling log-runtime-metrics for example-app... done
 heroku restart
 ```
 
-## (Optional) Set up field extraction rules for applications
+## (Optional) set up field extraction rules for applications
 
 This step is optional, but recommended, as it makes easier for you to query your Heroku application logs in Sumo Logic. When Sumo Logic ingests Heroku application logs, it attaches the `_sourceName` metadata field to the the data. The `_sourceName` Sumo Logic assigns varies by application—its value is the unique identifier for the Logplex drain assigned to the application.
 
@@ -219,7 +219,7 @@ import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 While using the **Sumo Add-on**, the value `_sourceCategory=heroku` should be used while installing the app.
 :::
 
-## Viewing Heroku Dashboards
+## Viewing Heroku dashboards
 
 import ViewDash from '../../reuse/apps/view-dashboards.md';
 
@@ -297,7 +297,7 @@ The **Heroku - Application** dashboard demonstrates the use cases for Heroku app
 - **App Deployment/Release Trend by User**. Shows the count of application deployments/releases created by application owners in Heroku over a period of time.
 - **App Deployment Commits by User**. Shows the list of commit ids created by application owners for application deployments in Heroku.
 
-### Memory Metrics
+### Memory metrics
 
 The **Heroku - Memory Metrics** dashboard demonstrates the use cases for the metrics which are reported for memory consumption and swap. This dashboard has two filter variables namely, `dyno` and `log_drain`.
 
@@ -315,7 +315,7 @@ The **Heroku - Memory Metrics** dashboard demonstrates the use cases for the met
 - **Pages Written to Disk (memory_pgpgout)**. The cumulative total of the pages written to disk. Sudden high variations on this number can indicate short duration spikes in swap usage. The other memory related metrics are point in time snapshots and can miss short spikes.
 - **Pages Read from Disk (memory_pgpgin)**. The cumulative total of the pages read from disk. As with the previous metric, watch out for sudden variations.
 
-### CPU Load Metrics
+### CPU load metrics
 
 The **Heroku - CPU Load Metrics** dashboard demonstrates the use cases for the metrics which are reported for CPU load average. This dashboard has two filter variables namely, `dyno` and `log_drain`.
 
@@ -329,7 +329,7 @@ The **Heroku - CPU Load Metrics** dashboard demonstrates the use cases for the m
 - **Load Average 5m (load_avg_5m)**. The load average for the dyno in the last 5 minutes. Computed in the same manner as 1m load average.
 - **Load Average 15m (load_avg_15m)**. The load average for the dyno in the last 15 minutes. Computed in the same manner as 1m load average.
 
-### Infrastructure Errors
+### Infrastructure errors
 
 The **Heroku - Infrastructure Errors** dashboard demonstrates the use cases for Heroku infrastructure errors, providing information about different types of errors and other observations. It also shows the trends of these Heroku infrastructure errors. This dashboard has two filter variables namely, `log_drain` and `application_name`.
 
@@ -341,7 +341,7 @@ The panels of this dashboard try to cover a few error cases from the list of err
 
 <img src={useBaseUrl('img/integrations/web-servers/heroku-infrastructure-errors.png')} style={{border: '1px solid gray'}} alt="Heroku dashboards" />
 
-### Application Errors
+### Application errors
 
 The **Heroku - Application Errors** dashboard demonstrates the use cases for Heroku app errors, providing information about different types of errors and other observations. It also the trends of these Heroku app errors. This dashboard has a single filter variable namely, `log_drain`.
 
@@ -386,13 +386,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Heroku - Router Connection Errors (H13 or H15 or H18)` | Detects H13 (connection closed without response), H15 (idle connection timeout beyond the router's patience), and H18 (server interrupted an in-progress response) errors. These codes often appear in the minutes before a full dyno crash and serve as early warning indicators. | Warning | Count >= 3 |
 | `Heroku - Router Connection Errors (H13 or H15 or H18)` | Detects H13 (connection closed without response), H15 (idle connection timeout beyond the router's patience), and H18 (server interrupted an in-progress response) errors. These codes often appear in the minutes before a full dyno crash and serve as early warning indicators. | Critical | Count >= 5 |
 
-## Upgrade/Downgrade the Heroku app (Optional)
+## Upgrade/Downgrade the Heroku app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Heroku app (Optional)
+## Uninstalling the Heroku app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

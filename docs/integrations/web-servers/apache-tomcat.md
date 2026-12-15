@@ -19,7 +19,7 @@ Before installing the Sumo Logic app, Apache Tomcat needs to be set up and confi
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Apache Tomcat. Configuring log and metric collection for the Apache Tomcat app includes the following tasks.
 
-### Configure Collection for Apache Tomcat
+### Configure collection for Apache Tomcat
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -484,7 +484,7 @@ Once you have finalized your telegraf.conf file, you can start or reload the tel
 
 At this point, Tomcat metrics should start flowing into Sumo Logic.
 
-### Step 2 Configure logs collection
+### Step 2 configure logs collection
 
 This section provides instructions for configuring log collection for Apache Tomcat running on a non-kubernetes environment for the Sumo Logic App for Apache Tomcat.
 
@@ -578,7 +578,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Overview.png')} alt="test" />
 
 
-### Visitor Locations
+### Visitor locations
 
 The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view of Tomcat visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -589,7 +589,7 @@ The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view o
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Visitor-Locations.png')} alt="test" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache Tomcat - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -602,7 +602,7 @@ The **Apache Tomcat - Visitor Traffic Insight** dashboard provides detailed info
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Visitor-Traffic-Insight.png')} alt="test" />
 
-### Web Server Operations
+### Web server operations
 
 The **Apache Tomcat - Web Server Operations** Dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by the server, and the top URIs responsible for 404 responses.
 
@@ -615,7 +615,7 @@ The **Apache Tomcat - Web Server Operations** Dashboard provides a high-level vi
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Web-Server-Operations.png')} alt="test" />
 
-### Logs Timeline Analysis
+### Logs timeline analysis
 
 The **Apache Tomcat - Logs Timeline Analysis** dashboard provides a high-level view of the activity and health of Apache Tomcat servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -625,7 +625,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Logs-Timeline-Analysis.png')} alt="test" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache Tomcat - Outlier Analysis** dashboard provides a high-level view of Apache Tomcat server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -636,7 +636,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Outlier-Analysis.png')} alt="test" />
 
-### Catalina Overview
+### Catalina overview
 
 The **Apache Tomcat - Catalina** dashboard provides information about events such as the startup and shutdown of the Apache Tomcat application server, the deployment of new applications, or the failure of one or more subsystems.
 
@@ -651,7 +651,7 @@ The **Apache Tomcat - Catalina** dashboard provides information about events suc
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Catalina-Overview.png')} alt="test" />
 
-### Garbage Collection
+### Garbage collection
 
 The **Apache Tomcat - Garbage Collector** dashboard provides information on the garbage collection of the Java Virtual Machine.
 
@@ -705,7 +705,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-## Apache Tomcat Alerts
+## Apache Tomcat alerts
 <details>
 <summary>Here are the alerts available for Apache Tomcat (click to expand).</summary>
 <table>

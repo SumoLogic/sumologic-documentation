@@ -158,13 +158,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Enterprise Search Audit - Scanned Bytes Threshold`        | This alert is triggered when query scanned bytes goes over the set threshold value.            | Count > 500     | Count < = 500     |
 
 
-## Upgrade/Downgrade the Enterprise Search Audit app (Optional)
+## Upgrade/Downgrade the Enterprise Search Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Search Audit app (Optional)
+## Uninstalling the Enterprise Search Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

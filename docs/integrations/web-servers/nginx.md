@@ -120,7 +120,7 @@ Modifying these values will cause the Sumo Logic apps to not function correctly.
 4. Verify metrics in Sumo Logic.
 
 
-### Configure Logs Collection
+### Configure logs collection
 
 This section explains the steps to collect Nginx logs from a Kubernetes environment.
 
@@ -331,7 +331,7 @@ Additionally, if you are using Nginx in the Kubernetes environment, the followin
 * `pod_labels_webserver_system`
 * `pod_labels_webserver_farm`
 
-## Viewing Nginx Dashboards
+## Viewing Nginx dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -348,7 +348,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Overview.png')} alt="Nginx Overview" />
 
-### Error Logs
+### Error logs
 
 The **Nginx - Error Logs Analysis** dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, outliers, client requests, request trends, and request outliers.
 
@@ -369,7 +369,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Trends.png')} alt="Nginx Trends" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Nginx -  Outlier Analysis** dashboard provides a high-level view of Nginx server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -381,7 +381,7 @@ You can use schedule searches to send alerts to yourself whenever there is an ou
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Outlier-Analysis.png')} alt="Nginx Outlier Analysis" />
 
-### Threat Intel
+### Threat intel
 
 The **Nginx - Threat Intel** dashboard provides an at-a-glance view of threats to Nginx servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -391,7 +391,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Threat-Intel.png')} alt="Nginx Threat Intel" />
 
 
-### Web Server Operations
+### Web server operations
 
 The **Nginx - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 
@@ -403,7 +403,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-WebServerOperations.png')} alt="Nginx Web Server Operations" />
 
 
-### Visitor Access Types
+### Visitor access types
 
 The **Nginx - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
@@ -415,7 +415,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorAccessTypes.png')} alt="Nginx Visitor Access Types" />
 
 
-### Visitor Locations
+### Visitor locations
 
 The **Nginx - Visitor Locations** dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -425,7 +425,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorLocations.png')} alt="Nginx Visitor Locations" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Nginx - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -436,7 +436,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorTrafficInsight.png')} alt="Nginx Visitor Traffic Insight" />
 
-### Connections and Requests Metrics
+### Connections and requests metrics
 
 The **Nginx - Connections and Requests Metrics** dashboard provides insight into active, dropped connections, reading, writing, and waiting requests.
 

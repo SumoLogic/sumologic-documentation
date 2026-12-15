@@ -15,7 +15,7 @@ This app uses Telegraf and associated input plugins to collect both host and pro
 This app has been validated on Linux(Ubuntu 20.04.2 LTS) and  Windows (Microsoft Windows Server 2019) and higher using Telegraf 1.18.2. This app is not recommended in Kubernetes environments; instead use the [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes).
 
 
-## Collecting metrics for Host and Processes
+## Collecting metrics for Host and processes
 
 We use the Telegraf agent for Host and Process metrics collection. Telegraf runs on the same system and uses the input plugins to obtain host and process metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic.
 
@@ -247,7 +247,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Host-Metrics-TCP.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Overview
+### Process overview
 
 The **Host and Process Metrics - Process Overview** dashboard gives you an at-a-glance view of all the processes by open file descriptors, CPU usage, memory usage, disk read/write operations and thread count. You can drill down from this dashboard to the **Host and Process Metrics - Process Details** dashboard by using the honeycombs or line charts in all the panels.
 
@@ -258,7 +258,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Process-Metrics-Overview.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Details
+### Process details
 
 The **Host and Process Metrics - Process Details** dashboard gives you a detailed view of key process related metrics such as CPU and memory utilization, disk read/write throughput, and major/minor page faults.
 
@@ -270,7 +270,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Process-Metrics-Details.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Trends
+### Process trends
 
 The **Host and Process Metrics - Process Trends** dashboard gives you insight into the state of your processes over time.
 
@@ -318,13 +318,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Host and Process Metrics - Process High Read Rate` | This alert is triggered when a process is reading an unusually high amount of data (> 20 MB/s) over a 5-minute time interval. | > 20 MB/s (Warning) | &lt;= 20 MB/s |
 | `Host and Process Metrics - Process High Write Rate` | This alert is triggered when a process is writing an unusually high amount of data (> 20 MB/s) over a 5-minute time interval. | > 20 MB/s (Warning) | &lt;= 20 MB/s |
 
-## Upgrade/Downgrade the Host and Process Metrics app (Optional)
+## Upgrade/Downgrade the Host and Process Metrics app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Host and Process Metrics app (Optional)
+## Uninstalling the Host and Process Metrics app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

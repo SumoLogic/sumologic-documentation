@@ -288,7 +288,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Overview.png')} alt="Nginx Plus Overview" />
 
-### Error Logs Analysis
+### Error logs analysis
 
 The **Nginx Plus - Error Logs Analysis** dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, and outliers, client requests, request trends, and request outliers.
 
@@ -299,7 +299,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Error-Logs-Analysis.png')} alt="Nginx Plus Error Logs Analysis" />
 
-### Logs Timeline Analysis
+### Logs timeline analysis
 
 The **Nginx Plus - Logs Timeline Analysis** dashboard provides a high-level view of the activity and health of Nginx servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -311,7 +311,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Logs-Timeline-Analysis.png')} alt="tk" />
 
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Nginx Plus -  Outlier Analysis** dashboard provides a high-level view of Nginx server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -325,7 +325,7 @@ You can use schedule searches to send alerts to yourself whenever there is an ou
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Outlier-Analysis.png')} alt="tk" />
 
 
-### Threat Intel
+### Threat intel
 
 The **Nginx Plus - Threat Inte**l dashboard provides an at-a-glance view of threats to Nginx servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -335,7 +335,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Threat-Intel.png')} alt="tk" />
 
 
-### Web Server Operations
+### Web server operations
 
 The **Nginx Plus - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 
@@ -346,7 +346,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Web-Server-Operations.png')} alt="tk" />
 
 
-### Visitor Access Types
+### Visitor access types
 
 The **Nginx Plus - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
@@ -357,7 +357,7 @@ These insights can be useful for planning in which browsers, platforms, and oper
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Visitor-Access-Types.png')} alt="tk" />
 
 
-### Viitor Locations
+### Viitor locations
 
 The **Nginx Plus - Visitor Locations** dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -367,7 +367,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Visitor-Locations.png')} alt="tk" />
 
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Nginx Plus - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -389,7 +389,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Caches.png')} alt="tk" />
 
 
-### HTTP Location Zones
+### HTTP location zones
 
 The **Nginx Plus - HTTP Location Zones** dashboard provides detailed statistics on the frontend performance, showing traffic speed, responses/requests count, and various error responses.
 
@@ -401,7 +401,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-HTTP-Location-Zones.png')} alt="tk" />
 
 
-### HTTP Server Zones
+### HTTP server zones
 
 The **Nginx Plus - HTTP Server Zones** dashboard provides detailed statistics on the frontend performance, showing traffic speed, responses/requests count, and various error responses.
 
@@ -413,7 +413,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-HTTP-Server-Zones.png')} alt="tk" />
 
 
-### HTTP Upstreams
+### HTTP upstreams
 
 The **Nginx Plus - HTTP Upstreams** dashboard provides information about each upstream group for HTTP and HTTPS traffic, showing the number of HTTP upstreams, servers, backup servers, error responses, and health monitoring.
 
@@ -438,7 +438,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Resolvers.png')} alt="tk" />
 
-### TCP/UDP Upstreams
+### TCP/UDP upstreams
 
 The **Nginx Plus - TCP/UDP Upstreams** dashboard provides information about each upstream group for TCP and UDP traffic, showing the number of TCP and UDP upstreams, servers, backup servers, error responses, and health monitoring.
 
@@ -452,7 +452,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-TCP-UDP-Upstreams.png')} alt="tk" />
 
 
-### TCP/UDP Zones
+### TCP/UDP zones
 
 The **Nginx Plus - TCP/UDP Zones** dashboard provides TCP and UDP status zones with charts for connection limiting.
 

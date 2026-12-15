@@ -79,7 +79,7 @@ It’s assumed that you are using the latest helm chart version. If not, upgrade
 :::
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect RabbitMQ metrics from a Kubernetes environment.
 
@@ -133,7 +133,7 @@ For all other parameters, see [this doc](/docs/send-data/collect-from-other-data
 1. Sumo Logic Kubernetes collection will automatically start collecting metrics from the pods having the labels and annotations defined in the previous step.
 2. Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect RabbitMQ logs from a Kubernetes environment.
 
@@ -198,7 +198,7 @@ Configure Logs Collection
     4. Configure a Source
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the HTTP Source URL.
@@ -259,7 +259,7 @@ Once you have finalized your telegraf.conf file, you can start or reload the tel
 * At this point, RabbitMQ metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for RabbitMQ running on a non-Kubernetes environment for the Sumo Logic App for RabbitMQ.
 
@@ -307,7 +307,7 @@ At this point, RabbitMQ logs should start flowing into Sumo Logic.
 </TabItem>
 </Tabs>
 
-## Installing the RabbitMQ App
+## Installing the RabbitMQ app
 
 import AppInstall2 from '../../reuse/apps/app-install-sc-k8s.md';
 
@@ -326,7 +326,7 @@ If you're using RabbitMQ in a Kubernetes environment, the following additional f
 * `pod_labels_messaging_system`
 * `pod_labels_messaging_cluster`
 
-## Viewing the RabbitMQ Dashboards
+## Viewing the RabbitMQ dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -408,7 +408,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### RabbitMQ Alerts
+### RabbitMQ alerts
 
 <table>
   <tr>

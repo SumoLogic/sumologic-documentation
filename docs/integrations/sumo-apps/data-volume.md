@@ -21,7 +21,7 @@ import AppInstallNoDataSourceV2 from '../../reuse/apps/app-install-index-apps-v2
 
 <AppInstallNoDataSourceV2/>
 
-## Viewing Data Volume Dashboards
+## Viewing Data Volume dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -50,7 +50,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-Logs.png')} alt="Data volume dashboards" />
 
 
-### Data Volume Logs by Metadata Fields
+### Data Volume logs by metadata fields
 
 The **Data Volume - Logs** by Metadata Fields dashboard allows you to view log ingest volume by tier, source categories, collectors, and hosts.
 
@@ -73,7 +73,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-Metrics.png')} alt="Data volume dashboards" style={{border: '1px solid gray'}}  />
 
-### Log Spikes
+### Log spikes
 
 The **Data Volume - Log Spikes**  Dashboard helps you quickly identify significant increases in data ingested. Review details of your data ingested for logs.
 
@@ -84,7 +84,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-Log-Spikes.png')} alt="Data volume dashboards" />
 
 
-### Capacity Utilization
+### Capacity utilization
 
 The **Data Volume - Capacity Utilization** dashboard provides views of subscribed, actual, and percentage capacity utilization for logs and metrics.
 
@@ -123,13 +123,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Data Volume - Monthly plan limit alert`   | This alert is generated when total log ingest for the current billing period reaches 85% or more (configurable). Ensure the query is updated with `daily_gb_limit` (GB/day) and `billing_start / billing_end` (day of month) before enabling. | Count > 85      | Count < = 85      |
 | `Data Volume - Usage spike alert`  | This alert is generated when the current hour’s ingestion (GB) for a source category exceeds its highest hourly volume from the past four weeks by the set threshold percentage value. | Count > 50      | Count < = 50      |
 
-## Upgrade/Downgrade the Data Volume app (Optional)
+## Upgrade/Downgrade the Data Volume app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Data Volume app (Optional)
+## Uninstalling the Data Volume app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

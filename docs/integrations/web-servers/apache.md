@@ -81,10 +81,10 @@ webserver_system=apache webserver_farm=* HTTP (40* OR 41* OR 42* OR 43* OR 44* o
 | limit 5
 ```
 
-### Apache app Searches
+### Apache app searches
 The predefined searches in the Apache app are based on the Apache Access logs and Apache Error logs.
 
-#### Searches based on Apache Access logs
+#### Searches based on Apache access logs
 * Apache - All HTTP Response codes with their count
 * Apache - Client Errors (4xx response codes) per day
 * Apache - HTTP status code summary over time
@@ -100,7 +100,7 @@ The predefined searches in the Apache app are based on the Apache Access logs an
 * Apache - Traffic volume and bytes served per day
 
 
-#### Search based on Apache Error logs
+#### Search based on Apache error logs
 * Apache - Critical log messages
 * Apache - Log Level counts
 * Apache - Server start and stop events
@@ -445,7 +445,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Overview.png')} alt="test" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache -  Outlier Analysis** dashboard helps you quickly identify outliers for key Apache metrics such as bytes served, number of visitors, server errors, and client errors.
 
@@ -454,7 +454,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Trends.png')} alt="test" />
 
-### Threat Analysis
+### Threat analysis
 
 The **Apache - Threat Intel** dashboard provides an at-a-glance view of incoming threats to your Apache servers based on known malicious IP addresses.
 
@@ -465,7 +465,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Threat_Analysis.png')} alt="test" />
 
-### Visitor Locations
+### Visitor locations
 
 The **Apache - Visitor Locations** dashboard provides a high-level view of Apache visitor geographic locations both worldwide and in the United States.
 
@@ -474,7 +474,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Panel_filter.png')} alt="test" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **Apache - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, device types, and operating systems.
 
@@ -483,7 +483,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Visitor_Access_Types.png')} alt="test" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache - Visitor Traffic Insight** dashboard provides summarized information on the top URLs, referrers, search terms, and media types served.
 
@@ -492,7 +492,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Visitor_Traffic_Insight.png')} alt="test" />
 
-### Web Server Operations
+### Web server operations
 
 The **Apache - Web Server Operations** Dashboard provides an at-a-glance  view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors and URLs.
 
@@ -501,7 +501,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Web_Server_Operations.png')} alt="test" />
 
-### Request State Analysis
+### Request state analysis
 
 The **Apache - Request State Analysis** dashboard shows trends around the state of incoming requests to your Apache web servers.
 
@@ -511,7 +511,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Request-State-Analysis.png')} alt="test" />
 
 
-### Server Resource Utilization
+### Server resource utilization
 
 The **Apache - Server Resource Utilization** dashboard shows the CPU resource utilization and load across threads and CPU of your Apache web servers.
 
@@ -522,7 +522,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Server-Resource-Utilization.png')} alt="test" />
 
 
-### Server Status
+### Server status
 
 The **Apache - Server Status** dashboard shows information related to the state of your Apache server and includes information such as requests and bytes served and latency information on the number of requests served, time taken to serve the request, and bytes served.
 
@@ -556,7 +556,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 </details>
 
 
-## Apache Metrics
+## Apache metrics
 
 <details>
 <summary>Here are the metrics available for Apache (click to expand).</summary>

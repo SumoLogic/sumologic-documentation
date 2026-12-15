@@ -59,7 +59,7 @@ These metrics are then forwarded to Sumo Logic HTTP Source. The collection start
 
 <TabItem value="non-k8s">
 
-### Step 1: Metric Collection in Non-Kubernetes Environment
+### Step 1: Metric collection in Non-Kubernetes environment
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for JMX. Follow the below instructions to set up the metric collection.
 1. **Configure metrics for JMX**. To configure JMX metrics using Jolokia, do the following:
@@ -172,7 +172,7 @@ telegraf --config /path/to/telegraf.conf
 </TabItem>
 <TabItem value="k8s">
 
-### Step 2: Metric Collection in Kubernetes Environment
+### Step 2: Metric collection in Kubernetes environment
 
 The following steps assume you are collecting JMX metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
@@ -340,7 +340,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/JMX_CPU.png')} alt="jmx dashboard" />
 
 
-### Garbage Collector
+### Garbage collector
 
 The **JMX - Garbage Collector** dashboard shows key Garbage Collector statistics like the duration of the last GC run, objects collected, threads used, and memory cleared in the last GC run of your java virtual machine.
 
@@ -363,7 +363,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/JMX_Thread.png')} alt="jmx dashboard" />
 
 
-### Memory Pool
+### Memory pool
 
 The **JMX - Memory Pool** dashboard provides key information about the memory pool usage, peak usage, collection usage, garbage collection across various memory pools of your Java virtual machine.
 
@@ -374,7 +374,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/JMX_MemoryPool.png')} alt="jmx dashboard" />
 
-### Class Loading and Compilation
+### Class loading and compilation
 
 The **JMX - Class Loading and Compilation** dashboard shows key information about the rate of total loaded class, compilation time, unloaded classes of your java virtual machine.
 
@@ -384,13 +384,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/JMX_ClassLoadingCompilation.png')} alt="jmx dashboard" />
 
-## Upgrade/Downgrade the JMX app (Optional)
+## Upgrade/Downgrade the JMX app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the JMX app (Optional)
+## Uninstalling the JMX app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

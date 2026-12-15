@@ -210,11 +210,11 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Flex - Overview** dashboard displays the amount of data that you are ingesting and scanning in logs. It also helps you understand how much data you are ingesting in Metrics and Tracing.<br/><img src="https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Flex/Flex-Overview.png" alt="Flex Overview" style={{border:'1px solid gray'}} width="800" /> 
 
-### Capacity Utilization
+### Capacity utilization
 
 The **Flex - Capacity Utilization** dashboard displays the subscribed, actual, and percentage capacity utilization for logs and metrics.<br/><img src="https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Flex/Flex-Capacity-Utilization.png" alt="Flex Overview" style={{border:'1px solid gray'}} width="800" /> 
 
-### Credits Consumed
+### Credits consumed
 
 The **Flex - Credits Consumed** dashboard provides visibility into the total amount of [Sumo Logic Credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts) consumed by your organization. This allows you to monitor and control search costs.<br/><img src="https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Flex/Flex-Credits-Consumed.png" alt="Flex Overview" style={{border:'1px solid gray'}} width="800" /> 
 
@@ -222,7 +222,7 @@ The **Flex - Credits Consumed** dashboard provides visibility into the total amo
 The `credits_conversion` parameter indicates the credits consumed per 1 GB of scan. The credits conversion used in the dashboard and saved searches might be different from what is defined in your contract (Credits Table) based on your account subscription type, so update this parameter for accurate calculation. Check with your account executive to determine this value for your account.
 :::
 
-### Feature Level Scan Volume
+### Feature level scan volume
 
 The **Flex - Feature Level Scan Volume** dashboard provides visibility into the scan volume at a feature level to monitor and control cost at a feature level.<br/><img src="https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Flex/Flex-Feature-Level-Scan-Volume.png" alt="Flex Overview" style={{border:'1px solid gray'}} width="800" />
 
@@ -230,7 +230,7 @@ The **Flex - Feature Level Scan Volume** dashboard provides visibility into the 
 The `credits_conversion` parameter indicates the credits consumed per 1 GB of scan. The credits conversion used in the dashboard and saved searches might be different from what is defined in your contract (Credits Table) based on your account subscription type, so update this parameter for accurate calculation. Check with your account executive to determine this value for your account.
 :::
 
-### Log Spikes
+### Log spikes
 
 The **Flex - Log Spikes** dashboard helps to review details of your data ingested for logs.<br/><img src="https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Flex/Flex-Log-Spikes.png" alt="Flex Overview" style={{border:'1px solid gray'}} width="800" />
 
@@ -262,13 +262,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Flex - Data Scan Volume Threshold Breach` | This alert is generated when the daily average scan volume goes above the set threshold value. | Count > 100 | Count < = 100 |
 | `Flex - Expensive Query Detection Alert` | This alert is triggered when consumed credits for any specific query cross the set threshold value. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Flex app (Optional)
+## Upgrade/Downgrade the Flex app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Flex app (Optional)
+## Uninstalling the Flex app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

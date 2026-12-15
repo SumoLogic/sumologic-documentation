@@ -108,7 +108,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Data Scanned Overview
+### Data scanned overview
 
 The **Infrequent Data Tier - Data Scanned Overview** dashboard provides visibility into the total amount of data scanned by infrequent queries. This allows you to monitor and control on-demand search costs for the Infrequent Tier.
 
@@ -120,7 +120,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/IDT_Data_Scanned_Overview.png')} alt="test" />
 
-### Data Scanned by Users
+### Data scanned by users
 
 The **Infrequent Data Tier - Data Scanned by Users** dashboard provides insights into the amount of infrequent data scanned by specific users, user trends, and the geographic locations of users.
 
@@ -132,7 +132,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/IDT_Data_Scanned_by_Users.png')} alt="IDT_Data_Scanned_by_Users" />
 
-### Query Analysis
+### Query analysis
 
 The **Infrequent Data Tier - Query Analysis** dashboard provides visibility into the Infrequent Data Tier queries that are most expensive, as well as detailed information on the queries.
 
@@ -143,7 +143,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/IDT_Query_Analysis.png')} alt="IDT_Query_Analysis" />
 
-### Credits Consumed
+### Credits consumed
 
 The **Infrequent Data Tier - Credits Consumed** dashboard provides visibility into the total amount of Cloud Flex Credits your organization has consumed with infrequent queries. This allows you to monitor and control on-demand search costs for the Infrequent Tier.
 
@@ -172,13 +172,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Infrequent Data Tier - Per-User Infrequent Data Scan Over-Consumption` | This alert is triggered when unusually high cumulative scan volume is detected for a single user. | Count > 0 | Count < = 0 |
 
 
-## Upgrade/Downgrade the Infrequent Data Tier app (Optional)
+## Upgrade/Downgrade the Infrequent Data Tier app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Infrequent Data Tier app (Optional)
+## Uninstalling the Infrequent Data Tier app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

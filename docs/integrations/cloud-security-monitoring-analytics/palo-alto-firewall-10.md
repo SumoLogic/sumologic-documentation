@@ -189,13 +189,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Palo Alto Firewall 10 - Vertical Port Scan Detected` | This alert is triggered when a single source IP scans multiple destination ports on one host, indicating vertical port scanning activity. | Count > 5 | Count < = 5 |
 | `Palo Alto Firewall 10 - Horizontal Port Scan Detected` | This alert is triggered when a single source IP contacts many destination hosts on the same port, indicating horizontal port scanning or worm-like lateral spread. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the PAN Firewall 10 Security app (Optional)
+## Upgrade/Downgrade the PAN Firewall 10 Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PAN Firewall 10 Security app (Optional)
+## Uninstalling the PAN Firewall 10 Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

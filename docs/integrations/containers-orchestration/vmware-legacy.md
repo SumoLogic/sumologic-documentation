@@ -17,7 +17,7 @@ The Sumo Logic App for VMware allows you to:
 * Troubleshoot VMware farms and find issues related to over-provisioning VMs, "noisy neighbors", changes to configuration, and VM movement.
 * Monitor the entire VMware infrastructure through real-time Dashboards that provide insight into key metrics such as VM CPU, memory and disk utilization. Determine capacity constrained and under-provisioned physical hosts and idle VMs to improve deployment strategy and optimize cost.
 
-### Software Versions
+### Software versions
 
 The Sumo Logic App for VMware works with vCenter and vSphere 5.0, 5.1.0.1, 5.0.0.2, 5.5, and 6.0.
 
@@ -63,7 +63,7 @@ _sourceCategory=esx_perf OR _sourceCategory=vcenter_log "Memory" AND "NonKernel 
 ```
 
 
-### Sumo Logic Scripts for VMware
+### Sumo Logic scripts for VMware
 
 The Sumo Logic scripts required to work with the app are located at [sumo-vsphere-ulm.zip](https://s3.amazonaws.com/appdevstore/VMWare/sumo-vsphere-ulm.zip).
 
@@ -72,13 +72,13 @@ For vMA 6.0, use the script package for vSphere 5.5.
 Make sure to download the package for your version of vMA and vCenter.
 
 
-## Collect logs for the VMware (Legacy) App
+## Collect logs for the VMware (Legacy) app
 
 A newer app, [VMware ULM](/docs/integrations/containers-orchestration/vmware), is available. The App on this page is based on the vMA technology running on legacy vSphere versions 6.0 and prior. The vMA technology is no longer supported by VMware.
 
 The logs collected from vCenter Servers enable you to use the Sumo Logic Application for VMware search, visualize, and analyze vCenter Server Events and Performance Data in real time to enable monitoring and detect important events within your virtual environment.
 
-### Setting up a vMA Server to Collect Data
+### Setting up a vMA server to collect data
 
 Before setting up a source to collect data, you'll need to install vMA through the vCenter Server (if it's not already installed) and then download and install a [Collector](/docs/send-data/installed-collectors/collector-installation-reference/download-collector-from-static-url).
 
@@ -131,7 +131,7 @@ Connect to <your vCenter Server> failed. Server SHA-1 thumbprint: <Your vCenter 
 ```
 
 
-### Step 2: Download and Install the Collector on vMA
+### Step 2: Download and install the collector on vMA
 
 1. Download the appropriate Collector executable from this topic: [Download a Collector from a Static URL](/docs/send-data/installed-collectors/collector-installation-reference/download-collector-from-static-url).
 2. On the vMA machine, use **wget** or **curl** to download the file from the URL. The URL needs to be enclosed in double-quotes to work with **wget**. For example:
@@ -152,12 +152,12 @@ $ sudo ./SumoCollector.sh
 4. The Collector runs as a service and starts automatically after installing or rebooting.
 
 
-## Collecting Event Messages
+## Collecting event messages
 
 An event is an action that triggers an event message on a vCenter Server. Event messages are not logged, but are instead stored in the vCenter Server database. Sumo Logic for VMware retrieves these messages using the vSphere Perl SDK that comes with vMA (by default).
 
 
-### Step 1: Configure a Syslog Source for the Collector  
+### Step 1: Configure a Syslog source for the collector  
 
 A Sumo Logic [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) operates like a Syslog server listening on the designated port to receive Syslog messages.
 
@@ -174,7 +174,7 @@ A Sumo Logic [Syslog Source](/docs/send-data/installed-collectors/sources/syslog
 1. Click **Save**.
 
 
-### Step 2: Configure Logs to be Collected
+### Step 2: Configure logs to be collected
 
 1. On the vMA, create a directory to hold all Sumo Logic scripts, found under [Sumo Logic Scripts for VMware](/docs/integrations/containers-orchestration/vmware-legacy). Name the directory **/var/log/vmware** or something similar.
 2. Download the Sumo Logic VMware scripts using the **vSphere5.0.gz** and **vSphere5.5.gz** links on [this](/docs/integrations/containers-orchestration/vmware-legacy) page, then put them in the directory you just created.
@@ -191,11 +191,11 @@ You'll need to have the `LD_LIBRARY_PATH` env variable in the crontab line. For 
 */2 * * * * LD_LIBRARY_PATH=:/opt/vmware/vma/lib64:/opt/vmware/vma/lib /var/log/vmware/cron_vcenter_events.sh
 ```
 
-## Collect Performance Logs
+## Collect performance logs
 
 Collecting performance logs involves using VMware tools and scripts running on vMA to extract performance statistics.
 
-### Step 1: Configure a Local File Source
+### Step 1: Configure a local file source
 
 Configure a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 
@@ -209,7 +209,7 @@ Configure a [Local File Source](/docs/send-data/installed-collectors/sources/loc
 1. Click **Save**.
 
 
-### Step 2: Configure Performance Logs for Collection
+### Step 2: Configure performance logs for collection
 
 Before collecting can begin, you'll need to invoke scripts to transform the performance data from the **resxtop** utility so it's delivered in a format that Sumo Logic can consume.
 
@@ -274,12 +274,12 @@ domain_name\user_name password:
 
 7. Create a cron job to periodically run the **cron_vcenter_perf.sh** script. For example, to run the script every 15 minutes, it would look like:
 
-## Understand vCenter Scripts
+## Understand vCenter scripts
 
 In this section, we'll walk you through a few important tasks that involve the `query_vCenter.pl` script, or `query_vCenter5.5.pl`, depending on the exact version you are using. These scripts query the vCenter Server for events.
 
 
-### Troubleshooting and Manual Testing
+### Troubleshooting and manual testing
 
 Test the **query_vCenter.pl** script before setting up a CRON job.
 
@@ -295,7 +295,7 @@ In the standard output, you should see the query time range and the number of ev
 Because the above information is logged into /var/log/message for cron jobs, it's a good idea to monitor /var/log/messages to make sure the collection CRON jobs work well.
 
 
-### Collect Historical Events
+### Collect historical events
 
 By default, the first time **query_vCenter.pl** is called, events from the past 24 hours are collected. Each time the script is called, it writes the timestamp of the last read event in a file named **.timelog** for the next call to pick up.
 
@@ -321,7 +321,7 @@ vi-admin@vma1:~> export SCRIPT_PATH=/var/log/vmware
 Once this command completes successfully, you can begin to pick up ongoing events by setting up the CRON job as described in step 2 of [Collecting Event Messages](#collecting-event-messages).
 
 
-## Segmenting Performance Collection
+## Segmenting performance collection
 
 Performance data collection for ESXi servers associated with a vCenter server works by sequentially getting data from each ESXi server. Having a large number of servers associated with a vCenter can cause delays. To avoid delays, you can **parallelize** collection by creating multiple **segments** from the list of ESXi servers associated with a vCenter server. The number of segments would depend on the amount of data you are collecting and how often you would like to collect performance data.
 
@@ -348,7 +348,7 @@ and so on.
 Once you are satisfied with the time it takes for collecting data for a segment, create multiple scripts to collect data for each segment based on the **cron_vcenter_perf.sh** script. Schedule these scripts to run as a cron job according to the desired frequency.
 
 
-## Install the VMware (Legacy) App
+## Install the VMware (Legacy) app
 
 :::warning
 A newer app, [VMware ULM](/docs/integrations/containers-orchestration/vmware), is available. The App on this page is based on the vMA technology running on legacy vSphere versions 6.0 and prior. The vMA technology is no longer supported by VMware.
@@ -360,9 +360,9 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing VMware Dashboards
+## Viewing VMware dashboards
 
-### vCenter Operations Overview
+### vCenter operations overview
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/vmware_app_vcenter_operations.png')} alt="VMware legacy dashboards" />
 
@@ -379,7 +379,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 **Virtual Machine Operations Over Time.** Provides a line chart of virtual machine operations on a timeline for the last week.
 
 
-### System Wide ESXi Performance
+### System wide ESXi performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/vmware_app_system.png')} alt="VMware legacy dashboards" />
 

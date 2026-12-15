@@ -35,7 +35,7 @@ In the Kubernetes environment, we use our Sumo Logic Kubernetes collection. You 
 
 Configuring log and metric collection for the Nginx Ingress app includes the following tasks:
 
-### Configure Nginx Ingress Logs and Metrics Collection
+### Configure Nginx Ingress logs and metrics collection
 
 Sumo Logic supports the collection of logs and metrics data from Nginx Ingress in Kubernetes environments.
 
@@ -90,7 +90,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Overview.png')} alt="Nginx Overview" />
 
-### Error Logs
+### Error logs
 
 
 The **Nginx Ingress - Error Logs Analysis** Dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, outliers, client requests, request trends, and request outliers.
@@ -114,7 +114,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Trends.png')} alt="Nginx Ingress Trends" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Nginx Ingress -  Outlier Analysis** dashboard provides a high-level view of Nginx server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -127,7 +127,7 @@ You can use schedule searches to send alerts to yourself whenever there is an ou
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Outlier-Analysis.png')} alt="Nginx Ingress Outlier Analysis" />
 
-### Threat Intel
+### Threat intel
 
 The **Nginx Ingress - Threat Intel** dashboard provides an at-a-glance view of threats to Nginx servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -136,7 +136,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Threat-Intel.png')} alt="Nginx Ingress Threat Intel" />
 
-### Web Server Operations
+### Web server operations
 
 The Nginx - Web Server Operations dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 
@@ -146,7 +146,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Web-Server-Operations.png')} alt="Nginx Ingress Web Server Operations" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **Nginx Ingress - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
@@ -156,7 +156,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Visitor-Access-Types.png')} alt="Nginx Ingress Visitor Access Types" />
 
-### Visitor Locations
+### Visitor locations
 
 The **Nginx Ingress - Visitor Locations** dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -165,7 +165,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Visitor-Locations.png')} alt="Nginx Ingress Visitor Locations" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Nginx Ingress - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -175,7 +175,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Visitor-Traffic-Insight.png')} alt="Nginx Ingress Visitor Traffic Insight" />
 
-### Connections and Requests Metrics
+### Connections and requests metrics
 
 The **Nginx Ingress - Connections and Requests Metrics** dashboard provides insight into active, dropped connections, reading, writing, and waiting requests.
 
@@ -186,7 +186,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Ingress-Connections-and-Requests-Metrics.png')} alt="Nginx Ingress Connections and Requests Metrics" />
 
-### Controller Metrics
+### Controller metrics
 
 The **Nginx Ingress - Ingress Controller Metrics** dashboard gives you insight into the status, reloads, and failure of the Kubernetes Nginx ingress controller.
 

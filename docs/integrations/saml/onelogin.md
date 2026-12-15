@@ -229,7 +229,7 @@ The **OneLogin - Overview** dashboard delivers a high-level operational summary 
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-Overview.png')} alt="Overview" />
 
-### App Monitoring
+### App monitoring
 
 The **OneLogin - App Monitoring** dashboard offers a consolidated view of application-related activity, tracking event distributions by app and event ID, login patterns, and provisioning health. It surfaces provisioning errors, failed actions with error descriptions, and app usage trends over time. This dashboard is critical for ensuring seamless SSO connectivity, identifying integration failures, and maintaining provisioning reliability.
 
@@ -241,7 +241,7 @@ The **OneLogin - Security** dashboard delivers a comprehensive view of security-
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-Security.png')} alt="Security" />
 
-### User Inventory
+### User inventory
 
 The **OneLogin - User Inventory** dashboard provides a centralized view of user account lifecycle tracking, total users, invited accounts, never-logged-in users, pending approvals, locked accounts, and password expiration states. It highlights risky conditions, including repeated invalid login attempts, inactive users exceeding 90 days, and accounts with unchanged passwords. This dashboard is essential for maintaining identity governance, detecting dormant account risks, and ensuring compliance with access policies.
 
@@ -253,25 +253,25 @@ The **OneLogin - Adaptive MFA** dashboard provides a centralized view of multi-f
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-Adaptive-MFA.png')} alt="Adaptive MFA" />
 
-### API Security and Monitoring
+### API security and monitoring
 
 The **OneLogin - API Security and Monitoring** dashboard provides visibility into programmatic access patterns, including OIDC authentication flows, API credential usage, and token lifecycle operations. It tracks API authentication failures, OIDC success/failure ratios by flow type, and surfaces token operations as well as API-driven user management and application lifecycle changes. This dashboard is essential for detecting integration abuse, misconfigured OAuth clients, and unauthorized API access.
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-API-Security-and-Monitoring.png')} alt="API Security and Monitoring" />
 
-### Failed Login Monitoring
+### Failed login monitoring
 
 The **OneLogin - Failed Login Monitoring** dashboard provides focused analysis of unsuccessful authentication attempts categorized by application, risk level, and geographic origin. It correlates failed logins with risk scores, maps failures to specific users and entities, and reveals temporal spikes indicating brute-force or credential-stuffing attacks. This dashboard is essential for detecting active attacks and responding to account compromise attempts in real time.
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-Failed-Login-Monitoring.png')} alt="Failed Login Monitoring" />
 
-### Successful Login Monitoring
+### Successful login monitoring
 
 The **OneLogin - Successful Login Monitoring** dashboard provides visibility into all successful authentication events categorized by risk level, application, geographic origin, and user identity. It tracks login volumes to establish baselines, identifies the most active users, and correlates successful access with risk scoring to detect compromised accounts. This dashboard helps validate legitimate access and detect anomalous logins from unexpected locations or devices.
 
 <img src={useBaseUrl('img/integrations/saml/OneLogin-Successful-Login-Monitoring.png')} alt="Successful Login Monitoring" />
 
-### Privileged Access and Admin Audit
+### Privileged access and admin audit
 
 The **OneLogin - Privileged Access and Admin Audit** dashboard provides comprehensive oversight of administrative configuration changes, including policy lifecycle events, role assignments, privilege grants/revocations, and API credential activity. It tracks directory changes, mapping rule modifications, and delegated administrative actions, creating a complete audit trail. This dashboard is essential for verifying adherence to least privilege, detecting unauthorized privilege escalation, and maintaining compliance governance.
 
@@ -294,13 +294,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `OneLogin - High Risk Events Detected` | This alert is triggered when OneLogin assigns a risk score greater than 51 to an authentication event, indicating an elevated likelihood of malicious activity based on contextual signals such as unusual velocity, unfamiliar locations, or new devices. Security teams should investigate the flagged user and consider enforcing step-up authentication or session termination to help prevent potential account compromise. | Critical | Count > 0 |
 | `OneLogin - Repeated Failed Authentication Activity Detected` | This alert is triggered when a single actor generates more than five failed authentication or access events within a short time window, which may indicate a brute-force attack, credential stuffing, or a misconfigured application integration. Security teams should investigate the source of the failures and consider blocking the actor or enforcing additional verification to help prevent unauthorized access. | Critical | Count > 5 |
 
-## Upgrade/Downgrade the OneLogin app (Optional)
+## Upgrade/Downgrade the OneLogin app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the OneLogin app (Optional)
+## Uninstalling the OneLogin app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

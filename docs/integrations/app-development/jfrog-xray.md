@@ -153,7 +153,7 @@ If you have set up a Docker repository in Artifactory and are running containers
 
 To perform this setup, follow the instructions in [Collect Logs for Kubernetes](/docs/integrations/containers-orchestration/kubernetes#collecting-metrics-and-logs-for-the-kubernetes-app).
 
-### Step 4: Add Hosted Collector and HTTP Source
+### Step 4: Add hosted collector and HTTP source
 
 In this step you set up a hosted Sumo Logic collector and HTTP source to collect JFrog Xray logs.
 
@@ -319,7 +319,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-overview.png')} alt="jfrog xray" />
 
-### Detected Vulnerabilities
+### Detected vulnerabilities
 
 The **JFrog Xray - Detected Vulnerabilities** dashboard provides insight around users and client IP addresses that both uploaded and downloaded vulnerable artifacts into Artifactory.
 
@@ -332,7 +332,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-detected-vulnerabilities.png')} alt="jfrog xray" />
 
-### Vulnerable Containers
+### Vulnerable containers
 
 The **JFrog Xray - Vulnerable Containers** dashboard provides information on vulnerable containers as well as hosts and namespaces associated with them.
 * Use this dashboard to:
@@ -342,7 +342,7 @@ The **JFrog Xray - Vulnerable Containers** dashboard provides information on vul
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-container-analysis.png')} alt="jfrog xray" />
 
-### Threat Analysis
+### Threat analysis
 
 The **JFrog Xray - Threat Analysis** dashboard provides insight into threats and indicators of compromise of all vulnerable artifacts detected by Xray by correlating  Artifactory logs with Xray logs.
 
@@ -353,7 +353,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-threat-analysis.png')} alt="jfrog xray" />
 
-### Vulnerable Artifacts
+### Vulnerable artifacts
 
 The **JFrog Xray - Vulnerable Artifacts** dashboard provides detailed insight into Xray issues, vulnerable artifacts and files.
 
@@ -364,13 +364,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-vulnerable-artifacts.png')} alt="jfrog xray" />
 
-## Upgrade/Downgrade the JFrog Xray app (Optional)
+## Upgrade/Downgrade the JFrog Xray app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the JFrog Xray app (Optional)
+## Uninstalling the JFrog Xray app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

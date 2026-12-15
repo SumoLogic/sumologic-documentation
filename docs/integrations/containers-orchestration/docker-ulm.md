@@ -39,7 +39,7 @@ You can add the following types of Docker Sources to an Installed Collector on L
 There are alternative methods for collecting Docker logs and metrics. See [Docker Collection Methods](/docs/send-data/collect-from-other-data-sources/docker-collection-methods.md) for more information.
 
 
-### Docker Source Recommendations
+### Docker source recommendations
 
 * We recommend running the Sumo Logic collector on the same host where you run Docker. You can deploy the collector as a Docker container. For more information, see [https://hub.docker.com/r/sumologic/collector/](https://hub.docker.com/r/sumologic/collector/).
 * The Sumo Logic Collector uses the Docker Remote API to collect Docker logs. This requires that the log driver configured on the container uses either the `json-file` or `journald` option, as described in [https://docs.docker.com/engine/admin/logging/overview/](https://docs.docker.com/engine/admin/logging/overview/).
@@ -89,7 +89,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Docke
 6. Configure processing rules. For more information, see [Processing Rules](/docs/send-data/collection/processing-rules).
 
 
-### Add a Docker Stats Source
+### Add a Docker stats source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Navigate to the collector you installed on the Docker host, and select **Add > Add Source**.
@@ -120,7 +120,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Docke
    * **Metrics** (Available if content type selected is Metrics). Select the Docker metrics you want to be ingested, see [Docker metrics definitions](/docs/send-data/installed-collectors/sources/docker-sources#docker-metrics-definitions) for details.
 
 
-## Docker Metrics definitions
+## Docker metrics definitions
 
 :::info
 There will be no **Network** metrics if you use the `host` network mode for the container.
@@ -561,7 +561,7 @@ See an overview of Docker activity, including the number of Docker hosts; the nu
 
 **Top 5 Containers by Memory Usage**. A line chart that shows the memory usage by the top five containers that used the most memory over the last 24 hours.
 
-### CPU Usage
+### CPU usage
 
 See information about CPU usage and container throttling over the last three hours.
 
@@ -580,7 +580,7 @@ See information about CPU usage and container throttling over the last three hou
 **Count of Periods with Throttling Active**. A line chart that shows how many times each container's CPU was throttled over the last three hours.
 
 
-### Memory Usage
+### Memory usage
 
 See information about container memory usage and page faults over the last three hours.
 
@@ -601,7 +601,7 @@ See information about container memory usage and page faults over the last three
 **RSS Memory by Container**. A line chart that shows the amount of RSS memory for each container over the last three hours.
 
 
-### Network Usage
+### Network usage
 
 See information about network usage over the last three hours.
 
@@ -631,13 +631,13 @@ See information about network usage over the last three hours.
 
 **Count of Tx Error Packets**. A line chart that shows the count of error packets transmitted per timeslice by each container over the last three hours.   
 
-## Upgrade/Downgrade the Docker ULM app (Optional)
+## Upgrade/Downgrade the Docker ULM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Docker ULM app (Optional)
+## Uninstalling the Docker ULM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

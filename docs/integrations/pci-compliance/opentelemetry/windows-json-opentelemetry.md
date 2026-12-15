@@ -19,7 +19,7 @@ The PCI Compliance for Windows JSON app covers PCI requirements 02, 06, 08, and 
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/PCI-Compliance-For-Windows-JSON/OpenTelemetry/PCI-WIndows-JSON-Schematics.png' alt="PCI-Windows-JSON-Schematics" style={{border: '1px solid gray'}} />
 
-## Fields created in Sumo Logic for PCI Compliance Windows JSON App
+## Fields created in Sumo Logic for PCI Compliance Windows JSON app
 
 Following tags will be created as part of PCI Compliance Windows JSON app installation, if not already present.
 
@@ -243,7 +243,7 @@ sumo.datasource=windows deployment.environment={{deployment.environment}} host.g
 }
 ```
 
-## Viewing Windows Event Log-Based Dashboards
+## Viewing Windows event Log-Based dashboards
 
 ### Windows - PCI Req 02, 08, 10 - Account, User, System Monitoring
 
@@ -269,13 +269,13 @@ Track your Windows Update activities.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/PCI-Compliance-For-Windows-JSON/OpenTelemetry/Windows-PCI-Req-06-Windows-Updates-Activity.png' alt="Windows - PCI Req 06 - Windows Updates Activity" />
 
-## Create monitors for PCI Compliance For Windows JSON app
+## Create monitors for PCI Compliance for Windows JSON app
 
 import CreateMonitors from '../../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### PCI Compliance For Windows JSON alerts
+### PCI Compliance for Windows JSON alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|

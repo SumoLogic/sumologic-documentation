@@ -674,7 +674,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Squid-Proxy-Performance.png')} alt="Squid Proxy" />
 
-### IP Domain DNS Statistics
+### IP domain DNS statistics
 
 The **Squid Proxy (Classic) - IP Domain DNS Statistics** dashboard provides a high-level view of the number of IPs,  the number of FQDNs, the rate of requests cached according to FQDNs, the rate of requests cached according to IPs, the number of DNS queries, and the time for DNS queries.
 
@@ -696,7 +696,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/squid-proxy-activity-trend.png')} alt="Squid Proxy" />
 
-### HTTP Response Analysis
+### HTTP response analysis
 
 The **Squid Proxy (Classic) -  HTTP Response Analysis** dashboard provides insights into HTTP response, HTTP code, the number of client errors, server errors, redirection outliers, and URLs experiencing server errors.
 
@@ -707,7 +707,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/squid-proxy-http-response-analysis.png')} alt="Squid Proxy" />
 
-### Quality of Service
+### Quality of service
 
 The **Squid Proxy (Classic) - Quality of Service** dashboard provides insights into latency, the response time of requests according to HTTP action, and the response time according to location.
 

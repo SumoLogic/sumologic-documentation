@@ -16,12 +16,12 @@ The Host Metrics app allows you to monitor the performance and resource utilizat
 
 This procedure explains how to collect metrics from a host machine and ingest them into Sumo Logic for metrics visualization.
 
-### Configure a Collector
+### Configure a collector
 
 Configure an [Installed Collector](/docs/send-data/installed-collectors). Collectors can be installed on Linux, Windows, or Mac OS hosts.
 
 
-### Configure a Source
+### Configure a source
 
 1. Configure a [Host Metrics Source](/docs/send-data/installed-collectors/sources/host-metrics-source). Choose **Add Source** and select **Host Metrics** as the source type.
 2. Configure the Source Fields as follows:
@@ -179,7 +179,7 @@ Disk metrics have two additional dimensions:
 `Disk_InodesAvailable` is not available on Windows platform.
 
 
-### Time Intervals
+### Time intervals
 
 The time interval determines how frequently the Source is scanned for metrics data. Sumo Logic supports pre-specified time intervals (10 seconds, 15 seconds, 30 seconds, 1 minute, and 5 minutes).
 
@@ -191,7 +191,7 @@ You can also specify a time interval in JSON by using the interval parameter, as
 The JSON parameter is in milliseconds. We recommend 60 seconds (60000 ms) or longer granularity. Specifying a shorter interval will increase the message volume and could cause your deployment to incur additional charges.
 
 
-### AWS Metadata
+### AWS metadata
 
 Collectors running on AWS EC2 instances can optionally collect AWS Metadata such as EC2 tags to make it easier to search for Host Metrics. For more information, see [AWS Metadata Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source).
 
@@ -348,13 +348,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Host Metrics - TCP Time_Wait Saturation` | This alert is triggered when there are too many TCP connections in TIME_WAIT state, indicating potential port exhaustion from rapidly cycling connections. | Critical, Warning | Critical: TimeWait connections > 10,000; Warning: TimeWait connections > 5,000 |
 | `Host Metrics - Unusual Connection Count` | This alert is triggered when the number of established TCP connections spikes abnormally, indicating unusual traffic patterns or a potential attack. | Critical, Warning | Critical: Established connections > 5,000; Warning: Established connections > 2,000 |
 
-## Upgrade/Downgrade the Host Metrics app (Optional)
+## Upgrade/Downgrade the Host Metrics app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Host Metrics app (Optional)
+## Uninstalling the Host Metrics app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

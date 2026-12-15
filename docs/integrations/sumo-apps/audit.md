@@ -33,7 +33,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Account Management Overview
+### Account management overview
 
 See an overview of account management activities, including role, operation, and access key operations; and the location where administrative activities were performed.  
 
@@ -253,7 +253,7 @@ See information on scheduled searches that have been triggered, along with detai
 **Count of Status Codes for Webhooks**. A listing of status codes for Webhooks and their respective counts.
 
 
-### Mobot Usage Overview
+### Mobot usage overview
 
 See Mobot interactions, unique users, top users, interface usage breakdown and trend, recent prompts, geolocation of Mobot interactions, and interactions from malicious IP addresses. Use the **interface**, **user_email**, and **status** filters at the top of the dashboard to narrow the results.
 
@@ -294,13 +294,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `High 4XX and 5XX Errors`                              | This alert is triggered when high 4XX/5XX errors are detected.                                             | Count > 20      | Count < = 20      |
 
 
-## Upgrade/Downgrade the Sumo Logic Audit app (Optional)
+## Upgrade/Downgrade the Sumo Logic Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Sumo Logic Audit app (Optional)
+## Uninstalling the Sumo Logic Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

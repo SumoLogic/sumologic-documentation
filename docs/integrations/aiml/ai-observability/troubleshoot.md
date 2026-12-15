@@ -41,7 +41,7 @@ Expected when you use the OpenAI SDK. For Groq, use OpenLLMetry with the native 
 
 OpenTelemetry and OpenLLMetry can name a provider differently, for example `gemini` and `gcp.gen_ai`. Use one method across your services.
 
-### Conversation Analytics is empty
+### Conversation analytics is empty
 
 `gen_ai.conversation.id` is not set. See Track conversations for [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry/#track-conversations-in-python-optional) and [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry#track-conversations-in-python-optional).
 

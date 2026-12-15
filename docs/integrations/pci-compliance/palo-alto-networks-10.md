@@ -31,7 +31,7 @@ You need to have Palo Alto Networks Web administrative user permissions to succe
   </tr>
 </table>
 
-## Collect Logs for PCI Compliance for Palo Alto Networks 10
+## Collect logs for PCI Compliance for Palo Alto Networks 10
 
 This section provides instructions for configuring log collection for the Sumo Logic app for PCI Compliance for Palo Alto Networks 10, as well as sample log messages and a query example from an app dashboard. This includes the following tasks:
 
@@ -199,13 +199,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/pci-compliance/PCI-Compliance-For-Palo-Alto-Networks-10-PCI-Req-02-04-Insecure-Data-In-Transit.png')} alt="Palo Alto 10 dashboards" />
 
-## Upgrade/Downgrade the PCI for Palo Alto Networks 10 app (Optional)
+## Upgrade/Downgrade the PCI for Palo Alto Networks 10 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI for Palo Alto Networks 10 app (Optional)
+## Uninstalling the PCI for Palo Alto Networks 10 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

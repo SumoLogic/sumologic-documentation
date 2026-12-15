@@ -309,7 +309,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Overview.png')} alt="Varnish dashboard" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Varnish (Classic) - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -321,7 +321,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Visitor-Traffic-Insight.png')} alt="Varnish dashboard" />
 
-### Web Server Operations
+### Web server operations
 
 The **Varnish (Classic) - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non-200 response code status codes. Dashboard panels also show server error logs, error log levels, error responses by the server, and the top URLs responsible for 404 responses.
 
@@ -332,7 +332,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Web-Server-Operations.png')} alt="Varnish dashboard" />
 
-### Traffic Timeline Analysis
+### Traffic timeline analysis
 
 The **Varnish (Classic) - Traffic Timeline Analysis** dashboard provides a high-level view of the activity and health of Varnish servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -342,7 +342,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Traffic-Timeline-Analysis.png')} alt="Varnish dashboard" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Varnish (Classic) - Outlier Analysis** dashboard provides a high-level view of Varnish server outlier metrics for bytes served, the number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -352,7 +352,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Outlier-Analysis.png')} alt="Varnish dashboard" />
 
-### Threat Intel
+### Threat intel
 
 The **Varnish (Classic) - Threat Intel** dashboard provides an at-a-glance view of threats to Varnish servers on your network. Dashboard panels display threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -362,7 +362,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Threat-Intel.png')} alt="Varnish dashboard" />
 
-### Backend Servers
+### Backend servers
 
 The **Varnish (Classic) - Backend Servers** dashboard provides several metrics that describe the communication between Varnish and its backend servers.
 
@@ -371,7 +371,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Backend-Servers.png')} alt="Varnish dashboard" />
 
-### Bans and Bans Lurker
+### Bans and bans lurker
 
 The **Varnish (Classic) - Bans and Bans Lurker** dashboard provides you with the list of Bans filters applied to keep Varnish from serving stale content.
 
@@ -380,7 +380,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Bans-and-Bans-Lurker.png')} alt="Varnish dashboard" />
 
-### Cache Performance
+### Cache performance
 
 The **Varnish (Classic) - Cache Performance** dashboard provides worker thread-related metrics to tell you if your thread pools are healthy and functioning well.
 

@@ -58,7 +58,7 @@ Provide the required details in the fields below:
    * Select **Multiline Processing**.
    * For **Infer Message Boundaries**  select **Detect Automatically**.
 
-### Use Field Extraction Rules
+### Use field extraction rules
 
 Parse Expression: `json "date", "type", "client_id", "client_name", "ip", "user_id"`
 
@@ -239,7 +239,7 @@ _sourceCategory={{Logsdatasource}} user_agent
 | sort by frequency, user_agent asc
 ```
 
-## Installing the Auth0 App
+## Installing the Auth0 app
 
 Now that you have set up collection for Auth0, install the Sumo Logic App for Auth0 to use the preconfigured searches and dashboards that provide insight into your data.
 
@@ -257,11 +257,11 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Auth0 - Overview** dashboard provides insights into authentication activity, tracking login geo locations on a world map and visualizing login attempts per hour over the last seven days. It highlights the top users by successful and failed logins, as well as the most frequent source IPs for failed logins, helping to identify potential security threats.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Auth0/Auth0-Overview.png' alt="Auth0-Overview" />
 
-### Security Analysis
+### Security analysis
 
 The **Auth0 - Security Analysis** dashboard delivers security-focused analysis of Auth0 authentication events, including risk assessments, new device detection, impossible travel indicators, and login performance, to identify compromised accounts and suspicious access patterns.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Auth0/Auth0-Security-Analysis.png' alt="Auth0-Security-Analysis" />
 
-### User Agent Analysis
+### User agent analysis
 
 The **Auth0 - User Agent Analysis** dashboard analyzes user agents, categorizing traffic by browser, operating system, platform, and whether it is automated or human-generated. It tracks user-agent activity trends, surfaces the top agents associated with failed activities, and highlights HTTP errors encountered by different client types. Category trend analysis helps teams identify unusual or unauthorized client tooling over time. Use this dashboard to detect bot activity, investigate suspicious client behaviour, and ensure that only approved tools and platforms access your environment.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Auth0/Auth0-User-Agent-Analysis.png' alt="Auth0-User-Agent-Analysis" />
 
@@ -285,7 +285,7 @@ import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Auth0 app (Optional)
+## Uninstalling the Auth0 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

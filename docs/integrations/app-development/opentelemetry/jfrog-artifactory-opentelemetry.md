@@ -203,7 +203,7 @@ This sample Query is from the **Artifactory - Cached Deployment Activity** > **A
 "
 ```
 
-## Viewing JFrog Artifactory Dashboards
+## Viewing JFrog Artifactory dashboards
 
 ### Artifactory - Overview
 
