@@ -33,7 +33,7 @@ As an MSSP administrator, you can manage feature availability for your child org
 
 You can access feature settings in two ways:
 
-* **Option 1**. Go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features** to manage that child org's features. This option includes the **App Catalog** toggle. For steps, see [Opt in a child organization to a feature](#opt-in-a-child-organization-to-a-feature).
+* **Option 1**. Available to parent orgs only, because the **Organizations** tab appears only on parent orgs. Go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features** to manage that child org's features. This option includes the **App Catalog** toggle. For steps, see [Opt in a child organization to a feature](#opt-in-a-child-organization-to-a-feature).
 * **Option 2**. Go to **Administration** > **Account** > **Feature Management**, the same path standalone orgs use, to manage features for the org you are signed in to. This option does not include the **App Catalog** toggle.
 
 Option 1 includes the **AI features** toggle (Dojo Studio, agents, Mobot, and Parse Assist), the **MCP Server access** toggle, the **Dojo AI role-based access** toggle, the **Data Masking** toggle, and the **App Catalog** toggle. The **SOC Analyst Agent** toggle is no longer listed. See [Feature Management](/docs/dojo-ai/about/#feature-management) for details.

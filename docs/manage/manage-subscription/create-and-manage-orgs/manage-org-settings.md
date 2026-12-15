@@ -71,7 +71,7 @@ You can only delete an organization for Free and Trial accounts.
 As an account owner or administrator, you can opt in or opt out of specific Sumo Logic features without needing to contact Sumo Logic support. You can do this in two ways:
 
 * **Your own org**. Go to **Administration** > **Account** > **Feature Management**. This page is available to every org, including standalone orgs and MSSP parent and child orgs. Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management).
-* **Child orgs of an MSSP parent org**. Go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features**. Follow the steps below.
+* **Child orgs of a parent org**. The **Organizations** tab is available only to parent orgs. From the parent org, go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features**. Follow the steps below.
 
 Features available for self-service management are controlled by Sumo Logic. Only features that have been made available for your enablement appear in the feature list. Features may be:
 

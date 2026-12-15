@@ -143,7 +143,7 @@ The page lists each feature with its status, when it was last modified, who modi
 * **Dojo AI role-based access**. A sub-toggle that applies only while **AI features** is on. See [Control access to DojoAI](#control-access-to-dojoai).
 * **Data Masking**. Controls whether you can create and use [data masking rules](/docs/manage/data-masking) to hide sensitive values in log search results.
 
-If your org is not an MSSP parent or child org, you manage all of these features from this page. Your account does not have an **Organizations** tab, and the **App Catalog** toggle does not apply to you.
+If your org is not a parent org, you manage all of these features from this page. The **Organizations** tab is available only to parent orgs, so your account does not have it, and the **App Catalog** toggle does not apply to you.
 
 <MSSPfeatureMgmt/>
 
