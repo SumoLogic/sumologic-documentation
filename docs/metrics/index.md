@@ -17,6 +17,8 @@ Metrics are an effective tool for monitoring, troubleshooting, and identifying t
 * Determine if an outage has occurred and restore service.
 * Determine why an event occurred and how it might be prevented in the future.
 
+When a monitor alerts on your metrics, the [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) can investigate it using your logs and metrics and return an evidence-backed root cause in the **AI Investigation** tab of the alert.
+
 :::training Sumo Logic Academy
 
 import SumoAcademy from '../reuse/sumo-logic-academy.md';

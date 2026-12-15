@@ -14,6 +14,10 @@ You can access docs directly in Sumo Logic under **Help** > **Documentation**
 
 Docs cover all product features and should be your first resource when you have any questions. For questions or issues concerning Sumo Logic Help, [contact our documentation team](mailto:documentation@sumologic.com).
 
+## Mobot
+
+For quick answers to how-to questions, ask [Mobot](/docs/dojo-ai/mobot) in plain language. For example, `How do I set up an OTel Collector?` Mobot answers from Sumo Logic documentation and links to the relevant pages. To open it, click **Mobot** in the left nav.
+
 ## Support
 
 If you have not found the answer to your question in our online help documentation:
