@@ -76,7 +76,7 @@ Parent and child orgs have AI features enabled by default. The parent org settin
 
 <MSSPfeatureMgmt/>
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, Dojo AI role-based access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800" />
 
 
 ## View AI verdicts on insights

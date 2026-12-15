@@ -134,7 +134,7 @@ You can also create your own custom agents, which are in public preview.
 
 **Feature Management** (**Administration** > **Account** > **Feature Management**) is where administrators turn features, including AI features and data masking, on or off for your organization. It's available to any user with the Administrator role or the **Manage Organization Settings** permission.
 
-<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, Dojo AI role-based access, MCP Server access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, Dojo AI role-based access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800" />
 
 The page lists each feature with its status, when it was last modified, who modified it, and an **Enabled** toggle. It has these features:
 
@@ -143,7 +143,7 @@ The page lists each feature with its status, when it was last modified, who modi
 * **Dojo AI role-based access**. A sub-toggle that applies only while **AI features** is on. See [Control access to DojoAI](#control-access-to-dojoai).
 * **Data Masking**. Controls whether you can create and use [data masking rules](/docs/manage/data-masking) to hide sensitive values in log search results.
 
-If your org is not a parent org, you manage all of these features from this page. The **Organizations** tab is available only to parent orgs, so your account does not have it, and the **App Catalog** toggle does not apply to you.
+If your org is not a parent org, you manage all of these features from this page. The **Organizations** tab and the **App Catalog** toggle are for parent orgs only.
 
 <MSSPfeatureMgmt/>
 
@@ -155,7 +155,9 @@ When **AI features** is off, no DojoAI capability is available to your organizat
 
 Turning **AI features** off does not delete any settings, data, or history. When you turn it back on, Sumo Logic restores your saved **Dojo AI role-based access** setting and each agent's enabled or disabled state.
 
-Turning **AI features** off also exempts your organization from future AI feature rollouts. If you prefer, contact your Sumo Logic account team or open a support ticket to opt out of specific AI features or all of them.
+Turning **AI features** off also exempts your organization from future AI feature rollouts.
+
+To opt out of specific AI features instead, contact your Sumo Logic account team or open a support ticket.
 
 You can read and set **AI features** and **Dojo AI role-based access** through the API and Terraform, including for child organizations.
 
