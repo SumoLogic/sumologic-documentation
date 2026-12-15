@@ -590,7 +590,7 @@ Use these dashboards to:
 ### Access Logs
 
 Access logs contains information about who has accessed your API and how the caller accessed the API.
-To populate the dashboards, you must explicitly [enable access logs](#collect-aws-api-gateway-access-logs).
+To populate the dashboards, you need to explicitly [enable access logs](#collect-aws-api-gateway-access-logs).
 
 #### AWS API Gateway - Access Logs - Overview
 
@@ -677,7 +677,7 @@ Use these dashboards to:
 
 The **AWS API Gateway - Enhanced Monitoring** dashboards provides detailed insights into API Gateway performance throughout your infrastructure, including the number and types of API calls, API resources, cache hits, and misses, latency averages, data processed, and errors by HTTP method, resource and stage.
 
-To populate the dashboards, you must explicitly [enable detailed CloudWatch metrics](#enable-enhanced-metrics).
+To populate the dashboards, you need to explicitly [enable detailed CloudWatch metrics](#enable-enhanced-metrics).
 
 There are three dashboards related to enhanced monitoring: **AWS API Gateway - Enhanced Monitoring (REST API)**, **AWS API Gateway - Enhanced Monitoring (HTTP API)**, and **AWS API Gateway - Enhanced Monitoring (WebSocket API)**.
 

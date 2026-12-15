@@ -409,7 +409,7 @@ Set up the Container logs collection using the steps in the following [docs](/do
 If your logs are already sent to CloudWatch log groups, you can create a subscription filter to route the log groups to the delivery stream created in the previous step.
 
 :::note
-Application logs do not contain regions. You have to configure a new Sumo Logic source for each region to avoid creating multiple sources. Then, you will need to add the [X-SUMO-Fields](/docs/manage/fields#x-sumo-fields-http-header) header to logConfiguration by creating a custom Fluent Bit image and specifying a custom Fluent Bit configuration.
+Application logs do not contain regions. You need to configure a new Sumo Logic source for each region to avoid creating multiple sources. Then, you will need to add the [X-SUMO-Fields](/docs/manage/fields#x-sumo-fields-http-header) header to logConfiguration by creating a custom Fluent Bit image and specifying a custom Fluent Bit configuration.
 
 For more information, see [Create a custom Fluent Bit image](/docs/send-data/collect-from-other-data-sources/aws-fargate-log-collection).
 :::

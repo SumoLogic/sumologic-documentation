@@ -135,7 +135,7 @@ The Sumo Logic [Kubernetes app](/docs/integrations/containers-orchestration/kube
 
 ### Step 1. Set up and install the Kubernetes app  
 
-The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You must set up collection and install the Kubernetes app before configuring collection for the EKS - Control Plane app. You will configure log and metric collection during this process.
+The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You need to set up collection and install the Kubernetes app before configuring collection for the EKS - Control Plane app. You will configure log and metric collection during this process.
 
 To set up and install the Kubernetes app, follow the instructions in [this document](/docs/integrations/containers-orchestration/kubernetes).
 
