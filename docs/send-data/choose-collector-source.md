@@ -168,7 +168,7 @@ The following table shows the comparison between the installed collector and Ope
 
 **Hosted collectors** reside in the Cloud allowing for seamless collection from Amazon Web Services, Google, Microsoft, and many other Cloud services.
 
-Unlike installed collectors, [hosted collectors](/docs/send-data/hosted-collectors/) do not require installation or activation, nor do Sumo Logic hosted collectors have physical requirements since they're hosted by Sumo Logic in AWS.
+Unlike installed collectors, [hosted collectors](/docs/send-data/hosted-collectors/) do not require installation or activation, nor do hosted collectors have physical requirements since they're hosted by Sumo Logic in AWS.
 
 Because there are no performance issues to consider, you can configure as many sources as you'd like, up to 1,000, for a single hosted collector. Consider setting up more than one hosted collector if you'd like to tag different data types with different metadata.
 

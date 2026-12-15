@@ -12,7 +12,7 @@ Below are the commands and steps to upgrade the collector depending on your oper
 
 ## Step 1. Upgrade to the latest version
 
-### RPM-based systems (RHEL, CentOS, Amazon Linux, etc.)
+### RPM-based systems (RHEL, CentOS, Amazon Linux)
 
 Run the following command to upgrade to the latest version:
 
@@ -20,7 +20,7 @@ Run the following command to upgrade to the latest version:
 
 On RPM-based systems, use the yum package manager to update the existing otelcol-sumo package to the latest available version. This command checks for updates in your configured repositories and installs the latest release.
 
-### Debian-based systems (Ubuntu, Debian, etc.)
+### Debian-based systems (Ubuntu, Debian)
 
 Run the following command to upgrade to the latest version:
 

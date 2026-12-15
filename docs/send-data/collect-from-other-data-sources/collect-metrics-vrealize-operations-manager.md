@@ -51,9 +51,9 @@ Without adequate permissions (read/write/execute) for the directories in which t
 
 ## Step 2: Download and install the collector
 
-An Installed Collector is a Java agent that receives logs and metrics from its sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
+An installed collector is a Java agent that receives logs and metrics from its sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The collector runs as a service and starts automatically after installing or rebooting.
 
-To install a Collector to collect logs and metrics, see [Installed Collectors](/docs/send-data/installed-collectors) for installation instructions.
+To install a collector to collect logs and metrics, see [Installed Collectors](/docs/send-data/installed-collectors) for installation instructions.
 
 ## Step 3: Collect metrics from vRops
 

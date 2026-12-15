@@ -100,7 +100,7 @@ This section describes the configuration options for the Telegraf output plugin 
 
 ### url
 
-Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP source running on a Sumo Logic Hosted Collector. 
+Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP source running on a Sumo Logic hosted collector. 
 
 **Example**
 

@@ -7,7 +7,7 @@ description: You can delete a Collector or Source from Sumo Logic.
 
 Deleting a collector deregisters it with Sumo Logic. This cannot be undone. Installed collectors shut down when receiving a 401 response that its credentials are no longer accepted. The collector and its sources are removed from the **Collection** page. Data already collected is not affected and is still searchable.
 
-You can recreate Collectors and sources with the same names so searches include data from the new and deleted Collectors. Be sure to adjust your sources so they do not reingest data that was already collected by the deleted Collector.
+You can recreate collectors and sources with the same names so searches include data from the new and deleted collectors. Be sure to adjust your sources so they do not reingest data that was already collected by the deleted Collector.
 
 To delete a collector or source from the web application:
 
