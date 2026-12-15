@@ -10,14 +10,14 @@ keywords:
 
 When you create a C2C Source, it goes through the following states:
 1. **Pending**. Once the Source is submitted, it is validated, stored, and placed in a **Pending** state.
-1. **Started**. A collection task is created on the Hosted Collector.
+1. **Started**. A collection task is created on the hosted collector.
 1. **Initialized**. The task configuration is complete in Sumo Logic.
 1. **Authenticated**. The Source is successfully authenticated with the vendor API(s).
 1. **Collecting**. The Source is actively collecting data from the vendor API(s).
 
 If the Source has any issues during any one of these states, it is placed in an **Error** state.
 
-When you delete the Source, it is placed in a **Stopping** state. When it has successfully stopped, it is deleted from your Hosted Collector.
+When you delete the Source, it is placed in a **Stopping** state. When it has successfully stopped, it is deleted from your hosted collector.
 
 On the [Collection page](/docs/manage/health-events#view-health-events-in-collection-page), the Health and Status for Sources is displayed. Use [Health Events](/docs/manage/health-events) to investigate issues with collection.
 

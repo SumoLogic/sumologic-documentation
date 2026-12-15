@@ -85,7 +85,7 @@ Both **View** and **Get** access are required on the **System Auditing** domain.
 #### Step 3: Register the API client
 
 1. Access the **Register API Client for Integrations** task and provide the following parameters:
-    * **Client Name.** Sumo Logic Workday Collector
+    * **Client Name.** Sumo Logic Workday collector
     * **Non-Expiring Refresh Tokens.** Yes
     * **Scope.** System, Integration, and Tenant Non-Configurable scopes are *required*.
 1. Click **OK**.
@@ -135,12 +135,12 @@ For customers that do not make use of the Recruiting Functional Area, the standa
 
 ### Source configuration
 
-When you create a Workday Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Workday Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Workday Source, follow the steps below:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. On the Collectors page, click **Add Source** next to a Hosted Collector.
+2. On the Collectors page, click **Add Source** next to a hosted collector.
 3. Select for and select **Workday**.
 4. Enter a **Name** to display for the Source in the Sumo Logic web application. The **description** is optional.
 5. For **Source Category** (Optional), enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata/) is stored in a searchable field called `_sourceCategory`.
