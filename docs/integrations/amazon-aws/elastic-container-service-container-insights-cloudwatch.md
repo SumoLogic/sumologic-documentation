@@ -394,7 +394,7 @@ In this step, you'll create a source to collect Task- and Container-level perfor
 
 1.  Configure an [AWS Kinesis Firehose for Logs Source](/docs/send-data/hosted-collectors/amazon-aws/aws-kinesis-firehose-logs-source). Add the fields account, region, and namespace as shown below. <br/><img src={useBaseUrl('img/integrations/amazon-aws/ecs2.png')} alt="ECS" />
 2.  Copy the `KinesisLogsRoleARN` and `KinesisLogsDeliveryStreamARN` values from the Outputs tab of CloudFormation. <br/><img src={useBaseUrl('img/integrations/amazon-aws/ecs3.png')} alt="ECS" />
-3. Go to your CloudWatch > Log Groups and click on your CloudWatch log group `/aws/ecs/containerinsights/<cluster>/performance`. <br/> <img src={useBaseUrl('img/integrations/amazon-aws/ecs4.png')} alt="ECS" />
+3. Go to your CloudWatch > Log Groups and click your CloudWatch log group `/aws/ecs/containerinsights/<cluster>/performance`. <br/> <img src={useBaseUrl('img/integrations/amazon-aws/ecs4.png')} alt="ECS" />
 4.  Click Create, and fill in the parameters below:
     1.  Get the delivery stream name from the ARN copied in step 2 and fill in the `KinesisLogsDeliverStream` field.
     2.  Get the role name from the ARN copied in step 2 and fill in the role.

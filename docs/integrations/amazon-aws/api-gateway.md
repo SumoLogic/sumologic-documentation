@@ -204,7 +204,7 @@ API Gateway will not send these metrics unless you have explicitly enabled detai
 
 ##### Enable enhanced metrics for REST APIs
 
-1. Open the [Amazon API Gateway console](https://aws.amazon.com/api-gateway), then click on your REST API.
+1. Open the [Amazon API Gateway console](https://aws.amazon.com/api-gateway), then click your REST API.
 1. Select `stages` section, then select your stage..
 1. Navigate to the **Logs and tracing** section, then click **Edit**.
 1. Select the **Detailed metrics** checkbox.
@@ -218,7 +218,7 @@ API Gateway will not send these metrics unless you have explicitly enabled detai
 
 ##### Enable enhanced metrics for HTTP APIs
 
-1. Open the [Amazon API Gateway console](https://aws.amazon.com/api-gateway/), and click on your HTTP API.
+1. Open the [Amazon API Gateway console](https://aws.amazon.com/api-gateway/), and click your HTTP API.
 1. Under the **Monitor** section, click **Metrics**.
 1. Select the stage, and click **Edit**.
 1. Toggle the **enabled** button to enable the **Detailed route metrics**.
