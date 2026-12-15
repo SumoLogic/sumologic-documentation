@@ -167,7 +167,7 @@ If you have more than one environment that generates CloudTrail data (such as op
 
 This way, you’ll have the three app dashboards for each environment.
 
-To avoid confusion and to identify which environment is generating data, you should name each S3 Source with the environment's name. For example, you might name your Sources as something like: `CloudTrail-prod`, `CloudTrail-dev`, `CloudTrail-test`, etc.
+To avoid confusion and to identify which environment is generating data, you should name each S3 Source with the environment's name. For example, you might name your Sources as something like: `CloudTrail-prod`, `CloudTrail-dev`, `CloudTrail-test` and so on.
 
 Finally, make copies of each panel in the CloudTrail dashboards, and modify the search logic in each Panel so that you select the appropriate source for each environment.
 
