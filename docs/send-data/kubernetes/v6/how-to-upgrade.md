@@ -153,7 +153,7 @@ These keys are consumed directly in the single-layer collector config template:
 
 ##### Customer action required
 
-These keys configure the metadata StatefulSet's scheduling, resources, and scaling. The collector has equivalent keys, so you must move your customizations:
+These keys configure the metadata StatefulSet's scheduling, resources, and scaling. The collector has equivalent keys, so you need to move your customizations:
 
 | Metadata Key (No Longer Used) | Collector Equivalent |
 |-------------------------------|----------------------|

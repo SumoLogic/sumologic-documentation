@@ -32,7 +32,7 @@ To disable enhanced file system security during new collector installation, use 
 
 ### Enable or disable enhanced file system security
 
-You can manually enable enhanced file system security for more secure installation or disable it for greater compatibility.  For collector upgrades, you must change the mode manually. 
+You can manually enable enhanced file system security for more secure installation or disable it for greater compatibility.  For collector upgrades, you need to change the mode manually. 
 
 Use the following commands for Linux and MacOS:  
 

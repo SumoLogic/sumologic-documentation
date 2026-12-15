@@ -29,10 +29,10 @@ The Bitwarden source collects event logs from their API. Many fields in the even
 
 **Prerequisites**
 
-To collect event logs from the Bitwarden API, you must have a Bitwarden Enterprise account. The integration uses OAuth 2.0 Client Credentials. Follow the authentication [instructions in the authentication section of the public API page](https://bitwarden.com/help/public-api/).
+To collect event logs from the Bitwarden API, you need to have a Bitwarden Enterprise account. The integration uses OAuth 2.0 Client Credentials. Follow the authentication [instructions in the authentication section of the public API page](https://bitwarden.com/help/public-api/).
 
 :::important
-If you are using a Self-Hosted installation, you must also provide your OAuth Token URL. For more details, see [Bitwarden's documentation](https://bitwarden.com/help/public-api/).
+If you are using a Self-Hosted installation, you need to also provide your OAuth Token URL. For more details, see [Bitwarden's documentation](https://bitwarden.com/help/public-api/).
 :::
 
 ### Source configuration

@@ -19,7 +19,7 @@ The Miro Source API integration ingests audit logs obtained from the [Audit log 
 
 ## Prerequisite
 
-To collect audit logs, you must have a Miro Enterprise account.
+To collect audit logs, you need to have a Miro Enterprise account.
 
 ## Setup and configuration
 

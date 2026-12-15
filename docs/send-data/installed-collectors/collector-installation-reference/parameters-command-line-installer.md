@@ -21,7 +21,7 @@ Here are the parameters unique to the command line installer:
 
 Only has an effect when used with `-q`. Causes the installer to send progress messages to the console (whether you are running the installer in UI or command-line mode.)
 
-On Windows, for this option to take effect, you must run the installer with start `/wait`. For example:
+On Windows, for this option to take effect, you need to run the installer with start `/wait`. For example:
 
 `start /wait installer.exe -q -console`
 

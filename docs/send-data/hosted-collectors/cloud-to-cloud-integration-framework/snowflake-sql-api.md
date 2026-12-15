@@ -25,7 +25,7 @@ Customers can provide custom SQL queries for the source to execute and a configu
 
 ### Vendor configuration
 
-To collect metric data from the Snowflake SQL API, you must have an authorized Snowflake account. We suggest setting up a dedicated user account with the correct permissions for accessing the SQL tables with the data you are interested in collecting.
+To collect metric data from the Snowflake SQL API, you need to have an authorized Snowflake account. We suggest setting up a dedicated user account with the correct permissions for accessing the SQL tables with the data you are interested in collecting.
 
 1. Create a user account with the correct permissions for accessing the SQL tables you plan to query.
 1. Collect your admin account identifier following the instructions in the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/admin-account-identifier). The identifier should look something like this: `wp00000.us-east-2.aws`.

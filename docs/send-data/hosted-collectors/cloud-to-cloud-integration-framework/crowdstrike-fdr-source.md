@@ -29,7 +29,7 @@ The [CrowdStrike API documentation](https://falcon.crowdstrike.com/login/?next=%
 ### Vendor configuration
 
 :::note
-You must contact the [CrowdStrike support team](https://supportportal.crowdstrike.com/) to enable CrowdStrike FDR. If it's not enabled, your requests will receive HTTP 500 responses.
+You need to contact the [CrowdStrike support team](https://supportportal.crowdstrike.com/) to enable CrowdStrike FDR. If it's not enabled, your requests will receive HTTP 500 responses.
 :::
 
 Follow the steps below to configure the FDR in the CrowdStrike console:

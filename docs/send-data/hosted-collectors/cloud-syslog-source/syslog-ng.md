@@ -36,7 +36,7 @@ To set up your AWS Certificate Manager (AWS) certificate, follow these steps:
 
 If you are new to syslog-ng, follow this [link to install syslog-ng](/docs/send-data/hosted-collectors/cloud-syslog-source/install-syslog-ng). 
 
-This section shows how to configure a syslog client using syslog-ng that will send the syslog message to be received by the Sumo Logic cloud syslog service. You must specify a template, a destination, and a source.
+This section shows how to configure a syslog client using syslog-ng that will send the syslog message to be received by the Sumo Logic cloud syslog service. You need to specify a template, a destination, and a source.
 
 Edit the syslog-ng config file:  
 
@@ -70,7 +70,7 @@ destination d_sumo_tls {
 };
 ```
 
-If you choose to use the syslog destination option, the following example applies. For reference, see [syslog destination options](https://www.syslog-ng.com/technical-documents/doc/syslog-ng-open-source-edition/3.18/administration-guide/47#TOPIC-1044061) in the syslog-ng open source documentation. You must include the token in
+If you choose to use the syslog destination option, the following example applies. For reference, see [syslog destination options](https://www.syslog-ng.com/technical-documents/doc/syslog-ng-open-source-edition/3.18/administration-guide/47#TOPIC-1044061) in the syslog-ng open source documentation. You need to include the token in
 the message body instead of in the structured data field for the syslog destination.
 
 ```bash

@@ -13,7 +13,7 @@ VMware Airwatch is an integral part of [Workspace ONE](https://www.air-watch.co
 
 ## Collecting AirWatch Events
 
-AirWatch supports sending events to syslog. For Sumo Logic to receive AirWatch events, you must create a cloud syslog in Sumo Logic. This section shows you how to do the following:
+AirWatch supports sending events to syslog. For Sumo Logic to receive AirWatch events, you need to create a cloud syslog in Sumo Logic. This section shows you how to do the following:
 
 1. Configure cloud syslog in Sumo Logic.
 1. Integrate AirWatch and configure syslog.

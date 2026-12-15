@@ -34,7 +34,7 @@ In this configuration, you will set up the Druva account and configure it to be 
 #### Configure Druva inSync to export events
 
 :::note
-You must be a Druva inSync Cloud administrator to enable the option to export events and define the Events API settings.
+You need to be a Druva inSync Cloud administrator to enable the option to export events and define the Events API settings.
 :::
 
 To get the event logs, follow the steps to enable the **Export Events**:

@@ -42,7 +42,7 @@ To configure syslog messages, do the following:
 
 1. In the SentinelOne sidebar, click **Scope**, and then select a scope.
    :::note
-   If you are a Site or Account admin, you must select one Site to be able to open Settings.
+   If you are a Site or Account admin, you need to select one Site to be able to open Settings.
    :::
 1. In the sidebar, click **Settings**.
 1. In the Settings toolbar, click **Integrations**. <br/><img src={useBaseUrl('img/send-data/SentinelOne_Integrations_option.png')} alt="SentinelOne integrations option" style={{border: '1px solid gray'}} width="600" />

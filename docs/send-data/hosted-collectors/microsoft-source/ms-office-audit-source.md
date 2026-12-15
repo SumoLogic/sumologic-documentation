@@ -131,7 +131,7 @@ The permissions should now appear as **Granted for `tenant`**.
 
 ### Source configuration
 
-You must configure a separate source for each Office 365 application you want to collect logs for. These can all be configured on the same Hosted Collector. 
+You need to configure a separate source for each Office 365 application you want to collect logs for. These can all be configured on the same Hosted Collector. 
 
 :::important
 During the configuration, you will need to authenticate to Microsoft using standard OAuth v2. The user who authenticates must have Microsoft Office 365 admin rights for the content that is being audited. Refer to the API references in this article for additional information on Microsoft admin rights.

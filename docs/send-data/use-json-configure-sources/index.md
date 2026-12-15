@@ -307,7 +307,7 @@ Filter example in JSON with double-escaped special characters:
 
 ### Example: data forwarding rule
 
-In the JSON below for a source, the filters array specifies a data forwarding rule. Before you can configure a data forwarding rule in JSON, you must obtain the **sinkId** for the data forwarding data destination. For instructions, see [Get sinkId for a data forwarding destination](#get-sinkid-for-a-data-forwarding-destination)
+In the JSON below for a source, the filters array specifies a data forwarding rule. Before you can configure a data forwarding rule in JSON, you need to obtain the **sinkId** for the data forwarding data destination. For instructions, see [Get sinkId for a data forwarding destination](#get-sinkid-for-a-data-forwarding-destination)
 below.
 
 ```json

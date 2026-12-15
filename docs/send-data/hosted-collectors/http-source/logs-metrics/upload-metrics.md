@@ -17,9 +17,9 @@ Metrics you upload to an HTTP source must be in seconds or milliseconds. Metrics
 
 ## Content-Type headers for metrics
 
-The table below lists the types of metrics you can upload to an HTTP source and Content-Type header you must use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
+The table below lists the types of metrics you can upload to an HTTP source and Content-Type header you need to use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
 
-You must specify the Content-Type header value exactly as shown in the table below. If a Content-Type header value contains any extra text other than one of the Content-Type values below, Sumo Logic ignores the extraneous text. (Some metric frameworks append or prepend extra text in Content-Type headers.)
+You need to specify the Content-Type header value exactly as shown in the table below. If a Content-Type header value contains any extra text other than one of the Content-Type values below, Sumo Logic ignores the extraneous text. (Some metric frameworks append or prepend extra text in Content-Type headers.)
 
 So, Sumo Logic will treat a `Content-Type` value of `application/vnd.sumologic.graphite; charset=utf8` as `application/vnd.sumologic.graphite`.
 
@@ -62,7 +62,7 @@ cluster=prod node=lb-1 metric=memory ip=2.2.3.4  team=infra 32250 1501753040
 ```
 
 :::note
-In the Carbon 2.0 format, you must put two spaces after the intrinsic tags.
+In the Carbon 2.0 format, you need to put two spaces after the intrinsic tags.
 :::
 
 **Content-Type: application/vnd.sumologic.prometheus**

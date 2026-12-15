@@ -32,7 +32,7 @@ Open a browser and enter the static URL for your Sumo Logic deployment. See [
 
 Install the collector on Linux using any of the four methods below.
 
-You can build a collector into a [Linux machine image](collector-installation-reference/add-collector-linux-machine-image.md) such as an Amazon AMI or VMware image. After installing collectors, you can configure sources from Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
+You can build a collector into a [Linux machine image](collector-installation-reference/add-collector-linux-machine-image.md) such as an Amazon AMI or VMware image. After installing collectors, you can configure sources from Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you need to provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
 
 ### Using the UI installer 
 
@@ -135,7 +135,7 @@ You can use the RPM or Debian package to install a collector on a Linux 64-bit
    Starting with collector 19.170+, the installation directory is secured to users belonging to the `sumologic_collector` group. Modifying `user.properties` may require sudo privileges. For more information see [Enhanced File System Security for Installed Collectors](collector-installation-reference/enhanced-file-system-security-installed-collectors.md).
    :::
 
-1. (Optional) Provide a JSON source information. You can pass all source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you must provide the file before starting the collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
+1. (Optional) Provide a JSON source information. You can pass all source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you need to provide the file before starting the collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
 1. (Optional) Set the run a user for the collector if you want the collector to run as a user other than root. See [run as for a Collector](collector-installation-reference/set-run-as-user-for-collector.md).
 1. (Optional on collector version 19.253-3+ in the Fed deployment) Enable FIPS 140-2 compliant Java Cryptography Extension (JCE) to encrypt your data to Sumo Logic's Fed deployment in US1 only. FIPS mode is not supported for any other deployment. If you are unsure whether you are on the Fed deployment, check our deployments. To enable, locate and run the script `configureFipsMode.sh` contained in collector's installation directory under `/script`:      
    ```bash
@@ -199,7 +199,7 @@ You can use the RPM or Debian package to install a collector on a Linux 64-bit
    ```bash
    sudo script/secureFiles.sh
    ```
-1. (Optional) Provide JSON source information. You can pass all source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you must provide the file before starting the collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
+1. (Optional) Provide JSON source information. You can pass all source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you need to provide the file before starting the collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
 1. (Optional) Set the run as user for the collector if you want the collector to run as a user other than root. See [run as for a Collector](collector-installation-reference/set-run-as-user-for-collector.md).
 1. (Optional on collector version 19.253-3+) Enable FIPS 140-2 compliant Java Cryptography Extension (JCE) to encrypt your data. Once enabled, the collector version cannot be downgraded below version 19.253-1. To enable, locate and run the script **configureFipsMode.sh** contained in collector's installation directory under **/script**:
    ```bash

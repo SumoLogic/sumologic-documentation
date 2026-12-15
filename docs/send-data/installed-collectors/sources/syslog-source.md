@@ -42,7 +42,7 @@ You can return to this dialog and edit the settings for the source at any time.
 
 ## Configure forwarding to a Syslog Source
 
-In addition to configuring the Syslog source on an installed collector to receive syslog data from hosts in your environment, you must also configure those hosts to send the syslog data to the source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
+In addition to configuring the Syslog source on an installed collector to receive syslog data from hosts in your environment, you need to also configure those hosts to send the syslog data to the source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
 
 You configure a syslog agent by editing its configuration file. For the built-in syslog agent on LInux and MacOS, the configuration file is typically `/etc/syslog.conf`. If you use a different syslog implementation, the name of the configuration file may be different.
 

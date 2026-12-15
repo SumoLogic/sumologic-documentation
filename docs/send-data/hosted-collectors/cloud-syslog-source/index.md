@@ -22,7 +22,7 @@ syslog.collection.YOUR_DEPLOYMENT.sumologic.com
 where `YOUR_DEPLOYMENT` is `au`, `ca`, `ch`, `de`, `esc`, `eu`, `fed`, `jp`, `kr`, `us1`, or `us2`. For more information, see [Sumo Logic Endpoints and Firewall Security](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security).
 
 :::important
-FIPS 140-2 compliance is not available for Cloud Syslog in the FedRAMP deployment. It is with great emphasis that you must recognize and understand that the responsibility to mitigate information spillage is solely yours. We have no insight into your data or how it is classified.
+FIPS 140-2 compliance is not available for Cloud Syslog in the FedRAMP deployment. It is with great emphasis that you need to recognize and understand that the responsibility to mitigate information spillage is solely yours. We have no insight into your data or how it is classified.
 :::
 
 In the procedure below, you configure a Cloud Syslog source. This will generate a Sumo Logic token and the endpoint hostname. 

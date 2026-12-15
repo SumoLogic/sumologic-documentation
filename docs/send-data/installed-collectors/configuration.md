@@ -139,7 +139,7 @@ When you configure sources that read from log files, you specify a path expressi
 
 You can create sources using the Sumo Logic web app at any time after collector installation. For source-specific instructions, see the topics below [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
 
-Alternatively, you can define sources for an installed collector in a UTF-8 encoded JSON file, in which case you must provide the file when starting the collector for the first time. For more information, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). Note that if you provide the sources configuration in a JSON file, you can no longer manage the sources through the Sumo Logic web app or the Collector Management API.
+Alternatively, you can define sources for an installed collector in a UTF-8 encoded JSON file, in which case you need to provide the file when starting the collector for the first time. For more information, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). Note that if you provide the sources configuration in a JSON file, you can no longer manage the sources through the Sumo Logic web app or the Collector Management API.
 
 ## Installed collectors and sources in action
 

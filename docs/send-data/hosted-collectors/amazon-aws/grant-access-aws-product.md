@@ -151,7 +151,7 @@ The instructions in this section are for creating a user using the AWS console. 
 1. You will be provided with the User, Access key ID, and Secret access key. Securely store these credentials.
 
 :::note
-To use services in the China (Beijing) Region (cn-north-1), you must have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions will not work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region will not work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
+To use services in the China (Beijing) Region (cn-north-1), you need to have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions will not work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region will not work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
 :::
 
 ### Policies

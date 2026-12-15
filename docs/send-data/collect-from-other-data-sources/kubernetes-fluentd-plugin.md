@@ -36,7 +36,7 @@ In this step you create, on the Sumo Logic service, an HTTP endpoint to receive 
 
 ## Step 2: Create a Kubernetes secret
 
-Create a secret in Kubernetes with the HTTP source URL. If you want to change the secret name, you must modify the Kubernetes manifest accordingly.
+Create a secret in Kubernetes with the HTTP source URL. If you want to change the secret name, you need to modify the Kubernetes manifest accordingly.
 
 ```
 kubectl create secret generic sumologic --from-literal=collector-url=INSERT_HTTP_URL

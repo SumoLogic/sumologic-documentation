@@ -78,7 +78,7 @@ following scopes:
  * node: The local cadvisor API used for scalability. If using this scope, you will need to set a node IP and pod scrape interval. See the following options.
      pod_scrape_scope = "cluster"
 
-**Node IP.** If using the *node* pod scrape scope, set the IP of the node Telegraf runs on. You must configure this setting or add an environment variable of NODE_IP.
+**Node IP.** If using the *node* pod scrape scope, set the IP of the node Telegraf runs on. You need to configure this setting or add an environment variable of NODE_IP.
 
 ```sumo
 node_ip = "10.180.1.1"

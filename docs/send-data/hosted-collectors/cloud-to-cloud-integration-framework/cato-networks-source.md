@@ -27,7 +27,7 @@ Cato Networks is a cloud-native, global SD-WAN provider that delivers a secure, 
 In this configuration, you will set up the Cato Networks API Key and Account ID parameter to access the Cato networks API.
 
 - In the Cato Management Application, only account administrators with the **Editor** privilege can generate keys. (CMA).
-- To ingest security events, you must enable the events feeds on your account. To enable the events feed, follow the steps below:
+- To ingest security events, you need to enable the events feeds on your account. To enable the events feed, follow the steps below:
     1. In the navigation panel, select **System > API Access Management**.
     1. Select **Event Feed Enabled**. After this, your account starts sending events to the Cato API server. <br/><img src={useBaseUrl('img/send-data/cato-networks-enable-events-feed.png')} alt="Cato Networks enable events feed" width="700" />
 

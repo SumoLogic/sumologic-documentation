@@ -154,7 +154,7 @@ We highly recommend that the time zone be set explicitly on any source template 
 By default, each source template supports a single time zone configuration, which you can set in **Source Template Settings**. However, if your logs contain timestamps from multiple time zones (for example, logs from servers in different regions written to a single file), you can handle this using a custom OpenTelemetry Collector YAML configuration.
 
 :::note
-This capability is not available in the Sumo Logic UI source template configuration. You must configure it via a custom source template using custom YAML.
+This capability is not available in the Sumo Logic UI source template configuration. You need to configure it via a custom source template using custom YAML.
 :::
 
 The recommended approach is to:

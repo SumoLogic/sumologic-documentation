@@ -7,7 +7,7 @@ description: Learn about the major changes in Kubernetes Collection v6, includin
 
 We're introducing two major changes to the Sumo Logic Kubernetes Collection solution in v6.
 
-This page describes each change and its impact on your existing setup. Both features are **enabled by default** in v6. You can review the changes and disable either feature if needed. You must also set the corresponding acknowledgment flag before the upgrade can proceed.
+This page describes each change and its impact on your existing setup. Both features are **enabled by default** in v6. You can review the changes and disable either feature if needed. You need to also set the corresponding acknowledgment flag before the upgrade can proceed.
 
 ## 1. Sourceless mode for data upload
 
@@ -79,7 +79,7 @@ Enabling `cleanupHostedCollector` permanently deletes the hosted collector and *
 This applies only to deployments using `sourceType: http` for logs, metrics, or events.
 :::
 
-`sourcelessMode: true` is incompatible with `sourceType: http`. The Helm chart will fail validation if both are set. You must either:
+`sourcelessMode: true` is incompatible with `sourceType: http`. The Helm chart will fail validation if both are set. You need to either:
 - Switch to `sourceType: otlp` (recommended), or
 - Use `config.merge` to define an explicit endpoint for pipelines that need to continue using an HTTP source URL. See [section 1.2](#12-sending-data-to-a-specific-hosted-collector-source-url).
 

@@ -32,10 +32,10 @@ The types of events are defined in the [Streaming API Event Dictionary](https://
 ### Vendor configuration
 
 :::note
-Before you can connect to event streams, you must contact the [CrowdStrike support team](https://supportportal.crowdstrike.com/) to enable the streaming APIs on your customer account. If it's not enabled, your requests will receive HTTP 500 responses.
+Before you can connect to event streams, you need to contact the [CrowdStrike support team](https://supportportal.crowdstrike.com/) to enable the streaming APIs on your customer account. If it's not enabled, your requests will receive HTTP 500 responses.
 :::
 
-You must contact CrowdStrike support and enable the [Streams API](https://falcon.crowdstrike.com/support/documentation/89/event-streams-apis).
+You need to contact CrowdStrike support and enable the [Streams API](https://falcon.crowdstrike.com/support/documentation/89/event-streams-apis).
 
 A CrowdStrike source authenticates with an OAuth2 API key. These are created in the Crowdstrike Console under [API Clients and Keys](https://falcon.crowdstrike.com/support/api-clients-and-keys). The API token needs the `READ` privilege for the following properties:
 

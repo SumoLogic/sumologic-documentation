@@ -166,7 +166,7 @@ To send data to multiple Sumo Logic accounts from a single collector, configure 
 
 #### How do I forward data from the OpenTelemetry Collector to other places (like S3)?
 
-You must add additional exporters to the pipeline from which you want to forward data. There is currently no exporter for s3, but you can export to a file using [File-Exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/fileexporter).
+You need to add additional exporters to the pipeline from which you want to forward data. There is currently no exporter for s3, but you can export to a file using [File-Exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/fileexporter).
 
 #### What to do if the macOS restart command doesn’t work?
 

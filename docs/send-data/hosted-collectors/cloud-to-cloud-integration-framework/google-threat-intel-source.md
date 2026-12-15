@@ -45,7 +45,7 @@ At least one of these sources must be enabled to populate the IOC stream with da
 The Google Threat Intelligence source requires an API key to interact with the Google Threat Intelligence service.
 
 :::note
-The IOC stream is directly associated with the user account that configured it. You must use the API key of the user who set up the IOC stream. Using an API key from a different user will prevent Sumo Logic from fetching the correct data.
+The IOC stream is directly associated with the user account that configured it. You need to use the API key of the user who set up the IOC stream. Using an API key from a different user will prevent Sumo Logic from fetching the correct data.
 :::  
 
 Follow the steps below to obtain the API key:

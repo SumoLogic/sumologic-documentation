@@ -84,7 +84,7 @@ Select this authentication option if the vendor API requires bearer authenticati
 
 Select this authentication option if the vendor API allows [OAuth 2 Client Credentials Grant Type](https://oauth.net/2/grant-types/client-credentials/) as a form of authentication. Be aware that this is specifically for APIs that support the `Client Credentials` grant type and NOT any other form of OAuth grant type.
 
-You must provide your API `Client ID`, `Client Secret`, and the `OAuth Token URL` as required fields.
+You need to provide your API `Client ID`, `Client Secret`, and the `OAuth Token URL` as required fields.
 
 Optionally, if the vendor API requires it, you can provide one or more `Scopes` and additional HTTP request parameters when we request the token at the `OAuth Token URL`. Refer to the vendor's API docs to obtain the token URL and any other scope information the vendor requires.
 
@@ -286,7 +286,7 @@ Use this type of pagination if the vendor API provides a next URL in the respons
 
 **Headers**. The source will scan all `Link` HTTP response headers from the vendor API and find the next URL in the described format.
 
-**Body**. The source expects a JSON response body, and you must provide the **Next Page URL JPath** as part of this configuration, pointing the source to the location of the next link. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
+**Body**. The source expects a JSON response body, and you need to provide the **Next Page URL JPath** as part of this configuration, pointing the source to the location of the next link. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
 #### Continuation Token
 
@@ -294,7 +294,7 @@ Use this type of pagination if the vendor API provides a continuation token in t
 
 **Headers**. The source will search the vendor API response headers for a provided key to locate the continuation token.
 
-**Body**. The source expects a JSON response body, and you must provide the **Next Page Continuation Token JPath** as part of this configuration, directing the source to the continuation token's location. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
+**Body**. The source expects a JSON response body, and you need to provide the **Next Page Continuation Token JPath** as part of this configuration, directing the source to the continuation token's location. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
 
 #### Numeric Offset

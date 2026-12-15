@@ -55,7 +55,7 @@ where files reside.
 
 ## Use a third-party client to handle SSH in Windows
 
-This topic has instructions for setting up a remote file source to collect log data via SSH.  Because Windows does not handle SSH natively, you must install a third-party product (OpenSSH) to enable data collection using SSH.
+This topic has instructions for setting up a remote file source to collect log data via SSH.  Because Windows does not handle SSH natively, you need to install a third-party product (OpenSSH) to enable data collection using SSH.
 
 To install OpenSSH and Cygwin:
 

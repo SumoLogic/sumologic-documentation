@@ -317,7 +317,7 @@ To increase the maximum Java Heap size:
 
   These are general guidelines since your exact memory requirement depends on how many sources are configured, log volume, use of wildcards and recursive scans in the path expressions, and filters.
 
-  If you're using centralized data collection, you must increase collector memory.
+  If you're using centralized data collection, you need to increase collector memory.
 
 1. Restart the collector using the command: 
 
@@ -348,7 +348,7 @@ wrapper.app.parameter.3=installerSources/selected.json
 wrapper.filter.trigger.1000=java.lang.OutOfMemoryError
 ```
 
-you must append the following to the end of the `Sumo_install_dir/config/wrapper.conf` file:
+you need to append the following to the end of the `Sumo_install_dir/config/wrapper.conf` file:
 
 ```
 # Overwrite the defaults with any properties in user.properties
@@ -423,7 +423,7 @@ See [using _format for troubleshooting](/docs/send-data/reference-information/ti
 
 #### Assumption: Data is less than 30 days but within 365 days
 
-* To ingest historical data older than 30 days but within 365 days, you must specify a `timestamp` field using a regex locator and a valid date format.
+* To ingest historical data older than 30 days but within 365 days, you need to specify a `timestamp` field using a regex locator and a valid date format.
 
 #### Assumption: Data is older than 365 days
 
@@ -440,7 +440,7 @@ Sumo Logic assumes that all log messages coming from a particular source will ha
 Use the following tips for working with historical data:
 
 1. Avoid mixing old data and new data in the same source. As a best practice, create dedicated sources specifically for historical data.
-1. To ingest data with timestamps earlier than one year in the past, you must contact [Sumo Logic Support](https://support.sumologic.com). Historical data will be re-stamped with the current time if no adjustment is made to your account.
+1. To ingest data with timestamps earlier than one year in the past, you need to contact [Sumo Logic Support](https://support.sumologic.com). Historical data will be re-stamped with the current time if no adjustment is made to your account.
 1. To avoid quota throttling during initial upload of historical backlogs, break up your data and load it in chunks. Load the data in sequence, earliest to newest.
 1. Searching historical data is generally slower than searching more recent data.
 

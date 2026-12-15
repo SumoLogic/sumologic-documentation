@@ -171,7 +171,7 @@ Refer to [Collecting Kubernetes Events document](/docs/send-data/kubernetes/coll
 
 ## Upgrading Sumo Logic Collection
 
-To upgrade our helm chart to a newer version, you must first run update your local helm repo.
+To upgrade our helm chart to a newer version, you need to first run update your local helm repo.
 
 ```bash
 helm repo update

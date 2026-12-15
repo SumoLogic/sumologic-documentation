@@ -50,7 +50,7 @@ To install an upgrade on one or more collectors:
 
   - **If your collector is on the deprecated JRE version**:
 
-    This section lists all collectors currently using a deprecated JRE version. To proceed with upgrading these collectors, you must first update their JRE to the latest version. Once that is done, you'll be able to upgrade the collectors themselves.
+    This section lists all collectors currently using a deprecated JRE version. To proceed with upgrading these collectors, you need to first update their JRE to the latest version. Once that is done, you'll be able to upgrade the collectors themselves.
     JRE upgrade options:
     - **Upgrade individual collectors**. Click **Upgrade** next to the collector's name to update its JRE to the latest version.
     - **Upgrade all collectors at once**. If you can safely upgrade all collectors, click **Upgrade All.**

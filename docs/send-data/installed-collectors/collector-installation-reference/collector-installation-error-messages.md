@@ -79,7 +79,7 @@ Make sure your credentials are correct. Verify your access ID/access key combina
 
 Due to multi-account support, if the same email address is used on multiple accounts, it cannot be used to register a collector.
 
-Instead, you must use an access ID/access key to register the collector.
+Instead, you need to use an access ID/access key to register the collector.
 
 **collectors.collector.forbidden**
 

@@ -30,7 +30,7 @@ The integration with CyberArk EPM's API allows for retrieving administrative, de
 :::important Upgrade to version 2.0.0
 CyberArk has scheduled the deprecation of the standalone Endpoint Privilege Manager (EPM) console and its legacy authentication methods (the EPM Logon API) for **December 31, 2026**. After this date, username/password-based authentication via the legacy EPM dispatch server will no longer be supported.
 
-To ensure uninterrupted data collection, we have released **version 2.0.0** of the CyberArk EPM source, which exclusively uses CyberArk Identity Security Platform Shared Services (ISPSS) OAuth2 authentication. If you are currently using an older version of this source with legacy EPM credentials, you must migrate to version 2.0.0 by configuring ISPSS authentication as described in the [Vendor configuration](#vendor-configuration) section below.
+To ensure uninterrupted data collection, we have released **version 2.0.0** of the CyberArk EPM source, which exclusively uses CyberArk Identity Security Platform Shared Services (ISPSS) OAuth2 authentication. If you are currently using an older version of this source with legacy EPM credentials, you need to migrate to version 2.0.0 by configuring ISPSS authentication as described in the [Vendor configuration](#vendor-configuration) section below.
 :::
 
 ## Data collected
@@ -48,7 +48,7 @@ To ensure uninterrupted data collection, we have released **version 2.0.0** of t
 
 ### Vendor configuration
 
-This source authenticates using CyberArk Identity Security Platform Shared Services (ISPSS) OAuth2 `client_credentials` flow. You must configure a service user and a custom EPM API web app in your CyberArk Identity tenant.
+This source authenticates using CyberArk Identity Security Platform Shared Services (ISPSS) OAuth2 `client_credentials` flow. You need to configure a service user and a custom EPM API web app in your CyberArk Identity tenant.
 
 For detailed setup instructions, refer to the CyberArk documentation: [Set up API authentication for EPM REST APIs using Identity](https://docs.cyberark.com/epm/latest/en/content/webservices/authenticate-with-identity-administration.htm).
 

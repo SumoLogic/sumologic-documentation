@@ -6,7 +6,7 @@ description: Find and configure Windows event channels for a Local or Remote Win
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-To configure a Local or Remote Windows Event source, you must identify the channels to collect from. This section explains how to obtain this list of channel names from your systems, and describes channels which the Sumo Logic collector cannot process.
+To configure a Local or Remote Windows Event source, you need to identify the channels to collect from. This section explains how to obtain this list of channel names from your systems, and describes channels which the Sumo Logic collector cannot process.
 
 ## Obtaining channel names
 
