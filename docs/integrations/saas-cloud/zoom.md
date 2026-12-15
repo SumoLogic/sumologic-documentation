@@ -128,7 +128,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Zoom_Guest_Activity.png')} alt="Zoom dashboards" />
 
-### Zoom - administrator activity
+### Zoom - Administrator Activity
 
 The **Zoom - Administrator Activity** dashboard provides insights into Administrative trends, user account activities, and user account trends.
 

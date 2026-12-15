@@ -202,7 +202,7 @@ Detailed audit logs at the bottom of the dashboard support investigation, compli
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Setup-Audit-Activity.png')} alt="SalesForce dashboards" />  
 
 
-### User activity - content
+### User Activity - Content
 
 The **Salesforce – User Activity - Content** dashboard provides visibility into how dashboards, reports, and content documents are accessed, shared, and downloaded within your Salesforce environment. It helps monitor user engagement, track content usage patterns, and identify potential data exposure risks.
 

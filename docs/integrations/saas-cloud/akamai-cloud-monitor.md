@@ -283,7 +283,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **UA Over Time.** Displays user agents used by visitors as a stacked column chart over a timeline using timeslices of one minute for the last 15 minutes.
 
 
-### Web application firewall - attacks
+### Web Application Firewall - Attacks
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-Web-Application.png')} alt="akamai_cloud_monitor dashboard" />
 

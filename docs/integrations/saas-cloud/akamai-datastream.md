@@ -114,7 +114,7 @@ The **Akamai DataStream - Requests Type** dashboard provides details about visit
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-DataStream-Requests-Type.png')} alt="Akamai DataStream Requests Type"/>
 
-### Akamai DataStream - video streaming
+### Akamai DataStream - Video Streaming
 
 The **Akamai DataStream - Video Streaming** dashboard displays details related to video streaming requests, and analyzes failed vs successful video streaming requests over time.
 
