@@ -220,7 +220,7 @@ The command removes all the Kubernetes components associated with the chart and 
 
 ### Post uninstallation cleanup
 
-To clean up the Kubernetes secret and associated hosted collector one can use the optional cleanup job by setting
+To clean up the Kubernetes secret and associated Sumo Logic hosted collector one can use the optional cleanup job by setting
 `sumologic.cleanupEnabled` to `true`.
 
 Alternatively the secret can be removed manually with:

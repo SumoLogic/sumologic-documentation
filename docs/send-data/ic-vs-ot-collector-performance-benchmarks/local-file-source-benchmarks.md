@@ -5,7 +5,7 @@ sidebar_label: Local File Source Benchmarks
 description: Compare installed collector and OpenTelemetry Collector throughput and CPU usage for Local File source collection.
 ---
 
-The installed collector and the Sumo Logic Distribution for OpenTelemetry Collector differ significantly in throughput, CPU usage, and scalability for log collection. This page compares both across various workloads to help you choose the right option.
+The Sumo Logic installed collector and the Sumo Logic Distribution for OpenTelemetry Collector differ significantly in throughput, CPU usage, and scalability for log collection. This page compares both across various workloads to help you choose the right option.
 
 ## Recommendation
 

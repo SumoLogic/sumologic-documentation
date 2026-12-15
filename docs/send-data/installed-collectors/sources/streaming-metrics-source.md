@@ -6,7 +6,7 @@ description: Add a streaming metric source  to an installed collector to collect
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-You can use Sumo Logic’s streaming metrics source with an installed collector to collect metrics from any application that emits metrics over TCP or UDP in the Graphite, Carbon 2.0, or Prometheus plaintext protocols. The streaming metrics source is analogous to a Syslog server, but for receiving metrics rather than logs.
+You can use Sumo Logic’s streaming metrics source with an Sumo Logic installed collector to collect metrics from any application that emits metrics over TCP or UDP in the Graphite, Carbon 2.0, or Prometheus plaintext protocols. The streaming metrics source is analogous to a Syslog server, but for receiving metrics rather than logs.
 
 :::note
 Metrics support for Carbon 2.0 format requires collector version 19.216-22 or higher.

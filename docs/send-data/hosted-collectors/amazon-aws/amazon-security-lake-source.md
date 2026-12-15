@@ -52,7 +52,7 @@ You're all set to add a new Amazon Security Lake source to your Sumo Logic accou
 
 ### Step 3. Create Amazon Security Lake source in Sumo Logic
 
-When you create an Amazon Security Lake source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an Amazon Security Lake source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To create an Amazon Security Lake source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 

@@ -166,7 +166,7 @@ Once you have all the required values, set up the source configuration to collec
 
 ### Source configuration
 
-When you create a Snowflake Logs source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use, or create a new one. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Snowflake Logs source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use, or create a new one. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Snowflake source:
 

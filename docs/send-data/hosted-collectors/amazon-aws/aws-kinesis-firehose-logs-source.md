@@ -31,7 +31,7 @@ You can use Terraform to provide an AWS Kinesis Firehose for Logs source with th
 
 ## Create an AWS Kinesis Firehose for Logs Source
 
-When you create an AWS Kinesis Firehose for Logs source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Kinesis Firehose for Logs source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To create an AWS Kinesis Firehose for Logs Source:
 

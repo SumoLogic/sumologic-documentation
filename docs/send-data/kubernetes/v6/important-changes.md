@@ -11,7 +11,7 @@ This page describes each change and its impact on your existing setup. Both feat
 
 ## 1. Sourceless mode for data upload
 
-Through Helm chart v5, the Sumo Logic Kubernetes Collection sent data to HTTP or OpenTelemetry Protocol (OTLP) sources on a hosted collector. The hosted collector appears in **Manage Data > Collection** under the value configured in `sumologic.collectorName` or, by default, `sumologic.clusterName`. Sourceless mode removes this dependency. Collection pods instead authenticate and register directly with Sumo Logic by using an installation token and the Sumo Logic OpenTelemetry extension.
+Through Helm chart v5, the Sumo Logic Kubernetes Collection sent data to HTTP or OpenTelemetry Protocol (OTLP) sources on a Sumo Logic hosted collector. The hosted collector appears in **Manage Data > Collection** under the value configured in `sumologic.collectorName` or, by default, `sumologic.clusterName`. Sourceless mode removes this dependency. Collection pods instead authenticate and register directly with Sumo Logic by using an installation token and the Sumo Logic OpenTelemetry extension.
 
 The following sections describe the key changes and their impact on your existing setup. Review these impacts and disable sourceless mode if needed. In most cases, we recommend enabling it.
 

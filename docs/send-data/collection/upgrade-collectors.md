@@ -7,7 +7,7 @@ description: When you upgrade a collector, the upgrade file is automatically dow
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Deploying an upgrade to one or more collectors can be done through Sumo Logic. When you initiate a collector upgrade, the installed collector downloads the upgrade package directly from the Sumo Logic service. We recommend you follow our [best practices](#collector-upgrade-best-practices) when you upgrade your collectors.
+Deploying an upgrade to one or more collectors can be done through Sumo Logic. When you initiate a collector upgrade, the Sumo Logic installed collector downloads the upgrade package directly from the Sumo Logic service. We recommend you follow our [best practices](#collector-upgrade-best-practices) when you upgrade your collectors.
 
 You can also downgrade a collector to a previous version, as described in this topic.
 

@@ -6,7 +6,7 @@ description: Configure HTTP Sources on Sumo Logic hosted collectors to receive l
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-An HTTP Source is an endpoint for receiving logs, metrics, traces, and OTLP data uploaded to a unique URL generated for the source. The URL securely encodes the collector and source information. You can add as many HTTP sources as you'd like to a single hosted collector.
+An HTTP Source is an endpoint for receiving logs, metrics, traces, and OTLP data uploaded to a unique URL generated for the source. The URL securely encodes the collector and source information. You can add as many HTTP sources as you'd like to a single Sumo Logic hosted collector.
 
 In this section, we'll introduce the following concepts:
 

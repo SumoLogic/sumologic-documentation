@@ -58,7 +58,7 @@ Once you've set up a Hosted Collector and have your credentials ready, you're a
 To configure a Google Workspace Apps Audit source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. In the Collectors page, find your hosted collector and click **Add Source**.
+1. In the Collectors page, find your Sumo Logic hosted collector and click **Add Source**.
 1. Select **Google Workspace Apps Audit**.
 1. For **Name**, type the name of the source. Enter an optional Description.
 1. For **Application**, select the Google Workspace app that you’d like this source to collect data from. Steps may be repeated for each Google Workspace app you want to collect data from.

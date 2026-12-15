@@ -8,7 +8,7 @@ description: Compare installed collector and OpenTelemetry Collector throughput,
 import DocCardList from '@theme/DocCardList';
 import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 
-The installed collector and the Sumo Logic Distribution for OpenTelemetry Collector differ significantly in throughput, CPU usage, and scalability for log collection. Benchmark results depend heavily on the data source being collected, so results are broken out by collection method:
+The Sumo Logic installed collector and the Sumo Logic Distribution for OpenTelemetry Collector differ significantly in throughput, CPU usage, and scalability for log collection. Benchmark results depend heavily on the data source being collected, so results are broken out by collection method:
 
 <DocCardList items={useCurrentSidebarCategory().items}/>
 

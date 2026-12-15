@@ -46,7 +46,7 @@ This ensures reliable and consistent ingestion without dependency on external ev
 
 1. Grant Sumo Logic access to the storage bucket.
 1. Ensure logs are being delivered to the Krutrim Object Storage bucket.
-1. Identify or create a hosted collector in Sumo Logic.
+1. Identify or create a Sumo Logic hosted collector in Sumo Logic.
     When you create a Krutrim Object Storage source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ## Create a Krutrim Object Storage source

@@ -44,7 +44,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/installed-collectors/sources/convert-ic-local-file-source-to-otel-st')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Convert Installed Collector Local File Sources to OpenTelemetry Source Templates</h4></a>
-  <p>Convert installed collectors Local File sources to OpenTelemetry Source Templates for improved scalability, consistency, and future enhancements.</p>
+  <p>Convert Sumo Logic installed collectors Local File sources to OpenTelemetry Source Templates for improved scalability, consistency, and future enhancements.</p>
   </div>
 </div>
 <div className="box smallbox card">

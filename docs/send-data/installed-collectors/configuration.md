@@ -6,9 +6,9 @@ description: Learn how to install and configure an Installed Collector to gather
 
 import Iframe from 'react-iframe';
 
-An installed collector is a Java agent that receives logs and metrics from its sources and then encrypts, compresses, and sends the data to the Sumo Logic service.
+An Sumo Logic installed collector is a Java agent that receives logs and metrics from its sources and then encrypts, compresses, and sends the data to the Sumo Logic service.
 
-As the name implies, an installed collector is installed in your environment, as opposed to a hosted collector, which resides on the Sumo Logic service. After installing a collector, you add sources, to which the collector connects to obtain data to send to the Sumo Logic service. 
+As the name implies, an installed collector is installed in your environment, as opposed to a Sumo Logic hosted collector, which resides on the Sumo Logic service. After installing a collector, you add sources, to which the collector connects to obtain data to send to the Sumo Logic service. 
 
 A Sumo Logic source is an object configured for a specific collector that sends data to Sumo Logic. There are a number of source types that work with installed collectors. For a list of all sources supported by installed collectors, see [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
 

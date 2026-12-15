@@ -18,7 +18,7 @@ MSDN.
 To configure a Local Windows Performance Monitor Log source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
-1. Find the name of the installed collector to which you’d like to add a source. Click **Add** and then choose **Add Source** from the menu. 
+1. Find the name of the Sumo Logic installed collector to which you’d like to add a source. Click **Add** and then choose **Add Source** from the menu. 
 1. Click **Windows Performance**. 
 1. Choose **Local** for the Type of **Windows Performance Source**. 
 1. Set the following:

@@ -6,7 +6,7 @@ description: Convert Installed Collectors Local File Sources to OpenTelemetry So
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This guide walks you through converting installed collector (IC) local file sources to OpenTelemetry (OTEL) source templates and highlights important behaviors, limitations, and best practices. Understanding these details in advance can help prevent conversion issues, unexpected data changes, and post-conversion surprises.
+This guide walks you through converting Sumo Logic installed collector (IC) local file sources to OpenTelemetry (OTEL) source templates and highlights important behaviors, limitations, and best practices. Understanding these details in advance can help prevent conversion issues, unexpected data changes, and post-conversion surprises.
 
 ## Pre-conversion checklist (recommended)
 

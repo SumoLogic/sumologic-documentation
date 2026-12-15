@@ -107,4 +107,4 @@ Do not start the collector before building the image, if you're using `-VskipReg
 
 ## Build your image
 
-Now you are ready to take the machine at its current state and generate an image. Follow the AWS procedure to create an image. Instances launched from the image will automatically be registered with the DNS name of the instance. The installed collector service will start and register automatically when the instance is launched.
+Now you are ready to take the machine at its current state and generate an image. Follow the AWS procedure to create an image. Instances launched from the image will automatically be registered with the DNS name of the instance. The Sumo Logic installed collector service will start and register automatically when the instance is launched.

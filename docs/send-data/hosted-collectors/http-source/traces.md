@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/http-traces.png')} alt="HTTP Traces icon" width="60"/>
 
-An HTTP Traces source is an endpoint for receiving trace data. The URL securely encodes the collector and source information. You can add as many HTTP Traces sources as you'd like to a single hosted collector.
+An HTTP Traces source is an endpoint for receiving trace data. The URL securely encodes the collector and source information. You can add as many HTTP Traces sources as you'd like to a single Sumo Logic hosted collector.
 
 When you set up an HTTP Traces source, a unique URL is assigned to that source. The generated URL is a long string of letters and numbers. You can generate a new URL at any time.
 

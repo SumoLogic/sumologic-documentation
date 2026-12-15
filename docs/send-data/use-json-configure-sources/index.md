@@ -6,7 +6,7 @@ description: Use JSON files to automate source configuration for Sumo Logic coll
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Installed collector and hosted collector sources can be configured by using UTF-8 encoded JSON files. Installed collectors can use JSON files to configure its sources when using [Local Configuration File Management](/docs/send-data/use-json-configure-sources/local-configuration-file-management). You can also configure sources for hosted and installed collectors with the Collector Management API.
+Installed collector and Sumo Logic hosted collector sources can be configured by using UTF-8 encoded JSON files. Installed collectors can use JSON files to configure its sources when using [Local Configuration File Management](/docs/send-data/use-json-configure-sources/local-configuration-file-management). You can also configure sources for hosted and Sumo Logic installed collectors with the Collector Management API.
 
 :::warning Limitations
 This feature is **not supported** for our [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector).

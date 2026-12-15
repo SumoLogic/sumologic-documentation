@@ -35,7 +35,7 @@ The ZeroFox Threat Intel source requires you to provide your ZeroFox account use
 
 ### Source configuration
 
-When you create an ZeroFox Threat Intel source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an ZeroFox Threat Intel source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure an ZeroFox Threat Intel source:
 

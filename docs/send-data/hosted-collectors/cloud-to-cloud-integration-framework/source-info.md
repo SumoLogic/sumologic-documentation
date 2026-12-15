@@ -10,7 +10,7 @@ keywords:
 
 When you create a C2C source, it goes through the following states:
 1. **Pending**. Once the source is submitted, it is validated, stored, and placed in a **Pending** state.
-1. **Started**. A collection task is created on the hosted collector.
+1. **Started**. A collection task is created on the Sumo Logic hosted collector.
 1. **Initialized**. The task configuration is complete in Sumo Logic.
 1. **Authenticated**. The source is successfully authenticated with the vendor API(s).
 1. **Collecting**. The source is actively collecting data from the vendor API(s).

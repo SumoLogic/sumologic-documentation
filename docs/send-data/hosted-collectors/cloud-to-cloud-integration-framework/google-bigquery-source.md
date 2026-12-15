@@ -41,7 +41,7 @@ Follow the below steps to get the Service Account's Credential JSON file to run 
 
 ### Source configuration
 
-When you create an Google BigQuery source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an Google BigQuery source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 :::note
    Before setting up the integration, test out the query with the checkpointing logic and a specific checkpoint value in the Google BigQuery console.
 :::

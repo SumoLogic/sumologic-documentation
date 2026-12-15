@@ -30,7 +30,7 @@ Follow the below steps to provide **Full Control** privileges for the Custom Use
     1. Click **Apply**.
     <br/><img src={useBaseUrl('img/send-data/permissions.png')} alt="permissions" style={{border: '1px solid gray'}} width="300" />
 
-Follow the below steps to provide **Full Control** privileges for the Custom User (Non Admin/System user) with newly installed collector.
+Follow the below steps to provide **Full Control** privileges for the Custom User (Non Admin/System user) with newly Sumo Logic installed collector.
 
 1. After the collector is installed, open the registry editor from the start menu.
 1. Navigate to the below path and search for **sumo-collector** folder.

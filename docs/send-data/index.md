@@ -37,7 +37,7 @@ import SumoAcademy from '../reuse/sumo-logic-academy.md';
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/choose-collector-source')}><img src={useBaseUrl('img/icons/operations/data-collection.png')} alt="Data collection icon" width="40"/><h4>Choosing a Sumo Logic Collector and Source</h4></a>
-  <p>Choose the right data source type in Sumo Logic for collecting logs, metrics, or traces using OpenTelemetry Collectors, installed collectors, and hosted collectors.</p>
+  <p>Choose the right data source type in Sumo Logic for collecting logs, metrics, or traces using OpenTelemetry Collectors, Sumo Logic installed collectors, and Sumo Logic hosted collectors.</p>
   </div>
 </div>
 <div className="box smallbox card">

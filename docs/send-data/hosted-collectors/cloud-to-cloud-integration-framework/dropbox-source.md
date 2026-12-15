@@ -39,7 +39,7 @@ You'll need a Dropbox App Key, App Secret, and Access Code to provide to Sumo Lo
 
 ### Source configuration
 
-When you create a Dropbox source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Create a Hosted Collector](/docs/send-data/hosted-collectors/).
+When you create a Dropbox source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Create a Hosted Collector](/docs/send-data/hosted-collectors/).
 
 To configure a Dropbox source:
 

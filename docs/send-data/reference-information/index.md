@@ -4,7 +4,7 @@ title: Reference Information for Sources
 description: These topics contain reference information for sources for installed and hosted collectors.
 ---
 
-These topics contain reference information for sources for installed and hosted collectors.
+These topics contain reference information for sources for installed and Sumo Logic hosted collectors.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 

@@ -31,7 +31,7 @@ To grant access to your data you'll need to provide credentials from Carbon Blac
 
 ### Source configuration
 
-When you create a Carbon Black Inventory source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Carbon Black Inventory source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Carbon Black Inventory source:
 

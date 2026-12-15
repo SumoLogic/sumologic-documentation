@@ -7,7 +7,7 @@ description: Learn how to upgrade Kubernetes Collection to v6, including setting
 
 This guide walks you through upgrading to Sumo Logic Kubernetes Collection v6.0.0. Here's what's new:
 
-* Sourceless mode is now enabled by default: the hosted collector and HTTP sources are replaced by direct installation-token authentication via the OpenTelemetry extension.
+* Sourceless mode is now enabled by default: the Sumo Logic hosted collector and HTTP sources are replaced by direct installation-token authentication via the OpenTelemetry extension.
 * Metrics Pipeline Unification is now enabled by default: the separate metadata StatefulSet is merged into a single OTel collector pipeline.
 
 Both changes are breaking and require you to review the [Important Changes](./important-changes.md) page and set acknowledgment flags before the upgrade proceeds.

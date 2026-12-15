@@ -81,7 +81,7 @@ Otherwise, make sure to activate your account using the Sumo Logic activation em
 
 ### "We are unable to ingest the data from the source you specified."
 
-When using the **Upload Files** option from the Setup Wizard, it creates a hosted collector with the name "File Uploads". If a hosted collector with the same name already exists the Setup Wizard will use the existing collector.
+When using the **Upload Files** option from the Setup Wizard, it creates a Sumo Logic hosted collector with the name "File Uploads". If a hosted collector with the same name already exists the Setup Wizard will use the existing collector.
 
 **Upload Files** only works if no other sources are running on the "File Uploads" collector. The "File Uploads" collector can only process one source at a time.
 

@@ -12,7 +12,7 @@ Docker is a lightweight open platform that provides a way to package application
 Windows operating systems are not supported.
 :::
 
-You can add the following types of Docker sources to an installed collector on Linux:
+You can add the following types of Docker sources to an Sumo Logic installed collector on Linux:
 
 * **Docker Logs.** Collects stdout/stderr logs from processes that are running within Docker containers.
 * **Docker Stats.** Collects metrics about Docker containers.

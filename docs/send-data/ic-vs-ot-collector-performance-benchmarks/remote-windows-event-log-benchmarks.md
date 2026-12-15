@@ -9,7 +9,7 @@ Remote Windows Event Log (RWEL) collection has a different performance profile t
 
 ## Recommendation
 
-For Remote Windows Event Log specifically, the OpenTelemetry Collector is the better fit for a low-to-moderate number of hosts or sources, where CPU efficiency and throughput-per-core matter most. The installed collector is preferable when monitoring a large number of hosts through a single RWEL source, its WinRM polling amortizes across hosts, limiting per-host CPU growth and giving a more predictable ceiling. Neither collector's 60-host/60-source numbers should be treated as conclusive.
+For Remote Windows Event Log specifically, the OpenTelemetry Collector is the better fit for a low-to-moderate number of hosts or sources, where CPU efficiency and throughput-per-core matter most. The Sumo Logic installed collector is preferable when monitoring a large number of hosts through a single RWEL source, its WinRM polling amortizes across hosts, limiting per-host CPU growth and giving a more predictable ceiling. Neither collector's 60-host/60-source numbers should be treated as conclusive.
 
 | Evaluation metric	| Installed Collector | OpenTelemetry Collector |
 |:--|:--|:--|

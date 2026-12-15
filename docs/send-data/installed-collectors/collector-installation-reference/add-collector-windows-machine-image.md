@@ -84,4 +84,4 @@ Do not start the collector before building the image If you're using `-VskipRegi
 
 ## Build your image
 
-Now you are ready to take the machine at its current state and generate an image. Follow the procedure for the specific image type.  Instances launched from the image will automatically be registered with the DNS name of the instance. The installed collector service will start and register automatically when the instance is launched.
+Now you are ready to take the machine at its current state and generate an image. Follow the procedure for the specific image type.  Instances launched from the image will automatically be registered with the DNS name of the instance. The Sumo Logic installed collector service will start and register automatically when the instance is launched.

@@ -55,7 +55,7 @@ The [IAM policy](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-polici
 
 ### Source configuration
 
-When you create a Cloud SIEM AWS EC2 Inventory source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Cloud SIEM AWS EC2 Inventory source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Cloud SIEM AWS EC2 Inventory source:
 

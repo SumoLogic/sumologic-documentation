@@ -40,7 +40,7 @@ To check the version of the collector: 
 1. You will find a Sumo Logic banner that contains the version number, as shown.
 
 :::note
-You may also view an installed collector's version on the Collection page.
+You may also view an Sumo Logic installed collector's version on the Collection page.
 :::
 
 ## Log Rotation settings

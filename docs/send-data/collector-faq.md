@@ -119,7 +119,7 @@ This is a known issue regarding upgrading a Windows collector from versions 19.6
 
 ## Configure limits for collector caching
 
-Caching of outbound data is supported for installed collectors when a collector is throttled or paused or the connection is broken. Data is cached first in memory and then on disk.
+Caching of outbound data is supported for Sumo Logic installed collectors when a collector is throttled or paused or the connection is broken. Data is cached first in memory and then on disk.
 
 You can configure the amount of space available for caching of log and metric data on disk.
 

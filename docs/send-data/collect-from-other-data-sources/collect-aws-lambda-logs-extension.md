@@ -63,7 +63,7 @@ Identify an existing Sumo Logic Hosted Collector you want to use, or create a ne
 When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this while configuring the AWS Environment variables.
 :::
 
-To add a hosted collector and HTTP source, do the following:
+To add a Sumo Logic hosted collector and HTTP source, do the following:
 
 1. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Create a new HTTP Log source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics)

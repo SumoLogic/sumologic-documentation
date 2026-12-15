@@ -54,7 +54,7 @@ To resolve the problem, report the problem to Heroku support, and provide the qu
 
 ## Ingest Budgets
 
- When an Ingest Budget instructs a hosted collector to stop collecting data, HTTP sources will drop data requests and still return a `200` response.
+ When an Ingest Budget instructs a Sumo Logic hosted collector to stop collecting data, HTTP sources will drop data requests and still return a `200` response.
 
 ## Missing or unsupported Content-Type header
 

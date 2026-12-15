@@ -4,7 +4,7 @@ title: Local Configuration File Management
 description: With Local Configuration File Management, you can set up and manage sources on an installed collector using one or more JSON files.
 ---
 
-With local configuration file management, you can configure sources for an installed collector in one or more UTF-8 encoded JSON files.
+With local configuration file management, you can configure sources for an Sumo Logic installed collector in one or more UTF-8 encoded JSON files.
 
 After you switch over to local configuration file management, you can no longer manage sources through the Sumo Logic web application or the Collector Management API. In the Sumo Logic web application, the **Add Source** option is disabled on the **Collection** page.
 

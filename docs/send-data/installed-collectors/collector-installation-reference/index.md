@@ -6,7 +6,7 @@ description: These topics provide supporting information about Installed Collect
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-These topics provide supporting information about installed collector configuration parameters and options. 
+These topics provide supporting information about Sumo Logic installed collector configuration parameters and options. 
 
 In this section, we'll introduce the following concepts:
 

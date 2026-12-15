@@ -15,7 +15,7 @@ Our Windows Active Directory Inventory source collects inventory data from [Acti
 [Sumo Logic Cloud SIEM](/docs/cse) uses information from Windows Active Directory Inventory to enrich log data to help provide additional context and build a more complete profile of your network, for example, by connecting the dots between a location, and the servers, workstations, and users in that location.
 
 :::note
-The installed collector with the Windows Active Directory Inventory source can be installed on a Domain Controller or a server that is a member of the domain.  
+The Sumo Logic installed collector with the Windows Active Directory Inventory source can be installed on a Domain Controller or a server that is a member of the domain.  
 
 This source is available with collector version 19.351-4 and later.
 :::

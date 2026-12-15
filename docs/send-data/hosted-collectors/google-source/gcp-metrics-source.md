@@ -72,7 +72,7 @@ For information on available metrics, see [GCP Metrics](https://cloud.google.com
 
 1. Select an existing Hosted Collector upon which to add the source. If you do not already have a Collector you would like to use, create one, using the instructions on [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-3. Find your hosted collector and click **Add Source**.
+3. Find your Sumo Logic hosted collector and click **Add Source**.
 4. Search for and select **GCP Metrics**. <br/><img src={useBaseUrl('img/send-data/gcp-icon.png')} alt="GCP icon" width="80"/>
 5. **Name**. Enter a name to display for the new source.
 <img src={useBaseUrl('img/send-data/gcp-metrics-basic.png')} alt="GCP metrics basic" />

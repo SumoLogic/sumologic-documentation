@@ -35,7 +35,7 @@ Here’s a summary of how logs and metrics from Azure services get into Sumo Log
 
 1. Azure services send monitoring data (logs and metrics) to Azure Monitor.
 1. Azure Monitor streams the logs to a logs event hub and metrics to a metrics event hub.
-1. In case of metrics data flow pipeline, on receipt of data from Azure Monitor, an event hub with metrics data triggers an Azure function to send the metrics data onto an HTTP source configured on a hosted collector in the Sumo Logic cloud.
+1. In case of metrics data flow pipeline, on receipt of data from Azure Monitor, an event hub with metrics data triggers an Azure function to send the metrics data onto an HTTP source configured on a Sumo Logic hosted collector in the Sumo Logic cloud.
 1. In case of logs data flow pipeline, user configures Azure Event Hubs source for Logs
  in Sumo Logic, after creating the source, Event Hubs consumers (hosted by Sumo Logic) connect to partitions using the user provided authentication information, and starts consuming from an event hub.
 
