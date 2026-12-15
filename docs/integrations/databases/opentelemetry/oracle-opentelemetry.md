@@ -100,7 +100,7 @@ For the Linux environment, instead of redirecting audit logs to a file, we need 
 To set up the performance metrics script on Linux and Windows for the Oracle app:
 
 1. Follow [these instructions](/docs/integrations/databases/oracle/#performance-metrics-script-setup) for your operating system. You do not need to configure the Sumo Logic Script Source at this time.
-2. As per the above instructions, once the python script is available locally, you need to trigger this script periodically by copying the [cronJob.py](https://github.com/SumoLogic/sumologic-solution-templates/blob/master/application-data-collection/Utils/cronJob.py) file. This will generate an output log file, path for which needs to be given at the time of app installation. Based on your platform please follow the steps below:
+2. As per the above instructions, once the python script is available locally, you need to trigger this script periodically by copying the [cronJob.py](https://github.com/SumoLogic/sumologic-solution-templates/blob/master/application-data-collection/Utils/cronJob.py) file. This will generate an output log file, path for which needs to be given at the time of app installation. Based on your platform, follow the steps below:
 
 <Tabs
   className="unique-tabs"
@@ -369,7 +369,7 @@ Most Active User Hosts. A table that shows the top 20 user hosts that initiated 
 
 Top User Program Name. A table that shows the top 20 programs that initiated connections over the previous 24 hours.
 
-### Alert Analysis
+### Alert analysis
 
 See information about Oracle errors, including counts of various error types, ORA messages, oracle instance state, and other data derived from the Oracle Alert log.
 
@@ -407,7 +407,7 @@ Instance Shutdown Initiated. A table that lists when shutdowns of database insta
 
 Instance Shutdown Complete. A table that lists when shutdowns of database instances were initiated during the previous three days.
 
-### Listener Troubleshooting
+### Listener troubleshooting
 
 See details of Oracle listener process activity, including database connections by host and application, connection failures, command execution status and trends, and other data derived from the Oracle Listener log.
 
@@ -429,7 +429,7 @@ Listener Stopped Events. A table that lists listener stop events during the prev
 
 SID or Service Name Detailed Breakup. A table that shows the count of connections performed with sid or service name, by userhost, clienthost, and databaseuser.
 
-### Security Monitoring
+### Security monitoring
 
 See information about database connections established by privileged users, connection attempts from public IP addresses, attempts to execute unauthorized commands, and events that are associated with potentially inappropriate activities as derived from Oracle Listener and Alert Logs.
 
@@ -455,7 +455,7 @@ Successful Connection Attempt From PublicIP Location. A map chart that shows the
 
 Failed DB Connections by Privileged Users. A table that provides information about failed database connections from privileged user accounts, such as root and administrator, over the previous 24 hours.
 
-### Sys Audit Log
+### Sys audit log
 
 See information derived from the syslog audit trail, including successful and failed activities, and top usage by client, database user, and privileges used.
 
@@ -531,7 +531,7 @@ Recent TCL Activities. A table that lists information Transaction Control Langua
 
 TCL Activity Trend. A stacked column chart that shows the count of DML actions by action type per one hour timeslice over the last 7 days.
 
-### Monitor Performance by DB Script
+### Monitor performance by DB script
 
 See database usage information obtained by the Oracle script source, including tablespace and datafile utilization; recent active connections; wait times; and recent jobs.
 
@@ -556,7 +556,7 @@ Top Session Wait Time Events. A table that shows the top 10 event types associat
 Recent Jobs in the database. A table of information about recent database jobs, including when each job ran, low long it ran, and when it will next run.
 
 
-### Unified Audit Syslog
+### Unified audit Syslog
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Oracle-OpenTelemetry/Oracle-Unified-Audit-Syslog.png' alt="Monitor Performance by DB Script" />
 See information derived from the syslog audit trail, including successful and failed activities, successful and failed logon attempts. Additionally, this dashboard also provides insight around logon status trend, top current, and database users. This dashboard work with unified audit logs exported from both Windows and Linux environment.
@@ -576,12 +576,12 @@ The Oracle - Locking and Concurrency dashboard gives insight into the rate and t
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Oracle-OpenTelemetry/Oracle-Application-Session-Analysis.png' alt="Monitor Performance by DB Script" />
 The Oracle - Application and Session Analysis dashboard gives insight into active sessions broken down by user and background types, transaction commit rates, and logical reads. In addition to this, it monitors application health through rollback rates and SQL parsing efficiency. This dashboard is based on the [metrics collected by Oracle DB opentelemetry receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/oracledbreceiver/documentation.md).
 
-### Parallel Execution
+### Parallel execution
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Oracle-OpenTelemetry/Oracle-Parallel-Execution.png' alt="Monitor Performance by DB Script" />
 The Oracle - Parallel Execution dashboard gives insight into the rate of parallelized queries, DML, and DDL statements. In addition to this, it provides a detailed downgrade analysis, tracking when parallel operations are reduced or forced to run serially due to resource constraints. This dashboard is based on the [metrics collected by Oracle DB opentelemetry receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/oracledbreceiver/documentation.md).
 
-### Storage Management
+### Storage management
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Oracle-OpenTelemetry/Oracle-Storage-Management.png' alt="Monitor Performance by DB Script" />
 The Oracle - Storage Management dashboard gives insight into the total used space across all tablespaces and a breakdown of usage by individual tablespace name. In addition to this, it monitors the configured size limits for each tablespace to proactively manage storage. This dashboard is based on the [metrics collected by Oracle DB opentelemetry receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/oracledbreceiver/documentation.md).
