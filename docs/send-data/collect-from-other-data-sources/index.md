@@ -62,7 +62,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/deploy-collectors-aws-opsworks')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>AWS OpsWorks</h4></a>
-  <p>Learn how to easily create and manage stacks and applications.</p>
+  <p>Learn how to create and manage stacks and applications.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -92,7 +92,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/collect-logs-heroku')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Heroku</h4></a>
-  <p>Upload data from the Heroku app by pointing a Heroku log drain to the URL for an HTTP Source.</p>
+  <p>Upload data from the Heroku app by pointing a Heroku log drain to the URL for an HTTP source.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -104,7 +104,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/collect-logs-oracle-cloud-infrastructure')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Oracle Cloud Infrastructure</h4></a>
-      <p>Export OCI Service logs, Audit logs, Application logs and Security logs.</p>
+      <p>Export OCI Service logs, Audit logs, Application logs, and Security logs.</p>
       </div>
 </div>
     <div className="box smallbox card">

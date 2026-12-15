@@ -129,7 +129,7 @@ Follow the below steps to enable or disable a source template:
 1. Select the source template that you need to enable or disable. Click **More Actions** > **Enable** or **Disable** the source template. Or, click the kebab menu against the selected source template and click **Enable** or **Disable** from the dropdown.<br/><img src={useBaseUrl('img/send-data/enable-st.png')} alt="Enable source template" style={{border:'1px solid gray'}} width="800"/>
 1. Enter **CONFIRM** and click the **Confirm** button to complete the action.<br/><img src={useBaseUrl('img/send-data/enable-confirm-st.png')} alt="Confirm enable source template" style={{border:'1px solid gray'}} width="600"/>
 
-When you re-enable a disabled source template, the collection can either start from the very beginning of the file or from the moment when you re-enabled the source template. Collection starting from the beginning could lead to duplicate data while collecting data from the re-enabled moment can lead to data loss for the duration the source template was inactive.
+When you re-enable a disabled source template, the collection can either start from the beginning of the file or from the moment when you re-enabled the source template. Collection starting from the beginning could lead to duplicate data while collecting data from the re-enabled moment can lead to data loss for the duration the source template was inactive.
 
 In the disabled state, only minor and patch versions will be auto-upgraded and you will be blocked from upgrading the source template with any major pending Source Schema version. It is recommended that you first enable the source template before manually upgrading it.
 
@@ -146,7 +146,7 @@ With remote management, you can tag your [OpenTelemetry Collectors](/docs/send-d
 You can add collector tags during OTEL collector setup as described in the previous section. Follow the below steps to add, update, or delete the collector tags after creation:
 
 1. Navigate to the **OpenTelemetry Collection** page.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collection.png')} alt="OpenTelemetry collection" style={{border:'1px solid gray'}} width="800"/>
-1. Click on the desired collector where you need to add collector tags.
+1. Click the desired collector where you need to add collector tags.
 1. In the right pane, scroll to the **Collector Tags** section and click **Edit**.<br/><img src={useBaseUrl('img/send-data/collector-tags-edit.png')} alt="Collector tags edit" style={{border:'1px solid gray'}} width="800"/>
 1. In the edit window, click **+ Add tags** to add a new tag. You can also update or delete the required tags. Then click **Proceed**.<br/><img src={useBaseUrl('img/send-data/add-delete-update-tags.png')} alt="Add delete update tags" style={{border:'1px solid gray'}} width="500"/>
 1. A new **Update Collector Tag(s)** window appears. Click the **click here** link to understand the impact of this update.<br/><img src={useBaseUrl('img/send-data/update-tags-click-here.png')} alt="Update tags click here" style={{border:'1px solid gray'}} width="500"/>
@@ -163,7 +163,7 @@ If you try to add or update any collector tags using the API, the following vali
 1. Validates if the default tags are added or deleted.
 :::
 
-## Collector Name
+## Collector name
 
 You can edit your collector name with remote management by following the steps below:
 
@@ -202,7 +202,7 @@ Follow the steps below to filter source templates based on their status:
    - Upgrade Available
 1. Click **Apply**.
 
-### Created By
+### Created by
 
 Follow the steps below to filter source templates based on the template creator:
 
@@ -210,7 +210,7 @@ Follow the steps below to filter source templates based on the template creator:
 1. Select one or more creator.
 1. Click **Apply**.
 
-### Collector Tag
+### Collector tag
 
 Follow the steps below to filter source templates based on the collector tags:
 

@@ -43,7 +43,7 @@ on GitHub.
 
 ## Nginx example
 
-In order to expose Nginx metrics, you need to enable stub status in the Nginx `/etc/nginx/conf.d/status.conf `configuration file, like this:
+To expose Nginx metrics, you need to enable stub status in the Nginx `/etc/nginx/conf.d/status.conf `configuration file, like this:
 
 ```yml
 location /nginx_status {

@@ -23,7 +23,7 @@ Configuration specific to the log collector DaemonSet can be found under the `ot
 
 Finally, configuration specific to the metadata enrichment StatefulSet can be found under the `metadata.logs` key.
 
-## Container Logs
+## Container logs
 
 Configuration specific to container logs is located under the `sumologic.logs.container` key.
 
@@ -113,7 +113,7 @@ It is going to:
 Logs which match multiple conditions are processed only by the first match.
 :::
 
-### Container Log format
+### Container log format
 
 There are three log formats available: `fields`, `json_merge` and `text`. `fields` is the default.
 
@@ -216,9 +216,9 @@ Whereas log line 2 will be displayed as JSON:
 }
 ```
 
-If you want to send metadata along with an unstructured log record, you have to use resource level attributes, because record level attributes are going to be removed before sending log to Sumo Logic. See [Mapping OpenTelemetry concepts to Sumo Logic][mapping] for more details.
+If you want to send metadata along with an unstructured log record, you need to use resource level attributes, because record level attributes are going to be removed before sending log to Sumo Logic. See [Mapping OpenTelemetry concepts to Sumo Logic][mapping] for more details.
 
-## Systemd Logs
+## Systemd logs
 
 Configuration specific to systemd logs is located under the `sumologic.logs.systemd` key. Most configuration options for systemd logs are shared with container logs, and are documented under [Modification and filtering](#modification-and-filtering).
 
@@ -287,13 +287,13 @@ The default is:
 - var-lib-etcd2.service
 ```
 
-## Kubelet Logs
+## Kubelet logs
 
 Kubelet logs are a subset of systemd logs, but can be configured separately due to their particular significance for Kubernetes observability. Configuration specific to kubelet logs is located under the `sumologic.logs.kubelet` key. Most configuration options for kubelet logs are shared with container logs, and are documented under [Modification and filtering](#modification-and-filtering).
 
 ## Modification and filtering
 
-These settings are identical for container, systemd and kubelet logs. The only difference is the top-level section name.
+These settings are identical for container, systemd, and kubelet logs. The only difference is the top-level section name.
 
 ### Setting source name and other built-in metadata
 
@@ -357,7 +357,7 @@ in addition to the following:
 
 ### Filtering
 
-Please see [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/tree/main/docs/filtering.md).
+See [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/tree/main/docs/filtering.md).
 
 ### Modifying log records
 
@@ -438,7 +438,7 @@ sumologic:
                   value: hardcoded-value
 ```
 
-To add a custom field named `k8s_app` with a value that comes from e.g. the pod label `app.kubernetes.io/name`, use the following configuration:
+To add a custom field named `k8s_app` with a value that comes from, for example, the pod label `app.kubernetes.io/name`, use the following configuration:
 
 ```yaml
 sumologic:
@@ -480,7 +480,7 @@ metadata:
 These settings affect persistence for metrics as well.
 :::
 
-## Advanced Configuration
+## Advanced configuration
 
 This section covers more advanced ways of configuring logging. Knowledge of OpenTelemetry Collector configuration format and concepts will
 be required.
@@ -489,7 +489,7 @@ be required.
 
 There are two ways of directly configuring OpenTelemetry Collector for both log collection and metadata enrichment. These are both advanced features requiring a good understanding of this chart's architecture and OpenTelemetry Collector configuration.
 
-The `metadata.logs.config.merge` and `otellogs.config.merge` keys can be used to provide configuration that will be merged with the Helm Chart's default configuration. It should be noted that this field is not subject to normal backwards compatibility guarantees, the default configuration can change even in minor versions while preserving the same end-to-end behavior. Use of this field is discouraged - ideally the necessary customizations should be able to be achieved without touching the otel configuration directly. Please open an issue if your use case requires the use of this field.
+The `metadata.logs.config.merge` and `otellogs.config.merge` keys can be used to provide configuration that will be merged with the Helm Chart's default configuration. It should be noted that this field is not subject to normal backwards compatibility guarantees, the default configuration can change even in minor versions while preserving the same end-to-end behavior. Use of this field is discouraged - ideally the necessary customizations should be able to be achieved without touching the otel configuration directly. Open an issue if your use case requires the use of this field.
 
 The `metadata.logs.config.override` and `otellogs.config.override` keys can be used to provide configuration that will be completely replace the default configuration. As above, care must be taken not to depend on implementation details that may change between minor releases of this Chart.
 
@@ -508,7 +508,7 @@ sumologic:
 
 ### Multiline unstructured logs with HTTP sources
 
-By default, the Helm Chart sends data to Sumo Logic using the OpenTelemetry Protocol (OTLP), and therefore uses the [OTLP Source][otlp_source]. However, if you've chosen to use a [plain HTTP Source][http_source] by setting `sumologic.logs.source_type` to `http`, be aware that this source does not support client-side multiline parsing for logs in `text` format. You'll need to do multiline detection in the source itself. This can be set up in the Helm Chart configuration the following way:
+By default, the Helm Chart sends data to Sumo Logic using the OpenTelemetry Protocol (OTLP), and therefore uses the [OTLP source][otlp_source]. However, if you've chosen to use a [plain HTTP source][http_source] by setting `sumologic.logs.source_type` to `http`, be aware that this source does not support client-side multiline parsing for logs in `text` format. You'll need to do multiline detection in the source itself. This can be set up in the Helm Chart configuration the following way:
 
 ```yaml
 sumologic:
@@ -540,7 +540,7 @@ It is possible to send logs to multiple locations. This section describes the fo
 
 ### Send logs simultaneously to Sumo Logic and other locations
 
-In order to send data to Sumo Logic and other locations (for example another Sumo Logic organization), `sumologic.logs.otelcol.extraExporters` should be used.
+To send data to Sumo Logic and other locations (for example another Sumo Logic organization), `sumologic.logs.otelcol.extraExporters` should be used.
 
 With the following configuration, data will be sent to both default Sumo Logic organization and the production one:
 
