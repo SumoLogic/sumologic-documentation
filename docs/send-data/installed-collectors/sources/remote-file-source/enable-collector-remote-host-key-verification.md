@@ -3,7 +3,7 @@ id: enable-collector-remote-host-key-verification
 title: Enable Collector Remote Host Key Verification
 ---
 
-The Sumo Logic collector can optionally verify the RSA fingerprint for a remote server against a list of known hosts. When host verification is enabled, the collector collects from a Remote File Source only if the remote host fingerprint is whitelisted in a **known_hosts** file.
+The Sumo Logic collector can optionally verify the RSA fingerprint for a remote server against a list of known hosts. When host verification is enabled, the collector collects from a Remote File Source only if the remote host fingerprint is allowlisted in a **known_hosts** file.
 
 ## Generate a remote host key verification file
 

@@ -170,7 +170,7 @@ There is known issue with Argo CD and metrics collection. If you override `spec.
 
 Service Monitor is looking for service labeled with `app.kubernetes.io/instance: <spec.source.helm.releaseName>`, but the label is actually `app.kubernetes.io/instance: <metadata.name>`.
 
-In order to fix it, you need to ensure that the labels are matching and you can do it by adding the following to `user-values.yaml`:
+To fix it, you need to ensure that the labels are matching and you can do it by adding the following to `user-values.yaml`:
 
 ```yaml
 kube-prometheus-stack:
@@ -232,7 +232,7 @@ kube-state-metrics:
 
 You can print metrics on stdout of metrics collector and metrics metadata, and validate if they are correct. It may happen that metrics are ingested, but with different metadata than you expect.
 
-In order to print them on stdout, two steps are required:
+To print them on stdout, two steps are required:
 
 1. Disable ingesting logs from metrics related pods. This is required to prevent logs ingest spike. Add the following configuration to `user-values.yaml`:
 
@@ -270,7 +270,7 @@ It's important to perform the first step exactly as-is, especially waiting for a
 
 You can use Sumo Logic Mock to see what data has been send to Sumo Logic.
 
-In order to do that, add the following to your `user-values.yaml`:
+To do that, add the following to your `user-values.yaml`:
 ```yaml
 debug:
   sumologicMock:

@@ -79,12 +79,12 @@ Below are the steps to set the environment variable in different operating syste
 
 1. On your Windows machine, open the Registry Editor.
 2. Go to `Computer\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\OtelcolSumo`.
-3. Right-click on the right pane and select **New** > **Multi-String Value**. You must name this as `environment`.
-4. Right click on newly created entity `environment` in the step above and select `modify`.
+3. Right-click the right pane and select **New** > **Multi-String Value**. You must name this as `environment`.
+4. Right click newly created entity `environment` in the step above and select `modify`.
 5. You can set the environment variable as per your needs. For example, in the below screenshot, we have set `TEST_VAR` env variable with value `sumoemp`:<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/set_env_varibale_windows.png')} alt="Example environment variable" style={{border: '1px solid gray'}} width="800"/>
-6. Click on **OK**.
+6. Click **OK**.
 7. (Optional step) By default, any variables stored in the registry are visible to all users. To control visibility and permissions, follow the steps below to manage the ACLs for both the service registry and the environment variables you set previously.
-    1. Right-click on OtelcolSumo service in the left pane of the registry editor and click on permissions.
+    1. Right-click OtelcolSumo service in the left pane of the registry editor and click permissions.
     1. Go to the advanced section by pressing the Advanced button.
     1. Since the permissions are inherited by services from its parent by default, you will need to disable inheritance in the Advanced Security Settings popup.
     1. When you disable inheritance, you’ll be given two options: you can either convert the existing inherited permissions, or remove them entirely and build a new permission list from scratch. Choose whichever option best fits your requirements. 

@@ -47,10 +47,10 @@ Follow the below steps to generate a Bearer access for user configuration:
 1. Log in to your [Atlassian admin console](http://admin.atlassian.com/).
 1. After logging in, navigate to the **Organizations** tab.
 1. Go to **Settings** and select **API keys**.
-1. Click on **Create API key** in the top right.
+1. Click **Create API key** in the top right.
 1. Enter a name for the API key.
 1. Configure the expiration date for the key or leave the default value as 1 week.
-1. Click on **Create** and save the API key.
+1. Click **Create** and save the API key.
 1. Copy the values of Organization ID and API key.
 1. Select **Done**.
 

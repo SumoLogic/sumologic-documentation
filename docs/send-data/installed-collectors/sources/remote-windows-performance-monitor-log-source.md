@@ -41,7 +41,7 @@ To configure a remote Windows Performance Monitor Log Source:
 
    * **Windows Domain.** Type the name of the Windows Domain, the Username for this host, and the Password.
 1. **Perfmon Queries.** Select from the provided default Perfmon Queries, or create your own custom query.<br/><img src={useBaseUrl('img/send-data/windows-performance-source.png')} alt="Windows performance source" style={{border: '1px solid gray'}} width="600" />
-    * Click the query's check box to select it.
+    * Click the query's checkbox to select it.
     * To add a custom query, click **Add Query**, enter a name and the query. Then click **Add**.
 1. **Processing Rules** (Optional). To add processing rules for the new source, click **Add Rule**. Enter a name, a filter, and select the type. Then click **Apply**.
 1. When you are finished configuring the Source, click **Save**.

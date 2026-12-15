@@ -84,7 +84,7 @@ helm upgrade collection sumologic/sumologic --reuse-values --version=<RELEASE-VE
 
 ## Missing `kube-controller-manager` or `kube-scheduler` metrics
 
-There’s an issue with backwards compatibility in the current version of the kube-prometheus-stack helm chart that requires us to override the selectors for kube-scheduler and kube-controller-manager in order to see metrics from them. If you are not seeing metrics from these two targets, you can use the following config.
+There’s an issue with backwards compatibility in the current version of the kube-prometheus-stack helm chart that requires us to override the selectors for kube-scheduler and kube-controller-manager to see metrics from them. If you are not seeing metrics from these two targets, you can use the following config.
 
 ```yaml
 kube-prometheus-stack:
@@ -321,7 +321,7 @@ Where `1707732583 Metrics:       1522 Logs:         44; 0.000075 MB/s Spans:    
 
 You can also send every signal separately at the same time as ingesting it to Sumo Logic.
 
-Add one of the following to your `user-values.yaml` in order to achieve that:
+Add one of the following to your `user-values.yaml` to achieve that:
 
 ```yaml
 debug:

@@ -44,9 +44,9 @@ Circular             1052672        2843 Microsoft-Windows-EapHost/Operational
 Circular             1052672        2496 Microsoft-Client-Licensing-Platform/Admin
 ```
 
-In the output, the `LogName` column contains the channel names to enter, comma-separated, into the Source's Custom Events Channels text box. You do not need to reenter the names of the standard Application, System, or Security logs, which are already selectable via check boxes.
+In the output, the `LogName` column contains the channel names to enter, comma-separated, into the Source's Custom Events Channels text box. You do not need to reenter the names of the standard Application, System, or Security logs, which are already selectable via checkboxes.
 
-For example, to collect events from the top 5 most active channels shown above, select the **Application** and **Security** check boxes, then enter the following string into the text box:
+For example, to collect events from the top 5 most active channels shown above, select the **Application** and **Security** checkboxes, then enter the following string into the text box:
 
 ```
 Microsoft-Windows-Store/Operational,Microsoft-Windows-GroupPolicy/Operational,Microsoft-Windows-StateRepository/Operational

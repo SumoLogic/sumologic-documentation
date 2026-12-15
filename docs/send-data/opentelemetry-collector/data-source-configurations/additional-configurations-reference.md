@@ -140,7 +140,7 @@ The [Batch processor][batchprocessor] from upstream is planned for deprecation i
 :::
 
 :::note
-If you are utilizing the [Sumo Logic exporter][sumologicexporter] to send data in a format **other than** OTLP, it is possible to explicitly restrict the size of the requests in bytes by utilizing the configuration option `max_request_body_size`.
+If you are using the [Sumo Logic exporter][sumologicexporter] to send data in a format **other than** OTLP, it is possible to explicitly restrict the size of the requests in bytes by using the configuration option `max_request_body_size`.
 :::
 
 Learn more about these processors:

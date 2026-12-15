@@ -50,7 +50,7 @@ To configure a Local Windows Event Log Source:
      :::
 
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types 2021 June" style={{border: '1px solid gray'}} width="500" />
-     * **Standard Event Channels**. Select the main check box for all types, or individual check boxes for specific types (Security, Application, and/or System).
+     * **Standard Event Channels**. Select the main checkbox for all types, or individual checkboxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector](collect-forwarded-events-windows-event-collector.md). Note that this box is not selectable when **Standard Event Channels** is checked.
      * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event Source, the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.

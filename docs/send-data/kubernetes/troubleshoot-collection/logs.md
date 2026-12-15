@@ -108,7 +108,7 @@ For more information, see [Setting different resources on different nodes for lo
 
 You can print logs on stdout of logs collector and logs metadata, and validate if they are correct. It may happen that logs are ingested, but with different metadata than you expect them.
 
-In order to print them on stdout, two steps are required:
+To print them on stdout, two steps are required:
 
 1. Disable ingesting logs from log-related pods. This is required to prevent logs ingest spike.
    - Add the following configuration to `user-values.yaml`:
@@ -139,7 +139,7 @@ It's important to perform first step exactly as-is, especially waiting for all c
 
 ### View logs being sent to Sumo Logic
 
-You can use Sumo Logic Mock to see what data has been sent to Sumo Logic. In order to do that, add the following to your `user-values.yaml`:
+You can use Sumo Logic Mock to see what data has been sent to Sumo Logic. To do that, add the following to your `user-values.yaml`:
 
 ```yaml
 debug:

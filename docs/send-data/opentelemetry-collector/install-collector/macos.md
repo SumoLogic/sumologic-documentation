@@ -250,7 +250,7 @@ sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | s
 ```
 
 :::note
-You'll need to restart the collector process manually in order to apply changes.
+You'll need to restart the collector process manually to apply changes.
 :::
 
 :::note

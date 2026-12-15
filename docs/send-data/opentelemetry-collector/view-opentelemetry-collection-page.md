@@ -24,7 +24,7 @@ To view details about an OpenTelemetry Collector:
         The dashed line indicates there was no data ingestion in the last hour.
         :::
     - **Last Modified**. Timestamp when the collector was last modified.
-1. Click on the desired collector.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-collector-details.png')} alt="OpenTelemetry collection details page" style={{border:'1px solid gray'}} width="400"/>
+1. Click the desired collector.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-collector-details.png')} alt="OpenTelemetry collection details page" style={{border:'1px solid gray'}} width="400"/>
     - **Basic Info**
         - **Name**. Name of the OpenTelemetry Collector. To edit the collector name, refer to the [Collector Name](/docs/send-data/opentelemetry-collector/remote-management/source-templates/manage-source-templates/#collector-name).
         - **Collector Version**. The collector version used to create the collector.
@@ -37,7 +37,7 @@ To view details about an OpenTelemetry Collector:
             If there is a mismatch between the log count in the histogram and the log search, switch the log search timestamp to *receiptTime* for accurate results. 
             :::
         - **System Information**. Displays the operating system, OS version, IP Address, and hostname of the user who created the collector.
-        - **Audit Logs**. Records the collector changes. Click on **View Details** to view the changes.
+        - **Audit Logs**. Records the collector changes. Click **View Details** to view the changes.
         - **Collector ID**. Unique ID for the selected collector.
         - **Last Modified**. Timestamp when the collector was last modified.
         - **Created**. Timestamp when the collector was created.

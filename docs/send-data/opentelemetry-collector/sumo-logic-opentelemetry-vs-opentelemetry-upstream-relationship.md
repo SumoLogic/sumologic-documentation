@@ -19,7 +19,7 @@ Our aim is to extend and not to replace the OpenTelemetry Collector. Releasing o
 * Quickly respond to customer needs
 * Offer use case oriented documentation
 
-We work closely with the OpenTelemetry community in order to improve overall experience by:
+We work closely with the OpenTelemetry community to improve overall experience by:
 * Attending SIG meetings
 * Creating issues in upstream if we find a bug or have a feature request
 * Issuing pull requests in upstream with bug fixes and features

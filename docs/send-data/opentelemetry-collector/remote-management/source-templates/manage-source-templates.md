@@ -146,7 +146,7 @@ With remote management, you can tag your [OpenTelemetry Collectors](/docs/send-d
 You can add collector tags during OTEL collector setup as described in the previous section. Follow the below steps to add, update, or delete the collector tags after creation:
 
 1. Navigate to the **OpenTelemetry Collection** page.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collection.png')} alt="OpenTelemetry collection" style={{border:'1px solid gray'}} width="800"/>
-1. Click on the desired collector where you need to add collector tags.
+1. Click the desired collector where you need to add collector tags.
 1. In the right pane, scroll to the **Collector Tags** section and click **Edit**.<br/><img src={useBaseUrl('img/send-data/collector-tags-edit.png')} alt="Collector tags edit" style={{border:'1px solid gray'}} width="800"/>
 1. In the edit window, click **+ Add tags** to add a new tag. You can also update or delete the required tags. Then click **Proceed**.<br/><img src={useBaseUrl('img/send-data/add-delete-update-tags.png')} alt="Add delete update tags" style={{border:'1px solid gray'}} width="500"/>
 1. A new **Update Collector Tag(s)** window appears. Click the **click here** link to understand the impact of this update.<br/><img src={useBaseUrl('img/send-data/update-tags-click-here.png')} alt="Update tags click here" style={{border:'1px solid gray'}} width="500"/>

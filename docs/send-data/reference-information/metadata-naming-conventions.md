@@ -45,7 +45,7 @@ It may be difficult to foresee all the searches, reports, and use cases you will
 * **Sandbox/Jimmy/linuxtest**
 * **Debug/CustomApplication/Foo**
 
-The implied distinction between, for instance, `OS_Application_Mail` and say, `Application_Mail` would be for cases where you may simply be running the Mail Transfer Agent (MTA) that came with your flavor of Linux by default in order to send system notifications from cron jobs (`OS_Application_Mail`), versus, you are running an MTA as a service to provide email capabilities to your organization or customers (`Application_Mail`).
+The implied distinction between, for instance, `OS_Application_Mail` and say, `Application_Mail` would be for cases where you may simply be running the Mail Transfer Agent (MTA) that came with your flavor of Linux by default to send system notifications from cron jobs (`OS_Application_Mail`), versus, you are running an MTA as a service to provide email capabilities to your organization or customers (`Application_Mail`).
 
 This allows you to do searches such as:
 

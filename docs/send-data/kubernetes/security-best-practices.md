@@ -20,7 +20,7 @@ Different applications may serve the same role here - for example, OpenTelemetry
 
 ### Logs
 
-Log collection is done by a node agent, which reads them directly from the node by having the right directories - `/var/log/containers` for container logs and `/var/log/journal` for journald logs - mounted as volumes in the agent container. In order to read them, the agent container needs to run as a user with the right permissions.
+Log collection is done by a node agent, which reads them directly from the node by having the right directories - `/var/log/containers` for container logs and `/var/log/journal` for journald logs - mounted as volumes in the agent container. To read them, the agent container needs to run as a user with the right permissions.
 
 As Kubernetes distributions have different ACLs set for these directories, the log collector runs as the root user by default for maximum out-of-the-box compatibility. This can be set to any user or group id with permission to read log files in the aforementioned directories on the node. In terms of collection configuration, the value to modify is `otellogs.daemonset.securityContext` for the log collector.
 

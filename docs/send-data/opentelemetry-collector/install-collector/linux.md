@@ -315,7 +315,7 @@ To exclude a specific domain or IP address from using the proxy, you can add it 
 
 :::note
 For Systemd service, the variables can be placed in `/etc/otelcol-sumo/env/proxy.env`, as default configuration (`EnvironmentFile=-/etc/otelcol-sumo/env/*.env`) will load them automatically.
-Service need to be restarted in order to apply the changes.
+Service need to be restarted to apply the changes.
 :::
 
 :::note
@@ -373,7 +373,7 @@ sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | s
 ```
 
 :::note
-You need to restart collector process manually in order to apply changes.
+You need to restart collector process manually to apply changes.
 :::
 
 #### Manual step-by-step Installation

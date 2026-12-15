@@ -117,7 +117,7 @@ To increase throughput, batch multiple log messages in a single request to the 
 
 For basic multiline processing, select **Infer Boundaries**; if this leads to malformed messages, you can instead specify a regular expression to determine the multiline boundary.
 
-Also, in your HTTP Source configuration, make sure that the check box **Enable One Message Per Request** is **deactivated**. This option allows you to specify that all data sent within an individual HTTP request to an HTTP Source endpoint should be considered to be one log message. 
+Also, in your HTTP Source configuration, make sure that the checkbox **Enable One Message Per Request** is **deactivated**. This option allows you to specify that all data sent within an individual HTTP request to an HTTP Source endpoint should be considered to be one log message. 
 
 Sumo Logic expects that the entire content of an individual log message will be sent to Sumo Logic within the same HTTP request. Multiline processing rules are only applied within the bounds of the data sent within a single HTTP request. This means that a multiline log that is sent to Sumo Logic across multiple HTTP requests will not be detected as a single message. It will be broken into separate log messages. Sumo Logic does not currently have the ability to detect and thread together a distinct log message that has been sent via multiple HTTP requests. 
 

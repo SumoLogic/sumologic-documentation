@@ -6,7 +6,7 @@ description: Before configuring an AWS Source, give Sumo Logic access to your AW
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic requires access to the services in your AWS account(s) in order to collect data. This section provides instructions for granting Sumo Logic source access to AWS services. 
+Sumo Logic requires access to the services in your AWS account(s) to collect data. This section provides instructions for granting Sumo Logic source access to AWS services. 
 
 You can follow the instructions on this page to grant Sumo Logic access to the following AWS services:
 

@@ -164,7 +164,7 @@ is the name of the script action, the output of the script is displayed.
 
 The Sumo Logic file is the result of a scheduled search written in JSON format. It includes the results of the scheduled search, as well as information about the time range of the search. The files are stored in the collector installation directory. Every three hours the files are purged.
 
-A maximum of 5MB or 1,000 messages are included in the file, except for real time non-aggregate queries which return up to 100 messages. Each message in the search results is marked with the collector's metadata and a time stamp. At the end of each file you'll find information about the scheduled search:
+A maximum of 5MB or 1,000 messages are included in the file, except for real time non-aggregate queries which return up to 100 messages. Each message in the search results is marked with the collector's metadata and a timestamp. At the end of each file you'll find information about the scheduled search:
 
 <img src={useBaseUrl('img/send-data/Alert_Source_Sumo_MIB_no_total.png')} alt="Search results file" style={{border: '1px solid gray'}} width="800" />
 

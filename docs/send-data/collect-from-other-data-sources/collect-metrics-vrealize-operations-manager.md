@@ -153,7 +153,7 @@ Sample CRON job to periodically run the **cron_vrops_metrics.sh** script every 1
 
 The scripts support symmetric authenticated cryptography—also known as secret key authentication—using the python Fernet implementation.  
 
-To utilize encryption, generate a key from the python command line:
+To use encryption, generate a key from the python command line:
 
 ```
 >>> from cryptography.fernet import Fernet

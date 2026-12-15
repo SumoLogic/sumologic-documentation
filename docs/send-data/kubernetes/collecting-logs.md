@@ -540,7 +540,7 @@ It is possible to send logs to multiple locations. This section describes the fo
 
 ### Send logs simultaneously to Sumo Logic and other locations
 
-In order to send data to Sumo Logic and other locations (for example another Sumo Logic organization), `sumologic.logs.otelcol.extraExporters` should be used.
+To send data to Sumo Logic and other locations (for example another Sumo Logic organization), `sumologic.logs.otelcol.extraExporters` should be used.
 
 With the following configuration, data will be sent to both default Sumo Logic organization and the production one:
 

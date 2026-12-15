@@ -45,8 +45,8 @@ A host metric source running on an installed collector on an Amazon EC2 instance
    * **Source Category**. Enter any string to tag the output collected from this Source with searchable metadata. For example, enter **firewall** to tag all entries from this Source in a field called `_sourceCategory`. Type `_sourceCategory=firewall` in the Search field to return results from this Source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md).
    * **Fields**. Click the **+Add Field** link to add custom metric metadata. Define the fields you want to associate, providing a name (key) and value for each.
    * **Scan Interval**. Select the frequency for the Source to scan for host metrics data. Selecting a short interval will increase the message volume and could cause your deployment to incur additional charges. The default is 1 minute.
-   * **Metrics**. Select check boxes for the metrics to collect. By default, all CPU and memory metrics are collected.
-     * Select the top level check box to select all metrics in that category. A blue checkmark icon <img src={useBaseUrl('img/send-data/icon_blue_checkmark.png')} alt="Blue checkmark" width="20" /> indicates that the category is selected.
+   * **Metrics**. Select checkboxes for the metrics to collect. By default, all CPU and memory metrics are collected.
+     * Select the top level checkbox to select all metrics in that category. A blue checkmark icon <img src={useBaseUrl('img/send-data/icon_blue_checkmark.png')} alt="Blue checkmark" width="20" /> indicates that the category is selected.
      * To select individual metrics, click the right-facing arrow to expand the category and select the individual metrics. The icon changes to <img src={useBaseUrl('img/send-data/icon_blue_minus.png')} alt="Minus mark" width="20" />, as shown in the screenshot.<br/><img src={useBaseUrl('img/send-data/host-metrics-source.png')} alt="Select individual metrics" style={{border: '1px solid gray'}} width="600" />
 
 1. When you are finished configuring the Source, click **Save**.

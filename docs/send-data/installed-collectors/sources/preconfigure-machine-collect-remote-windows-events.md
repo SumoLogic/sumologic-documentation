@@ -33,7 +33,7 @@ An account has permissions to read events remotely if it is either a local Admin
 
 1. Open the Computer Management app (compmgmt.msc)
 1. Navigate to **Local Users and Groups**, and select **Groups.**<br/><img src={useBaseUrl('img/send-data/remotewin-localgroups.png')} alt="Select Groups" style={{border: '1px solid gray'}} width="800" />
-1. Double-click on the Event Log Readers group, and add the account as a new member.<br/><img src={useBaseUrl('img/send-data/remotewin-logreaders.png')} alt="Event Log Readers properties" style={{border: '1px solid gray'}} width="400" />
+1. Double-click the Event Log Readers group, and add the account as a new member.<br/><img src={useBaseUrl('img/send-data/remotewin-logreaders.png')} alt="Event Log Readers properties" style={{border: '1px solid gray'}} width="400" />
 
 ### Command line
 

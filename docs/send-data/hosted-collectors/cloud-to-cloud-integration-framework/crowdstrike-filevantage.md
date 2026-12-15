@@ -46,8 +46,8 @@ To get the **CrowdStrike API Client**, follow the steps below:
 1. From the CrowdStrike console, select the **Support and resources** option from the menu.
 1. In the **Resources and tools** section, select the **API clients and keys** option. You can then view existing clients or add new API clients from there.
 1. Click **Add new API client**. You will be prompted to give a descriptive name and select the appropriate API scopes.
-1. Provide a proper name and description and select the **Falcon FileVantage:read** scope. Click on `ADD` to complete the process.
-1. After you click on `ADD` a dialogue box will appear with the **Client ID**, **Client Secret** and **Base URL**. Copy and save the Client Id, Client Secret and Base URL to a folder location because you will need them when creating the [CrowdStrike FileVantage source](#source-configuration).
+1. Provide a proper name and description and select the **Falcon FileVantage:read** scope. Click `ADD` to complete the process.
+1. After you click `ADD` a dialogue box will appear with the **Client ID**, **Client Secret** and **Base URL**. Copy and save the Client Id, Client Secret and Base URL to a folder location because you will need them when creating the [CrowdStrike FileVantage source](#source-configuration).
 
 #### Region
 

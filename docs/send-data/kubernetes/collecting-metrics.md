@@ -130,7 +130,7 @@ spec:
     app: my-custom-app
 ```
 
-In order to scrape metrics from the above objects, the following configuration should be applied to `user-values.yaml`:
+To scrape metrics from the above objects, the following configuration should be applied to `user-values.yaml`:
 
 ```yaml
 sumologic:

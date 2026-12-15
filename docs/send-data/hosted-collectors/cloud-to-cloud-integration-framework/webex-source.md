@@ -32,7 +32,7 @@ In this configuration, you will create a new [Webex Integration App](https://dev
 A Webex Integration app with specific permissions is required for Sumo Logic to access Admin Audit Events from Webex. Follow the below instructions to create a new Webex Integration app.
 
 1. Sign in to [Webex Developers Portal](https://developer.webex.com/) using your admin account.
-1. Click on your profile in the top right corner, and select **My Webex Apps**. <br/><img src={useBaseUrl('img/send-data/my-webex-apps.png')} alt="My webex apps" style={{border: '1px solid gray'}} width="700" />
+1. Click your profile in the top right corner, and select **My Webex Apps**. <br/><img src={useBaseUrl('img/send-data/my-webex-apps.png')} alt="My webex apps" style={{border: '1px solid gray'}} width="700" />
 1. Click **Create a New App**. <br/><img src={useBaseUrl('img/send-data/create-a-new-app.png')} alt="Create a new app" style={{border: '1px solid gray'}} width="700" />
 1. Select **Create an Integration** and add the integration information. <br/><img src={useBaseUrl('img/send-data/create-integration.png')} alt="Create integration" style={{border: '1px solid gray'}} width="700" />
     - **Integration name**. Name of the integration (example: Sumo-C2C).

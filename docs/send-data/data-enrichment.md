@@ -10,7 +10,7 @@ Sumo Logic supports data enrichment using metadata and lookups.
 
 ## Using metadata
 
-Metadata typically originates from your system or environment. It provides context about the source of the data and any associated services or applications. Logs and metrics utilize metadata that can be customized to meet your needs.
+Metadata typically originates from your system or environment. It provides context about the source of the data and any associated services or applications. Logs and metrics use metadata that can be customized to meet your needs.
 
 ### Log metadata
 

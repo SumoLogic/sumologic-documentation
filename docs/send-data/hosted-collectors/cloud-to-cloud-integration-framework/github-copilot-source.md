@@ -58,8 +58,8 @@ To configure a GitHub Copilot source, follow the steps below:
 1. (Optional) **Base URL**. Base URL of the GitHub REST API. The default value is `https://api.github.com`. Change it only if your GitHub organization is accessed through a different API base URL.
 1. **Organization Name**. Name of the GitHub organization. The name is not case sensitive.
 1. **PAT Token**. Enter the PAT generated from GitHub, as described in [Vendor configuration](#vendor-configuration).
-1. (Optional) **Collect User Teams**. Select this check box to collect the Copilot user team report, which contains the team memberships of the users in your organization.
-1. (Optional) **Collect User Metrics**. Select this check box to collect the daily Copilot usage metrics of each user in your organization.
+1. (Optional) **Collect User Teams**. Select this checkbox to collect the Copilot user team report, which contains the team memberships of the users in your organization.
+1. (Optional) **Collect User Metrics**. Select this checkbox to collect the daily Copilot usage metrics of each user in your organization.
 1. **Metrics Aggregation Period (in days)**. Specifies the number of past days for which to collect metrics data. The range is 1 to 28 days, and the default is 1 day. You can adjust it based on your needs.
 1. (Optional) **Processing Rules for Logs**. Expand the section to add filters that exclude, include, hash, or mask log messages that match a regular expression.
 1. When you are finished configuring the source, click **Save**.

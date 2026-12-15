@@ -31,7 +31,7 @@ If you prefer to restrict access and keep your storage account behind a firewall
    2. Choose the selected networks.
    3. Select the same subnet that was configured for **SUMOBRTaskConsumer** and **SUMOBRDLQProcessor** during Virtual Networ integration.
        :::note
-       No IP address whitelisting is needed.
+       No IP address allowlisting is needed.
        :::
        <img src={useBaseUrl('/img/send-data/blockblob/block-blob-sa-flow-logs-networking.png')} alt="Storage account flow logs networking configuration" width="800" />
 5. Follow the steps below to restrict access to the ARM-created storage account, so that only certain networks can access it:

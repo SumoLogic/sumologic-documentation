@@ -516,7 +516,7 @@ Example of using Tailing Sidecar Operator is described in the [blog post](https:
 
 ## Using custom Kubernetes API server address
 
-In order to change API server address, the following configurations can be used.
+To change API server address, the following configurations can be used.
 
 ```yaml
 metadata:
@@ -549,7 +549,7 @@ For [sumologic exporter][sumologic_exporter]:
 - `sending_queue.queue_size` is capacity of the queue in terms of batches (batches can vary between `1` and `send_batch_max_size`)
 
 :::note
-As the effective value of `sending_queue.queue_size` depends on current traffic, there is no way to figure out optimal PVC size in relation to `sending_queue.queue_size`. Due to this, we recommend setting `sending_queue.queue_size` to high value in order to use maximum resources of PVC.
+As the effective value of `sending_queue.queue_size` depends on current traffic, there is no way to figure out optimal PVC size in relation to `sending_queue.queue_size`. Due to this, we recommend setting `sending_queue.queue_size` to high value to use maximum resources of PVC.
 
 The above, in connection with PVC monitoring, can lead to constant alerts (for example, [KubePersistentVolumeFillingUp][filling_up_alert]), because once filled in PVC never reduces its fill.
 :::
@@ -758,7 +758,7 @@ Kubernetes offers a feature of assigning specific pod to node. Such kind of cont
 
 #### Binding pods to linux nodes
 
-Using this feature we can bind them to linux nodes. In order to do that `nodeSelector` has to be used. Node selector can be changed via additional parameter in `user-values.yaml`, see an example for PVC Cleaner below:
+Using this feature we can bind them to linux nodes. To do that `nodeSelector` has to be used. Node selector can be changed via additional parameter in `user-values.yaml`, see an example for PVC Cleaner below:
 
 ```yaml
 pvcCleaner:
@@ -834,7 +834,7 @@ otellogs:
 
 ## Keeping Source Category for metrics
 
-In order to keep Source Category for metrics, the following configuration can be applied:
+To keep Source Category for metrics, the following configuration can be applied:
 
 ```yaml
 metadata:
@@ -904,9 +904,9 @@ Due to breaking changes, we do not support the latest [Kube Prometheus Stack][ku
 
 ## Lowering default ingest
 
-By default, the Helm Chart collects some data necessary for Sumo Logic dashboards to work. If these dashboards are not used, we suggest to disable collection of this data in order to lower the ingest.
+By default, the Helm Chart collects some data necessary for Sumo Logic dashboards to work. If these dashboards are not used, we suggest to disable collection of this data to lower the ingest.
 
-In order to learn more about filtering out data, see [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/filtering.md).
+To learn more about filtering out data, see [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/filtering.md).
 
 ## Global customizations
 

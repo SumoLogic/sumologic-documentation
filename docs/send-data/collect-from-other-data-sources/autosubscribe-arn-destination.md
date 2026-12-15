@@ -27,7 +27,7 @@ To deploy LogGroup Lambda Connector, do the following:
 
 1. Open a browser window and enter the following URL: https://serverlessrepo.aws.amazon.com/application
 1. In the Serverless Application Repository, search for **sumologic**.
-1. Select **Show apps that create custom IAM roles or resource policies** check box.
+1. Select **Show apps that create custom IAM roles or resource policies** checkbox.
 1. Click the **sumologic-loggroup-connector**,link, and then click **Deploy**.
 1. In the **AWS Lambda > Functions > Application Settings** panel, configure the parameters as described in [configuring parameters](#configuringparameters) section below. <br/><img src={useBaseUrl('img/send-data/Auto-Subscribe_AWS_ARN_Destination-ApplicationSettings.png')} alt="Deploy log group detector" style={{border: '1px solid gray'}} width="800" />
 1. Click the checkbox to acknowledge that the template creates IAM resources.
@@ -50,7 +50,7 @@ This section describes the parameters you can configure for the Lambda function.
 
     <img src={useBaseUrl('img/send-data/delivery-arn-parameter.png')} alt="Delivery ARN parameter" style={{border: '1px solid gray'}} width="800" />
 
-* **LogGroupPattern**—A Javascript regex to filter Log Groups. Log Groups that match the regular expression will be subscribed to the connector. Matching is case-insensitive. The placeholder regex Test matches testlogroup, logtestgroup, and LogGroupTest. Replace Test with a  Javascript regular expression that filters your Log Groups as desired.
+* **LogGroupPattern**—A JavaScript regex to filter Log Groups. Log Groups that match the regular expression will be subscribed to the connector. Matching is case-insensitive. The placeholder regex Test matches testlogroup, logtestgroup, and LogGroupTest. Replace Test with a  JavaScript regular expression that filters your Log Groups as desired.
 
   :::note
   * Don't use forward slashes (`/`) to encapsulate the regex. While normally they are needed for raw code, it's not necessary here.

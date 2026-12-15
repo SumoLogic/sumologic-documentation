@@ -112,8 +112,8 @@ In this step, you use a Sumo Logic-provided Azure Resource Manager (ARM) templat
 This section describes how to push logs from a network security group into Azure Blob Storage by configuring nsg flow Logs. The instructions use a network security group as an example.
 * Login to the Azure Portal.
 * Click **Network security groups > Select a network security group**.
-* Click on **NSG flow logs** when you see it under **Monitoring**, and click **Create**.
-* Click on **Select resource** and choose a NSG that is present in the same region as the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
+* Click **NSG flow logs** when you see it under **Monitoring**, and click **Create**.
+* Click **Select resource** and choose a NSG that is present in the same region as the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
 * Under **Subscription > Storage Accounts**, select the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
 * Specify the **Retention (days)** and click **Review + create**. <br/><img src={useBaseUrl('/img/send-data/review+create.png')} alt="review+create" width="700"/>
 * Review the configuration of the flow log and click **Create**. <br/><img src={useBaseUrl('/img/send-data/review-configuration.png')} alt="Review configuration" width="600"/>
@@ -179,7 +179,7 @@ To create an event grid subscription, do the following:
 1. Specify the following details for Endpoint Types:
 
    * **Endpoint Type**. Select **Event Hubs** from the dropdown.
-   * **Endpoint.**  Click on **Configure an endpoint.**
+   * **Endpoint.**  Click **Configure an endpoint.**
 
     The Select Event Hub dialog appears.<br/><img src={useBaseUrl('img/send-data/AzureBlob_SelectEventHub-EventGrid.png')} alt="Azure Blob Select Event Hub" style={{border: '1px solid gray'}} width="400" />
 
@@ -206,7 +206,7 @@ This assumes that your storage account access is not public and is enabled for s
 1. Perform below steps for both BlobTaskConsumer and [DLQTaskConsumer](https://portal.azure.com/#blade/WebsitesExtension/FunctionMenuBlade/resourceId/%2Fsubscriptions%2Fc088dc46-d692-42ad-a4b6-9a542d28ad2a%2FresourceGroups%2Fleast%2Fproviders%2FMicrosoft.Web%2Fsites%2FSUMOBRDLQProcessorekbxzlepnhs4g%2Ffunctions%2FDLQTaskConsumer) function apps.
 
    1. Go to **Function App > Settings > Networking**.
-   1. Under Outbound traffic, click on Vnet Integration.<br/><img src={useBaseUrl('img/send-data/azureblob-outbound.png')} alt="Azure Blob outbound" style={{border: '1px solid gray'}} width="800" />
+   1. Under Outbound traffic, click Vnet Integration.<br/><img src={useBaseUrl('img/send-data/azureblob-outbound.png')} alt="Azure Blob outbound" style={{border: '1px solid gray'}} width="800" />
 
    1. Add the Vnet and subnet created in Step 1.<br/><img src={useBaseUrl('img/send-data/azureblob-vnet.png')} alt="Azure Blob Vnet" style={{border: '1px solid gray'}} width="<insert-pixel-number>" />
 
@@ -217,7 +217,7 @@ This assumes that your storage account access is not public and is enabled for s
 ## Upgrading Azure Functions
 
 1. Go to the resource group where ARM template was deployed and go to each of the function apps.<br/><img src={useBaseUrl('img/send-data/azure_functionapp.png')} alt="Azure function app list" style={{border: '1px solid gray'}} width="800" />
-1. Go to `Deployment -> Deployment Center` and click on `Sync`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_sync.png')} alt="Azure function app sync" style={{border: '1px solid gray'}} width="800" />
+1. Go to `Deployment -> Deployment Center` and click `Sync`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_sync.png')} alt="Azure function app sync" style={{border: '1px solid gray'}} width="800" />
 1. Go to `Logs` tab and check the `Status` column, it should show `Success`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_status.png')} alt="Azure function app status" style={{border: '1px solid gray'}} width="800" />
 
 ## Collection testing performance numbers

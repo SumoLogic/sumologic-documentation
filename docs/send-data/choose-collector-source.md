@@ -176,7 +176,7 @@ See how to [configure a hosted collector](/docs/send-data/hosted-collectors/conf
 
 #### Logging levels
 
-The more sensitive the logging level settings are for your applications and devices, the more logs will be sent to the Sumo Logic Cloud. In order to maximize the value of your log collection and analysis, set the logging level as high as you can without negatively impacting the CPU utilization of the machine where the collector is running. The more searchable data you collect, the more information you have for forensic analysis and troubleshooting.
+The more sensitive the logging level settings are for your applications and devices, the more logs will be sent to the Sumo Logic Cloud. To maximize the value of your log collection and analysis, set the logging level as high as you can without negatively impacting the CPU utilization of the machine where the collector is running. The more searchable data you collect, the more information you have for forensic analysis and troubleshooting.
 
 If you have additional questions, a [Sumo Logic sales representative](https://www.sumologic.com/contact-us) can help determine specific recommendations for your installation.
 

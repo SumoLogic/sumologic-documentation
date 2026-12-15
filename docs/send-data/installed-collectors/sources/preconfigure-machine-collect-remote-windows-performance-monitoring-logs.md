@@ -11,7 +11,7 @@ with the Remote Windows Performance Monitor Log source.
 
 ## Domain user and Collector setup
 
-In order to setup the collector to pull windows perfmon logs, there
+To setup the collector to pull windows perfmon logs, there
 are some prerequisite tasks you must perform:
 
 * The collector must belong to the same domain as the systems it's going to collect from.
@@ -72,7 +72,7 @@ Create a domain user, who belongs to the local administrator group on the target
 
 1. Finally, from **services.msc**, restart Remote Registry Service. 
 
-These registry key changes are necessary because Sumo Logic leverages Jinterop, a Java-DCOM bridge, to communicate with the remote machine and gather perf logs via WMI through DCOM. Several major software vendors have documented a requirement to make a similar change in order to allow script access. 
+These registry key changes are necessary because Sumo Logic leverages Jinterop, a Java-DCOM bridge, to communicate with the remote machine and gather perf logs via WMI through DCOM. Several major software vendors have documented a requirement to make a similar change to allow script access. 
 
 The reason that the key's owner is changed from Trustedinstaller to Administrators is so that Sumo Logic can grant Administrators full control. If you can directly grant Administrators full control via GPO, you can skip this step. You can also change the owner back to Trustedinstaller afterwards.
 

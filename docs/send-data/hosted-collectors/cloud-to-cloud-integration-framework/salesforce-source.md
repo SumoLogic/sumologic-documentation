@@ -160,7 +160,7 @@ The following section details how you can resolve various errors: 
 **Solution**:
 
 1. In Salesforce, go to **Setup\>Administration\>Users\>Profile\>New Profile / Edit Profile**.
-1. Under **Standard Object Permissions** \> **Documents** select **Read** permission click on the **Save** button. 
+1. Under **Standard Object Permissions** \> **Documents** select **Read** permission click the **Save** button. 
 1. Now assign this profile to the user, whose credentials you have configured as part of the Salesforce Source.
 
 ### Object type 'Report' is not supported

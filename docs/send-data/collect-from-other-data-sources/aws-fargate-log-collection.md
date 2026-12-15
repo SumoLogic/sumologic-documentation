@@ -7,7 +7,7 @@ description: This page describes how to collect application container logs from 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This page describes how to collect application container logs from AWS ECS clusters launched with AWS Fargate using AWS FireLens. This method also works with ECS clusters with EC2 containers. However, the recommended method for collecting EC2 logs is to utilize the [Docker logging driver](docker-collection-methods.md).
+This page describes how to collect application container logs from AWS ECS clusters launched with AWS Fargate using AWS FireLens. This method also works with ECS clusters with EC2 containers. However, the recommended method for collecting EC2 logs is to use the [Docker logging driver](docker-collection-methods.md).
  
 
 * [Collect Fargate container logs](#collectfargatecontainer-logs)
@@ -182,7 +182,7 @@ _sourceCategory=ECS/Fargate
 
 ## Collect EC2 container logs
 
-This method also works with ECS clusters with EC2 containers however, the recommended method for collecting EC2 logs is to utilize the [Docker logging driver](docker-collection-methods.md).
+This method also works with ECS clusters with EC2 containers however, the recommended method for collecting EC2 logs is to use the [Docker logging driver](docker-collection-methods.md).
 
 Follow the steps in this procedure to configure EC2 container log collection using the sample EC2 task definition [file](https://script-collection.s3.amazonaws.com/fargate/httpd_ec2_sumologic.json).
 

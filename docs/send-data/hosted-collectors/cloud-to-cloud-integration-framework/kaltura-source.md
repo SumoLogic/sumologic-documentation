@@ -39,7 +39,7 @@ A Kaltura App Token with specific permissions is required for Sumo Logic to acce
     - **privileges**. disableentitlement - Session privileges that allows you to limit the applications to perform only specific actions.
     - **type**. ADMIN [2] - The type of Kaltura session (admin or user).
     - **userId**. The Unique ID of the user who is performing the API call. This ID is the end-user’s ID on the publisher’s system.
-1. Click on the **Send Request**.
+1. Click the **Send Request**.
 1. Copy and save the Kaltura Session.
 1. Add a new [App Token](https://developer.kaltura.com/api-docs/service/appToken/action/add).
 1. Enter the following global parameters:
@@ -49,7 +49,7 @@ A Kaltura App Token with specific permissions is required for Sumo Logic to acce
     - **description**. Provide a description to identify what the Token will be used for.   
     - **hashType**. SHA1[SHA1] - Kaltura App Token Hash Type.
     - **sessionType**. ADMIN[2] - Type of Kaltura Session that will be created using the current token.
-1. Click on the **Send Request**.
+1. Click the **Send Request**.
 1. Copy and save the **App Token**, **App Token ID**, and **Partner Id** from the response.
 
 ### Source configuration

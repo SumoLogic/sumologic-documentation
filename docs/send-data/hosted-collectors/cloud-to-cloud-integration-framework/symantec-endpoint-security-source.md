@@ -28,7 +28,7 @@ Symantec Endpoint Protection is a client-server solution that protects laptops, 
 The Symantec Endpoint Security source requires you to provide credentials. To obtain the client secret, follow the steps below.
 1. Sign in to the [Symantec Endpoint Security](https://login.broadcom.com/) platform.
 1. Go to **Integration** and select **Client Applications**.
-1. Click on **Add Client Application**.
+1. Click **Add Client Application**.
 1. Enter any name for the application and press the **Add** button. The client application details screen appears.
 1. Select required privileges for the client application and click **Save**.
 1. Click the **More Options** icon and select **Client Secret**.

@@ -76,7 +76,7 @@ To configure a Zoom Source:
    * **Event notification endpoint URL.** Provide the Sumo Logic endpoint URL copied after creating the Zoom source .
 1. Click **Add events** and subscribe to all the Webhook Events.
 1. Click **Done** and validate the endpoint by clicking on the **Validate** button.
-1. Once Validated, click on **Save**.
+1. Once Validated, click **Save**.
     :::note
     You may face ingestion issues if you use more than one subscription per webhook.
     :::

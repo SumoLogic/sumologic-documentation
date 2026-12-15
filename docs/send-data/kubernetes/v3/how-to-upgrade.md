@@ -357,7 +357,7 @@ Try to remove the pod later.
 
 This is done by design. We are not going to read logs from before the collection has been installed.
 
-In order to keep old behavior (can result in logs duplication for some cases), use the following configuration:
+To keep old behavior (can result in logs duplication for some cases), use the following configuration:
 
 ```yaml
 metadata:

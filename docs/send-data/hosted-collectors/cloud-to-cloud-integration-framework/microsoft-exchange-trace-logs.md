@@ -36,7 +36,7 @@ Follow the mentioned steps in Microsoft [document](https://learn.microsoft.com/e
 
 #### Generate Client Secret
 
-1. Within your Azure application setup in the previous steps, click on `Certificates & secrets` from the left navigation pane and then click `New client secret`. <br/> <img src={useBaseUrl('img/send-data/ms-exchange-client-secret-step-1.png')} alt="New client secret" width="700" />
+1. Within your Azure application setup in the previous steps, click `Certificates & secrets` from the left navigation pane and then click `New client secret`. <br/> <img src={useBaseUrl('img/send-data/ms-exchange-client-secret-step-1.png')} alt="New client secret" width="700" />
 
 2. A right pane will slide out asking for a description and expiration for the secret. This secret is used by Sumo Logic to connect via OAuth 2.0 to establish continuous access to your Exchange Trace logs with an auto-generated refresh token.<br/> <img src={useBaseUrl('img/send-data/ms-exchange-client-secret-step-2.png')} alt="Description and expiration for the secret secret" width="700" />
 
@@ -87,8 +87,8 @@ To configure a Microsoft Exchange Trace Logs Source:
 6. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and a value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
-8. **Client ID**. Enter your Client ID from your Azure Application. This should be a Globally Unique Identifier (aka GUID).
-9. **Tenant ID**. Enter your Tenant ID from your Azure Application. This should be a Globally Unique Identifier (aka GUID).
+8. **Client ID**. Enter your Client ID from your Azure Application. This should be a Globally Unique Identifier (also known as GUID).
+9. **Tenant ID**. Enter your Tenant ID from your Azure Application. This should be a Globally Unique Identifier (also known as GUID).
 10. **Client Secret**. Enter your Client Secret generated within your Azure Application.
 11. **Polling Interval**. We recommend leaving this to its defaults. This value controls how often the Microsoft Exchange Trace Logs Source polls the Microsoft APIs for new data.
 12. When you are finished configuring the Source, click **Submit**.

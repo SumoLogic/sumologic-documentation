@@ -36,7 +36,7 @@ In this configuration, you will set up a Cortex XDR source account and configure
 To authenticate to the Cortex XDR APIs, follow the steps below:
 1. Access the [Cortex XDR application](https://sumologic-partner.xdr.us.paloaltonetworks.com/).
 1. Enter your login credentials, including your email ID and password, to log in. You will be directed to the application dashboard. <br/> <img src={useBaseUrl('img/send-data/palo-login.png')} alt="Palo Alto login" width="600" />
-1. On the left-hand panel of the dashboard, locate the **Settings** option and click on it. Then select **Configurations**.<br/> <img src={useBaseUrl('img/send-data/cortex-settings-configuration.png')} alt="Cortex settings configuration" width="600" />
+1. On the left-hand panel of the dashboard, locate the **Settings** option and click it. Then select **Configurations**.<br/> <img src={useBaseUrl('img/send-data/cortex-settings-configuration.png')} alt="Cortex settings configuration" width="600" />
 1. In the **Configurations** panel, navigate to the **Integrations** option and select **API keys**.<br/> <img src={useBaseUrl('img/send-data/cortex-select-api-key.png')} alt="Cortex select API key" width="600" />
 1. Click <img src={useBaseUrl('img/send-data/cortex-new-key-button.png')} alt="Cortex new key button" width="100" /> button to add a new API key.
 1. You will be directed to a page to generate the key. Fill in the required information, then click **Save**.<img src={useBaseUrl('img/send-data/generate-api-key.png')} alt="Generate API key" width="400" />
@@ -54,7 +54,7 @@ To authenticate to the Cortex XDR APIs, follow the steps below:
 #### Getting Cortex XDR FQDN
 
 1. Once you have obtained the API key and ID, the next step is to retrieve your FQDN.
-1. Navigate to the API Keys page where you can view all the APIs you have created. Right-click on the API ID you have generated and select **View Examples** from the options that appear. From the API keys page, you can see all the APIs created. Right click on the API ID you have generated, click **View Examples** from the options that appear. <br/> <img src={useBaseUrl('img/send-data/cortex-fqdn.png')} alt="Cortex FQDN" width="500" />
+1. Navigate to the API Keys page where you can view all the APIs you have created. Right-click the API ID you have generated and select **View Examples** from the options that appear. From the API keys page, you can see all the APIs created. Right click the API ID you have generated, click **View Examples** from the options that appear. <br/> <img src={useBaseUrl('img/send-data/cortex-fqdn.png')} alt="Cortex FQDN" width="500" />
 1. The API Example window will appear, and your FQDN can be found in the Curl example that starts from `sumologic-partner.xdr.us.paloaltonetworks.com`<br/> <img src={useBaseUrl('img/send-data/fqdn-name.png')} alt="FQDN name" width="900" />
 
 :::note

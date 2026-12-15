@@ -52,7 +52,7 @@ The tasks mentioned in the steps below can be accessed via the **Search Box** on
 1. Access the **Create Integration System User** task and provide the following parameters:
     * **User Name**. SumoLogic_ISU
     * **New Password** and **New Password Verify**. Enter a password.
-    * **Do Not Allow UI Sessions**. Select the check box.
+    * **Do Not Allow UI Sessions**. Select the checkbox.
     * **Session Timeout Minutes**. 0 (disables session expiration).
 1. Click **OK**.
 1. Exempt the created user from the password expiration rule:
@@ -94,16 +94,16 @@ Both **View** and **Get** access are required on the **System Auditing** domain.
 1. To generate a refresh token, access the **View API Clients** task and copy the two parameters below from the top of the page:
     * **Workday REST API Endpoint.** The endpoint to use for access to the resources in your tenant.
     * **Token Endpoint**. The endpoint used to exchange an authorization code for a token (if you configure an authorization code grant).
-1. Go to the **API Clients for Integrations** tab, hover on the **"Sumo Logic Workday Collector API"** client, and click on the three-dot kebab action button.
+1. Go to the **API Clients for Integrations** tab, hover on the **"Sumo Logic Workday Collector API"** client, and click the three-dot kebab action button.
 1. In the new pop up window, click **API Client > Manage Refresh Token for Integrations**.
 1. In the **Manage Refresh Token for Integrations** window, select **”SumoLogic_ISU”** in the **Workday Account** field and click **OK**.
-1. In the newly opened window, select the **Generate New Refresh Token** check box and click **OK**.
+1. In the newly opened window, select the **Generate New Refresh Token** checkbox and click **OK**.
 1. Copy the value of the **Refresh Token** column from the opened window and click **Done**.
 
 #### Step 4: Enable your tenant to send data
 
-1. To enable your tenant to send data, access the **Edit Tenant Setup - System** task and ensure that the **Enable User Activity Logging** check box is selected.
-1. Access the **Edit Tenant Setup - Security** task and ensure that the **OAuth 2.0 Clients Enabled** check box is selected.
+1. To enable your tenant to send data, access the **Edit Tenant Setup - System** task and ensure that the **Enable User Activity Logging** checkbox is selected.
+1. Access the **Edit Tenant Setup - Security** task and ensure that the **OAuth 2.0 Clients Enabled** checkbox is selected.
 
 #### Step 5: Create a custom sign-on report
 
@@ -242,7 +242,7 @@ To resolve this, provide the correct "tenant name".
 
 To resolve this:
 1. Provide the correct "client id" and "client secret".
-1. Enable the **OAuth 2.0 Clients Enabled** check box. Refer to the **Workday App > OAuth 2.0 Clients Enabled** section described in [Step 4](#step-4-enable-your-tenant-to-send-data).
+1. Enable the **OAuth 2.0 Clients Enabled** checkbox. Refer to the **Workday App > OAuth 2.0 Clients Enabled** section described in [Step 4](#step-4-enable-your-tenant-to-send-data).
 
 #### Error 403 | Forbidden: permission denied
 - Token is generated successfully, but the Activity Logs API returns a 403 forbidden error.

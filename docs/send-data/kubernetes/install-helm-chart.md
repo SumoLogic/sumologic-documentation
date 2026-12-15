@@ -140,7 +140,7 @@ provide a higher quota for image pulls. To find a comprehensive information on t
 pricing][aws-ecr-pricing].
 
 Please refer to [our instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#authenticating-with-container-registry) on how to provide
-credentials in order to authenticate with Public ECR.
+credentials to authenticate with Public ECR.
 
 An alternative would be to host Sumo Logic container images in one's container registries. To do so please refer to the following
 [instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#hosting-sumo-logic-images)
@@ -220,7 +220,7 @@ The command removes all the Kubernetes components associated with the chart and 
 
 ### Post uninstallation cleanup
 
-In order to clean up the Kubernetes secret and associated hosted collector one can use the optional cleanup job by setting
+To clean up the Kubernetes secret and associated hosted collector one can use the optional cleanup job by setting
 `sumologic.cleanupEnabled` to `true`.
 
 Alternatively the secret can be removed manually with:
