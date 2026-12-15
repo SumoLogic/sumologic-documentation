@@ -26,7 +26,7 @@ The Sumo Logic App for VMware works with vCenter and vSphere 5.0, 5.1.0.1, 5.0.0
 * For vCenter and vSphere 5.5, use vMA 5.5.
 * For vCenter and vSphere 6.0, use vMA 6.0.
 
-For vSphere 6.5 and later please use [Sumo Logic App for VMware ULM](/docs/integrations/containers-orchestration/vmware).
+For vSphere 6.5 and later use [Sumo Logic App for VMware ULM](/docs/integrations/containers-orchestration/vmware).
 
 Because vSphere CLI 5.1 has known issues with resxtop and SSL certifications, be sure to use vMA 5.1 Patch 1 (5.1.0.1). (The known issues in 5.1 are documented in the [Release Notes](https://www.vmware.com/support/developer/vcli/vcli51/vsp5_51_vcli_relnotes.html#knownissues).)
 

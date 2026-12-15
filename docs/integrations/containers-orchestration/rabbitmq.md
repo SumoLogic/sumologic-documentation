@@ -54,7 +54,7 @@ This section provides instructions for configuring log and metric collection for
 
 Sumo Logic supports collection of logs and metrics data from RabbitMQ in both Kubernetes and non-Kubernetes environments.
 
-Please click on the appropriate links below based on the host environment.
+Click on the appropriate links below based on the host environment.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -107,11 +107,11 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
         messaging_cluster="rabbitmq_on_k8s_CHANGE_ME"
 ```
 
-Please enter values for the following parameters (marked in **`CHANGE_ME`** above):
+Enter values for the following parameters (marked in **`CHANGE_ME`** above):
 
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf RabbitMQ Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the RabbitMQMongoDB input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf RabbitMQ Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the RabbitMQMongoDB input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
     * In the input plugins section [`[inputs.rabbitmq]]`:
-        * `url` - The URL of the RabbitMQ server for Management HTTP Endpoint. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/rabbitmq) for more information on additional parameters for configuring the RabbitMQ input plugin for Telegraf.
+        * `url` - The URL of the RabbitMQ server for Management HTTP Endpoint. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/rabbitmq) for more information on additional parameters for configuring the RabbitMQ input plugin for Telegraf.
         * **`username`**: The Username of RabbitMQ's admin account. The default is `“guest”`.
         * **`password`**:  The password of RabbitMQ's admin account. The default is `“guest”`.
     * In the tags section `[inputs.rabbitmq.tags]`:
@@ -233,17 +233,17 @@ Create or modify telegraf.conf and copy and paste the text below:
   data_format = "prometheus"
 ```
 
-Please enter values for the following parameters (marked `CHANGEME` above):
+Enter values for the following parameters (marked `CHANGEME` above):
 
 * In the input plugins section, which is `[[inputs.rabbitmq]]`:
-    * `url` - The URL of the RabbitMQ server for Management HTTP Endpoint. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/rabbitmq) for more information on additional parameters for configuring the RabbitMQ input plugin for Telegraf.
+    * `url` - The URL of the RabbitMQ server for Management HTTP Endpoint. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/rabbitmq) for more information on additional parameters for configuring the RabbitMQ input plugin for Telegraf.
     * `username`. The Username of RabbitMQ's admin account . The default is “guest”.
     * `password`. The password of RabbitMQ's admin account. The default is “guest”.
     * In the tags section, that is `[inputs.rabbitmq.tags]`
         * `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this RabbitMQ cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, that is `[[outputs.sumologic]]`:
-    * `url` - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
 **Do not modify** the following values set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
 
@@ -267,7 +267,7 @@ By default, RabbitMQ logs are stored in a log file. Sumo Logic supports collecti
 
 Based on your infrastructure and networking setup choose one of these methods to collect RabbitMQ logs and follow the instructions below to set up log collection:
 
-1. **Configure logging in RabbitMQ**. RabbitMQ supports logging via the following methods: local text log files, syslog and stdout. RabbitMQ logs have six levels of verbosity: debug, info, warning, error, critical, none. For details please visit this [page](https://www.rabbitmq.com/logging.html#log-levels). For the dashboards to work properly, must set log level = debug. Default, log level is info. All logging settings are located in [RabbitMQ.conf](https://www.rabbitmq.com/logging.html).
+1. **Configure logging in RabbitMQ**. RabbitMQ supports logging via the following methods: local text log files, syslog and stdout. RabbitMQ logs have six levels of verbosity: debug, info, warning, error, critical, none. For details visit this [page](https://www.rabbitmq.com/logging.html#log-levels). For the dashboards to work properly, must set log level = debug. Default, log level is info. All logging settings are located in [RabbitMQ.conf](https://www.rabbitmq.com/logging.html).
 2. **Configure RabbitMQ log to a Local file**. By default, RabbitMQ logs are stored in `/var/log/rabbitmq/rabbit@<hostname>.log`. The default directory for log files is listed in the RabbitMQ.conf file.
 To configure the log output destination to a log file, use one of the following settings, either in the[ configuration file](https://www.rabbitmq.com/logging.html).
 

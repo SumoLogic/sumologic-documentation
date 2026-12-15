@@ -142,7 +142,7 @@ annotations:
      * `proxy_system: “haproxy”` - Identifies the proxy system.
     :::
 
-   For all other parameters, please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
+   For all other parameters, see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
 3. Kubernetes collection will start collecting metrics from the pods having the labels and annotations defined in the previous step.
 4. Verify metrics in Sumo Logic.
 
@@ -223,15 +223,15 @@ Create or modify telegraf.conf, and copy and paste the text below:
   data_format = "prometheus"
 ```
 
-Please enter values for the following parameters (marked `CHANGEME` above):
+Enter values for the following parameters (marked `CHANGEME` above):
 
 * In the input plugins section, that is `[[inputs.haproxy]]`:
-    * `servers` - The URL to the HAProxy server. This can be a comma-separated list to connect to multiple HAProxy servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) for more information on additional parameters for configuring the HAProxy input plugin for Telegraf.
+    * `servers` - The URL to the HAProxy server. This can be a comma-separated list to connect to multiple HAProxy servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) for more information on additional parameters for configuring the HAProxy input plugin for Telegraf.
     * In the tags section, `[inputs.haproxy.tags]`:
         * `environment`. This is the deployment environment where the HAProxy server identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `proxy_cluster`. Enter a name to identify this HAProxy cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, which is `[[outputs.sumologic]]`:
-    * **`url`** - This is the HTTP source URL created in step 2. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * **`url`** - This is the HTTP source URL created in step 2. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
     **Do not modify** the following values set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
 

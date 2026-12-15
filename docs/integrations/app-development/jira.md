@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The Sumo Logic app for Jira provides insight into Jira usage, request activity, issues, security, sprint events, and user events.   
 
-The Jira app supports Jira Server. For Jira Cloud, please see documentation for the [Jira Cloud app](/docs/integrations/app-development/jira-cloud).
+The Jira app supports Jira Server. For Jira Cloud, see documentation for the [Jira Cloud app](/docs/integrations/app-development/jira-cloud).
 
 
 ## Log types
@@ -382,7 +382,7 @@ _sourceCategory=Jira/events (user_created or user_deleted or user_updated)
 
 This section has instructions for collecting logs from Jira for the Sumo Logic app for Jira.
 
-The Jira app supports Jira Server. For Jira Cloud, please see documentation for the [Jira Cloud app](/docs/integrations/app-development/jira-cloud).
+The Jira app supports Jira Server. For Jira Cloud, see documentation for the [Jira Cloud app](/docs/integrations/app-development/jira-cloud).
 
 You will configure an installed collector on your Jira host with three local file sources, for collecting Jira access, security, and catalina logs. You also configure a hosted collector with an HTTP source for receiving webhook events from Jira.
 

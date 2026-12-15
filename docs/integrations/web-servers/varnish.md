@@ -110,9 +110,9 @@ This section explains the steps to collect Varnish metrics from a Kubernetes env
 
 Enter in values for the following parameters (marked `CHANGEME` in the snippet above):
 
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Varnish input plugin. Please refer to this [doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Varnish input plugin for Telegraf. Note: As Telegraf will be run as a sidecar, the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Varnish input plugin. Refer to this [doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Varnish input plugin for Telegraf. Note: As Telegraf will be run as a sidecar, the host should always be localhost.
     * In the input plugins section, which is `[[inputs.varnish]]`
-        * `binary`. The default location of the Varnish stat binary. Please override as per your configuration.
+        * `binary`. The default location of the Varnish stat binary. Override as per your configuration.
         * `use_sudo`. If running as a restricted user, prepend sudo for additional access.
         * `stats`. Stats may also be set to `["*"]`, which will collect all stats. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
     * In the tags section, which is `[inputs.varnish.tags]`
@@ -210,17 +210,17 @@ Create or modify telegraf.conf and copy and paste the text below:
   data_format = "prometheus"
 ```
 
-Please enter values for the following parameters (marked `CHANGEME` above):
+Enter values for the following parameters (marked `CHANGEME` above):
 
 * In the input plugins section, which is `[[inputs.varnish]]`
-    * **`binary`** -  The default location of the Varnish stat binary. Please override as per your configuration.
+    * **`binary`** -  The default location of the Varnish stat binary. Override as per your configuration.
     * `use_sudo` - If running as a restricted user, prepend sudo for additional access.
-    * **`stats`** - Stats may also be set to ["*"], which will collect all stats. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
+    * **`stats`** - Stats may also be set to ["*"], which will collect all stats. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
     * In the tags section, which is `[inputs.varnish.tags]`
         * `environment`. This is the deployment environment where the Varnish cluster identified by the value of **servers** resides. For example, dev, prod, or qa. While this value is optional, we highly recommend setting it.
         * `cache_cluster`. Enter a name to identify this Varnish cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, which is `[[outputs.sumologic]]`
-    * `url` - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
 **Do not modify** the following values set by this Telegraf configuration, as it will cause the Sumo Logic app to not function correctly.
 * `data_format=“prometheus”`. In the output plugins section, which is `[[outputs.sumologic]]`. Metrics are sent in the Prometheus format to Sumo Logic
@@ -238,11 +238,11 @@ This section provides instructions for configuring log collection for Varnish ru
 
 By default, Varnish logs are stored in a log file. Sumo Logic supports collecting logs via a local log file. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors). An installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. For detailed requirements for installed collectors, see this [page](/docs/get-started/system-requirements#installed-collector-requirements).
 
-1. **Configure logging in Varnish**. Varnish supports logging via the following methods: local text log files. For details, please visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, please set the below-specified log format as explained [here](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
+1. **Configure logging in Varnish**. Varnish supports logging via the following methods: local text log files. For details, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, set the below-specified log format as explained [here](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
 ```bash
 %h %l %u %t \"%r\" %s %b \"%{Referer}i\" \"%{User-agent}i\"
 ```
-2. **Configure Varnish to log to a Local file**. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps on [this](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging) page. By default, Varnish logs are stored in **/var/log/varnish/varnishncsa.log**. For customized options, please visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1). Logs from the Varnish log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
+2. **Configure Varnish to log to a Local file**. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps on [this](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging) page. By default, Varnish logs are stored in **/var/log/varnish/varnishncsa.log**. For customized options, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1). Logs from the Varnish log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
 3. **Configuring a Collector**. To add an installed collector, perform the steps given in the [Configure an Installed Collector](/docs/send-data/installed-collectors) document.
 4. **Configuring a Source**: To add a Local File Source for Varnish, do the following. To collect logs directly from your Varnish machine, use an Installed Collector and a Local File Source.  
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).

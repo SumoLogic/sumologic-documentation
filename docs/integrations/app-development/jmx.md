@@ -159,10 +159,10 @@ paths = ["ThreadAllocatedMemoryEnabled", "ThreadAllocatedMemorySupported"]
   data_format = "prometheus"  
 ```
 
-* `interval`. This is the frequency to send data to Sumo Logic, in this example, we will send the metrics every 60 seconds. Please refer to [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
-* `urls`. The url to the Jolokia server. This can be a comma-separated list to connect to multiple Jolokia servers. Please refer [to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on configuring the Jolokia input plugin for Telegraf.
+* `interval`. This is the frequency to send data to Sumo Logic, in this example, we will send the metrics every 60 seconds. Refer to [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
+* `urls`. The url to the Jolokia server. This can be a comma-separated list to connect to multiple Jolokia servers. Refer [to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on configuring the Jolokia input plugin for Telegraf.
 * `url`. This is the HTTP source URL created in step 3. Refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
-* `data_format`. The format to use when sending data to Sumo Logic. Please refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
+* `data_format`. The format to use when sending data to Sumo Logic. Refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
 
 After you have finalized your telegraf.conf file, you can run the following command to start telegraf.
 ```bash
@@ -251,7 +251,7 @@ annotations:
           prometheus.io/port: "9273"
 ```
 
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Jolokia Input plugin. Please refer [to this doc ](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2)for more information on configuring the Jolokia input plugin for Telegraf. Note: As telegraf will be run as a sidecar, the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Jolokia Input plugin. Refer [to this doc ](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2)for more information on configuring the Jolokia input plugin for Telegraf. Note: As telegraf will be run as a sidecar, the host should always be localhost.
 * `telegraf.influxdata.com/class: sumologic-prometheus`. This instructs the Telegraf operator what output to use. This should not be changed.
 * `prometheus.io/scrape: "true"`. This ensures our Prometheus will scrape the metrics.
 * `prometheus.io/port: "9273"`. This tells Prometheus what ports to scrape on. This should not be changed.

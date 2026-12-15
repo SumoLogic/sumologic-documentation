@@ -10,9 +10,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The Sumo Logic app for Host and Process Metrics allows you to monitor the performance and resource utilization of hosts and processes that your mission critical applications are dependent upon. Preconfigured dashboards provide insight into CPU, memory, network, file descriptors, page faults, and TCP connectors. This app uses Telegraf, an open-source, plugin-based collector for the collection of both host and process metrics data.
 
-This app uses Telegraf and associated input plugins to collect both host and process metrics. To use the installed collector to collect and analyze host metrics, please see the [Host Metrics app](/docs/integrations/hosts-operating-systems/host-metrics).
+This app uses Telegraf and associated input plugins to collect both host and process metrics. To use the installed collector to collect and analyze host metrics, see the [Host Metrics app](/docs/integrations/hosts-operating-systems/host-metrics).
 
-This app has been validated on Linux(Ubuntu 20.04.2 LTS) and  Windows (Microsoft Windows Server 2019) and higher using Telegraf 1.18.2. This app is not recommended in Kubernetes environments; instead please use the [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes).
+This app has been validated on Linux(Ubuntu 20.04.2 LTS) and  Windows (Microsoft Windows Server 2019) and higher using Telegraf 1.18.2. This app is not recommended in Kubernetes environments; instead use the [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes).
 
 
 ## Collecting metrics for Host and Processes
@@ -60,7 +60,7 @@ This section provides instructions for configuring metrics collection for the Su
       * for Windows: [windows_sample_telegraf.conf](https://github.com/SumoLogic/terraform-sumologic-sumo-logic-monitor/blob/main/monitor_packages/host_process_metrics/host_process_metrics_windows_sample.conf)
    * Enter values for the following parameters (marked with `CHANGE_ME`) in the downloaded file:
       * In the output plugins section which is `[[outputs.sumologic]]`:
-        * URL - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+        * URL - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
         * **Do not modify** the following values set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
            * data_format = “carbon2” In the output plugins section, which is `[[outputs.sumologic]]`, This indicates that metrics should be sent in the carbon2 format to Sumo Logic.
         * For other optional parameters refer to the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for configuring the input plugins for Telegraf.

@@ -305,7 +305,7 @@ Use this dashboard to:
 ### Security Rules Triggered
 
 :::note
-This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml. For details, please see the Sumo Logic Kubernetes Collection Helm Chart [documentation](https://github.com/SumoLogic/sumologic-kubernetes-collection#documentation).
+This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml. For details, see the Sumo Logic Kubernetes Collection Helm Chart [documentation](https://github.com/SumoLogic/sumologic-kubernetes-collection#documentation).
 :::
 
 The **Kubernetes - Security Rules Triggered** dashboard provides detailed information on anomalous activity and the OOB Falco rules triggered by activity on your infrastructure.
