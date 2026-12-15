@@ -13,7 +13,7 @@ Sumo Logic Community Ecosystem Apps are provided and supported by our internal a
 
 The following links provide collection, installation, and dashboard information on working with these apps. Generally, these apps should be viewed as open source content, and we strive to ensure that they are proactively reviewed by our community to ensure usability, use case coverage, and technical quality.
 
-More information on this initiative and how to contribute can be found [here](#faq).
+More information on this initiative and how to contribute can be found in the [FAQ](#faq).
 
 ## Community Content Catalog
 
@@ -57,7 +57,7 @@ The overall ratings for content are listed on a scale of 0 to 5, with 5 being th
 * [Qualys VMDR & Inventory](https://github.com/SumoLogic/sumologic-content/tree/master/Qualys)
 
 
-## Contributing Guidelines
+## Contributing guidelines
 
 Content can include vendor-based/custom applications, dashboards, search queries, field extraction rules (FERs), tooling and so on. Complete each of the required fields in the [Sumo Logic Community Content Submission](https://forms.gle/KQBLBuMuUw85xtRi9) form, and follow the guidelines below:
 - Verify that all sensitive data has been removed or redacted BEFORE submitting content. This includes PII, credentials, network data and so on. If you provided screenshots, either blur or mark over this sensitive data.
@@ -68,7 +68,7 @@ Content can include vendor-based/custom applications, dashboards, search queries
 
 Once submitted, Sumo Logic will review your content for publishing to our Community Ecosystem repository.
 
-### Alternative Submission
+### Alternative submission
 
 Follow the "fork-and-pull" Git workflow:
 - **Fork** the repo on GitHub.

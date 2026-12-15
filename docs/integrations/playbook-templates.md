@@ -1370,7 +1370,7 @@ The playbook performs host enrichment for the source host with Palo Alto Network
 
 *Threat Intelligence*
 
-This playbook was created to organize and plan an endpoint investigation. The playbook will run and the analyst will have to choose to analyze and hunt by indicators (attackers IP, attacked host, hash file) or by MITRE tactics. When choosing the right tactic, the related playbook will run. We can also play all tactics' playbooks. At the end in both cases notes will be added with results and an email will be sent to a specific email address. 
+This playbook was created to organize and plan an endpoint investigation. The playbook will run and the analyst will need to choose to analyze and hunt by indicators (attackers IP, attacked host, hash file) or by MITRE tactics. When choosing the right tactic, the related playbook will run. We can also play all tactics' playbooks. At the end in both cases notes will be added with results and an email will be sent to a specific email address. 
 
 <SamplePlaybooks/>
 
@@ -2281,7 +2281,7 @@ This playbook allows you to monitor a set of docks and cranes for unloading ship
 
 *Incident Management*
 
-This playbook contacts the on-call staff member if there is a need for intervention on their part during non-working hours. Thanks to Twilio, the playbook makes the first call. If the on-call answers, they will have to answer the user choice prompt too and confirm that they are present at their station. Otherwise, the playbook makes two more call attempts, after which an email will notify the on-call staff member's manager about the incident. 
+This playbook contacts the on-call staff member if there is a need for intervention on their part during non-working hours. Thanks to Twilio, the playbook makes the first call. If the on-call answers, they will need to answer the user choice prompt too and confirm that they are present at their station. Otherwise, the playbook makes two more call attempts, after which an email will notify the on-call staff member's manager about the incident. 
 
 <SamplePlaybooks/>
 
@@ -2931,7 +2931,7 @@ Failing to report a breach to the supervisory authority can imply a penalty of u
 * Loss of digital supports or paper documents
 * System failure with loss of data (for example, database crash)
 
-This playbook contains general information and is purely for guidance. It does not constitute legal advice or legal analysis. All organizations that process data must be aware that the GDPR applies directly to them.
+This playbook contains general information and is purely for guidance. It does not constitute legal advice or legal analysis. All organizations that process data need to be aware that the GDPR applies directly to them.
 
 <SamplePlaybooks/>
 
@@ -3473,7 +3473,7 @@ This playbook uses, for the most part, Bitdefender GravityZone actions. It start
 
 *Malware*
 
-This playbook revolves around checking a hash reputation with SentinelOne. After listing the endpoints, the playbook creates a scan task with Bitdefender to check the endpoint status. If the results are present, it creates a report of the endpoint protection status and a list containing the blocking items. Further, based on the gathered information, the analysts decide whether a hash has to be blocked. If it does not, the incident will be reviewed and closed. In any case, a report on the endpoint module status will be available.
+This playbook revolves around checking a hash reputation with SentinelOne. After listing the endpoints, the playbook creates a scan task with Bitdefender to check the endpoint status. If the results are present, it creates a report of the endpoint protection status and a list containing the blocking items. Further, based on the gathered information, the analysts decide whether a hash needs to be blocked. If it does not, the incident will be reviewed and closed. In any case, a report on the endpoint module status will be available.
 
 <SamplePlaybooks/>
 
@@ -3593,7 +3593,7 @@ Afterward, the playbook prompts the analyst to contact and inform the ISO. The o
 * Send a notification to ISO manually and create a note that ISO was notified.
 * Create a note that ISO was not notified.
 
-In the end, the playbook sends a notification to escalate the triage event, and the analyst has to choose between converting it to an incident or discarding the triage event.
+In the end, the playbook sends a notification to escalate the triage event, and the analyst needs to choose between converting it to an incident or discarding the triage event.
 
 <SamplePlaybooks/>
 
