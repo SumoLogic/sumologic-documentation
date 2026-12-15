@@ -110,7 +110,7 @@ Use this dashboard to:
 The **Carbon Black Cloud - Endpoint Standard - Overview** dashboard gives a quick overview of the Alerts, devices and TTPs.
 
 Use this dashboard to:
-* See a count of items of interest (Devices, Alerts, TTPs and so on.)
+* See a count of items of interest (Devices, Alerts, TTPs and so on)
 * An overview of top users, processes, and devices
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Endpoint-Standard-Overview.png')} alt="Carbon_Black_Cloud dashboards" />
@@ -160,7 +160,7 @@ Use this dashboard to:
 The **Carbon Black Cloud - Enterprise EDR - Overview** dashboard gives a quick overview of the Alerts, devices and IOCs.
 
 Use this dashboard to:
-* See a count of items of interest (Devices, Alerts, IOCs and so on.)
+* See a count of items of interest (Devices, Alerts, IOCs and so on)
 * An overview of top users, processes, and devices
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Enterprise-EDR-Overview.png')} alt="Carbon_Black_Cloud dashboards" />

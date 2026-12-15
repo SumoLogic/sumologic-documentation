@@ -71,7 +71,7 @@ The purpose of this playbook is the automated detection of a large number of mal
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on.)
+- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control.
 
@@ -82,7 +82,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts, such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on.)
+- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control;
 
@@ -751,7 +751,7 @@ Playbook to triage a network activity.
 
 *Privilege Escalation*
 
-This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins and so on.). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
+This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins and so on). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
 
 ### 88 - User Account Investigation Active Directory
 
@@ -3091,7 +3091,7 @@ The purpose of this playbook is to detect the transfer of confidential files thr
 
 *General*
 
-This playbook starts with a file analysts may receive from different sources (SIEM, email and so on.). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
+This playbook starts with a file analysts may receive from different sources (SIEM, email and so on). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
 
 <SamplePlaybooks/>
 

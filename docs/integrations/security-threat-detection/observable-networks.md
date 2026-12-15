@@ -187,7 +187,7 @@ The Observable Networks Overview dashboard is intended to provide a high level a
 
 ### Searches
 
-**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP and so on.). Flows are the main input to the Observable Networks platform.
+**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP and so on). Flows are the main input to the Observable Networks platform.
 
 **Role History.** This multi-line graph shows the population of each role type on the network. Here you can track how the population of your network has changed over time. For example, the number of iOS devices and printers.
 
