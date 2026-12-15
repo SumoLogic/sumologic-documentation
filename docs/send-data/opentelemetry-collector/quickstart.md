@@ -37,7 +37,7 @@ In this section, you'll install the Sumo Logic OpenTelemetry Collector on your m
 
 [Sign in](https://service.sumologic.com/ui/) to your Sumo Logic as you normally would.
 
-### Step 2: Get an installation Token
+### Step 2: Get an installation token
 
 In this section, you'll create a new [installation token](/docs/manage/security/installation-tokens), which allows the collector to talk securely to Sumo Logic API and tells it what account to send the data to. This is secure enough that you can comfortably deploy it as an environment variable or as part of a script.
 

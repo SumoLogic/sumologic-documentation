@@ -171,7 +171,7 @@ Google Cloud Platform Source JSON example: 
 }
 ```
 
-### AWS Log sources
+### AWS log sources
 
 In addition to the [common parameters](/docs/send-data/use-json-configure-sources), the following parameters are for all AWS log sources except Kinesis.
 
@@ -469,7 +469,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### AWS Kinesis Firehose for Logs source
+#### AWS Kinesis Firehose for logs source
 
 This is an AWS Kinesis Firehose for Logs source JSON example. It uses the `thirdPartyRef` parameter to enable **S3 Replay**.
 
@@ -719,7 +719,7 @@ This is an AWS Kinesis Firehose for Metrics Source JSON example:
 }
 ```
 
-### Azure Metrics source
+### Azure metrics source
 
 The following parameters are for an Azure Metrics source.
 

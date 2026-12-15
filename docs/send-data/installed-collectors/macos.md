@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Follow the steps in this topic to install or uninstall a collector on  macOS. See [Installed Collectors](/docs/send-data/installed-collectors) for information on other OSs.
 
-## System Requirements
+## System requirements
 
 * macOS 10.X
 * Single core, 512MB RAM

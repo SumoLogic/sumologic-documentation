@@ -70,6 +70,6 @@ For detailed instructions, refer [Collect Metrics from Azure Monitor](collect-me
 
 For information about Azure pricing, see [Event Hubs pricing](https://azure.microsoft.com/en-us/pricing/details/event-hubs/) and [Block Blob pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/).
 
-## Azure Integration FAQs
+## Azure integration FAQs
 
 For answers to frequently asked questions about integrating Azure into an enterprise environment using ARM (Azure Resource Manager) architecture, see [Azure Integration with ARM FAQ](/docs/send-data/collect-from-other-data-sources/azure-monitoring/arm-integration-faq).

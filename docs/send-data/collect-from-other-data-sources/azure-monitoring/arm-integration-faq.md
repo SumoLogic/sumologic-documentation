@@ -159,7 +159,7 @@ Operation prices write operation $0.05 per 10000 requests => * 3 million = 15$
 
 **Total = 47.5$**
 
-### How do I troubleshoot an Event Hub Integration?
+### How do I troubleshoot an Event Hub integration?
 
 * **Logs Collection Pipeline**: Refer the [Troubleshooting section in Azure Event Hubs Source for Logs](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#troubleshooting).
 
@@ -199,7 +199,7 @@ If events are not getting into the Event Hub, the event grid subscription publis
    ```
 
 
-## Blob Storage FAQs
+## Blob storage FAQs
 
 This page provides answers for frequently asked integration questions about Azure Blob Storage.
 

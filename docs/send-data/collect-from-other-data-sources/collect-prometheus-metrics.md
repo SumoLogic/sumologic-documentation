@@ -12,7 +12,7 @@ You can collect Prometheus metrics in Kubernetes or outside of Kubernetes using 
 If you're using the Sumo Logic OpenTelemetry Collector, you can collect Prometheus metrics using the built-in `prometheus` receiver instead of Telegraf. See [Collect Metrics - Prometheus](/docs/send-data/opentelemetry-collector/data-source-configurations/collect-metrics#prometheus-metrics) for configuration details.
 :::
 
-## Collecting Prometheus Metrics in Kubernetes
+## Collecting Prometheus metrics in Kubernetes
 
 Use the [Prometheus Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/prometheus)
 to gather metrics from HTTP servers exposing metrics in Prometheus format.

@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 VMware Airwatch is an integral part of [Workspace ONE](https://www.air-watch.com/why-workspace-one-airwatch/), an any app, any device experience that provides 1-click workflows with a virtual assistant for an intuitive and engaging experience.
 
-## Collecting AirWatch Events
+## Collecting AirWatch events
 
 AirWatch supports sending events to syslog. For Sumo Logic to receive AirWatch events, you need to create a cloud syslog in Sumo Logic. This section shows you how to do the following:
 

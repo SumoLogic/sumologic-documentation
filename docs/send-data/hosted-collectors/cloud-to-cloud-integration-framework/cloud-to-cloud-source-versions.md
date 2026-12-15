@@ -41,7 +41,7 @@ The source will show the required upgrade instructions at the top of the panel.
 
 Once you complete the upgrade instructions you can select the **Upgrade** button to initiate the version upgrade.
 
-## Collector Management API
+## Collector management API
 
 You can use the Source PUT endpoint from the Collector Management API to upgrade your source.
 

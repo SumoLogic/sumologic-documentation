@@ -109,7 +109,7 @@ In reality, these methods are not absolute. You do not need to choose one over t
 
 The most important thing is for you to design a deployment that works for your organization, is scalable, and is easy to administer and maintain. You can do this with a little planning.
 
-### Local Data Collection
+### Local data collection
 
 The local data collection method collects all data locally from each individual system and sends it to Sumo Logic.
 
@@ -137,7 +137,7 @@ For Windows, using an [installed collector](/docs/send-data/installed-collectors
 * Uses resources on the target host.
 * On Windows, there may be WMI API limitations and delays.
 
-### Centralized Data Collection
+### Centralized data collection
 
 The centralized data collection method uses [installed collectors](best-practices.md)  with [Remote File sources](/docs/send-data/installed-collectors/sources/remote-file-source) or [Syslog sources](/docs/send-data/installed-collectors/sources/syslog-source) to collect all data in a centralized location before sending that data to Sumo Logic. This method is widely used for logs and is familiar to IT systems administrators.
 

@@ -16,7 +16,7 @@ To immediately validate the reception of log data use Live Tail. Data sent to an
 Data needs to be in UTF-8 encoding.
 :::
 
-### Upload log data with a POST Request
+### Upload log data with a POST request
 
 To upload log data with a POST request, include the complete data payload as the request body. Any query parameters will be ignored.
 
@@ -39,7 +39,7 @@ We recommend that the POST data payload have a size, before compression, of 100K
   * Data line 2
   * Data line 3
 
-## Supported HTTP Headers
+## Supported HTTP headers
 
 The following parameters can be specified via headers when sending data to an HTTP source. The settings will apply to all messages in the request. For Source Name, Host, and Category, the header value will override any default value already specified for the source and/or collector.
 

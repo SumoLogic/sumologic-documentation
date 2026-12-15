@@ -115,7 +115,7 @@ To specify the network interface:
 1. Save and close the file.
 1. [Restart](/docs/send-data/collection/start-stop-collector-using-scripts.md) the collector.
 
-## TLS Syslog Data
+## TLS Syslog data
 
 The collector does not support receiving TLS syslog data directly with a Syslog source. You need to set up an intermediary service to receive the TLS data and then forward the plain text to the Syslog source. An alternative to using syslog-ng or rsyslog for this is to use **stunnel**. As described on [https://www.stunnel.org](https://www.stunnel.org/), "Stunnel is a proxy designed to add TLS encryption functionality to existing clients and servers without any changes in the programs' code."
 

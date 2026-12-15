@@ -201,7 +201,7 @@ To search for these events use the Audit Index.
 https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/hosted-collectors/ms-office-audit/example.json
 ```
 
-## Known Issues
+## Known issues
 
 Refer to the following MSDN article for known issues, and notes: https://msdn.microsoft.com/EN-US/library/office/mt227394.aspx
 

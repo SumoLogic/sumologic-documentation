@@ -92,7 +92,7 @@ Failure can occur for any of the following reasons:
 If an upgrade repeatedly fails, contact [Sumo Logic Customer Support](https://support.sumologic.com/support/s/). Alternatively, you can manually upgrade the collector.
 
 
-## Upgrade Collectors using the Command Line
+## Upgrade collectors using the command line
 
 Before upgrading an installed collector review [Collector Upgrade Best Practices](#collector-upgrade-best-practices).
 

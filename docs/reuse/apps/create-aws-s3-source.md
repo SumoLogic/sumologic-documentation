@@ -11,7 +11,7 @@ When you create an AWS Source, you'll need to identify the hosted collector you 
 * Glacier objects will not be collected and are ignored.
 * If you're using SNS you need to create a separate topic and subscription for each Source.
 
-#### S3 Event Notifications Integration
+#### S3 event notifications integration
 
 The Sumo Logic S3 integration combines scan-based discovery and event-based discovery into a unified integration that gives you the ability to maintain a low-latency integration for new content and provide assurances that no data was missed or dropped.
 
@@ -23,7 +23,7 @@ Enabling event-based notifications is an S3 bucket-level operation that subscrib
 
 You can adjust the configuration of when and how AWS handles communication attempts with Sumo Logic. See [Setting Amazon SNS Delivery Retry Policies](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for details.
 
-#### Create an AWS Source
+#### Create an AWS source
 
 These configuration instructions apply to log collection from all AWS Source types.
 
@@ -94,13 +94,13 @@ These configuration instructions apply to log collection from all AWS Source typ
 15. When you're finished configuring the Source, click **Save**.
 
 
-#### SNS with one bucket and multiple Sources
+#### SNS with one bucket and multiple sources
 
 When collecting from one Amazon S3 bucket with multiple Sumo Logic Sources, you need to create a separate topic and subscription for each Source. Subscriptions and Sumo Logic Sources should both map to only one endpoint. If you were to have multiple subscriptions Sumo Logic would collect your objects multiple times.
 
 Each topic needs a separate filter (prefix/suffix) so that collection does not overlap. For example, the following image shows a bucket configured with two notifications that have filters (prefix/suffix) set to notify Sumo Logic separately about new objects in different folders.
 
-#### Update Source to use S3 Event Notifications
+#### Update source to use S3 event notifications
 
 You can use this [community-supported script](https://github.com/SumoLogic/sumologic-content/tree/c67b9b81c7828708eeda1970da23b29129cf52c4/Retired%20Content/Retired%20Sumo%20Tools/Event_Based_S3_Automation) to configure event-based object discovery on existing AWS Sources.
 
@@ -109,7 +109,7 @@ You can use this [community-supported script](https://github.com/SumoLogic/sumol
 3. Complete steps 12.B through 12.E under [Create an AWS Source > 12. Log File Discovery](#create-an-aws-source).
 
 
-#### Troubleshoot S3 Event Notifications
+#### Troubleshoot S3 event notifications
 
 **In the Sumo Logic UI, under 'Log File Discovery', there is a red exclamation mark with the message 'Sumo Logic has not received a validation request from AWS'.**
 

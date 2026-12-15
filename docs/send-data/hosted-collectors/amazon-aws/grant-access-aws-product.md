@@ -162,7 +162,7 @@ This section also provides a policy that enables collection of data from encrypt
 
 You can add any of these policies to an existing IAM Role or User. For more information and instructions, see [Creating IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) and [Adding and removing IAM identity permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html) in AWS help.
 
-#### Amazon S3 Policy 
+#### Amazon S3 policy 
 
 This policy supports the following Sumo Logic source types: [Amazon S3 Source](aws-s3-source.md), [Amazon S3 Audit Source](amazon-s3-audit-source.md), [AWS CloudFront Source](amazon-cloudfront-source.md), and [AWS ELB Source](aws-elastic-load-balancing-source.md).
 
@@ -198,7 +198,7 @@ Replace the `your_bucketname` placeholders in the `Resource` section of the JSON
 * If your S3 bucket is versioned, configure the S3 source to use the versioned APIs as well, and make sure your policy has `GetObjectVersion` and `ListBucketVersions` permissions. If the S3 bucket is not versioned, you do not need these permissions, and you should configure the S3 source to not use versioned APIs.  
 :::
 
-#### AWS CloudWatch Source Policy 
+#### AWS CloudWatch source policy 
 
 This policy is for an [Amazon CloudWatch Source for Metrics](amazon-cloudwatch-source-metrics.md).
 
@@ -240,7 +240,7 @@ This policy is for an [AWS Metadata (Tag) Source](aws-metadata-tag-source.md).
 }
 ```
 
-#### AWS Kinesis Firehose for Metrics
+#### AWS Kinesis Firehose for metrics
 
 This policy is for an [AWS Kinesis Firehose for Metrics Source](aws-kinesis-firehose-metrics-source.md).
 
@@ -271,7 +271,7 @@ Replace the `your_bucketname` placeholder in the `Resource` section of the JSON 
 }
 ```
 
-#### KMS Key Policy for server-side encrypted data 
+#### KMS Key policy for server-side encrypted data 
 
 To collect data from encrypted sources, for example, encrypted CloudTrail logs, you'll also need to add access to the KMS resources in your KMS Key Policy. Add the IAM User or Role to the Principal section of your Key Policy and provide the kms:Decrypt action. See [Amazon's documentation on Key Policies](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) for more information, including how to [view](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-viewing.html) and [change](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html) your policy.
 

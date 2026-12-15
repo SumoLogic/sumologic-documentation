@@ -61,7 +61,7 @@ For each of these firewall rules, you can do fine-grained scoping to allow traff
 
 <img src={useBaseUrl('img/send-data/remotewin-firewalladvanced.png')} alt="Remote Event Log Management properties advanced tab" style={{border: '1px solid gray'}} width="500" />
 
-### Command Line
+### Command line
 
 You can configure firewall rules from the command line with the **netsh** command:
 

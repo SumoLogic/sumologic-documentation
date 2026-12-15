@@ -36,7 +36,7 @@ and the multiline setup.
 1. Verify that the logs are being ingested. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Status**. You can also click the **Go To...** menu at the top of the screen and select **Status**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Status**. 
 1. If you do not see any data coming in after 2-3 minutes, check that your file path is correct, that the Sumo Logic collector has read access to the logs, and that your time zone is configured correctly.
 
-## Parsing RoR Logs
+## Parsing RoR logs
 
 Once you have ingested the logs, parsing is straightforward. Your logs might look something like this:
 

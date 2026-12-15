@@ -96,7 +96,7 @@ To verify that events are appearing in your event hub:
 
 <img src={useBaseUrl('/img/send-data/azure-metrics/event-hub-messages.png')} alt="Event hub messages" style={{border: '1px solid gray'}} width="800" />
 
-### Verify the Event hub trigger configuration
+### Verify the event hub trigger configuration
 
 1. Go to **Resource groups**, and select the resource group you created or selected in [Step 2. Configure Azure resources using ARM Template](#step-2-configure-azure-resources-using-arm-template). Search for `SMFuncApp`. You should find the `SMFuncApp<random-string>` Function App. Click it.
 1. Under the **Functions** tab, click **EventHubs_Metrics**.

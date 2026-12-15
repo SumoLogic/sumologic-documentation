@@ -10,7 +10,7 @@ The log cache and configuration files for a Sumo Logic installed collector can 
 
 The enhanced security mode protects the collector installation folder at the file system level. When enabled, only the users in the **sumologic_collector** group have access to the collector folder.
 
-## New Collector installation
+## New collector installation
 
 When you [install a Collector](/docs/send-data/installed-collectors) using the UI installer, quiet mode, or RPM/Debian package, the default behavior is as follows:
 

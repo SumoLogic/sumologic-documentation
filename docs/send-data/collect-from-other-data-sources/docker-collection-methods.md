@@ -93,7 +93,7 @@ Docker logs are collected using the OpenTelemetry [filelog receiver](https://git
     * Requires running the `docker events` command to capture container event logs.
     * Newer method that may have less community documentation compared to traditional collectors.
 
-### Docker Platform Considerations
+### Docker platform considerations
 
 The following table describes the collection methods that are supported by different Docker platforms.
 

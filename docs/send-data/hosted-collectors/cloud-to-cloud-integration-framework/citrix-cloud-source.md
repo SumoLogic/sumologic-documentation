@@ -154,7 +154,7 @@ This section provides information on how to troubleshoot failures while configur
 
 Make sure that you have used the correct `baseURL`, `clientId`, and `clientSecret` while configuring the source.
 
-### System Logs API errors
+### System logs API errors
 
 #### Error message
 
@@ -205,7 +205,7 @@ Make sure that you have used the correct `customerId` is used to configure the s
 - Make sure that you have used the correct `customerId` and `baseURL` are used to configure the source.
 - Make sure that the provided `customerId` has the DaaS Service enabled. Refer to the [Prerequisites](#prerequisites) section.
 
-### Session Logs API error
+### Session logs API error
 
 #### Error message
 

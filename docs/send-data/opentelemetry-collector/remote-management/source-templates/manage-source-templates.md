@@ -163,7 +163,7 @@ If you try to add or update any collector tags using the API, the following vali
 1. Validates if the default tags are added or deleted.
 :::
 
-## Collector Name
+## Collector name
 
 You can edit your collector name with remote management by following the steps below:
 
@@ -202,7 +202,7 @@ Follow the steps below to filter source templates based on their status:
    - Upgrade Available
 1. Click **Apply**.
 
-### Created By
+### Created by
 
 Follow the steps below to filter source templates based on the template creator:
 

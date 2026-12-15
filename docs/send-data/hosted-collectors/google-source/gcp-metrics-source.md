@@ -66,7 +66,7 @@ If you create and manage all service accounts in one project which is different 
 3. Click **Save**.
 4. You will need to make one change in the service account JSON if you have added a Principal. Change the project ID in the downloaded service account key to the projectId value where Sumo Logic will collect the metrics, not the project where the service account was created.
 
-## Set up a GCP Metrics source  
+## Set up a GCP metrics source  
 
 For information on available metrics, see [GCP Metrics](https://cloud.google.com/monitoring/api/metrics_gcp).
 
@@ -181,7 +181,7 @@ The minimum sample period for GCP metrics is 60 seconds, in which only 1 data po
 | BOOL | N/A | N/A | Count |
 
 
-## Health Events
+## Health events
 
 Health events are provided for the following:
 

@@ -51,7 +51,7 @@ The **Region** is the region where your **KnowBe4** account is located. To know 
    * UK
    * DE
 
-#### API Token
+#### API token
 
 The **API security token** is required to authenticate the KnowBe4 KMSAT APIs. To get the **API token**, follow the steps mentioned in the [KnowBe4 Documentation](https://support.knowbe4.com/hc/en-us/articles/115016090908-Reporting-API-Overview#h_01HBDW9MRQ3XEWZCYK0S0T6MDC).
 
@@ -80,7 +80,7 @@ To configure the KnowBe4 API source:
 After configuring the KnowBe4 API source, consider installing the Sumo Logic app for [KnowBe4 API](/docs/integrations/saas-cloud/knowbe4/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
 :::
 
-## Metadata Field
+## Metadata field
 
 If the source is configured with the **SIEM forward** option, the metadata field `_siemparser` will be set to */Parsers/System/KnowBe4/KnowBe4 KMSAT*.
 

@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Follow the steps in this topic to install or uninstall an OpenTelemetry Collector on Windows. See [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector) for information on other operating systems.
 
-## System Requirements
+## System requirements
 
 Minimal resource requirements are the following:
 
@@ -51,11 +51,11 @@ If you choose to close this source template creation screen, you can navigate ba
 
 A single-line installation powered by Install Script.
 
-#### Get the installation Token
+#### Get the installation token
 
 Get your [installation token](/docs/manage/security/installation-tokens) if you do not already have it. We will refer to this token as `<TOKEN>` in the next steps.
 
-#### Run installation Script
+#### Run installation script
 
 Run the following command in the same PowerShell window, replacing `<TOKEN>` with your token from the previous step:
 
@@ -112,7 +112,7 @@ Alternatively, you can open `Services.msc` and check whether the Sumo Logic OTel
 
 This section describes common OpenTelemetry customizations.
 
-#### Using Proxy
+#### Using proxy
 
 Exporters leverage the HTTP communication and respect the following proxy environment variables:
 

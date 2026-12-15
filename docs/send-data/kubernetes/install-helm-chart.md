@@ -169,7 +169,7 @@ Refer to [Collecting Metrics](/docs/send-data/kubernetes/collecting-metrics/).
 
 Refer to [Collecting Kubernetes Events document](/docs/send-data/kubernetes/collecting-events/)
 
-## Upgrading Sumo Logic Collection
+## Upgrading Sumo Logic collection
 
 To upgrade our helm chart to a newer version, you need to first run update your local helm repo.
 
@@ -206,7 +206,7 @@ helm history my-release
 helm rollback my-release <REVISION-NUMBER>
 ```
 
-## Uninstalling Sumo Logic Collection
+## Uninstalling Sumo Logic collection
 
 To uninstall/delete the Helm chart:
 

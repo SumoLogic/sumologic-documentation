@@ -90,7 +90,7 @@ You can use the AWS console or our CloudFormation Template.
 
 1. Use the [**Create Delivery Stream** wizard](https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html#create-destination-http) to configure Firehose to deliver logs to Sumo Logic. You will provide the wizard with the Source URL you copied after creating the AWS Kinesis Firehose for Logs source.
 
-### CloudFormation Template
+### CloudFormation template
 
 Download <a href={useBaseUrl('files/KinesisFirehoseCWLogs.template.yaml')} target="_blank">KinesisFirehoseCWLogs.template.yaml</a>, our CloudFormation template, and upload it when [creating a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html).
 

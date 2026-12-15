@@ -12,7 +12,7 @@ Installed collector and Sumo Logic hosted collector sources can be configured by
 This feature is **not supported** for our [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector).
 :::
 
-## Defining a Source JSON file
+## Defining a source JSON file
 
 :::info
 JSON files must be UTF-8 encoded following [RFC 8259](https://tools.ietf.org/html/rfc8259).

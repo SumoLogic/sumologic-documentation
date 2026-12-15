@@ -21,7 +21,7 @@ Both methods require a YAML file with the template. You can create a file with t
 
 <img src={useBaseUrl('img/send-data/generate-cloudformation-template-event-subscription.png')} alt="Generate cloudformation template event subscription" style={{border: '1px solid gray'}} width="500" />
 
-## Create a Stack on the AWS CloudFormation console
+## Create a stack on the AWS CloudFormation console
 
 1. Visit **Services > [Cloudformation](https://console.aws.amazon.com/cloudformation/home) > Create Stack > Upload a template to Amazon S3** and upload the file with the CloudFormation template and click **Next**. See [Selecting a Stack Template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-template.html) for details.<br/><img src={useBaseUrl('img/send-data/upload-template-when-creating-cloudformation-stack.png')} alt="Upload template when creating cloudformation stack" style={{border: '1px solid gray'}} width="800" />
 
@@ -51,7 +51,7 @@ Both methods require a YAML file with the template. You can create a file with t
 
 1. The topic is created by AWS and named based on the following format: `SumoSNSTopic-<AWS::StackName>`
 
-## YAML Template to create Topic and SNS Subscription
+## YAML template to create topic and SNS subscription
 
 ```yaml
 AWSTemplateFormatVersion: "2010-09-09"
@@ -134,7 +134,7 @@ Both methods require a YAML file with the CloudFormation template. You can creat
 
 1. Copy the Role ARN back to Sumo Logic.
 
-## Create a Stack on the AWS CloudFormation console
+## Create a stack on the AWS CloudFormation console
 
 1. Visit **Services > [Cloudformation](https://console.aws.amazon.com/cloudformation/home ) > Create Stack > Upload a template to Amazon S3** and upload the file with the CloudFormation template and click **Next**. See [Selecting a Stack Template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-template.html) for details.<br/><img src={useBaseUrl('img/send-data/upload-template-when-creating-cloudformation-stack.png')} alt="Upload template when creating CloudFormation stack" style={{border: '1px solid gray'}} width="800" />
 1. Specify Details. Provide an appropriate **Stack Name**. Then click **Next**. See [Specifying Stack Name and Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-parameters.html) for details.<br/><img src={useBaseUrl('img/send-data/specify-details-no-params.png')} alt="Specify details no params" style={{border: '1px solid gray'}} width="800" />

@@ -50,7 +50,7 @@ Run the following command to get a snapshot of the current state of the pod:
 kubectl describe pods POD_NAME
 ```
 
-### Prometheus Logs
+### Prometheus logs
 
 To view Prometheus logs:
 
@@ -60,7 +60,7 @@ kubectl -n "${NAMESPACE}" logs -l app.kubernetes.io/name=prometheus --container 
 
 Where `collection` is the `helm` release name.
 
-### OpenTelemetry Logs collector is being CPU throttled
+### OpenTelemetry logs collector is being CPU throttled
 
 If OpenTelemetry Logs Collector is being throttled, you should increase CPU request to higher value, for example:
 

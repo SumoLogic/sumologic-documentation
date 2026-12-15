@@ -97,7 +97,7 @@ Follow the steps below to filter OpenTelemetry collectors based on their status:
    - Stopped
 1. Based on the selected status, you can view a list of either alive collectors or stopped collectors.<br/><img src={useBaseUrl('img/send-data/otel-collectors-with-selected-status-filter.png')} alt="OpenTelemetry collectors with selected status filter" style={{border:'1px solid gray'}} />
 
-### Upgrade Available
+### Upgrade available
 
 Follow the steps below to filter OpenTelemetry collectors that have a newer version available to upgrade:
 

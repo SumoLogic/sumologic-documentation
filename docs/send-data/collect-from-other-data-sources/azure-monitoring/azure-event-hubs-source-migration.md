@@ -127,7 +127,7 @@ If your resource group contains only resources created by the older ARM template
 
 ## FAQ
 
-#### After migrating to Azure Event Hubs source, will the acquired data volume increase as compared to when configured with the previous ARM Template?
+#### After migrating to Azure Event Hubs source, will the acquired data volume increase as compared to when configured with the previous ARM template?
 
 There will not be any change in data volume since these are the same logs we are just changing the collection method.
 

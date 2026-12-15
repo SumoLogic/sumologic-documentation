@@ -106,7 +106,7 @@ Key-value parameters (**key=value**). Add as needed.
 | `token=token` | An [Installation Token](/docs/manage/security/installation-tokens.md).<br/>This is not the encoded Token+URL. It is the decoded token only. [See how to decode the token](/docs/manage/security/installation-tokens/#userproperties). | No |
 | `url=collection endpoint` | Sets the [collection endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) URL used to register the Collector. For example, if your account is in the US2 deployment:<br/>`url=https://collectors.us2.sumologic.com` | Yes, with Collector restart. |
 
-##  (Optional) JVM or wrapper configuration parameters
+##  (optional) JVM or wrapper configuration parameters
 
 To set JVM or wrapper configuration parameters, collectors installed prior to version 19.137 must add the following line to `wrapper.conf`, located in the collector's `config` folder.
 

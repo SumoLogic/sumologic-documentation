@@ -29,7 +29,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Dock
 * The Docker Log source uses timestamps from logs to track collection. You need to ensure your log format has a [well-defined timestamp](/docs/send-data/reference-information/time-reference) and the source is configured to detect it properly. If there are issues with timestamp detection and the Docker container is restarted the source will reingest all log data since there are no timestamps to track.
 * Docker truncates logs at 16kb and Sumo Logic does not stitch them back together.
 
-## Add a Docker Logs source
+## Add a Docker logs source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Navigate to the collector you installed on the Docker host, and select **Add > Add Source**.

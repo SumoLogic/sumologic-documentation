@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Follow the steps in this topic to install or uninstall an OpenTelemetry Collector on macOS. See [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector) for information on other operating systems.
 
-## System Requirements​
+## System requirements​
 
 The Sumo Logic OpenTelemetry Collector is supported on both amd64 and arm64 architectures.
 
@@ -167,7 +167,7 @@ sudo otelcol-sumo --config=/etc/otelcol-sumo/sumologic.yaml --config "glob:/etc/
 
 This section describes common OpenTelemetry customizations.
 
-#### Using Proxy
+#### Using proxy
 
 Exporters leverage the HTTP communication and respect the following proxy environment variables:
 

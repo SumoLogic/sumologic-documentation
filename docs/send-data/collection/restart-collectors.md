@@ -91,7 +91,7 @@ Installed Collectors store log events in its installation directory under the '*
 }
 ```
 
-### Restart Request Event Log
+### Restart request event log
 
 ```json
 {

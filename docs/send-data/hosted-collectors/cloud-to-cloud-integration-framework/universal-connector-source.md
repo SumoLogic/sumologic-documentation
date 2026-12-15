@@ -123,7 +123,7 @@ Invalid examples:
 - `http://acme.org/api/v1/auditLogs` Insecure HTTP protocol not allowed
 - `https://acme.org/api/v1/auditLogs?limit=100` Do not include URL parameters
 
-#### Request Headers
+#### Request headers
 
 Include any HTTP request headers the vendor API requires. The key names are static text, but you can use our [variables feature](#dynamic-values-variables) to make the values dynamic.
 
@@ -288,7 +288,7 @@ Use this type of pagination if the vendor API provides a next URL in the respons
 
 **Body**. The source expects a JSON response body, and you need to provide the **Next Page URL JPath** as part of this configuration, pointing the source to the location of the next link. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
-#### Continuation Token
+#### Continuation token
 
 Use this type of pagination if the vendor API provides a continuation token in the header or the response body. This pagination continues until the API returns an empty string for the continuation token. Choose whether the vendor API uses the continuation token in the HTTP request **Headers** or **Parameters**, and customize the key names if needed.
 

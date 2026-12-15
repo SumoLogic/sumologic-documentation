@@ -16,14 +16,14 @@ Host Metrics are available on collector versions 19.155 and later.
 
 You'll need a Sumo Logic installed collector to set up a host metrics source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
 
-## Permission Requirements
+## Permission requirements
 
 When not using a root or administrator user you need to provide the necessary permissions for the collector to gain access to your host's metrics data.
 
 * Linux metrics are fetched from the `/proc` directory, so a non-root user needs read permission in this directory (and its subdirectories) to collect host metrics.
 * Windows needs the user to be added to the "Performance Monitor Users" local group.
 
-## Host Metrics source on EC2 instances
+## Host metrics source on EC2 instances
 
 A host metric source running on an installed collector on an Amazon EC2 instance will automatically apply the following EC2 tags to the metric it collects:
 
@@ -51,11 +51,11 @@ A host metric source running on an installed collector on an Amazon EC2 instance
 
 1. When you are finished configuring the source, click **Save**.
 
-## Collected Metrics
+## Collected metrics
 
 The following tables list the available host metrics.
 
-### CPU Metrics
+### CPU metrics
 
 |  Metric | Units |  Description |
 |:---------------------|:-----------|:--------------------------------------------|
@@ -76,7 +76,7 @@ The following tables list the available host metrics.
 Load averages are not available on Windows platform
 :::
 
-### Memory Metrics
+### Memory metrics
 
 |  Metric | Units |  Description |
 |:---------------------|:-----------|:--------------------------------------------|
@@ -90,7 +90,7 @@ Load averages are not available on Windows platform
 | Mem_PhysicalRam | Bytes | System random access memory |
 
 
-### TCP Metrics
+### TCP metrics
 
 | Metric | Units | Description |
 |:-------------------|:-----------|:----------------------------------|
@@ -104,7 +104,7 @@ Load averages are not available on Windows platform
 | TCP_Close         | Count     | TCP close connection count       |
 | TCP_TimeWait      | Count     | TCP time_wait connection count   |
 
-### Networking Metrics
+### Networking metrics
 
 These have two additional dimensions:
 
@@ -123,7 +123,7 @@ Example: `metric=Net_InBytes Interface=eth0 | rate`
 | Net_InBytes    | Bytes     | Number of received bytes   |
 | Net_OutBytes   | Bytes     | Number of sent bytes       |
 
-### Disk Metrics
+### Disk metrics
 
 Disk metrics have two additional dimensions:
 
@@ -160,7 +160,7 @@ You can also specify a time interval in JSON by using the interval parameter, as
 
 The JSON parameter is in milliseconds. We recommend 60 seconds (60000 ms) or longer granularity. Specifying a shorter interval will increase the message volume and could cause your deployment to incur additional charges.
 
-### AWS Metadata
+### AWS metadata
 
 Collectors running on Amazon EC2 instances can optionally collect AWS Metadata such as EC2 tags to make it easier to search for Host Metrics.  For more information, see [AWS Metadata Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source.md).
 

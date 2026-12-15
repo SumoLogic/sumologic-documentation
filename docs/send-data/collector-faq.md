@@ -191,7 +191,7 @@ Sumo Logic does not support the deletion of specific log messages. You can eithe
 
 It is also important to note that deleting data has no effect on the log ingestion rate that is displayed on the Accounts Page. Once data has been received by Sumo Logic it is counted against your account limits. However, on-demand charges are based on a daily average across the entire billing cycle and most daily spikes can be absorbed over a billing period. 
 
-## Enabling updated Remote Windows Event Collection with 19.155 collector
+## Enabling updated remote Windows Event Collection with 19.155 collector
 
 The 19.155 release of the Sumo Logic collector introduces a new collection approach for Remote Windows Event sources.  The new approach provides increased collection throughput, lower resource consumption, and easier configuration.
 
@@ -264,7 +264,7 @@ A collector may fail to launch if there is not adequate memory available. The co
 WrapperSimpleApp Error: java.lang.OutOfMemoryError: GC overhead limit exceeded
 ```
 
-#### New Collector
+#### New collector
 
 When registering a new collector you can specify the parameter `wrapper.java.maxmemory` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties.md) with a higher memory value than the default 128MB. For example, a user.properties file with a memory setting of 2048MB would look like:
 
@@ -411,7 +411,7 @@ On Windows servers where the generated number of events is much higher than appr
 
 
 
-## How to Ingest Old or Historical Data
+## How to ingest old or historical data
 
 The overwhelming majority of log data processed by Sumo Logic are nearly real-time messages. For this reason, Sumo Logic's timestamp detection and data indexing systems are optimized to handle streams of data originating in the recent past.
 
@@ -554,7 +554,7 @@ For both searches above, it’s a good idea to use a relative time range that lo
 
 After installing a collector and configuring a source, your data should appear in Sumo Logic in a matter of minutes. How can you confirm that your data is being collected? Try any of the following options. 
 
-#### Check the Status page of Sumo Logic
+#### Check the status page of Sumo Logic
 
 You can view the total message volume (the volume of all collectors in your account) and the volume of data from each collector.
 

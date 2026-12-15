@@ -83,7 +83,7 @@ To configure the CrowdStrike FDR Host Inventory API:
 After configuring the CrowdStrike FDR Host Inventory source, consider installing the Sumo Logic app for [CrowdStrike FDR Host Inventory](/docs/integrations/saas-cloud/crowdstrike-fdr-host-inventory/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
 :::
 
-## Metadata Field
+## Metadata field
 
 | Field | Value | Description |
 | :--- | :--- | :--- |

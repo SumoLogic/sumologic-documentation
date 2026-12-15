@@ -19,7 +19,7 @@ These instructions assume that your Amazon CloudWatch log groups and this Lamb
 The connector can be used with existing or new log groups.
 :::
 
-## Deploying the LogGroup Lambda Connector function from a serverless repo
+## Deploying the LogGroup Lambda connector function from a serverless repo
 
 This section explains how to deploy the SAM application from a serverless repo. Click links for the related tasks.
 

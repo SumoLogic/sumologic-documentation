@@ -156,7 +156,7 @@ This configuration ensures that all metrics are printed to stdout and they are n
 This configuration is prepared for OTLP source, as it does not use routing processor and multiple exporters in the pipeline.
 :::
 
-## Check Prometheus Remote Storage
+## Check Prometheus remote storage
 
 We rely on the Prometheus [Remote Storage](https://prometheus.io/docs/prometheus/latest/storage/) integration to send metrics from Prometheus to the metadata enrichment service.
 

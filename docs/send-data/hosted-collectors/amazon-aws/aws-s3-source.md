@@ -79,7 +79,7 @@ Cisco Umbrella offers logging to a Cisco-managed S3 bucket. Collection from thes
   * Bucket Name: `cisco-managed-us-east-1`
   * Path Expression: `987654321_12e34c..../*`
 
-## S3 Event Notifications Integration
+## S3 event notifications integration
 
 Sumo Logic’s S3 integration combines scan-based discovery and event based discovery into a unified integration that gives you the ability to maintain a low-latency integration for new content and provide assurances that no data was missed or dropped. When you enable event based notifications S3 will automatically publish new files to Amazon Simple Notification Service (SNS) topics which Sumo Logic can be subscribed. This notifies Sumo Logic immediately when new files are added to your S3 bucket so we can collect them. For more information about SNS, see the [Amazon SNS product](https://aws.amazon.com/sns/) detail page.
 
@@ -207,7 +207,7 @@ Each topic needs a separate filter (prefix/suffix) so that collection does not o
 
 <img src={useBaseUrl('img/send-data/S3-bucket-two-notifications-for-SNS.png')} alt="Events filter settings for SNS notifications in AWS S3" style={{border: '1px solid gray'}} width="400" />
 
-### Update source to use S3 Event Notifications
+### Update source to use S3 event notifications
 
 :::tip
 There is a [community supported script](https://github.com/SumoLogic/sumologic-content/tree/master/Sumo-Logic-Tools/Event_Based_S3_Automation) available that configures event based object discovery on existing AWS sources.
@@ -217,7 +217,7 @@ There is a [community supported script](https://github.com/SumoLogic/sumologic-
 1. On the Collection page navigate to your source and click **Edit**. Scroll down to **Log File Discovery** and note the Endpoint **URL** provided, you will use this in step 13.C when creating your subscription.
 1. Complete steps 13.B through 13.E for [configuring SNS Notifications](#set-up-sns-in-aws-highly-recommended).
 
-### Troubleshoot S3 Event Notifications
+### Troubleshoot S3 event notifications
 
 In the web interface under **Log File Discovery** it shows a red exclamation mark with "Sumo Logic has not received a validation request from AWS".  
 

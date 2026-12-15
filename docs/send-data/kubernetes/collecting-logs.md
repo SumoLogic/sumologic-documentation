@@ -23,7 +23,7 @@ Configuration specific to the log collector DaemonSet can be found under the `ot
 
 Finally, configuration specific to the metadata enrichment StatefulSet can be found under the `metadata.logs` key.
 
-## Container Logs
+## Container logs
 
 Configuration specific to container logs is located under the `sumologic.logs.container` key.
 
@@ -113,7 +113,7 @@ It is going to:
 Logs which match multiple conditions are processed only by the first match.
 :::
 
-### Container Log format
+### Container log format
 
 There are three log formats available: `fields`, `json_merge` and `text`. `fields` is the default.
 
@@ -218,7 +218,7 @@ Whereas log line 2 will be displayed as JSON:
 
 If you want to send metadata along with an unstructured log record, you have to use resource level attributes, because record level attributes are going to be removed before sending log to Sumo Logic. See [Mapping OpenTelemetry concepts to Sumo Logic][mapping] for more details.
 
-## Systemd Logs
+## Systemd logs
 
 Configuration specific to systemd logs is located under the `sumologic.logs.systemd` key. Most configuration options for systemd logs are shared with container logs, and are documented under [Modification and filtering](#modification-and-filtering).
 
@@ -287,7 +287,7 @@ The default is:
 - var-lib-etcd2.service
 ```
 
-## Kubelet Logs
+## Kubelet logs
 
 Kubelet logs are a subset of systemd logs, but can be configured separately due to their particular significance for Kubernetes observability. Configuration specific to kubelet logs is located under the `sumologic.logs.kubelet` key. Most configuration options for kubelet logs are shared with container logs, and are documented under [Modification and filtering](#modification-and-filtering).
 

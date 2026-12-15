@@ -224,7 +224,7 @@ You can find more information on customizing the collector's telemetry in the Op
 :::
 
 
-## Known Issues
+## Known issues
 
 ### Changes to collector properties are not applied
 

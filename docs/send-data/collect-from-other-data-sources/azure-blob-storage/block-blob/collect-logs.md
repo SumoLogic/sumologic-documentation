@@ -124,7 +124,7 @@ This section describes how to push logs from a network security group into Azure
 If logs from Azure Blob Storage do not start to flow into Sumo Logic, see the [Troubleshoot Azure Storage Log Collection](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/troubleshoot-log-collection).
 :::
 
-## Ingesting from Multiple Storage Accounts (optional)
+## Ingesting from multiple Storage Accounts (optional)
 
 If you want to ingest data into Sumo Logic from multiple storage accounts, perform following tasks for each storage account separately.
 
@@ -198,7 +198,7 @@ To create an event grid subscription, do the following:
 
 1. Verify the deployment was successful by checking **Notifications** in the top right corner of the Azure Portal.
 
-## Enabling VNet Integration (optional)
+## Enabling VNet integration (optional)
 
 This assumes that your storage account access is not public and is enabled for selected networks that is, your storage account is behind a virtual network. This requires you to used the modified template which uses standard/premium plan for BlobTaskConsumer and DLQTaskConsumer functions. In case you want the whole data pipeline sending logs to sumo logic, to be under a virtual network follow the [virtual network integration instructions](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/full-vnet-integration.md).
 
@@ -214,7 +214,7 @@ This assumes that your storage account access is not public and is enabled for s
 
 1. Verify by going to the subnet. You should see Subnet delegation and service endpoints as shown in the screenshot below.<br/><img src={useBaseUrl('img/send-data/azureblob-subnet.png')} alt="<Azure Blob subnet" style={{border: '1px solid gray'}} width="800" />
 
-## Upgrading Azure Functions
+## Upgrading Azure functions
 
 1. Go to the resource group where ARM template was deployed and go to each of the function apps.<br/><img src={useBaseUrl('img/send-data/azure_functionapp.png')} alt="Azure function app list" style={{border: '1px solid gray'}} width="800" />
 1. Go to `Deployment -> Deployment Center` and click `Sync`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_sync.png')} alt="Azure function app sync" style={{border: '1px solid gray'}} width="800" />

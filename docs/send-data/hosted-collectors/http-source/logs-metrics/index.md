@@ -29,7 +29,7 @@ We recommend that the data payload of a POST request have a size, before compre
 
 As a best practice, Sumo Logic recommends batching data into each POST request to reduce the number of requests being sent over the network. Batching data into a single request minimizes the number requests required to move a given volume of data and reduces resource utilization on the sending machine. You may send batched requests up to but not exceeding 1MB of uncompressed data. However, the optimal batch for a given use case depends on the rate and cadence at which logs or metrics occur in your system.
 
-## Configure an HTTP Logs and Metrics source
+## Configure an HTTP Logs and metrics source
 
 To configure an HTTP Logs and Metrics source:
 
@@ -68,7 +68,7 @@ import TokenBasedAuth from '../../../../reuse/token-based-auth-http-sources.md';
 * Sumo Logic enforces limits on the volume of metrics and associated metadata you ingest. For more information, see [Data Limits for Metrics](/docs/metrics/manage-metric-volume/data-limits-for-metrics).
 :::
 
-## Upload data to the HTTP Logs and Metrics source
+## Upload data to the HTTP Logs and metrics source
 
 You can upload both logs and supported metric types to an HTTP source. There are different requirements depending on whether you are uploading logs or metrics to the source. 
 
@@ -81,7 +81,7 @@ Sumo Logic HTTP sources support clients bound by the CORS mechanism.
 
 To ensure the appropriate Access-Control-\* response headers are set, make sure the Origin header is populated in the initial OPTIONS probe and all subsequent requests.
 
-## Compressed Data
+## Compressed data
 
 :::note
 We strongly recommend sending compressed data to Sumo Logic, as it reduces network usage and ensures faster message delivery.
