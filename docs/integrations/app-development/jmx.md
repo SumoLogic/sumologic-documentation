@@ -86,7 +86,7 @@ This section provides instructions for configuring metrics collection for the Su
 4. **Install Telegraf**. Use the [following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 5. **Configure and start Telegraf**. Create a file called telegraf.conf and add the appropriate configuration. The following is a basic example:
 
-Metrics filtering is done by whitelisting the metrics we want through name/mbean/paths configuration.
+Metrics filtering is done by allowlisting the metrics we want through name/mbean/paths configuration.
 
 ```sql
 [agent]

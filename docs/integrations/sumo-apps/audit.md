@@ -100,11 +100,11 @@ See information about permissions added or removed to Library content scheduled 
 
 ### Library Content - Admin Mode
 
-See information about  content management actions made in Admin mode to Library content searches, dashboards/reports, and folders). The dashboard shows information about  content changes, include the deletion, whitelisting, and sharing of content; and the addition or removal of permissions.
+See information about  content management actions made in Admin mode to Library content searches, dashboards/reports, and folders). The dashboard shows information about  content changes, include the deletion, allowlisting, and sharing of content; and the addition or removal of permissions.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/audit-library-content-admin-mode.png')} alt="test" />
 
-**Content Whitelisted and Shared with World.** Shows an aggregation table of content whitelisted and shared with the world with columns for the time, user, type of content, name of content, and level of visibility, for the last 24 hours.
+**Content Allowlisted and Shared with World.** Shows an aggregation table of content allowlisted and shared with the world with columns for the time, user, type of content, name of content, and level of visibility, for the last 24 hours.
 
 **Removed Permission.** Shows an aggregation table of permissions remove with columns for the time, user, type of content, name of content, type, target, permissions removed, and count, for the last 24 hours.
 
