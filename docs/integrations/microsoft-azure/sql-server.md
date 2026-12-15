@@ -22,7 +22,7 @@ This App has been tested with following SQL Server versions:
 This section provides instructions for configuring a local file source to collect SQL Server ERRORLOG data, and a script source to collect SQL Server performance metrics. A sample log message is also provided.
 
 ### Collect Logs and Metrics
-Sumo Logic supports collection of logs and metrics data from SQL Server in both Kubernetes and non-Kubernetes environments. Click on the appropriate tabs below based on the environment where your SQL Server clusters are hosted.
+Sumo Logic supports collection of logs and metrics data from SQL Server in both Kubernetes and non-Kubernetes environments. Click the appropriate tabs below based on the environment where your SQL Server clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

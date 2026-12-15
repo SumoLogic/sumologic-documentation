@@ -42,7 +42,7 @@ For Azure Storage, you can collect the following logs and metrics:
     Only metrics with `category=Transaction` can be exported from the diagnostic settings export feature.
     :::
 
-    Click on the above namespaces to learn more about the supported metrics. For a complete list of the dimensions that Azure Storage supports, refer to the documentation below:
+    Click the above namespaces to learn more about the supported metrics. For a complete list of the dimensions that Azure Storage supports, refer to the documentation below:
 
     * [Azure Blob Storage Metrics dimensions](https://learn.microsoft.com/en-us/azure/storage/blobs/monitor-blob-storage-reference#metrics-dimensions)
     * [Azure File Storage Metrics dimensions](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-monitoring-reference#metrics)

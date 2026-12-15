@@ -125,7 +125,7 @@ This will generate a command you can execute on the machine that you need to mon
 
 4. You can add any custom fields which you want to tag along with the data ingested in Sumo Logic.
 
-5. Click on the **Download YAML File** button to get the yaml file.
+5. Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

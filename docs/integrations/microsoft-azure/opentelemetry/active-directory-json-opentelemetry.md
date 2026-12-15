@@ -62,7 +62,7 @@ In this step, we will configure the YAML required for Active Directory Collectio
 
 You can add any custom fields that you want to tag along with the data ingested in Sumo Logic.
 
-Click on the **Download YAML File** button to get the YAML file.
+Click the **Download YAML File** button to get the YAML file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
