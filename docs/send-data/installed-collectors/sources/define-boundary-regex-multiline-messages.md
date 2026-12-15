@@ -14,9 +14,9 @@ If you want your Source to treat each log line as a separate message, you can de
 
 <img src={useBaseUrl('img/send-data/multiline.png')} alt="Checkbox for Detect messages spanning multiple lines" style={{border: '1px solid gray'}} width="600" />
 
-Multi-line processing gives you two primary options:
+Multiline processing gives you two primary options:
 
-* **Infer Boundaries** - This option will apply a set of default expressions, which are used to detect the beginning of a new multi-line message. When a message line matches one of these expressions, Sumo Logic waits until the next instance of this same expression, and then groups all lines between them as a single message. 
+* **Infer Boundaries** - This option will apply a set of default expressions, which are used to detect the beginning of a new multiline message. When a message line matches one of these expressions, Sumo Logic waits until the next instance of this same expression, and then groups all lines between them as a single message. 
 * **Boundary Regex** - In some cases, a multiline log message may not have a first line that matches any of the default rules used by Sumo Logic to detect a multiline message. In this case, you will need to specify a regular expression to detect the **entire first line of each new log message** within the file. 
 
 Given the following sample log messages:
