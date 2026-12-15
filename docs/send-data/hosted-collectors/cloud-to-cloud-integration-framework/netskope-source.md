@@ -61,7 +61,7 @@ To obtain a Netskope REST API v2 auth token, do the following:
 1. Log in to Netskope as the Tenant Admin.
 1. Go to the API section of Netskope: **Settings** > **Tools** > **REST API v2**.
 1. Click **New Token** and provide the token name and expiration duration, then add the READ privilege to `/api/v2/events/dataexport/events/<type>` for every event type you want to collect, where `<type>` is one of `page`, `application`, `infrastructure`, `audit`, `network`, `connection`, `incident`, or `endpoint`. Also add READ permission for `/api/v2/events/dataexport/events/alert` unless you enable **Disable Alerts** in the Source configuration.
-1. Copy the token in the next dialog box and save it somewhere, as it won't be visible after.
+1. Copy the token in the next dialog box and save it somewhere, as it will not be visible after.
 
 #### Netskope REST API v2 with RBAC v3
 
@@ -134,7 +134,7 @@ To configure a Netskope Source:
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and a value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**. 
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**. 
 1. Enter your Netskope **Tenant ID**. Enter only the subdomain of your Netskope tenant URL, without `https://` and without the top-level domain (`goskope.com`, or `govskope.us` for government accounts). The Source adds the domain automatically. For example:
    * `https://tenant.goskope.com` becomes `tenant`
    * `https://tenant.eu.goskope.com` becomes `tenant.eu`

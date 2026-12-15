@@ -8,7 +8,7 @@ description: Learn about methods for collecting logs and metrics from Docker.
 This page describes and compares alternative methods for collecting Docker logs and metrics. You can employ these methods in self-managed Docker environments or with managed Docker services like ECS and Swarm.
 
 :::important
-While Kubernetes can run Docker, it supports multiple container runtime systems and it may not be running Docker. The Docker collection methods described below are strictly for Docker, and don’t collect Kubernetes metadata, as the methods described in Kubernetes Collection Methods do.
+While Kubernetes can run Docker, it supports multiple container runtime systems and it may not be running Docker. The Docker collection methods described below are strictly for Docker, and do not collect Kubernetes metadata, as the methods described in Kubernetes Collection Methods do.
 :::
 
 ## Support for logs and metrics
@@ -54,7 +54,7 @@ You can bake the Collector into an image, install it manually, or use automat
         * Container Metrics
         * Host Logs
         * Host Metrics (Sumo Logic's [Host Metrics source](/docs/send-data/installed-collectors/sources/host-metrics-source.md) is required.)
-    * Logs are cached locally, so if a source is throttled by Sumo Logic, you won’t drop data.  
+    * Logs are cached locally, so if a source is throttled by Sumo Logic, you will not drop data.  
     * You can bake Installed Collectors into AMIs to allow for consistent deployments across all your hosts.
     * Configurable metadata. You can use variables available from Docker and the Docker host to configure the `_sourceCategory` and `sourceHost` for a Docker log source or a Docker stats. For more information, see [Configure `_sourceCategory` and `sourceHost` using variables](/docs/send-data/installed-collectors/sources/docker-sources#configure-sourcecategory-and-sourcehost-using-variables).
 * **Cons**
@@ -68,7 +68,7 @@ collector.
 
 * **Pros**
     * No need to bake into any AMIs. Can be fully automated depending on your automation tooling around Docker.
-    * The Collector will cache the files in the container, so if a Source is throttled by Sumo Logic, you won’t drop data. Ensure that you have ample space, or use persistent storage.
+    * The Collector will cache the files in the container, so if a Source is throttled by Sumo Logic, you will not drop data. Ensure that you have ample space, or use persistent storage.
     * Easy to upgrade: it’s a container, just deploy a new one!
     * Configurable metadata. You can use variables available from Docker and the Docker host to configure the `_sourceCategory` and `sourceHost` for a Docker log source or a Docker stats. For more information, see [Configure `_sourceCategory` and `sourceHost` using variables](/docs/send-data/installed-collectors/sources/docker-sources#configure-sourcecategory-and-sourcehost-using-variables).
 * **Cons**

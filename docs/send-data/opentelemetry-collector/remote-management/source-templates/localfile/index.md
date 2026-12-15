@@ -15,7 +15,7 @@ The Local File source template generates an OpenTelemetry configuration that can
 
 ## Fields created by the source template
 
-When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they don’t already exist):
+When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they do not already exist):
 
 - **`sumo.datasource`**. Fixed value of **localfile**.
 - **`deployment.environment`**. User configured field at the time of collector installation. This identifies the environment where the host resides. For example: `dev`, `prod`, or `qa`.

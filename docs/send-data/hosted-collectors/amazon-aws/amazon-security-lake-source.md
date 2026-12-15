@@ -43,7 +43,7 @@ To create a subscriber in Amazon Security Lake Console, follow the steps below:
    * **Subscription endpoint**. Add the sample endpoint value for now as follows: https://collectors.sumologic.com. Note that this value will be edited in later steps.
    * **HTTPS key name** (Optional). Name of the server certificate that is used to authenticate the subscriber's connection to the AWS Security Lake.
    * **HTTPS key value**(Optional). Actual value or password associated with the key. <br/><img src={useBaseUrl('img/send-data/notifications.png')} alt="Notifications" width="800"/>
-1. You can either choose to create a new service role and use it, if you haven't created one before, or you can opt to use an existing service role and select the appropriate role name. <br/> <img src={useBaseUrl('img/send-data/servicerole.png')} alt="Service role" width="800"/>
+1. You can either choose to create a new service role and use it, if you have not created one before, or you can opt to use an existing service role and select the appropriate role name. <br/> <img src={useBaseUrl('img/send-data/servicerole.png')} alt="Service role" width="800"/>
 1. Click **Create**. A new subscriber will be created.
 1. Navigate to the Subscribers tab on the left and select the recently created Subscriber.
 1. Copy and secure the AWS Role ID of the subscriber, you'll need it in later steps. <br/> <img src={useBaseUrl('img/send-data/aws-role-id.png')} alt="AWS role ID" width="600"/>
@@ -64,7 +64,7 @@ To create an Amazon Security Lake Source, follow the steps below:
 7. In **Fields**. Click the **+Add Field** link to add custom log metadata fields.
 8. Enter the required fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark shows up when a field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point shows up when the field doesn't exist or is disabled in the **Fields table schema**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point shows up when the field does not exist or is disabled in the **Fields table schema**.
     :::important
     In this case, an option to automatically add or enable the nonexistent fields to the **Fields table schema** is provided. If a field is sent to Sumo Logic that does not exist in the **Fields table schema** or is disabled, it will be ignored and known as dropped field.
     :::

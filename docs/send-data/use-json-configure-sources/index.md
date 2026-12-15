@@ -211,7 +211,7 @@ You can include processing (filtering) rules when using JSON to configure source
  * **Exclude**. Removes messages before ingestion to Sumo Logic. Think of Exclude as a "denylist" filter. For more information, see [Include and Exclude Rules](/docs/send-data/collection/processing-rules/include-and-exclude-rules).
  * **Include**. Sends only the data you explicitly define to Sumo Logic. Think of Include as an "allowlist" filter. For more information, see [Include and Exclude Rules](/docs/send-data/collection/processing-rules/include-and-exclude-rules).
  * **Hash**. Replaces a message with a unique, randomly-generated code to protect sensitive or proprietary information, such as credit card numbers or user names. By hashing this type of data you can still track it, even though it's fully hidden. For more information, see [Hash Rules](/docs/send-data/collection/processing-rules/hash-rules).
- * **Mask**. Replaces an expression with a mask string that you can customize; especially useful for protecting passwords or other data you wouldn't normally track. For more information, see [Mask Rules](/docs/send-data/collection/processing-rules/mask-rules).
+ * **Mask**. Replaces an expression with a mask string that you can customize; especially useful for protecting passwords or other data you would not normally track. For more information, see [Mask Rules](/docs/send-data/collection/processing-rules/mask-rules).
  * **Forward**. Sends matching log messages to a data forwarding destination. For more information, see [Example: data forwarding rule](#example-data-forwarding-rule) below.
 
 | Parameter | Type | Required? | Description | Access |

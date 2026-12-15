@@ -63,7 +63,7 @@ Create a domain user, who belongs to the local administrator group on the target
 1. Right-click and select **Permissions**.<br/><img src={useBaseUrl('img/send-data/reg_perms.png')} alt="Select permissions" style={{border: '1px solid gray'}} width="500" />
 1. Click **Advanced**.<br/><img src={useBaseUrl('img/send-data/reg_perms_adv.png')} alt="Click Advanced" style={{border: '1px solid gray'}} width="400" />
 1. Click the **Owner** tab, and set the new owner as Administrators (group). 
-1. Click **Apply**. By default, windows sets the owner to Trustednstaller, which doesn't work. We switch it to be owned by the Administrators group, which your user is a "MemberOf".<br/><img src={useBaseUrl('img/send-data/reg_perms_admin.png')} alt="Click Apply" style={{border: '1px solid gray'}} width="600" />
+1. Click **Apply**. By default, windows sets the owner to Trustednstaller, which does not work. We switch it to be owned by the Administrators group, which your user is a "MemberOf".<br/><img src={useBaseUrl('img/send-data/reg_perms_admin.png')} alt="Click Apply" style={{border: '1px solid gray'}} width="600" />
 1. Click **OK**. You will be returned to the main permissions page and set the new owner, Administrators, to have full control of this object:<br/><img src={useBaseUrl('img/send-data/reg_perms_full.png')} alt="Click OK" style={{border: '1px solid gray'}} width="400" />
 1. Click **OK**.
 1. Repeat steps 3-9 for the following registry key (if it exists):

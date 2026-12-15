@@ -67,7 +67,7 @@ To configure a Cloud SIEM AWS EC2 Inventory Source:
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **AWS Access**. The integration is configured for either role based AWS authentication or key based AWS authentication.
     - **Role Based Access**. AWS Role ARN is required for Role based Access. Use the information provided on the source page to configure the role.<br/><img src={useBaseUrl('/img/send-data/role-based.png')} alt="Role based" style={{border: '1px solid gray'}} width="400"/>
     - **Key Access**. Enter the IAM user access key ID and secret key you want to use to authenticate collection requests.<br/><img src={useBaseUrl('/img/send-data/key-based.png')} alt="Key based" style={{border: '1px solid gray'}} width="400"/>
@@ -140,7 +140,7 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 
 #### Cause
 
-If you see a region name with status code 401 or 403, it means that the region is not enabled in your AWS account or you don't have the necessary permissions for that region.
+If you see a region name with status code 401 or 403, it means that the region is not enabled in your AWS account or you do not have the necessary permissions for that region.
 
 #### Solution
 
@@ -148,7 +148,7 @@ To resolve the above error, make sure you perform the below actions:
 
 - Enable the region in your AWS account.
 - Verify that your IAM permissions are correctly configured for the regions you want to access.
-- Remove the region from the **limitToRegions** source configuration if you don't need to collect data from it.
+- Remove the region from the **limitToRegions** source configuration if you do not need to collect data from it.
 
 ## FAQ
 

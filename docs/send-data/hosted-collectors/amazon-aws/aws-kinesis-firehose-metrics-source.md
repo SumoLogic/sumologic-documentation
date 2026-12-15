@@ -43,9 +43,9 @@ The key difference between the sources is how they get metrics. The CloudWatch s
 
 The benefits of a streaming source over a polling source include:
 
-* **No API throttling**. The Kinesis Firehose for Metrics source doesn’t consume your AWS quota by making calls to the AWS CloudWatch APIs. This offers both efficiency and cost benefits.
+* **No API throttling**. The Kinesis Firehose for Metrics source does not consume your AWS quota by making calls to the AWS CloudWatch APIs. This offers both efficiency and cost benefits.
 * **Automatic retry mechanism**. Kinesis Firehose has an automatic retry mechanism for delivering metrics to the Kinesis Firehose for Metrics source. In the event of a glitch, the metrics are re-sent after the service is restored. If  that fails, Firehose stores all failed messages in a customer-owned S3 bucket for later recovery.
-* **Consistent speed**. Latency is the same for all metrics, whether new, old, sparse, or continuous. This is a benefit over the AWS CloudWatch Metrics source, which doesn’t reliably ingest old or sparsely published metrics.
+* **Consistent speed**. Latency is the same for all metrics, whether new, old, sparse, or continuous. This is a benefit over the AWS CloudWatch Metrics source, which does not reliably ingest old or sparsely published metrics.
 * **High resolution**. The Kinesis Firehose streams all metrics at a 1-minute resolution. The AWS CloudWatch Metrics source supports scans as low as 1 minute, but that resolution can result in AWS account throttling and higher AWS bills
 
 :::note
@@ -89,10 +89,10 @@ In this step, you set up the AWS Metric Streams service to stream metrics to Kin
 
 ## Filter CloudWatch metrics during ingestion
 
-You can choose metrics to send or not send to Sumo Logic by setting filters on the Metric Stream that sends the metrics or by using AWS Tag Filters above. While using filters on Metrics Streams in AWS, you can filter by AWS namespace, either by specifying namespaces from which you want to collect metrics from, or namespaces from which you don’t. Once you configure namespaces to include or exclude, CloudWatch will only send metrics that match the rules. 
+You can choose metrics to send or not send to Sumo Logic by setting filters on the Metric Stream that sends the metrics or by using AWS Tag Filters above. While using filters on Metrics Streams in AWS, you can filter by AWS namespace, either by specifying namespaces from which you want to collect metrics from, or namespaces from which you do not. Once you configure namespaces to include or exclude, CloudWatch will only send metrics that match the rules. 
 
 :::note
-Inclusive and exclusive filters can’t be combined. You can choose namespaces to exclude or namespaces to include, but not both.
+Inclusive and exclusive filters cannot be combined. You can choose namespaces to exclude or namespaces to include, but not both.
 :::
 
 ### Include metrics by namespace

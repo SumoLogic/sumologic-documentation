@@ -25,7 +25,7 @@ This document explains how to initiate a request to restart an Installed Collec
 * When you confirm and click the Proceed button to restart a Collector do not refresh the web page. Refreshes could result in:
   * missing status notifications such as error and success. The status request is only made by the initial session of the browser.
   * the restart not initiating. In this case, you will have to request the restart again.
-* A **timeout error** notification doesn't indicate the restart failed. It may still be processing the restart and needs more time.
+* A **timeout error** notification does not indicate the restart failed. It may still be processing the restart and needs more time.
 * You cannot request restarts within five minutes of one another.
 * Requires version 19.375-4.
 

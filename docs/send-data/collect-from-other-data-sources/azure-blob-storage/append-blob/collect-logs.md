@@ -201,7 +201,7 @@ This assumes that your storage account access is enabled for selected networks.
 1. By default the boundary regex used for JSON and log files are defined below. You can override it by updating `getBoundaryRegex` method of `AzureBlobTaskConsumer` function.
    * **log**: `'\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2}'`
    * **json**: `'\{\\s*\"'`
-1. By default, it's assumed that after 48 hours the log file won't be updated. You can override it by setting `MAX_LOG_FILE_ROLLOVER_HOURS` setting in `AppendBlobTaskProducer` function.
+1. By default, it's assumed that after 48 hours the log file will not be updated. You can override it by setting `MAX_LOG_FILE_ROLLOVER_HOURS` setting in `AppendBlobTaskProducer` function.
 1. By default batch size is automatically calculated based on the number of files present in the storage account and the maximum batch size can be 200MB.
 1. `AppendBlobTaskProducer` function sets the lock (for max 30min) and creates the task (in service bus) for the file, and then automatically releases it if `AppendBlobTaskConsumer` fails to process it if you are seeing queueing delay of more than 30min you can increase `maxlockThresholdMin` in `getLockedEntitiesExceedingThreshold` method of `AppendBlobTaskProducer` function.
 1. Log files have a file extension of .json (JSONLines), .blob(JSONLines), .csv, .txt or .log.

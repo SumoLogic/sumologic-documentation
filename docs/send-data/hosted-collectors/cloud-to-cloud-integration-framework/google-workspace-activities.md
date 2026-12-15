@@ -43,7 +43,7 @@ Follow the steps below to create Google Workspace Activities service account cre
    https://www.googleapis.com/auth/admin.reports.audit.readonly
    ```
    :::note
-   If you do not add an OAuth scope to your Google Workspace service account, you won't be authorized to fetch activity details. Learn more about OAuth scopes:
+   If you do not add an OAuth scope to your Google Workspace service account, you will not be authorized to fetch activity details. Learn more about OAuth scopes:
    * [Using OAuth 2.0 to Access Google APIs](https://developers.google.com/identity/protocols/oauth2)
    * [Setting up OAuth 2.0](https://support.google.com/cloud/answer/6158849?hl=en)
    :::
@@ -66,7 +66,7 @@ Follow the steps below to create Google Workspace Activities service account cre
 1. **Source Category.** Enter a string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. **Fields.** (Optional) Click **+Add Field** to define the fields you want to associate. Each field needs a name (key) and value. For more information, see [Fields](/docs/manage/fields).
     * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark is shown when the field exists in the Fields table schema.
-    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
    :::note
    Do not add the `_siemForward = true` field. Forwarding to Cloud SIEM is not supported for this source because the parser is not ready yet.
    :::

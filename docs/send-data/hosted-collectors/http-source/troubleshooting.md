@@ -58,7 +58,7 @@ To resolve the problem, report the problem to Heroku support, and provide the qu
 
 ## Missing or unsupported Content-Type header
 
-When you send metrics to an HTTP source, if you don’t specify a Content-Type header or set it to an unsupported value, the data payload will be ingested as log data, rather than metrics. For more information, see [Upload Metrics to an HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).
+When you send metrics to an HTTP source, if you do not specify a Content-Type header or set it to an unsupported value, the data payload will be ingested as log data, rather than metrics. For more information, see [Upload Metrics to an HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).
 
 ## Request timeouts
 
@@ -92,4 +92,4 @@ If you have verified that the HTTP source is receiving data, but you cannot see 
 
 You can figure that out by searching for data from that source using the **Use Receipt Time** option. When you run a search with this option, the results include log data with any timestamp, in reverse order of receipt time, so you can view the difference in timestamp and receipt time to identify sources that may be generating incorrect timestamps. For more information, see [Use Receipt Time](/docs/search/get-started-with-search/build-search/use-receipt-time).
 
-If you determine that the timestamps in your ingested data are not what you would expect, see [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference) to verify your timestamp format is one that Sumo Logic can automatically parse. If your data has a timestamp format that Sumo Logic doesn’t understand, you can specify a custom timestamp format for the source.
+If you determine that the timestamps in your ingested data are not what you would expect, see [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference) to verify your timestamp format is one that Sumo Logic can automatically parse. If your data has a timestamp format that Sumo Logic does not understand, you can specify a custom timestamp format for the source.

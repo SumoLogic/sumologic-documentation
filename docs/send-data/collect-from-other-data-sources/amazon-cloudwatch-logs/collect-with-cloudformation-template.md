@@ -74,7 +74,7 @@ Environment:
 ### Configure threshold for DeadLetterQueue
 
 :::note
-If you don’t want to use the `SumoCWSpilloverAlarm`, as described below in [Remove alarm resources](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), you can skip this step.
+If you do not want to use the `SumoCWSpilloverAlarm`, as described below in [Remove alarm resources](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), you can skip this step.
 :::
 
 In the CloudFormation template, define the number of messages in the Dead Letter Queue that will trigger the SumoCWSpilloverAlarm, using the `Threshold` attribute in the alarm definition.  
@@ -160,7 +160,7 @@ This solution only ingests log messages to Sumo Logic. If you want to include lo
 :::
 
 :::important
-If you're using an existing log group or if you don’t want to send logs to the default group **SumoCWLogGroup** then you must do one of the following:
+If you're using an existing log group or if you do not want to send logs to the default group **SumoCWLogGroup** then you must do one of the following:
 * [Manually subscribe the **SumoCWLogsLambda** to an existing CloudWatch Log Group](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs)
 * [Manually create a subscription filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html)
 * [Auto-Subscribe AWS Log Groups to a Lambda Function](../autosubscribe-arn-destination.md).

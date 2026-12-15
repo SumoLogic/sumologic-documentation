@@ -61,7 +61,7 @@ Sumo Logic Otel collectors support a variety of receivers, including:
 
 The Sumo Logic Distribution for OpenTelemetry Collector configuration directory has three main components:
 
-* The `sumologic.yaml` is provided by Sumo Logic and shouldn't be changed, as it can be overridden during installation or upgrades.
+* The `sumologic.yaml` is provided by Sumo Logic and should not be changed, as it can be overridden during installation or upgrades.
   * `common.yaml` file contains configuration settings that are common to all collectors.
   * `hostmetrics.yaml` file contains configuration settings that are specific to host metrics collectors.
 * The `conf.d` directory is where customers can customize the behavior of the OpenTelemetry Collector. It contains configuration files that can be changed according to specific needs.

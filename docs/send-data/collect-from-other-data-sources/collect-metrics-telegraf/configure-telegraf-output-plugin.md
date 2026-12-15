@@ -121,7 +121,7 @@ Supported values for `data_format` are: 
 | “prometheus” | application/vnd.sumologic.prometheus |
 
 :::note
-If you don’t define a value for `data_format`, Telegraf will use the Influx serializer which Sumo Logic does not currently support.
+If you do not define a value for `data_format`, Telegraf will use the Influx serializer which Sumo Logic does not currently support.
 :::
 
 **Example**
@@ -145,7 +145,7 @@ Supported values:
  * "POST" 
 
 :::note
-If you don’t specify a value for `method`, "POST" is used.
+If you do not specify a value for `method`, "POST" is used.
 :::
 
 **Example**
@@ -159,7 +159,7 @@ method = "POST"
 The maximum  HTTP request body size in bytes before compression. The recommended value is 1 MB, which you would specify as 1000000.
 
 :::note
-With some serializers, a metric, even if serialized to multiple lines, can’t be split any further, so a very low value for `max_request_body_size` might not work as expected.
+With some serializers, a metric, even if serialized to multiple lines, cannot be split any further, so a very low value for `max_request_body_size` might not work as expected.
 :::
 
 **Example**

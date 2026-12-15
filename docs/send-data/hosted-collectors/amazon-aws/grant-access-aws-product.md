@@ -90,14 +90,14 @@ Before generating the template, the source’s configuration must have the AWS-s
    1. **External ID**. The External ID is formed from your Sumo Logic region identifier and your Sumo Logic account identifier in this format: *SumoDeployment:SumoAccountId*, where:
       * *SumoDeployment* is your Sumo Logic deployment entered in lowercase, such as au, ca, ch, de, esc, eu, fed, jp, kr, us1, or us2. To find your deployment, see [Sumo Logic Endpoints by Deployment and Firewall Security](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security).
       * *SumoAccountId* is the Organization ID shown on your **Account Overview** in the Sumo Logic UI. You can access it by going to the [**Account Overview**](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#account-overview) page.
-   1. **Require MFA**. Don’t select this option; it is not supported.
+   1. **Require MFA**. Do not select this option; it is not supported.
    1. Click **Next: Permissions**.<br/><img src={useBaseUrl('img/send-data/create-role.png')} alt="AWS IAM 'Create role' interface specifying trusted entities and accounts, highlighting fields for Account ID and External ID" style={{border: '1px solid gray'}} width="800" />
 1. Click **Create policy**. The **Create policy** page opens in a separate window.
 1. On the **Create policy** page, choose the **JSON** tab.<br/><img src={useBaseUrl('img/send-data/create-policy-page.png')} alt="AWS IAM 'Create policy' interface using JSON editor to define policy with fields for version and statement" style={{border: '1px solid gray'}} width="800" />
 1. Paste in the JSON policy for your source type.
 1. Click **Next: Tags**.
 1. Enter tags, as desired. Click **Next: Review**.
-1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive, and can’t be changed once created.
+1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive, and cannot be changed once created.
 1. **Description**. (Optional)<br/><img src={useBaseUrl('img/send-data/create-policy-2.png')} alt="AWS IAM 'Create policy' interface showing a summary of the policy named 's3-doc-access', with allowed actions on S3 service" style={{border: '1px solid gray'}} width="800" />
 1. Click **Create policy**. 
 1. Return to the previous tab for the **Create role** page, and click the refresh button in the console.
@@ -141,7 +141,7 @@ The instructions in this section are for creating a user using the AWS console. 
    1. Click **Next: Tags**.<br/><img src={useBaseUrl('img/send-data/create-policy-page.png')} alt="AWS IAM 'Create policy' interface using JSON editor to define policy with fields for version and statement" style={{border: '1px solid gray'}} width="800" />
 1. Enter tags as desired and click **Next: Review**.
 1. On the **Create policy** page.
-   1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive and can’t be changed after creation.
+   1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive and cannot be changed after creation.
    1. **Description**. (Optional)
    1. Click **Create policy**.<br/><img src={useBaseUrl('img/send-data/create-policy-2.png')} alt="AWS IAM 'Create policy' interface showing a summary of the policy named 's3-doc-access', with allowed actions on S3 service" style={{border: '1px solid gray'}} width="800" />
 1. Return to the previous tab for the **Add user** page, and click the refresh button in the policy list.
@@ -151,7 +151,7 @@ The instructions in this section are for creating a user using the AWS console. 
 1. You will be provided with the User, Access key ID, and Secret access key. Securely store these credentials.
 
 :::note
-To use services in the China (Beijing) Region (cn-north-1), you must have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions won't work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region won't work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
+To use services in the China (Beijing) Region (cn-north-1), you must have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions will not work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region will not work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
 :::
 
 ### Policies

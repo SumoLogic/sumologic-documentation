@@ -89,7 +89,7 @@ To avoid unexpected timestamp shifts after conversion, ensure that your log mess
 
 ### Ignore timezone option is not supported
 
-For IC sources, you can choose to ignore the timezone in your log messages and force all timestamps to use a selected timezone, even if the logs already include one. With OTEL, this level of control is not available and timestamps and timezones are parsed automatically from the log data, and you can’t override or force a different timezone during parsing.
+For IC sources, you can choose to ignore the timezone in your log messages and force all timestamps to use a selected timezone, even if the logs already include one. With OTEL, this level of control is not available and timestamps and timezones are parsed automatically from the log data, and you cannot override or force a different timezone during parsing.
 
 ### Source host is not explicitly converted (expected behavior)
 

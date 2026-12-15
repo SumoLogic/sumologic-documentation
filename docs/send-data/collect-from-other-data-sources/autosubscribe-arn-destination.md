@@ -53,7 +53,7 @@ This section describes the parameters you can configure for the Lambda function.
 * **LogGroupPattern**—A JavaScript regex to filter Log Groups. Log Groups that match the regular expression will be subscribed to the connector. Matching is case-insensitive. The placeholder regex Test matches testlogroup, logtestgroup, and LogGroupTest. Replace Test with a  JavaScript regular expression that filters your Log Groups as desired.
 
   :::note
-  * Don't use forward slashes (`/`) to encapsulate the regex. While normally they are needed for raw code, it's not necessary here.
+  * Do not use forward slashes (`/`) to encapsulate the regex. While normally they are needed for raw code, it's not necessary here.
   * For auto-subscribing all log groups, please use regex `.*`.
   :::
 

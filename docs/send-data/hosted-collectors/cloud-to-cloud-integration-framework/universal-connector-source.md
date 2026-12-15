@@ -9,7 +9,7 @@ import CodeBlock from '@theme/CodeBlock';
 import ForwardToSiem from '/docs/reuse/forward-to-siem.md';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-With our Universal Connector cloud source, you can collect log data from vendor APIs with a modular configuration. This source lets Sumo Logic expand configuration modules over time, improving compatibility with vendor APIs, while acknowledging that complex APIs will still require a dedicated cloud source and won't be compatible with this source.
+With our Universal Connector cloud source, you can collect log data from vendor APIs with a modular configuration. This source lets Sumo Logic expand configuration modules over time, improving compatibility with vendor APIs, while acknowledging that complex APIs will still require a dedicated cloud source and will not be compatible with this source.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Follow the sections below to gather the required vendor information and set up t
 You need to gather various information from the third-party vendor to configure log data collection from their API using this source. Our goal is to support common ways to expose API functionality to retrieve log data, but we recognize we cannot support every feature. We recommend gathering all of the requirements listed below.
 
 :::info
-If you can't configure the source to support your vendor API, you can request that we add features to support it or build a dedicated source integration, if needed.
+If you cannot configure the source to support your vendor API, you can request that we add features to support it or build a dedicated source integration, if needed.
 :::
 
 1. Locate the vendor's API docs describing the API.
@@ -49,7 +49,7 @@ When you create a Universal Connector Source, you add it to a hosted collector. 
 1. (Optional) **Parser path**. If **Forward to SIEM** option is selected, provide a [parser path](https://github.com/SumoLogic/cloud-siem-content-catalog/blob/master/parsers/README.md).
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    - <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   - <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but doesn't exist in the Fields schema, it's ignored (dropped).
+   - <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but does not exist in the Fields schema, it's ignored (dropped).
 1. **Configuration Sections**. Expand each section to learn more about the available configuration options.
 <details>
   <summary>Authentication Configuration</summary>

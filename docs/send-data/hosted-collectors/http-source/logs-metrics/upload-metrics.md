@@ -177,7 +177,7 @@ Sumo Logic does not ingest the comment lines uploaded with Prometheus metrics. C
 
 ### Missing comma in label list
 
-The Prometheus format requires that label key-value pairs be comma-separated. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that label key-value pairs be comma-separated. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**
 
@@ -193,7 +193,7 @@ go_gc_duration_seconds{quantile="0.5". abc = "def"} 7.7711e-05 1530708470
 
 ### Missing quotes around label values 
 
-The Prometheus format requires that metric label values be enclosed in quotes. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that metric label values be enclosed in quotes. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**  
 
@@ -209,7 +209,7 @@ go_gc_duration_seconds{abc = def} 7.7711e-05 1530708470
 
 ### Missing equals sign in a label key-value pair
 
-The Prometheus format requires that metric label key-value pairs be defined in `key=value` form. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that metric label key-value pairs be defined in `key=value` form. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**  
 

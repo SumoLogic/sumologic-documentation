@@ -247,7 +247,7 @@ To create a centralized Fluentd aggregator, do the following:
 
 ## (Optional) Support for Multiple HTTP Headers
 
-At present, FireLens supports only one header in the task definition. If you need to add multiple headers, for EC2 you can store the fluent bit configuration on S3, however S3 config doesn’t work for Fargate. For Fargate you can create a custom fluent bit image and specify custom fluent bit configuration in an external configuration file.
+At present, FireLens supports only one header in the task definition. If you need to add multiple headers, for EC2 you can store the fluent bit configuration on S3, however S3 config does not work for Fargate. For Fargate you can create a custom fluent bit image and specify custom fluent bit configuration in an external configuration file.
 
 For EC2, to store the fluent configuration on S3, do the following:
 
@@ -311,7 +311,7 @@ For Fargate, to create, deploy, and use custom fluent bit image, do the follow
    }
    ```
    :::note
-   In this case, the application container doesn’t need the following options:
+   In this case, the application container does not need the following options:
 
    ```
    "logConfiguration": {

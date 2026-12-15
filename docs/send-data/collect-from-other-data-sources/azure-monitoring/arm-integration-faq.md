@@ -286,7 +286,7 @@ To filter events by container name, do the following:
 
    For more information, see [Create roleAssignment fails with error "Tenant ID, application ID, principal ID, and scope are not allowed to be updated"](https://social.msdn.microsoft.com/Forums/en-US/5267ce3b-8e48-4b1b-8e40-276006ad23e4/create-roleassignment-fails-with-error-quottenant-id-application-id-principal-id-and-scope-are?forum=WindowsAzureAD).
 
-         **Solution**: Create a new resource group for the Sumo Logic collection resources. If that doesn't fix the problem, then change the variables in the ARM template from this:
+         **Solution**: Create a new resource group for the Sumo Logic collection resources. If that does not fix the problem, then change the variables in the ARM template from this:
 
       ```
       "consumer_roleGuid": "[guid(parameters('sites_blobreaderconsumer_name'), uniqueString(deployment().name, resourceGroup().id))]", \

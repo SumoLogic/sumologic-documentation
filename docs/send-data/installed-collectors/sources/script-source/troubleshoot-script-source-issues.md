@@ -8,7 +8,7 @@ description: Use these tips to help resolve collection issues with Script Source
 
 This document covers common issues with Script Sources not ingesting log data. If you're having an issue creating a Script Source see the [preparation and configuration steps](/docs/send-data/installed-collectors/sources/script-source) for guidance.
 
-To check the status of a Script Source, you can look at the **Manage Data > Collection** tab of Sumo Logic. If you need more information about the reason a Script Source isn't generating log data, you can look at the collector's logs to help identify what needs to change.
+To check the status of a Script Source, you can look at the **Manage Data > Collection** tab of Sumo Logic. If you need more information about the reason a Script Source is not generating log data, you can look at the collector's logs to help identify what needs to change.
 
 ## Checking the Collectors Tab to Verify a Source's Operation
 
@@ -26,7 +26,7 @@ Installed collectors store log events in its installation directory under the `/
 
 ## Messages related to scripts
 
-Where a script isn't executable or has failed, or doesn't exist, you'll find messages similar to:
+Where a script is not executable or has failed, or does not exist, you'll find messages similar to:
 
 `Working dir %s does not exist`
 

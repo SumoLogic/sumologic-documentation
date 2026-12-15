@@ -22,7 +22,7 @@ Choose a migration strategy that is more convenient for you. Migration can be do
 
 If you want to continue using the existing **Event hubs namespaces** that are created by the ARM template, jump to the [Configuring Parameters](#step-2-configure-parameters-for-your-event-hub-sources) section in step 2.
 
-The advantage of using the existing strategy is that you don’t have to recreate diagnostic settings in Azure Monitor for exporting the logs to the event hub.
+The advantage of using the existing strategy is that you do not have to recreate diagnostic settings in Azure Monitor for exporting the logs to the event hub.
 
 :::note
 You need to manually delete resources (starting with the prefix Sumo Logic) and cannot delete the whole resource group.
@@ -30,7 +30,7 @@ You need to manually delete resources (starting with the prefix Sumo Logic) and 
 
 ### Strategy B. Creating new event hub namespaces
 
-If you want to create a new event hub namespace, see steps 1 to 3 in the [Vendor configuration](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#vendor-configuration) section. The advantage of using this strategy is you can simply delete the resource group where the ARM template was earlier deployed. This assumes you haven’t created any additional resources in the same resource group.
+If you want to create a new event hub namespace, see steps 1 to 3 in the [Vendor configuration](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#vendor-configuration) section. The advantage of using this strategy is you can simply delete the resource group where the ARM template was earlier deployed. This assumes you have not created any additional resources in the same resource group.
 
 :::note
 You need to first find out what all log types are exported to your event hub and recreate the diagnostic settings for the Azure services. Thus, we recommend creating new diagnostic settings for newer namespaces so that we can delete the older ones after verifying the new collection works without any latency.
@@ -129,7 +129,7 @@ If your resource group contains only resources created by the older ARM template
 
 #### After migrating to Azure Event Hubs source, will the acquired data volume increase as compared to when configured with the previous ARM Template?
 
-There won't be any change in data volume since these are the same logs we are just changing the collection method.
+There will not be any change in data volume since these are the same logs we are just changing the collection method.
 
 #### There is a 'Shared access policies' available at the event hub namespace level, can we create a single policy with a 'listen' scope, and apply the same policy for all instances?
 

@@ -187,7 +187,7 @@ For example:
 
 <img src={useBaseUrl('img/send-data/error-faq.png')} alt="Error FAQ" width="950" />
 
-In this case, this means that the collector couldn’t find the file you wanted to collect logs from. There can be lot of reasons why this error happens, including not having appropriate permissions.
+In this case, this means that the collector could not find the file you wanted to collect logs from. There can be lot of reasons why this error happens, including not having appropriate permissions.
 
 :::note
 The collector will still collect and send data from other sources as long as there are no issues with those sources.

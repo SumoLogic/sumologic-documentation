@@ -6,7 +6,7 @@ description: Uses a script to fetch from custom sources of data, such a database
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-If you need to collect data that isn't stored in log files, like system performance metrics, database records, or perhaps data output from third-party monitoring solutions you can use a Script Source that runs a script to fetch those custom sources of data from your machine's standard output and error streams. The script executes at defined intervals and then sends the data to Sumo Logic for analysis. This allows you to collect all sorts of data from any supported OS, including data from command-line tools such as iostat, transient, or unstable data sources.
+If you need to collect data that is not stored in log files, like system performance metrics, database records, or perhaps data output from third-party monitoring solutions you can use a Script Source that runs a script to fetch those custom sources of data from your machine's standard output and error streams. The script executes at defined intervals and then sends the data to Sumo Logic for analysis. This allows you to collect all sorts of data from any supported OS, including data from command-line tools such as iostat, transient, or unstable data sources.
 
 The collector executes the script as the user running the collector process. Your script needs to output the data to your machine's `stdout` or `stderror` output streams to be collected.
 
@@ -16,7 +16,7 @@ Once a Script Source is configured, access to the machine running the collector�
 
 Collecting from a Script Source depends on a well-constructed script. When considering the data you'd like to collect through a script, keep the following in mind:
 
-* The script must run on the host computer; remote scripts won't result in data collection. The Script Source assumes that the collector is running on the host where the script is executed. However, the script itself can connect to remote hosts to gather relevant information.
+* The script must run on the host computer; remote scripts will not result in data collection. The Script Source assumes that the collector is running on the host where the script is executed. However, the script itself can connect to remote hosts to gather relevant information.
 * Supported script types:
 
   * .bat (Windows only)
@@ -45,7 +45,7 @@ To configure a Script Source:
 1. For **Source Category**, enter any information you'd like to include in the metadata. This Source Category value is stored in a searchable metadata field called _sourceCategory. See our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories). You can define a Source Category value using system environment variables, see [Configuring sourceCategory and sourceHost using variables](#configuring-sourcecategory-and-sourcehost-using-variables), below.
 1. **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. For **Frequency**, choose one of the following:
 
    * An option to run the script at the selected frequency.
@@ -107,8 +107,8 @@ You can incorporate text in the metadata expression, for example:
 AnyTextYouWant_{{sys.PATH}}_{{sys.YourEnvVar}}
 ```
 
-If a user-defined variable doesn’t exist, that portion of the metadata field will be blank.
+If a user-defined variable does not exist, that portion of the metadata field will be blank.
 
 ## When should I set a timeout for my script?
 
-A timeout essentially allows a grace period for a script to finish. Without it, when the next run of the script is scheduled to go, and the script hasn't finished, the collector will kill the script before running it again. If you're running a long script that needs to complete on its own, setting a timeout will cancel the next scheduled run and all subsequent ones that fall within the timeout period). However, after the timeout, it's important to note that if the script still hasn't finished, it will be killed by the collector.
+A timeout essentially allows a grace period for a script to finish. Without it, when the next run of the script is scheduled to go, and the script has not finished, the collector will kill the script before running it again. If you're running a long script that needs to complete on its own, setting a timeout will cancel the next scheduled run and all subsequent ones that fall within the timeout period). However, after the timeout, it's important to note that if the script still has not finished, it will be killed by the collector.

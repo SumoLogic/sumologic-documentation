@@ -65,7 +65,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Dock
    * **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
 
       * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-      * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+      * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 
 1. Configure the Advanced options.
 
@@ -244,7 +244,7 @@ Where:
 
 The table below defines the types of variables you can use.
 
-Docker engine events log data doesn't support the tagging with metadata.
+Docker engine events log data does not support the tagging with metadata.
 
 | Namespace/VAR_TYPE | Description | VAR_NAME |
 |:--|:--|:--|
@@ -274,4 +274,4 @@ ID{{container.ID}}-AnyTextYouWant{{label.label_name}}
 The example above uses a hyphen `-` character to separate variable components. Separator characters are not required. Curly brackets and spaces are not allowed. Underscores and hyphens are recommended.
 :::
 
-If a user-defined variable doesn’t exist, that portion of the metadata field will be blank. 
+If a user-defined variable does not exist, that portion of the metadata field will be blank. 

@@ -19,7 +19,7 @@ For syslog-ng place the certificates in the configuration directory and the sysl
 To set up your AWS Certificate Manager (AWS) certificate, follow these steps:
 
 1. Check if you have the directory `/etc/syslog-ng/ca.d`.
-1. If you don’t, create it with this command:
+1. If you do not, create it with this command:
     ```bash
     $ sudo mkdir -pv /etc/syslog-ng/ca.d
     ```

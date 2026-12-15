@@ -60,11 +60,11 @@ This method does not support all advanced settings.
    * [Installation Token](/docs/manage/security/installation-tokens/). Enter the **Token String** you want to use to register the collector in the input box.
 1. Click **Finish** to complete the setup.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Verify that you can see the collector. Look for the name that is listed as Collector Name in the confirmation step of this procedure (the name can be customized under **Advanced Settings**). If a collector with that name already exists, a suffix is appended to uniquely identify it. If you don’t see the collector, check the [Error Codes](collector-installation-reference/collector-installation-error-messages.md) list to help troubleshoot.
+1. Verify that you can see the collector. Look for the name that is listed as Collector Name in the confirmation step of this procedure (the name can be customized under **Advanced Settings**). If a collector with that name already exists, a suffix is appended to uniquely identify it. If you do not see the collector, check the [Error Codes](collector-installation-reference/collector-installation-error-messages.md) list to help troubleshoot.
 
 ### Using the command line installer 
 
-Quiet mode performs the same installation steps as the UI installer, but runs in the background and doesn’t require any user interaction while it is running. It is useful for scripting an automated installation of multiple collectors.
+Quiet mode performs the same installation steps as the UI installer, but runs in the background and does not require any user interaction while it is running. It is useful for scripting an automated installation of multiple collectors.
 
 Specify the installation parameters on the command line, or create a variables file (varfile) to call from the command line. See [Parameters for the Command Line Installer](collector-installation-reference/parameters-command-line-installer.md) for a description of the parameters.
 
@@ -100,7 +100,7 @@ sudo ./JavaApplicationStub -q -Vsumo.accessid=<accessId> -Vsumo.accesskey=<acces
 
 ## Uninstall Collector
 
-If you uninstall a collector, no more data is sent to Sumo Logic from that machine. Uninstalling a collector doesn't cancel your Sumo Logic account or delete any data from Sumo Logic.
+If you uninstall a collector, no more data is sent to Sumo Logic from that machine. Uninstalling a collector does not cancel your Sumo Logic account or delete any data from Sumo Logic.
 
 Uninstalling a Sumo Logic installed collector requires the following steps:
 
@@ -143,11 +143,11 @@ A success message is displayed and the collector is removed from the list.
 This issue only applies to collector versions prior to 19.361-8.
 :::
 
-When you try to install a Sumo Logic collector on a Mac running OS X Mountain Lion or later, you may see the error message "App cannot be opened because it is from an unidentified developer". This message appears to prevent installing applications from developers that aren't verified through the Mac App Store:
+When you try to install a Sumo Logic collector on a Mac running OS X Mountain Lion or later, you may see the error message "App cannot be opened because it is from an unidentified developer". This message appears to prevent installing applications from developers that are not verified through the Mac App Store:
 
 <img src={useBaseUrl('img/send-data/Mac_OSX_Gatekeeper.png')} alt="Installation error message" style={{border: '1px solid gray'}} width="400" />
 
-This doesn't mean that you cannot install a Sumo Logic collector. The Sumo Logic collector app is a legitimate and safe download. It just takes an extra step.
+This does not mean that you cannot install a Sumo Logic collector. The Sumo Logic collector app is a legitimate and safe download. It just takes an extra step.
 
 To install a Sumo Logic collector:
 
