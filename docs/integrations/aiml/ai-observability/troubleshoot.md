@@ -80,3 +80,7 @@ The MCP server doesn't trace the libraries its tools use. Run `opentelemetry-boo
 ### Client vs Server Latency by Method is empty
 
 The panel needs traces from both the MCP client and the MCP server for the same calls. Send traces from both.
+
+### Server-Initiated Requests, Client Connections per MCP Server, or Ping Failures is empty
+
+These panels show MCP features that many setups don't use. **Server-Initiated Requests** needs a server that calls sampling (`sampling/createMessage`), elicitation (`elicitation/create`), or `roots/list`. **Client Connections per MCP Server** needs the `initialize` handshake, which MCP protocol version 2026-07-28 doesn't use. **Ping Failures** needs clients or servers that send `ping`. An empty panel is expected if you don't use these features.
