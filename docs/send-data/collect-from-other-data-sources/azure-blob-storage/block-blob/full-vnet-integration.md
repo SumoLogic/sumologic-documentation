@@ -8,7 +8,7 @@ description: Configure a pipeline to ship logs from the Azure Blob Storage throu
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The current solution for ingesting block blob data from an Azure Storage Account into Sumo Logic sets up a pipeline that assumes public access is enabled on the storage account being monitored.
-If you prefer to restrict access and keep your storage account behind a firewall, refer to the instructions [here](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/collect-logs/). However, if your security requirements demand that all Azure resources deployed via the ARM template, including the Storage Account, Event Hub, Azure Functions, and Service Bus, are fully integrated with a Virtual Network, follow the steps outlined below.
+If you prefer to restrict access and keep your storage account behind a firewall, refer to the [Azure Blob Storage log collection instructions](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/collect-logs/). However, if your security requirements demand that all Azure resources deployed via the ARM template, including the Storage Account, Event Hub, Azure Functions, and Service Bus, are fully integrated with a Virtual Network, follow the steps outlined below.
 
 1. Download the ARM template [https://github.com/SumoLogic/sumologic-azure-function/blob/azure\_premium\_template\_vnet\_integration/BlockBlobReader/src/blobreaderdeploywithPremiumPlan.json](https://github.com/SumoLogic/sumologic-azure-function/blob/azure_premium_template_vnet_integration/BlockBlobReader/src/blobreaderdeploywithPremiumPlan.json) that provisions the required resources, including a premium-tier Service Bus.
 2. Create the following networking resources:
@@ -31,7 +31,7 @@ If you prefer to restrict access and keep your storage account behind a firewall
    2. Choose the selected networks.
    3. Select the same subnet that was configured for **SUMOBRTaskConsumer** and **SUMOBRDLQProcessor** during Virtual Networ integration.
        :::note
-       No IP address whitelisting is needed.
+       No IP address allowlisting is needed.
        :::
        <img src={useBaseUrl('/img/send-data/blockblob/block-blob-sa-flow-logs-networking.png')} alt="Storage account flow logs networking configuration" width="800" />
 5. Follow the steps below to restrict access to the ARM-created storage account, so that only certain networks can access it:
@@ -81,8 +81,8 @@ If you prefer to restrict access and keep your storage account behind a firewall
           2. Enable partitioning.
           3. Initially allow public access (can restrict later).
        2. Create a new queue named `blobrangetaskqueue` with the following parameters:
-          1. Maximum queue size: 40 GB
-          2. Maximum message size: 1024 KB
+          1. Maximum queue size: 40GB
+          2. Maximum message size: 1024KB
           3. Maximum delivery count: 3
           4. Time to live: 14 days
           5. Message lock duration: 5 minutes

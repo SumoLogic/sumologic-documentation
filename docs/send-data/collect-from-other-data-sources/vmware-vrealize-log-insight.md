@@ -10,7 +10,7 @@ This page shows you how to configure log collection for VMware vRealize Log Insi
 
 ## Prerequisites
 
-Before configuring log collection for vRealize, you must have completed the following:
+Before configuring log collection for vRealize, you need to have completed the following:
 
  * Installed and configured [vRealize Log Insight](https://www.vmware.com/products/vrealize-log-insight.html) to retrieve logs from vCenter and ESXi hosts.
 

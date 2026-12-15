@@ -9,9 +9,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/amazon-aws/cloudfront.png')} alt="CloudFront icon" width="40"/>
 
-Amazon CloudFront is a content delivery network (CDN) that allows an easy way for companies to distribute content to end-users with low latency and high data transfer speeds. When logging is configured, CloudFront creates log files that contain detailed information about every user request that it receives. Add an Amazon CloudFront Source to upload these messages to Sumo Logic.
+Amazon CloudFront is a content delivery network (CDN) that allows an easy way for companies to distribute content to end-users with low latency and high data transfer speeds. When logging is configured, CloudFront creates log files that contain detailed information about every user request that it receives. Add an Amazon CloudFront source to upload these messages to Sumo Logic.
 
-To configure an Amazon CloudFront Source:
+To configure an Amazon CloudFront source:
 
 1. [Grant Sumo Logic access](grant-access-aws-product.md) to an Amazon S3 bucket.
 1. Enable [CloudFront logging.](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html "http://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html")
@@ -27,11 +27,11 @@ You can use Terraform to provide an Amazon CloudFront source with the [`sumologi
 <TerraformLink/>
 :::
 
-## AWS Source
+## AWS source
 
 See [AWS Source](aws-sources.md) for full details on the AWS source, configuration and more.
 
-## Multiline Processing Boundary Regex Example
+## Multiline processing boundary regex example
 
 If your CloudFront log message is of this format:
 

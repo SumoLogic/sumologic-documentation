@@ -6,9 +6,9 @@ description: Steps to use the collectd agent with the StatsD plugin and Sumo Log
 ---
 
 
-There are three basic parts to a StatsD implementation: application libraries, a simple protocol used to define the metrics, and a daemon/server that aggregates the metrics for a time window and flushes the aggregated metrics to a metrics back-end system. There are many StatsD libraries and StatsD daemons. If you want to add StatsD to your application and send your metrics to Sumo Logic, we recommend using collectd as your metrics collection agent, with the StatsD input enabled. With Sumo Logic’s collectd Plugin, you can add metadata to your metrics and send your metrics to Sumo Logic in a multi-dimensional, metrics 2.0 format. 
+There are three basic parts to a StatsD implementation: application libraries, a simple protocol used to define the metrics, and a daemon/server that aggregates the metrics for a time window and flushes the aggregated metrics to a metrics backend system. There are many StatsD libraries and StatsD daemons. If you want to add StatsD to your application and send your metrics to Sumo Logic, we recommend using collectd as your metrics collection agent, with the StatsD input enabled. With Sumo Logic’s collectd Plugin, you can add metadata to your metrics and send your metrics to Sumo Logic in a multi-dimensional, metrics 2.0 format. 
 
-If you're using a different StatsD server, the most commonly available integration method is to install a Sumo Logic Collector agent on or near your StatsD server and stream your metrics to Sumo Logic in the Graphite format. For instructions to configure a streaming metrics source, see [Streaming Metrics Source](/docs/send-data/installed-collectors/sources/streaming-metrics-source.md).
+If you're using a different StatsD server, the most commonly available integration method is to install a Sumo Logic collector agent on or near your StatsD server and stream your metrics to Sumo Logic in the Graphite format. For instructions to configure a streaming metrics source, see [Streaming Metrics Source](/docs/send-data/installed-collectors/sources/streaming-metrics-source.md).
 
 This page has information about using the `collectd` agent with the StatsD plugin and Sumo Logic’s `collectd` output plugin to and StatsD metrics to the Sumo Logic service.
 

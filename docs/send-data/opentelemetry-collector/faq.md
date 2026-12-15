@@ -14,11 +14,11 @@ Below are some frequently asked questions about the Sumo Logic OpenTelemetry Col
 
 By default, the collector's configuration can be found in `/etc/otelcol-sumo/` directory.
 
-#### On Windows, I am running the Collector install command on CMD. Why does it fail?
+#### On Windows, I am running the collector install command on CMD. Why does it fail?
 
 On Windows, the Collector installation command must be run in PowerShell.
 
-#### How can I install the Sumo Logic Collector on my operating system if the install script is not working?
+#### How can I install the Sumo Logic collector on my operating system if the install script is not working?
 
 To install the script manually on your OS, refer to one of the following docs:
 
@@ -166,7 +166,7 @@ To send data to multiple Sumo Logic accounts from a single collector, configure 
 
 #### How do I forward data from the OpenTelemetry Collector to other places (like S3)?
 
-You must add additional exporters to the pipeline from which you want to forward data. There is currently no exporter for s3, but you can export to a file using [File-Exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/fileexporter).
+You need to add additional exporters to the pipeline from which you want to forward data. There is currently no exporter for s3, but you can export to a file using [File-Exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/fileexporter).
 
 #### What to do if the macOS restart command doesn’t work?
 
@@ -187,7 +187,7 @@ For example:
 
 <img src={useBaseUrl('img/send-data/error-faq.png')} alt="Error FAQ" width="950" />
 
-In this case, this means that the collector couldn’t find the file you wanted to collect logs from. There can be lot of reasons why this error happens, including not having appropriate permissions.
+In this case, this means that the collector could not find the file you wanted to collect logs from. There can be lot of reasons why this error happens, including not having appropriate permissions.
 
 :::note
 The collector will still collect and send data from other sources as long as there are no issues with those sources.
@@ -222,7 +222,7 @@ The `sumologicexporter` sends data to Sumo Logic in batches. If the batches are 
 
 ## App installation errors
 
-#### When installing an App, I get the error `Could not receive data` even though I have installed the Collector and source, and I can confirm that data is flowing in. How do I resolve this?
+#### When installing an App, I get the error `Could not receive data` even though I have installed the collector and source, and I can confirm that data is flowing in. How do I resolve this?
 
 If you are using the **Upstream OpenTelemetry collector** (instead of the **Sumo Logic OpenTelemetry collector**) and have a custom `config.yaml` file to collect data, then you might see this error. Sumo Logic expects specific tags on the data, which the Sumo Logic Distribution for OpenTelemetry Collector creates by default.
 
@@ -260,7 +260,7 @@ service:
 
 #### How can I filter out metrics from being collected?
 
-Both Linux and Windows users can utilize the filter processor provided by the OpenTelemetry Collector Contributor repository to filter out metrics from being collected. The filter processor can be used to selectively drop or pass through data based on certain conditions, but the specifics of the filtering would depend on the use case and requirements. For more information, see [Filter Processor documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/filterprocessor/README.md).
+Both Linux and Windows users can use the filter processor provided by the OpenTelemetry Collector Contributor repository to filter out metrics from being collected. The filter processor can be used to selectively drop or pass through data based on certain conditions, but the specifics of the filtering would depend on the use case and requirements. For more information, see [Filter Processor documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/filterprocessor/README.md).
 
 #### How can I filter out log files using the OpenTelemetry Collector?
 

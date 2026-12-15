@@ -6,7 +6,7 @@ description: Learn how you can test access and connectivity from an installed Co
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Make sure you have the required access and connectivity to the Sumo Logic service by running these checks from the machine where you want the Collector installed.
+Make sure you have the required access and connectivity to the Sumo Logic service by running these checks from the machine where you want the collector installed.
 
 Choose one of these testing options:
 
@@ -28,7 +28,7 @@ Choose one of these testing options:
     ```
 
 :::important
-If these commands do not work or are very slow, read the error messages and check for **DNS**, **Proxy** server, and **Network** issues depending on the message you see.
+If these commands do not work or are slow, read the error messages and check for **DNS**, **Proxy** server, and **Network** issues depending on the message you see.
 :::
 
 ## Troubleshoot common firewall issues
@@ -36,7 +36,7 @@ If these commands do not work or are very slow, read the error messages and chec
 If your results show a connection failure, it can be a firewall issue.
 
 * Check your firewall settings to verify that connectivity is allowed for collection endpoints. Refer to [Sumo Logic Endpoints](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) for firewall-related suggestions.
-* For Windows firewalls, you can create an outbound rule to allow outbound Collector connections, and try again.
+* For Windows firewalls, you can create an outbound rule to allow outbound collector connections, and try again.
 
 These are instructions for a Windows 2008r2 system for your convenience. If you are installing on another version of Windows, follow the instructions for that version.
 

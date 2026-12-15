@@ -25,7 +25,7 @@ This document explains how to initiate a request to restart an Installed Collec
 * When you confirm and click the Proceed button to restart a Collector do not refresh the web page. Refreshes could result in:
   * missing status notifications such as error and success. The status request is only made by the initial session of the browser.
   * the restart not initiating. In this case, you will have to request the restart again.
-* A **timeout error** notification doesn't indicate the restart failed. It may still be processing the restart and needs more time.
+* A **timeout error** notification does not indicate the restart failed. It may still be processing the restart and needs more time.
 * You cannot request restarts within five minutes of one another.
 * Requires version 19.375-4.
 
@@ -40,7 +40,7 @@ You cannot restart a Collector if:
 * The Collector is not running or [offline](/docs/send-data/installed-collectors).
 * The requesting user does not have the necessary privileges to perform a restart. 
 
-## Restart a Collector
+## Restart a collector
 
 To restart your Installed Collector in the Sumo Logic platform:
 
@@ -63,7 +63,7 @@ _index=sumologic_audit_events _sourceCategory=collection
 
 Installed Collectors store log events in its installation directory under the '**/logs**' directory. These logs are useful when troubleshooting collector issues.
 
-### Restart Complete Event Log
+### Restart complete event log
 
 ```json
 {
@@ -91,7 +91,7 @@ Installed Collectors store log events in its installation directory under the '*
 }
 ```
 
-### Restart Request Event Log
+### Restart request event log
 
 ```json
 {

@@ -47,12 +47,12 @@ This section demonstrates how to configure the Workday portal to integrate with 
 The tasks mentioned in the steps below can be accessed via the **Search Box** on the Workday Portal home page.
 :::
 
-#### Step 1: Create an Integration System User
+#### Step 1: Create an integration system user
 
 1. Access the **Create Integration System User** task and provide the following parameters:
     * **User Name**. SumoLogic_ISU
     * **New Password** and **New Password Verify**. Enter a password.
-    * **Do Not Allow UI Sessions**. Select the check box.
+    * **Do Not Allow UI Sessions**. Select the checkbox.
     * **Session Timeout Minutes**. 0 (disables session expiration).
 1. Click **OK**.
 1. Exempt the created user from the password expiration rule:
@@ -85,7 +85,7 @@ Both **View** and **Get** access are required on the **System Auditing** domain.
 #### Step 3: Register the API client
 
 1. Access the **Register API Client for Integrations** task and provide the following parameters:
-    * **Client Name.** Sumo Logic Workday Collector
+    * **Client Name.** Sumo Logic Workday collector
     * **Non-Expiring Refresh Tokens.** Yes
     * **Scope.** System, Integration, and Tenant Non-Configurable scopes are *required*.
 1. Click **OK**.
@@ -94,16 +94,16 @@ Both **View** and **Get** access are required on the **System Auditing** domain.
 1. To generate a refresh token, access the **View API Clients** task and copy the two parameters below from the top of the page:
     * **Workday REST API Endpoint.** The endpoint to use for access to the resources in your tenant.
     * **Token Endpoint**. The endpoint used to exchange an authorization code for a token (if you configure an authorization code grant).
-1. Go to the **API Clients for Integrations** tab, hover on the **"Sumo Logic Workday Collector API"** client, and click on the three-dot kebab action button.
+1. Go to the **API Clients for Integrations** tab, hover on the **"Sumo Logic Workday Collector API"** client, and click the three-dot kebab action button.
 1. In the new pop up window, click **API Client > Manage Refresh Token for Integrations**.
 1. In the **Manage Refresh Token for Integrations** window, select **”SumoLogic_ISU”** in the **Workday Account** field and click **OK**.
-1. In the newly opened window, select the **Generate New Refresh Token** check box and click **OK**.
+1. In the newly opened window, select the **Generate New Refresh Token** checkbox and click **OK**.
 1. Copy the value of the **Refresh Token** column from the opened window and click **Done**.
 
 #### Step 4: Enable your tenant to send data
 
-1. To enable your tenant to send data, access the **Edit Tenant Setup - System** task and ensure that the **Enable User Activity Logging** check box is selected.
-1. Access the **Edit Tenant Setup - Security** task and ensure that the **OAuth 2.0 Clients Enabled** check box is selected.
+1. To enable your tenant to send data, access the **Edit Tenant Setup - System** task and ensure that the **Enable User Activity Logging** checkbox is selected.
+1. Access the **Edit Tenant Setup - Security** task and ensure that the **OAuth 2.0 Clients Enabled** checkbox is selected.
 
 #### Step 5: Create a custom sign-on report
 
@@ -125,7 +125,7 @@ For customers that do not make use of the Recruiting Functional Area, the standa
     * Browser Type
     * Device is Trusted
 6. Remove the text in the **Column Heading Override** column, for **Field > Session ID** and **Field > System Account**. After configuring all the fields, you can verify all the fields using the [Excel](https://appdev-readme-resources.s3.amazonaws.com/Workday/Signons_and_Attempted_Signons_-_Copy.xlsx).
-7. If you're configuring Workday Source, go to the **Prompts** tab and look for the **Do Not Prompt at Runtime** column under the **Prompts Defaults** table. Make sure that checkboxes are disabled for the **From_Moment** and **To_Moment** rows.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Workday-SignOn-Report-Prompts-Tab.png')} alt="workday custom sign-on report prompt tab" style={{border: '1px solid gray'}} />
+7. If you're configuring Workday source, go to the **Prompts** tab and look for the **Do Not Prompt at Runtime** column under the **Prompts Defaults** table. Make sure that checkboxes are disabled for the **From_Moment** and **To_Moment** rows.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Workday-SignOn-Report-Prompts-Tab.png')} alt="workday custom sign-on report prompt tab" style={{border: '1px solid gray'}} />
 8. Go to the **Advanced** tab and click the **Enable As Web Service** checkbox under **Web Service Options**.
 9. Go to the **Share** tab, enable **Share with specific users and groups** option, add **SumoLogic_ISU** in the **Authorized Users** field, and click **OK**.
 10. Click **Done**. You can also test it by clicking the **Run** button.
@@ -135,19 +135,19 @@ For customers that do not make use of the Recruiting Functional Area, the standa
 
 ### Source configuration
 
-When you create a Workday Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Workday source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Workday Source, follow the steps below:
+To configure a Workday source, follow the steps below:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. On the Collectors page, click **Add Source** next to a Hosted Collector.
+2. On the Collectors page, find your hosted collector and click **Add Source**.
 3. Select for and select **Workday**.
-4. Enter a **Name** to display for the Source in the Sumo Logic web application. The **description** is optional.
-5. For **Source Category** (Optional), enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata/) is stored in a searchable field called `_sourceCategory`.
+4. Enter a **Name** to display for the source in the Sumo Logic web application. The **description** is optional.
+5. For **Source Category** (Optional), enter any string to tag the output collected from the source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata/) is stored in a searchable field called `_sourceCategory`.
 6. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 7. **Fields** (Optional). Click the **+Add** field link to define the fields you want to associate. Each field needs a name (key) and a value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark is shown when the field exists in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 8. **Client ID**. Paste the Client ID copied from vendor configuration [Step 3](#step-3-register-the-api-client).
 9. **Client Secret**. Paste the Client Secret copied from [Step 3](#step-3-register-the-api-client).
 10. **Refresh Token URL**. Paste the Token endpoint copied from [Step 3](#step-3-register-the-api-client).
@@ -158,8 +158,8 @@ To configure a Workday Source, follow the steps below:
     :::note
       <CollBegin/>
     :::
-15. **Polling Interval** (Optional). Adjust how often you want the Source to collect data from Workday. This is set to 10 minutes by default.
-16. When you are finished configuring the Source, click **Save**.
+15. **Polling Interval** (Optional). Adjust how often you want the source to collect data from Workday. This is set to 10 minutes by default.
+16. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the Workday source, consider installing the Sumo Logic app for [Workday](/docs/integrations/saas-cloud/workday/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -184,7 +184,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -215,10 +215,10 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 
 ## Troubleshooting
 
-After you configure your Source, you should check the status of the
+After you configure your source, you should check the status of the
 source in the Collectors page.
 
-If the Source is not functioning as expected, you may see an error next to the Source Category column as shown below: 
+If the source is not functioning as expected, you may see an error next to the Source Category column as shown below: 
 
 <img src={useBaseUrl('img/send-data/workday-troubleshooting.png')} alt="Troubleshooting" style={{border: '1px solid gray'}} width="800" />
 
@@ -242,7 +242,7 @@ To resolve this, provide the correct "tenant name".
 
 To resolve this:
 1. Provide the correct "client id" and "client secret".
-1. Enable the **OAuth 2.0 Clients Enabled** check box. Refer to the **Workday App > OAuth 2.0 Clients Enabled** section described in [Step 4](#step-4-enable-your-tenant-to-send-data).
+1. Enable the **OAuth 2.0 Clients Enabled** checkbox. Refer to the **Workday App > OAuth 2.0 Clients Enabled** section described in [Step 4](#step-4-enable-your-tenant-to-send-data).
 
 #### Error 403 | Forbidden: permission denied
 - Token is generated successfully, but the Activity Logs API returns a 403 forbidden error.
@@ -276,5 +276,5 @@ To resolve this, [create a custom sign-on report](#step-5-create-a-custom-sign-o
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

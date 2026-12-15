@@ -26,7 +26,7 @@ helm repo update
 
 ### Sumo Logic account
 
-If you don’t already have a Sumo Logic account, you can [Start a free trial](https://www.sumologic.com/sign-up/).
+If you do not already have a Sumo Logic account, you can [Start a free trial](https://www.sumologic.com/sign-up/).
 
 The following are required to set up and deploy the Sumo Logic Kubernetes collection.
 
@@ -86,7 +86,7 @@ helm upgrade \
 ```
 
 :::note
-If the release exists, it will be upgraded, otherwise it will be installed. If the namespace doesn't exists, it will be created.
+If the release exists, it will be upgraded, otherwise it will be installed. If the namespace does not exists, it will be created.
 :::
 
 You should see output similar to the following:
@@ -103,15 +103,15 @@ Thank you for installing sumologic.
 (...)
 ```
 
-More configuration examples (i.e. OpenShift) can found seen in [this document](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/configuration-examples.md).
+More configuration examples (such as OpenShift) can found seen in [this document](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/configuration-examples.md).
 
-## Viewing Data In Sumo Logic
+## Viewing data in Sumo Logic
 
 Once you have completed installation, you can [install the Kubernetes App and view the dashboards](/docs/integrations/containers-orchestration/kubernetes#installing-the-kubernetes-app) or [open Kubernetes view](/docs/observability/kubernetes/monitoring#open-kubernetes-views) in Sumo Logic. If you do not see data in Sumo Logic, you can review our [troubleshooting guide](/docs/send-data/kubernetes/troubleshoot-collection).
 
 <img src={useBaseUrl('img/kubernetes/K8s_Cluster_Overview.png')} alt="A Kubernetes Cluster Overview dashboard in Sumo Logic showing CPU utilization (12.27%), memory utilization (45.19%), disk space usage (21.06%), dropped network traffic (0%), total CPUs (4), total memory (74,964.75 MB), errors by namespace (2,443 in 'sumologic'), and pod status in various namespaces with green for running pods and red for issues."/>
 
-## Customizing Installation
+## Customizing installation
 
 We recommend creating a new `user-values.yaml` for each Kubernetes cluster you wish to install collection in and setting only the properties
 you wish to override. Once you have customized it you should use the following commands to install or upgrade.
@@ -136,13 +136,13 @@ If you want to override the names of the resources created by the chart, see
 ### Using a custom container registry
 
 Container images used by this Helm Chart are currently hosted on [Amazon Public ECR][aws-public-ecr-docs] which requires authentication to
-provide a higher quota for image pulls. To find a comprehensive information on this please refer to [Amazon Elastic Container Registry
+provide a higher quota for image pulls. To find a comprehensive information on this refer to [Amazon Elastic Container Registry
 pricing][aws-ecr-pricing].
 
-Please refer to [our instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#authenticating-with-container-registry) on how to provide
-credentials in order to authenticate with Public ECR.
+Refer to [our instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#authenticating-with-container-registry) on how to provide
+credentials to authenticate with Public ECR.
 
-An alternative would be to host Sumo Logic container images in one's container registries. To do so please refer to the following
+An alternative would be to host Sumo Logic container images in one's container registries. To do so refer to the following
 [instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#hosting-sumo-logic-images)
 
 [aws-public-ecr-docs]: https://aws.amazon.com/blogs/aws/amazon-ecr-public-a-new-public-container-registry/
@@ -154,7 +154,7 @@ Refer to the [FIPS compliant binaries](security-best-practices.md#fips-compliant
 
 ### Proxy
 
-If you are installing the collection in a cluster that requires proxying outbound requests, please see the following
+If you are installing the collection in a cluster that requires proxying outbound requests, see the following
 [additional properties](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/installing-behind-proxy.md) you will need to set.
 
 ### Collecting container logs
@@ -169,9 +169,9 @@ Refer to [Collecting Metrics](/docs/send-data/kubernetes/collecting-metrics/).
 
 Refer to [Collecting Kubernetes Events document](/docs/send-data/kubernetes/collecting-events/)
 
-## Upgrading Sumo Logic Collection
+## Upgrading Sumo Logic collection
 
-To upgrade our helm chart to a newer version, you must first run update your local helm repo.
+To upgrade our helm chart to a newer version, you need to first run update your local helm repo.
 
 ```bash
 helm repo update
@@ -206,7 +206,7 @@ helm history my-release
 helm rollback my-release <REVISION-NUMBER>
 ```
 
-## Uninstalling Sumo Logic Collection
+## Uninstalling Sumo Logic collection
 
 To uninstall/delete the Helm chart:
 
@@ -220,7 +220,7 @@ The command removes all the Kubernetes components associated with the chart and 
 
 ### Post uninstallation cleanup
 
-In order to clean up the Kubernetes secret and associated hosted collector one can use the optional cleanup job by setting
+To clean up the Kubernetes secret and associated Sumo Logic hosted collector one can use the optional cleanup job by setting
 `sumologic.cleanupEnabled` to `true`.
 
 Alternatively the secret can be removed manually with:
@@ -231,14 +231,14 @@ kubectl delete secret sumologic
 
 and the associated hosted collector can be deleted in the Sumo Logic UI.
 
-## Troubleshooting Installation
+## Troubleshooting installation
 
 See the [Troubleshooting document](/docs/send-data/kubernetes/troubleshoot-collection/installation).
 
 ## Installing in OpenShift platform
 
 The daemonset/statefulset fails to create the pods in Openshift environment due to the request of elevated privileges, like HostPath mounts,
-privileged: true, etc.
+privileged: true, and so on.
 
 If you wish to install the chart in the Openshift Platform, it requires a SCC resource which is only created in Openshift (detected via API capabilities in the chart), you can add the following configuration to `user-values.yaml`:
 
@@ -269,15 +269,15 @@ or exclude namespaces for Prometheus Operator installed with Sumo Logic Kubernet
 
 ## Non-helm installation
 
-If you do not want to use Helm to manage the installation, please use `helm template` to generate Kubernetes templates and apply them using
+If you do not want to use Helm to manage the installation, use `helm template` to generate Kubernetes templates and apply them using
 Kubectl.
 
-> **Warning:** > Before upgrade, please delete the old jobs:
+> **Warning:** > Before upgrade, delete the old jobs:
 
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-setup`
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-ot-operator-instr` (needed only if `opentelemetry-operator.enabled=true`)
 
-Simply replace:
+Replace:
 
 ```bash
 helm upgrade \
