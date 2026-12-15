@@ -41,7 +41,7 @@ If you cannot configure the source to support your vendor API, you can request t
 When you create a Universal Connector source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use, or create a new one. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection**, select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a hosted collector.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Universal Connector**.
 1. Enter a **Name** for the source. The description is optional.
 1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.

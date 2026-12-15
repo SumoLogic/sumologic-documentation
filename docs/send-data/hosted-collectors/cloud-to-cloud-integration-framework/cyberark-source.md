@@ -43,7 +43,7 @@ When you create a CyberArk EPM source, you add it to a hosted collector. Before 
 
 To configure a CyberArk EPM source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the **Collectors** page, click **Add Source** next to a hosted collector.
+1. On the **Collectors** page, find your hosted collector and click **Add Source**.
 1. Search for and select **CyberArk EPM**.
 1. **Name**. Enter a name to display for the source in the Sumo Logic web application.
 1. **Description**. (Optional)

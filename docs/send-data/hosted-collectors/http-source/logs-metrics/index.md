@@ -34,7 +34,7 @@ As a best practice, Sumo Logic recommends batching data into each POST request t
 To configure an HTTP Logs and Metrics source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
-1. In the Collectors page, click **Add Source** next to a hosted collector.
+1. In the Collectors page, find your hosted collector and click **Add Source**.
 1. Select **HTTP Logs & Metrics**. 
 1. Enter a **Name** to display for the source in the Sumo Logic web application. Description is optional.
 1. (Optional) For **Source Host **and** Source Category**, enter any string to tag the output collected from the source. (Category metadata is stored in a searchable field called _sourceCategory.)
