@@ -1,6 +1,6 @@
 ---
 id: send-mcp-traces-to-sumo-logic
-title: Send MCP traces to Sumo Logic
+title: Send MCP Traces to Sumo Logic
 sidebar_label: Send MCP Traces
 keywords:
   - apps
@@ -8,7 +8,7 @@ keywords:
   - mcp
   - model context protocol
   - opentelemetry
-description: Learn how to send MCP server and client traces to Sumo Logic for the AI Observability MCP Observability dashboard.
+description: Learn how to send MCP server and client traces to Sumo Logic with OpenTelemetry, so the AI Observability MCP Observability dashboard shows your data.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="AI Observability icon" width="60"/>
 
-The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every MCP request, so you don't change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP Observability** dashboard.
+The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every MCP request, so you do not change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP Observability** dashboard.
 
 Each MCP call produces two spans in the same trace:
 
@@ -28,7 +28,7 @@ Each MCP call produces two spans in the same trace:
 
 ## Prerequisites
 
-- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys. We recommend a dedicated source category for MCP, for example `ai/mcp/opentelemetry`.
+- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you do not need to set headers or API keys. We recommend a dedicated source category for MCP, for example `ai/mcp/opentelemetry`.
 - Use Python 3.10 or later and the MCP Python SDK 2.x.
 
 ## Send MCP traces to Sumo Logic
@@ -55,7 +55,7 @@ Each MCP call produces two spans in the same trace:
 
 ### stdio servers
 
-A stdio server is started by its client, which passes it only a few environment variables such as `PATH` and `HOME`. Variables you export in your shell don't reach it. Pass them to the server where it's started:
+A stdio server is started by its client, which passes it only a few environment variables such as `PATH` and `HOME`. Variables you export in your shell do not reach it. Pass them to the server where it's started:
 
 - **Your own client code:** pass the environment in `StdioServerParameters`:
   ```python
@@ -85,7 +85,7 @@ A stdio server is started by its client, which passes it only a few environment 
 In both cases, the client still runs with `opentelemetry-instrument` and the exports from step 2.
 
 :::note
-If you call a third-party MCP server that you don't run, only your client spans reach Sumo Logic. Client spans don't carry the error type, and the **MCP Error Rate by Server**, **MCP Server Scorecard**, and **Resources and Prompts Usage** panels stay empty because they count server spans.
+If you call a third-party MCP server that you do not run, only your client spans reach Sumo Logic. Client spans do not carry the error type, and the **MCP Error Rate by Server**, **MCP Server Scorecard**, and **Resources and Prompts Usage** panels stay empty because they count server spans.
 :::
 
 ## See what happens inside an MCP tool
@@ -110,7 +110,7 @@ When your agent also sends LLM traces with [OpenTelemetry](/docs/integrations/ai
 | Agent and Workflow Intelligence | The agent's tool calls, counted once. Use **Agent Runs** for one row per run, and **Trace Explorer** for every step of a run, including MCP and database calls. |
 | MCP Observability | The MCP client and server spans. |
 
-To follow one run across dashboards, set the `trace_id` filter to its trace ID. The `conversation_id` filter doesn't apply to MCP spans, because they don't carry `gen_ai.conversation.id`.
+To follow one run across dashboards, set the `trace_id` filter to its trace ID. The `conversation_id` filter does not apply to MCP spans, because they do not carry `gen_ai.conversation.id`.
 
 ## Verify data collection
 

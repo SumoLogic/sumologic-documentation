@@ -59,7 +59,7 @@ Both OpenTelemetry and OpenLLMetry are enabled. Remove one.
 
 ### MCP Observability is empty
 
-Your MCP server or client isn't exporting spans. Install the OpenTelemetry packages, set `OTEL_EXPORTER_OTLP_ENDPOINT`, and start it with `opentelemetry-instrument`. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
+Your MCP server or client is not exporting spans. Install the OpenTelemetry packages, set `OTEL_EXPORTER_OTLP_ENDPOINT`, and start it with `opentelemetry-instrument`. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
 
 ### MCP Error Rate by Server and MCP Server Scorecard are empty
 
@@ -75,7 +75,7 @@ Expected when both the MCP client and server send traces: each call has a client
 
 ### Downstream Dependencies Inside Tools is empty
 
-The MCP server doesn't trace the libraries its tools use. Run `opentelemetry-bootstrap -a install` in the server's environment and restart the server.
+The MCP server does not trace the libraries its tools use. Run `opentelemetry-bootstrap -a install` in the server's environment and restart the server.
 
 ### Client vs Server Latency by Method is empty
 
@@ -83,4 +83,4 @@ The panel needs traces from both the MCP client and the MCP server for the same 
 
 ### Server-Initiated Requests, Client Connections per MCP Server, or Ping Failures is empty
 
-These panels show MCP features that many setups don't use. **Server-Initiated Requests** needs a server that calls sampling (`sampling/createMessage`), elicitation (`elicitation/create`), or `roots/list`. **Client Connections per MCP Server** needs the `initialize` handshake, which MCP protocol version 2026-07-28 doesn't use. **Ping Failures** needs clients or servers that send `ping`. An empty panel is expected if you don't use these features.
+These panels show MCP features that many setups do not use. **Server-Initiated Requests** needs a server that calls sampling (`sampling/createMessage`), elicitation (`elicitation/create`), or `roots/list`. **Client Connections per MCP Server** needs the `initialize` handshake, which MCP protocol version 2026-07-28 does not use. **Ping Failures** needs clients or servers that send `ping`. An empty panel is expected if you do not use these features.
