@@ -59,8 +59,8 @@ The overall ratings for content are listed on a scale of 0 to 5, with 5 being th
 
 ## Contributing Guidelines
 
-Content can include vendor-based/custom applications, dashboards, search queries, field extraction rules (FERs), tooling, etc. Complete each of the required fields in the [Sumo Logic Community Content Submission](https://forms.gle/KQBLBuMuUw85xtRi9) form, and follow the guidelines below:
-- Verify that all sensitive data has been removed or redacted BEFORE submitting content. This includes PII, credentials, network data, etc. If you provided screenshots, either blur or mark over this sensitive data.
+Content can include vendor-based/custom applications, dashboards, search queries, field extraction rules (FERs), tooling and so on. Complete each of the required fields in the [Sumo Logic Community Content Submission](https://forms.gle/KQBLBuMuUw85xtRi9) form, and follow the guidelines below:
+- Verify that all sensitive data has been removed or redacted BEFORE submitting content. This includes PII, credentials, network data and so on. If you provided screenshots, either blur or mark over this sensitive data.
 - All application, dashboard, and search content should be in JSON format (exported from Sumo Logic). Use a descriptive naming convention for files, preferably Company-Product-Function (example: **aws-kinesis-errors.json**).
 - When possible, include a screenshot of your dashboards in .png or .jpg format. Name your screenshots the same as their respective JSON content.
 - If you have notes on how to collect data for specific content, provide those steps as well.

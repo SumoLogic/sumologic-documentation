@@ -71,7 +71,7 @@ The purpose of this playbook is the automated detection of a large number of mal
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag, etc.)
+- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on.)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control.
 
@@ -82,7 +82,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts, such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag, etc.)
+- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on.)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control;
 
@@ -92,7 +92,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 
 *Worm Infection*
 
-The purpose of this playbook is to recognize worms from several indicators such as very high frequency of local area network communication, automated outgoing emails, etc.
+The purpose of this playbook is to recognize worms from several indicators such as very high frequency of local area network communication, automated outgoing emails and so on.
 
 ### 5 - AntiVirus Infection
 
@@ -140,7 +140,7 @@ Playbook to block a user that is navigating on a suspicious domain.
 
 A brute force attack is a trial-and-error method used to obtain information such as a user password or personal identification number (PIN) or any other personal data. In a brute force attack, automated software is used to generate a large number of consecutive guesses as to the value of the desired data. In general, it is a systematical check of all possible passwords and passphrases combinations until the correct one is found. Scripts are usually used in these attacks to automate the process of arriving at the correct username/password combination.
 
-Brute force attacks are usually mitigated by WAF technologies provided by popular market vendors such as Cloudflare, Akamay, Arbor Networks, Amazon Cloud Front, etc. In this case, the attack is not even perceived but mitigated automatically. With reference to the current tools on the market, among the mostly used brute force tools are THC Hydra and Patator. This playbook implies that these preventive systems are not in place or have been evaded.
+Brute force attacks are usually mitigated by WAF technologies provided by popular market vendors such as Cloudflare, Akamay, Arbor Networks, Amazon Cloud Front and so on. In this case, the attack is not even perceived but mitigated automatically. With reference to the current tools on the market, among the mostly used brute force tools are THC Hydra and Patator. This playbook implies that these preventive systems are not in place or have been evaded.
 
 :::note
 Attackers can derive the pattern to define user accounts or corporate email addresses just analyzing the syntax of a valid target email address and demographic details of employees (for example, gathered on social networks such as LinkedIn, Facebook, etc). At that stage, it is easy to derive the list of potential accounts, and the password is the last piece of info that needs to be guessed.
@@ -402,7 +402,7 @@ Playbook created for lateral movement workflow. Starting from a suspicious alert
 
 *Threat Intel*
 
-Playbook defined can be used in leveraging threat intelligence from various sources, for example, FireEye, Securonix, VirusTotal, etc. 
+Playbook defined can be used in leveraging threat intelligence from various sources, for example, FireEye, Securonix, VirusTotal and so on. 
 
 <SamplePlaybooks/>
 
@@ -660,7 +660,7 @@ Exchange recon and malicious attachment remediation playbook.
 
 *Exfiltration*
 
-Scheduled transfer or data exfiltration may be performed only at certain times of the day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as Exfiltration Over Command and Control Channel and Exfiltration Over Alternative Protocol. This playbook can be used in case exfiltration tactic is applied, on different platforms such as Linux, macOS, Windows OS with network access. Particular data sources can be net-flow/enclave net-flow, process use of the network, process monitoring, etc.
+Scheduled transfer or data exfiltration may be performed only at certain times of the day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as Exfiltration Over Command and Control Channel and Exfiltration Over Alternative Protocol. This playbook can be used in case exfiltration tactic is applied, on different platforms such as Linux, macOS, Windows OS with network access. Particular data sources can be net-flow/enclave net-flow, process use of the network, process monitoring and so on.
 
 ### 76 - Security Incident
 
@@ -677,7 +677,7 @@ Presentation of a working model in case of security incident situation. This pla
 The purpose of this playbook is to detect anomalies in websites to conclude whether they are phishing sites or of reputable origin. This can be detected in a number of ways, such as:
 - Authentication token check
 - Site reputation lookup
-- Login form information destination domain lookup, etc.
+- Login form information destination domain lookup and so on.
 
 <SamplePlaybooks/>
 
@@ -751,7 +751,7 @@ Playbook to triage a network activity.
 
 *Privilege Escalation*
 
-This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins, etc.). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
+This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins and so on.). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
 
 ### 88 - User Account Investigation Active Directory
 
@@ -2637,7 +2637,7 @@ This playbook performs information gathering in the context of a ransomware even
 
 *Worm Infection*
 
-This playbook's purpose is to recognize worms from several indicators, such as very high frequency of local area network communication, automated outgoing emails, etc. It's an advanced version that offers a more efficient flow and process.
+This playbook's purpose is to recognize worms from several indicators, such as very high frequency of local area network communication, automated outgoing emails and so on. It's an advanced version that offers a more efficient flow and process.
 
 ### 353 - Bruteforce on Service Advanced
 
@@ -2951,7 +2951,7 @@ This playbook is best suited for cases of lateral movement. Starting from a susp
 
 *Threat Intel*
 
-This playbook can be used to leverage threat intelligence from various sources, such as FireEye, Securonix, VirusTotal, etc. 
+This playbook can be used to leverage threat intelligence from various sources, such as FireEye, Securonix, VirusTotal and so on. 
 
 <SamplePlaybooks/>
 
@@ -3091,7 +3091,7 @@ The purpose of this playbook is to detect the transfer of confidential files thr
 
 *General*
 
-This playbook starts with a file analysts may receive from different sources (SIEM, email, etc.). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
+This playbook starts with a file analysts may receive from different sources (SIEM, email and so on.). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
 
 <SamplePlaybooks/>
 
