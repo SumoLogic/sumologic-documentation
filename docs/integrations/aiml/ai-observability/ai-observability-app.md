@@ -96,7 +96,7 @@ Your application emits OTel trace spans with `gen_ai.*` attributes, the spans ar
 | LLM span | A span representing a direct call to a language model. Key attributes: `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.response.finish_reasons`. |
 | Tool span | A span representing a tool or function execution triggered by the LLM. Key attributes: `gen_ai.tool.name`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.task.status`. |
 | Workflow span | A span representing an agent or chain orchestration that groups multiple LLM and tool spans. |
-| Conversation | A multi-turn session made up of several LLM calls, possibly across multiple traces, linked by a shared `gen_ai.conversation.id`. Your application must set this attribute; it is not populated by default. |
+| Conversation | A multi-turn session made up of several LLM calls, possibly across multiple traces, linked by a shared `gen_ai.conversation.id`. Your application needs to set this attribute; it is not populated by default. |
 | Turn | One LLM call (span with `gen_ai.request.model`) within a conversation. In agent flows, a single user message can produce several turns. |
 | Provider | The LLM backend serving the request, such as OpenAI, Gemini, or Groq. Captured in `gen_ai.provider.name`. |
 | Model | The specific model used, such as `gpt-4o-mini`, `openai/gpt-oss-20b`, or `gemini-2.5-flash`. Captured in `gen_ai.request.model`. |

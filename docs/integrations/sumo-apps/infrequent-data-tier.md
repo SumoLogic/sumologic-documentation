@@ -80,7 +80,7 @@ Infrequent Data Tiers enable you to ingest log or machine data at a minimal cost
 
 With [Infrequent Data Tiers](/docs/manage/partitions/data-tiers), you only pay for the amount of data scanned during each search. This on-demand pricing model enables cost-effective analysis of high-volume data that is accessed infrequently, ensuring you pay only for the specific datasets you analyze.
 
-The Search Audit Index must be enabled by an administrator. To enable the Search Audit Index:
+The Search Audit Index needs to be enabled by an administrator. To enable the Search Audit Index:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
 1. Under **Sumo Logic Auditing**, select **Enable Search Audit Record**. <br/><img src={useBaseUrl('img/security/Search_Audit_Index_Enabled.png')} alt="Enable Search Audit Index Record checkbox" style={{border: '1px solid gray'}} width="600" />

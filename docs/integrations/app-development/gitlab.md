@@ -53,7 +53,7 @@ This guide provides instructions for collecting logs for the Sumo Logic App for 
 
 Configuring log collection consists of the following tasks:
 
-* **Configuring a Hosted Collector in Sumo Logic to receive GitLab Events:** A Hosted Collector is installed to receive the Webhooks from GitLab. The Webhooks configuration helps to notify the app or web application when certain events occur in GitLab. Using the Webhooks the remote applications do not have to monitor whether changes have occurred
+* **Configuring a Hosted Collector in Sumo Logic to receive GitLab Events:** A Hosted Collector is installed to receive the Webhooks from GitLab. The Webhooks configuration helps to notify the app or web application when certain events occur in GitLab. Using the Webhooks the remote applications do not need to monitor whether changes have occurred
 * **Registering a Webhook in GitLab:** Webhooks are registered in GitLab for various events by the GitLab administration console.
 
 For information on GitLab webhooks, refer to [GitLab documentation](https://docs.gitlab.com/ee/user/project/integrations/webhooks.html).

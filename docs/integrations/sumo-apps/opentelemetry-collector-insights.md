@@ -33,7 +33,7 @@ Before configuring the OTEL Collector integration, you need to create an OTLP so
 
 ### For metrics collection
 
-The OpenTelemetry Collector must be configured to export its own metrics using the built-in telemetry capabilities. This requires:
+The OpenTelemetry Collector needs to be configured to export its own metrics using the built-in telemetry capabilities. This requires:
 - OpenTelemetry Collector version 0.130.1-sumo-0 or later
 - Collector configured with telemetry metrics enabled at `detailed` level
 - Access to OTLP endpoint for metrics export
@@ -41,7 +41,7 @@ The OpenTelemetry Collector must be configured to export its own metrics using t
 
 ### For logs collection
 
-The OpenTelemetry Collector must be configured to export its own logs using the built-in telemetry capabilities. This requires:
+The OpenTelemetry Collector needs to be configured to export its own logs using the built-in telemetry capabilities. This requires:
 - Collector configured with telemetry logs enabled at `debug` level (automatically configured in the provided template)
 - JSON encoding for structured log output (automatically configured in the provided template)
 - Access to OTLP endpoint for logs export

@@ -65,7 +65,7 @@ _sourceCategory="jira_cloud" *issue*
 This section provides instructions for configuring log collection for the Jira Cloud App.
 
 Configuring log collection consists of the following tasks:
-* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A Hosted Collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not have to monitor whether changes have occurred
+* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A Hosted Collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not need to monitor whether changes have occurred
 * **Registering a Webhook in Jira Cloud:** Webhooks are registered in Jira for various events by Jira administration console or Jira REST API methods. These Webhooks can be used as an alert to the remote application when the issues are updated or sprints are started.
 
 For more information, see the [documentation](https://developer.atlassian.com/server/jira/platform/webhooks/) for Webhooks in Jira Cloud.

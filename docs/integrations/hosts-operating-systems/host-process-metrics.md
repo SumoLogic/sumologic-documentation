@@ -154,7 +154,7 @@ Example: For defining multiple patterns for multiple processes you can use the p
 * If the telegraf conf changes are not reflecting, make sure to restart Telegraf using the command
     * Windows: `./telegraf.exe --service restart`
     * Linux: `sudo service telegraf restart`
-* If certain metrics are not coming you may have to run the telegraf agent as root. Check the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for more information.
+* If certain metrics are not coming you may need to run the telegraf agent as root. Check the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for more information.
 
 ## Sample queries
 

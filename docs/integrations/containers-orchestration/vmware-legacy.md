@@ -134,7 +134,7 @@ Connect to <your vCenter Server> failed. Server SHA-1 thumbprint: <Your vCenter 
 ### Step 2: Download and Install the Collector on vMA
 
 1. Download the appropriate Collector executable from this topic: [Download a Collector from a Static URL](/docs/send-data/installed-collectors/collector-installation-reference/download-collector-from-static-url).
-2. On the vMA machine, use **wget** or **curl** to download the file from the URL. The URL must be enclosed in double-quotes to work with **wget**. For example:
+2. On the vMA machine, use **wget** or **curl** to download the file from the URL. The URL needs to be enclosed in double-quotes to work with **wget**. For example:
 ```bash
 sudo wget "https://collectors.sumologic.com/rest/download/linux/64" \
 -O SumoCollector.sh

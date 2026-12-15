@@ -28,7 +28,7 @@ Sumo Logic’s Puppet Logs source and Puppet Reports source use an installed col
 
 ### Puppet reports
 
-Puppet reports are in YAML format. They must be converted to JSON prior to ingestion to Sumo Logic.
+Puppet reports are in YAML format. They need to be converted to JSON prior to ingestion to Sumo Logic.
 
 <Tabs
   className="unique-tabs"
@@ -205,7 +205,7 @@ Follow the steps on [Local File Source](/docs/send-data/installed-collectors/sou
 
 ### Step 5: Configure Puppet Reports script source
 
-Puppet reports are in YAML format. They must be converted into JSON format before Sumo Logic ingests them.
+Puppet reports are in YAML format. They need to be converted into JSON format before Sumo Logic ingests them.
 
 This section has instructions for setting up a Script source that runs a shell script to convert the YAML files to JSON for ingestion by the Sumo Logic collector. Alternatively, you can convert the YAML files with a third party tool and provide the configure a local file source on installed collection to obtain the JSON from the directory you specify.  
 
@@ -214,9 +214,9 @@ This section has instructions for setting up a Script source that runs a shell s
 
 The following requirements apply to the script source:
 
-* The user running the collector process must have read and write access to the Puppet Reports directory.
+* The user running the collector process needs to have read and write access to the Puppet Reports directory.
 * The collector executes the script as the user running the collector process. The script outputs data to your machine's stdout or stderror output streams to be collected. For more information, see [Script Source](/docs/send-data/installed-collectors/sources/script-source).
-* The machine where you run the script must have Ruby installed.
+* The machine where you run the script needs to have Ruby installed.
 * The script generates a log in the configured working directory that you can review in case of issues.
 
 For more information, see [Script Source](/docs/send-data/installed-collectors/sources/script-source).

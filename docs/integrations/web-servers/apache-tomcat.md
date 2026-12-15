@@ -15,7 +15,7 @@ The Apache Tomcat app is a unified logs and metrics app that helps you monitor t
 
 ## Collecting logs and metrics for Apache Tomcat
 
-Before installing the Sumo Logic app, Apache Tomcat must be set up and configured to log events.
+Before installing the Sumo Logic app, Apache Tomcat needs to be set up and configured to log events.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Apache Tomcat. Configuring log and metric collection for the Apache Tomcat app includes the following tasks.
 

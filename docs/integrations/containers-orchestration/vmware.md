@@ -329,10 +329,10 @@ The `-pE` flag is used to specify whether the password is encrypted or not. The 
 ### Troubleshooting
 
 * The scripts need read and write access to the directory to generate logs and maintain timestamps.
-* Python must be installed, as the scripts use Python.
+* Python needs to be installed, as the scripts use Python.
 * Scripts generate logs that can be reviewed if problems arise.
 * The logs are generated for each run under the configured working directory.
-* The scripts must connect to a vCenter server and _not_ an ESXi server, as many of the APIs are not supported on ESXi servers.
+* The scripts need to connect to a vCenter server and _not_ an ESXi server, as many of the APIs are not supported on ESXi servers.
 * If the collector is not running but the script is, the metrics and events will be lost. In such a case, once the collector is running again, update the timestamps in the files `.timelog_events` and `.timelog_metrics` to the required start time. This will allow you to retrieve the old data. After the script retrieves the old data, it continues with normal processing.
 * vSphere pyvmomi sdk throws Parse Exception for some [events](https://github.com/vmware/pyvmomi/issues/746).
     * If you face any issues like these, remove the corresponding event from the events list in the file vmware_constants.py.

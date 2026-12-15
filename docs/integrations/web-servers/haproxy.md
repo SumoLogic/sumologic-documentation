@@ -270,7 +270,7 @@ Based on your infrastructure and networking setup, choose one of these methods t
 
     All logging settings are located in [Haproxy.conf](https://www.haproxy.com/blog/introduction-to-haproxy-logging/).
 
-    For the dashboards to work properly, must set the log format:
+    For the dashboards to work properly, you need to set the log format:
    ```bash
    %ci:%cp\ [%tr]\ %ft\ %b/%s\ %TR/%Tw/%Tc/%Tr/%Ta\ %ST\ %B\ %CC\ %CS\ %tsc\ %ac/%fc/%bc/%sc/%rc\ %sq/%bq\ %hr\ %hs\ %{+Q}r
    ```

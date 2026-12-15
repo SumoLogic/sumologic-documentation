@@ -61,7 +61,7 @@ Before configuring the collection, you will require the following items:
 
 2. Namespace where all the Kafka pods will be created or deployed.
 
-3. Download the [kafka-metrics-sumologic-telegraf.yaml](https://drive.google.com/file/d/1pvMqYiJu7_nEv2F2RsPKIn_WWs8BKcxQ/view?usp=sharing). If you already have an existing yaml, you will have to merge the contents of both files. This file contains the Kafka resource.
+3. Download the [kafka-metrics-sumologic-telegraf.yaml](https://drive.google.com/file/d/1pvMqYiJu7_nEv2F2RsPKIn_WWs8BKcxQ/view?usp=sharing). If you already have an existing yaml, you will need to merge the contents of both files. This file contains the Kafka resource.
 
 ### Deploying Sumo Logic Kubernetes collection
 

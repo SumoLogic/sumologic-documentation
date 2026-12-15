@@ -72,7 +72,7 @@ getsockopt: connection refused"}
 
 This section explains how to collect logs and metrics for the Sumo Logic Kubernetes app.
 
-Your logs and metrics must include the metadata fields the app dashboards use. The app creates these fields when you [install it](#installing-the-kubernetes-app).
+Your logs and metrics need to include the metadata fields the app dashboards use. The app creates these fields when you [install it](#installing-the-kubernetes-app).
 
 Refer to the [Deployment Guide](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/README.md#documentation) in our sumologic-kubernetes-collection GitHub repository for detailed instructions on how to collect Kubernetes logs, metrics, and events; enrich them with deployment, pod, and service-level metadata; and send them to Sumo Logic.
 
@@ -83,7 +83,7 @@ The Deployment Guide covers advanced configurations, best practices, performance
 Now that you have set up the collection for the Kubernetes app, install the Sumo Logic app for Kubernetes to use the pre-configured Kubernetes dashboards that provide visibility into your Kubernetes environment.
 
 :::note
-The Kubernetes app has no **Field Name** configuration step. Helm chart collection must already be set up before you install the app, as described in [Collecting logs and metrics for the Kubernetes app](#collecting-metrics-and-logs-for-the-kubernetes-app).
+The Kubernetes app has no **Field Name** configuration step. Helm chart collection needs to already be set up before you install the app, as described in [Collecting logs and metrics for the Kubernetes app](#collecting-metrics-and-logs-for-the-kubernetes-app).
 :::
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';

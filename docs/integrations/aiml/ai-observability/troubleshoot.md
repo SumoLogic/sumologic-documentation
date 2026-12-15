@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 #### OpenTelemetry
 
-Check that `OTEL_EXPORTER_OTLP_ENDPOINT` is set to your source URL. Short-lived scripts must call `provider.shutdown()` before they exit.
+Check that `OTEL_EXPORTER_OTLP_ENDPOINT` is set to your source URL. Short-lived scripts need to call `provider.shutdown()` before they exit.
 
 #### OpenLLMetry
 

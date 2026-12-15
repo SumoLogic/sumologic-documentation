@@ -1163,7 +1163,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
           .Build();
       ```
 
-      The name in `AddSource` must match the `sourceName` you pass to `UseOpenTelemetry`. Otherwise the spans are created but never exported. Do not register a meter provider. Sumo Logic drops OTLP histogram metrics, so send traces only.
+      The name in `AddSource` needs to match the `sourceName` you pass to `UseOpenTelemetry`. Otherwise the spans are created but never exported. Do not register a meter provider. Sumo Logic drops OTLP histogram metrics, so send traces only.
 
   1. Flush spans before the process exits. This matters for short-lived programs:
 
