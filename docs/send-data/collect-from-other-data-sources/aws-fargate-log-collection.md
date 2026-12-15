@@ -88,10 +88,6 @@ https://endpoint3.collection.us2.sumologic.com/receiver/v1/http/ExampleToken5Uil
              "Format": "json_lines"      }
 ```
 
-:::important
-Create the log group, the task definition, and the service in the same AWS Region.
-:::
-
 ##### IAM roles
 
 A Fargate task uses two separate IAM roles:
@@ -153,7 +149,7 @@ To keep this configuration, create a [log group](https://docs.aws.amazon.com/Ama
 "arn:aws:iam::<account_id>:role/ecsTaskExecutionRole"
 ```
 
-You can also use a log group with a different name. To do this, update the log router's `logConfiguration` with the new group name:
+You can also create a log group with a different name. To do this, update the task definition JSON with the new CloudWatch group name as shown in bold in the following example:
 
 ```
 "logConfiguration": {
@@ -209,7 +205,7 @@ The subnet needs a route to the internet (an internet gateway or a NAT gateway).
 You can use the following command to determine the security group for the VPC ID:
 
 ```
-aws ec2 describe-security-groups --filters Name=vpc-id,Values=VPC_ID --region <region>
+aws ec2 describe-security-groups --filters Name=vpc-id,Values=VPC_ID --region us-west-1
 ```
 
 ### Step 3: Verify logs in Sumo Logic
@@ -219,10 +215,8 @@ The previous steps showed you how to configure container log collection. This se
 To verify your container logs are coming into Sumo Logic, run an interactive search such as shown in the following example:
 
 ```sumo
-_sourceCategory=ECS/FireLens/Fargate
+_sourceCategory=ECS/Fargate
 ```
-
-If you used a different value in the `X-Sumo-Category` header, search for that value instead.
 
 ## Collect EC2 container logs
 
