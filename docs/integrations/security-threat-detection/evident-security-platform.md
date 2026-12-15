@@ -206,7 +206,7 @@ This page demonstrates how to configure log collection for the Evident.io ESP Ap
     1. **Name.** Enter Evident.io SNS Integration.  
     2. **Source Category.** Enter security_evident.
 3. In the **Advanced** section, configure:
-    1. **Enable Timestamp Parsing.** Activate the check box Extract timestamp information from log files.
+    1. **Enable Timestamp Parsing.** Activate the checkbox Extract timestamp information from log files.
     1. **Time Zone.** Select Ignore time zone from log file, and select (UTC) Etc/UTC
 4. **Processing Rules.** Create the following [Mask Rule](/docs/send-data/collection/processing-rules/mask-rules):
     1. **Name.** Enable proper timestamp parsing.
@@ -256,7 +256,7 @@ For details, see [http://docs.aws.amazon.com/sns/latest/dg/large-payload-raw-mes
 1. Select the AWS Topic.
 2. Click **Other subscription actions**.
 3. Click **Edit subscription attributes**.
-4. Select the **Raw message delivery** check box.
+4. Select the **Raw message delivery** checkbox.
 5. Click **Set subscription attributes.**
 
 ## Installing the Evident.io ESP app

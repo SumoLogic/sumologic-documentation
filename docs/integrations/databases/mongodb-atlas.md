@@ -281,7 +281,7 @@ A single instance of the collector is responsible for collecting logs from a sin
 
 In this section, you deploy the SAM application, which creates the necessary resources in your AWS account. To deploy the Sumo Logic MongoDB Atlas SAM application, do the following:
 1. Go to [https://serverlessrepo.aws.amazon.com/applications](https://serverlessrepo.aws.amazon.com/applications).
-1. Search for **sumologic-mongodb-atlas**, select the **Show apps that create custom IAM roles or resource policies** check box, and click the app link when it appears.
+1. Search for **sumologic-mongodb-atlas**, select the **Show apps that create custom IAM roles or resource policies** checkbox, and click the app link when it appears.
 1. When the Sumo Logic app page appears, click **Deploy**.
 1. In the **AWS Lambda** > **Functions** > **Application Settings** panel, specify the following parameters in the corresponding text fields:
    * **HTTPLogsEndpoint**: Copy and paste the URL for the HTTP Logs source from this [Step 2](#step-2-add-a-hosted-collector-and-http-source).

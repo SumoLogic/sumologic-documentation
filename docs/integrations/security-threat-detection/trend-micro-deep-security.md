@@ -46,7 +46,7 @@ To forward Deep Security system events to Sumo Logic, do the following:
 
 1. In Deep Security, go to **Administration > System Settings > SIEM**.
 2. Configure **SIEM**:
-    1. **Forward System Events to a remote computer (via Syslog).** Activate this check box.
+    1. **Forward System Events to a remote computer (via Syslog).** Activate this checkbox.
     2. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
     3. **UDP port to which events should be sent.** Enter 514.
     4. **Syslog Facility.** Select Local 0.
