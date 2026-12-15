@@ -251,7 +251,7 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
      ```
     * Look in Sumo Logic for the source category, and get the SubscribeURL field value. You need to confirm the subscription by entering the SubscribeURL field value in the **Subscription confirmation URL** field.
     * Go to **AWS Account > SNS service**, and select the subscription you just created. Then, choose **Confirm Subscription**, paste the SubscribeURL, and click **Confirm Subscription**.
-7. Select the subscription, then under **Other Subscription actions** or **Actions**, select **Edit Subscription Attributes**, check the check box for **Raw message delivery**, and click **Set Subscription attributes**. This delivers a message to Sumo Logic source with only one field as raw.
+7. Select the subscription, then under **Other Subscription actions** or **Actions**, select **Edit Subscription Attributes**, check the checkbox for **Raw message delivery**, and click **Set Subscription attributes**. This delivers a message to Sumo Logic source with only one field as raw.
 8. After completing successful subscription, Configure Notifications Using the Amazon SES Console. For detailed instructions, see the [Amazon documentation](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/configure-sns-notifications.html#configure-feedback-notifications-console).
 
 :::note

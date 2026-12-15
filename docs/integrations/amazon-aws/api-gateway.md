@@ -251,10 +251,10 @@ Call the [UpdateStage](https://docs.aws.amazon.com/apigatewayv2/latest/api-refer
    5. **Fields**. Add below fields in it:
       1. Add an **account** field and assign it a value that is a friendly name/alias to your AWS account from which you are collecting logs. This name will appear in the [AWS Observability view](/docs/dashboards/explore-view/#aws-observability). Logs can be queried via the `account` field.
       2. Add **region** and **accountid** fields and assign their respective values.
-   6. **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+   6. **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
    7. **Time Zone**. Select **Use time zone from log file. If none is detected use**, and select **Use Collector Default** from the dropdown.
    8. **Timestamp Format.** Select **Automatically detect the format**.
-   9. **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+   9. **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
    10. Click **Save**.
    11. Save the given URL of the source for next step.
 2. [Create Stack](/docs/send-data/hosted-collectors/amazon-aws/aws-kinesis-firehose-logs-source/#cloudformation-template) in AWS console with given CloudFormation Template.

@@ -211,10 +211,10 @@ For information about connection logs and user logs, see [STL_CONNECTION_LOG](ht
    * **Source Category**. AWS/Redshift/Audit
    * **Access Key ID and Secret Access Key**. Enter your Amazon [Access Key ID and Secret Access Key](https://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html).
    * **Scan Interval**. Use the default of 5 minutes. Alternately, enter the frequency Sumo Logic will scan your S3 bucket for new data.
-   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
    * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
    * **Timestamp Format.** Select **Automatically detect the format**.
-   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 2. Click **Save**.
 
 

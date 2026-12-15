@@ -95,10 +95,10 @@ In this step you set up AWS WAF to send log data to an S3 bucket using an Kinesi
     * **Source Category**. Enter a source category. For example, AWS/WAF.
     * **Access Method**. Select the appropriate AWS access control mechanism.
     * **Scan Interval**. Use the default of Automatic, or select a scan interval from the pulldown.
-    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
     * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
     * **Timestamp Format.** Select **Automatically detect the format**.
-    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 3. Click **Save**.
 
 ## Installing the AWS WAF app
