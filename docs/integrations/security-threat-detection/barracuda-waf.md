@@ -104,7 +104,7 @@ To configure logging in Barracuda WAF, do the following:
     * **Export Log Settings**. Every Log should be marked as **Enable.**
     * **Export Log Filters**. Select the severity as per the Logs that need to send. For example, if set to 5-Notice, then logs with 0-5 are sent to the syslog server i.e, 0-Emergency, 1-Alert, 2-Critical, 3-Error, 4-Warning, 5-Notice
        * 0-Emergency: System is unusable (highest priority)
-       * 1-Alert: Response must be taken immediately
+       * 1-Alert: Response needs to be taken immediately
        * 2-Critical: Critical conditions
        * 3-Error: Error conditions
        * 4-Warning: Warning conditions

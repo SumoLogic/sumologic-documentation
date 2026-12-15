@@ -252,7 +252,7 @@ _sourceCategory= */*/FIREWALL or _sourceCategory=*/*/LB or _sourceCategory=*/*/R
 ```
 -->
 
-Threat Intel Quick Analysis app is a good starting point, but you will have to customize the queries powering the app for your own particular use.
+Threat Intel Quick Analysis app is a good starting point, but you will need to customize the queries powering the app for your own particular use.
 
 #### Can I use Scheduled Search with threat lookup service? If yes, what is the Run Frequency (time) I can use?
 

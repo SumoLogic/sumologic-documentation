@@ -42,7 +42,7 @@ Following are the tags that will be created as part of PostgreSQL app installati
 
 - This collection queries the PostgreSQL [statistics collector](https://www.postgresql.org/docs/9.6/monitoring-stats.html).
 - This receiver supports PostgreSQL version 13+.
-- The monitoring user must be granted **SELECT** on the `pg_stat_database`.
+- The monitoring user needs to be granted **SELECT** on the `pg_stat_database`.
 
 ### For logs collection
 

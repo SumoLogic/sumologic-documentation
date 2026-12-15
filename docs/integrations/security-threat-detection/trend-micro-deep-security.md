@@ -134,8 +134,8 @@ For Log Source Identifier field, use this format: `Deep Security Manager [token 
 5. Under **Event Forwarding Configuration (from the Agent/Appliance)**, specify the syslog configuration to use for each protection module, choosing from the following options:
    * **Inherited (configuration name):** The behavior is inherited from a parent policy or computer.
    * **None:** Events are not forwarded.
-   * **_Syslog (configuration name):** Events are forwarded to the specified syslog configuration. To see details about the configuration or edit it, click **Edit**. The configuration must have **Agents should forward logs** set to "Via the Deep Security Manager".
-   * **New:** Enables you to define a new configuration (for details, see [Define a syslog configuration](https://help.deepsecurity.trendmicro.com/siem-syslog-forwarding-secure.html#Define).) The configuration must have **Agents should forward logs** set to "Via the Deep Security Manager".
+   * **_Syslog (configuration name):** Events are forwarded to the specified syslog configuration. To see details about the configuration or edit it, click **Edit**. The configuration needs to have **Agents should forward logs** set to "Via the Deep Security Manager".
+   * **New:** Enables you to define a new configuration (for details, see [Define a syslog configuration](https://help.deepsecurity.trendmicro.com/siem-syslog-forwarding-secure.html#Define).) The configuration needs to have **Agents should forward logs** set to "Via the Deep Security Manager".
 6. Click **Save**.
 
 

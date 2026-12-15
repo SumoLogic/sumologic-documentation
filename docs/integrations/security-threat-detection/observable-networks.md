@@ -18,7 +18,7 @@ Observable Networks is a provider of network security technology and advanced th
 For more information, visit [Observable Networks (via Cisco)](https://www.cisco.com/c/en/us/services/acquisitions/observable-networks.html).
 
 :::warning
-Before you begin, your Observable Networks portal must be properly configured. Contact [support@obsrvbl.com](/docs/integrations/security-threat-detection/observable-networks) if you have any questions.
+Before you begin, your Observable Networks portal needs to be properly configured. Contact [support@obsrvbl.com](/docs/integrations/security-threat-detection/observable-networks) if you have any questions.
 :::
 
 ## Log types
@@ -37,7 +37,7 @@ For more information, visit [Observable Networks (via Cisco)](https://www.cisco.
 
 ### Prerequisites
 
-From your Observable Networks portal, click **Settings** (gear icon) > **Integrations** > **Sumo Logic** > **Settings** and enter the Access ID, Access Key, and Source URL on the Sumo Logic Settings page. Before you begin, your Observable Networks portal must be properly configured. If you have any questions, contact [support@obsrvbl.com](mailto:support@obsrvbl.com).
+From your Observable Networks portal, click **Settings** (gear icon) > **Integrations** > **Sumo Logic** > **Settings** and enter the Access ID, Access Key, and Source URL on the Sumo Logic Settings page. Before you begin, your Observable Networks portal needs to be properly configured. If you have any questions, contact [support@obsrvbl.com](mailto:support@obsrvbl.com).
 
 ### Configure a Collector
 
