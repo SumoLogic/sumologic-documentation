@@ -72,7 +72,7 @@ The SOC Analyst Agent is available while the **AI features** toggle is on. To tu
 
 If you previously turned off the SOC Analyst Agent, it stays off in Dojo Studio. See [Feature Management](/docs/dojo-ai/about/#feature-management) for how existing settings carried over.
 
-Parent and child orgs have AI features enabled by default. A parent org administrator and a child org administrator can both change the **AI features** toggle for a child org, and the most recent change applies. A parent org administrator turns the SOC Analyst Agent on or off for a child org in that child org's Dojo Studio.
+Parent and child orgs have AI features enabled by default. The parent org setting takes priority. If a parent org administrator turns **AI features** off for a child org, a child org administrator cannot turn it back on, and the toggle is greyed out on the child org's **Feature Management** page. If the parent org leaves it on, a child org administrator can turn it on or off for their own org. A parent org administrator turns the SOC Analyst Agent on or off for a child org in that child org's Dojo Studio.
 
 <MSSPfeatureMgmt/>
 

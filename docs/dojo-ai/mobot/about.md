@@ -498,13 +498,13 @@ An administrator can turn Mobot off for your entire organization from the **Feat
 
 Mobot is part of the single **AI features** toggle, along with Parse Assist, Dojo Studio, and all agents. Turning it off disables all of them together, and Mobot requests return a message that AI features are turned off for your organization. Turning it back on restores your previous settings. To turn off only an agent, such as the SOC Analyst Agent, use its **Enabled** setting in [Dojo Studio](/docs/dojo-ai/dojo-studio). See [Feature Management](/docs/dojo-ai/about/#feature-management) for details.
 
-Parent and child orgs have AI features enabled by default. A parent org administrator and a child org administrator can both change the **AI features** toggle for a child org. The most recent change applies.
+Parent and child orgs have AI features enabled by default. The parent org setting takes priority. If a parent org administrator turns **AI features** off for a child org, a child org administrator cannot turn it back on, and the toggle is greyed out on the child org's **Feature Management** page. If the parent org leaves it on, a child org administrator can turn it on or off for their own org.
 
 <MSSPfeatureMgmt/>
 
 <img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and Dojo AI role-based access toggles" style={{border: '1px solid gray'}} width="800" />
 
-You can toggle features for child orgs from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**; see [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-org-settings/#manage-features).
+You can toggle features for child orgs from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**; see [Manage features](/docs/manage/manage-subscription/create-and-manage-orgs/manage-orgs-for-mssps/#manage-features).
 
 If you previously opted out of Mobot, you'll need to opt back in from this page to regain access at GA, or contact your account team. Trial accounts do not have Mobot enabled by default.
 
