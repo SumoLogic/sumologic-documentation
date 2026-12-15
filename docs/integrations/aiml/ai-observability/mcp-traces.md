@@ -8,7 +8,7 @@ keywords:
   - mcp
   - model context protocol
   - opentelemetry
-description: Learn how to send Model Context Protocol (MCP) server and client traces to Sumo Logic for the AI Observability MCP Observability dashboard.
+description: Learn how to send MCP server and client traces to Sumo Logic for the AI Observability MCP Observability dashboard.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
