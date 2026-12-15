@@ -222,7 +222,7 @@ The configuration process includes the following tasks:
 
 ### Set up and install the Kubernetes app
 
-The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You must set up collection and install the Kubernetes app before configuring collection for the GKE app. You will configure log and metric collection during this process.
+The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You need to set up collection and install the Kubernetes app before configuring collection for the GKE app. You will configure log and metric collection during this process.
 
 #### Google Cloud Logging for GKE  
 
