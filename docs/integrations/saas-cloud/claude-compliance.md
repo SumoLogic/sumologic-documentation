@@ -228,7 +228,7 @@ Use the [Cloud-to-Cloud Integration for Claude Compliance](/docs/send-data/hoste
 The Universal Connector collects activity logs only. It does not support chat message logs or local session endpoint logs, and does not account for Anthropic's ~1-minute Compliance API propagation delay, which may cause data to be missed at polling window boundaries. Use the [C2C source](#details-for-c2c-source-recommended) instead.
 :::
 
-1. On the Data Collection page, click **Add Source** next to a Hosted Collector.
+1. On the Data Collection page, click **Add Source** next to a hosted collector.
 1. Search for and select **Universal Connector**.
 1. Configure the **General** settings:
    - **Name**. Enter a name for the source.

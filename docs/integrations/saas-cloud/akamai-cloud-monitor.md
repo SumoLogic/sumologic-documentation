@@ -127,7 +127,7 @@ Akamai Cloud Monitor is the service that generates transactional information for
 
 ### Configure a Collector
 
-In Sumo Logic, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+In Sumo Logic, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
 ### Configure a Source

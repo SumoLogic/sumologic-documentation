@@ -115,7 +115,7 @@ LiteLLM sends logs directly to Sumo Logic via HTTP using the `sumologic` callbac
 1. Click the **+Add Field** link in the **Fields** section. Add any fields you want to associate with this Collector; each field needs a name (key) and value.
 1. **Time Zone**. Set the default time zone when it is not extracted from the log timestamp.
 1. Review your input and click **Save**.
-1. In the Collectors page, click **Add Source** next to the Hosted Collector you just created.
+1. In the Collectors page, click **Add Source** next to the hosted collector you just created.
 1. Select **HTTP Logs & Metrics**.
 1. Enter a **Name** to display for the Source. **Description** is optional.
 1. **Source Category**. Enter a value such as `litellm/logs`. This value is stored in the `_sourceCategory` metadata field.

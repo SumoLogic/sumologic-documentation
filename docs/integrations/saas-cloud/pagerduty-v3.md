@@ -14,7 +14,7 @@ The Sumo Logic App for PagerDuty V3 collects incident messages from your PagerDu
 
 ## Collect Logs for PagerDuty V3
 
-This section provides instructions for configuring a Sumo Logic Hosted Collector and HTTP Source to create a PagerDuty Webhook V3, to collect PagerDuty events. Click a link to jump to a topic:
+This section provides instructions for configuring a Sumo Logic hosted collector and HTTP Source to create a PagerDuty Webhook V3, to collect PagerDuty events. Click a link to jump to a topic:
 
 * [Event types](#event-types)
 * [Log example](#sample-log-messages)
@@ -53,14 +53,14 @@ _sourceCategory = Labs/pagerduty_v3 "incident.triggered"
 
 ### Configure a Sumo Logic Collector and Source
 
-A **Hosted Collector** is not installed on a local system in your deployment. Instead, Sumo Logic hosts the Collector and its Sources in AWS. With a Hosted Collector, you can create Sources to collect data from various services. A single Hosted Collector can be configured with any number of  Sources.
+A **Hosted Collector** is not installed on a local system in your deployment. Instead, Sumo Logic hosts the Collector and its Sources in AWS. With a hosted collector, you can create Sources to collect data from various services. A single hosted collector can be configured with any number of  Sources.
 
-An **HTTP Source** is an endpoint for receiving log and metric data uploaded to a unique URL generated for the Source. The URL securely encodes the Collector and Source information. You can add as many HTTP Logs and Metrics Sources as you'd like to a single Hosted Collector.
+An **HTTP Source** is an endpoint for receiving log and metric data uploaded to a unique URL generated for the Source. The URL securely encodes the Collector and Source information. You can add as many HTTP Logs and Metrics Sources as you'd like to a single hosted collector.
 
-To configure Hosted Collector and HTTP Source, do the following:
+To configure hosted collector and HTTP Source, do the following:
 
 1. Sign in to Sumo Logic.
-2. Follow the instructions for configuring a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+2. Follow the instructions for configuring a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 3. Follow the instructions for configuring an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 

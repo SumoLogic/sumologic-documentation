@@ -77,7 +77,7 @@ Metrics Collection:
                regex: '.*-envoy-prom'
    ```
 
-   You can read more about the above scrape configs [here](https://istio.io/latest/docs/ops/integrations/prometheus/#option-2-customized-scraping-configurations)
+   You can read more about the above scrape configs in the [Istio Prometheus integration documentation](https://istio.io/latest/docs/ops/integrations/prometheus/#option-2-customized-scraping-configurations)
 
 1. Add following configuration to **additionalRemoteWrite**. These remote write configs make sure only metrics used by Sumo Logic Istio App are forwarded to Sumo Logic by Sumo Logic Kubernetes Helm Chart.
 
