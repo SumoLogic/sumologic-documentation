@@ -77,7 +77,7 @@ To configure a Snowflake source:
 1. **Log Types**. Select the types of logs you want to collect data from:
     - **Collect Query History Logs**. This configuration option will collect data from `SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY`.
     - **Collect Security Logs**. This configuration option will collect data from `SNOWFLAKE.ACCOUNT_USAGE.LOGIN_HISTORY`, `SNOWFLAKE.ACCOUNT_USAGE.SESSIONS`, `SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_USERS`, `SNOWFLAKE.ACCOUNT_USAGE.DATA_TRANSFER_HISTORY`, `SNOWFLAKE.ACCOUNT_USAGE.STAGES`,`SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_ROLES`, and `SNOWFLAKE.ACCOUNT_USAGE.USERS` tables.
-    - **Collect Custom Event Logs (Format: DATABASE.SCHEMA.TABLE)**. Your custom event tables. The custom event tables should have the table schema as mentioned [here](https://docs.snowflake.com/en/developer-guide/logging-tracing/event-table-columns#label-event-table-schema). For example, `SNOWFLAKE_LEARNING_DATABASE.MY_DATABASE_SCHEMA.MY_CUSTOM_EVENT_TABLE`.
+    - **Collect Custom Event Logs (Format: DATABASE.SCHEMA.TABLE)**. Your custom event tables. The custom event tables should have the table schema as mentioned in [Snowflake's event table schema documentation](https://docs.snowflake.com/en/developer-guide/logging-tracing/event-table-columns#label-event-table-schema). For example, `SNOWFLAKE_LEARNING_DATABASE.MY_DATABASE_SCHEMA.MY_CUSTOM_EVENT_TABLE`.
         :::note
         * The Snowflake Custom Events feature does not support timestamps with time zones when storing generated data in custom tables. Consequently, data is stored according to the Snowflake account's current time zone. Changing the account's time zone after a source has been configured to collect custom events can lead to data duplication or loss. Therefore, it is recommended not to change the time zone setting once the source has been configured to collect custom events.
         * The custom event table should have a column with the name `TIMESTAMP`.
@@ -133,5 +133,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

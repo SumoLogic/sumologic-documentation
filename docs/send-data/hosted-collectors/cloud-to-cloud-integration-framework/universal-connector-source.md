@@ -640,7 +640,7 @@ These errors indicate that the endpoint configuration is not set up correctly. V
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ### What if I want to query multiple HTTP endpoints?

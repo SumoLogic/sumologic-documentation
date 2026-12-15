@@ -124,5 +124,5 @@ This integration is limited to sending ~5M events/hour to Sumo Logic. If the API
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

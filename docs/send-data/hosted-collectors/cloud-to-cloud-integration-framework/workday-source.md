@@ -276,5 +276,5 @@ To resolve this, [create a custom sign-on report](#step-5-create-a-custom-sign-o
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

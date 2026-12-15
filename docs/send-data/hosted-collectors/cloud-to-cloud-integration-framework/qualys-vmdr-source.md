@@ -59,7 +59,7 @@ After configuring the Qualys VMDR source, consider installing the Sumo Logic app
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ### What specific API routes does this C2C collect?

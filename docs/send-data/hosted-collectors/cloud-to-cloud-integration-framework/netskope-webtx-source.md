@@ -27,13 +27,13 @@ Ensure that your data collection method is updated before the endpoint is deprec
 | :--- | :--- |
 | 5 min |  [Web Transaction logs](https://docs.netskope.com/en/using-the-rest-api-v2-dataexport-iterator-endpoints.html) |
 
-The netskope-webtx access a PubSub lite service hosted by Google to retrieve web transaction logs using the [v2 dataexport Iterator Endpoint](https://docs.netskope.com/en/using-the-rest-api-v2-dataexport-iterator-endpoints.html). Details on what is ingested can be found [here](https://docs.netskope.com/en/transaction-event-fields.html).
+The netskope-webtx access a PubSub lite service hosted by Google to retrieve web transaction logs using the [v2 dataexport Iterator Endpoint](https://docs.netskope.com/en/using-the-rest-api-v2-dataexport-iterator-endpoints.html). Details on what is ingested can be found in [Netskope's transaction event fields documentation](https://docs.netskope.com/en/transaction-event-fields.html).
 
 ## Setup
 
 ### Vendor configuration
 
-Netskope Web Transactions integration needs to be configured using Netskope Streaming credentials. You can collect the subscription path and credentials [here](https://docs.netskope.com/en/netskope-transaction-events.html).
+Netskope Web Transactions integration needs to be configured using Netskope Streaming credentials. You can collect the subscription path and credentials in [Netskope's transaction events documentation](https://docs.netskope.com/en/netskope-transaction-events.html).
 
 1. You will need a subscription endpoint URL and subscription key to access the streamed events. Log in to your Netskope UI and go to **Settings > Tools > Event Streaming**. Copy your subscription endpoint and generate your download key from the Event Streaming page.
    :::info
@@ -109,5 +109,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

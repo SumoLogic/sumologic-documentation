@@ -112,5 +112,5 @@ If the source is configured with either an invalid **Base URL**, **Client ID**, 
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

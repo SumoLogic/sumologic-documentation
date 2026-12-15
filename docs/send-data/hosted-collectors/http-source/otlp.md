@@ -12,7 +12,7 @@ An OTLP/HTTP source is an endpoint for receiving OTLP-formatted Logs, Metrics, 
 
 ## Tracing prerequisites
 
-As indicated [here](/docs/apm/traces/quickstart/#prerequisites), the following prerequisites apply before Sumo Logic can accept tracing data:
+As indicated in the [tracing quickstart prerequisites](/docs/apm/traces/quickstart/#prerequisites), the following prerequisites apply before Sumo Logic can accept tracing data:
 
 | Account Type | Account Level |
 |:--|:--|

@@ -270,7 +270,7 @@ For EC2, to store the fluent configuration on S3, do the following:
 
 For Fargate, to create, deploy, and use custom fluent bit image, do the following:
 
-1. Clone the AWS Fluent Bit Image available [here](https://github.com/aws/aws-for-fluent-bit).
+1. Clone the [AWS for Fluent Bit image](https://github.com/aws/aws-for-fluent-bit).
 1. Add a new file with custom configuration at the root folder, fluent-bit-custom.conf.
    ```
    [OUTPUT]

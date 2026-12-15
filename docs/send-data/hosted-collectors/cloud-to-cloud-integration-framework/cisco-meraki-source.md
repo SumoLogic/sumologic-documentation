@@ -38,7 +38,7 @@ To obtain an Meraki auth token, follow the steps below:
 1. Scroll down to **API access** and click **Generate new API key**.<br/> <img src={useBaseUrl('img/send-data/cisco-meraki-generate-key.png')} alt="Cisco Meraki generate key" width="400" />
 1. Save your new API key into your preferred password vault for later use.<br/> <img src={useBaseUrl('img/send-data/cisco-meraki-save-key.png')} alt="Cisco Meraki save key" width="500" />
 
-For more detailed steps with troubleshooting examples, visit the official documentation [here](https://developer.cisco.com/meraki/api-v1/#!authorization/authorization).
+For more detailed steps with troubleshooting examples, visit the [official Meraki documentation](https://developer.cisco.com/meraki/api-v1/#!authorization/authorization).
 
 #### Gather Meraki Organization IDs
 You will need to provide a single Meraki organization identifier in the configuration. Run the following curl command using your Cisco Meraki API key to see the list of Meraki organizations and note the ID number for the organizations you wish to collect data from.
@@ -153,7 +153,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ## Additional resources

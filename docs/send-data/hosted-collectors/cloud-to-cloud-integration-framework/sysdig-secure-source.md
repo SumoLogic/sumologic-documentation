@@ -123,5 +123,5 @@ While ingesting runtime `resultId`, this source supports a maximum of 9,000 acti
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

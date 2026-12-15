@@ -324,5 +324,5 @@ The "**illegal base64 data**" error occurs when the Akamai API returns base64-en
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

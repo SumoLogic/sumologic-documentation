@@ -151,5 +151,5 @@ This issue is from CrowdStrike platform. If you come across this error, contact 
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

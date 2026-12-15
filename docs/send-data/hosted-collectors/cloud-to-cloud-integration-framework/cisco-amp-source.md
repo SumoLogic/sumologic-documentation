@@ -59,7 +59,7 @@ After configuring the Cisco AMP source, consider installing the Sumo Logic app f
 | `_siemVendor` | `Cisco` | Set when **Forward To SIEM** is checked. |
 | `_siemProduct` | `AMP` | Set when **Forward To SIEM** is checked. |
 | `_siemFormat` | `JSON` | Set when **Forward To SIEM** is checked. |
-| `_siemEventID` | `<eventType>}` | Where `<eventType>` is the value of the field from the JSON event, such as Threat Detected. A list of possible event types can be found [here](https://api-docs.amp.cisco.com/api_actions/details?api_action=GET+%2Fv1%2Fevent_types&api_host=api.amp.cisco.com&api_resource=Event+Type&api_version=v1). |
+| `_siemEventID` | `<eventType>}` | Where `<eventType>` is the value of the field from the JSON event, such as Threat Detected. A list of possible event types can be found in [Cisco's event types documentation](https://api-docs.amp.cisco.com/api_actions/details?api_action=GET+%2Fv1%2Fevent_types&api_host=api.amp.cisco.com&api_resource=Event+Type&api_version=v1). |
 
 ## JSON schema
 
@@ -100,5 +100,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

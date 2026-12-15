@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Druva source provides the ability to analyze and fetch event logs from the **Druva inSync** API and sends it to Sumo Logic. The **Druva inSync** backs up endpoint data and cloud applications, such as Microsoft Office 365 and Salesforce. It also provides archiving, data compliance monitoring, legal hold management, monitoring, and detection tools to discover ransomware and eDiscovery.
 
 This integration accesses the Druva inSync API to retrieve audit events. API documents can be found
-[here](https://developer.druva.com/docs/event-apis).
+[in the Druva developer documentation](https://developer.druva.com/docs/event-apis).
 
 
 ## Data collected
@@ -119,7 +119,7 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ## Additional resources

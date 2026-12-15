@@ -20,7 +20,7 @@ The **Sumo Logic Distribution for OpenTelemetry** is a custom build of the OpenT
 
 #### How is the Sumo Logic OpenTelemetry Collector different from the installed collector? Which one should I use?
 
-You can compare the OpenTelemetry and Installed Collector [here](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/comparison.md) to decide which one is right for you.
+You can [compare the OpenTelemetry and installed collector](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/comparison.md) to decide which one is right for you.
 
 #### What OS versions does the Sumo Logic OpenTelemetry Collector support?
 

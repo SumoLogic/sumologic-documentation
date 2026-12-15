@@ -200,7 +200,7 @@ To configure a Snowflake source:
      - `SNOWFLAKE.ACCOUNT_USAGE.STAGES`
      - `SNOWFLAKE.ACCOUNT_USAGE.GRANTS_TO_ROLES`
      - `SNOWFLAKE.ACCOUNT_USAGE.USERS`
-   - **Collect Custom Event Logs (Format: DATABASE.SCHEMA.TABLE)**. Your custom event tables. The custom event tables should have the table schema as mentioned [here](https://docs.snowflake.com/en/developer-guide/logging-tracing/event-table-columns#label-event-table-schema). For each table, configure the following:
+   - **Collect Custom Event Logs (Format: DATABASE.SCHEMA.TABLE)**. Your custom event tables. The custom event tables should have the table schema as mentioned in [Snowflake's event table schema documentation](https://docs.snowflake.com/en/developer-guide/logging-tracing/event-table-columns#label-event-table-schema). For each table, configure the following:
 
      - **Table Name**. Format: `DATABASE.SCHEMA.TABLE`. For example, `SNOWFLAKE_LEARNING_DATABASE.MY_DATABASE_SCHEMA.MY_CUSTOM_EVENT_TABLE`.
      - **Delay Time**. How long to wait before collecting new data from the table. Supported values are `0m` to `10080m` or `0h` to `168h` (7 days). Default is `0m`.
@@ -273,5 +273,5 @@ The refresh token expires after 90 days. If the Cloud-to-Cloud (C2C) source rema
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

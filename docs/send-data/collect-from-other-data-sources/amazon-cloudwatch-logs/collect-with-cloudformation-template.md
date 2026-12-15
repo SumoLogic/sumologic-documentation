@@ -37,7 +37,7 @@ When you configure the HTTP source, make sure to save the HTTP Source Address UR
 
 ## Step 2: Download the CloudFormation template
 
-Download the `dlq_lambda_cloudformation.template.yaml` CloudFormation template [here](https://raw.githubusercontent.com/SumoLogic/sumologic-aws-lambda/refs/heads/main-v3x/cloudwatchlogs-with-dlq/dlq_lambda_cloudformation.template.yaml).
+Download the [`dlq_lambda_cloudformation.template.yaml` CloudFormation template](https://raw.githubusercontent.com/SumoLogic/sumologic-aws-lambda/refs/heads/main-v3x/cloudwatchlogs-with-dlq/dlq_lambda_cloudformation.template.yaml).
 
 ## Step 3: Tailor the CloudFormation template
 

@@ -78,5 +78,5 @@ If you need Kickstart Data to be fully removed from your account for compliance 
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
