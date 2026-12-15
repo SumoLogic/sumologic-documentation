@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="AI Observability icon" width="60"/>
 
-The Sumo Logic AI Observability app reads OpenTelemetry (OTel) traces that follow the OpenTelemetry GenAI semantic conventions. Any library that emits `gen_ai.*` span attributes works, and you don't need a Sumo Logic agent or SDK.
+The Sumo Logic AI Observability app reads OpenTelemetry (OTel) traces that follow the OpenTelemetry GenAI semantic conventions. Any library that emits `gen_ai.*` span attributes works, and you do not need a Sumo Logic agent or SDK.
 
 ## Get started with OpenTelemetry instrumentation
 
@@ -54,9 +54,9 @@ The following providers and frameworks have been tested with OpenTelemetry. any 
 
 ### Prerequisites
 
-- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
+- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you do not need to set headers or API keys.
 - Use Python 3.10 or later, Node.js 22.15 or later, Java 17 or later, or .NET 8 or later.
-- Use one virtual environment (Python) or one project (Node.js, Java, or .NET) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
+- Use one virtual environment (Python) or one project (Node.js, Java, or .NET) per method. Do not install OpenTelemetry and OpenLLMetry instrumentation together.
 
 ### Step 1. Set the environment variables
 
@@ -338,7 +338,7 @@ Do this once per application. Every example below assumes it has run first.
 
 ### Track conversations in Python (optional)
 
-The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
+The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
 
 | Method | How to set the conversation ID |
 |:--|:--|
@@ -368,7 +368,7 @@ Content is the text your application exchanges with the model:
 
 Only the **Prompt and Response Analytics** dashboard and the tool input and output panels use content. All other panels work without it.
 
-OpenTelemetry doesn't capture content by default. To turn it on, set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`. See [GenAI configuration](https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/util/opentelemetry-util-genai/README.rst).
+OpenTelemetry does not capture content by default. To turn it on, set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY`. See [GenAI configuration](https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/util/opentelemetry-util-genai/README.rst).
 
 ### Other providers in Python (optional)
 
@@ -403,7 +403,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
       npm install @opentelemetry/sdk-node @opentelemetry/instrumentation
       ```
 
-  2. Add the following code at the start of your application, before you load any LLM or framework library. These packages patch a library when it is first loaded, so a client created earlier isn't traced:
+  2. Add the following code at the start of your application, before you load any LLM or framework library. These packages patch a library when it is first loaded, so a client created earlier is not traced:
 
       ```
       const { NodeSDK } = require("@opentelemetry/sdk-node");
@@ -425,16 +425,16 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
       In a long-running service, skip the shutdown call. Spans are sent in batches.
 
-  Node.js doesn't read a `.env` file by itself. Start your application with `node --env-file=.env`, or set the variables in your process manager.
+  Node.js does not read a `.env` file by itself. Start your application with `node --env-file=.env`, or set the variables in your process manager.
 
-  Each example below starts with a `registerInstrumentations` call that you add after this setup and before you load the library. The Vercel AI SDK is the exception. It registers itself with `registerTelemetry` and doesn't use `registerInstrumentations`.
+  Each example below starts with a `registerInstrumentations` call that you add after this setup and before you load the library. The Vercel AI SDK is the exception. It registers itself with `registerTelemetry` and does not use `registerInstrumentations`.
 
-  If your startup file is an ES module, `require` isn't available. Add `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` above the snippets.
+  If your startup file is an ES module, `require` is not available. Add `import { createRequire } from "node:module"; const require = createRequire(import.meta.url);` above the snippets.
 
   <details>
     <summary>Anthropic</summary>
 
-    Traces Messages API calls made with the [Anthropic Node.js SDK](https://github.com/anthropics/anthropic-sdk-typescript) (`@anthropic-ai/sdk`), including streamed calls. The instrumentation doesn't record token usage, so token and cost panels stay empty for these calls.
+    Traces Messages API calls made with the [Anthropic Node.js SDK](https://github.com/anthropics/anthropic-sdk-typescript) (`@anthropic-ai/sdk`), including streamed calls. The instrumentation does not record token usage, so token and cost panels stay empty for these calls.
 
     **Install**:
 
@@ -461,7 +461,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     })();
     ```
 
-    Load the instrumentation before `@anthropic-ai/sdk`. If you call Anthropic through LangChain's `ChatAnthropic`, don't also enable this instrumentation in the same process, because the call can be traced twice.
+    Load the instrumentation before `@anthropic-ai/sdk`. If you call Anthropic through LangChain's `ChatAnthropic`, do not also enable this instrumentation in the same process, because the call can be traced twice.
 
     **Additional resources**:
     - [OpenTelemetry Anthropic instrumentation](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-anthropic)
@@ -512,7 +512,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     The span carries `gen_ai.system: openai` for every gateway, and no `gen_ai.provider.name`. It names the SDK that made the call, not the service behind `baseURL`. Because of this, provider panels are empty for these calls.
 
-    This package sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup above exports traces only, content isn't sent for OpenAI calls. To capture it on the span, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
+    This package sends prompts and responses as OpenTelemetry log events, not on the span. Because the setup above exports traces only, content is not sent for OpenAI calls. To capture it on the span, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
 
     **Additional resources**:
     - [OpenTelemetry OpenAI instrumentation](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-openai)
@@ -523,7 +523,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>Vercel AI SDK</summary>
 
-    Traces `generateText`, `streamText`, `generateObject`, `embed`, tool calls, and agent steps made with the [Vercel AI SDK](https://ai-sdk.dev/) and any provider package used through it, such as `@ai-sdk/xai`. Each agent run appears as an `invoke_agent` span with `step` and `chat` child spans, plus `execute_tool` spans for tool calls. You don't set `experimental_telemetry` on each call.
+    Traces `generateText`, `streamText`, `generateObject`, `embed`, tool calls, and agent steps made with the [Vercel AI SDK](https://ai-sdk.dev/) and any provider package used through it, such as `@ai-sdk/xai`. Each agent run appears as an `invoke_agent` span with `step` and `chat` child spans, plus `execute_tool` spans for tool calls. You do not set `experimental_telemetry` on each call.
 
     This needs `ai` 7.x. Versions 5 and 6 have no global switch. For those, pass `experimental_telemetry: { isEnabled: true }` on each call instead.
 
@@ -551,7 +551,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     })();
     ```
 
-    `@ai-sdk/otel` records prompts and responses on the spans by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't turn this off. To turn it off, set `recordInputs: false` and `recordOutputs: false` in the call's `telemetry` settings.
+    `@ai-sdk/otel` records prompts and responses on the spans by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting does not turn this off. To turn it off, set `recordInputs: false` and `recordOutputs: false` in the call's `telemetry` settings.
 
     **Additional resources**:
     - [Vercel AI SDK telemetry](https://ai-sdk.dev/docs/ai-sdk-core/telemetry)
@@ -562,9 +562,9 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   ### Track conversations in Node.js (optional)
 
-  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
 
-  The Node.js instrumentation packages don't set this attribute. To add it, replace the `NodeSDK` setup in the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) with the following. It adds a span processor that copies the ID onto every span that starts inside `runWithConversation`:
+  The Node.js instrumentation packages do not set this attribute. To add it, replace the `NodeSDK` setup in the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) with the following. It adds a span processor that copies the ID onto every span that starts inside `runWithConversation`:
 
   ```
   const { NodeSDK } = require("@opentelemetry/sdk-node");
@@ -641,10 +641,10 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   Prompts and responses can contain personal data, credentials, or regulated data. Review your data-handling policies before you capture them in production.
   :::
 
-  With this setup, the OpenTelemetry Anthropic and OpenAI packages don't send prompts and responses, but the Vercel AI SDK records them by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting doesn't change this:
+  With this setup, the OpenTelemetry Anthropic and OpenAI packages do not send prompts and responses, but the Vercel AI SDK records them by default. The `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` setting does not change this:
 
   * `@opentelemetry/instrumentation-anthropic` never records content.
-  * `@opentelemetry/instrumentation-openai` sends content only as log events, which the Node.js setup doesn't export.
+  * `@opentelemetry/instrumentation-openai` sends content only as log events, which the Node.js setup does not export.
   * `@ai-sdk/otel` ignores the setting and records content on the spans by default.
 
   To capture prompts and responses from Anthropic or OpenAI calls in Node.js, use the [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry) method.
@@ -655,7 +655,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   ### Set up the Java agent
 
-  Do this once per application. The OpenAI and Amazon Bedrock examples below assume it has run first. Spring AI and LangChain4j export traces through Spring Boot, so they don't use the agent.
+  Do this once per application. The OpenAI and Amazon Bedrock examples below assume it has run first. Spring AI and LangChain4j export traces through Spring Boot, so they do not use the agent.
 
   1. Download the latest `opentelemetry-javaagent.jar` from the [opentelemetry-java-instrumentation releases](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases).
 
@@ -744,7 +744,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
     Failed calls, such as an unknown model name, appear as error spans.
 
-    The agent doesn't capture prompts or responses by default. If you turn capture on, the content goes to OpenTelemetry log events, which this setup doesn't export.
+    The agent does not capture prompts or responses by default. If you turn capture on, the content goes to OpenTelemetry log events, which this setup does not export.
 
     **Additional resources**:
     - [OpenTelemetry Java agent: OpenAI Java SDK](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation/openai/openai-java-1.1)
@@ -844,9 +844,9 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>Spring AI</summary>
 
-    Traces chat calls made with [Spring AI](https://github.com/spring-projects/spring-ai). Spring AI emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
+    Traces chat calls made with [Spring AI](https://github.com/spring-projects/spring-ai). Spring AI emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You do not use the Java agent.
 
-    Spring AI reports the provider in `gen_ai.system`, not `gen_ai.provider.name`, so the app's provider panels don't show it. Span names look like `chat gpt-4o-mini`.
+    Spring AI reports the provider in `gen_ai.system`, not `gen_ai.provider.name`, so the app's provider panels do not show it. Span names look like `chat gpt-4o-mini`.
 
     **Requirements**:
 
@@ -947,9 +947,9 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
   <details>
     <summary>LangChain4j</summary>
 
-    Traces chat model calls made with [LangChain4j](https://github.com/langchain4j/langchain4j), the Java counterpart to LangChain. The `langchain4j-observation` module is in beta. It adds a listener that emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You don't use the Java agent.
+    Traces chat model calls made with [LangChain4j](https://github.com/langchain4j/langchain4j), the Java counterpart to LangChain. The `langchain4j-observation` module is in beta. It adds a listener that emits Micrometer observations, and Spring Boot exports them as OpenTelemetry traces. You do not use the Java agent.
 
-    The listener reports `gen_ai.provider.name` as `OPEN_AI`. It records token counts as `input_tokens` and `output_tokens` instead of `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens`, so the app's token panels don't include these calls.
+    The listener reports `gen_ai.provider.name` as `OPEN_AI`. It records token counts as `input_tokens` and `output_tokens` instead of `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens`, so the app's token panels do not include these calls.
 
     **Requirements**:
 
@@ -1128,7 +1128,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   ### Set up the exporter for .NET
 
-  .NET applications use the [Microsoft.Extensions.AI](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai) (MEAI) abstractions. Its `UseOpenTelemetry` middleware emits `gen_ai.*` client spans for chat calls and `execute_tool` spans for function calls, so you don't need a separate instrumentation package.
+  .NET applications use the [Microsoft.Extensions.AI](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai) (MEAI) abstractions. Its `UseOpenTelemetry` middleware emits `gen_ai.*` client spans for chat calls and `execute_tool` spans for function calls, so you do not need a separate instrumentation package.
 
   1. Add the packages to your project:
 
@@ -1163,7 +1163,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
           .Build();
       ```
 
-      The name in `AddSource` must match the `sourceName` you pass to `UseOpenTelemetry`. Otherwise the spans are created but never exported. Don't register a meter provider. Sumo Logic drops OTLP histogram metrics, so send traces only.
+      The name in `AddSource` must match the `sourceName` you pass to `UseOpenTelemetry`. Otherwise the spans are created but never exported. Do not register a meter provider. Sumo Logic drops OTLP histogram metrics, so send traces only.
 
   1. Flush spans before the process exits. This matters for short-lived programs:
 
@@ -1173,7 +1173,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
       In a long-running service, skip the flush. Spans are sent in batches.
 
-  .NET doesn't read a `.env` file by itself. Set the variables in your shell, launch profile, or container.
+  .NET does not read a `.env` file by itself. Set the variables in your shell, launch profile, or container.
 
   <details>
     <summary>OpenAI and AI gateways: OpenRouter, Groq, xAI</summary>
@@ -1216,7 +1216,7 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
     tracerProvider.ForceFlush();
     ```
 
-    Keep `UseOpenTelemetry` after `UseFunctionInvocation` in the builder. That order puts the whole tool loop inside the trace and gives each model call its own span. Make every model call through the built `IChatClient`. A call made directly on `OpenAIClient` or `HttpClient` isn't traced.
+    Keep `UseOpenTelemetry` after `UseFunctionInvocation` in the builder. That order puts the whole tool loop inside the trace and gives each model call its own span. Make every model call through the built `IChatClient`. A call made directly on `OpenAIClient` or `HttpClient` is not traced.
 
     **Additional resources**:
     - [Microsoft.Extensions.AI libraries](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-extensions-ai)
@@ -1250,13 +1250,13 @@ For every attribute, see [GenAI client spans](https://github.com/open-telemetry/
 
   Only the **Prompt and Response Analytics** dashboard and the tool input and output panels use content. All other panels work without it.
 
-  MEAI doesn't capture content by default. Set the following environment variable to record prompts, responses, system instructions, and tool call content as span attributes:
+  MEAI does not capture content by default. Set the following environment variable to record prompts, responses, system instructions, and tool call content as span attributes:
 
   ```
   export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true
   ```
 
-  You can also set `EnableSensitiveData` in code, for example `.UseOpenTelemetry(sourceName: SourceName, configure: c => c.EnableSensitiveData = true)`. Don't hardcode it to `true` in production. Prefer the environment variable so you can turn capture off without a redeploy.
+  You can also set `EnableSensitiveData` in code, for example `.UseOpenTelemetry(sourceName: SourceName, configure: c => c.EnableSensitiveData = true)`. Do not hardcode it to `true` in production. Prefer the environment variable so you can turn capture off without a redeploy.
 
   ### Other providers in .NET (optional)
 

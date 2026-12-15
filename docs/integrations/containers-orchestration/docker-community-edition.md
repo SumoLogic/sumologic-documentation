@@ -312,7 +312,7 @@ Where:
 
 The table below defines the types of variables you can use.
 
-Docker engine events log data doesn't support the tagging with metadata.
+Docker engine events log data does not support the tagging with metadata.
 
 ---
 **Namespace/VAR_TYPE**: `container`<br/>

@@ -96,7 +96,7 @@ After you install the app, the app page provides these options:
 
 * **Explore Dashboards**. Opens the Kubernetes Explore hierarchy. You can also click **Open Dashboards in Library** to view the app dashboards in the library.
 * **Manage** dropdown:
-  * **Add Another Cluster**. Walks you through the **Add Repo** and **Install Helm chart** steps for an additional cluster. Monitors are packaged with the app, so you don't need to install a separate monitor. See [Create monitors for the Kubernetes app](#create-monitors-for-the-kubernetes-app).
+  * **Add Another Cluster**. Walks you through the **Add Repo** and **Install Helm chart** steps for an additional cluster. Monitors are packaged with the app, so you do not need to install a separate monitor. See [Create monitors for the Kubernetes app](#create-monitors-for-the-kubernetes-app).
   * **Uninstall**. See [Uninstalling the Kubernetes app](#uninstalling-the-kubernetes-app-optional).
   * **Upgrade** and **Revert**, when available. See [Upgrade/Downgrade the Kubernetes app](#upgradedowngrade-the-kubernetes-app-optional).
 
@@ -438,7 +438,7 @@ sumo.hostedcollector.subtype: K8S
 
 
 These fields are required to support the Kubernetes Collection page. Removing them prevents you from viewing content on that page. These new fields are static and do not
-impact the user's storage/ingest budget. Because the new fields are static, they also don't affect the cardinality of the metric time series.
+impact the user's storage/ingest budget. Because the new fields are static, they also do not affect the cardinality of the metric time series.
 
 :::note 
 These fields are required to support the new Kubernetes Collection page. If users remove these fields, they will not be able to view content on the new Kubernetes Collection page (upcoming feature).

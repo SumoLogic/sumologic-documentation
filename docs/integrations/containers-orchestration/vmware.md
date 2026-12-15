@@ -445,7 +445,7 @@ The **VMware - CPU** dashboard tracks the CPU consumed by the virtual machines a
 Use this dashboard to:
 * Monitor spikes in CPU activity. Frequent spikes in CPU activity for a VM without any load may signify issues with the VM configurations.
 * Track CPU idle time.
-* Monitor VM wait time, the time a VM was ready to perform some action but wasn't able to because of CPU unavailability. This can help determine the CPU needs of the infrastructure.
+* Monitor VM wait time, the time a VM was ready to perform some action but was not able to because of CPU unavailability. This can help determine the CPU needs of the infrastructure.
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/VMware-CPU.png')} alt="VMware dashboards" />
 

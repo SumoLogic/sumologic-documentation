@@ -86,7 +86,7 @@ To install the app:
 1. Click **Next**. The app installs.
 1. Look for the dialog confirming that your app was installed successfully.
 
-Dashboard panels will automatically start to fill with data matching the time range query received since you installed the app. Results won't be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
+Dashboard panels will automatically start to fill with data matching the time range query received since you installed the app. Results will not be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
 
 ### View the app in the Installed Apps folder
 
