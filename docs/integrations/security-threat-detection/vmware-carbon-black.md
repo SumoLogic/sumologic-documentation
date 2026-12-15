@@ -116,7 +116,7 @@ To add an S3 source for VMware Carbon Black Cloud Endpoint Standard, do the foll
 
 **VMware Carbon Black Cloud Endpoint Standard** events will be pushed to S3 via VMware Carbon Black [Event Forwarder S3](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/data-forwarder-api/) and will be collected via [Sumo Logic S3](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) source.
 
-To configure the Event Forwarder, follow the steps mentioned [here](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Please carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
+To configure the Event Forwarder, follow the steps mentioned [here](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
 
 Utilize the S3 bucket created in the previous steps while configuring the Event Forwarder.
 

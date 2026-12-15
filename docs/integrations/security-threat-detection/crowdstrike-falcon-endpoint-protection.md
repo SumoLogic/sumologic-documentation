@@ -22,7 +22,7 @@ The CrowdStrike Falcon Endpoint Protection app uses the following log types:
 * Authentication Event
 * Detection Status Update Event
 
-For more information on Events, please refer to the CrowdStrike Falcon Endpoint Protection [Streaming API Event Dictionary](https://falcon.crowdstrike.com/support/documentation/62/streaming-api-event-dictionary).
+For more information on Events, refer to the CrowdStrike Falcon Endpoint Protection [Streaming API Event Dictionary](https://falcon.crowdstrike.com/support/documentation/62/streaming-api-event-dictionary).
 
 ### Sample log messages
 

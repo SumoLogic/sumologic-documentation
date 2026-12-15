@@ -238,7 +238,7 @@ This section provides instructions for configuring metrics collection for the Su
     ```
    2. Enter values for the following parameters (marked ENV_TO_BE_CHANGED above):
      * For the input plugins section:
-        * `servers`. The URL to the Redis server. This can be a comma-separated list to connect to multiple Redis servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on additional parameters for configuring the Redis input plugin for Telegraf.
+        * `servers`. The URL to the Redis server. This can be a comma-separated list to connect to multiple Redis servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on additional parameters for configuring the Redis input plugin for Telegraf.
      * For tags section (`[inputs.redis.tags]`):
         * `environment`. This is the deployment environment where the Redis cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this Redis cluster. This cluster name will be shown in the Sumo Logic dashboards.
@@ -516,19 +516,19 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
   </tr>
   <tr>
    <td>Redis - Replica Lag </td>
-   <td>This alert fires when we detect that the replica lag for a given Redis cluster is greater than 60 seconds. Please review how replication has been configured. </td>
+   <td>This alert fires when we detect that the replica lag for a given Redis cluster is greater than 60 seconds. Review how replication has been configured. </td>
    <td> &#62;60   </td>
    <td> &#60;&#61;60   </td>
   </tr>
   <tr>
    <td>Redis - Replication Broken   </td>
-   <td>This alert fires when we detect that a Redis instance has lost all slaves. This will affect the redundancy of data stored in Redis. Please review how replication has been configured.   </td>
+   <td>This alert fires when we detect that a Redis instance has lost all slaves. This will affect the redundancy of data stored in Redis. Review how replication has been configured.   </td>
    <td> &#60;0   </td>
    <td> &#62;&#61;0   </td>
   </tr>
   <tr>
    <td>Redis - Replication Offset   </td>
-   <td>This alert fires when the replication offset in a given Redis cluster is greater than 1 MB for the last five minutes. Please review how replication has been configured.   </td>
+   <td>This alert fires when the replication offset in a given Redis cluster is greater than 1 MB for the last five minutes. Review how replication has been configured.   </td>
    <td> &#62;&#61;1 </td>
    <td> &#60;1   </td>
   </tr>
