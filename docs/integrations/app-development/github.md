@@ -20,7 +20,7 @@ If you want to collect audit logs for [GitHub Enterprise](https://docs.github.co
 Make sure not to select the same webhook event type at multiple levels (that is, enterprise, organization, or repository) to avoid ingesting duplicate data.
 :::
 
-This app includes dashboards for GHAS, but to be able to ingest GHAS events you must have a separate GHAS license.
+This app includes dashboards for GHAS, but to be able to ingest GHAS events you need to have a separate GHAS license.
 
 ## Event types
 

@@ -41,7 +41,7 @@ _sourceCategory = Labs/PaloAltoNetworksv10 TRAFFIC
 
 ## Prerequisites
 
-You must have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
+You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
 
 ## Collecting logs for Palo Alto Firewall 10
 

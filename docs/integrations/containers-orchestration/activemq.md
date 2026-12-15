@@ -82,7 +82,7 @@ It’s assumed that you are using the latest helm chart version. If not, upgrade
 This section explains the steps to collect ActiveMQ metrics from a Kubernetes environment.
 
 1. [Set up Kubernetes Collection with the Telegraf Operator](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf).
-2. Configure ActiveMQ Image: To enable Telegraf sidecar to get metrics from ActiveMQ Container, you must enable read metrics from ActiveMQ Container via the [JMX MBeans](https://activemq.apache.org/jmx) and Disable strict-checking.
+2. Configure ActiveMQ Image: To enable Telegraf sidecar to get metrics from ActiveMQ Container, you need to enable read metrics from ActiveMQ Container via the [JMX MBeans](https://activemq.apache.org/jmx) and Disable strict-checking.
    1. Enable reads metrics from ActiveMQ Container via the JMX MBeans. While building the ActiveMQ docker image, setting `useJmx="true”` in ActiveMQ.xml config file:
     ```xml
     <broker useJmx="true" brokerName="BROKER1">

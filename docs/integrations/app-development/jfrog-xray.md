@@ -205,8 +205,8 @@ This section provides instructions for configuring script based collection for t
 The _sumologic-jfrog-xray_ script is compatible with python 3.7 and python 2.7, and has been tested on Ubuntu 18.04 LTS.
 
 #### Prerequisites
-* You must have successfully added a **Hosted Collector** and **HTTP source **and copied details for JFrog Xray instance, as described in [Step 4](#step-4-add-hosted-collector-and-http-source).
-* You must be logged in to the user account with which you will install the collector. If you are not, use the following command to switch to that account:  
+* You need to have successfully added a **Hosted Collector** and **HTTP source **and copied details for JFrog Xray instance, as described in [Step 4](#step-4-add-hosted-collector-and-http-source).
+* You need to be logged in to the user account with which you will install the collector. If you are not, use the following command to switch to that account:  
 ```bash
 sudo su <user_name>
 ```

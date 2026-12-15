@@ -72,9 +72,9 @@ Requires multiple indexes to be enabled, including `sec_record_failure`, `sec_re
 
 ### Install and configure Cloud SIEM
 
-The Enterprise Audit - Cloud SIEM app provides data on your Cloud SIEM installation. Therefore, before you can install the app, you must install and configure Cloud SIEM. See [Onboarding Checklist for Cloud SIEM Administrators](/docs/cse/get-started-with-cloud-siem/onboarding-checklist-cse/) for an overview.
+The Enterprise Audit - Cloud SIEM app provides data on your Cloud SIEM installation. Therefore, before you can install the app, you need to install and configure Cloud SIEM. See [Onboarding Checklist for Cloud SIEM Administrators](/docs/cse/get-started-with-cloud-siem/onboarding-checklist-cse/) for an overview.
 
-Most importantly, before you can see data in the app dashboards, you must have already set up data ingestion to Cloud SIEM. See [Cloud SIEM Ingestion Best Practices](/docs/cse/ingestion/cse-ingestion-best-practices/) for an introduction.
+Most importantly, before you can see data in the app dashboards, you need to have already set up data ingestion to Cloud SIEM. See [Cloud SIEM Ingestion Best Practices](/docs/cse/ingestion/cse-ingestion-best-practices/) for an introduction.
 
 ### Install the Enterprise Audit - Cloud SIEM app
 

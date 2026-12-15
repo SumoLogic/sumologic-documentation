@@ -12,7 +12,7 @@ The Sumo Logic app for Payment Card Industry (PCI) Compliance for Palo Alto Netw
 
 ## Prerequisites
 
-You must have Palo Alto Networks Web administrative user permissions to successfully set up collection.
+You need to have Palo Alto Networks Web administrative user permissions to successfully set up collection.
 
 ## Log types
 
