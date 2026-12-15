@@ -56,7 +56,7 @@ To forward Deep Security system events to Sumo Logic, do the following:
 
 ### Configure the Policy
 
-Now you must add the Syslog Source to your Policy configuration. Set the integration details at the Top (root/base) policy as follows:
+Now you need to add the Syslog Source to your Policy configuration. Set the integration details at the Top (root/base) policy as follows:
 
 1. Go to **Settings > SIEM**.
 2. For **Anti-Malware Event Forwarding**, select **Forward Events To:** and **Relay via the Manager**.

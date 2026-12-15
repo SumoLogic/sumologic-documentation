@@ -90,7 +90,7 @@ _sourceCategory=Loggen/PAN* ",THREAT," !(",file," or ",url,")
 
 ## Collecting logs for the Palo Alto Networks 9 app
 
-This section provides instructions for configuring log collection for the Sumo Logic app for Palo Alto Networks 9. You must have Palo Alto Networks Web administrative user permissions to successfully complete these tasks. Configuring log collection for Palo Alto Networks 9 includes the following tasks:
+This section provides instructions for configuring log collection for the Sumo Logic app for Palo Alto Networks 9. You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks. Configuring log collection for Palo Alto Networks 9 includes the following tasks:
 
 ### Step 1. Create a hosted collector and Cloud Syslog source
 

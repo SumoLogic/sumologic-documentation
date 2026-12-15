@@ -85,7 +85,7 @@ Follow the below steps to configure the Hosted Collector to receive Sentry event
 3. Copy and save the endpoint URL of the source.
 
 :::note
-You must specify a **Source Category** in the HTTP Source to ensure more efficient and optimized query performance in the Sentry app's dashboards.
+You need to specify a **Source Category** in the HTTP Source to ensure more efficient and optimized query performance in the Sentry app's dashboards.
 :::
 
 ### Vendor configuration

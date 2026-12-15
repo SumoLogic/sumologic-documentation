@@ -974,7 +974,7 @@ Every wait event belongs to a class of wait events. The following list describes
 
 ### Wait Class
 
-All the wait events are grouped under wait classes and here are the most important wait classes you must know: Administrative, Application, Commit, Concurrency, Configuration, Idle, Network, Other, System I/O, User I/O.
+All the wait events are grouped under wait classes and here are the most important wait classes you need to know: Administrative, Application, Commit, Concurrency, Configuration, Idle, Network, Other, System I/O, User I/O.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Wait-Events.png')} alt="Oracle dashboards" />
 

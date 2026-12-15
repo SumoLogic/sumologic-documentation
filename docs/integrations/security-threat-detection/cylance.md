@@ -96,7 +96,7 @@ Copy and paste the **token** in a secure location. You will need this when you c
 
 ### Step 3: Configure Logging in Cylance
 
-Before your can configure Sumo Logic to ingest logs, you must set up remote log streaming on Cylance. For instructions, refer to the following documentation:
+Before your can configure Sumo Logic to ingest logs, you need to set up remote log streaming on Cylance. For instructions, refer to the following documentation:
 
 1. In Cylance, go to **Settings > Application**.
 2. In the **Integrations** section, activate the **Syslog/SIEM** checkbox.  

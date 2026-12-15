@@ -66,7 +66,7 @@ To create a new Sumo Logic Hosted Collector, perform the steps in [Configure a H
 
 ### Step 2: Configure a Source
 
-Cloud syslog collection supports Barracuda Firmware version 9.2.1 or later. You must be running Barracuda Firmware version 9.2.1 or greater to use cloud syslog as an export server.
+Cloud syslog collection supports Barracuda Firmware version 9.2.1 or later. You need to be running Barracuda Firmware version 9.2.1 or greater to use cloud syslog as an export server.
 
 This section shows you how to configure a source for log collection. In this task you specify the Source Category metadata field, which is a fundamental building block for organizing and labeling sources.
 
