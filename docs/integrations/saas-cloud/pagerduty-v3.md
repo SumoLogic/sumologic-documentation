@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Sumo Logic App for PagerDuty V3 collects incident messages from your PagerDuty account via a webhook, and displays incident data in pre-configured Dashboards that allow you to monitor and analyze the activity of your PagerDuty account and Services. The Sumo Logic App for PagerDuty V3 uses Webhooks V3, to provide enhanced context for alert object models.
 
 
-## Collect Logs for PagerDuty V3
+## Collect logs for PagerDuty V3
 
 This section provides instructions for configuring a Sumo Logic hosted collector and HTTP Source to create a PagerDuty Webhook V3, to collect PagerDuty events. Click a link to jump to a topic:
 
@@ -51,7 +51,7 @@ _sourceCategory = Labs/pagerduty_v3 "incident.triggered"
 | order by _count
 ```
 
-### Configure a Sumo Logic Collector and Source
+### Configure a Sumo Logic collector and source
 
 A **Hosted Collector** is not installed on a local system in your deployment. Instead, Sumo Logic hosts the Collector and its Sources in AWS. With a hosted collector, you can create Sources to collect data from various services. A single hosted collector can be configured with any number of  Sources.
 
@@ -68,7 +68,7 @@ To configure hosted collector and HTTP Source, do the following:
 Make sure to save the **HTTP Source Address URL**. You will be asked for this **Endpoint URL** when you configure the PagerDuty Webhook in the following procedure.
 :::
 
-### Create a PagerDuty V3 Webhook
+### Create a PagerDuty V3 webhook
 
 Using PagerDuty with Webhooks V3, you receive HTTP callbacks when incident events occur in your PagerDuty account. Details about the events are then sent via HTTP to a URL that you specify.
 
@@ -91,13 +91,13 @@ For more information, see [https://support.pagerduty.com/docs/webhooks](https://
 In the next section, install the Sumo Logic App for PagerDuty V3.
 
 
-## Installing the PagerDuty V3 App
+## Installing the PagerDuty V3 app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing PagerDuty V3 Dashboards
+## Viewing PagerDuty V3 dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -115,7 +115,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/PagerDuty-V3-Overview.png')} alt="PagerDuty V3 dashboards" />
 
-### Incidents Overview
+### Incidents overview
 
 **PagerDuty V3 - Incidents Overview Dashboard** provides an at-a-glance analysis of triggered, acknowledged, escalated, assigned, and resolved incidents. This dashboard also provides a high-level view of incident trends and comparisons over specified time intervals.
 
@@ -126,7 +126,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/PagerDuty-V3-Incidents-Overview.png')} alt="PagerDuty V3 dashboards" />
 
 
-### Incidents by Urgency and Escalation Policy
+### Incidents by urgency and escalation policy
 
 **PagerDuty V3 - Incidents by  Urgency and Escalation Policy Dashboard** provides an overview analysis of urgency events, from low to high, as well as a breakdown of the services impacted by high urgency events.
 

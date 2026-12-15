@@ -44,7 +44,7 @@ _sourceCategory=Labs/pagerduty_v2 "incident.trigger"
 This section provides instructions for configuring a Sumo Logic hosted collector and HTTP Source to create a PagerDuty Webhook V2, to collect PagerDuty events.
 
 
-### Configure a Sumo Logic Collector and Source
+### Configure a Sumo Logic collector and source
 
 A **Hosted Collector** is not installed on a local system in your deployment. Instead, Sumo Logic hosts the Collector and its Sources in AWS. With a hosted collector, you can create Sources to collect data from various services. A single hosted collector can be configured with any number of  Sources.
 
@@ -58,7 +58,7 @@ To configure hosted collector and HTTP Source, do the following:
 Make sure to save the **HTTP Source Address URL**. You will be asked for this **Endpoint URL** when you configure the PagerDuty Webhook in the following procedure.
 
 
-### Create a PagerDuty V2 Webhook
+### Create a PagerDuty V2 webhook
 
 Using PagerDuty with Webhooks V2, you receive HTTP callbacks when incident events occur in your PagerDuty account. Details about the events are then sent via HTTP to a URL that you specify.
 
@@ -68,13 +68,13 @@ To create a PagerDuty V2 Webhook, do the following:
 3. Continue with [Installing the Sumo Logic App for PagerDuty V2](#installing-the-pagerduty-v2-app).
 
 
-## Installing the PagerDuty V2 App
+## Installing the PagerDuty V2 app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing PagerDuty v2 Dashboards
+## Viewing PagerDuty v2 dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -92,7 +92,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/PagerDutyV2-Overview.png')} alt="PagerDuty V2 dashboards" />
 
 
-### Incidents Overview
+### Incidents overview
 
 **PagerDuty V2 - Incidents Overview Dashboard** provides an at-a-glance analysis of triggered, acknowledged, escalated, assigned, and resolved incidents. This dashboard also provides a high-level view of incident trends and comparisons over specified time intervals.
 
@@ -103,7 +103,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/PagerDutyV2-IncidentsOverview.png')} alt="PagerDuty V2 dashboards" />
 
-### Incidents by Urgency and Escalation Policy
+### Incidents by urgency and escalation policy
 
 **PagerDuty V2 - Incidents by  Urgency and Escalation Policy Dashboard** provides an overview analysis of urgency events, from low to high, as well as a breakdown of the services impacted by high urgency events.
 

@@ -136,7 +136,7 @@ request_id
 ```
 
 
-## Collecting logs for the Acquia App
+## Collecting logs for the Acquia app
 
 This section provides instructions for configuring log collection from Acquia and sending those logs to Sumo Logic for monitoring and analysis in the Acquia App predefined dashboards and searches.
 
@@ -275,7 +275,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/acquia_overview.png')} alt="Dashboard" />
 
-### Errors Overview
+### Errors overview
 
 The **Acquia - Errors Overview** dashboard provides a high-level view of events by log level, time comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections and outliers, client requests, request trends, and request outliers.
 
@@ -286,7 +286,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Acquia_Errors_Overview.png')} alt="Dashboard" />
 
-### FPM Overview
+### FPM overview
 
 The **Acquia - FPM Overview** dashboard provides insights for analysis of the performance of FPM ([FastCGI Process Manager](https://php-fpm.org/)) in the Acqauia environment, including memory and CPU usage, status codes and response time outliers.
 
@@ -297,7 +297,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Acquia_FPM_Overview.png')} alt="Dashboard" />
 
-### Drupal Request Overview
+### Drupal request overview
 
 The **Acquia - Drupal Requests Overview** dashboard provides insights for analysis of the performance of the Drupal platform. The panels show response time anomalies, response codes and breakdowns of slow urls and queries.
 
@@ -308,13 +308,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Acquia_Drupal_Requests_Overview.png')} alt="Dashboard" />
 
-## Upgrade/Downgrade the Acquia app (Optional)
+## Upgrade/Downgrade the Acquia app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Acquia app (Optional)
+## Uninstalling the Acquia app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -114,7 +114,7 @@ The widgets allow you to track and analyze event-related information, including 
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Miro/Miro-Overview.png' alt="Miro - Overview dashboard" />
 
-### Security Events
+### Security events
 
 The **Miro - Security Events** dashboard provides a comprehensive overview of your security events related to Miro. The dashboard features various widgets, including Sign-in Security Events, Account(s) Created, Account(s) Deleted, User(s) Deactivated, User(s) Reactivated, Distribution of Sign-in Security Events, Sign-In over time by Authentication Methods, and Sign-in from Risky Geo-Locations.
 
@@ -138,13 +138,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Miro - Excessive Board Exports Detected` | This alert is triggered when a single user performs more than 10 board exports within a 30-minute window, which may indicate unauthorized data exfiltration. | Critical | Count > 10 |
 | `Miro - Sign-in from Risky Geo-Location` | This alert is triggered when a sign-in event originates from an embargoed or geographically restricted location, indicating potential unauthorized access or policy violations. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Miro app (Optional)
+## Upgrade/Downgrade the Miro app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Miro app (Optional)
+## Uninstalling the Miro app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

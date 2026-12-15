@@ -78,7 +78,7 @@ _sourceCategory="akamai"
 | json "version", "streamId", "cp", "reqId", "reqTimeSec", "bytes", "cliIP", "statusCode", "proto", "reqHost", "reqMethod", "reqPath", "reqPort", "rspContentLen", "rspContentType", "UA", "tlsOverheadTimeMSec", "tlsVersion", "objSize", "uncompressedSize", "overheadBytes", "totalBytes", "queryStr", "breadcrumbs", "accLang", "cookie", "range", "referer", "xForwardedFor", "maxAgeSec", "reqEndTimeMSec", "errorCode", "turnAroundTimeMSec", "transferTimeMSec", "dnsLookupTimeMSec", "lastByte", "edgeIP", "country", "state", "city", "serverCountry", "billingRegion", "cacheStatus", "securityRules", "ewUsageInfo", "ewExecutionInfo", "customField" as  version, streamId, cp, reqId, reqTimeSec, bytes, cliIP, statusCode, proto, reqHost, reqMethod, reqPath, reqPort, rspContentLen, rspContentType, UA, tlsOverheadTimeMSec, tlsVersion, objSize, uncompressedSize, overheadBytes, totalBytes, queryStr, breadcrumbs, accLang, cookie, range, referer, xForwardedFor, maxAgeSec, reqEndTimeMSec, errorCode, turnAroundTimeMSec, transferTimeMSec, dnsLookupTimeMSec, lastByte, edgeIP, country, state, city, serverCountry, billingRegion, cacheStatus, securityRules, ewUsageInfo, ewExecutionInfo, customField
 ```
 
-## Setup Collection
+## Setup collection
 
 Follow the instructions for setting up [Integration for Akamai DataStream 2](https://techdocs.akamai.com/datastream2/docs/stream-sumo-logic) source and use the same source category while installing the app.
 
@@ -102,31 +102,31 @@ The **Akamai DataStream - Overview** dashboard displays the geo location of requ
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-DataStream-Overview.png')} alt="Akamai DataStream Overview"/>
 
-### Performance and Qos Monitoring
+### Performance and Qos monitoring
 
 The **Akamai DataStream - Performance and Qos Monitoring** dashboard analyze response time and provides analysis between response time and requests, DNS lookup delay by geolocations, and shows transfer time by the requested path.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-DataStream-Performance-and-Qos-Monitoring.png')} alt="Akamai DataStream Performance and Qos Monitoring"/>
 
-### Requests Type
+### Requests type
 
 The **Akamai DataStream - Requests Type** dashboard provides details about visitor platforms, breakdown of browsers and OS, cache hit ratio by content type, and requests with errors.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-DataStream-Requests-Type.png')} alt="Akamai DataStream Requests Type"/>
 
-### Akamai DataStream - Video Streaming
+### Akamai DataStream - video streaming
 
 The **Akamai DataStream - Video Streaming** dashboard displays details related to video streaming requests, and analyzes failed vs successful video streaming requests over time.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-DataStream-Video-Streaming.png')} alt="Akamai DataStream Video Streaming"/>
 
-## Upgrade/Downgrade the Akamai DataStream app (Optional)
+## Upgrade/Downgrade the Akamai DataStream app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Akamai DataStream app (Optional)
+## Uninstalling the Akamai DataStream app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

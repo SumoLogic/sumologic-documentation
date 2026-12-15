@@ -222,7 +222,7 @@ If you do not see the Compliance access keys section, either you are not a Prima
 Use the [Cloud-to-Cloud Integration for Claude Compliance](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/claude-compliance-source/) to create the source. Ensure the `_sourceCategory` configured on your source matches the source category used when installing the app.
 
 
-### Details for Universal Connector
+### Details for Universal connector
 
 :::warning
 The Universal Connector collects activity logs only. It does not support chat message logs or local session endpoint logs, and does not account for Anthropic's ~1-minute Compliance API propagation delay, which may cause data to be missed at polling window boundaries. Use the [C2C source](#details-for-c2c-source-recommended) instead.
@@ -316,7 +316,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Activity Overview
+### Activity overview
 
 The **Claude Compliance - Activity Overview** dashboard delivers a high-level summary of all compliance-relevant activities occurring across your Claude environment, including event volumes, activity types, and threat counts. It maps activity by geographic location, highlights events from embargoed regions, and identifies unauthenticated actors and failed activities. Teams can drill into activity distribution by organization, actor, and identity provider connection type.
 
@@ -327,7 +327,7 @@ The **Claude Compliance - Activity Overview** dashboard delivers a high-level su
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Activity-Overview.png')} alt="Claude Compliance - Activity Overview dashboard" width="800" />
 
-### Billing Monitoring
+### Billing monitoring
 
 The **Claude Compliance - Billing Monitoring** dashboard monitors billing-related compliance events, including subscription lifecycle changes, spend limit updates, prepaid activity, and recharge events across your organization. It highlights the top plan types, organizations with the most billing activity, and users making frequent spend limit changes. Trend analysis and detailed event tables provide full audit coverage for financial governance and compliance. **Use this dashboard to:**
 - Detect unauthorized billing changes.
@@ -336,7 +336,7 @@ The **Claude Compliance - Billing Monitoring** dashboard monitors billing-relate
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Billing-Monitoring.png')} alt="Claude Compliance - Billing Monitoring dashboard" width="800" />
 
-### API Key Monitoring
+### API key monitoring
 
 The **Claude Compliance - API Key Monitoring** dashboard provides visibility into API key lifecycle events across your Claude environment, including creation, deletion, and modification of API, Admin, Service, and Signing keys. It tracks key event trends over time, highlights the most active users, and surfaces detailed event records for audit and investigation purposes. **Use this dashboard to:**
 - Detect unauthorized key activity.
@@ -346,7 +346,7 @@ The **Claude Compliance - API Key Monitoring** dashboard provides visibility int
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-API-Key-Monitoring.png')} alt="Claude Compliance - API Key Monitoring dashboard" width="800" />
 
-### Artifacts, Marketplace, and Projects Monitoring
+### Artifacts, Marketplace, and projects monitoring
 
 The **Claude Compliance - Artifacts, Marketplace, and Projects Monitoring** dashboard tracks lifecycle events for Artifacts, Marketplace items, and Projects on the Claude platform, including creation, access, and deletion. It provides trend analysis, event breakdowns, and detailed activity tables to help teams identify unusual access patterns or unauthorized changes. Active artifact, project, and user counts give a real-time snapshot of platform engagement. **Use this dashboard to:**
 - Maintain governance over shared resources.
@@ -354,7 +354,7 @@ The **Claude Compliance - Artifacts, Marketplace, and Projects Monitoring** dash
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Artifacts-Marketplace-and-Projects-Monitoring.png')} alt="Claude Compliance - Artifacts, Marketplace, and Projects Monitoring dashboard" width="800" />
 
-### Claude Skills and Plugins Monitoring
+### Claude skills and plugins monitoring
 
 The **Claude Compliance - Claude Skills and Plugins Monitoring** dashboard provides visibility into the usage and lifecycle of Claude Skills and Plugins across your Claude environment, including invocation trends, event distributions, and top active skills and plugins. It surfaces unique skill and plugin counts, along with detailed activity records, to help teams govern AI capability extensions. Usage trends help identify sudden spikes or drops in plugin or skill activity that may warrant investigation. **Use this dashboard to:**
 - Ensure approved extensions are being used appropriately.
@@ -362,7 +362,7 @@ The **Claude Compliance - Claude Skills and Plugins Monitoring** dashboard provi
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Claude-Skills-and-Plugins-Monitoring.png')} alt="Claude Compliance - Claude Skills and Plugins Monitoring dashboard" width="800" />
 
-### Claude Usage Monitoring
+### Claude usage monitoring
 
 The **Claude Compliance - Claude Usage Monitoring** dashboard delivers comprehensive visibility into Claude platform usage, covering chat events, chat snapshots, Claude Code activity, and Claude Command executions. It tracks usage trends, top active users, unique interaction counts, failed chats, and model usage distribution to support both operational monitoring and compliance oversight. Dedicated sections for Claude Code provide insight into trigger modes, top repositories, and event statuses across development workflows. **Use this dashboard to:**
 - Enforce acceptable use policies.
@@ -371,7 +371,7 @@ The **Claude Compliance - Claude Usage Monitoring** dashboard delivers comprehen
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Claude-Usage-Monitoring.png')} alt="Claude Compliance - Claude Usage Monitoring dashboard" width="800" />
 
-### Compliance API Access Monitoring
+### Compliance API access monitoring
 
 The **Claude Compliance - Compliance API Access Monitoring** dashboard monitors access to Claude's Compliance API, providing visibility into request trends by user agent, HTTP status code distributions, and geographic origin of API calls. It highlights non-2xx error trends, top actor IP addresses, and the types of API endpoints accessed to help teams detect misuse or unauthorized access attempts. It provides geo-location filtering and surfaced API access from restricted regions for immediate review. **Use this dashboard to:**
 - Ensure Compliance API access is limited to authorized actors.
@@ -379,7 +379,7 @@ The **Claude Compliance - Compliance API Access Monitoring** dashboard monitors 
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Compliance-API-Access-Monitoring.png')} alt="Claude Compliance - Compliance API Access Monitoring dashboard" width="800" />
 
-### Data Access and Exfiltration Monitoring
+### Data access and exfiltration monitoring
 
 The **Claude Compliance - Data Access and Exfiltration Monitoring** dashboard provides deep visibility into file, document, and data export activities across the Claude platform helping detect potential data exfiltration or unauthorized access. It tracks file access events, reconnaissance behavior, Claude artifact sharing, and platform-level file activities alongside group and project views. Frequently uploaded and most-viewed file analysis helps identify unusual data movement patterns. **Use this dashboard to:**
 - Monitor data governance compliance.
@@ -389,7 +389,7 @@ The **Claude Compliance - Data Access and Exfiltration Monitoring** dashboard pr
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Data-Access-and-Exfiltration-Monitoring.png')} alt="Claude Compliance - Data Access and Exfiltration Monitoring dashboard" width="800" />
 
-### Identity, Access, and Authentication Monitoring
+### Identity, access, and authentication monitoring
 
 The **Claude Compliance - Identity, Access, and Authentication Monitoring** dashboard provides comprehensive monitoring of authentication events, role and group changes, SCIM provisioning, and API key activity across your Claude environment. It tracks login success and failure trends, highlights users with failed authentication, and maps activity by geographic location, including embargoed regions. Privilege escalation flows and recon-exploit patterns are surfaced to help security teams identify and respond to identity-based threats. **Use this dashboard to:**
 - Enforce least-privilege access.
@@ -398,7 +398,7 @@ The **Claude Compliance - Identity, Access, and Authentication Monitoring** dash
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Identity-Access-and-Authentication-Monitoring.png')} alt="Claude Compliance - Identity, Access, and Authentication Monitoring dashboard" width="800" />
 
-### MCP Servers, Integrations, and GitHub Enterprise
+### MCP servers, integrations, and GitHub enterprise
 
 The **Claude Compliance - MCP Servers, Integrations, and GitHub Enterprise** dashboard monitors management events for MCP Servers, third-party Integrations, and GitHub Enterprise connections within your Claude environment. It tracks active MCP servers, integration types, top GitHub repositories, and the geo-locations of actors performing management actions. Event distribution and detail tables provide full visibility into configuration changes and integration lifecycle activity. **Use this dashboard to:**
 - Govern AI infrastructure extensions.
@@ -407,7 +407,7 @@ The **Claude Compliance - MCP Servers, Integrations, and GitHub Enterprise** das
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-MCP-Servers-Integrations-and-GitHub-Enterprise.png')} alt="Claude Compliance - MCP Servers, Integrations, and GitHub Enterprise dashboard" width="800" />
 
-### Organization and Policy Configuration
+### Organization and policy configuration
 
 The **Claude Compliance - Organization and Policy Configuration** dashboard monitors organization-level configuration events, including discoverability changes, org management actions, disabled events, and user policy modifications. It maps the geo-location of users performing org changes, highlights top users making configuration updates, and tracks event trends over time. Detailed event tables and breakdowns support rapid investigation of unauthorized or unexpected organizational changes. **Use this dashboard to:**
 - Ensure configuration governance.
@@ -416,7 +416,7 @@ The **Claude Compliance - Organization and Policy Configuration** dashboard moni
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Organization-and-Policy-Configuration.png')} alt="Claude Compliance - Organization and Policy Configuration dashboard" width="800" />
 
-### SSO, Directory Sync Monitoring
+### SSO, Directory Sync monitoring
 
 The **Claude Compliance - SSO, Directory Sync Monitoring** dashboard tracks Single Sign-On (SSO) and Directory Sync events across your Claude environment, including connection activations, deactivations, deletions, and sync lifecycle activity. It provides event distributions, trend analysis, and geographic mapping of SSO and directory sync activities to support identity governance. Top users performing SSO and directory sync changes are highlighted for accountability and anomaly detection. **Use this dashboard to:**
 - Ensure SSO configurations remain secure.
@@ -425,7 +425,7 @@ The **Claude Compliance - SSO, Directory Sync Monitoring** dashboard tracks Sing
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-SSO-Directory-Sync-Monitoring.png')} alt="Claude Compliance - SSO, Directory Sync Monitoring dashboard" width="800" />
 
-### Session Management
+### Session management
 
 The **Claude Compliance - Session Management** dashboard monitors user session activity across the Claude platform, including session creation, sharing, and termination events. It visualizes session event distributions, activity trends, and geographic locations of session activity, including events from embargoed regions. A top user's view highlights accounts with the highest session activity for anomaly detection and access governance. **Use this dashboard to:**
 - Detect suspicious session behavior.
@@ -435,7 +435,7 @@ The **Claude Compliance - Session Management** dashboard monitors user session a
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-Session-Management.png')} alt="Claude Compliance - Session Management dashboard" width="800" />
 
-### User Agent Analysis
+### User agent analysis
 
 The **Claude Compliance - User Agent Analysis** dashboard analyzes the user agents accessing your Claude environment, categorizing traffic by browser, operating system, platform, and automated versus human origin. It tracks user-agent activity trends, surfaces the top agents associated with failed activities, and highlights HTTP errors encountered by different client types. Connector and category trend analysis helps teams identify unusual or unauthorized client tooling over time. **Use this dashboard to:**
 - Detect bot activity.
@@ -444,7 +444,7 @@ The **Claude Compliance - User Agent Analysis** dashboard analyzes the user agen
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Claude-Compliance-User-Agent-Analysis.png')} alt="Claude Compliance - User Agent Analysis dashboard" width="800" />
 
-### User Configuration and Invite Lifecycle Monitoring
+### User configuration and invite lifecycle monitoring
 
 The **Claude Compliance - User Configuration and Invite Lifecycle Monitoring** dashboard provides full visibility into user configuration changes, invite lifecycle events, role assignments, and organizational membership activity across your Claude environment. It tracks users with the highest frequency of configuration changes, monitors invite link usage, and surfaces geolocation data on user activities, including access from embargoed regions. Detailed tables cover role changes, org member invites, user settings updates, and recent activity for comprehensive audit coverage. **Use this dashboard to:**
 - Govern user onboarding and offboarding processes.
@@ -529,13 +529,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Claude Compliance - Outlier in Claude Resource Deletions from User` | Detects unusual spikes in resource deletion activity performed by a single user within the Claude platform. Alerts are triggered when a user's deletion activity significantly deviates from their historical baseline, indicating potential insider threat, compromised account, or unauthorized mass deletion of critical resources. | Critical | Count > 1 |
 | `Claude Compliance - Unauthenticated User Activity Detected` | Detects suspicious activities or access attempts made by unauthenticated users within the Claude platform. Alerts are triggered when restricted resources are accessed without valid authentication or when unusual patterns are identified in unauthenticated traffic. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Claude Compliance app (Optional)
+## Upgrade/Downgrade the Claude Compliance app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Claude Compliance app (Optional)
+## Uninstalling the Claude Compliance app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

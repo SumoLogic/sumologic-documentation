@@ -77,7 +77,7 @@ Ensure Log Share permissions are enabled in Cloudflare before attempting to read
 7. Enter a sample log message in the Test Timestamp Parsing dialog, such as the following, and then click **Test**: **"EdgeStartTimestamp":"2022-12-19T23:38:10Z"**. A dialog confirming that your timestamp format matched should appear.
 8. Click **Done** and then click **Save** to save the timestamp parsing to the source.
 
-### Configure Logpush to Sumo Logic via the Cloudflare Dashboard
+### Configure Logpush to Sumo Logic via the Cloudflare dashboard
 
 To enable the Cloudflare Logpush service:
 1. Log in to the Cloudflare dashboard.
@@ -132,7 +132,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_-_Reliability.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Overview)
+### Security (overview)
 
 The **Cloudflare - Security (Overview)** dashboard provides insights on threats to your websites and applications, including number of threats stopped, threats over time, top threat countries, and more.
 
@@ -153,7 +153,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Security_WAF.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Rate Limiting)
+### Security (rate limiting)
 
 The **Cloudflare - Security (Rate Limiting)** dashboard provides insights on rate limiting protection against denial-of-service attacks, brute-force login attempts, and other types of abusive behavior targeted at your websites and applications.
 
@@ -164,7 +164,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_Security-RateLimiting.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Bot Management)
+### Security (bot management)
 
 The **Cloudflare - Security (Bot Management)** dashboard reliably detects and mitigates bad bots to prevent credential stuffing, spam registration, content scraping, click fraud, inventory hoarding, and other malicious activities.
 
@@ -176,7 +176,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_Security_Bot_Management.png')} alt="Cloudflare dashboards" />
 
-### Performance (Requests, Bandwidth, Cache)
+### Performance (requests, bandwidth, cache)
 
 The **Cloudflare - Performance (Requests, Bandwidth, Cache)** dashboard identifies and addresses performance issues and caching misconfigurations. Metrics include total vs. cached bandwidth, saved bandwidth, total requests, cache ratio, top uncached requests, and more.
 
@@ -186,7 +186,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Performance_Requests.png')} alt="Cloudflare dashboards" />
 
-### Performance (Hostname, Content Type, Request Methods, Connection Type)
+### Performance (hostname, content type, request methods, connection type)
 
 The **Cloudflare - Performance (Hostname, Content Type, Request Methods, Connection Type)** dashboard provides insights into your most popular hostnames, most requested content types, breakdown of request methods, and connection type.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Performance_Hostname.png')} alt="Cloudflare dashboards" />
 
 
-### Performance (Static vs. Dynamic Content)
+### Performance (static vs. dynamic content)
 
 The **Cloudflare - Performance (Static vs. Dynamic Content)** dashboard provides insights into the performance of your static and dynamic content, including slowest URLs.
 
@@ -225,13 +225,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cloudflare - Rate Limiting Rules Triggered` | This alert is triggered when Cloudflare rate limiting blocks requests, indicating a client is sending excessive requests due to possible abuse, credential stuffing, or scraping. | Critical | Count > 0 |
 | `Cloudflare - WAF High Rule Trigger Rate` | This alert is triggered when a large number of WAF rule hits are detected, indicating a web application attack such as SQL injection, XSS, or path traversal attempts. | Critical | Count ≥ 50 |
 
-## Upgrade/Downgrade the Cloudflare app (Optional)
+## Upgrade/Downgrade the Cloudflare app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cloudflare app (Optional)
+## Uninstalling the Cloudflare app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -44,7 +44,7 @@ In this step, you configure a collector and source to receive Fastly logs.
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) for your Fastly request logs. Make sure to set the Source Category when configuring the HTTP source. For example, `fastly`. Make a note of the Source Category you assign to the source. You will provide this Source Category value when you install the Fastly app.
 
 
-### Step 2. Configure Endpoint in Fastly for CDN Logs
+### Step 2. Configure endpoint in Fastly for CDN logs
 
 In this step you add Sumo Logic as a logging endpoint for Fastly services, and configure it to receive CDN logs. The process is described in [Adding Sumo Logic as a logging endpoint](https://docs.fastly.com/guides/streaming-logs/log-streaming-sumologic#adding-sumo-logic-as-a-logging-endpoint) in Fastly help.
 
@@ -133,7 +133,7 @@ When you configure the Sumo Logic endpoint in Fastly:
 7. Click the **Activate** button to deploy your configuration.
 
 
-### Step 3: Collect WAF Request logs
+### Step 3: Collect WAF request logs
 
 If you have Fastly's Web Application Firewall (WAF), perform these steps to update the configuration of the endpoint you created in [Step 2](#step-2-configure-endpoint-in-fastly-for-cdn-logs) above. You are updating the endpoint to receive WAF Request logs as well as CDN logs.
 
@@ -233,7 +233,7 @@ If you have Fastly's Web Application Firewall (WAF), perform these steps to upda
 1. Create a `request_id` header to track a single request.
 
 
-### Step 4: Collect WAF Debug Logs
+### Step 4: Collect WAF debug logs
 
 If you have Fastly's Web Application Firewall (WAF), perform these steps to add a second logging endpoint in Fastly and configure it to send WAF request logs to Sumo Logic.
 
@@ -286,7 +286,7 @@ If you have Fastly's Web Application Firewall (WAF), perform these steps to add 
   </details>
 
 
-### Field Extraction Rule
+### Field extraction rule
 
 This Field Extraction Rule (FER) is provided as an example to help you reduce your overall parsing time. Note that not all parse operators are supported in FERs. For more information, see [Creating a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -308,7 +308,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### CDN - Overview
+### CDN - overview
 
 The overview dashboard provides a high-level view of your Fastly traffic and identifies potential problems within the service.
 
@@ -323,7 +323,7 @@ The overview dashboard provides a high-level view of your Fastly traffic and ide
 * **Cache Hit Percentage Over Time.** Line chart of the cache hit percentage over the last 60 minutes.
 
 
-### CDN - Origin Performance
+### CDN - origin performance
 
 Focus in on Origin Host performance to check latencies, slow URLs, and error-causing URLs.
 
@@ -339,7 +339,7 @@ Focus in on Origin Host performance to check latencies, slow URLs, and error-cau
 * **Error Rate 5xx.** Shows the number of 5xx error events by code in a stacked column chart on a timeline using timeslices of 10 minutes for the past 24 hours.
 
 
-### CDN - Quality of Service
+### CDN - quality of service
 
 See where quality of service is below minimum thresholds such as download times, cache performance, and data center performance.
 
@@ -354,7 +354,7 @@ See where quality of service is below minimum thresholds such as download times,
 * **Performance (millisecs) Stats by Data Center.** Provides an aggregation table of performance statistics by IP address per data center for the last hour.
 
 
-### CDN - Visitors
+### CDN - visitors
 
 See where you're getting the most traffic and from where.
 
@@ -375,7 +375,7 @@ See where you're getting the most traffic and from where.
 * **Bot Traffic Over Time.**  Displays bot traffic by volume for the last hour as a line chart.
 
 
-### WAF - Overview
+### WAF - overview
 
 See the overview of Fastly WAF including the states, hits, and threat intel on warning and blocked events.
 
@@ -397,7 +397,7 @@ The following panels are grouped as blocking and warning (which triggered a rule
     * **Top Messages (Blocked).** See the count and percentage of WAF messages for blocked events in the last 24 hours on a pie chart.
 
 
-### WAF - Offenders
+### WAF - offenders
 
 See the details on WAF offenders including the location, client IP addresses for warning and blocked events, and OWASP offenders in different attack categories and threshold exceptions.
 
@@ -436,13 +436,13 @@ See the overall Open Web Application Security Project (OWASP) anomaly score quar
     * **SQL Injections.**
     * **Session Fixations.**
 
-## Upgrade/Downgrade the Fastly app (Optional)
+## Upgrade/Downgrade the Fastly app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Fastly app (Optional)
+## Uninstalling the Fastly app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -135,7 +135,7 @@ Together, these widgets offer clear visibility into Salesforce activity to suppo
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Overview.png')} alt="SalesForce dashboards" />
 
 
-### APEX Overview
+### APEX overview
 
 The **Salesforce – APEX Overview** dashboard provides comprehensive visibility into Apex activity, performance, and request patterns within your Salesforce environment. It helps teams monitor execution health, detect performance bottlenecks, and identify potentially risky or abnormal behavior.
 
@@ -150,7 +150,7 @@ Together, these insights support proactive performance monitoring, security anal
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-APEX-Overview.png')} alt="SalesForce dashboards" />
 
 
-### API Overview
+### API overview
 
 The **Salesforce – API Overview** dashboard provides end-to-end visibility into API activity, performance, and request patterns across your Salesforce environment. It helps monitor API usage, detect failures, and identify unusual access behavior.
 
@@ -163,7 +163,7 @@ Together, these insights strengthen API monitoring, performance optimization, an
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-API-Overview.png')} alt="SalesForce dashboards" />
 
 
-### Login Activity
+### Login activity
 
 The **Salesforce – Login Activity** dashboard provides comprehensive visibility into user authentication activity across your Salesforce environment. It helps monitor login behavior, detect suspicious access attempts, and identify potential security risks.
 
@@ -176,7 +176,7 @@ Detailed login logs at the bottom of the dashboard support quick investigation a
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Logins-Activity.png')} alt="SalesForce dashboards" />
 
 
-### Report Performance
+### Report performance
 
 The **Salesforce – Report Performance** dashboard provides visibility into report execution activity, performance metrics, and usage patterns across your Salesforce environment. It helps teams monitor report efficiency, identify failures, and detect performance bottlenecks.
 
@@ -189,7 +189,7 @@ Detailed tables showcasing Top Slowest Reports, Most Viewed Reports, Active Repo
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Report-Performance.png')} alt="SalesForce dashboards" />
 
 
-### Setup Audit Activity
+### Setup audit activity
 
 The **Salesforce – Setup Audit Activity** dashboard provides comprehensive visibility into administrative and configuration changes within your Salesforce environment. It helps security and compliance teams monitor system modifications, track sensitive changes, and detect potentially unauthorized administrative actions.
 
@@ -202,7 +202,7 @@ Detailed audit logs at the bottom of the dashboard support investigation, compli
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Setup-Audit-Activity.png')} alt="SalesForce dashboards" />  
 
 
-### User Activity - Content
+### User activity - content
 
 The **Salesforce – User Activity - Content** dashboard provides visibility into how dashboards, reports, and content documents are accessed, shared, and downloaded within your Salesforce environment. It helps monitor user engagement, track content usage patterns, and identify potential data exposure risks.
 
@@ -215,7 +215,7 @@ Detailed activity logs support investigation and auditing of recent dashboard vi
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-User-Activity-Content.png')} alt="SalesForce dashboards" />
 
 
-### User Agents
+### User agents
 
 The **Salesforce – User Agents** dashboard provides visibility into the platforms, browsers, and API types used to access your Salesforce environment. It helps monitor user access patterns, detect unusual login behavior, and identify potential security risks.
 
@@ -241,13 +241,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Consecutive Failed Login` | This alert triggers when multiple consecutive failed login attempts are detected for a user account. This helps you monitor potential unauthorised access attempts and identify suspicious activity, such as brute-force attacks, enabling faster response to potential security threats. | Critical | Count > 0|
 | `Large Size File Transfer Activity Detected` | This alert is triggered when a large volume of file transfer activity is detected(>500MB) over the network by the client. You can also adjust the "threshold" as per your requirement. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Salesforce app (Optional)
+## Upgrade/Downgrade the Salesforce app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Salesforce app (Optional)
+## Uninstalling the Salesforce app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

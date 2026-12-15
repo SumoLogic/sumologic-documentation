@@ -188,37 +188,37 @@ The panels will begin to fill automatically. It's worth noting that each panel g
 
 * Each panel has a set of filters that are applied to the results for that panel only, as shown in the following example. Click the funnel icon in the top panel menu bar to display a list of panel-specific filters.
 
-### Mimecast - Audit Events Overview
+### Mimecast - audit events overview
 
 The **Mimecast - Audit Events Overview** dashboard provides comprehensive monitoring of Mimecast audit events including directory sync operations, user activities, and administrative actions. Use this dashboard to track operational health, detect anomalous activity patterns, and investigate audit trail details.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Mimecast-Audit-Events-Overview.png')} alt="Mimecast - Audit Events Overview Dashboard" width="600"/>
 
-### Mimecast - DLP Policy Monitoring
+### Mimecast - DLP policy monitoring
 
 The **Mimecast - DLP Policy Monitoring** dashboard monitors Mimecast Data Loss Prevention policy triggers across email traffic. Use this dashboard to investigate DLP action patterns, identify top senders and recipients triggering policies, detect anomalous DLP volumes, and review policy enforcement effectiveness.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Mimecast-DLP-Policy-Monitoring.png')} alt="Mimecast - DLP Policy Monitoring Dashboard" width="600"/>
 
-### Mimecast - Hold Message Analysis
+### Mimecast - hold message analysis
 
 The **Mimecast - Hold Message Analysis** dashboard monitors quarantined and held email messages across Mimecast policies. Use this dashboard to investigate spam hold patterns, identify top targeted recipients, detect hold volume anomalies, and review policy effectiveness.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Mimecast-Hold-Message-Analysis.png')} alt="Mimecast - Hold Message Analysis Dashboard" width="600"/>
 
-### Mimecast SIEM Logs - Overview
+### Mimecast SIEM logs - overview
 
 The **Mimecast SIEM Logs - Overview** dashboard presents a comprehensive view of siem message logs and related data loss prevention policies. It tracks the total number of messages delivered, along with those delivered and received without TLS. Additionally, the dashboard enables monitoring of messages that triggered data loss prevention policies over time.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Mimecast-SIEM-Logs-Overview.png')} alt="Mimecast SIEM Logs - Overview Dashboard" width="600"/>
 
-### Mimecast SIEM Logs - Threat Protection
+### Mimecast SIEM logs - threat protection
 
 The **Mimecast SIEM Logs - Threat Protection** dashboard provides valuable insights into protection logs. It features several widgets, such as the top 10 recipients and senders, action types, and the most common attachment types.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Mimecast-SIEM-Logs-Threat-Protection.png')} alt="Mimecast SIEM Logs - Threat Protection Dashboard" width="600"/>
 
-### Mimecast SIEM Logs - Email Processing and Delivery
+### Mimecast SIEM logs - email processing and delivery
 
 The **Mimecast SIEM Logs - Email Processing and Delivery** dashboard offers significant insights into message traffic for both incoming and outgoing messages. It provides useful details such as the geographic locations of senders and recipients, rejection types for messages, received message status, delivered message direction, and a brief summary of both message types. Moreover, the dashboard displays information on the most frequently used ciphers, domains that are not using TLS, and reasons for messages being on hold.
 
@@ -237,13 +237,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Mimecast - Sender from Embargoed Geo Locations` | Monitors and highlights events where sender is located in sanctioned or embargoed regions to maintain adherence to legal and regulatory standards. | Critical | Count > 0 |
 | `Mimecast - Receiver from Embargoed Geo Locations` | Monitors and highlights events where receiver is located in sanctioned or embargoed regions to maintain adherence to legal and regulatory standards. | Critical | Count > 10 |
 
-## Upgrade/Downgrade the Mimecast app (Optional)
+## Upgrade/Downgrade the Mimecast app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Mimecast app (Optional)
+## Uninstalling the Mimecast app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

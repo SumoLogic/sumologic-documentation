@@ -88,13 +88,13 @@ To configure log collection for the Opsgenie App, do the following:
 4. (Optional) Create an Opsgenie - Sumo Logic Webhook integration for each team. Opsgenie Alerts are defined at the Team level. In the following example shows two Webhook Integrations, one for each team. Sending Opsgenie alerts to Sumo Logic for analysis with the predefined searches and dashboards provided by the Opsgenie App.
 
 
-## Installing the Opsgenie App
+## Installing the Opsgenie app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing OpsGenie Dashboards
+## Viewing OpsGenie dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -113,7 +113,7 @@ Use this dashboard to:
 
 
 
-### Alert Details
+### Alert details
 
 The **Opsgenie - Alert Details Dashboard** provides detailed graphs and analytics for alert outliers, escalated alerts, and alert summaries.
 
@@ -125,7 +125,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/OpsGenie_Alert_Details.png')} alt="OpsGenie dashboards" />
 
 
-### Alert Breakdown
+### Alert breakdown
 
 The **Opsgenie - Alert Breakdown Dashboard** provides visual graphs and detailed tables with analytics on alerts by priority, source, team, users, tags, and recipient, over time and by comparison.
 

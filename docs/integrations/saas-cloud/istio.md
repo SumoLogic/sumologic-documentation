@@ -15,7 +15,7 @@ The Sumo Logic App for Istio provides visibility into the health and performance
 
 This app supports Istio versions 1.8.x and 1.9.x+.
 
-## Log and Metrics Types
+## Log and metrics types
 
 * Access logs - Refer to [this page](https://istio.io/latest/docs/tasks/observability/logs/access-log/#default-access-log-format) for Istio Access log format.
 * Istio Metrics - Refer to [this page](https://istio.io/latest/docs/concepts/observability/#service-level-metrics) for detailed Istio Metrics
@@ -34,7 +34,7 @@ namespace=istio-system cluster={{cluster}}
 | transpose row _timeslice column response_code
 ```
 
-## Collecting logs and metrics for the Istio App
+## Collecting logs and metrics for the Istio app
 
 This section provides instructions for collecting logs and metrics for the Sumo Logic App for Istio. Logs and metrics are collected with the [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection).
 If you've not yet set up Kubernetes Collection, visit our [Kubernetes](/docs/observability/kubernetes) and [Kubernetes Quickstart](/docs/observability/kubernetes/quickstart) docs to learn how to install.
@@ -108,7 +108,7 @@ Metrics Collection:
    helm upgrade --install <my-release-name> sumologic/sumologic -f sumologic-istio.yaml
    ```
 
-#### Validation Steps
+#### Validation steps
 
 1. Do port forward via your terminal (`my-release` is my release I used while setting up [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection):
 
@@ -202,7 +202,7 @@ Metrics Collection:
        enable_http2: true
    ```
 
-## Installing the Istio App
+## Installing the Istio app
 
 This section provides instructions for installing the Istio App, as well as descriptions and examples for each of the dashboards.
 
@@ -212,7 +212,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing Istio Dashboards
+## Viewing Istio dashboards
 
 :::tip Filter with template variables    
 Template variables provide dynamic dashboards that can rescope data on the fly. As you apply variables to troubleshoot through your dashboard, you view dynamic changes to the data for a quicker resolution to the root cause. You can use template variables to drill down and examine the data on a granular level. For more information, see [Filter with template variables](/docs/dashboards/filter-template-variables.md).
@@ -228,7 +228,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Istio-Overview.png')} alt="Istio dashboards" />
 
 
-### Mesh Throughput
+### Mesh throughput
 
 The **Istio Mesh** dashboard provides insights into the network of microservices in your environment, service success response rate, 4XX/5XX responses, latency, requests count, and request/response statistics.
 
@@ -259,7 +259,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Istio-Galley.png')} alt="Istio dashboards" />
 
 
-### Resource Usage
+### Resource usage
 
 The **Istio - Resource Usage** dashboard allows you to monitor the overall performance of Istio from a single dashboard.
 
@@ -270,7 +270,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Istio-Resource-Usage.png')} alt="Istio dashboards" />
 
 
-### Pilot Traffic Dashboard
+### Pilot traffic dashboard
 
 The Istio - Pilot Traffic dashboard assists in monitoring the Istio Pilot component
 

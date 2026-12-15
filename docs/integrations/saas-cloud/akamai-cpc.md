@@ -255,7 +255,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Akamai CPC - Overview** dashboard provides a comprehensive snapshot of your client-side security posture and alert trends. It highlights alert volumes, severity levels, and configuration health over time, helping you quickly spot anomalies and areas needing attention. Security teams can monitor threat activity, identify impacted configurations, and understand common alert types. The dashboard also surfaces recurring risk indicators, such as compromised scripts, suspicious behavior, and sensitive data exposure, offering critical context for prioritizing incidents. By consolidating this information into one view, it enables faster threat response and more informed risk mitigation decisions. <br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Akamai+CPC/Akamai+CPC+-+Overview.png')} alt="Akamai CPC Overview" width="800"/>
 
-### Security Overview
+### Security overview
 
 The **Akamai CPC - Security Overview** dashboard provides deep visibility into client-side security risks, enabling proactive detection of suspicious behavior and policy violations. It highlights critical indicators such as data exfiltration attempts, access to suspicious domains, abnormal script activity, and insecure data transmissions. With detailed event tracking and contextual insights, it helps security teams identify hidden threats, assess exposure, and ensure compliance. The dashboard supports investigations into high-risk scenarios, including compromised code, misconfigurations, and attempts to bypass protections—helping organizations safeguard user data, enforce security policies, and protect client-side environments.<br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Akamai+CPC/Akamai+CPC+-+Security+Overview.png')} alt="Akamai CPC Security Overview" width="800"/>
 
@@ -272,13 +272,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Critical Severity Alerts` | This alert is triggered when client-side protection detects an event with critical severity. It indicates a high-impact threat that requires immediate investigation and remediation to prevent potential exploitation or data compromise. | Critical | Count > 0 |
 | `Credentials Sent Over Network Activities` | This alert is triggered when user credentials, such as passwords, are detected being transmitted over the network. It highlights potential security gaps or data leakage risks and helps enforce best practices around credential handling and data protection. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Akamai CPC app (Optional)
+## Upgrade/Downgrade the Akamai CPC app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Akamai CPC app (Optional)
+## Uninstalling the Akamai CPC app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
