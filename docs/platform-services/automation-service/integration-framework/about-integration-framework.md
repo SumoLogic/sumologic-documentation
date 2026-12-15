@@ -87,6 +87,7 @@ Both the integration definition file and the action definition file are YAML fil
    * `Daemon` (Cloud SOAR only)
    * `Notification`
    * `Trigger` (Cloud SOAR only)
+* **readme** [String]: Description of what the action does. This field is optional and helps users and the Mobot agent understand the purpose of the action. Use a short, clear sentence that starts with a verb and describes the action's result, such as `Retrieve DNS resolution history for a specific IP address.`.
 * **script** `*`:
    * **code** `*` [String]: Action code.
 * **fields** `*`:
