@@ -55,7 +55,7 @@ You'll need the Manage or View Collectors [role capability](/docs/manage/users-r
   * **Tooltip**. Hover over a collector or source name to display an informational tool tip. The collector's version is provided in the tooltip.      <br/><img src={useBaseUrl('img/collector/collector-version-in-tooltip.png')} alt="Collector version in tooltip" style={{border: '1px solid gray'}} width="300" />
 * **Health**. Shows color-coded healthy, error, and warning states for collectors and sources so you can quickly determine the [health of your collectors and sources](/docs/manage/health-events.md).
   If an installed collector appears offline try [restarting the service](pause-resume-source.md) and [testing connectivity](/docs/send-data/installed-collectors/collector-installation-reference/test-connectivity-sumo-collectors).
-* **Type**. Displays whether the collector is an Installed or Hosted collector.
+* **Type**. Displays whether the collector is an installed or hosted collector.
 * **Status**. Shows the status of sources manually paused by users.
 * **Source Category**. Displays the name of the configured Source Category for this collector or source.
 * **Sources**. Displays the number of sources configured under a collector.

@@ -22,7 +22,7 @@ tar.gz files are supported.
 
 If you are editing a Source, metadata changes are reflected going forward. Metadata for previously collected logs will not be retroactively changed.
 
-For details on the limitations of Installed collectors and how they work see About installed collectors.
+For details on the limitations of installed collectors and how they work see About installed collectors.
 
 import TerraformLink from '../../../reuse/terraform-link.md';
 
