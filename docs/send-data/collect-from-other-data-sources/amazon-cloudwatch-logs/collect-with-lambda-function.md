@@ -23,7 +23,7 @@ The following instructions describe how to download and configure an AWS Lambda
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
 :::
 
 ## Step 2: Create Lambda function

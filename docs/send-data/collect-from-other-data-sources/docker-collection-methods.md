@@ -42,9 +42,9 @@ The Docker Logging Driver is supported with Docker Version 18.03.0-ce or higher.
 
 ### Installed Collector on Docker Host
 
-In this method, you run an Installed Collector on each Docker host machine and use Sumo Logic Sources for Docker, as described on Collect Logs and Stats from Docker. 
+In this method, you run an Installed Collector on each Docker host machine and use Sumo Logic sources for Docker, as described on Collect Logs and Stats from Docker. 
 
-The Docker Logs Source collects logs from the containers running on the host and events from the Docker daemon. The Docker Stats Source collects container metrics.
+The Docker Logs source collects logs from the containers running on the host and events from the Docker daemon. The Docker Stats source collects container metrics.
 
 You can bake the Collector into an image, install it manually, or use automation tools like Chef, Puppet, or Ansible.
 
@@ -68,7 +68,7 @@ collector.
 
 * **Pros**
     * No need to bake into any AMIs. Can be fully automated depending on your automation tooling around Docker.
-    * The Collector will cache the files in the container, so if a Source is throttled by Sumo Logic, you will not drop data. Ensure that you have ample space, or use persistent storage.
+    * The Collector will cache the files in the container, so if a source is throttled by Sumo Logic, you will not drop data. Ensure that you have ample space, or use persistent storage.
     * Easy to upgrade: it’s a container, just deploy a new one!
     * Configurable metadata. You can use variables available from Docker and the Docker host to configure the `_sourceCategory` and `sourceHost` for a Docker log source or a Docker stats. For more information, see [Configure `_sourceCategory` and `sourceHost` using variables](/docs/send-data/installed-collectors/sources/docker-sources#configure-sourcecategory-and-sourcehost-using-variables).
 * **Cons**

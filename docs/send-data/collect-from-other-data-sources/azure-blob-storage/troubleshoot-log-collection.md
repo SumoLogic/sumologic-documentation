@@ -101,7 +101,7 @@ Go to Service Bus Service from the Azure portal and click `SUMOBRTaskQueueNamesp
 
 ## Verify with Live Tail
 
-In Sumo Logic, open a Live Tail tab and run a search to verify Sumo Logic is receiving events. Search by the source category you assigned to the HTTP Source that receives the log data, for example: `_sourceCategory="azure/ad"`
+In Sumo Logic, open a Live Tail tab and run a search to verify Sumo Logic is receiving events. Search by the source category you assigned to the HTTP source that receives the log data, for example: `_sourceCategory="azure/ad"`
 
 For more information about using Live Tail, see [Sumo Logic Live Tail](/docs/search/live-tail).
 

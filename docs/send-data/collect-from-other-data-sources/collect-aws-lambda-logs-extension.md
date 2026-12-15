@@ -60,13 +60,13 @@ Sumologic Lambda Extension from arn version 12 (release v1.4.0) has started supp
 Identify an existing Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this while configuring the AWS Environment variables.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this while configuring the AWS Environment variables.
 :::
 
 To add a hosted collector and HTTP source, do the following:
 
 1. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
-1. Create a new HTTP Log Source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics)
+1. Create a new HTTP Log source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics)
 
 ## Step 2: Adding the Sumo Logic Lambda Extension to your AWS Lambda function
 
@@ -212,7 +212,7 @@ Add the following environment variables to your Lambda function:
        }
        ```
 
-   * Configure a [Sumo Logic Amazon S3](../hosted-collectors/amazon-aws/aws-s3-source.md) source with the same source category as that of the HTTP Source created in Step 1 to read from this bucket.
+   * Configure a [Sumo Logic Amazon S3](../hosted-collectors/amazon-aws/aws-s3-source.md) source with the same source category as that of the HTTP source created in Step 1 to read from this bucket.
 
        :::note
        Logs from the Sumo Logic Lambda extension are stored and compressed in the following prefix path     `sumologic-extension/<aws-region>/<Function>/<Version>/<Year>/<Month>/<Day>/<Hour>/<Min>/<UUID>.gz`

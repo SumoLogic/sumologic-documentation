@@ -100,7 +100,7 @@ The following table shows the comparison between the installed collector and Ope
     <tr>
       <th style={{verticalAlign: 'top', textAlign: 'left'}}>Collector Type</th>
       <th style={{verticalAlign: 'top', textAlign: 'left'}}>Supported Platforms</th>
-      <th style={{verticalAlign: 'top', textAlign: 'left'}}>Supported Sources</th>
+      <th style={{verticalAlign: 'top', textAlign: 'left'}}>Supported sources</th>
       <th style={{verticalAlign: 'top', textAlign: 'left'}}>Ideal Use Cases</th>
     </tr>
   </thead>
@@ -115,9 +115,9 @@ The following table shows the comparison between the installed collector and Ope
           <li>Host/Process Metrics</li>
           <li>Transaction Tracing</li>
           <li>Windows Log Event</li>
-          <li>Windows Active Directory Source</li>
+          <li>Windows Active Directory source</li>
           <li>Windows Performance Counters Receiver</li>
-          <li>Script Sources/Actions</li>
+          <li>Script sources/Actions</li>
           <li>Docker Stats / Logs</li>   
         </ul>
       </td>

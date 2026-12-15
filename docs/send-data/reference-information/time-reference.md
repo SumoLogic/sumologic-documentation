@@ -39,7 +39,7 @@ If your log messages from a source contain multiple timestamps, timestamps in un
 * Configure a source for each log format
 * Configure a custom timestamp format for your source
 
-The collector assumes that all log messages coming from a particular source will have timestamps that are close together. If a message comes through that appears to be more than one day earlier or later than recent messages from that source it will be auto-corrected to match the current time. You can stop this auto-correction by explicitly configuring a custom timestamp format on your Source.
+The collector assumes that all log messages coming from a particular source will have timestamps that are close together. If a message comes through that appears to be more than one day earlier or later than recent messages from that source it will be auto-corrected to match the current time. You can stop this auto-correction by explicitly configuring a custom timestamp format on your source.
 
 The collector also assumes that all log messages coming from a particular source will have timestamps that are within a window of -1 year through +2 days compared to the current time. Any log messages with a timestamp older than 30 days is automatically set to the current time. You must contact [Sumo Logic Support](https://support.sumologic.com/) to adjust this auto-correction behavior. See [How to ingest old or historical data](/docs/send-data/collector-faq#how-to-ingest-old-or-historical-data) for further details.
 
@@ -132,7 +132,7 @@ Unix epoch timestamps are supported in the following formats:
 
 ## Specifying a custom timestamp format
 
-Our collectors can automatically parse most timestamps without any issues. However, if you see timestamp parsing issues, you can manually specify the timestamp format in the Sumo Logic UI when configuring a new source or editing the timestamp information for an existing Source.
+Our collectors can automatically parse most timestamps without any issues. However, if you see timestamp parsing issues, you can manually specify the timestamp format in the Sumo Logic UI when configuring a new source or editing the timestamp information for an existing source.
 
 1. Do one of the following:
    * If you're configuring a new source, proceed to step 2.

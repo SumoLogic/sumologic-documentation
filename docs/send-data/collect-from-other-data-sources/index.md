@@ -92,7 +92,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/collect-logs-heroku')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Heroku</h4></a>
-  <p>Upload data from the Heroku app by pointing a Heroku log drain to the URL for an HTTP Source.</p>
+  <p>Upload data from the Heroku app by pointing a Heroku log drain to the URL for an HTTP source.</p>
   </div>
 </div>
 <div className="box smallbox card">

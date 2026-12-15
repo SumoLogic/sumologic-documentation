@@ -30,7 +30,7 @@ com.sumologic.scala.collector.auth.UpdateFailedException: * Could not synchroniz
 
 ## Valid Source configuration
 
-Sumo Logic requires certain key/values be present in your JSON file for each source. If the value supplied for a required key (parameter) is not in the proper casing or the proper data type the collector will fail to read and apply the source configuration. A few common problems which may prevent a JSON Source from being applied are:
+Sumo Logic requires certain key/values be present in your JSON file for each source. If the value supplied for a required key (parameter) is not in the proper casing or the proper data type the collector will fail to read and apply the source configuration. A few common problems which may prevent a JSON source from being applied are:
 
 * **Duplicate source names** Check that your JSON file does not contain a duplicate source "name" as duplicate names are not permitted. The following error message may be presented in the **/logs/collector.log** file.
 

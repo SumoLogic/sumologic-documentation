@@ -11,7 +11,7 @@ This section has instructions for configuring the Telegraf output plugin for S
 
 ## Configure Hosted Collector and HTTP Source
 
-To send data to Sumo Logic with Telegraf’s Sumo Logic output plugin you need to create a Hosted Collector with an HTTP Source to ingest the data. For instructions see:
+To send data to Sumo Logic with Telegraf’s Sumo Logic output plugin you need to create a Hosted Collector with an HTTP source to ingest the data. For instructions see:
 
  * [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
  * [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics)
@@ -100,7 +100,7 @@ This section describes the configuration options for the Telegraf output plugin 
 
 ### url
 
-Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP Source running on a Sumo Logic Hosted Collector. 
+Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP source running on a Sumo Logic Hosted Collector. 
 
 **Example**
 
@@ -110,7 +110,7 @@ url = "https://events.sumologic.net/receiver/v1/http/<UniqueHTTPCollectorCode>"
 
 ### data_format
 
-The format of the metrics to be sent. The value you specify will be used to set the `Content-Type` header. For more information about content type headers for metrics, see the [Content type headers for metrics](../../hosted-collectors/http-source/logs-metrics/upload-metrics.md) section of the *Upload Metrics to an HTTP Source* topic.
+The format of the metrics to be sent. The value you specify will be used to set the `Content-Type` header. For more information about content type headers for metrics, see the [Content type headers for metrics](../../hosted-collectors/http-source/logs-metrics/upload-metrics.md) section of the *Upload Metrics to an HTTP source* topic.
 
 Supported values for `data_format` are: 
 

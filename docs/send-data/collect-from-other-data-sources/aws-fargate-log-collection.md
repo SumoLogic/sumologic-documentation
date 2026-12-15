@@ -33,10 +33,10 @@ This section show you how to create AWS resources and Sumo Logic resources for
 
 ### Step 1: Add a hosted collector and HTTP source
 
-A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP Source is an endpoint for receiving logs and metrics uploaded via a URL.
+A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP source is an endpoint for receiving logs and metrics uploaded via a URL.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
 :::
 
 To add a hosted collection and HTTP source, do the following:
@@ -188,10 +188,10 @@ Follow the steps in this procedure to configure EC2 container log collection u
 
 ### Step 1: Add a hosted collector and HTTP source
 
-A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP Source is an endpoint for receiving logs and metrics uploaded via a URL.
+A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP source is an endpoint for receiving logs and metrics uploaded via a URL.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
 :::
 
 To add a hosted collection and HTTP source, do the following:

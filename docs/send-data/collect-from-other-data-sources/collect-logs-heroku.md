@@ -7,7 +7,7 @@ description: Learn how to upload data from your Heroku app directly to the Sumo 
 
 
 
-You can upload data from your Heroku app directly to Sumo Logic by pointing a [Heroku log drain](https://devcenter.heroku.com/articles/log-drains) to the URL for an HTTP Source. The log drain forwards batches of data directly to the HTTP Source.
+You can upload data from your Heroku app directly to Sumo Logic by pointing a [Heroku log drain](https://devcenter.heroku.com/articles/log-drains) to the URL for an HTTP source. The log drain forwards batches of data directly to the HTTP source.
 
 First perform the following prerequisites:
 
@@ -74,7 +74,7 @@ Then, define an FER in Sumo Logic.
 
 HTTP based integration with Heroku Logplex works well for single-line, non-ordered log messages.
 
-The Sumo Logic HTTP Source provides full access to multiline message capabilities. However, the manner in which Logplex treats multiline messages before they are sent to Sumo Logic significantly limits the effectiveness of our multiline capabilities.
+The Sumo Logic HTTP source provides full access to multiline message capabilities. However, the manner in which Logplex treats multiline messages before they are sent to Sumo Logic significantly limits the effectiveness of our multiline capabilities.
 
 The most commonly affected use case is when stack traces are sent through Logplex. Stack traces span multiple lines, by contrast with single-line custom application logs. The messages are handled as follows:
 

@@ -12,7 +12,7 @@ JSON files need to be UTF-8 encoded following [RFC 8259](https://tools.ietf.o
 
 ## Source types for installed collectors
 
-Each Source can have its own unique fields in addition to the generic fields listed in [Use JSON to configure sources](/docs/send-data/use-json-configure-sources). The `sourceType` field determines the type of source (and the associated parameters). The next table lists the valid field types. The sections that follow list the unique parameters for each and associated JSON examples.
+Each source can have its own unique fields in addition to the generic fields listed in [Use JSON to configure sources](/docs/send-data/use-json-configure-sources). The `sourceType` field determines the type of source (and the associated parameters). The next table lists the valid field types. The sections that follow list the unique parameters for each and associated JSON examples.
 
 
 ## Log source parameters for installed collectors
@@ -313,7 +313,7 @@ This example shows how to use WMI queries to collect performance metrics from W
 
 ### Windows Active Directory Inventory Source 
 
-In addition to the [common parameters](/docs/send-data/use-json-configure-sources/#common-parameters-for-log-source-types), the following parameters are for a Windows Active Directory Inventory Source.
+In addition to the [common parameters](/docs/send-data/use-json-configure-sources/#common-parameters-for-log-source-types), the following parameters are for a Windows Active Directory Inventory source.
 
 | Parameter | Type | Required? | Default | Description | Access |
 |:--|:--|:--|:--|:--|:--|
@@ -354,7 +354,7 @@ Windows Active Directory Inventory Source JSON example:
 
 ### Syslog source
 
-Syslog sources do not support Multiline Detection, which means the [common parameters](/docs/send-data/use-json-configure-sources/#common-parameters-for-log-source-types)` multilineProcessingEnabled`,` useAutolineMatching` and `manualPrefixRegexp` are not applicable. If you provide these in the Syslog Source configuration they are ignored.
+Syslog sources do not support Multiline Detection, which means the [common parameters](/docs/send-data/use-json-configure-sources/#common-parameters-for-log-source-types)` multilineProcessingEnabled`,` useAutolineMatching` and `manualPrefixRegexp` are not applicable. If you provide these in the Syslog source configuration they are ignored.
 
 :::note
 Syslog sources break a syslog message on each newline character and send each line as individual messages to the service.
