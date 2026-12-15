@@ -185,7 +185,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-CosmosDB-for-PostgreSQL/Azure-Cosmos-DB-for-PostgreSQL-Health.png')} alt="Azure Cosmos DB for PostgreSQL - Health dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Administrative Operations
+### Administrative operations
 
 The **Azure Cosmos DB for PostgreSQL - Administrative Operations** dashboard provides details on users performing admin operations.
 
@@ -197,13 +197,13 @@ Use this dashboard to:
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-CosmosDB-for-PostgreSQL/Azure-Cosmos-DB-for-PostgreSQL-Administrative-Operations.png')} alt="Azure Cosmos DB for PostgreSQL - Administrative Operations dashboard" style={{border: '1px solid gray'}} width="800" />
 
 
-## Upgrade/Downgrade the Azure Cosmos DB for PostgreSQL app (Optional)
+## Upgrade/Downgrade the Azure Cosmos DB for PostgreSQL app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Cosmos DB for PostgreSQL app (Optional)
+## Uninstalling the Azure Cosmos DB for PostgreSQL app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -227,6 +227,6 @@ These alerts are metrics-based and will work for all Cosmos DB PostgreSQL instan
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).

@@ -58,6 +58,6 @@ When you configure the Azure Metrics Source, plan your source category to ease t
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).

@@ -82,7 +82,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data.s3.amazonaws.com/dashboards/MicrosoftTeams/Teams+-+Overview.png')} alt="Overview" />
 
-### User Sessions
+### User sessions
 
 The **Teams - User Sessions** dashboard provides an in depth view of the user logins and related statistics in your Teams environment.
 
@@ -93,7 +93,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data.s3.amazonaws.com/dashboards/MicrosoftTeams/Teams+-+User+Sessions.png')} alt="User Sessions" />
 
-### Team Statistics
+### Team statistics
 
 The **Teams - Team Statistics** dashboard offers complete details on the Team activity occurring in your organization.
 
@@ -104,7 +104,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data.s3.amazonaws.com/dashboards/MicrosoftTeams/Teams+-+Team+Statistics.png')} alt="Team Statistics" />
 
-### Channel Statistics
+### Channel statistics
 
 The **Teams - Channel Statistics** dashboard offers complete visibility into the Channel activity occurring in your Teams.
 
@@ -116,7 +116,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data.s3.amazonaws.com/dashboards/MicrosoftTeams/Teams+-+Channel+Statistics.png')} alt="Channel Statistics" />
 
-### User and Role Changes
+### User and role changes
 
 The **Teams - User and Role Changes** dashboard provides insight on the user and role changes being applied in your environment.
 

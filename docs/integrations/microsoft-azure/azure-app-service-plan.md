@@ -91,7 +91,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Azure-AppService/Azure-App-Service-Plan-Network.png')} alt="Azure AppService Network dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Resource Utilisation
+### Resource utilisation
 
 The **Azure AppService - Resource Utilisation** dashboard provides a comprehensive view of the resource utilisation metrics and activities associated with your Azure AppService.
 
@@ -101,7 +101,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Azure-AppService/Azure-App-Service-Plan-Resource-Utilisation.png')} alt="Azure AppService Resource Utilisation dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Administrative Operations
+### Administrative operations
 
 The **Azure AppService - Administrative Operations** dashboard provides details on read/write/delete specific changes, different operations used, top 10 operations that caused most errors, and users performing admin operations.
 
@@ -128,13 +128,13 @@ These alerts are metrics-based and will work for all app service plans.
 | `Azure App Service Plan - Disk Queue Length` | This alert gets triggered when Disk Queue Length becomes high and crosses the thresholds. Also, a warning type alert will be triggered when Disk Queue Length is greater than 2. | Count >= 4 | Count < 4 |
 | `Azure App Service Plan - HTTP Queue Length` | This alert gets triggered when the HTTP Queue Length is high and crosses the threshold. Also, a warning type alert will be triggered when HTTP Queue Length is greater than 80.  | Count >= 100 | Count < 100 |
 | `Azure App Service Plan - Memory Usage` | This alert gets triggered when high Memory usage is detected in Azure App Service Plans.                                                                                         | Count > 80 | Count =< 80 |
-## Upgrading the Azure App Service Plan app (Optional)
+## Upgrading the Azure App Service Plan app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure App Service Plan app (Optional)
+## Uninstalling the Azure App Service Plan app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -142,6 +142,6 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).

@@ -156,7 +156,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-Overview.png')} alt="Azure Firewall Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Administrative Operations
+### Administrative operations
 
 The **Azure Firewall - Administrative Operations** dashboard provides visibility into Azure Resource Manager operations performed on the firewall resource.
 
@@ -168,7 +168,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-Administrative-Operations.png')} alt="Azure Firewall Administrative Operations" style={{border: '1px solid gray'}} width="800" />
 
-### Application Rules
+### Application rules
 
 The **Azure Firewall - Application Rules** dashboard provides visibility into application layer (L7) traffic filtering and web content control.
 
@@ -180,7 +180,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-Application-Rules.png')} alt="Azure Firewall Application Rules" style={{border: '1px solid gray'}} width="800" />
 
-### Network Rules
+### Network rules
 
 The **Azure Firewall - Network Rules** dashboard provides detailed insights into network layer (L4) traffic filtering.
 
@@ -192,7 +192,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-Network-Rules.png')} alt="Azure Firewall Network Rules" style={{border: '1px solid gray'}} width="800" />
 
-### NAT Rules
+### NAT rules
 
 The **Azure Firewall - NAT Rules** dashboard provides insights into Destination NAT (DNAT) translations for inbound traffic routing.
 
@@ -204,7 +204,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-NAT-Rules.png')} alt="Azure Firewall NAT Rules" style={{border: '1px solid gray'}} width="800" />
 
-### Threat Intelligence
+### Threat intelligence
 
 The **Azure Firewall - Threat Intelligence** dashboard provides visibility into malicious traffic detected by Microsoft's threat intelligence feed.
 
@@ -228,7 +228,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-IDPS.png')} alt="Azure Firewall IDPS" style={{border: '1px solid gray'}} width="800" />
 
-### DNS Analysis
+### DNS analysis
 
 The **Azure Firewall - DNS Analysis** dashboard provides insights into DNS proxy activity and resolution patterns.
 
@@ -240,7 +240,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-DNS-Analysis.png')} alt="Azure Firewall DNS Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### FQDN Failures
+### FQDN failures
 
 The **Azure Firewall - FQDN Failures** dashboard provides detailed analysis of FQDN resolution failures affecting application rule processing.
 
@@ -252,7 +252,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-FQDN-Failures.png')} alt="Azure Firewall FQDN Failures" style={{border: '1px solid gray'}} width="800" />
 
-### Fat Flow Analysis
+### Fat flow analysis
 
 The **Azure Firewall - Fat Flow Analysis** dashboard provides visibility into high-bandwidth connections that may impact firewall performance.
 
@@ -264,7 +264,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AzureFirewall/Azure-Firewall-Fat-Flow-Analysis.png')} alt="Azure Firewall Fat Flow Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### Flow Trace
+### Flow trace
 
 The **Azure Firewall - Flow Trace** dashboard provides detailed packet-level visibility for advanced troubleshooting and security analysis.
 
@@ -306,13 +306,13 @@ These alerts are metric-based and will work for all Azure Firewalls.
 | `Azure Firewall - Network Rule Hit Count` | This alert is triggered when the total Network rules hit count is greater than 500, and triggersa  warning when the Network rules hit count is greater than 300. | Critical: `> 500`<br/>Warning: `> 300` | Critical: `<= 500`<br/>Warning: `<= 300` |
 | `Azure Firewall - Average Throughput (bits per second)` | This alert is triggered when the average Throughput is greater than 100000 bits/second and triggers a warning when the average Throughput is greater than 50000 bits/second. | Critical: `> 100000`<br/>Warning: `> 50000` | Critical: `<= 100000`<br/>Warning: `<= 50000` |
 
-## Upgrade/Downgrade the Azure Firewall app (Optional)
+## Upgrade/Downgrade the Azure Firewall app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Firewall app (Optional)
+## Uninstalling the Azure Firewall app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -320,7 +320,7 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).
 

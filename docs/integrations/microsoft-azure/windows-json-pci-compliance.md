@@ -41,7 +41,7 @@ _sourceCategory=OS/Windows/Events ( "Audit Policy Change" or "System audit polic
 This section provides instructions for configuring log collection for the PCI Compliance for Windows JSON App.
 
 
-### Configure a Collector and a Source  
+### Configure a collector and a source  
 
 To configure a collector and source, do the following:
 
@@ -123,13 +123,13 @@ Track your Windows Update activities.
 * **Windows Update Summary by Host.** Aggregation table of the hosts and a count of that host’s update success or failure for the past 7 days.
 * **Windows Update Summary.** Aggregation table of the latest Windows updates for the last 7 days and a count of their successes and failures
 
-## Upgrade/Downgrade the PCI Compliance for Windows JSON app (Optional)
+## Upgrade/Downgrade the PCI Compliance for Windows JSON app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI Compliance for Windows JSON app (Optional)
+## Uninstalling the PCI Compliance for Windows JSON app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

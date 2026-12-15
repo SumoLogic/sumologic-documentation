@@ -328,7 +328,7 @@ An affected resources table lists impacted Azure services, such as virtual machi
 
 <br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Defender-for-Cloud/Microsoft-Defender-for-Cloud-Alerts.png' alt="Microsoft Defender for Cloud Alerts" />
 
-### Regulatory Compliance
+### Regulatory compliance
 
 The **Microsoft Defender for Cloud - Regulatory Compliance** dashboard provides Azure security analysts with a comprehensive view of their organization's compliance status across key regulatory standards. It highlights overall compliance pass percentages for frameworks such as FedRAMP, CIS Azure Foundations, PCI DSS 4, and Microsoft Cloud Security Benchmark. Analysts can easily monitor adherence levels and quickly identify gaps in compliance through visually engaging summaries.
 
@@ -338,7 +338,7 @@ This dashboard empowers teams to prioritize remediation efforts, track progress 
 
 <br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Defender-for-Cloud/Microsoft-Defender-for-Cloud-Regulatory-Compliance.png' alt="Microsoft Defender for Cloud Regulatory Compliance" />
 
-### Security Recommendations
+### Security recommendations
 
 The **Microsoft Defender for Cloud - Security Recommendations** dashboard helps Azure cloud security analysts identify, prioritize, and address security risks across Azure resources. It provides a clear breakdown of recommendations by risk level (High, Medium, and Low) to ensure focus on critical issues. Analysts can track recommendation trends over time to monitor recurring or escalating vulnerabilities.
 
@@ -386,13 +386,13 @@ If you are not receiving any alerts from the Microsoft Defender to the Event Hub
 There may be a delay in forwarding alerts from Microsoft Defender to the Event Hub instance. If you experience significant delays, reach out to Azure Support for assistance.
 :::
 
-## Upgrade/Downgrade the Azure Security - Defender for Cloud app (Optional)
+## Upgrade/Downgrade the Azure Security - Defender for Cloud app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Security - Defender for Cloud app (Optional)
+## Uninstalling the Azure Security - Defender for Cloud app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

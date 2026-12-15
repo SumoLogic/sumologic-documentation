@@ -154,7 +154,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Risk Detections
+### Risk detections
 
 **Microsoft Graph Identity Protection - Risk Detections**.
 
@@ -162,7 +162,7 @@ This dashboard provides insights into the risks detected in the organization. It
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Microsoft-Graph-Identity-Protection/Microsoft-Graph-Identity-Protection-Risk-Detections.png' alt="Microsoft Graph Identity Protection Risk Detections" />
 
-### Risky Users
+### Risky users
 
 **Microsoft Graph Identity Protection - Risky Users**.
 
@@ -170,13 +170,13 @@ This dashboard helps to monitor and manage the risky users of your organization.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Microsoft-Graph-Identity-Protection/Microsoft-Graph-Identity-Protection-Risky-Users.png' alt="Microsoft Graph Identity Protection Risky Users" />
 
-## Upgrade/Downgrade the Microsoft Graph Identity Protection app (Optional)
+## Upgrade/Downgrade the Microsoft Graph Identity Protection app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Graph Identity Protection app (Optional)
+## Uninstalling the Microsoft Graph Identity Protection app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

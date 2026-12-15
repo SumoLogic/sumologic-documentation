@@ -98,13 +98,13 @@ The **Azure Machine Learning - Compute** dashboard provides details on compute o
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Compute.png')} alt="Azure Machine Learning - Compute dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Data Events
+### Data events
 
 The **Azure Machine Learning - Data Events** dashboard provides details on all Data events such as DateSet, DataStore, DataLabel read/change events with results details and also environment data events related to your Azure Machine Learning.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Data-Events.png')} alt="Azure Machine Learning - Data Events dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Administrative Operations
+### Administrative operations
 
 The **Azure Machine Learning - Administrative Operations** dashboard provides details on the operational activities and status of your Azure Machine Learning resources.
 
@@ -115,7 +115,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Administrative-Operations.png')} alt="Azure Machine Learning - Administrative Operations dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Policy and Recommendations
+### Policy and recommendations
 
 The **Azure Machine Learning - Policy and Recommendations** dashboard provides details on policy events and recommendations for your Azure Machine Learning resources.
 
@@ -126,7 +126,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Policy-and-Recommendations.png')} alt="Azure Machine Learning - Policy and Recommendations dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Jobs and Pipelines
+### Jobs and pipelines
 
 The **Azure Machine Learning - Jobs and Pipelines** dashboard provides details on operations, events and failures in jobs and pipelines of your Azure Machine Learning.
 
@@ -144,13 +144,13 @@ The **Azure Machine Learning - Run** dashboard provides details on running exper
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Run.png')} alt="Azure Machine Learning - Run dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Endpoint Deployments
+### Endpoint deployments
 
 The **Azure Machine Learning - Endpoint Deployments** dashboard tracks CPU, memory, and disk usage per instance, along with network activity, active connections, and deployment capacity — helping identify performance bottlenecks, scaling behavior, and infrastructure issues impacting endpoint reliability.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureMachineLearning/Azure-Machine-Learning-Endpoint-Deployments.png')} alt="Azure Machine Learning - Endpoint Deployments dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Endpoint Requests
+### Endpoint requests
 
 The **Azure Machine Learning - Endpoint Requests** dashboard provides insight into how many requests were received by endpoints and how quickly they are processed, highlighting typical response times (P50) and tail latencies (P90–P99) to help identify performance bottlenecks or service degradation.
 
@@ -183,6 +183,6 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).

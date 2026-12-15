@@ -17,11 +17,11 @@ This App has been tested with following SQL Server versions:
 * Microsoft SQL Server 2012
 
 
-## Collecting logs and metrics for the Microsoft SQL Server App
+## Collecting logs and metrics for the Microsoft SQL Server app
 
 This section provides instructions for configuring a local file source to collect SQL Server ERRORLOG data, and a script source to collect SQL Server performance metrics. A sample log message is also provided.
 
-### Collect Logs and Metrics
+### Collect logs and metrics
 Sumo Logic supports collection of logs and metrics data from SQL Server in both Kubernetes and non-Kubernetes environments. Click the appropriate tabs below based on the environment where your SQL Server clusters are hosted.
 
 <Tabs
@@ -58,7 +58,7 @@ Follow the below instructions to set up the metric collection:
 It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
 
 
-#### Step 1: Configure Metrics Collection
+#### Step 1: Configure metrics collection
 
 This section explains the steps to collect SQL Server metrics from a Kubernetes environment.
 
@@ -129,7 +129,7 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
 4. Verify metrics in Sumo Logic.
 
 
-#### Step 2: Configure Logs Collection
+#### Step 2: Configure logs collection
 
 This section explains the steps to collect SQL Server logs from a Kubernetes environment.
 
@@ -235,7 +235,7 @@ The process to set up collection for SQL Server data is done through the followi
     * Configure and start Telegraf
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for SQL Server running on a non-Kubernetes environment for the Sumo Logic App for SQL Server.
 
@@ -282,7 +282,7 @@ This section provides instructions for configuring log collection for SQL Server
 At this point, the installed collector will start scanning the `ERRORLOG` and send it to Sumo Logic.
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Set up a Sumo Logic HTTP Source
 
@@ -417,7 +417,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/SQL-Server/SQL-Server-Overview.png')} alt="Overview" />
 
-### General Health
+### General health
 
 The **SQL Server - General Health** dashboard gives you the overall health of SQL Server.  Use this dashboard to analyze server events including stopped/up servers, and corresponding down/uptime, monitor disk space percentage utilization, wait time trend, app-domain issues by SQL server.
 
@@ -460,7 +460,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/microsoft-azure/SQL-Server-Operations.png')} alt="Operations" />
 
 
-### Performance Counters
+### Performance counters
 
 The **SQL Server - Performance Counters** dashboard shows performance counters related to database activities, SQL statistics, and buffer cache.
 
@@ -482,7 +482,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/microsoft-azure/SQL-Server-Replication.png')} alt="Replication" />
 
 
-### Backup Restore Mirroring
+### Backup restore mirroring
 
 The **SQL Server - Backup Restore Mirroring** provides information about:
 

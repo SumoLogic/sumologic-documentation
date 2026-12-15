@@ -95,7 +95,7 @@ _sourceCategory=O365* Workload Operation "ResultStatus" fail*
 | transpose row _timeslice column workload
 ```
 
-## Collecting logs for the Office 365 App
+## Collecting logs for the Office 365 app
 
 This section provides instructions for configuring log collection for the Microsoft Office 365 App, as well as providing sample log messages and queries.
 
@@ -153,7 +153,7 @@ Shows details of successful and failed Office 365 activities, as well as SharePo
 
 ### General
 
-#### Usage by Location
+#### Usage by location
 
 Shows Office 365, Azure Active Directory, Exchange, SharePoint, and OneDrive transactions by location.
 
@@ -203,7 +203,7 @@ Shows details such as count, client IP, and errors for failed and successful log
 **Logins Attempts from Multiple Client IPs (within 15m)**. See a table of login attempts from multiple Client IPs within 15 minutes, including object ID, user ID, time, and the count of unique client IPs.
 
 
-#### Failed Logins
+#### Failed logins
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Office-365-ActiveDirectory-LoginMonitoringFailedLogins.png')} alt="Microsoft Office 365 dashboards" />
 
@@ -239,7 +239,7 @@ Shows details of Added and Deleted Users, Password Resets and Changes, and Added
 **Added or Removed Members from Group**. See a table with the details of member addition and removal from a group, such as the time, object ID, user ID, group name, status, and event count, for the last 7 days.
 
 
-#### Active Directory Activity
+#### Active Directory activity
 
 Shows details such as admin activity, transactions by client location, operations, client IPs, and failed activity over time.
 
@@ -448,13 +448,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Office 365 - Mass File Downloads` | This alert is triggered when a single user downloads more than 50 files from SharePoint or OneDrive within 15 minutes. This may indicate a data exfiltration attempt or unauthorized bulk data access. | Count > 0 | Count < = 0 |
 | `Office 365 - Anonymous or External Sharing Link Created` | This alert is triggered when an anonymous sharing link or external sharing invitation is created in SharePoint or OneDrive. This may indicate potential data exposure to unauthorized external parties. | Count > 0 | Count < = 0 |
 
-## Upgrading the Microsoft Office 365 app (Optional)
+## Upgrading the Microsoft Office 365 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Office 365 app (Optional)
+## Uninstalling the Microsoft Office 365 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -80,7 +80,7 @@ _sourceCategory=Labs/windows-jsonformat ( "Audit Policy Change" or "System audit
 
 This section provides instructions on configuring log collection for the Windows JSON App so that logs are collected from the Microsoft Windows Event Log and ingested into Sumo Logic.
 
-### Configure a Collector and Source
+### Configure a collector and source
 
 To configure a collector and source, do the following:
 
@@ -127,7 +127,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Windows_Default.png')} alt="Windows JSON dashboards" />
 
-### Login Status
+### Login status
 
 The **Windows - Login Status** dashboard provides information about successful and failed logins, successful Remote Desktop Protocol (RDP) reconnects, and failed login outliers.
 
@@ -138,7 +138,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Windows_LoginStatus.png')} alt="Windows JSON dashboards" />
 
-### Event Errors
+### Event errors
 
 The **Windows - Event Errors** dashboards provide insights into error keyword trends and outliers.
 
@@ -177,13 +177,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Windows 2012+ (Classic) - Firewall Rule Modified` | This alert is triggered when a Windows Firewall rule is added, modified, or deleted. Unauthorized firewall changes may indicate an attacker attempting to open access to the system or exfiltrate data. | Count > 0 | Count &lt;= 0 |
 | `Windows 2012+ (Classic) - User Account Deleted` | This alert is triggered when a user account is deleted. This could indicate unauthorized administrative activity or an insider threat attempting to disrupt operations. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Windows JSON app (Optional)
+## Upgrade/Downgrade the Windows JSON app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Windows JSON app (Optional)
+## Uninstalling the Windows JSON app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

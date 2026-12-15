@@ -56,7 +56,7 @@ import SetupColl from '../../../reuse/apps/opentelemetry/set-up-collector.md';
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Active-Directory-OpenTelemetry/Active-Directory-Collector.png' style={{border:'1px solid gray'}} alt="Collector" />
 
-### Step 2: Configure Integration
+### Step 2: Configure integration
 
 In this step, we will configure the YAML required for Active Directory Collection.
 
@@ -177,13 +177,13 @@ This sample Query is from the Active Directory - Active Directory Service Activi
 
 ## Viewing Active Directory dashboards
 
-### Service Activity
+### Service activity
 
 The **Active Directory - Service Activity** dashboard provides insights into overall active directory services, like Category overtime, object creation, and top 10 messages.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Active-Directory-OpenTelemetry/Active-Directory-Service-Activity.png' alt="Service Activity" />
 
-### Service Failures
+### Service failures
 
 The **Active Directory - Service Failures** dashboard provides an at-a-glance view of success, failures, and audit failures over time.
 
