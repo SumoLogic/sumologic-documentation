@@ -227,9 +227,10 @@ LangChain and LangGraph take the ID from the run config instead. See Track conve
 | LangGraph | Yes | Yes |
 | LlamaIndex | Yes | Yes |
 | Haystack | No | Yes |
-| MCP Python SDK (servers and clients) | Yes (built-in SDK tracing) | No |
 
 AI gateways report the provider as `openai`. Use the **Gateway / API Base Distribution** panel (`server.address`) to split traffic by gateway.
+
+The MCP Python SDK (servers and clients) has built-in OpenTelemetry tracing, so it works with plain OTel and doesn't need OpenLLMetry. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/mcp-traces).
 
 ### Step 4: Verify data collection
 

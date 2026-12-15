@@ -41,7 +41,12 @@ Each MCP call produces two spans in the same trace:
    ```bash
    export OTEL_EXPORTER_OTLP_ENDPOINT="<your source URL>"
    export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+   export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=<your environment>"
+   export OTEL_METRICS_EXPORTER=none  # Sumo Logic drops OTLP histogram metrics, so send traces only
+   export OTEL_LOGS_EXPORTER=none
    ```
+
+   `deployment.environment` becomes the environment filter in the dashboard.
 1. Start the MCP server and client with `opentelemetry-instrument`, each with its own service name:
    ```bash
    OTEL_SERVICE_NAME=weather-mcp-server opentelemetry-instrument python server.py
@@ -67,7 +72,10 @@ A stdio server is started by its client, which passes it only a few environment 
         "env": {
           "OTEL_SERVICE_NAME": "weather-mcp-server",
           "OTEL_EXPORTER_OTLP_ENDPOINT": "<your source URL>",
-          "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf"
+          "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+          "OTEL_RESOURCE_ATTRIBUTES": "deployment.environment=<your environment>",
+          "OTEL_METRICS_EXPORTER": "none",
+          "OTEL_LOGS_EXPORTER": "none"
         }
       }
     }
@@ -91,8 +99,6 @@ opentelemetry-bootstrap -a install
 The command detects the installed libraries, such as `sqlite3`, `psycopg`, `requests`, or `httpx`, and installs the matching instrumentation. After you restart the server, each query or call appears under its tool call in the same trace. For example, the `tools/call get_order_status` span shows the SQL query it ran.
 
 The **Downstream Dependencies Inside Tools** panel then shows these calls for each tool, with their errors, latency, and share of the tool's time. To look at one call, copy its `traceid` from **Recent MCP Errors** or **Slowest MCP Calls**, and open the trace in Sumo Logic.
-
-The server's application logs are also sent, and each log record carries the trace ID and span ID of the tool call it was written in.
 
 ## See MCP calls in the other dashboards
 
