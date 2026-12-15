@@ -12,11 +12,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/pan6.png')} alt="Palo Alto icon" width="100"/>
 
-The Palo Alto Cortex XDR Source provides a secure endpoint to receive alerts from the [Get Alerts Incident Management API](https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR-REST-API/Cortex-XDR-API-Overview). It securely stores the required authentication, scheduling, and state tracking information.
+The Palo Alto Cortex XDR source provides a secure endpoint to receive alerts from the [Get Alerts Incident Management API](https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR-REST-API/Cortex-XDR-API-Overview). It securely stores the required authentication, scheduling, and state tracking information.
 
-By using the Cortex XDR Source Integration, you can access and analyze data from multiple sources, enabling you to quickly identify and respond to potential threats. This Source offers you with a centralized view of security events, allowing you to correlate data from various sources and gain deeper insights into security incidents.
+By using the Cortex XDR Source Integration, you can access and analyze data from multiple sources, enabling you to quickly identify and respond to potential threats. This source offers you with a centralized view of security events, allowing you to correlate data from various sources and gain deeper insights into security incidents.
 
-The Cortex XDR Source Integration is a valuable Source for security teams that want to enhance their threat detection capabilities and streamline their incident response process. It helps you to effectively monitor your security posture, identify threats in real-time, and respond quickly to potential attacks.
+The Cortex XDR Source Integration is a valuable source for security teams that want to enhance their threat detection capabilities and streamline their incident response process. It helps you to effectively monitor your security posture, identify threats in real-time, and respond quickly to potential attacks.
 
 ## Data collected
 
@@ -63,15 +63,15 @@ To learn more about the Cordex XDR APIs, refer to the [Get Started with Cortex 
 
 ### Source configuration
 
-When you create a Palo Alto Cortex XDR Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Palo Alto Cortex XDR source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Palo Alto Cortex XDR Source:
+To configure a Palo Alto Cortex XDR source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collectors page, click **Add Source** next to a hosted collector.
 1. Select **Palo Alto Cortex XDR**.
-1. Enter a **Name** to display for the Source in the Sumo Logic web application. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** to display for the source in the Sumo Logic web application. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
@@ -82,8 +82,8 @@ To configure a Palo Alto Cortex XDR Source:
 1. **Ingest Associated Events**. It enables the ingestion of all events associated with an alert as a separate set of log lines. Each alert will have all events ingested as individual log lines, each enriched with the original alert ID.
 1. **Duplicate Alerts for each alert host IP**. It simplifies the analysis of incoming alerts by flattening the host IP field and generating a duplicate alert for each unique host IP. The duplicates are identical except for the flattened host IP field, making it easier to work with the alerts and create rules or searches to detect potential security threats.
 1. **Ingested Incident Events**. It allows the ingestion of all events associated with an alert as individual log lines, each with the original alert ID enrichment.
-1. **Polling Interval**. It is set for 600 seconds by default, you can adjust it based on your needs. This sets how often the Source checks for new data.
-1. When you are finished configuring the Source, click **Submit**.
+1. **Polling Interval**. It is set for 600 seconds by default, you can adjust it based on your needs. This sets how often the source checks for new data.
+1. When you are finished configuring the source, click **Submit**.
 
 :::note
 - To ensure accurate and effective display of all alerts, we recommend enabling duplicate alerts for each alert host IP. This prevents any host IP array flattening.

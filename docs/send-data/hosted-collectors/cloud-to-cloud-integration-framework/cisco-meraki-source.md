@@ -10,7 +10,7 @@ description: The Cisco Meraki Source for Sumo Logic provides a secure endpoint t
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The Cisco Meraki Source provides a secure endpoint to receive data from the Meraki organization and networks and ingests event logs pertaining to them. It securely stores the required authentication, scheduling, and state tracking information.
+The Cisco Meraki source provides a secure endpoint to receive data from the Meraki organization and networks and ingests event logs pertaining to them. It securely stores the required authentication, scheduling, and state tracking information.
 
 ## Data collected
 
@@ -49,14 +49,14 @@ curl --location 'https://api.meraki.com/api/v1/organizations' --header 'X-Cisco-
 
 ### Source configuration
 
-When you create an Cisco Meraki Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). You will need to create a new Cisco Meraki source for every Cisco Meraki organization you want to collect data from.
+When you create an Cisco Meraki source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). You will need to create a new Cisco Meraki source for every Cisco Meraki organization you want to collect data from.
 
-To configure Cisco Meraki Source:
+To configure Cisco Meraki source:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collectors page, click **Add Source** next to a **Hosted Collector**.
 1. Search for and select **Cisco Meraki**.
-1. Enter a **Name** to display for the Source in the Sumo Logic web application. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** to display for the source in the Sumo Logic web application. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark is shown when the field exists in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
@@ -71,7 +71,7 @@ To configure Cisco Meraki Source:
     - **Network Traffic Event Collection**
 11. (Optional) The **Polling Interval** is set to 900 seconds by default. You can adjust this value as needed.
 12. (Optional) The **Infra Polling Interval** is set to 24 hours by default. You can adjust this value as needed.
-13. When you are finished configuring the Source, click **Save**.
+13. When you are finished configuring the source, click **Save**.
 
 :::tip
 After configuring the Cisco Meraki source, consider installing the Sumo Logic app for [Cisco Meraki](/docs/integrations/saas-cloud/cisco-meraki-c2c/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -130,7 +130,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
   }
   ```
 
-  Verify that the API key configured in the Source is valid, and make sure the Source is set up with the correct key. Revisit the steps in [Vendor configuration](#vendor-configuration) to generate a new API key if needed.
+  Verify that the API key configured in the source is valid, and make sure the source is set up with the correct key. Revisit the steps in [Vendor configuration](#vendor-configuration) to generate a new API key if needed.
 
 * The following error occurs when the API call to Cisco Meraki fails because the Meraki organization or network associated with the API key does not have a valid license. API access is available only for actively licensed Meraki organizations, and the issue may occur if the organization’s license has expired or if the API key is associated with an unlicensed or trial organization. In this case, visit the [Cisco Meraki Dashboard](https://dashboard.meraki.com/) and check the license status under **Organization → Configure → License info**.
 

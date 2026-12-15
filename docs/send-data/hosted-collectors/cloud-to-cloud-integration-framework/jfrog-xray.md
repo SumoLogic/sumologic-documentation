@@ -30,14 +30,14 @@ Make sure that you've set up Xray's policies correctly. This source will capture
 
 ### Source configuration
 
-When you create a JFrog Xray Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a JFrog Xray source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure the JFrog Xray Source:
+To configure the JFrog Xray source:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collectors page, click **Add Source** next to a hosted collector.
 1. Search for and select the **JFrog Xray** icon.
-1. Enter a **Name** to display for the Source in Sumo Logic. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** to display for the source in Sumo Logic. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
@@ -46,7 +46,7 @@ To configure the JFrog Xray Source:
 1. In **HTTP Basic Auth Password**, enter your JFrog password you created.
 1. In **Collect Violation Details**, only toggle this on if you need the full violation details. This will require 1 extra API call per violation log.
 1. (Optional) The **Polling Interval** is set for 5 minutes by default. You can adjust it based on your needs.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the JFrog Xray source, consider installing the Sumo Logic app for [JFrog Xray](/docs/integrations/app-development/jfrog-xray/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.

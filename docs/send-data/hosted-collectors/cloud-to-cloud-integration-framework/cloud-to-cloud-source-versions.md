@@ -31,11 +31,11 @@ A table with Sources available to upgrade is displayed when you click **Upgrad
 
 <img src={useBaseUrl('img/send-data/versions-table.png')} alt="Sources available" style={{border: '1px solid gray'}} width="800" />
 
-Since these are major versions they do require you to take some action. You can hover and select the upgrade icon to open the Source in edit mode and provide the required information for the upgrade.
+Since these are major versions they do require you to take some action. You can hover and select the upgrade icon to open the source in edit mode and provide the required information for the upgrade.
 
 <img src={useBaseUrl('img/send-data/upgrade-button.png')} alt="Upgrade button" style={{border: '1px solid gray'}} width="400" />
 
-The Source will show the required upgrade instructions at the top of the panel. The following screenshot shows that the Source requires you to fill out a new field called **format**.
+The source will show the required upgrade instructions at the top of the panel. The following screenshot shows that the source requires you to fill out a new field called **format**.
 
 <img src={useBaseUrl('img/send-data/major-version-upgrade-requirements.png')} alt="Major version upgrade requirements" style={{border: '1px solid gray'}} width="400" />
 
@@ -43,9 +43,9 @@ Once you complete the upgrade instructions you can select the **Upgrade** butt
 
 ## Collector Management API
 
-You can use the Source PUT endpoint from the Collector Management API to upgrade your Source.
+You can use the Source PUT endpoint from the Collector Management API to upgrade your source.
 
-Cloud-to-Cloud Source JSON needs to assign `version` to `latest` in `schemaRef` block. If you do not, it will only update any other configuration changes.
+Cloud-to-Cloud source JSON needs to assign `version` to `latest` in `schemaRef` block. If you do not, it will only update any other configuration changes.
 
 For example,
 
@@ -79,7 +79,7 @@ The Audit Event Index provides event logs in JSON on activities from your accou
 
 ### Major version upgrade
 
-This query parses the versions from update events and only returns ones that changed. To check a specific Source, replace `<Name of Source>` with a Source name and remove the [comment syntax](/docs/search/get-started-with-search/search-basics/comments-search-queries) `//` from the scope of the query.
+This query parses the versions from update events and only returns ones that changed. To check a specific source, replace `<Name of Source>` with a Source name and remove the [comment syntax](/docs/search/get-started-with-search/search-basics/comments-search-queries) `//` from the scope of the query.
 
 ```sumo
 _index=sumologic_audit_events _sourceCategory=collection _sourceName=SourceUpdated //"<Name of Source>"
@@ -169,7 +169,7 @@ Returns the following
 
 ### Minor version upgrade
 
-This query parses the versions and states from update events and only returns ones that have a value of `upgrading` as the `from state`. Minor upgrade events show a state change from `upgrading` to `pending`. The version changes are not tracked in one event log so the to and from versions will be the same. To check a specific Source, replace `<Name of Source>` with a Source name and remove the [comment syntax](/docs/search/get-started-with-search/search-basics/comments-search-queries) `//` from the scope of the query.
+This query parses the versions and states from update events and only returns ones that have a value of `upgrading` as the `from state`. Minor upgrade events show a state change from `upgrading` to `pending`. The version changes are not tracked in one event log so the to and from versions will be the same. To check a specific source, replace `<Name of Source>` with a Source name and remove the [comment syntax](/docs/search/get-started-with-search/search-basics/comments-search-queries) `//` from the scope of the query.
 
 ```sumo
 _index=sumologic_audit_events _sourceName=SourceUpdated //"<Name of Source>"

@@ -40,7 +40,7 @@ Follow the instructions mentioned in the [CyberArk Documentation](https://docs.c
 
 ### Source configuration
 
-When you create a CyberArk Audit Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
+When you create a CyberArk Audit source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
 
 To configure a CyberArk Audit source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
@@ -63,7 +63,7 @@ To configure a CyberArk Audit source, follow the steps below:
 1. (Optional) **Action Type**. Enter the action types to filter the audits.
 1. **Polling Interval**. The polling interval is the frequency at which the CyberArk Audit C2C source will check for updates from the CyberArk Audit API. By default, the polling interval is set to 5 minutes.
 1. (Optional) **Processing Rules for Logs**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the CyberArk Audit source, consider installing the Sumo Logic app for [CyberArk Audit](/docs/integrations/saas-cloud/cyberark-audit/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.

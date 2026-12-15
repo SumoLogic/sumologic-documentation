@@ -14,7 +14,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 JumpCloud's open directory platform unifies your technology stack across identity, access, and device management in a cost-effective manner that does not sacrifice security or functionality. Directory Insights gives you a clear path to view, analyze, and save user and resource activity data, in a standard format that you can query in real time.
 
-JumpCloud Directory Insights Source is used to collect Directory Insights Events from the JumpCloud platform using the REST API and send it to Sumo Logic.
+JumpCloud Directory Insights source is used to collect Directory Insights Events from the JumpCloud platform using the REST API and send it to Sumo Logic.
 
 ## Data collected
 
@@ -40,14 +40,14 @@ To configure a JumpCloud Directory Insights source:
 1. On the Collection page, click **Add Source** next to a hosted collector.
 1. Search for and select **JumpCloud Directory Insights**.
 1. Enter a **Name** for the source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
 1. In **API Key**, enter the API Key you generated from the JumpCloud Directory Insights platform.
 1. In **Organization ID**, enter the Organization ID you generated from the JumpCloud Directory Insights platform.
 1. In **Service**, select the type of logs to collect. This allows you to limit the response to just the data you want.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the JumpCloud Directory Insights source, consider installing the Sumo Logic app for [JumpCloud Directory Insights](/docs/integrations/saas-cloud/jumpcloud-directory-insights/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.

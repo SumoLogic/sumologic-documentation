@@ -35,14 +35,14 @@ The Symantec Endpoint Security source requires you to provide credentials. To ob
 
 ### Source configuration
 
-When you create a Symantec Endpoint Security Source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Symantec Endpoint Security source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Symantec Endpoint Security Source, follow the steps below:
+To configure a Symantec Endpoint Security source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collection page, click **Add Source** next to a hosted collector.
 1. Search for and select **Symantec Endpoint Security**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema, it is ignored, also known as dropped.
@@ -52,7 +52,7 @@ To configure a Symantec Endpoint Security Source, follow the steps below:
 4. **Include Events**. Select this checkbox if you want to collect events from incidents.
 5. (Optional) The **Polling Interval** is set for 24 hours by default. You can adjust it based on your needs.
 6. (Optional) **Processing Rules for Logs**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in Create a Processing Rule.
-7. When you are finished configuring the Source, click **Save**.
+7. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the Symantec Endpoint Security source, consider installing the Sumo Logic app for [Symantec Endpoint Security](/docs/integrations/saas-cloud/symantec-endpoint-security-service/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
