@@ -481,7 +481,7 @@ Here are some syntax examples calling functions with and without arguments:
 
 ### WindowStartUTC
 
-This variable returns the `start timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific timezone.
+This variable returns the `start timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific time zone.
 
 This function requires a timestamp format as a single argument. See the [Timestamp formatting](#timestamp-formatting) section for more information on formatting the timestamp.
 
@@ -500,7 +500,7 @@ This function requires a timestamp format as a single argument. See the [Timesta
 
 ### WindowStartLocation
 
-This variable is the same as [WindowStartUTC](#windowstartutc) except it has an additional argument to specify the timezone location.
+This variable is the same as [WindowStartUTC](#windowstartutc) except it has an additional argument to specify the time zone location.
 
 :::sumo[Best Practice]
 We strongly recommend using `WindowStartUTC` instead of `WindowStartLocation`. Most vendors support and expect UTC timestamps when using their APIs.
@@ -523,7 +523,7 @@ Refer to the [TZ identifier](https://en.wikipedia.org/wiki/List_of_tz_database_t
 
 ### WindowEndUTC
 
-This variable returns the `end timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific timezone.
+This variable returns the `end timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific time zone.
 
 This variable requires a timestamp format as a single argument. Refer to the [Timestamp formatting](#timestamp-formatting) section for more information on formatting the timestamp.
 
@@ -546,7 +546,7 @@ This variable requires a timestamp format as a single argument. Refer to the [Ti
 
 ### WindowEndLocation
 
-This variable is the same as [WindowEndUTC](#windowendutc) except it has an additional argument to specify the timezone location.
+This variable is the same as [WindowEndUTC](#windowendutc) except it has an additional argument to specify the time zone location.
 
 :::sumo[Best Practice]
 We strongly recommend using `WindowEndUTC` instead of `WindowEndLocation`. Most vendors support and expect UTC timestamps when using their APIs.

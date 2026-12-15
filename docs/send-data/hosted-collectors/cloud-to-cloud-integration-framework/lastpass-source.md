@@ -41,7 +41,7 @@ To configure the LastPass Source:
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
 1. In **CID (Account Number)**, enter your CID account number collected from the LastPass platform.
 1. In **API Secret**, enter your API Secret ID collected from the LastPass platform.
-1. In **TimeZone**, enter the timezone of admin LastPass account.
+1. In **TimeZone**, enter the time zone of admin LastPass account.
 1. **Polling Interval**. You have the option to select how often to poll for base entry events. Default is 5 minutes.
 1. When you are finished configuring the source, click **Save**.
 

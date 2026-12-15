@@ -30,7 +30,7 @@ To view details about an OpenTelemetry Collector:
         - **Collector Version**. The collector version used to create the collector.
         - **Source Templates**. Displays the number of source templates. 
         - **Health**. Displays the collector's health status.
-        - **Time Zone**. Displays the selected time zone or the default timezone (`(UTC) Etc/UTC`).
+        - **Time Zone**. Displays the selected time zone or the default time zone (`(UTC) Etc/UTC`).
         - **Collector Tags**. Displays the tags linked to the selected collector, which helps with searching for and managing the collector. To add or edit the tags, refer to the [Collector Tags](/docs/send-data/opentelemetry-collector/remote-management/source-templates/manage-source-templates/#collector-tags).
         - **Data Ingested**. Displays the histogram showing data ingested (logs, metrics, and traces) in the last hour. This histogram timeline reflects the data ingestion timestamp as closely as possible, but minor variations may occur.
             :::note

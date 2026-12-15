@@ -38,7 +38,7 @@ If your environment restricts internet access, refer to [Packagecloud's security
 1. On the OpenTelemetry Collection page, click **Add Collector**.
 1. On the left panel, select **Windows** as the platform.<br/> <img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-windows.png')} alt="Windows terminal" style={{border: '1px solid gray'}} width="900"/>
 1. Select/create an installation token and customize your tags.
-1. Select the **Time Zone**. By default, the timezone is set to `(UTC) Etc/UTC`.
+1. Select the **Time Zone**. By default, the time zone is set to `(UTC) Etc/UTC`.
 1. (Optional) In the **Collector Settings**, select the **Ephemeral** checkbox to auto-delete your collector after 12 hours and select the **Locally Manage Collector** checkbox if you want to configure, maintain, and monitor the collector locally.
 1. Copy the command.
 1. Open PowerShell and execute the command in the PowerShell where the collector needs to be installed.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-install-command.png')} alt="Windows UI installation - PowerShell" width="900" />

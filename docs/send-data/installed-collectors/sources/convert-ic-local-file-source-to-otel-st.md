@@ -14,7 +14,7 @@ Before starting conversion, ensure that:
 * No source templates exist with the same names as IC sources.
 * Timestamp parsing settings are reviewed and understood.
 * You accept that `Disable timestamp parsing` becomes automatic parsing.
-* Fallback timezone settings are documented (they will be lost).
+* Fallback time zone settings are documented (they will be lost).
 * `Ignore timezone` usage is identified (behavior will change).
 * Source host values are documented (OTEL auto-populates them).
 * All IC source configuration updates are completed.
@@ -74,22 +74,22 @@ This happens because OTEL supports only a single timestamp format, while IC sour
 
 ### Disable timestamp parsing limitations
 
-In IC sources, timestamp parsing can be completely disabled. In contrast, OTEL sources always parse timestamps. Timestamp parsing in OTEL is either performed automatically through detection or manually using a specified timestamp format, pattern locator, and timezone.
+In IC sources, timestamp parsing can be completely disabled. In contrast, OTEL sources always parse timestamps. Timestamp parsing in OTEL is either performed automatically through detection or manually using a specified timestamp format, pattern locator, and time zone.
 
 For example, if you create an IC source with timestamp parsing disabled, the collector does not extract timestamps from the log messages. Even if the logs contain timestamps, IC sets `messageTime` to the time the log is received by the collector, rather than the timestamp present in the log.
 With OpenTelemetry, timestamp parsing cannot be disabled. The collector always attempts to extract the timestamp from the log content. As a result, `messageTime` is set to the parsed timestamp from the log, while `receiptTime` reflects when the collector actually received the log.
 
 ### Fallback timezone settings are lost
 
-Timezone behavior may change after conversion because OpenTelemetry relies only on the timezone information present in the log itself. If a log does not explicitly include a timezone, any fallback timezone that was configured in the installed collector is ignored during conversion, which can lead to different timestamp interpretation.
+Timezone behavior may change after conversion because OpenTelemetry relies only on the time zone information present in the log itself. If a log does not explicitly include a time zone, any fallback time zone that was configured in the installed collector is ignored during conversion, which can lead to different timestamp interpretation.
 
 **Best practices**
 
-To avoid unexpected timestamp shifts after conversion, ensure that your log messages always include explicit timezone information in the timestamp. While IC sources can fall back to a configured timezone when none is detected, OTEL sources rely entirely on the timezone present in the log itself. Before converting, review your log formats and update them, if necessary, to include timezone details so that OTEL can consistently parse timestamps as expected.
+To avoid unexpected timestamp shifts after conversion, ensure that your log messages always include explicit time zone information in the timestamp. While IC sources can fall back to a configured time zone when none is detected, OTEL sources rely entirely on the time zone present in the log itself. Before converting, review your log formats and update them, if necessary, to include time zone details so that OTEL can consistently parse timestamps as expected.
 
 ### Ignore timezone option is not supported
 
-For IC sources, you can choose to ignore the timezone in your log messages and force all timestamps to use a selected timezone, even if the logs already include one. With OTEL, this level of control is not available and timestamps and timezones are parsed automatically from the log data, and you cannot override or force a different timezone during parsing.
+For IC sources, you can choose to ignore the time zone in your log messages and force all timestamps to use a selected time zone, even if the logs already include one. With OTEL, this level of control is not available and timestamps and time zones are parsed automatically from the log data, and you cannot override or force a different time zone during parsing.
 
 ### Source host is not explicitly converted (expected behavior)
 
