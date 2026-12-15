@@ -3479,6 +3479,7 @@ integrations: [
           ],
         },
         'dojo-ai/dojo-studio',
+        'dojo-ai/dojo-studio-examples',
      // 'dojo-ai/dojoai-recommendations-preview',
         {
           type: 'category',
