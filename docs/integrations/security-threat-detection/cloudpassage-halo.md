@@ -139,11 +139,11 @@ Sample policy: Be sure to use the proper permission level.
     }]
 }
 ```
-15. Let’s test the Lambda code. Click on **Test** and then **Save** and test to start the code.
+15. Let’s test the Lambda code. Click **Test** and then **Save** and test to start the code.
 16. If it is configured properly, it should create the SQS queue for you.  And the outcome should look something similar to below.  Result should show you the time in Zulu format and Log Output should include [create_queue].
 17. If you check the SQS dashboard, you will see the new queue, **last_time_scan**, has been created for you automatically.
 18. Let's create a trigger for our Lambda code. I want this code to run every 5 minutes. Select Triggers from the tab. Then click **Add trigger**.
-19. Then click on the blank square to bring out the pulldown menu.  Select **CloudWatch Events - Schedule**.
+19. Then click the blank square to bring out the pulldown menu.  Select **CloudWatch Events - Schedule**.
 20. Fill in the information and make sure you set the **Schedule expression** as **rate(5 minutes)**.
 21. A successfully configured trigger will have a success message and appear similar to the trigger below.
 22. You are done for the first Lambda code! You can follow the same steps to configure **Lambda for Halo_metrics_to_SumoLogic**.

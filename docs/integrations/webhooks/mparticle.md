@@ -40,7 +40,7 @@ Follow the below steps to configure the mParticle webhook.
     - **Configuration Name**. Provide a name for your webhook.
     - **POST URL**. Enter the Sumo Logic HTTP endpoint URL (source address) created above.
 7. Click **Save & Open in Connections**.
-8. Select an available input and click on **Connect Output**.
+8. Select an available input and click **Connect Output**.
 9. Select the webhook created above under **Configuration Name**. The output form appears.
 10. Activate the connection by enabling the **Connection Status**.
 11. Click **Add Connection**. Click **Done**.

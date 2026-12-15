@@ -95,7 +95,7 @@ Follow the steps to configure the iLert Webhook.
 1. Sign in to the [iLert account](https://app.ilert.com/account-search).
 2. Select **Alert sources** from the **Alert Sources** dropdown menu.
 3. Select the alert source for which you want to send events to Sumo Logic.
-4. Go to **Alert actions**. Click on **Create a new alert action**.
+4. Go to **Alert actions**. Click **Create a new alert action**.
 5. Select **Webhook** as the type. The webhook form appears.
 6. Enter webhook form data as follows:
     - **Trigger mode**. Select Automatic.

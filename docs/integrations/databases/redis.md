@@ -73,7 +73,7 @@ This section provides instructions for configuring log and metric collection for
 
 ### Configure Collection for Redis
 
-Sumo Logic supports collection of logs and metrics data from Redis in both Kubernetes and non-Kubernetes environments. Click on the appropriate tab below based on the environment where your Redis clusters are hosted.
+Sumo Logic supports collection of logs and metrics data from Redis in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your Redis clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

@@ -97,7 +97,7 @@ Follow the below steps to configure the Sentry webhook.
 1. Sign in to your [Sentry account](https://sentry.io/auth/login/).
 2. Click **Settings**.
 3. Select **Integrations** under the **Organization** section.
-4. Click on **Create New Integration**.
+4. Click **Create New Integration**.
 5. Select **Internal Integration** and Click **Next**. Internal Integration's configuration page will appear.
 6. Enter Internal Integration's form data as follows:
      - **Name**. Enter human readable name of your integration.

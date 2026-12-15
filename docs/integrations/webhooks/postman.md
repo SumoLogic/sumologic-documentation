@@ -97,7 +97,7 @@ Configure the webhook integration in Postman to send events to the Sumo Logic HT
 Follow the below steps to configure the Postman webhook.
 
 1. Sign in to your [Postman account](https://www.postman.com/).
-2. On the home page, click on the **Integrations** tab from the left sidebar.
+2. On the home page, click the **Integrations** tab from the left sidebar.
 3. Search and select **Webhooks** from the list of integrations.
 4. The integration page has choices for each type of custom webhook. Select **Add Integration** next to a webhook type to configure your integration. The webhook form will appear.
 5. Enter webhook form data as follows:

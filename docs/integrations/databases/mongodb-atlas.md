@@ -244,7 +244,7 @@ By default, the collection starts from the current date and time, but this setti
 This section shows you how to acquire MongoDB Atlas portal authentication information. Generate programmatic API Keys with project owner permissions using the instructions in the Atlas [documentation](https://docs.atlas.mongodb.com/configure-api-access/#create-an-api-key-for-a-project). Then, copy the public key and private key. These serve the same function as a username and API Key, respectively.
 1. Generate programmatic API Keys with project owner permissions using the instructions in the Atlas [documentation](https://docs.atlas.mongodb.com/configure-api-access/#create-an-api-key-for-a-project). Then, copy the public key and private key. These serve the same function as a username and API Key respectively. You may also have to configure [ip access list](https://www.mongodb.com/docs/atlas/configure-api-access-org/#edit-the-api-access-list) for the host from which you want Atlas to accept API requests.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/createapikey.png')} alt="MongoDB Atlas create api key" style={{border: '1px solid gray'}} width="800" />
 1. Specify the API key **Organization Member** permissions, under **Organization > Access Manager > API Keys**, as shown in the following example.
-1. Go to **Project Settings** > **Access Manager** > **API Keys** and then click on **Invite To Project** to add the API key created above for this project as shown in the following example.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/invitetoproject.png')} alt="MongoDB Atlas invite to project" style={{border: '1px solid gray'}} width="800" />
+1. Go to **Project Settings** > **Access Manager** > **API Keys** and then click **Invite To Project** to add the API key created above for this project as shown in the following example.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/invitetoproject.png')} alt="MongoDB Atlas invite to project" style={{border: '1px solid gray'}} width="800" />
 1. Specify **Project Data Access Read Only** permission, under **Project Settings > Access Manager > API Keys**, as shown in the following example.
 1. Go to your project, click **Settings**, and copy the **Project ID**, as shown in the following example.
 1. Go to your organization by using context dropdown at the top, click **Settings**, and copy the **Organization ID**.
@@ -292,8 +292,8 @@ In this section, you deploy the SAM application, which creates the necessary res
    * **Public API Key**: Copy and paste the Public Key from [Step 1](#step-1-acquire-authentication-info-from-mongodb-atlas-portal).
 1. Click **Deploy**.
 1. Search for Lambda in the AWS console, select Functions tab and open the function just created.
-1. Go to the **Configuration** > **Permissions** tab of the function, and click on the Execution role name link to open up the IAM window containing all the permission policies.
-1. Click on **Add permissions** > **Create inline policy**. Choose JSON and copy this policy statement:
+1. Go to the **Configuration** > **Permissions** tab of the function, and click the Execution role name link to open up the IAM window containing all the permission policies.
+1. Click **Add permissions** > **Create inline policy**. Choose JSON and copy this policy statement:
    ```json
    {
      "Version":"2012-10-17",
@@ -312,10 +312,10 @@ In this section, you deploy the SAM application, which creates the necessary res
      ]
    }
    ```
-1. Click on **Review policy**, and provide an appropriate name. Then click on Create policy. Some users might already have these permissions enabled.
+1. Click **Review policy**, and provide an appropriate name. Then click Create policy. Some users might already have these permissions enabled.
 1. We then [follow these steps](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/generate-a-static-outbound-ip-address-using-a-lambda-function-amazon-vpc-and-a-serverless-architecture.html) to create elastic IP/IPs for the lambda function and add a VPC to our function. We note down the elastic IPs.
-1. We go to the mongo console, click on **Organization Access** > **Access Manager** > **API Keys**, and click on ‘...’ of the API Key as mentioned in step 2. Then click on Edit Permissions.
-1. Click **Next** > **Add Access List Entry**. Enter the elastic IPs noted above and, then click Save to save the elastic IPs, and click on Done to apply the settings.
+1. We go to the mongo console, click **Organization Access** > **Access Manager** > **API Keys**, and click ‘...’ of the API Key as mentioned in step 2. Then click Edit Permissions.
+1. Click **Next** > **Add Access List Entry**. Enter the elastic IPs noted above and, then click Save to save the elastic IPs, and click Done to apply the settings.
 
 The lambda function should be working now in sending logs to Sumo Logic. You can check the CloudWatch logs in **Monitor** > **Logs** to see the logs of the function.
 
@@ -599,7 +599,7 @@ import FilterDashboards from '../../reuse/filter-dashboards.md';
 The **MongoDB Atlas Overview** dashboard provides an at-a-glance overview of server availability, messages, and commands. Panels display information on messages by severity and component, trends in messages by component and severity, as well as trends for database (DB) commands and create, read, update, and delete (**CRUD**) function commands.
 
 Use this dashboard to:
-* Identify key operational metrics. You can drill down for granular data by clicking any of the first row panels. Monitor recent events and alerts. Click on the ID links to drill-down into the MongoDB Atlas console for more details.
+* Identify key operational metrics. You can drill down for granular data by clicking any of the first row panels. Monitor recent events and alerts. Click the ID links to drill-down into the MongoDB Atlas console for more details.
 * Monitor unreachable nodes, running and stopped servers, and identify and fix host errors.
 
 <img src={useBaseUrl('img/integrations/databases/MongoDBAtlas_Overview.png')} alt="MongoDB Atlas dashboards" style={{border: '1px solid gray'}} width="800" />

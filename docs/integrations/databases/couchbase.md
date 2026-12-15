@@ -29,7 +29,7 @@ This section provides instructions for configuring log and metric collection for
 
 ### Configure Collection for Couchbase
 
-Sumo Logic supports the collection of logs and metrics data from Couchbase in both Kubernetes and non-Kubernetes environments. Click on the appropriate tab below based on the environment where your Couchbase clusters are hosted.
+Sumo Logic supports the collection of logs and metrics data from Couchbase in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your Couchbase clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

@@ -30,7 +30,7 @@ This section provides instructions for configuring logs and metrics collection f
 
 Sumo Logic supports the collection of logs and metrics data from Oracle in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate links based on the environment where your Oracle clusters are hosted.
+Click the appropriate links based on the environment where your Oracle clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

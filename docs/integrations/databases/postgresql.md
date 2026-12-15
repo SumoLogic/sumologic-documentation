@@ -70,7 +70,7 @@ On your PostgreSQL database cluster, create a user that has access to following 
 
 ### Step 2: Configure PostgreSQL Logs and Metrics Collection
 
-Sumo Logic supports collection of logs and metrics data from PostgreSQL in both Kubernetes and non-Kubernetes environments. Click on the appropriate tab below based on the environment where your PostgreSQL clusters are hosted.
+Sumo Logic supports collection of logs and metrics data from PostgreSQL in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your PostgreSQL clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
