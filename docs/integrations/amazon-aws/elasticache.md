@@ -111,7 +111,7 @@ account={{account}} region={{region}} namespace={{namespace}} "\"eventSource\":\
 
 ### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon ElastiCache CloudWatch metrics
 

@@ -309,7 +309,7 @@ _sourceCategory=ecs* (DeleteCluster or DeleteService or DeregisterContainerInsta
 
 ### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon ECS CloudWatch metrics
 
@@ -388,7 +388,7 @@ Enter a parse expression to create an "account" field that maps to the alias you
 
 ### Collect Container Insights performance log events
 
-Container Insights collects data as performance log events using [embedded metric format](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html). More details [here](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html).
+Container Insights collects data as performance log events using [embedded metric format](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html). For more details, see [Container Insights metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html).
 
 In this step, you'll create a source to collect Task- and Container-level performance events that are not converted into CloudWatch metrics.
 

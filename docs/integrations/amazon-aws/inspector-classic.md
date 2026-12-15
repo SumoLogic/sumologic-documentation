@@ -79,7 +79,7 @@ This section provides instructions for configuring data collection for the Amazo
 ### Step 1: Configure collection in Sumo Logic
 
 To collect data for the Amazon Inspector App, do the following:
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 

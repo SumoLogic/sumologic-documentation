@@ -78,7 +78,7 @@ _sourceCategory=AWS_Config Notification ConfigurationItemChangeNotification
 Before you can begin to use the AWS Config App, perform these steps.
 
 1. Enable SNS Notifications in AWS Config.
-2. Add a Sumo Logic Hosted Collector and HTTP Source.
+2. Add a Sumo Logic hosted collector and HTTP Source.
 3. Subscribe to SNS Notifications in AWS Config.
 4. **Optional:** Create a Partition for AWS Config Logs
 
@@ -99,7 +99,7 @@ For more information on SNS, see [http://docs.aws.amazon.com/sns/latest/dg/Getti
 
 ### Configure a collector
 
-In Sumo Logic, create a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Be sure to name the Source Category **aws_config**.
+In Sumo Logic, create a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Be sure to name the Source Category **aws_config**.
 
 
 ### Configure a source
@@ -123,7 +123,7 @@ Copy the **HTTP Source Address URL** and use it in the following section.
 
 ### Subscribe to SNS notifications
 
-Once the Hosted Collector and HTTP Source are configured, you can subscribe to AWS Config’s SNS Notifications.
+Once the hosted collector and HTTP Source are configured, you can subscribe to AWS Config’s SNS Notifications.
 
 1. In the **AWS Management Console**, go to **SNS > Topics**.
 2. Select the checkbox for the topic you created when you enabled SNS notifications.

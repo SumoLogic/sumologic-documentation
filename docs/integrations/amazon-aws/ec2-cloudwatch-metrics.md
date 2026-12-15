@@ -107,7 +107,7 @@ account={{account}} region={{region}} namespace={{namespace}} eventname eventsou
 
 ### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect AWS EC2 CloudWatch metrics
 
@@ -129,7 +129,7 @@ Follow the steps below to add custom metadata [fields](/docs/manage/fields) with
       * You will have the option to automatically add or enable the field.
       * If a field is sent but not present or enabled in the schema, it is ignored and marked as **Dropped**.
 
-AWS EC2 automatically monitors functions on your behalf, reporting [AWS EC2 metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html) through Amazon CloudWatch. These metrics are collected by our Hosted Collector by configuring the Amazon CloudWatch source.
+AWS EC2 automatically monitors functions on your behalf, reporting [AWS EC2 metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html) through Amazon CloudWatch. These metrics are collected by our hosted collector by configuring the Amazon CloudWatch source.
 
 The Sumo Logic app for AWS EC2 (CloudWatch Metrics) allows you to collect your EC2 instance metrics and display them using predefined dashboards. The app provides dashboards to analyze EC2 instance metrics for CPU, disk, network, EBS, and Health Status Check.
 

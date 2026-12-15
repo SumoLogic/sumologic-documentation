@@ -66,7 +66,7 @@ Before you begin, you need to configure AWS CloudTrail logging to an S3 bucket i
 
 ## Collecting logs for the AWS CloudTrail app
 
-This section has instructions for configuring log collection for the AWS CloudTrail app. If you have more than one environment that generates CloudTrail data (such as ops, dev, and so on), you’ll need to configure a separate S3 Source for each environment. Learn more [here](#configuring-the-aws-cloudtrail-app-in-multiple-environments).
+This section has instructions for configuring log collection for the AWS CloudTrail app. If you have more than one environment that generates CloudTrail data (such as ops, dev, and so on), you’ll need to configure a separate S3 Source for each environment. Learn more about [configuring the app in multiple environments](#configuring-the-aws-cloudtrail-app-in-multiple-environments).
 
 To configure an AWS CloudTrail Source, perform these steps:
 1. Add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md) to Sumo Logic.
@@ -99,7 +99,7 @@ To track Admin activity in your AWS account and to provide data for all Administ
 
 ### Configure an HTTP source
 
-1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on a Hosted Collector, either the collector where you installed CloudTrail source, or another collector, if you prefer.  Use the following settings:
+1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on a hosted collector, either the collector where you installed CloudTrail source, or another collector, if you prefer.  Use the following settings:
     * For **Name**, enter **Administrative Users**.
     * For **Source Category**, enter **admin_users**.
     * Deselect **Enable Timestamp Parsing**.

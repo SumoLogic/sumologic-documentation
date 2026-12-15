@@ -31,7 +31,7 @@ The logs are stored in a .gzip format in the specified S3 bucket and contain the
    ```
    The log format is described in [AWS Application Load Balancer Access Log Collection](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html).
 * [AWS Application Load Balancer CloudWatch Metrics](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html).
-The metrics are included in the AWS/Application ELB namespace. For more details, see [here](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/elb-metricscollected.html#load-balancer-metrics-alb).
+The metrics are included in the AWS/Application ELB namespace. For more details, see [Application Load Balancer metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/elb-metricscollected.html#load-balancer-metrics-alb).
 
 ### Sample log messages
 
@@ -64,7 +64,7 @@ account="account" region="region" Namespace="AWS/ApplicationELB" loadbalancer="l
 
 ### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect AWS Application Load Balancer CloudWatch metrics
 

@@ -49,7 +49,7 @@ Before you can begin to collect logs from an S3 bucket, perform the following st
 
 ### Configure a collector
 
-In Sumo Logic, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+In Sumo Logic, configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
 ### Configure an S3 Audit source

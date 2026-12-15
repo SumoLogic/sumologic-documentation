@@ -14,8 +14,8 @@ Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and rece
 ## Log types
 
 The Amazon SES App uses:
-* AWS CloudTrail events for SES. For more details, see [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail).
-* SES Notifications. For more details, see [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/monitor-sending-using-notifications.html).
+* AWS CloudTrail events for SES. For more details, see [Logging Amazon SES API calls using AWS CloudTrail](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail).
+* SES Notifications. For more details, see [Monitoring email sending using notifications](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/monitor-sending-using-notifications.html).
 
 Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and receiving service. The Amazon SES App helps you monitor the email platform activities, utilizing CloudTrail events and SES notifications (via SNS).
 
@@ -142,7 +142,7 @@ Before you configure the log sources for the Amazon SES app, decide on the sourc
 ### Step 3: Collect Amazon SES events using CloudTrail
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. On the **Collectors** page, click **Add Source** next to a Hosted Collector, either an existing Hosted Collector, or one you have created for this purpose.
+2. On the **Collectors** page, click **Add Source** next to a hosted collector, either an existing hosted collector, or one you have created for this purpose.
 3. Select AWS CloudTrail as your AWS Source type.
 4. Enter a name for the new Source. A description is optional.
 5. Select an **S3 region** or keep the default value of **Others**. The S3 region must match the appropriate S3 bucket created in your Amazon account.
@@ -221,7 +221,7 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
 
 ### Step 4: Configure and collect Amazon SNS notifications for Amazon SES
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an  [HTTP](/docs/send-data/hosted-collectors/http-source/logs-metrics) source.
 * **Name** — Enter a name to display for the new Source.
 * **Description** — Enter an optional description.

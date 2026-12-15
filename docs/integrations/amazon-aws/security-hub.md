@@ -280,11 +280,11 @@ This section demonstrates how to add a hosted Sumo Logic collector and AWS sourc
 
 **Prerequisites**
 
-An AWS Source must be associated with a Sumo Logic Hosted Collector. Before creating the S3 source, identify the Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.
+An AWS Source must be associated with a Sumo Logic hosted collector. Before creating the S3 source, identify the Sumo Logic hosted collector you want to use, or create a new hosted collector as described in the following task.
 
 To add a hosted collector and Amazon S3 source:
 1. [Grant Access to an Amazon S3 Bucket](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
-2. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
+2. Create a new Sumo Logic hosted collector by performing the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
 3. Add an [AWS Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) for the S3 Source to Sumo Logic, and in **Advanced Options for Logs**, under Timestamp Format, click **Specify a format** and enter the following:
     1. Specify **Format** as `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`
     2. Specify **Timestamp locator** as `.*"UpdatedAt":"(.*)".*`

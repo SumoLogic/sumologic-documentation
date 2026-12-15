@@ -11,11 +11,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 Amazon Kinesis is a platform for streaming data on AWS. It makes it easy to load and analyze streaming data, and it provides the ability for you to build custom streaming data applications for your needs. Amazon Kinesis Streams is used to collect and process large streams of data records in real time. The Sumo Logic app for Amazon Kinesis - Streams is a unified logs and metrics (ULM) app which provides information on the events and metrics. The preconfigured dashboards help you monitor the events, API calls, errors, incoming and outgoing records, latencies, and throughput of Kinesis Streams.
 
 ## Log and metrics types
-For more information on Amazon Kinesis - Streams, see [here](https://aws.amazon.com/kinesis/).
+For more information, see [Amazon Kinesis Data Streams](https://aws.amazon.com/kinesis/).
 
 The app uses Kinesis logs and metrics for:
-* Kinesis CloudWatch Metrics. For details, see [here](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html).
-* Kinesis operations using AWS CloudTrail. For details, see [here](https://docs.aws.amazon.com/streams/latest/dev/logging-using-cloudtrail.html).
+* Kinesis CloudWatch Metrics. For details, see [Monitoring Amazon Kinesis Data Streams with CloudWatch](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html).
+* Kinesis operations using AWS CloudTrail. For details, see [Logging Amazon Kinesis Data Streams API calls with CloudTrail](https://docs.aws.amazon.com/streams/latest/dev/logging-using-cloudtrail.html).
 
 
 ### Sample log messages
@@ -68,7 +68,7 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
 
 ### Collecting metrics
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [Amazon CloudWatch Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/amazon-cloudwatch-source-metrics).
     * **Name**. Enter a name to display for the new Source.
     * **Description**. Enter an optional description.
@@ -82,7 +82,7 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
 
 ### Collect Amazon Kinesis - Streams Events using CloudTrail
 
-1. To your Hosted Collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
+1. To your hosted collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
     * **Name**. Enter a name to display for the new Source.
     * **Description**. Enter an optional description.
     * **S3 Region**. Select the Amazon Region for your Kinesis S3 bucket.
