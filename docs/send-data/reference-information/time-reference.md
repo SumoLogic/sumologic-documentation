@@ -110,10 +110,10 @@ The Java SimpleDateFormat library is used for timestamp parsing. [Learn more](
 
 Unix epoch timestamps are supported in the following formats:
 
-* 10-digit epoch time. The 10 digits must be surrounded by brackets (or followed by a comma) and at the very start of the message. For example, `[1234567890]` or `[1234567890, other]` followed by the rest of the message.
-* 13-digit epoch time. The 13 digits must be at the very start of the message. For example, `1234567890123...` followed by the rest of the message.
-* 16-digit epoch time. The 16 digits must be at the very start of the message. For example, `1234567890123...` followed by the rest of the message.
-* 19-digit epoch time. The 19 digits must be at the very start of the message. For example, `1496756806.655123456...` followed by the rest of the message.
+* 10-digit epoch time. The 10 digits must be surrounded by brackets (or followed by a comma) and at the start of the message. For example, `[1234567890]` or `[1234567890, other]` followed by the rest of the message.
+* 13-digit epoch time. The 13 digits must be at the start of the message. For example, `1234567890123...` followed by the rest of the message.
+* 16-digit epoch time. The 16 digits must be at the start of the message. For example, `1234567890123...` followed by the rest of the message.
+* 19-digit epoch time. The 19 digits must be at the start of the message. For example, `1496756806.655123456...` followed by the rest of the message.
 * We also recognize the time format for the Akamai log delivery service. The format is 13 digits with a period before the last three (ms) digits. For example, `1234567890.123`.
 * Comma-separated values where the 5th value from the start of the message is a 10 digit epoch time. For example, `field1, field2, field3, field4, 1234567890`.
 * JSON-formatted property called `"timestamp"`, followed by a 13-digit epoch time. For example: `"timestamp":"123456789013"`.

@@ -25,7 +25,7 @@ Begin with the least descriptive, highest-level grouping, and get more descripti
 
 For example, assume you have several different Firewall appliances: ASA and FWSM from Cisco, and 7050 from Palo Alto Networks. In addition, you also have a Cisco router, 800 series.
 
-Following the naming convention described previously, you could set the following _sourceCategory values, instead of simply using “FWSM”, “ASA”, and so on:
+Following the naming convention described previously, you could set the following _sourceCategory values, instead of using “FWSM”, “ASA”, and so on:
 
 * Networking/Firewall/Cisco/FWSM  
 * Networking/Firewall/Cisco/ASA  
@@ -52,7 +52,7 @@ While the components at the beginning of the value do not add any obvious value,
 
 ### Define the Scope of Searches
 
-Using the naming convention described here lets you easily and effectively define the scope of your search.
+Using the naming convention described here lets you and effectively define the scope of your search.
 
 For example, if you use either _sourceCategory value:
 
@@ -105,9 +105,9 @@ Sumo Logic is a highly flexible and scalable solution, and its installed collect
 
 The first thing to consider when setting up your environment with installed collectors is how you want to send data to Sumo Logic. We recommend two basic methods: local data collection, and centralized data collection.
 
-In reality, these methods are not absolute. You do not need to choose one over the other, though after review you may see how your organization would easily fit into one method over the other. Most of the time, organizations end up with a mix of local and centralized data collection.
+In reality, these methods are not absolute. You do not need to choose one over the other, though after review you may see how your organization would fit into one method over the other. Most of the time, organizations end up with a mix of local and centralized data collection.
 
-The most important thing is for you to design a deployment that works for your organization, is scalable, and is easy to administer and maintain. You can easily do this with a little planning.
+The most important thing is for you to design a deployment that works for your organization, is scalable, and is easy to administer and maintain. You can do this with a little planning.
 
 ### Local Data Collection
 

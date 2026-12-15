@@ -338,7 +338,7 @@ To filter events by container name, do the following:
    The above error occurs in certain situations the runtime initiates a host shutdown via `HostingEnvironment.InitiateShutdown`, for example, when an unhandled global exception occurs, when a function `TimeoutException` is thrown, or when performance counter thresholds are exceeded
    (`HostHealthMonitor`).
 
-   **Solution**:  If you're using this function for quite some time then we recommend redeploying the solution with new ARM templates.
+   **Solution**:  If you're using this function for some time then we recommend redeploying the solution with new ARM templates.
 
    If the error still persists, then you can migrate from Consumption plan to Premium plan by making changes in the ARM template.
 

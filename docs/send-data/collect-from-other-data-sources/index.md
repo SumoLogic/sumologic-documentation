@@ -62,7 +62,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/deploy-collectors-aws-opsworks')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>AWS OpsWorks</h4></a>
-  <p>Learn how to easily create and manage stacks and applications.</p>
+  <p>Learn how to create and manage stacks and applications.</p>
   </div>
 </div>
 <div className="box smallbox card">

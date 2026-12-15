@@ -36,7 +36,7 @@ You can either create a new IAM role for the purpose of granting a Sumo Logic so
 * [Create a role automatically using a CloudFormation template](#create-a-role-automatically-using-a-cloudformation-template) 
 * [Create a role manually using the AWS console](#create-a-role-manually-using-the-aws-console)
 
-If you want to use an existing role, you can simply update the role with the appropriate policy from [Policies](#policies) below.
+If you want to use an existing role, you can update the role with the appropriate policy from [Policies](#policies) below.
 
 To grant an IAM role access to an AWS service, you’ll need to create the role in AWS and copy the ARN. You’ll need the ARN to complete the configuration of your Sumo Logic source.
 
@@ -122,7 +122,7 @@ Although not recommended, you can configure your source to authenticate with AWS
 Sumo Logic supports IAM user-level access to support GovCloud and China users who cannot provide Sumo Logic access using a cross-account role. For other environments Sumo Logic recommends role-level access.
 :::
 
-If you're creating a new user for this purpose, see the instructions below. If you want to use an existing IAM user, you can simply update the role with the appropriate policy from [Policies](#policies) below.
+If you're creating a new user for this purpose, see the instructions below. If you want to use an existing IAM user, you can update the role with the appropriate policy from [Policies](#policies) below.
 
 To grant an IAM user access to an AWS service, you’ll need to create the user in AWS with programmatic access. The AWS Access Key ID and AWS Secret Access Key generated will be used to configure access to the S3 bucket by the Sumo Logic source.
 

@@ -277,7 +277,7 @@ Kubectl.
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-setup`
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-ot-operator-instr` (needed only if `opentelemetry-operator.enabled=true`)
 
-Simply replace:
+Replace:
 
 ```bash
 helm upgrade \

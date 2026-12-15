@@ -30,7 +30,7 @@ You need to manually delete resources (starting with the prefix Sumo Logic) and 
 
 ### Strategy B. Creating new event hub namespaces
 
-If you want to create a new event hub namespace, see steps 1 to 3 in the [Vendor configuration](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#vendor-configuration) section. The advantage of using this strategy is you can simply delete the resource group where the ARM template was earlier deployed. This assumes you have not created any additional resources in the same resource group.
+If you want to create a new event hub namespace, see steps 1 to 3 in the [Vendor configuration](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#vendor-configuration) section. The advantage of using this strategy is you can delete the resource group where the ARM template was earlier deployed. This assumes you have not created any additional resources in the same resource group.
 
 :::note
 You need to first find out what all log types are exported to your event hub and recreate the diagnostic settings for the Azure services. Thus, we recommend creating new diagnostic settings for newer namespaces so that we can delete the older ones after verifying the new collection works without any latency.

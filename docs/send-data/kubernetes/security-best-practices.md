@@ -9,7 +9,7 @@ description: This page explains the basic requirements for the collection soluti
 
 This section explains the basic requirements for the collection solution in terms of network and security policies. It is intended to serve as a guide for running collection in highly locked-down environments.
 
-Pipelines for the three different data types collection supports - logs, metrics and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will simply not be started.
+Pipelines for the three different data types collection supports - logs, metrics and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will not be started.
 
 Logically, the pipeline for a data type is composed of the following components:
 ```
@@ -174,7 +174,7 @@ spec:
     - {}
 ```
 
-The above configuration is very permissive for Prometheus egress. You're encouraged to make it more restrictive based on your specific requirements.
+The above configuration is permissive for Prometheus egress. You're encouraged to make it more restrictive based on your specific requirements.
 
 ### Tracing
 
@@ -222,7 +222,7 @@ spec:
     - {}
 ```
 
-You should only leave the ports for the protocol you're actually using to deliver spans to the receiver in the above definition. As with Prometheus, the above configuration is very permissive for ingress. You're encouraged to make it more restrictive based on your specific requirements.
+You should only leave the ports for the protocol you're actually using to deliver spans to the receiver in the above definition. As with Prometheus, the above configuration is permissive for ingress. You're encouraged to make it more restrictive based on your specific requirements.
 
 ## Hardening OpenTelemetry Collector StatefulSets with `securityContext`
 

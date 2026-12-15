@@ -145,7 +145,7 @@ curl -sLo otelcol-sumo \
 
 #### Step 2. Move the binary to your `PATH` environment
 
-Move the downloaded binary into a directory from your `PATH` environment, so that it can be used by simply invoking `otelcol-sumo`.
+Move the downloaded binary into a directory from your `PATH` environment, so that it can be used by invoking `otelcol-sumo`.
 
 ```bash
 chmod +x otelcol-sumo
@@ -352,7 +352,7 @@ sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | s
 
 ### Manual step-by-step Uninstall
 
-If you installed the Collector manually, simply remove the binary from the directory you have placed it in by running the following command:
+If you installed the Collector manually, remove the binary from the directory you have placed it in by running the following command:
 
 ```bash
 sudo rm /usr/local/bin/otelcol-sumo
@@ -366,7 +366,7 @@ First, you have to upgrade the Collector's version. The way you should do it, de
 
 #### Install Script
 
-Running install script will simply upgrade collector to the latest version:
+Running install script will upgrade collector to the latest version:
 
 ```bash
 sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | sudo bash

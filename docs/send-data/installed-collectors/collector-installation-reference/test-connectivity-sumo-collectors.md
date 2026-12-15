@@ -28,7 +28,7 @@ Choose one of these testing options:
     ```
 
 :::important
-If these commands do not work or are very slow, read the error messages and check for **DNS**, **Proxy** server, and **Network** issues depending on the message you see.
+If these commands do not work or are slow, read the error messages and check for **DNS**, **Proxy** server, and **Network** issues depending on the message you see.
 :::
 
 ## Troubleshoot common firewall issues
