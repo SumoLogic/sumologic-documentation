@@ -47,7 +47,7 @@ This section demonstrates how to configure the Workday portal to integrate with 
 The tasks mentioned in the steps below can be accessed via the **Search Box** on the Workday Portal home page.
 :::
 
-#### Step 1: Create an Integration System User
+#### Step 1: Create an integration system user
 
 1. Access the **Create Integration System User** task and provide the following parameters:
     * **User Name**. SumoLogic_ISU

@@ -80,7 +80,7 @@ When it comes to Source Host metadata, it's usually best to stick to your organi
 
 The metadata field called Source Name (`_sourceName`) contains the file path entered when you created your source. If your source points to more than one file path, then messages from each file path are tagged with the specific path from which they were collected.
 
-## Best Practices
+## Best practices
 
 When entering source metadata, we recommend that you avoid the use of spaces or special characters. Though spaces and special characters are allowed in the metadata fields, if you use spaces:
 

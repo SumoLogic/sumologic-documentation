@@ -65,7 +65,7 @@ Clicking **Learn** in the Setup Wizard will redirect you to the **Learn** tab on
 The Learn page will typically help you find the getting-started guides for onboarding and initial setup, product documentation, micro lessons, and links to training courses, certifications, and community resources.
 <img src={useBaseUrl('img/send-data/setup-wizard/learn-tab.png')} alt="Setup Wizard" style={{border: '1px solid gray'}} width="700" />
 
-## Troubleshoot Setup Wizard issues
+## Troubleshoot setup wizard issues
 
 If you are having trouble configuring a source using the Setup Wizard, check the following issues.
 

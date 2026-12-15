@@ -74,7 +74,7 @@ kubectl delete secret sumologic -n ${NAMESPACE}
 `helm install` should proceed after the existing secret is deleted before exhausting retries. If it did time out after exhausting retries,
 rerun the `helm install` command.
 
-## OpenTelemetry Collector Pods Stuck in CreateContainerConfigError
+## OpenTelemetry Collector pods stuck in CreateContainerConfigError
 
 If the OpenTelemetry Collector Pods are in `CreateContainerConfigError` it can mean the setup job has not been completed yet. Make sure that the `sumologic.setupEnable` parameter is set to `true`. Then wait for the setup pod to complete and the issue should resolve itself. The setup job creates a secret and the error means the secret is not there yet. This usually resolves itself automatically.
 

@@ -25,7 +25,7 @@ The collector executes the script as the user running the collector process.
 
 <img src={useBaseUrl('img/send-data/script_action_flow_diagram_white.png')} alt="Script_action_flow_diagram_white" width="600" />
 
-## Step 1. Enable Script Actions on the collector
+## Step 1. Enable script actions on the collector
 
 Collectors using version 19.245-4 and later do not allow Script Actions to run by default. To allow Script Actions you need to set the collector parameter `enableActionSource` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties.md) to true and restart the collector.
 
@@ -35,11 +35,11 @@ Create the script and save it to a folder on the host with the installed collect
 
 `chmod +x <nameOfFile>.sh`
 
-## Step 3. Set up Script Action
+## Step 3. Set up script action
 
 You can set up a Script Action using the Sumo Logic web app, described in [Option A](#option-a-set-up-script-action-using-ui) below, or by specifying it in a JSON file, described in [Option B](#option-b-set-up-script-action-in-json-file).
 
-### Option A. Set up Script Action using UI
+### Option A. Set up script action using UI
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the name of the installed collector to which want to add the script action and select **Add > Add Script Action**.
@@ -51,7 +51,7 @@ You can set up a Script Action using the Sumo Logic web app, described in [Optio
 1. **Working Directory.** Specify a directory if you need your Script Action to execute in a different directory than the collector installation directory.
 1. Click **Save**.
 
-### Option B. Set up Script Action in JSON file
+### Option B. Set up script action in JSON file
 
 To define a Script Action in a JSON file, define the following options:
 

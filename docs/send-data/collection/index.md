@@ -20,7 +20,7 @@ This page provides an overview of the Sumo Logic **Collection** page UI, where y
 
 You'll need the Manage or View Collectors [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to manage or view Collection.
 
-## Collection Page Features
+## Collection page features
 
 * [Search for a Collector or Source](search-collector-or-source.md)
 * View the [health of collectors and sources](/docs/manage/health-events.md)
@@ -31,7 +31,7 @@ You'll need the Manage or View Collectors [role capability](/docs/manage/users-r
 * Use the **Expand** options to show or hide information about the sources
 * Use the paging controls to navigate the list of collectors
 
-## Collector Actions
+## Collector actions
 
 * [Add a source](/docs/send-data/choose-collector-source)
 * [Edit a Collector](edit-collector.md)
@@ -39,7 +39,7 @@ You'll need the Manage or View Collectors [role capability](/docs/manage/users-r
 * [Download a JSON configuration file](/docs/send-data/use-json-configure-sources/local-configuration-file-management/view-download-source-json-configuration.md) for scripting or backup
 * [Restart a Collector](restart-collectors.md)
 
-## Source Actions
+## Source actions
 
 * [Edit a Source](edit-source.md)
 * [Delete a source](delete-collector-source.md)
@@ -48,7 +48,7 @@ You'll need the Manage or View Collectors [role capability](/docs/manage/users-r
 * [Show or regenerate a source URL](/docs/send-data/hosted-collectors/http-source/generate-new-url.md) (HTTP sources only)
 * [Show or regenerate a source token](/docs/send-data/hosted-collectors/cloud-syslog-source) (cloud syslog source only)
 
-## View Information about collectors and sources
+## View information about collectors and sources
 
 * **Name**. Displays the name of the collector, and any sources that are configured under it. It also displays the type of source (HTTP, Local File, Local Windows Event Log, and so on).
   * **Open in Search**. Hover over the Name of the collector or source and click the Open in Search icon to start a search in the Search page.

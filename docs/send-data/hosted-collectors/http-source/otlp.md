@@ -69,7 +69,7 @@ The following table shows the URL format based on data types.
 | Traces    | `<source_url>/v1/traces`  |
 
 
-### OTLP/HTTP Exporter
+### OTLP/HTTP exporter
 
 To use the URL, include the URL in otlphttp exporter of OpenTelemetry Collector and refer it in the pipelines, as needed. The exporter will automatically attach the signal type suffix:
 

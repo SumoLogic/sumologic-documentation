@@ -143,13 +143,13 @@ kubectl delete sts --namespace=${NAMESPACE} --cascade=orphan -lapp=${HELM_RELEAS
 
 The reason this is necessary is that the Service name for this StatefulSet has changed, and Kubernetes forbids modification of this value on existing StatefulSets.
 
-### Additional Service Monitors
+### Additional service monitors
 
 **When?**: If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`.
 
 If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`, you have to remove all Sumo Logic related service monitors from the list, because they are now covered by `sumologic.metrics.serviceMonitors` configuration. This will make your configuration more clear.
 
-### Remote Write Migration
+### Remote write migration
 
 **When?**: If you're using `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite`.
 
@@ -288,7 +288,7 @@ The mechanism to replace special configuration values for traces marked by the '
 
 The above special configuration values can be replaced either to direct values or be set as reference to other parameters from `values.yaml`.
 
-### OpenTelemetry Collector Deployments
+### OpenTelemetry Collector deployments
 
 - **Otelcol Deployment**
 

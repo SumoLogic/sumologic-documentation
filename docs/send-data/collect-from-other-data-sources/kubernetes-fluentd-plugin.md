@@ -322,7 +322,7 @@ Kubelet logs are only collected If you're using systemd. Kubernetes no longer ou
 
 <img src={useBaseUrl('img/send-data/container.png')} alt="Containers example" style={{border: '1px solid gray'}} width="800" />
 
-## Taints and Tolerations
+## Taints and tolerations
 
 By default, the Fluentd pods will schedule on, and therefore collect logs from, any worker nodes that do not have a taint and any master node that does not have a taint beyond the default master taint. If you would like to schedule pods on all nodes, regardless of taints, uncomment the following line from fluentd.yaml before applying it.
 
@@ -331,7 +331,7 @@ tolerations:
            #- operator: "Exists"
 ```
 
-## Running On OpenShift
+## Running on OpenShift
 
 This daemonset setting mounts /var/log as service account FluentD so you need to run containers as privileged container. Here is command example:
 

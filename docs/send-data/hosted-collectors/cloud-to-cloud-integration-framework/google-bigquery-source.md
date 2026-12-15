@@ -64,7 +64,7 @@ To configure an Google BigQuery source:
 1. **(Optional) Processing Rules for Logs**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 1. When you are finished configuring the source, click **Save**.
 
-#### Sample values for Query, Checkpoint, and Checkpoint Start fields
+#### Sample values for query, checkpoint, and checkpoint start fields
 
 Each query must contain a phrase `%CHECKPOINT%`. Integration will extract and save the current checkpoint and use it in place of this phrase. The value of **Checkpoint Start** must be the same type as the **Checkpoint Field**.
 
@@ -74,7 +74,7 @@ Quote the phrase as **"%CHECKPOINT%"** if the Checkpoint Field is a timestamp st
 
 Following are some examples that demonstrate what values to use for the Query, Checkpoint, Time Field, and Checkpoint Start fields.
 
-##### Example 1: Checkpoint Field is timestamp.
+##### Example 1: Checkpoint field is timestamp.
 
 You can see double quotes for the timestamp as it is a string.
 
@@ -100,7 +100,7 @@ SELECT base_url,source_url,collection_category,collection_number,timestamp(sensi
 | `Checkpoint Start`| `2022-02-02 11:00:00.000+0700` |
 | `Time Field` | `sensing_time` |
 
-##### Example 2: Checkpoint Field is a numeric field.
+##### Example 2: Checkpoint field is a numeric field.
 
 ```sumo
 SELECT trip_id,subscriber_type,start_time,duration_minutes FROM bigquery-public-data.austin_bikeshare.bikeshare_trips where trip_id > %CHECKPOINT% order by start_time asc LIMIT 100

@@ -228,7 +228,7 @@ In addition to the [common parameters](/docs/send-data/use-json-configure-sourc
     }
 ```
 
-#### AWS S3 Archive source
+#### AWS S3 archive source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources) section. This is an AWS S3 Archive source JSON example:
 
@@ -395,7 +395,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### Amazon S3 Audit source
+#### Amazon S3 audit source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources) section. This is an AWS S3 Audit source JSON example: 
 
@@ -545,7 +545,7 @@ To disable S3 Replay use the `NoPathExpression` placeholder for `path` and `a
 }
 ```
 
-### Microsoft Office 365 Audit source
+### Microsoft Office 365 audit source
 
 :::note
 When creating a Microsoft Office 365 Audit source via JSON in Sumo Logic, only the **App Registration**–based authentication method is supported. Authentication using user account credentials is not supported for JSON-based source creation. [Learn more](/docs/send-data/hosted-collectors/microsoft-source/ms-office-audit-source/#vendor-configuration).

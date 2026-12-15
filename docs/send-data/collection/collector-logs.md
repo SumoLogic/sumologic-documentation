@@ -31,7 +31,7 @@ These messages have two important pieces of information:
 
 Only if the Remaining capacity has dropped close to "0.0 MB" and the date in this message is showing a time that is in the future, compared to the time the message was created, should you need to be concerned about any throttling occurring within the account.
 
-## Collector Version
+## Collector version
 
 To check the version of the collector: 
 
@@ -43,7 +43,7 @@ To check the version of the collector: 
 You may also view a Sumo Logic installed collector's version on the Collection page.
 :::
 
-## Log Rotation settings
+## Log rotation settings
 
 The collector uses the log4j2 framework. You can tailor log rotation behavior for collector.log by editing the **log4j2.xml** file in the collector’s '**/config**' directory.
 

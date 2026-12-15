@@ -203,7 +203,7 @@ If the Collector was installed manually, upgrade it by completing the following 
 1. [Uninstall the Collector manually](#manual-uninstall).
 1. [Reinstall the Collector with a new version](#manual-step-by-step-installation). Reinstalling will upgrade the binary in place.
 
-## Update your Config
+## Update your config
 
 After upgrading, verify that your OpenTelemetry Collector configuration is up to date.
 

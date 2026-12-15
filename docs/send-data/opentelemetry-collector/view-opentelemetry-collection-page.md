@@ -43,7 +43,7 @@ To view details about an OpenTelemetry Collector:
         - **Created**. Timestamp when the collector was created.
     - **Source Templates**. Displays all source configurations linked to the collector.
 
-## Status Overview
+## Status overview
 
 The **Status Overview** panels provide a centralized, high-level health view of OpenTelemetry collectors. Each panel displays the count of collectors affected by its specific condition and includes a **View Collectors** button to filter and display the corresponding collectors.
 <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/status-overview.png')} alt="status-overview" style={{border:'1px solid gray'}} />
@@ -68,7 +68,7 @@ To configure a source template, see [Create a new source template](/docs/send-da
 
 Filters help you quickly narrow down OpenTelemetry collectors by criteria such as **Collector Type**, **Collector Tag**, **Status**, and **Upgrade Available**, so you can efficiently locate the most relevant collectors without manually browsing the entire catalog, saving time and effort.<br/><img src={useBaseUrl('img/send-data/add-a-filter-otel-collector.png')} alt="filter-otel-collectors" style={{border:'1px solid gray'}} />
 
-### Collector Type
+### Collector type
 
 Follow the steps below to filter OpenTelemetry collectors based on their type:
 
@@ -78,7 +78,7 @@ Follow the steps below to filter OpenTelemetry collectors based on their type:
    - Remotely Managed
 1. Based on the selected collector type, you can view a list of either locally managed collectors or remotely managed collectors.<br/><img src={useBaseUrl('img/send-data/collectors-with-selected-type.png')} alt="Collectors with selected type" style={{border:'1px solid gray'}} />
 
-### Collector Tag
+### Collector tag
 
 Follow the steps below to filter OpenTelemetry collectors based on the collector tags:
 

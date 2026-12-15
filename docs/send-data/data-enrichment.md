@@ -35,7 +35,7 @@ Best practices:
 * Attach custom metadata through [HTTP headers](/docs/send-data/hosted-collectors/http-source).
 * Use the [AWS Metadata (Tag) source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source.md) to apply tags from your EC2 instances to host metrics, Graphite metrics, and Carbon 2.0 metrics you collect.
 
-## Using Lookup Tables
+## Using lookup tables
 
 A [Lookup Table](/docs/search/lookup-tables) is a table of data hosted on Sumo Logic that you can use to enrich the log data received by Sumo Logic. For example, in a Sumo Logic log search, you could refer to a Lookup Table of user account data to map the user ID in an incoming log to a row in the Lookup Table, and return other attributes of that user, for instance, email address or phone number. The fields you look up appear as part of your search results. This data enrichment lets you perform more rich and powerful analytics.  
 

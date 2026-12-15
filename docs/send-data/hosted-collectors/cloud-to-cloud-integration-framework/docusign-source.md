@@ -71,7 +71,7 @@ You need to first create an app to get integration key and configure RSA Key Pai
   :::
 10. Click **SAVE** to finish new app configuration.
 
-#### App Consent
+#### App consent
 
 Once your app is created, you need consent to make API calls. To request application consent, follow the steps below:
 1. Copy the below URL based on your account environment in the browser and press enter. Replace **INTEGRATION_KEY** and **REDIRECT_URI** with the values you copied in steps 5 and 9 of the [App](#app) section, respectively.

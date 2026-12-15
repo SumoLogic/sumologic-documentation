@@ -35,7 +35,7 @@ To collect vulnerability data from the CrowdStrike platform, you need to have an
 
 In this configuration, you will set up the CrowdStrike Spotlight and configure it to be authorized and authenticated to use vulnerabilities information from CrowdStrike Spotlight API. To obtain the auth token, you will need the following parameters.
 
-#### API Client and API Secret
+#### API client and API secret
 
 The **API security token** is used to authenticate with CrowdStrike Spotlight API. After successfully creating the API client, you will get the **Client Id**, **Client Secret**, and **Base URL**.
 

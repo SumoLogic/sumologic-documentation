@@ -113,7 +113,7 @@ The following env variables can be used along with script:
 
 ### Manual step-by-step installation
 
-#### Step 1. Download the Binary
+#### Step 1. Download the binary
 
 Examples for OpenTelemetry Collector version `0.94.0-sumo-2`.
 
@@ -160,7 +160,7 @@ To verify installation, run the OpenTelemetry Collector.
 otelcol-sumo --version
 ```
 
-#### Step 4. Run OpenTelemetry Collector as Systemd Service
+#### Step 4. Run OpenTelemetry Collector as systemd service
 
 We recommend using the [installation script](#install-script) as it supports the Systemd scenario. This section describes how to install it manually.
 
@@ -237,7 +237,7 @@ To run OpenTelemetry Collector as Systemd Service, follow the steps below:
    sudo journalctl -u otelcol-sumo  # checks logs
    ```
 
-#### Using Environmental variable to store installation token
+#### Using environmental variable to store installation token
 
 We recommend keeping the install token in environmental variable for `Systemd` installation:
 
@@ -271,7 +271,7 @@ We recommend keeping the install token in environmental variable for `Systemd` i
    sudo systemctl restart otelcol-sumo
    ```
 
-#### Running Binary Manually
+#### Running binary manually
 
 If your system does not support `Systemd`, or you do not want to create a service, you can run Collector manually.
 
@@ -350,7 +350,7 @@ You can also use flag `-p` to remove all existing configurations as well:
 sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | sudo -E bash -s -- -u -y -p
 ```
 
-### Manual step-by-step Uninstall
+### Manual step-by-step uninstall
 
 If you installed the Collector manually, remove the binary from the directory you have placed it in by running the following command:
 
@@ -383,7 +383,7 @@ If you installed the Collector manually, the simplest way to upgrade is to follo
 * [Uninstall the Collector manually](#manual-step-by-step-installation-1)
 * [Install the Collector again with a new version](#manual-step-by-step-installation)
 
-### Update your Config
+### Update your config
 
 After an upgrade, you should make sure that your config for OpenTelemetry Collector is up to date.
 

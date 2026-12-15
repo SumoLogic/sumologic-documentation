@@ -52,7 +52,7 @@ Identify your **Deployment** region based on your Base URL. The deployment regio
 | US1 |	`https://api.sumologic.com/`     |
 | US2 |	`https://api.us2.sumologic.com/` |
 
-#### Access ID and access Key
+#### Access ID and access key
 
 To generate the Access ID and Access Key, refer to [Create an access key](/docs/manage/security/access-keys/#create-an-access-key).
 

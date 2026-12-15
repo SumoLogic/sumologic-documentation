@@ -155,7 +155,7 @@ URL with auth header:
 curl -v -X POST -H 'Content-Type:application/vnd.sumologic.prometheus' -H "x-sumo-token: [TokenString]" -T [local_file_name] http://collectors.sumologic.com/receiver/v1/http
 ```
 
-## Prometheus Metrics Not Accepted by Sumo Logic
+## Prometheus metrics not accepted by Sumo Logic
 
 By design, Sumo Logic does not ingest Prometheus comments. Sumo Logic also rejects Prometheus metrics that do not conform to the Prometheus metric format. This page lists the conditions that will cause Sumo Logic to reject Prometheus metrics
 

@@ -49,7 +49,7 @@ The Transform Processor in OpenTelemetry supports various hashing digests such a
 
 ## Masking examples
 
-### Example: Mask Card Numbers
+### Example: Mask card numbers
 
 ```yaml
 sumologic:

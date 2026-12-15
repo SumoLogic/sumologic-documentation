@@ -5,7 +5,7 @@ sidebar_label: Hash and Mask Rules
 description: Use hash and mask processing rules to replace an expression with the respective hash and mask strings.
 ---
 
-## OpenTelemetry Remote Management Hash rules
+## OpenTelemetry remote management hash rules
 
 A hash rule is a processing rule that allows you to replace an expression with a hash code generated for that value. Hashed data is completely hidden (obfuscated) before being sent to Sumo Logic. This can be useful in situations where certain types of data must not leave your premises, such as credit card numbers and Social Security numbers. Each unique value will have a unique hash code.
 
@@ -100,7 +100,7 @@ Any hashing expression should be tested and verified on a sample source file bef
 
 * Each unique value will produce a unique hash code. The same input value will always produce the same hash output, allowing you to correlate occurrences while keeping the actual value hidden.
 
-## OpenTelemetry Remote Management Mask rules
+## OpenTelemetry remote management mask rules
 
 :::note
 This document does not cover masking logs for Windows source templates. For details on masking logs for Windows, refer to [OpenTelemetry Remote Management Windows Source Template Mask Rules](/docs/send-data/opentelemetry-collector/remote-management/processing-rules/mask-rules-windows/).

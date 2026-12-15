@@ -19,7 +19,7 @@ For more information on how to specify a CRON expression, see [CRON Reference](#
 Use a [CRON Expression Generator](https://www.freeformatter.com/cron-expression-generator-quartz.html) to generate a Quartz CRON expression with an easy to use online interface.
 :::
 
-## CRON Reference 
+## CRON reference 
 
 Cron expressions are comprised of six required fields (seconds, minutes, hours, day of the month, month, day of the week) and one optional field (year) separated by white space:
 

@@ -24,7 +24,7 @@ To collect Amazon CloudWatch Logs using a CloudFormation template with secured S
 When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
 :::
 
-## Step 2: Create a SecureString Parameter
+## Step 2: Create a SecureString parameter
 
 You can create the parameter via AWS CLI or via Console.
 

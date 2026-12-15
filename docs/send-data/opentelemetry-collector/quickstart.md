@@ -151,7 +151,7 @@ This will open a new tab that shows you the metrics coming from this collector. 
 That means the data has made it into Sumo Logic and it’s ready for analysis. Nice work!
 
 
-## Additional Resources
+## Additional resources
 
 * [Sumo Logic Distribution for OpenTelemetry GitHub repo](https://github.com/SumoLogic/sumologic-otel-collector#readme), our custom distro of the collector
 * [Sumo Logic OpenTelemetry vs OpenTelemetry Upstream Relationship](/docs/send-data/opentelemetry-collector/sumo-logic-opentelemetry-vs-opentelemetry-upstream-relationship/)

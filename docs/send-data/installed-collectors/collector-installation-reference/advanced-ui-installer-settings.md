@@ -16,7 +16,7 @@ These options appear if you click **Advanced Settings** on the Confirmation dial
 | Sources | Add Sources Later<br/>Add Sources from a JSON file. | If you want to add your Sources now, you'll need to provide a JSON file with your Source configurations.  |
 | Run As | Root/Administration User<br/>Custom User | User account under which the Collector runs on this machine.<br/>For Windows, the user account must have "Log on as Service" privileges. Default is the Administrator/Root user. |
 
-### Provide Full Control access for Custom User
+### Provide full control access for custom user
 
 Follow the below steps to provide **Full Control** privileges for the Custom User (Non Admin/System user) with existing collector.
 

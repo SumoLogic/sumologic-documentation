@@ -44,7 +44,7 @@ A Webex Integration app with specific permissions is required for Sumo Logic to 
 1. Copy and save the **Client ID** and **Client Secret**.
 1. Copy and save the **OAuth Authorization URL**. <br/><img src={useBaseUrl('img/send-data/oauth-authorization.png')} alt="Oauth authorization" style={{border: '1px solid gray'}} width="600" />
 
-#### OAuth 2.0 Authorization Code
+#### OAuth 2.0 authorization code
 
 Follow the below instructions to generate OAuth 2.0 Authorization Code.
 

@@ -7,7 +7,7 @@ description: Best practices for creating a naming convention for good source cat
 
 import Iframe from 'react-iframe';
 
-## Good and Bad Source Categories
+## Good and bad source categories
 
 Setting source category values (`_sourceCategory`), especially for a small set of sources, may seem trivial at first. However, using the [proper naming convention](/docs/send-data/reference-information/metadata-naming-conventions) to create good source category values is important for the correct scale and performance of your Sumo Logic deployment in the long term. This topic discusses some best practices around creating good source category values.
 
@@ -50,7 +50,7 @@ While the components at the beginning of the value do not add any obvious value,
 
 :::
 
-### Define the Scope of Searches
+### Define the scope of searches
 
 Using the naming convention described here lets you and effectively define the scope of your search.
 
@@ -61,7 +61,7 @@ For example, if you use either _sourceCategory value:
 
 With wildcards, you can find the subset of data you need without adding any Boolean logic (OR).
 
-### Index and Partition Your Data
+### Index and partition your data
 
 To create a separate Partition for your networking data to improve performance, specify a Partition using the following routing expression:
 
@@ -69,7 +69,7 @@ To create a separate Partition for your networking data to improve performance, 
 
 Because Partitions cannot be modified after they are created, (they can only be decommissioned and recreated with a new name and/or routing expression), make sure that you will not have to modify them all that often.
 
-### Control Who Sees What Data Through RBAC
+### Control who sees what data through RBAC
 
 Similar to using Indexes, if you want to restrict access to this data set, you can now use high-level values to reduce the amount of management as you add more data.
 
@@ -97,7 +97,7 @@ This simple change completely changes your high-level grouping. Both schemes all
 
 
 
-## Local and Centralized Data Collection
+## Local and centralized data collection
 
 When you are setting up your environment with Sumo Logic installed collectors, you need to decide how to collect the data you want to send to Sumo Logic.
 

@@ -67,7 +67,7 @@ To configure a Zoom source:
 1. Copy the HTTP source address.
     * If you need to access the source's URL again, click **Show URL**.<br/><img src={useBaseUrl('/img/send-data/show-url-zoom.png')} alt="Show URL" width="800"/>
 
-## Enable Events Subscriptions
+## Enable events subscriptions
 
 1. Go back to the Zoom Marketplace page that you left open in [step 1](#setup-and-configuration).
 1. Enable **Event Subscriptions**. <br/><img src={useBaseUrl('img/send-data/events-subscriptions.png')} alt="Events subscriptions" width="550"/>

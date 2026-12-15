@@ -105,7 +105,7 @@ To rectify this ensure you verify your credentials are valid in the Azure portal
 1. Ensure that a valid **Client Secret** exists. If no secret is present or the existing one has expired, create a new Client Secret.
 1. Retry the source creation process using the updated credentials.
 
-### Subscriptions not present in the View Subscriptions list
+### Subscriptions not present in the view subscriptions list
 
 If the **View Subscriptions** list does not include expected Azure subscriptions, you can verify that the credentials have sufficient permission to read from the expected subscription. Another possible cause could be a propagation delay. After creating a new app or client secret, Azure may take up to 10 minutes to reflect the changes across its services. Wait a few minutes and refresh the list.
 

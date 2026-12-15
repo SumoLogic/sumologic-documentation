@@ -105,7 +105,7 @@ Thank you for installing sumologic.
 
 More configuration examples (such as OpenShift) can found seen in [this document](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/configuration-examples.md).
 
-## Viewing Data In Sumo Logic
+## Viewing data in Sumo Logic
 
 Once you have completed installation, you can [install the Kubernetes App and view the dashboards](/docs/integrations/containers-orchestration/kubernetes#installing-the-kubernetes-app) or [open Kubernetes view](/docs/observability/kubernetes/monitoring#open-kubernetes-views) in Sumo Logic. If you do not see data in Sumo Logic, you can review our [troubleshooting guide](/docs/send-data/kubernetes/troubleshoot-collection).
 

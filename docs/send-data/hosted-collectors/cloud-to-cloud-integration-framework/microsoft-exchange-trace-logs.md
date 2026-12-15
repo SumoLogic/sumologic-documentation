@@ -42,7 +42,7 @@ Follow the mentioned steps in Microsoft [document](https://learn.microsoft.com/e
 
 3. Take note of the secret value shown on this page. You will never be able to see this value from Azure after navigating away from this page. We recommend you keep it in a protected password management vault.<br/> <img src={useBaseUrl('img/send-data/ms-exchange-client-secret-step-3.png')} alt="Hidden value" width="700" />
 
-#### Grant API Permissions
+#### Grant API permissions
 
 Source requires the `ExchangeMessageTrace.Read.All` application permission to collect Exchange trace logs. Follow the instructions below to grant this permission.
 
@@ -54,7 +54,7 @@ Source requires the `ExchangeMessageTrace.Read.All` application permission to co
 
 4. Once the permission has been added, click **Grant admin consent** and confirm that the permission shows a green checkmark indicating it has been successfully granted.<br/> <img src={useBaseUrl('img/send-data/ms-exchange-api-perm-step-4.png')} alt="Your API permissions" width="550" />
 
-#### Generate the Service Principal
+#### Generate the service principal
 
 Follow the steps in the Microsoft [documentation](https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/graph-api-message-trace#provision-a-service-principal) and generate the service principal for the Azure Directory.
 

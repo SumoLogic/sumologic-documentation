@@ -56,7 +56,7 @@ Create a domain user, who belongs to the local administrator group on the target
      :::
 1. Give the rule a name, for example, "Allow Sumo Logic Collector IN".
 
-## Grant Admin full control to Registry Key
+## Grant admin full control to registry key
 
 1. Launch **regedit.exe** as Administrator.  
 1. Find the following registry key: `HKEY_CLASSES_ROOT\CLSID{76A64158-CB41-11D1-8B02-00600806D9B6}`  
@@ -105,7 +105,7 @@ C:\Program Files\Sumo Logic Collector\powershell\perfmon\sumo-remote-collector-c
 1. Click **Enable NetBIOS Over TCP/IP**.
 1. Click **OK** and exit the settings.
 
-## Validating Dynamic RPC Port access Through Firewalls
+## Validating dynamic RPC port access through firewalls
 
 On Windows Vista and 2008+, the default dynamic port range is 49152-65535. On older Windows systems, the default dynamic port range is 1025-5000.
 

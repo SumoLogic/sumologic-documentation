@@ -33,7 +33,7 @@ You can use the following authentication methods for accessing AWS services usin
 - **[Method 1: Role Based Access (Recommended)](#method-1-role-based-access-recommended)**
 - **[Method 2: Key Access](#method-2-key-access)**
 
-#### Method 1: Role Based access (Recommended)
+#### Method 1: Role based access (recommended)
 
 To generate a Role ARN, you can click the dropdown and select one of the following options:
 - Manually create an IAM Role. 

@@ -227,7 +227,7 @@ Uninstalling a collector requires the following two steps:
    * [Binary package](#uninstall-using-the-binary-package)
 1. [Remove the collector from Sumo Logic](#remove-the-collector-from-the-web-app).
 
-### Uninstall using the UI Installer
+### Uninstall using the UI installer
 
 1. On your system, in the Applications folder, find the `Sumo Logic Collector` folder.
 1. Double-click the file `Sumo Logic Collector Uninstaller`.

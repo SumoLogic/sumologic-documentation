@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/office_365_48.png')} alt="Office 365 48 icon" width="40"/>
 
-## Office 365 Audit Log Workload types
+## Office 365 audit log workload types
 
 :::note
 [Office 365 Germany](https://docs.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-germany) is a new, differentiated option to the Office 365 services currently available in Europe, and is not supported by Sumo Logic as an audit source for collection at this time.
@@ -168,7 +168,7 @@ During the configuration, you will need to authenticate to Microsoft using sta
 1. [Create any Processing Rules](/docs/send-data/collection/processing-rules/create-processing-rule) you'd like for the new source.
 1. When you are finished configuring the source, click **Save**.
 
-## Audit Index events
+## Audit index events
 
 The Microsoft Office 365 Audit source has events logged in the Sumo Logic Audit Index for the following:
 
@@ -213,10 +213,10 @@ Here are a few important items:   
 
 ## OAuth 2.0 access token and subscription expiration
 
-### Access Tokens
+### Access tokens
 
 An access token is granted by a third party service, such as Microsoft Office 365, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Office 365 Audit source.
 
-### Subscription Watchpoints
+### Subscription watchpoints
 
 A subscription is a channel established with the third party service to receive notification events. Similar to access tokens, subscriptions are valid only before the expiration time. Before a subscription expires, Sumo Logic invalidates the current subscription and obtains a new subscription. In the event of failure to update a subscription, an entry is logged in the Audit Index.

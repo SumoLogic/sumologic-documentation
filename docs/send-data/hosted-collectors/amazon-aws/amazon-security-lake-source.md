@@ -11,7 +11,7 @@ Amazon Security Lake source provides a web services interface that can be used t
 
 This makes AWS log setup relatively easy. In addition, the data available from various AWS services is in the OCSF format, making it simple to parse and correlate across different sources.
 
-## Configure Amazon Security Lake Setup
+## Configure Amazon Security Lake setup
 
 ### Step 1. Grant Sumo Logic access to Amazon Security Lake console
 

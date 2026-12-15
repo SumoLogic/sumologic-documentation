@@ -34,7 +34,7 @@ To collect vulnerability data from the CrowdStrike platform, you need to have an
 
 In this configuration, you will set up the CrowdStrike Threat Intel and configure it to be authorized and authenticated to use indicator information from CrowdStrike Threat Intel API. To obtain the auth token, you will need the following parameters.
 
-#### API Client and API Secret
+#### API client and API secret
 
 The **API security token** is used to authenticate with CrowdStrike Threat Intel API. After successfully creating the API client, you will get the **Client Id**, **Client Secret**, and **Base URL**.
 

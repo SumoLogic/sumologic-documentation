@@ -10,7 +10,7 @@ Sumo Logic requires a few extra steps when you set up collection in Windows en
 * Set up a UNC Share Path to collect Windows logs using CIFS/SMB
 * Set up a third-party tool on the target system to handle SSH
 
-## Collect Windows Logs from a UNC Share Path
+## Collect Windows logs from a UNC share path
 
 As an alternative to using SSH for remote Windows collections, Sumo Logic collectors can collect files remotely using CIFS/SMB by configuring a Local File source (not a Remote File source) with a UNC share path.
 

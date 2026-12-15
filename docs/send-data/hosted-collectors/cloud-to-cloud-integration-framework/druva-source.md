@@ -78,7 +78,7 @@ To configure a Druva source:
 After configuring the Druva source, consider installing the Sumo Logic app for [Druva](/docs/integrations/saas-cloud/druva/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
 :::
 
-## Metadata Fields
+## Metadata fields
 
 If the source is configured with the **SIEM forward** option, then the metadata field `_siemparser` will be set to */Parsers/System/Druva/Druva inSync Cloud*.
 

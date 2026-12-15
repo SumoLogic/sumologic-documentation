@@ -155,7 +155,7 @@ To verify installation, run the OpenTelemetry Collector.
 otelcol-sumo --version
 ```
 
-#### Step 4. Running Binary
+#### Step 4. Running binary
 
 As for now, we do not support installation of OpenTelemetry Collector as service for macOS. It needs to be run manually.
 

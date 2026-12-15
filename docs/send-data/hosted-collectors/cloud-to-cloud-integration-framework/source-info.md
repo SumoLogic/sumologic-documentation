@@ -39,7 +39,7 @@ The **Forward to SIEM** checkbox is only available if Cloud SIEM is installed an
 - For C2C sources where the checkbox is already provided, there's no need to manually add `_siemForward=true` (case-sensitive), since the checkbox alone handles forwarding to SIEM.
 :::
 
-## Error Types
+## Error types
 
 When Sumo Logic detects an issue it is tracked by Health Events. The following table shows the three possible error types, the reason the error would occur, if the source attempts to retry, and the name of the event log in the Health Event Index.
 

@@ -31,7 +31,7 @@ Upgrade the Google Workspace source to the latest version 2.x.x for seamless dat
 
 In this configuration, you will set up a Google Workspace User Inventory source account and configure it to be authorized and authenticated to use Google Workspace User Inventory. To set up a Google Workspace User Inventory account, you need to configure Google service account credentials. You may refer to the [Google Documentation](https://developers.google.com/admin-sdk/directory/v1/guides/delegation) for more information.
 
-#### Creating Service Account
+#### Creating service account
 
 To create service account credentials, follow the steps below:
 1. Navigate to the [Google Console service account](https://console.cloud.google.com/projectselector2/iam-admin/serviceaccounts?pli=1&supportedpurview=project) page.
@@ -58,7 +58,7 @@ To add domain-wide delegation to your service account using the client ID or Key
  If you do not have super administrator access to the relevant Google Workspace account, contact a super administrator for that account and send them your service account's Client ID and list of OAuth Scopes so they can complete the following steps in the Admin console.
  :::
 
-#### Adding OAuth Scope
+#### Adding OAuth scope
 
 OAuth Scope enables delegated access to a user's resources on a service, such as Google, without exposing the user's credentials to the third-party application. By adding the necessary OAuth scopes, you are specifying the level of access the service account has to your resources, while also ensuring security and privacy.
 1. From the [Google admin console](https://console.cloud.google.com/projectselector2/iam-admin), go to **Security** section, then click **API Controls**.<br/><img src={useBaseUrl('img/send-data/google_workspace_adding_scope1.png')} alt="Google Workspace adding scope" width="800" />

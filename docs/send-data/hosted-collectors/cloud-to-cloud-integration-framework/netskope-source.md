@@ -104,7 +104,7 @@ You only need to enable View permissions for the event types you intend to colle
 Store the token securely. It is not displayed again after you close the dialog.
 :::
 
-#### Netskope REST API v1 (Deprecated)
+#### Netskope REST API v1 (deprecated)
 
 :::warning Deprecated
 This applies only to Sumo Logic Netskope source version 1.3.1 and earlier. We recommend upgrading to version 2.0.0 or later.

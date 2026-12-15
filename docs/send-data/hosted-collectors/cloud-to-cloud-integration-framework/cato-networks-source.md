@@ -31,7 +31,7 @@ In this configuration, you will set up the Cato Networks API Key and Account ID 
     1. In the navigation panel, select **System > API Access Management**.
     1. Select **Event Feed Enabled**. After this, your account starts sending events to the Cato API server. <br/><img src={useBaseUrl('img/send-data/cato-networks-enable-events-feed.png')} alt="Cato Networks enable events feed" width="700" />
 
-#### API Key
+#### API key
 
 All access to Cato networks require an API Key. Follow the below instructions to set up an API Key.
 

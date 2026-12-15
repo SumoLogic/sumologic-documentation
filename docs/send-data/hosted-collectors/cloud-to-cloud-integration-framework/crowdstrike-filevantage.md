@@ -36,7 +36,7 @@ To collect file integrity monitoring data from the CrowdStrike platform, you nee
 
 In this configuration, you will set up the CrowdStrike FileVantage and configure it to be authorized and authenticated to collect logs from the FileVantage API. To obtain the auth token, you will need the following parameters.
 
-#### API Client and API Secret
+#### API client and API secret
 
 The **API security token** is used to authenticate with CrowdStrike FileVantage API. After successfully creating the API client, you will get the **Client Id**, **Client Secret**, and **Base URL**.
 

@@ -13,7 +13,7 @@ You can use AWS CloudFormation to leverage AWS products without creating or conf
 
 For more information about AWS CloudFormation, see the [AWS CloudFormation Product Page](http://aws.amazon.com/cloudformation/).
 
-## Set up an SNS Subscription Endpoint
+## Set up an SNS subscription endpoint
 
 You can use either the [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI) or [create a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) to set up the SNS subscription.
 
@@ -110,7 +110,7 @@ Resources:
    Type: "AWS::SNS::TopicPolicy"
 ```
 
-## Set up an IAM Role
+## Set up an IAM role
 
 You can grant Sumo Logic access to your AWS Product with an IAM Role using CloudFormation. You can use the [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI) or [create a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html).
 
@@ -149,7 +149,7 @@ Both methods require a YAML file with the CloudFormation template. You can creat
 
 1. Copy the Role ARN back to Sumo Logic.
 
-## YAML Template to set up an IAM Role
+## YAML template to set up an IAM role
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'

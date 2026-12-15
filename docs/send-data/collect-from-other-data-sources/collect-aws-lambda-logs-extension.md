@@ -114,7 +114,7 @@ For the **eusc-de-east-1** region, the Lambda layer ARNs use the `aws-eusc` part
 - **arm64**: `arn:aws-eusc:lambda:eusc-de-east-1:052162193518:layer:sumologic-extension-arm64:<VERSION>`
 :::
 
-### AWS Lambda Functions Created Container Images
+### AWS Lambda functions created container images
 
 To package the Sumo Logic Lambda Extension with the AWS Lambda function created using [container images](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/), follow the steps below:
 
@@ -164,7 +164,7 @@ To package the Sumo Logic Lambda Extension with the AWS Lambda function created 
    The command will extract the Sumo Logic Lambda extension binary file into the folder structure as `/opt/extensions`. **Do not change the directory structure** as it is required by AWS Lambda to identify all the external extensions.
    :::
 
-## Step 3: Adding the Environment variables
+## Step 3: Adding the environment variables
 
 Add the following environment variables to your Lambda function:
 

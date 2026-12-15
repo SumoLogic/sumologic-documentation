@@ -149,7 +149,7 @@ To raise or lower the disk limits for collector caching:
 
 You can revert back to a default configuration by removing the corresponding line from the **collector.properties** file and restarting the collector service.
 
-#### Flushing Mode
+#### Flushing mode
 
 Unlike the fixed size cache, which evicts old data to make room for new data, Flushing Mode stops collection of new data and focuses only on sending existing data (flushing the cache).
 
@@ -252,7 +252,7 @@ The collector has an option to override the default path it uses for collection.
 1. Restart the collector service.
 
 
-## Increase collector Memory
+## Increase collector memory
 
 Collectors are set to use 128MB of RAM by default. If your collectors ingest more than a few files, you should consider increasing the max heap size the collector can use.
 
@@ -363,7 +363,7 @@ Then update `user.properties` as follows:
 You can now restart the collector as described in Start or Stop a Collector Using Scripts.
 
 
-## Increase Max Threads for collector
+## Increase max threads for collector
 
 The collector will use three threads per available CPU by default. For example, if you have a six CPU system the default number of threads used by sources would be 18. This may not be enough to keep up with data collection.
 
@@ -455,7 +455,7 @@ This page explains the elements that can be involved in time discrepancies and 
 See details on the supported [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference.md).
 :::
 
-#### Message time, Receipt time, and Searchable time
+#### Message time, receipt time, and searchable time
 
 * **Message time** represents the time of your log events. This is parsed from your logs by the collector. When adding a source to a collector, most users choose to automatically detect timestamps in their logs and parse them by selecting **Extract timestamp information from log file entries** in the source configuration settings.
 * **Receipt time** is the timestamp the log message was received by the collector. See [Use Receipt Time](/docs/search/get-started-with-search/build-search/use-receipt-time) for details.
@@ -483,7 +483,7 @@ If no time zone is found in the message, or if the time zone is in an unsupporte
 
 The following scenarios represent common time zone-related configuration issues for Sumo Logic users. Review these use cases for insights into potential issues with your time zone configuration.
 
-#### Example 1 - Unsupported Time Zone format in File
+#### Example 1 - Unsupported time zone format in file
 
 ```
 Source Time Zone selection: UTC  
@@ -492,7 +492,7 @@ Sample Message Timestamp: Sep 28 19:00:00 US/Pacific
 
 In this scenario, “US/Pacific” is not in a valid time zone format, so instead of using GMT-08:00,  Sumo Logic applies the UTC time zone. And because of this mismatch, when users run a search for the “last 15 minutes”, the events being retrieved are inaccurate.
 
-#### Example 2 - Improperly configured Time Zone configuration
+#### Example 2 - Improperly configured time zone configuration
 
 ```
 Source Time Zone selection: None Selected (”Select a Time Zone” appears in the UI)

@@ -34,6 +34,6 @@ Another example would be to collect only the objects found in the 2014 path matc
 
 `CloudTrail/2014/*.json.gz`.
 
-## Updating Path Expressions
+## Updating path expressions
 
 You can update a Path Expression at any time. However, if you change a Path Expression, only new logs will be collected; any logs that existed before the change will not be re-ingested.

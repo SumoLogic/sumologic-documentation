@@ -17,7 +17,7 @@ If you're using the Sumo Logic OpenTelemetry Collector, you can collect Promethe
 Use the [Prometheus Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/prometheus)
 to gather metrics from HTTP servers exposing metrics in Prometheus format.
 
-### Configure and Collect Metrics
+### Configure and collect metrics
 
 Configure the following options for the plugin.
 
@@ -163,7 +163,7 @@ tls_ca = /path/to/cafile tls_cert = /path/to/certfile tls_key = /path/to/keyfile
 insecure_skip_verify = false
 ```
 
-## Collecting Prometheus Metrics Outside of Kubernetes
+## Collecting Prometheus metrics outside of Kubernetes
 
 Use the Prometheus Input Plugin to read data into Telegraf, then use the [Sumo Logic output plugin](https://github.com/influxdata/telegraf/tree/master/plugins/outputs/sumologic) to send data into Sumo Logic.
 
@@ -174,7 +174,7 @@ Install and configure Telegraf to read your data for sending through the Sumo Lo
 1. [Install Telegraf](collect-metrics-telegraf/install-telegraf.md).
 1. [Configure Telegraf Inputs](collect-metrics-telegraf/configure-telegraf-input-plugins.md) to receive data from the [Prometheus Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/prometheus). 
 
-### Configure and Collect Metrics
+### Configure and collect metrics
 
 To send data into Sumo Logic, use the [*Sumo Logic output plugin*](https://github.com/influxdata/telegraf/tree/master/plugins/outputs/sumologic). Configure the following options for the plugin. See [Supported HTTP Headers](../hosted-collectors/http-source/logs-metrics/upload-metrics.md) for additional Sumo Logic supported options.
 

@@ -6,7 +6,7 @@ description: Troubleshoot common Kubernetes collection issues such as missing me
 
 Here's how to troubleshoot common Kubernetes collection issues such as missing metrics, unhealthy pods, Prometheus errors, and OpenTelemetry configuration problems.
 
-## Missing metrics - cannot see cluster in Explore
+## Missing metrics - cannot see cluster in explore
 
 If you are not seeing metrics coming in to Sumo Logic or/and your cluster is not showing up in the [Explore](/docs/observability/kubernetes/monitoring#open-kubernetes-views) it is most likely due to the fact that Prometheus pod is not running.
 
@@ -114,7 +114,7 @@ If you receive errors similar to below, this typically points to a schema (CRD) 
 unmarshal errors: field collector_selector not found in type config.Config
 ```
 
-## HorizontalPodAutoscaler (Metrics Server Disabled)
+## HorizontalPodAutoscaler (metrics server disabled)
 
 If you receive warning events similar to below, this typically means that the HorizontalPodAutoscaler (HPA) cannot connect to the metrics-server or the metrics-server is disabled.
 

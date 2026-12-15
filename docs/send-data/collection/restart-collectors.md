@@ -63,7 +63,7 @@ _index=sumologic_audit_events _sourceCategory=collection
 
 Installed Collectors store log events in its installation directory under the '**/logs**' directory. These logs are useful when troubleshooting collector issues.
 
-### Restart Complete Event Log
+### Restart complete event log
 
 ```json
 {

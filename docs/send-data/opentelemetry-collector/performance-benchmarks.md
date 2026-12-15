@@ -64,11 +64,11 @@ Measured memory usage (in MB) for particular Events Per Second (EPS) average mes
 | **2000** | 130.62 | 125.27 | 144.59 | 98.62  | 134.61 |
 
 
-## Fine Tuning Performance
+## Fine tuning performance
 
 There are a couple configuration options that can help with performance in specific scenarios.
 
-### Sumo Logic Exporter
+### Sumo Logic exporter
 
 The [Sumo Logic Exporter](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/exporter/sumologicexporter)
 sends data to Sumo Logic. It has the following features that can help with performance:
@@ -79,7 +79,7 @@ sends data to Sumo Logic. It has the following features that can help with perfo
 
 Read more about these features in the [Sumo Logic Exporter docs](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/exporter/sumologicexporter/README.md).
 
-### Memory Limiter Processor
+### Memory limiter processor
 
 The [Memory Limiter Processor](https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/memorylimiterprocessor) prevents out-of-memory crashes for the collector process
 by monitoring the amount of memory used by the collector and forcing it to lower its memory consumption.

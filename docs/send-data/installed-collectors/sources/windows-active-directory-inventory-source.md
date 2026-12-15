@@ -142,7 +142,7 @@ This yields AD objects with the following class:
 top;person;organizationalPerson;user
 ```
 
-### Exclude Distinguished Name Suffixes
+### Exclude distinguished name suffixes
 
 The Exclude Distinguished Name Suffixes option filters AD objects based solely on the distinguishedName property. This method is useful when you want to exclude objects from specific organizational units or domains.
 
@@ -152,11 +152,11 @@ For example, to exclude objects from a specific OU:
 OU=Sales,DC=example,DC=com
 ```
 
-### Excluded Attributes
+### Excluded attributes
 
 The Excluded Attributes option can be used to exclude specific attributes from being collected but does not filter out entire objects. This option is more relevant for privacy or compliance requirements where certain data fields should not be retrieved.
 
-### Summary of Filtering options
+### Summary of filtering options
 
 - **Directory Filter**. Use for filtering based on various AD properties using LDAP queries.
 - **Exclude Distinguished Name Suffixes**. Use for filtering based on the distinguishedName property.

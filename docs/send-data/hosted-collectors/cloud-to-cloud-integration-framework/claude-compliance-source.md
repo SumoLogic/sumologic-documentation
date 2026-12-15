@@ -38,13 +38,13 @@ For upgrade instructions, see [Cloud-to-Cloud Source Versions](/docs/send-data/h
 
 You are required to provide the **Organization UUID** and **API Key** to configure the Claude Compliance source.
 
-#### Steps to get Organization UUID
+#### Steps to get organization UUID
 
 1. Log in to [claude.ai](https://claude.ai).
 1. Navigate to **Settings** > **Account**.
 1. Collect your **Organization UUID** from the Account details section.
 
-#### Steps to generate API Key
+#### Steps to generate API key
 
 Keys are created in the **Compliance access keys** section of **Data Management Settings**.
 1. Click **Create key** to name your key.

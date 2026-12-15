@@ -8,7 +8,7 @@ Sumo Logic provides open-source solutions and resources for customers via GitHub
 
 Submit issues or questions about Sumo Logic open-source solutions through GitHub. These solutions are not supported by Sumo Logic Support.
 
-## Sumo Logic Developers on GitHub
+## Sumo Logic developers on GitHub
 
 Sumo Logic Developers on GitHub is a central location that lists all of the open-source repositories that Sumo Logic is aware of. Repos are divided into two categories:
 
@@ -75,7 +75,7 @@ The following open-source solutions are collected in Sumo Logic’s GitHub repos
 | [Terraform](https://github.com/SumoLogic/terraform-provider-sumologic "https://github.com/SumoLogic/terraform-provider-sumologic") | Terraform provider for Sumo Logic. |
 | [Tailing Sidecar](https://github.com/SumoLogic/tailing-sidecar) | Tailing Sidecar is a streaming sidecar container, the cluster-level logging agent for Kubernetes. |
 
-## API Clients and Management Scripts
+## API clients and management scripts
 
 | Solution | Description |
 |:-- |:--|

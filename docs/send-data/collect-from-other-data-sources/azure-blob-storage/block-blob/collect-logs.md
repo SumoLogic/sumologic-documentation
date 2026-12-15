@@ -154,7 +154,7 @@ To authorize the App Service to list the Storage Account key, do the following:
 1. Click **Review + assign**
 1. Click **Save**.
 
-### Step 2: Create an Event Grid Subscription
+### Step 2: Create an Event Grid subscription
 
 This section provides instructions for creating an event grid subscription, that subscribes all blob creation events to the Event Hub created by ARM template in [Step 3](#step-3-configure-azure-resources-using-arm-template) above.
 

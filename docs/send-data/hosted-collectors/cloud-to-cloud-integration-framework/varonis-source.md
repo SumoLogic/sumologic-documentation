@@ -31,7 +31,7 @@ The Varonis Alerts source requires you to provide the Varonis **Domain URL** and
 
 The **Domain URL** will be the endpoint URL of the Varonis console taken from source input. For example, `https://domain.varonis.io`.
 
-#### API Key
+#### API key
 
 To collect the API Key, follow the below steps:
 1. [Sign in](https://loginx.varonis.com/) to your **Varonis** workspace.

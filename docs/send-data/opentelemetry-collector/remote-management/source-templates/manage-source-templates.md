@@ -210,7 +210,7 @@ Follow the steps below to filter source templates based on the template creator:
 1. Select one or more creator.
 1. Click **Apply**.
 
-### Collector Tag
+### Collector tag
 
 Follow the steps below to filter source templates based on the collector tags:
 

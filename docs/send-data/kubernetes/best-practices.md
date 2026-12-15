@@ -64,7 +64,7 @@ kubectl -n <namespace> rollout restart statefulset <prometheus_statefulset_name>
 
 :::
 
-## OpenTelemetry Collector Autoscaling
+## OpenTelemetry Collector autoscaling
 
 Autoscaling for logs metadata, metrics metadata, metrics collector, otelcol instrumentation, and traces gateway is enabled by default.
 
@@ -158,7 +158,7 @@ It is recommended to enable `pvcCleaner` only for the types of telemetry which a
 [pvcCleaner-script]: https://github.com/SumoLogic/sumologic-kubernetes-tools/blob/v2.15.0/src/commands/pvc-cleaner
 [Cron]: https://en.wikipedia.org/wiki/Cron
 
-## OpenTelemetry Collector Persistent Buffer
+## OpenTelemetry Collector persistent buffer
 
 The logs and metrics metadata enrichment pods store data in a persistent file-based buffer to prevent data loss during restarts. This feature is enabled by default and can be disabled using the `metadata.persistence.enabled: false` property.
 
@@ -180,7 +180,7 @@ For events, use the following properties:
 - `sumologic.events.persistence.persistentVolume.storageClass: null`
 - `sumologic.events.persistence.size: 10Gi`
 
-## Collect logs from additional files on the Node
+## Collect logs from additional files on the node
 
 To collect logs from additional files on Node, it is necessary to:
 
@@ -560,7 +560,7 @@ The above, in connection with PVC monitoring, can lead to constant alerts (for e
 ### Configuring Exporter-Side Batching
 Sumo Logic uses exporter-side batching instead of the batch processor. If you previously configured the batch processor, update your settings as follows. For more details, see [OpenTelemetry Collector issue #8122](https://github.com/open-telemetry/opentelemetry-collector/issues/8122).
 
-#### Queue Size
+#### Queue size
 When an exporter is preceded by a batch processor, `sending_queue.queue_size` represents the number of batches produced by the batch processor. With exporter-side batching, the batch processor is removed, so `sending_queue.queue_size` instead represents the number of individual records. As a result, if the queue size is not adjusted accordingly, the queue may fill up more quickly and potentially lead to data loss.
 
 To avoid this, we recommend increasing `sending_queue.queue_size` by a factor equal to the batch processor’s `send_batch_size`.
@@ -597,7 +597,7 @@ metadata:
             sending_queue:
               queue_size: 1024000 ## = 1000 * 1024
 ```
-#### Batch Size
+#### Batch size
 If your batch processor has custom batch size settings like the example below:
 ```yaml
 metadata:
@@ -750,7 +750,7 @@ otellogs:
             queue_size: 20
 ```
 
-## Assigning Pod to particular Node
+## Assigning pod to particular node
 
 ### Using NodeSelectors
 

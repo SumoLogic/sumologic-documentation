@@ -92,10 +92,10 @@ To provide feedback on these limitations, and known issues, contact Google sup
 
 ## OAuth 2.0 access token and subscription expiration
 
-### Access Tokens
+### Access tokens
 
 An access token is granted by a third party service, such as Google Workspace, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Google Workspace Apps Audit source.
 
-### Subscription Watchpoints
+### Subscription watchpoints
 
 A subscription is a channel established with the third party service to receive notification events. Similar to access tokens, subscriptions are valid only before the expiration time. Before a subscription expires, Sumo Logic invalidates the current subscription and obtains a new subscription. In the event of failure to update a subscription, an entry is logged in the Audit Index.

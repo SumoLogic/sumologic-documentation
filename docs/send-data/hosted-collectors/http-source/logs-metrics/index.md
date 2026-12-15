@@ -75,7 +75,7 @@ You can upload both logs and supported metric types to an HTTP source. There are
  * [Upload Logs to an HTTP Source](upload-logs.md)
  * [Upload Metrics to an HTTP Source](upload-metrics.md)
 
-## HTTP access Control (CORS)
+## HTTP access control (CORS)
 
 Sumo Logic HTTP sources support clients bound by the CORS mechanism.
 

@@ -63,7 +63,7 @@ Basic is the default value. Select this authentication option if the vendor API 
 - **Basic HTTP Username**. Enter the Username to access the vendor API.
 - **Basic HTTP Password**. Enter the Password to access the vendor API.
 
-#### API Key
+#### API key
 
 Select this authentication option if the vendor API requires a static API key.
 
@@ -80,7 +80,7 @@ Select this authentication option if the vendor API requires bearer authenticati
 
 - **Bearer Token**. Your secret API key credentials.
 
-#### OAuth 2.0 Client Credentials
+#### OAuth 2.0 client credentials
 
 Select this authentication option if the vendor API allows [OAuth 2 Client Credentials Grant Type](https://oauth.net/2/grant-types/client-credentials/) as a form of authentication. Be aware that this is specifically for APIs that support the `Client Credentials` grant type and NOT any other form of OAuth grant type.
 
@@ -88,7 +88,7 @@ You need to provide your API `Client ID`, `Client Secret`, and the `OAuth Token 
 
 Optionally, if the vendor API requires it, you can provide one or more `Scopes` and additional HTTP request parameters when we request the token at the `OAuth Token URL`. Refer to the vendor's API docs to obtain the token URL and any other scope information the vendor requires.
 
-#### No Auth
+#### No auth
 
 Select this authentication option if the vendor API does not require authentication.
 
@@ -133,7 +133,7 @@ Include any HTTP request headers the vendor API requires. The key names are stat
 | `Accept-Encoding`  | `gzip`                       |
 | `User-Agent`       | `Vendor Required Agent Name` |
 
-#### Request Parameters
+#### Request parameters
 
 Include any URL query parameters the vendor API requires. The key names are static text, but you can use our [variables feature](#dynamic-values-variables) to make the values dynamic.
 
@@ -146,7 +146,7 @@ Include any URL query parameters the vendor API requires. The key names are stat
 Examples URL-encoded:
 `?limit=100&since=2024-02-01T08:15:00Z&until=2024-02-01T08:20:00Z`
 
-#### Request Body
+#### Request body
 
 This is optional and only used if the HTTP `POST` method is configured above. Use this field to include any information in the HTTP request body. The data included in this field can access our [dynamic values](#dynamic-values-variables).
 
@@ -157,7 +157,7 @@ This is optional and only used if the HTTP `POST` method is configured above. Us
   <div>
   The source needs a way to keep track of its progress to prevent data loss and duplication. Select the progression type and configure the details.
 
-#### Time Window
+#### Time window
 
 The source will provide start and end timestamps for you to [dynamically](#dynamic-values-variables) use in your HTTP request. The window will only move forward if no errors are raised when collecting logs from the vendor API for the current window.
 
@@ -280,7 +280,7 @@ The source follows the [JSON Path standard defined here](https://www.ietf.org/ar
   <div>
   Select how the source should handle pagination.
 
-#### RFC 8288 Link Headers
+#### RFC 8288 link headers
 
 Use this type of pagination if the vendor API provides a next URL in the response in the format `<URL>; rel="next"` outlined in [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288). Choose where in the vendor API response to provide this next link.
 
@@ -297,7 +297,7 @@ Use this type of pagination if the vendor API provides a continuation token in t
 **Body**. The source expects a JSON response body, and you need to provide the **Next Page Continuation Token JPath** as part of this configuration, directing the source to the continuation token's location. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
 
-#### Numeric Offset
+#### Numeric offset
 
 Use this type of pagination if the vendor API uses a numeric limit and offset value to paginate through the data. This pagination will keep paginating (increasing the offset) until the API returns fewer results than the limit value. You can use the limit/offset key names in the HTTP request **Headers** or **Parameters**, and you can customize the key names if needed.
 
@@ -308,7 +308,7 @@ Here is an example of pagination using the values as parameters:
 1. `api/v1/events?offset=200&limit=100`
 1. `api/v1/events?offset=300&limit=100`
 
-#### Page Based
+#### Page based
 
 Use this type of pagination if the vendor API uses a numeric pageSize and pageNumber to paginate through the data. This pagination continues (by increasing the pageNumber) until the API returns fewer results than the pageSize. You can use the pageSize/pageNumber key names in the HTTP request **Headers** or **Parameters**, and customize the key names if required. You can also specify the initial pageNumber supported by the vendor.
 
@@ -318,7 +318,7 @@ Here is an example of pagination using values as parameters:
 1. `api/v1/events?pageNumber=2&pageSize=100`
 1. `api/v1/events?pageNumber=3&pageSize=100`
 
-#### GraphQL Cursor
+#### GraphQL cursor
 
 Use this type of pagination if the vendor API returns a **cursor** (an opaque string) in each response to identify the next page, and a **boolean flag** indicating whether more pages exist. This pattern is common in GraphQL APIs — many follow the [Relay cursor pagination specification](https://relay.dev/graphql/connections.htm), but the field names for the boolean and cursor vary by API.
 

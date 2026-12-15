@@ -248,7 +248,7 @@ This policy is for an [AWS Kinesis Firehose for Metrics Source](aws-kinesis-fire
 tag:GetResources
 ```
 
-#### Data Forwarding Policy 
+#### Data forwarding policy 
 
 This policy is for Forwarding Data from Sumo Logic to S3.
 

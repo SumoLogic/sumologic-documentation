@@ -36,7 +36,7 @@ The Dragos source supports API token-based authentication and requires you to pr
 
 You can use the Hostname to create the Endpoint URL. For example, `https://<hostname>/`.
 
-#### API ID and API Secret
+#### API ID and API secret
 
 Follow the instructions below to generate the API ID and API Secret:
 

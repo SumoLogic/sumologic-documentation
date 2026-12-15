@@ -78,7 +78,7 @@ Follow these steps to export metrics for a resource to Event Hub.
 
 If metrics are not flowing into Sumo Logic, follow the steps below to investigate the problem.
 
-### Verify Configurations
+### Verify configurations
 
 First, make sure that the resources you created above were successfully created.
 
@@ -109,7 +109,7 @@ To verify that events are appearing in your event hub:
 1. Go to **Resource groups**, and select the resource group you created or selected in [Step 2. Configure Azure resources using ARM Template](#step-2-configure-azure-resources-using-arm-template). Search for `SMFuncApp`. You should find the `SMFuncApp<random-string>` Function App. Click it.
 1. Click **Configuration** under **Settings** in the left panel. Click `SumoLabsMetricEndpoint`. Check that the value of the **SumoLabsMetricEndpoint** field matches the HTTP source URL.<br/><img src={useBaseUrl('/img/send-data/azure-metrics/sumolabsmetricendpoint.png')} alt="Application settings" style={{border: '1px solid gray'}} width="800" />
 
-#### Verify Failure logs in Application Insights
+#### Verify failure logs in Application Insights
 
 1. Go to **Resource groups**, and select the resource group you created or selected in [Step 2. Configure Azure resources using ARM Template](#step-2-configure-azure-resources-using-arm-template). Search for `SMAppInsights`. You should find the `SMAppInsights<random-string>` Application Insights. Click it.
 1. In the left panel under **Investigate** click **Failures**. Click **Count** column on the rightmost panel, it will take you to the trace, select any trace and see the exception message.<br/><img src={useBaseUrl('/img/send-data/azure-metrics/smappinsightfailures.png')} alt="Application insights" style={{border: '1px solid gray'}} width="800" />

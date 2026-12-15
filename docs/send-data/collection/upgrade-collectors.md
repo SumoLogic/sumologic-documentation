@@ -126,7 +126,7 @@ Keeping your installed collectors up to date is the only supported way to receiv
 Follow the [upgrade best practices](#collector-upgrade-best-practices) and review the [Collector release notes](/release-notes-collector) to see what changed in each version.
 :::
 
-## Collector Upgrade Best Practices
+## Collector upgrade best practices
 
 We recommend you follow these best practices when upgrading installed collectors.
 
@@ -134,11 +134,11 @@ We recommend you follow these best practices when upgrading installed collector
 There is a community supported script available on GitHub that uses the Collector API to conduct bulk actions to collectors, see [Collector Management Script](https://github.com/SumoLogic/collector-management-client).
 :::
 
-### Stay Current
+### Stay current
 
 While we make every effort to keep backwards compatibility for collectors, many new collector versions contain important bug fixes along with new functionality, so we recommend keeping up-to-date with collector versions you’re using in your production environments. You can read the [Release Notes](/release-notes-collector) for each collector version here, so you know exactly what changes are made. Learn more about the [lifecycle and support policy](#lifecycle-and-support-policy).
 
-### Use the Sumo Logic User Interface to Upgrade
+### Use the Sumo Logic user interface to upgrade
 
 When one or more of your collectors are eligible for an upgrade, you'll be notified through the collectors page in our UI. Follow the [instructions](upgrade-collectors.md) to upgrade (or downgrade) as needed.
 
@@ -152,7 +152,7 @@ If you are performing a manual upgrade, make sure that you backup your `/<sumo_h
 
 We go to great lengths to test each new collector version before making it generally available to our customers. However, given the number of small differences possible in customer environments, corner cases can get past our testing and into our generally available collector versions. For this reason, we strongly recommend that you always try a new collector version in a representative staging environment or on a small number of Production servers before rolling out across your entire environment.
 
-### Check These 3 Items When Testing Your collector
+### Check these 3 items when testing your collector
 
 Although regressions and new bugs are rare in our collectors, when they do occur, they typically show themselves in one of a few known ways. So, after rolling out a new collector version into a test, staging or fractional production environment, monitor the following things:
 

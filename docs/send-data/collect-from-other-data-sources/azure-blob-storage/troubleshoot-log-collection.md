@@ -67,7 +67,7 @@ Make sure that the resources you created in the Collect Logs from Azure Blob Sto
 1. In the left pane of the Azure Portal, click **AppServices**, and search for “SUMOBRTaskConsumer”. You should find the `“SUMOBRTaskConsumer\<random-string\>”` Function App and click it.
 1. Click the **Application settings** link. Check that the value of the **SumoLogEndpoint** field matches the HTTP source URL.
 
-## Verify Blob create Events are getting published
+## Verify blob create events are getting published
 
 1. Click **All Services**. Go to Event Grid Subscription services.
 1. Select Storage Account and region from the dropdown.
@@ -84,13 +84,13 @@ To verify that events are appearing in your event hub:
 1. Click the **Messages** link.
 1. Message summary information appears below the chart. Check that the **Incoming Messages** count is greater than zero.<br/><img src={useBaseUrl('img/send-data/eventhub-messages-metrics.png')} alt="Event Hub messages metrics" style={{border: '1px solid gray'}} width="800" />
 
-## Verify Service Bus Queue is receiving tasks
+## Verify Service Bus queue is receiving tasks
 
 Go to Service Bus Service from the Azure portal and click `SUMOBRTaskQueueNamespace\<unique string>` Service Bus Namespace. Check that the incoming messages count is greater than zero.
 
 <img src={useBaseUrl('img/send-data/service-bus-metrics.png')} alt="Service bus metrics" style={{border: '1px solid gray'}} width="800" />
 
-## Verify Azure Function is not getting Failed
+## Verify Azure Function is not getting failed
 
 1. Go to Function App.
 1. Go to Application Insights.<br/><img src={useBaseUrl('img/send-data/app-insights.png')} alt="App insights" style={{border: '1px solid gray'}} width="800" />

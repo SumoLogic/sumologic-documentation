@@ -168,7 +168,7 @@ service:
 
 Windows Log Event Receiver reads and parses logs from windows event log API to collect local events as you see on Windows Event Viewer.
 
-### Collecting Application, Security and System channels
+### Collecting application, security and system channels
 
 Following configuration demonstrates:
 
@@ -560,7 +560,7 @@ service:
 ```
 With this configuration, the SQL Query receiver will run the SQL query `SELECT [UserID], [FirstName], [LastName], [Email], [DateOfBirth], CONCAT([FirstName], ' ', [LastName], ',', [Email], ',', [DateOfBirth]) AS [ConcatenatedColumn] FROM [master].[dbo].[Users]` every 30 seconds and create a log record out of each result row, using the value from the `ConcatenatedColumn` column as the body of the log.
 
-### Troubleshooting the SQL Query receiver
+### Troubleshooting the SQL query receiver
 
 If you can see the following logs from the collector after applying the configuration:
 

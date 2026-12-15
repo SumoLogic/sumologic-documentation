@@ -25,7 +25,7 @@ Example **known_hosts** file format:
 192.35.212.357 ssh-rsa AAAAB3NzaC1...UffAaQ=
 ```
 
-## Enable Remote Host Key Verification
+## Enable remote host key verification
 
 1. Stop the Sumo Logic collector service.
     * On Windows: `net stop sumo-collector`

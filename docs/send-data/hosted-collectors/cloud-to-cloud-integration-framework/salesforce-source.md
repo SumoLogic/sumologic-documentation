@@ -228,13 +228,13 @@ If the error still occurs after following the above instructions, contact the Sa
 
 **Solution**: Change it from login.salesforce.com to `<instanceURL>.salesforce.com`
 
-### More Memory Required
+### More memory required
 
 **Error**: MoreMemoryRequired: Available: 100 FileSize: 200. Create a support ticket.
 
 **Solution**: Create a support ticket with sumo logic to increase the memory for your container.
 
-### Inconsistencies in Field Values
+### Inconsistencies in field values
 
 **Error**: Inconsistencies in `DASHBOARD_ID_DERIVED_LOOKUP` Field Values
 

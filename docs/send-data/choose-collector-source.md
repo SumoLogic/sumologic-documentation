@@ -38,7 +38,7 @@ It's supported on Linux, macOS, Windows, and Kubernetes environments and can use
 
 For full details on limitations, what's supported, and what's different see our [comparison documentation](/docs/send-data/choose-collector-source/#when-to-choose-installed-collector-vs-opentelemetry-collector).
 
-### Installed collectors (installed Agent)
+### Installed collectors (installed agent)
 
 Installed collectors are a good fit for small log messages at low CPU utilization, source types only available on Sumo Logic installed collectors, or security data that requires them.
 
@@ -91,7 +91,7 @@ Watch this micro lesson to learn why OpenTelemetry Collector should be your firs
 
 :::
 
-#### When to Choose installed collector vs. OpenTelemetry Collector
+#### When to choose installed collector vs. OpenTelemetry Collector
 
 The following table shows the comparison between the installed collector and OpenTelemetry Collector based on their supported platforms and sources, and their ideal use cases.
 

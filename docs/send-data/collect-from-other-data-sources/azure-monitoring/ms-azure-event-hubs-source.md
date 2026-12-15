@@ -111,7 +111,7 @@ To configure an Azure Event Hubs source:
 | `_siemFormat` | `JSON` | Set when **Forward To SIEM** is checked. |
 | `_siemEventID` | `<metadata.eventType>` | Where `metadata.eventType` is populated from the field in the event JSON, such as Administrative or Resource Health. See more information about the available event types for the Azure platform in Activity Log Categories and Resource Log Categories. Logs that do not contain a category field are assigned category UNKNOWN. |
 
-## Exporting Platform Logs to Event Hub using Diagnostic settings
+## Exporting platform logs to Event Hub using diagnostic settings
 
 To create the diagnostic settings in Azure portal, refer to the [documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings?tabs=portal#create-diagnostic-settings) and choose Stream to an event hub as the destination. Use the event hub namespace and event hub name configured in the Prerequisites section in the destination details section. You can use the default policy RootManageSharedAccessKey as the policy name.
 

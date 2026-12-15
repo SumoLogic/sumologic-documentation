@@ -188,7 +188,7 @@ The following configuration options are not used anymore, and should be removed 
 - `sumologic.logs.metadata.provider`
 - `sumologic.metrics.metadata.provider`
 
-### Configuration Migration
+### Configuration migration
 
 See the [v3 migration guide][v3_migration_guide].
 

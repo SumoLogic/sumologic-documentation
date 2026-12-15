@@ -55,7 +55,7 @@ To create and configure a Service Account and download the JSON authentication f
 
 For more information, see [Service account credentials](https://developers.google.com/workspace/guides/create-credentials#service-account).
 
-### Add Principals to the Project
+### Add principals to the project
 
 If you create and manage all service accounts in one project which is different than the project Sumo Logic will collect metrics from, you need to add the Principal to the project you will collect GCP metrics.
 
@@ -169,7 +169,7 @@ Metric ingestion costs include the following:
 
 For details on GCP collected metrics, refer to the [Google Cloud metrics documentation](https://cloud.google.com/monitoring/api/metrics_gcp).
 
-## API Call Optimization for GCP Metrics
+## API call optimization for GCP metrics
 
 The minimum sample period for GCP metrics is 60 seconds, in which only 1 data point is returned with the same value for min, max, sum, avg, and count. To reduce the number of API calls and chance of throttling, Sumo Logic fetches one statistic which reduces five API calls to one with a sample period of 60 seconds. Which statistics will be queries depends on Metric Kind and Value type. For more information, see [Google Value types and metric kinds](https://cloud.google.com/monitoring/api/v3/kinds-and-types#:~:text=A%20gauge%20metric%2C%20in%20which,at%20the%20time%20of%20measurement).
 
@@ -198,6 +198,6 @@ Sumo Logic makes the following API calls for GCP metrics:
 * List Time Series
 
 
-## Create Queries and Alerts
+## Create queries and alerts
 
 With the source collecting metrics from GCP, see [Metric Queries and Alerts](/docs/metrics/metrics-queries/) for more information on queries and alerts.

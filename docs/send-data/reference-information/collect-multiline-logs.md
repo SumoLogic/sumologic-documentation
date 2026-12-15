@@ -10,7 +10,7 @@ Sumo Logic sources, by default, have multiline processing enabled. Multiline pro
 The line breaks or carriage returns are control characters used to create new lines, usually represented by the escape sequences `\n` and `\r\n`, but are often invisible in text editors. Sumo Logic will not be able to split your log messages that do not contain these characters.
 :::
 
-## Multiline Processing Caveats
+## Multiline processing caveats
 
 Multiline messages that are more than 2,000 lines or 512KB in size will get flushed and collected as single log lines due to the default log message size limitations. Depending on the collector's available memory, you may be able to increase this limit. Contact Support for assistance by navigating to **Help** > **Support** in the Sumo Logic
 menu.
@@ -24,13 +24,13 @@ Sources have the option to be configured to automatically infer log boundaries o
 * [Infer Boundaries](#infer-boundaries). This option will apply a set of default expressions, which are used to detect the beginning of a new multiline message. When a message line matches one of these expressions, Sumo Logic waits until the next instance of this same expression, and then groups all lines between them as a single message. 
 * [Boundary Regex](#boundary-regex). In some cases, a multiline log message may not have a first line that matches any of the default rules used by Sumo Logic to detect a multiline message. In this case, you will need to specify a regular expression to detect the **entire first line of each new log message** within the file. 
 
-## Infer Boundaries
+## Infer boundaries
 
 By default, **Infer Boundaries** is selected when **Multiline Processing** is enabled. The collector will attempt to detect a common pattern that denotes the first line of a multiline message. The collector will look at each line coming in from a source and attempt to match that line to the known expression. If the line matches, then the collector will mark this as the start of a new message, and any additional lines that do not match the expression will be assumed as part of that message. Once the collector detects another line matching the expression, it will flush the previous lines as a single message and mark that next line as the start of a new message.
 
 The collector will attempt to use the first 1,000 lines, or as many lines as appear within 30 seconds, and an algorithm to try and determine a pattern that may denote a new message starting line. **Infer boundaries** works best if the log messages contain a common anchor to start the line, such as a timestamp, and the formatting of the messages being received by the source is in a consistent format.
 
-## Boundary Regex
+## Boundary regex
 
 You can specify the boundary between messages using a regular expression. Enter a regular expression for the full first line of every multiline message in your log files.
 
@@ -69,7 +69,7 @@ Sumo Logic does not provide any options for multiline detection within Syslog so
 
 When syslog messages are received over TCP, Sumo Logic will treat each line within a request as a new message. This is because TCP is received as a data stream, and the collector will flush a message whenever a line feed is detected.
 
-### How Does Multiline Work With HTTP sources?
+### How does multiline work with HTTP sources?
 
 Multiline detection on an HTTP source only works within the confines of a single HTTP request. If you send multiple multiline messages within a single HTTP post request, the multiline options will apply to those messages. If you send a multiline message as separate POST requests, the multiline options do not apply.
 

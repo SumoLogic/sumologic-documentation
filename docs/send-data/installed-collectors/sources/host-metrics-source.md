@@ -150,7 +150,7 @@ Example: `metric=Disk_WriteBytes | rate`
 `Disk_InodesAvailable` is not available on Windows platform
 :::
 
-### Time Intervals
+### Time intervals
 
 The time interval determines how frequently the source is scanned for metrics data. Sumo Logic supports pre-specified time intervals (10 seconds, 15 seconds, 30 seconds, 1 minute, and 5 minutes).
 

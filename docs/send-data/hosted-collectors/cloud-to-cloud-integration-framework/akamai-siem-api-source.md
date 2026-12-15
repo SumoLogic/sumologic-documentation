@@ -277,7 +277,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#config-parameters) | Yes | Source type specific values. |
 
-### Config Parameters
+### Config parameters
 
 The following table shows the **config** parameters for a Akamai SIEM API Source.
 
