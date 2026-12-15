@@ -6,26 +6,26 @@ description: An installed Sumo Logic Collector can collect host metrics from a l
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-An installed Sumo Logic Collector can collect host metrics pertaining to the local host. The metrics are ingested and become available for metrics visualization. The host metrics are gathered by the open-source [SIGAR library](https://github.com/hyperic/sigar). 
+An installed Sumo Logic collector can collect host metrics pertaining to the local host. The metrics are ingested and become available for metrics visualization. The host metrics are gathered by the open-source [SIGAR library](https://github.com/hyperic/sigar). 
 
 This topic describes how to set up a host metrics Source, and lists the metrics that are collected, and the relevant time intervals. See [JSON Parameters for Installed Sources](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources) for a list of JSON parameters for this Source.
 
 :::note
-Host Metrics are available on Collector versions 19.155 and later.
+Host Metrics are available on collector versions 19.155 and later.
 :::
 
-You'll need an installed Collector to set up a host metrics Source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing Collectors. After your Collector and Sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
+You'll need an installed collector to set up a host metrics Source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and Sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
 
 ## Permission Requirements
 
-When not using a root or administrator user you need to provide the necessary permissions for the Collector to gain access to your host's metrics data.
+When not using a root or administrator user you need to provide the necessary permissions for the collector to gain access to your host's metrics data.
 
 * Linux metrics are fetched from the `/proc` directory, so a non-root user needs read permission in this directory (and its subdirectories) to collect host metrics.
 * Windows needs the user to be added to the "Performance Monitor Users" local group.
 
 ## Host Metrics Source on EC2 instances
 
-A host metric source running on an Installed Collector on an Amazon EC2 instance will automatically apply the following EC2 tags to the metric it collects:
+A host metric source running on an installed collector on an Amazon EC2 instance will automatically apply the following EC2 tags to the metric it collects:
 
 * InstanceID
 * Instance type

@@ -7,9 +7,9 @@ description: Use a Windows Event Source to collect forwarded events from a Windo
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-A Sumo Logic Windows Event Log Source can track and collect forwarded events from a [Windows Event Collector](https://docs.microsoft.com/en-us/windows/win32/wec/windows-event-collector). A Windows Event Collector receives forwarded events from other remote Windows computers.
+A Sumo Logic Windows Event Log Source can track and collect forwarded events from a [Windows Event Collector](https://docs.microsoft.com/en-us/windows/win32/wec/windows-event-collector). A Windows Event collector receives forwarded events from other remote Windows computers.
 
-To collect forwarded events from a Windows Event Collector you need to create a dedicated Windows Event Log Source on the same local machine as the Windows Event Collector. When configuring the Windows Event Log Source in Sumo Logic you'll only select **Forwarded Events** from the checkbox options for **Windows Event Types**. If you have custom Forwarded Event Channels you can additionally specify them in the Custom Event Channels textbox.
+To collect forwarded events from a Windows Event collector you need to create a dedicated Windows Event Log Source on the same local machine as the Windows Event collector. When configuring the Windows Event Log Source in Sumo Logic you'll only select **Forwarded Events** from the checkbox options for **Windows Event Types**. If you have custom Forwarded Event Channels you can additionally specify them in the Custom Event Channels textbox.
 
 If you need to collect from different channels you need to create a separate Source for each **Windows Event Type**. For example, each of the following types should have its own dedicated Source:
 
@@ -28,9 +28,9 @@ To configure a Windows Event Log Source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 
-1. Find the name of the Installed Collector to which you'd like to add a source. Click **Add** and then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source-from-collection-page.png')} alt="Add source from collection page" style={{border: '1px solid gray'}} width="800" />
+1. Find the name of the installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source-from-collection-page.png')} alt="Add source from collection page" style={{border: '1px solid gray'}} width="800" />
 1. Select the **Windows Event Log** Source.<br/><img src={useBaseUrl('img/send-data/windows-event-log-source-icon.png')} alt="Windows event log source icon" style={{border: '1px solid gray'}} width="100" />
-1. Choose **Local** or **Remote** for **Type of Windows Source**. Remote types require you to [configure a few settings](preconfigure-machine-collect-remote-windows-events.md) to enable remote access. A Remote Windows Event Log Source uses a single Sumo Logic Collector to collect Windows event log entries from multiple remote systems.<br/><img src={useBaseUrl('img/send-data/windows-event-log-source.png')} alt="Type of Windows event log source" style={{border: '1px solid gray'}} width="300" />
+1. Choose **Local** or **Remote** for **Type of Windows Source**. Remote types require you to [configure a few settings](preconfigure-machine-collect-remote-windows-events.md) to enable remote access. A Remote Windows Event Log Source uses a single Sumo Logic collector to collect Windows event log entries from multiple remote systems.<br/><img src={useBaseUrl('img/send-data/windows-event-log-source.png')} alt="Type of Windows event log source" style={{border: '1px solid gray'}} width="300" />
 1. Set the following:
    * **Name.** Type the name you'd like to display for this source in Sumo Logic. 
    * **Description.** Optional description.
@@ -62,7 +62,7 @@ To configure a Windows Event Log Source:
      * Collect Forwarded Events
      * Custom Event Channels (except for custom forwarding channels)            
 
-   * **Custom Event Channels** allows you to specify, in a comma-separated list, the channels you'd like to collect from. You can specify custom Forwarded Events Channels. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](windows-event-source-custom-channels.md). Do not enter Standard Event Channels or Forwarded Events in the Custom Events Channels text box. To collect from custom event channels in a Local Event Source, the Collector must have version 19.118 or later installed.
+   * **Custom Event Channels** allows you to specify, in a comma-separated list, the channels you'd like to collect from. You can specify custom Forwarded Events Channels. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](windows-event-source-custom-channels.md). Do not enter Standard Event Channels or Forwarded Events in the Custom Events Channels text box. To collect from custom event channels in a Local Event Source, the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
 
      * **Event Collection Level**. When JSON format is selected you have the option to select:<br/><img src={useBaseUrl('img/send-data/event-levels.png')} alt="Event levels" style={{border: '1px solid gray'}} width="500" />
@@ -84,7 +84,7 @@ To configure a Windows Event Log Source:
      * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example “-1w”. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h) and minutes (m).
 
        :::note
-       When updating the **Collection should begin** setting you will need to restart the Collector.
+       When updating the **Collection should begin** setting you will need to restart the collector.
        :::
 
        :::note
@@ -116,7 +116,7 @@ You can return to this dialog and edit the settings for the Source at any time.
 
 ## Configuring sourceCategory using variables
 
-Sumo Logic Collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
+Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
 Not all Sources can define a Source Host value.

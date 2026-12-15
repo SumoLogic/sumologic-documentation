@@ -12,7 +12,7 @@ Sumo Logic requires a few extra steps when you set up collection in Windows en
 
 ## Collect Windows Logs from a UNC Share Path
 
-As an alternative to using SSH for remote Windows collections, Sumo Logic Collectors can collect files remotely using CIFS/SMB by configuring a Local File Source (not a Remote File Source) with a UNC share path.
+As an alternative to using SSH for remote Windows collections, Sumo Logic collectors can collect files remotely using CIFS/SMB by configuring a Local File Source (not a Remote File Source) with a UNC share path.
 
 Here is an overview of the required steps:
 
@@ -20,7 +20,7 @@ Here is an overview of the required steps:
 * On the machine where the files reside (the target or remote machine), use Windows Advanced Sharing options to create a UNC share for the log directory.
 * [Set up a Local File Source](../local-file-source.md).
 
-The Collector must reside within the same Active Directory domain as the target host, and the target host must allow access without requiring a password.
+The collector must reside within the same Active Directory domain as the target host, and the target host must allow access without requiring a password.
 
 ### Step 1. Install a Sumo Logic Collector.
 
@@ -38,20 +38,20 @@ where files reside.
    * Set the permissions for **Everyone** to **Read**.
 
       :::note
-      The Collector runs in the System context and cannot use drive mappings created by users who logon via interactive login. For example, if you map the network drive **\\\\192.168.0.16\\logs** to**Z:\\logs**, the Collector will not be able to access the **Z:\\** drive. Instead, specify the full UNC path in your Source Path Expression (i.e., **\\\\192.168.0.16\\logs\\filename.log**) and set the permissions on the remote share to allow **Read** access to **Everyone**.  
+      The collector runs in the System context and cannot use drive mappings created by users who logon via interactive login. For example, if you map the network drive **\\\\192.168.0.16\\logs** to**Z:\\logs**, the collector will not be able to access the **Z:\\** drive. Instead, specify the full UNC path in your Source Path Expression (i.e., **\\\\192.168.0.16\\logs\\filename.log**) and set the permissions on the remote share to allow **Read** access to **Everyone**.  
       :::
 
     <img src={useBaseUrl('img/send-data/Win-UNC-share-permissions-sm.png')} alt="Set UNC share permissions" style={{border: '1px solid gray'}} width="300" />
 
 1. Click **OK**. When the Permissions dialog closes, you will see your UNC path listed under Network Path. This is the exact path you will enter when you are configuring a Local File Source in Sumo Logic.<br/><img src={useBaseUrl('img/send-data/Win-UNC-path.png')} alt="Network Path" style={{border: '1px solid gray'}} width="400" />
-1. Verify that you have set up the share correctly. Open Explorer on the machine where the Collector is installed. Type in the UNC share path. If you can see the log files listed, you can collect them. If Explorer asks you to enter a password, then you have not set up permissions correctly. Make sure that permissions for the folder are set to "Everyone" and "Read-Only."
+1. Verify that you have set up the share correctly. Open Explorer on the machine where the collector is installed. Type in the UNC share path. If you can see the log files listed, you can collect them. If Explorer asks you to enter a password, then you have not set up permissions correctly. Make sure that permissions for the folder are set to "Everyone" and "Read-Only."
 1. From Sumo Logic, [create a new Local File Source](../local-file-source.md).
 1. Enter the file path to the UNC share. For this example, the UNC path looks like this:  **\\\\WIN-QR0406514NE\\LogFiles**
 
     In general, a UNC path has this format: **\\\\server\\share\\file_path**.
 
 1. The ***server*** portion of a UNC path references the server name set by a system administrator, or an IP address. The ***share*** portion of a UNC name references a labeled share point created by an administrator, as in Step 2. The ***file path*** portion of a UNC name references the local sub-directories beneath the share point.
-1. Save your Local File Source configuration. Wait a few seconds, and then click the **Status** tab to check the message volume for the Collector.
+1. Save your Local File Source configuration. Wait a few seconds, and then click the **Status** tab to check the message volume for the collector.
 
 ## Use a third-party client to handle SSH in Windows
 

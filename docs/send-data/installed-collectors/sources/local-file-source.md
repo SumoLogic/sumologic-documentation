@@ -7,10 +7,10 @@ description: Create a Local File Source to collect log messages from the same ma
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-To collect log messages from files on the same machine where a Collector is installed, create a Local File Source.
+To collect log messages from files on the same machine where a collector is installed, create a Local File Source.
 
 :::note
-Local file sources for Installed Collectors (IC) are supported, but Sumo Logic recommends switching to OpenTelemetry (OTEL) source templates for improved scalability, consistency, and future enhancements. To learn more, see [Convert Installed Collector Local File Sources to OpenTelemetry Source Templates](/docs/send-data/installed-collectors/sources/convert-ic-local-file-source-to-otel-st).
+Local file sources for installed collectors (IC) are supported, but Sumo Logic recommends switching to OpenTelemetry (OTEL) source templates for improved scalability, consistency, and future enhancements. To learn more, see [Convert Installed Collector Local File Sources to OpenTelemetry Source Templates](/docs/send-data/installed-collectors/sources/convert-ic-local-file-source-to-otel-st).
 :::
 
 * The Source will run a scan to the target path every two seconds.
@@ -22,7 +22,7 @@ tar.gz files are supported.
 
 If you are editing a Source, metadata changes are reflected going forward. Metadata for previously collected logs will not be retroactively changed.
 
-For details on the limitations of Installed Collectors and how they work see About Installed Collectors.
+For details on the limitations of Installed collectors and how they work see About installed collectors.
 
 import TerraformLink from '../../../reuse/terraform-link.md';
 
@@ -54,7 +54,7 @@ When the Sumo Logic collector accesses a log file to read its content, the colle
 ## Configure a Local File Source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the name of the Installed Collector to which you'd like to add a Source. Click **Add...** then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source.png')} alt="Add source button" style={{border: '1px solid gray'}} width="800" />
+1. Find the name of the installed collector to which you'd like to add a Source. Click **Add...** then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source.png')} alt="Add source button" style={{border: '1px solid gray'}} width="800" />
 1. Select **Local File** for the Source type.<br/><img src={useBaseUrl('img/send-data/local-file-source-icon.png')} alt="Local file source icon" style={{border: '1px solid gray'}} width="100" />
 1. Set the following choices:<br/><img src={useBaseUrl('img/send-data/local-file-source.png')} alt="Local file source" style={{border: '1px solid gray'}} width="600" />
 
@@ -77,7 +77,7 @@ When the Sumo Logic collector accesses a log file to read its content, the colle
     You can either:
 
      * Choose a predefined value from the dropdown list, ranging from "Now" to “72 hours ago” to “All Time”.
-     * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example, `-1w`. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h) and minutes (m). When updating the **Collection should begin** setting, you will need to restart the Collector.
+     * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example, `-1w`. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h) and minutes (m). When updating the **Collection should begin** setting, you will need to restart the collector.
 
      :::note
      <CollBegin/>
@@ -167,7 +167,7 @@ If a user-defined variable doesn’t exist, that portion of the metadata field w
 Sumo Logic handles log file rotation without any additional configuration. For example, let's say that an active log file is named `error.log`, and that it's rotated to `error.log.timestamp` every night. In this case, Sumo Logic detects that the file is rotated, and continues to monitor both the rotated file as well as the new error.log file, assuming that the first 2048 bytes of the error.log file and the rotated file are different.
 
 :::important
-For the Collector to continue to monitor the rotated log file the path expression needs to match its location. This is important when your log file has data written to it immediately before its rotated. The Collector may not have had enough time to collect the data before the file was rotated. For example, if the log file is named `error.log` and it's rotated to `error.log.timestamp`, the path expression should be `/path/to/error.log*` to match both file paths.
+For the collector to continue to monitor the rotated log file the path expression needs to match its location. This is important when your log file has data written to it immediately before its rotated. The collector may not have had enough time to collect the data before the file was rotated. For example, if the log file is named `error.log` and it's rotated to `error.log.timestamp`, the path expression should be `/path/to/error.log*` to match both file paths.
 :::
 
 ### Overlapping paths
@@ -181,15 +181,15 @@ Otherwise, instead of denylisting certain paths, you can specify specific log fo
 ## Troubleshooting
 
 ### Fingerprint
-To keep track of what it has already sent to the Sumo Logic service, the Collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the Collector. This fingerprint is then compared to a list of known fingerprints from that Source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The Collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
+To keep track of what it has already sent to the Sumo Logic service, the collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the collector. This fingerprint is then compared to a list of known fingerprints from that Source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
 
 An issue that could arise is seeing duplicated log messages for a log file that is written to very slowly. When a file is slowly written and the first messages in the file are not larger than 2kb the fingerprint for the Source file can be overwritten with each log line, up to the point those first lines add up to 2kb.
 
-Another possible issue is seeing the Collector not ingesting from a file where the first 2kb of the files match another file previously Collected due to fingerprint matching. In this case, the Collector believes it has already read from the file and could wait at the last known line collected before we see collection begin again at that point.
+Another possible issue is seeing the collector not ingesting from a file where the first 2kb of the files match another file previously Collected due to fingerprint matching. In this case, the collector believes it has already read from the file and could wait at the last known line collected before we see collection begin again at that point.
 
 To resolve these issues you can adjust the fingerprint size to match your needs.
 
-1. Stop the current Collector service/process.
-1. Locate the following Collector configuration file, `/<sumo_install_dir>/config/collector.properties`
-1. Add the following parameter to change the default fingerprint size for all Sources on the Collector. The number represents bytes: `collector.wildcard.fpSize=2048`
-1. Restart the Collector process/service.
+1. Stop the current collector service/process.
+1. Locate the following collector configuration file, `/<sumo_install_dir>/config/collector.properties`
+1. Add the following parameter to change the default fingerprint size for all Sources on the collector. The number represents bytes: `collector.wildcard.fpSize=2048`
+1. Restart the collector process/service.

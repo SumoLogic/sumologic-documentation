@@ -7,10 +7,10 @@ description: Configure a Remote Windows Event Log Source to collect Windows even
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-Set up a Remote Windows Event Log Source to use a single Sumo Logic Collector to collect Windows event log entries from multiple remote systems.
+Set up a Remote Windows Event Log Source to use a single Sumo Logic collector to collect Windows event log entries from multiple remote systems.
 
 :::tip
-Events are delivered over WinRM, which has a throughput ceiling independent of the Collector. If you're scaling this Source across many hosts or a high event rate, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput.
+Events are delivered over WinRM, which has a throughput ceiling independent of the collector. If you're scaling this Source across many hosts or a high event rate, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput.
 :::
 
 The following about setting up a Remote Windows Event Log Source:
@@ -46,17 +46,17 @@ To configure a remote Windows Event Log Source:
    * **Windows Domain.** Type the name of the Windows domain, the username for this host, and the password. 
    * **Event Format**. Select how you want your event logs formatted:<br/><img src={useBaseUrl('img/send-data/JSON-format-name-update.png')} alt="JSON format name update" style={{border: '1px solid gray'}} width="500" />
      * **Collect using legacy format**. Events retain their default text format from Windows.
-     * **Collect using JSON format**. Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data. To **Collect using JSON format** the Collector must have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
+     * **Collect using JSON format**. Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data. To **Collect using JSON format** the collector must have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types" style={{border: '1px solid gray'}} width="500" />
      * **Standard Event Channels**. Select the main check box for all types, or individual check boxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector.](collect-forwarded-events-windows-event-collector.md)
-     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from **custom event channels** the Collector must have version 19.118 or later installed.
+     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from **custom event channels** the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
      * **Event Collection Level**. When JSON format is selected you have the option to select:
        * **Complete Message** will ingest the entire event content along with metadata.
        * **Concise Message** will ingest the first line of event messages along with all of the metadata.
        * **Metadata Only** will ingest metadata fields from each event, including event ID and timestamp. The Windows JSON App requires **Complete Message**.
-     * **Event IDs.** (Available in Collector version 19.351-4 and later.) You can set allow and deny Windows Event ID filters to only collect important events. Select the checkbox next to the type of filter you want to set, we recommend only using one at a time. Your list needs to be a comma-separated list of event IDs.
+     * **Event IDs.** (Available in collector version 19.351-4 and later.) You can set allow and deny Windows Event ID filters to only collect important events. Select the checkbox next to the type of filter you want to set, we recommend only using one at a time. Your list needs to be a comma-separated list of event IDs.
      * **Metadata.** When the legacy format is selected choose whether you would like the collector to minimize the amount of data collected by omitting the full message text of each event. Core metadata fields such as event ID, timestamp, user name, as well as the unformatted event data will still be present. This can reduce data usage and increase event throughput, but will prevent many dashboards and apps from correctly extracting data. To omit full event text and only collect event metadata, the collector must have version 19.155 or later installed.
 
    * **Collection should begin**. Choose or enter how far back you'd like to begin collecting historical logs. You can either:
@@ -64,7 +64,7 @@ To configure a remote Windows Event Log Source:
      * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example “-1w”. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h) and minutes (m).
 
        :::note   
-       When updating the **Collection should begin** setting you will need to restart the Collector.
+       When updating the **Collection should begin** setting you will need to restart the collector.
        :::
 
        :::note
@@ -97,7 +97,7 @@ You can return to this dialog and edit the settings for the Source at
 any time.
 
 ## Configuring sourceCategory using variables
-Sumo Logic Collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
+Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
 Not all Sources can define a Source Host value.

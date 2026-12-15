@@ -19,7 +19,7 @@ To configure a Remote File Source:
 
 1. First see [Prerequisites for Windows Remote File Collection](prerequisites-windows-remote-file-collection.md).
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the name of the installed Collector here you'd like to add a Source. Click **Add** and then choose **Add Source** from the pop-up menu.
+1. Find the name of the installed collector here you'd like to add a Source. Click **Add** and then choose **Add Source** from the pop-up menu.
 1. Select **Remote File** for the Source type.<br/><img src={useBaseUrl('img/send-data/Remote-File-Source-icon.png')} alt="Remote File Source icon" style={{border: '1px solid gray'}} width="100" />
 1. Set the following:
    * **Name.** Type the name you'd like to display for the new Source. **Description** is optional. Source name metadata is stored in a searchable field called `_sourceCategory`.
@@ -42,7 +42,7 @@ To configure a Remote File Source:
 1. Choose the type of Credentials used for this Source:
 
    * Username and Password. Enter valid user credentials for the remote machine.
-   * Local SSH Config. Enter the username and the absolute path, including file name, to the PEM SSH key file located on the Collector host. Enter a password if required.<br/><img src={useBaseUrl('img/send-data/remote-file-source-credential-input.png')} alt="Remote file source credential input" style={{border: '1px solid gray'}} width="500" />
+   * Local SSH Config. Enter the username and the absolute path, including file name, to the PEM SSH key file located on the collector host. Enter a password if required.<br/><img src={useBaseUrl('img/send-data/remote-file-source-credential-input.png')} alt="Remote file source credential input" style={{border: '1px solid gray'}} width="500" />
 1. Set any of the following under **Advanced.**
 <img src={useBaseUrl('/img/send-data/advanced-options-remote-file-source.png')} alt="Advanced options for log" style={{border: '1px solid gray'}} width="600" />
     * **Denylist.** Optional. Add any files to be excluded by including one or more path expressions separated by commas. Note that this field takes a maximum of 10240 characters.
@@ -60,7 +60,7 @@ To configure a Remote File Source:
 
 ## Configuring sourceCategory and sourceHost using variables
 
-Sumo Logic Collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
+Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
 Not all Sources can define a Source Host value.

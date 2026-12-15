@@ -11,10 +11,10 @@ with the Remote Windows Performance Monitor Log source.
 
 ## Domain user and Collector setup
 
-In order to setup the Collector to pull windows perfmon logs, there
+In order to setup the collector to pull windows perfmon logs, there
 are some prerequisite tasks you must perform:
 
-* The Collector must belong to the same domain as the systems it's going to collect from.
+* The collector must belong to the same domain as the systems it's going to collect from.
 * You must create a domain user, who also belongs to local administrator group on the target machine.
 * Windows firewall must be configured to allow RPC connections inbound.
 * Remote Registry service must be running.
@@ -48,7 +48,7 @@ Create a domain user, who belongs to the local administrator group on the target
    * TCP Port 445 (Windows shares)
    * UDP 137
    * UDP 138
-1. Click **Next**, then enter the IP restrictions (optional, but more secure). The local address should be the network address the Collector will connect to. The remote address should be the IP address the collect will use to talk to this Windows system. In the following screenshot, it's set to Any IP address. <br/><img src={useBaseUrl('img/send-data/new_rule.png')} alt="Enter the IP restrictions " style={{border: '1px solid gray'}} width="500" />
+1. Click **Next**, then enter the IP restrictions (optional, but more secure). The local address should be the network address the collector will connect to. The remote address should be the IP address the collect will use to talk to this Windows system. In the following screenshot, it's set to Any IP address. <br/><img src={useBaseUrl('img/send-data/new_rule.png')} alt="Enter the IP restrictions " style={{border: '1px solid gray'}} width="500" />
 1. Click **Next**, then Select **Allow the connection**. <br/><img src={useBaseUrl('img/send-data/allow_connection.png')} alt="Select Allow the connection" style={{border: '1px solid gray'}} width="500" />
 1. Click **Next**, then select the **Domain**. <br/><img src={useBaseUrl('img/send-data/aws_firewall.png')} alt="Select the domain" style={{border: '1px solid gray'}} width="500" /> 
      :::note
@@ -78,7 +78,7 @@ The reason that the key's owner is changed from Trustedinstaller to Administrat
 
 ## Troubleshooting
 
-The Collector comes with a PowerShell script that can be used to verify or apply the above configuration automatically on a list of remote systems. The script is located in the Collector installation directory, at `.\powershell\perfmon\sumo-remote-collector-config.ps1`. A detailed usage page can be seen by running the command `Get-Help .\sumo-remote-collector-config.ps1 -Full` from the script's directory.
+The collector comes with a PowerShell script that can be used to verify or apply the above configuration automatically on a list of remote systems. The script is located in the collector installation directory, at `.\powershell\perfmon\sumo-remote-collector-config.ps1`. A detailed usage page can be seen by running the command `Get-Help .\sumo-remote-collector-config.ps1 -Full` from the script's directory.
 
 The following command checks for connectivity based on user permissions,firewalls, or registry keys:
 
@@ -112,7 +112,7 @@ On Windows Vista and 2008+, the default dynamic port range is 49152-65535. On ol
 Make sure that:
 
 1. The firewall is properly configured on the remote machine. Dynamic port ranges must be open. 
-1. If the remote machine IP is mapped to the range (10.\*.\*.\*, 172.16\>31.\*.\*, 192.168.\*.\*) and the Collector machine is not in the same private network then the remote machine will not be accessible. 
+1. If the remote machine IP is mapped to the range (10.\*.\*.\*, 172.16\>31.\*.\*, 192.168.\*.\*) and the collector machine is not in the same private network then the remote machine will not be accessible. 
 1. Run port query to check if the remote machine ip:port is listening.
 
 Download https://www.microsoft.com/en-us/download/details.aspx?id=17148

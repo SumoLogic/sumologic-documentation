@@ -19,7 +19,7 @@ If you are editing a Source, metadata changes are reflected going forward. Metad
 ## Configure a Syslog Source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the Installed Collector to which you'd like to add the Syslog Source. Click **Add** and then choose **Add Source** from the pop-up menu.
+1. Find the installed collector to which you'd like to add the Syslog Source. Click **Add** and then choose **Add Source** from the pop-up menu.
 1. Select **Syslog** for the Source type. <br/><img src={useBaseUrl('img/send-data/syslog-source.png')} alt="Syslog source" style={{border: '1px solid gray'}} width="600" />
 1. **Name.** Enter the name you'd like to display for the new Source. **Description** is optional. The Source's name is stored as the metadata field `_sourceCategory`.
 1. **Protocol.** Select the protocol that your syslog-enabled devices are currently using to send syslog data, UDP or TCP. For more information, see [Choosing TCP or UDP](syslog-source.md).
@@ -42,7 +42,7 @@ You can return to this dialog and edit the settings for the Source at any time.
 
 ## Configure forwarding to a Syslog Source
 
-In addition to configuring the Syslog Source on an Installed Collector to receive syslog data from hosts in your environment, you must also configure those hosts to send the syslog data to the Source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
+In addition to configuring the Syslog Source on an installed collector to receive syslog data from hosts in your environment, you must also configure those hosts to send the syslog data to the Source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
 
 You configure a syslog agent by editing its configuration file. For the built-in syslog agent on LInux and MacOS, the configuration file is typically `/etc/syslog.conf`. If you use a different syslog implementation, the name of the configuration file may be different.
 
@@ -97,7 +97,7 @@ UDP is a streaming protocol that makes no guarantees of delivery, and as such, l
 
 Per RFC 5426, the collector by default supports UDP messages up to 2048 bytes. To increase the UDP message length limit to the maximum datagram size (65k) you can modify the [collector.properties](/docs/send-data/installed-collectors/collector-installation-reference/collector-properties.md) file.
 
-First, stop the Collector service, then add the following configuration to `collector/config/collector.properties` and start the collector:
+First, stop the collector service, then add the following configuration to `collector/config/collector.properties` and start the collector:
 
 ```
 collector.syslog.udp.readBufferSize = 65535
@@ -105,7 +105,7 @@ collector.syslog.udp.readBufferSize = 65535
 
 ## Specify the network interface
 
-When configuring a Syslog Source on a computer that has more than one network interface you can specify which network interface the Collector should bind to. This option is set in the `collector.properties` file.
+When configuring a Syslog Source on a computer that has more than one network interface you can specify which network interface the collector should bind to. This option is set in the `collector.properties` file.
 
 To specify the network interface:
 
@@ -113,11 +113,11 @@ To specify the network interface:
 1. Navigate to `collector/config/collector.properties`. Open the file in a text editor.
 1. Add `syslog.hostname=your_host_name` where `your_host_name` identifies the network interface you'd like to use.
 1. Save and close the file.
-1. [Restart](/docs/send-data/collection/start-stop-collector-using-scripts.md) the Collector.
+1. [Restart](/docs/send-data/collection/start-stop-collector-using-scripts.md) the collector.
 
 ## TLS Syslog Data
 
-The Collector does not support receiving TLS syslog data directly with a Syslog Source. You need to set up an intermediary service to receive the TLS data and then forward the plain text to the Syslog Source. An alternative to using syslog-ng or rsyslog for this is to use **stunnel**. As described on [https://www.stunnel.org](https://www.stunnel.org/), "Stunnel is a proxy designed to add TLS encryption functionality to existing clients and servers without any changes in the programs' code."
+The collector does not support receiving TLS syslog data directly with a Syslog Source. You need to set up an intermediary service to receive the TLS data and then forward the plain text to the Syslog Source. An alternative to using syslog-ng or rsyslog for this is to use **stunnel**. As described on [https://www.stunnel.org](https://www.stunnel.org/), "Stunnel is a proxy designed to add TLS encryption functionality to existing clients and servers without any changes in the programs' code."
 
 Download from https://www.stunnel.org/downloads.html. Or, on CentOS/RedHat, you can run the following command to install stunnel:
 
@@ -144,10 +144,10 @@ accept = 1543
 connect = 1514
 ```
 
-In this example, we're listening for incoming TLS connections on the host port 1543/TCP ("accept = 1543"). Then this forwards the plain text data to port 1514/TCP, ("connect = 1514") or the port defined in the Collector Syslog config, via the loop back.
+In this example, we're listening for incoming TLS connections on the host port 1543/TCP ("accept = 1543"). Then this forwards the plain text data to port 1514/TCP, ("connect = 1514") or the port defined in the collector Syslog config, via the loop back.
 
 :::note
-* Your Collector Syslog source must be configured to listen over TCP for this proxy to work correctly.
+* Your collector Syslog source must be configured to listen over TCP for this proxy to work correctly.
 * The example uses `sslVersion = TLSv1.2` Check that your SSL version works properly.
 :::
 
@@ -162,7 +162,7 @@ To force the JVM to default to IPv4, you can add an optional Java parameter to t
     ```
     wrapper.java.additional.3=-Djava.net.preferIPv4Stack=true
     ```
-1. Restart the Collector, use: `./collector restart`.
+1. Restart the collector, use: `./collector restart`.
 
 Alternatively, you can turn off IPv6 completely using these steps:
 

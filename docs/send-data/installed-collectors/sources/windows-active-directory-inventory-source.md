@@ -15,9 +15,9 @@ Our Windows Active Directory Inventory Source collects inventory data from [Acti
 [Sumo Logic Cloud SIEM](/docs/cse) uses information from Windows Active Directory Inventory to enrich log data to help provide additional context and build a more complete profile of your network, for example, by connecting the dots between a location, and the servers, workstations, and users in that location.
 
 :::note
-The Installed Collector with the Windows Active Directory Inventory Source can be installed on a Domain Controller or a server that is a member of the domain.  
+The installed collector with the Windows Active Directory Inventory Source can be installed on a Domain Controller or a server that is a member of the domain.  
 
-This Source is available with Collector version 19.351-4 and later.
+This Source is available with collector version 19.351-4 and later.
 :::
 
 The following information is collected:
@@ -37,7 +37,7 @@ Install a single Active Directory Source to collect inventory data from your ent
 To configure a Windows Active Directory Inventory Source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To..**. menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the Installed Collector you'd like to add the Source to. Click **Add** and then choose **Add Source** from the pop-up menu.
+1. Find the installed collector you'd like to add the Source to. Click **Add** and then choose **Add Source** from the pop-up menu.
 1. Click **Windows Active Directory Inventory**.<br/><img src={useBaseUrl('/img/send-data/windows-ad-inventory-source-icon.png')} alt="Windows Active Directory Inventory icon" width="125"/>
 1. Set the following:  <br/><img src={useBaseUrl('img/send-data/windows-ad-source-input.png')} alt="Windows Active Directory Inventory Source" style={{border: '1px solid gray'}} width="600" />
    * **Name**. Type the name for the new Source. 
@@ -70,7 +70,7 @@ You can return to this dialog and edit the settings for the Source at any time.
 
 ## Configuring sourceCategory using variables
 
-Sumo Logic Collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
+Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
 Not all Sources can define a Source Host value.

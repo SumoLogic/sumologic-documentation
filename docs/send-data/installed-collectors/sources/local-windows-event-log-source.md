@@ -10,7 +10,7 @@ import CollBegin from '../../../reuse/collection-should-begin-note.md';
 Set up a Local Windows Event Log Source to collect local events you would normally see in the Windows Event Viewer. Setting up a Local Windows Event Source is a quick process. There are no prerequisites for setting up the Source, and you'll begin collecting logs within a minute or so.
 
 :::note
-Local Windows Events Sources can only be configured on systems running Windows Server 2012 and later. New features require the latest Collector version.
+Local Windows Events Sources can only be configured on systems running Windows Server 2012 and later. New features require the latest collector version.
 :::
 
 Local Windows Event Log Sources are only for collecting Windows Event Logs. All other types of log Sources need to be configured either as a Remote File Source or as a Local File Source.
@@ -46,19 +46,19 @@ To configure a Local Windows Event Log Source:
      * **Collect using JSON format**. Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
 
      :::note
-     To **Collect using JSON format** the Collector must have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
+     To **Collect using JSON format** the collector must have version 19.319.2 or later installed. The Windows JSON App requires **JSON format**.
      :::
 
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types 2021 June" style={{border: '1px solid gray'}} width="500" />
      * **Standard Event Channels**. Select the main check box for all types, or individual check boxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector](collect-forwarded-events-windows-event-collector.md). Note that this box is not selectable when **Standard Event Channels** is checked.
-     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event Source, the Collector must have version 19.118 or later installed.
+     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event Source, the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
      * **Event Collection Level**. When JSON format is selected you have the option to select:<br/><img src={useBaseUrl('img/send-data/event-levels.png')} alt="Event levels" style={{border: '1px solid gray'}} width="500" />
      * **Complete Message** will ingest the entire event content along with metadata.
      * **Concise Message** will ingest the first line of event messages along with all of the metadata.
      * **Metadata Only** will ingest metadata fields from each event, including event ID and timestamp. The Windows JSON App requires **Complete Message**.
-     * **Event IDs.** (Available in Collector version 19.351-4 and later.) You can set allow and deny Windows Event ID filters to only collect important events. Select the checkbox next to the type of filter you want to set, we recommend only using one at a time. Your list needs to be a comma-separated list of event IDs.<br/><img src={useBaseUrl('img/send-data/windows-event-ID-filter-example.png')} alt="Windows event ID filter example" style={{border: '1px solid gray'}} width="500" />
+     * **Event IDs.** (Available in collector version 19.351-4 and later.) You can set allow and deny Windows Event ID filters to only collect important events. Select the checkbox next to the type of filter you want to set, we recommend only using one at a time. Your list needs to be a comma-separated list of event IDs.<br/><img src={useBaseUrl('img/send-data/windows-event-ID-filter-example.png')} alt="Windows event ID filter example" style={{border: '1px solid gray'}} width="500" />
      * **Metadata.** When the legacy format is selected choose whether you would like the collector to minimize the amount of data collected by omitting the full message text of each event. Core metadata fields such as event ID, timestamp, user name, as well as the unformatted event data will still be present. This can reduce data usage and increase event throughput, but will prevent many dashboards and apps from correctly extracting data. To omit full event text and only collect event metadata, the collector must have version 19.155 or later installed.<br/><img src={useBaseUrl('img/send-data/legacy-metadata-option.png')} alt="Legacy metadata option" style={{border: '1px solid gray'}} width="500" />
    * **Collection should begin**. Choose or enter how far back you'd like to begin collecting historical logs. You can either:
 
@@ -66,7 +66,7 @@ To configure a Local Windows Event Log Source:
      * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example “-1w”. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h) and minutes (m).
 
        :::note   
-       When updating the **Collection should begin** setting you will need to restart the Collector.
+       When updating the **Collection should begin** setting you will need to restart the collector.
        :::
 
        :::note
@@ -99,7 +99,7 @@ any time.
 
 ## Configuring sourceCategory using variables
 
-Sumo Logic Collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
+Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
 Not all Sources can define a Source Host value.
