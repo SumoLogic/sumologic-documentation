@@ -224,7 +224,7 @@ _collector="HTTP Source for GCP Pub/Sub" logName resource timestamp
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services and provides instructions for configuring log collection for the Google App Engine App. A sample log message and query are also provided.
 
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -244,7 +244,7 @@ See the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination including Stackdriver. It is not required to push the GCP logs into Stackdriver for the Sumo Logic Apps to work. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from Stackdriver logging and still can be [exported](https://cloud.google.com/logging/docs/export/) to Sumo Logic.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -273,7 +273,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 10. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -366,7 +366,7 @@ See the details of App Engine activities including the projects, services, versi
 **Severe Messages**. See the count of messages by severity in the last hour on a line chart.
 
 
-### Request Activity
+### Request activity
 
 See the details of App Engine requests including the location, request methods, response status codes, latency, and response time.
 
@@ -384,13 +384,13 @@ See the details of App Engine requests including the location, request methods, 
 
 **Average Response Time**. See the average and trend of response time in the last hour on a line chart.
 
-## Upgrade/Downgrade the Google App Engine app (Optional)
+## Upgrade/Downgrade the Google App Engine app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google App Engine app (Optional)
+## Uninstalling the Google App Engine app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

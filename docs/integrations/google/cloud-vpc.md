@@ -106,7 +106,7 @@ _collector="HTTP Source for GCP Pub/Sub" logName resource timestamp
 
 This page describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for collecting logs from  Google Cloud VPC.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -126,7 +126,7 @@ See the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from Logs router.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -155,7 +155,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 1. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -181,7 +181,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Google Cloud VPC logs from Google Logging
+### Create export of Google Cloud VPC logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -219,7 +219,7 @@ This dashboard includes insights on incoming and outgoing source IP addresses, t
 <img src={useBaseUrl('img/integrations/google/GoogleCloudVPCOverview.png')} alt="Google Cloud VPC dashboards" />
 
 
-### VPC Activity
+### VPC activity
 
 This dashboard tracks network metrics like traffic trends, packets, and latency over the last hour. It shows trends in traffic and packets by Subnetwork ID, Source/Destination VM, and average latency by Subnetwork ID, Source/Destination VPC. Additionally, it visualizes VPC flows by source/destination IP address and port, aiding in monitoring network activity effectively.
 
@@ -232,19 +232,19 @@ This dashboard provides insights on message frequency, data transfer rates, pack
 
 <img src={useBaseUrl('img/integrations/google/cloud-vpc-Traffic.png')} alt="Google Cloud VPC dashboards" />
 
-### Security and Direction
+### Security and direction
 
 This dashboard lists malicious IPs (source and destination) with threat level and location. This dashboard can be used for traffic direction distribution and traffic activity by subnetwork ID, and project and time comparison of VPC flow logs.
 
 <img src={useBaseUrl('img/integrations/google/Google-Cloud-VPC-Security-and-Direction.png')} alt="Google Cloud VPC dashboards" />
 
-## Upgrade/Downgrade the Google Cloud VPC app (Optional)
+## Upgrade/Downgrade the Google Cloud VPC app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud VPC app (Optional)
+## Uninstalling the Google Cloud VPC app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

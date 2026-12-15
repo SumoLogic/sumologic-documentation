@@ -22,11 +22,11 @@ This app uses the following log types:
 
 **Google Workspace Alert Center**. Alerts are in JSON format. Most of the alerts have a few common fields. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information, refer to [Google Workspace Alert](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
 
-## Configure Collection for Google Workspace Audit Source apps
+## Configure collection for Google Workspace Audit source apps
 
 This section provides instructions for configuring log collection for Google Workspace with Audit Source.
 
-### About Source Configuration  
+### About source configuration  
 
 Monitors and analyzes the activity across all the Google Workspace apps in one place. Currently, the source name for Google Workspace is still **Google Workspace Audit Source**, which will be changed/updated shortly.
 
@@ -61,7 +61,7 @@ A Google Workspace Audit Source app uses the [Google Apps Reports API](https://d
 
 Only one source should be configured per app. In other words, you might set up one source to collect calendar audit logs, another to collect token audit logs, and so on.
 
-### Google Authentication and Authorization  
+### Google authentication and authorization  
 
 This source uses OAuth to integrate with the Google apps Reports API. Therefore, your Google apps credentials are never stored by Sumo Logic, and we have no visibility into the details of your Google apps account. Sumo Logic only stores OAuth tokens that are generated after authentication and authorization.
 
@@ -71,12 +71,12 @@ When creating or modifying a Google Workspace Audit Source app, you will be requ
 Authentication needs to be with a new Google Workspace Audit Source app. We do not support re-authenticating existing sources.
 :::
 
-### Configure a Collector
+### Configure a collector
 
 Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) for the Google workspace sources you will set up below.
 
 
-### Configure Google Workspace Apps Audit Sources  
+### Configure Google Workspace apps audit sources  
 
 When you have set up a Hosted Collector and have your credentials ready, you're all set to configure the Sources. Perform the steps below for each Google Workspace App you want to monitor. Before you configure the Sources, choose one of the source category strategies described in [About Source Configuration](#about-source-configuration) above.
 
@@ -113,7 +113,7 @@ The Google API has a few known issues that cannot be changed by Sumo Logic.
 To provide feedback on these limitations and known issues, contact Google support or your Google account contact.
 
 
-### Field Extraction Rules
+### Field extraction rules
 
 * **Name**. A relevant name, such as "Google"
 * **Scope**. `_sourceCategory=google*`

@@ -96,7 +96,7 @@ _collector="HTTP Source for GCP Pub/Sub" logName methodName principalEmail reque
 
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for collecting logs from Google Cloud Audit.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -145,7 +145,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 10. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -173,7 +173,7 @@ We recommend the following:
 
 
 
-## Create Topic and Subscription with Pub/Sub in Google Cloud
+## Create topic and subscription with Pub/Sub in Google Cloud
 
 1. From Google Cloud console’s main navigation, choose Pub/Sub.
 2. Click Create Topic.<br/><img src={useBaseUrl('img/integrations/google/create-topic.png')} alt="Google integrations" />
@@ -186,7 +186,7 @@ We recommend the following:
 9. Click Create.
 
 
-### Create export of Cloud Audit logs from Google Logging
+### Create export of Cloud Audit logs from Google logging
 
 In this step, you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -238,7 +238,7 @@ See the overview of audit activities including resource creation and deletion, o
 **Top 10 Users**. See the top 10 users by messages in the last 24 hours on a column chart.
 
 
-### Network and Security
+### Network and security
 
 See the details of network and security operations including the authorization failures, and firewall changes.
 
@@ -300,13 +300,13 @@ See the details of user activities including the location, top users, creations 
 
 **Recent User Activity**. See the details of user activities in the last three hours including the timestamp, user, project, method, severity, and operations.
 
-## Upgrade/Downgrade the Google Cloud Audit app (Optional)
+## Upgrade/Downgrade the Google Cloud Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Audit app (Optional)
+## Uninstalling the Google Cloud Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -224,7 +224,7 @@ The configuration process includes the following tasks:
 
 The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You need to set up collection and install the Kubernetes app before configuring collection for the GKE app. You will configure log and metric collection during this process.
 
-#### Google Cloud Logging for GKE  
+#### Google Cloud logging for GKE  
 
 By default, GKE clusters are natively integrated with Cloud Logging (and Monitoring). When you create a GKE cluster, both Monitoring and Cloud Logging are enabled by default. The GKE Sumo Logic app uses Google Cloud Logging.
 
@@ -232,7 +232,7 @@ By default, GKE clusters are natively integrated with Cloud Logging (and Monitor
 
 **To set up and install the Kubernetes app**, follow the instructions in [this document](/docs/integrations/containers-orchestration/kubernetes).
 
-### Configure a Google Cloud Platform Source  
+### Configure a Google Cloud Platform source  
 
 The GCP source receives log data from Google Pub/Sub. The GCP source will only be usable for log data formatted as data coming from Google Pub/Sub.
 
@@ -244,7 +244,7 @@ Once you configure the Pub/Sub, you can export data from Google to the Pub/Sub.
 
 To configure a Pub/Sub topic for GCP, follow the instructions in [this document](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source).
 
-### Create an export of Google Kubernetes Engine logs from Logging
+### Create an export of Google Kubernetes Engine logs from logging
 
 This section walks you through the task of creating an export of Google Kubernetes Engine logs from Logging.
 
@@ -287,13 +287,13 @@ To install the app, do the following:
 
 All the dashboards are linked to the [Kubernetes views](/docs/dashboards/explore-view/#kubernetes-views) so they can be easily accessed by clicking on Cluster from side navigation of the tab.
 
-## Viewing GKE Dashboards
+## Viewing GKE dashboards
 
 :::tip Filter with template variables    
 Template variables provide dynamic dashboards that can rescope data on the fly. As you apply variables to troubleshoot through your dashboard, you view dynamic changes to the data for a quicker resolution to the root cause. You can use template variables to drill down and examine the data on a granular level. For more information, see [Filter with template variables](/docs/dashboards/filter-template-variables.md).
 :::
 
-### API Server
+### API server
 
 The **GKE - API Server** dashboard displays information on the API server logs, which is the control plane component that exposes the Kubernetes API. Panels show details on the API server errors, warnings, and activities.
 
@@ -305,7 +305,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/google/GKE-API-Server.png')} alt="Google GKE dashboards" />
 
-### Cluster Logs
+### Cluster logs
 
 The **GKE - Cluster Logs** dashboard provides a high-level view of the overall health of the clusters, along with details on all the components and resources.
 
@@ -316,7 +316,7 @@ Use the dashboard to:
 
 <img src={useBaseUrl('img/integrations/google/GKE-Cluster-Logs.png')} alt="Google GKE dashboards" />
 
-### Node Logs
+### Node logs
 
 The **GKE - Node Logs** dashboard displays information on the overall health of the nodes, along with highlights on errors, warnings, and unusual conditions.
 
@@ -328,7 +328,7 @@ Use the dashboard to:
 
 <img src={useBaseUrl('img/integrations/google/GKE-Node-Logs.png')} alt="Google GKE dashboards" />
 
-### Pod Logs
+### Pod logs
 
 The **GKE - Pod Logs** dashboard displays information on the overall health of the pods, along with details on the resources being utilized, errors, warnings, and unusual conditions.
 
@@ -341,7 +341,7 @@ Use the dashboard to:
 
 <img src={useBaseUrl('img/integrations/google/GKE-Pod-Logs.png')} alt="Google GKE dashboards" />
 
-### Controller Manager
+### Controller manager
 
 The **GKE - Controller Manager** dashboard displays information on the  controller manager, providing visibility into the core control loops for Kubernetes.
 

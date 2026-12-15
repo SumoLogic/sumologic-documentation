@@ -102,7 +102,7 @@ _collector="HTTP Source for GCP Pub/Sub" logName resource timestamp
 This page describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for configuring log collection for the Google Cloud IAM App.
 
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -122,7 +122,7 @@ See the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination including Stackdriver. It is not required to push the GCP logs into Stackdriver for the Sumo Logic Apps to work. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from Stackdriver logging and still can be [exported](https://cloud.google.com/logging/docs/export/) to Sumo Logic.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -151,7 +151,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 10. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -177,7 +177,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Cloud IAM logs from Google Logging
+### Create export of Cloud IAM logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -226,7 +226,7 @@ See the overview of your Google Cloud IAM including the operations, project, IAM
 **Recent Service Account Activity**. See the details of recent service account activities in the last three hours including the timestamp, user, method, and service account, displayed in a table.
 
 
-### Role Activity
+### Role activity
 
 See the details of IAM policy changes, user operations, role assignments, and role additions and removal.
 
@@ -248,13 +248,13 @@ See the details of IAM policy changes, user operations, role assignments, and ro
 
 **Removed Roles Over Time**. See the count and trend of the different roles removed in the last 24 hours on a stacked column chart.
 
-## Upgrade/Downgrade the Google Cloud IAM app (Optional)
+## Upgrade/Downgrade the Google Cloud IAM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud IAM app (Optional)
+## Uninstalling the Google Cloud IAM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

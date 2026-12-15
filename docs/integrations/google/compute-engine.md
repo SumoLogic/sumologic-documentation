@@ -93,7 +93,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 1. **Processing Rules**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 1. When you are finished configuring the Source, click **Save**.
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -118,7 +118,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Google Compute Engine logs from Google Logging
+### Create export of Google Compute Engine logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -174,7 +174,7 @@ The **Google Cloud Compute Engine - Disk** dashboard is used to monitor metrics 
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Compute-Engine/Google-Cloud-Compute-Engine-Disk.png')} style={{border: '1px solid gray'}} alt="Google Cloud Compute Engine - Disk" width="800"/>
 
-### Guest Performance
+### Guest performance
 
 The **Google Cloud Compute Engine - Guest Performance** dashboard works on Guest metrics. For collecting guest metrics for GCE instance, you need to enable the [Container-Optimized OS Health Monitoring](https://cloud.google.com/container-optimized-os/docs/how-to/monitoring) feature; for more information, see [Container-Optimized OS](https://cloud.google.com/container-optimized-os/docs). You can monitor - disk queue length, CPU usage time, memory bytes used, CPU load - 1m/5m/15m, Bytes for the file system, Memory bytes, operation count (read/write) along with CPU details like - runnable task count and visible vCPU. 
 
@@ -186,31 +186,31 @@ The **Google Cloud Compute Engine - Network** dashboard helps you monitor the ne
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Compute-Engine/Google-Cloud-Compute-Engine-Network.png')} style={{border: '1px solid gray'}} alt="Google Cloud Compute Engine - Network" width="800"/>
 
-### Performance Overview
+### Performance overview
 
 The **Google Cloud Compute Engine - Performance Overview** dashboard provides information about the general performance of running compute instances in your Google Cloud. This dashboard provides insights into the average CPU utilization, number of active instances, sent/received bytes, sent/received packets, CPU utilization by instance, bytes dropped by firewall by instance, CPU details, and disk read/write operation.  
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Compute-Engine/Google-Cloud-Compute-Engine-Performance-Overview.png')} style={{border: '1px solid gray'}} alt="Google Cloud Compute Engine - Performance Overview" width="800"/>
 
-### Platform Logs
+### Platform logs
 
 The **Google Cloud Compute Engine - Platform Logs** dashboard is based on Compute Engine Platform logs. With this dashboard, you can track the recent error messages and recent warning messages, along with top error/warning messages. You can also monitor platform log severity distribution along with severity trends.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Compute-Engine/Google-Cloud-Compute-Engine-Platform-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud Compute Engine - Platform Logs" width="800"/>
 
-### Quota Overview
+### Quota overview
 
 The **Google Cloud Compute Engine - Quota Overview** dashboard is based on significant quota-related metrics for the Compute engine. This dashboard provides insights into VPC-related quotas like instance usage, IP aliases, subnet range, and static route per VPC as well as aggregated. You can also monitor other quotas like regional concurrent operation, global concurrent operation, and inter-region egress bandwidth.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Compute-Engine/Google-Cloud-Compute-Engine-Quota-Overview.png')} style={{border: '1px solid gray'}} alt="Google Cloud Compute Engine - Quota Overview" width="800"/>
 
-## Upgrade/Downgrade the Google Compute Engine app (Optional)
+## Upgrade/Downgrade the Google Compute Engine app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Compute Engine app (Optional)
+## Uninstalling the Google Compute Engine app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -64,11 +64,11 @@ _sourceCategory=*gcp* data logName resource "\"type\":\"http_load_balancer\""
 project_id=* region=global cloud.platform=gcp_loadbalancing url_map_name=*  metric=https/backend_request_bytes_count statistic=average !url_map_name="" | quantize to 5m using sum | sum
 ```
 
-## Collect Logs for Google Cloud Load Balancing
+## Collect logs for Google Cloud Load Balancing
 
 This page describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for collecting logs from Google Cloud Load Balancing.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -90,7 +90,7 @@ See the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from Logs router.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -119,7 +119,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 10. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -145,7 +145,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Google Cloud Load Balancing logs from Google Logging
+### Create export of Google Cloud Load Balancing logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -296,13 +296,13 @@ This dashboard helps you monitor total request count between client- load balanc
 <img src={useBaseUrl('img/integrations/google/Google-Cloud-Application-Load-Balancer-Regional-External-Requests.png')} alt="Google Load Balancing dashboards" />
 
 
-## Upgrade/Downgrade the Google Cloud Load Balancing app (Optional)
+## Upgrade/Downgrade the Google Cloud Load Balancing app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Load Balancing app (Optional)
+## Uninstalling the Google Cloud Load Balancing app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

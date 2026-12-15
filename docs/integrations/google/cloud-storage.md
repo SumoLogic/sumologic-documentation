@@ -93,7 +93,7 @@ cloud.provider=gcp project_id=* metric=storage/object_count statistic=average
 
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and explains how to collect logs from Google Cloud Storage.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic's Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -115,7 +115,7 @@ Refer to the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from the Logs router.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -152,7 +152,7 @@ This Source will be a Google Pub/Sub-only Source, indicating that it will only b
 
 10. When you are finished configuring the Source, click **Save**.
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -178,7 +178,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Google Cloud Storage logs from Google Logging
+### Create export of Google Cloud Storage logs from Google logging
 
 In this step, you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -205,7 +205,7 @@ For metrics collection in Sumo Logic, use the [GCP Metric source](/docs/send-dat
 
 2. Set up a [GCP Metric source](/docs/send-data/hosted-collectors/google-source/gcp-metrics-source/#set-up-a-gcp-metrics-source) in Sumo Logic. While setting up the source, select **Cloud Storage** as the service from the dropdown to get the Google Cloud Storage metrics.
 
-## Installing the Google Cloud Storage App
+## Installing the Google Cloud Storage app
 Now that you have set up the collection for Google Cloud Storage, install the Sumo Logic App to use the pre-configured searches and dashboards that provide visibility into your environment for real-time analysis of overall usage.
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
@@ -282,13 +282,13 @@ See information about key Google Cloud Storage bucket optimization opportunities
 | `Google Cloud Storage - High Object ACL Mutation Count` | This alert is triggered when modifications to specific Object ACLs occur frequently and exceed the defined threshold (Default: 5 mutations over 15 minutes), which might indicate non-standard permission management. | Count > 5 | Count < = 5 |
 | `Google Cloud Storage - High Server Error Count` | This alert is triggered when the number of server-side errors (for example, Internal Server Error) occurs and exceeds the defined threshold (Default: 5 errors over 5 minutes), potentially indicating GCS platform issues or throttling. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Google Cloud Storage app (Optional)
+## Upgrade/Downgrade the Google Cloud Storage app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Storage app (Optional)
+## Uninstalling the Google Cloud Storage app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

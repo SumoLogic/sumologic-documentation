@@ -80,7 +80,7 @@ Sumo Logic provides a serverless solution which pulls logs from Google Workspace
 
 <img src={useBaseUrl('img/integrations/google/GSuite_AlertCenter_Collection_Overview3.png')} alt="GSuite_AlertCenter_Collection_Overview3" />
 
-## Add a Hosted Collector and HTTP Source
+## Add a hosted collector and HTTP source
 
 This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs and Metrics source, to collect alerts for Google Workspace Alert Center.
 
@@ -99,7 +99,7 @@ This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs
 
 In this section, we explore various mechanisms to collect findings from Google Workspace Alert Center and send them to Sumo Logic, where they are shown in dashboards as part of the Google Workspace App. You can configure your Google Workspace Alert Center collector in Google Cloud Platform (GCP) or by deploying script-based collection on a Linux machine.
 
-### Using GCP Collection
+### Using GCP collection
 
 This section provides instructions for configuring Google Workspace Alert Center collection in your GCP environment. The Google Workspace Alert Center collector function fetches the findings from Google Workspace and sends them to Sumo Logic.
 
@@ -144,7 +144,7 @@ To configure Google Workspace Alert Center:
 1. Click **Authorise**.
 
 
-#### Adding new Alert types
+#### Adding new alert types
 
 In the future, if Google adds a new alert type do the following to add new alert types:
 
@@ -153,7 +153,7 @@ In the future, if Google adds a new alert type do the following to add new alert
 3. In the editor, edit the **gsuitealertcenter.yaml** file and add the new alert types in `ALERT_TYPES` parameter from the “Alert type” column present in Google Workspace [Alert types documentation](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types). <br/><img src={useBaseUrl('img/integrations/google/Alert_Type_Step3.png')} alt="google workspace" />
 4. Click **Deploy**.
 
-#### Advanced Configuration
+#### Advanced configuration
 
 This section provides a list of environment variables for Google Workspace Alert Center and their usage. For information on how to set these environment variables, refer to this [Google Cloud document](https://cloud.google.com/functions/docs/env-var).
 
@@ -172,7 +172,7 @@ This section provides a list of environment variables for Google Workspace Alert
 | `TIMEOUT`              | Request timeout used by the `requests` library.                                                                                                                                                                                                         |
 | `SUMO_ENDPOINT`        | HTTP source endpoint URL created in Sumo Logic.                                                                                                                                                                                                         |
 
-#### Troubleshooting the GCP Function
+#### Troubleshooting the GCP function
 
 This section shows you how to troubleshoot the function and resolve errors you may have encountered.
 
@@ -188,7 +188,7 @@ To verify whether the cloud scheduler job is triggering the function:
 1. In the newly opened window, you should be able to see logs with no errors seen under **Severity**. If there is an error, you can see more details by clicking on the **Error** section under **Severity**.<br/><img src={useBaseUrl('img/integrations/google/Cloud_Scheduler_3.png')} alt="google workspace" />
 
 
-### Using Script-Based Collection
+### Using Script-Based collection
 
 This section provides instructions for deploying script-based collection for Google Workspace Alert Center. This script collects logs for the Sumo Logic Google Workspace Alert Center App.
 
@@ -234,7 +234,7 @@ Collection:
 */5 * * * * /usr/bin/python -m sumogsuitealertscollector.main > /dev/null 2>&1
 ```
 
-#### Advanced Configuration
+#### Advanced configuration
 
 This section provides a list of environment variables for Google Workspace Alert Center that you can define in the configuration file, as shown in this example. See the following table for explanations for each of the environment variables.
 

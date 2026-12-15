@@ -42,7 +42,7 @@ cloud.provider=gcp project_id=* region=* cloud.platform=gcp_cloudfunctions funct
 
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services and provides instructions for configuring log collection for the Google Cloud Functions app.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -62,7 +62,7 @@ See the following sections for configuration instructions.
 Logs from GCP services can be [exported](https://cloud.google.com/logging/docs/export/configure_export_v2) to any destination. Any GCP logs can be [excluded](https://cloud.google.com/logging/docs/exclusions) from Logs router.
 :::
 
-### Configure a Google Cloud Platform Source
+### Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) Source receives log data from Google Pub/Sub.
 
@@ -90,7 +90,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 1. **Processing Rules**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 1. When you are finished configuring the Source, click **Save**.
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub.
 
@@ -115,7 +115,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Google Cloud Function logs from Google Logging
+### Create export of Google Cloud function logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -152,7 +152,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Performance Overview
+### Performance overview
 
 The **Google Cloud Functions - Performance Overview** dashboard uses the cloud function metrics. This dashboard provides an overview of Google Cloud Function performance including - active functions, number of function executions, number of errors, function distribution by trigger type and number of errors, execution count by project/region, trigger type, and error status. This dashboard also lists the function by average time execution and memory consumption.
 
@@ -164,25 +164,25 @@ The **Google Cloud Functions - Audit Logs** dashboard uses the Google Cloud Admi
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Functions/Google-Cloud-Functions-Audit-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud Functions - Audit Events" width="800"/>
 
-### Performance Details
+### Performance details
 
 The **Google Cloud Functions - Performance Details** dashboard is based on cloud function metrics. See trends over time for instance count (active and idle), number of executions, execution time, User memory, and outgoing traffic along with execution distribution, with status and timeshift comparison of execution time and number of executions.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Functions/Google-Cloud-Functions-Performance-Details.png')} style={{border: '1px solid gray'}} alt="Google Cloud Functions - Performance Details" width="800"/>
 
-### Platform Logs
+### Platform logs
 
 The **Google Cloud Functions - Platform Logs** dashboard uses Google Cloud platform logs of cloud function, which writes logs to the stream that indicate the start and end of execution, as well as the stdout and stderr from those executions. Based on these logs, we have panels giving insights into - execution status, listing top functions with a number of executions, average latency, error status, and recent failures.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-Functions/Google-Cloud-Functions-Platform-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud Functions - Platform Logs" width="800"/>
 
-## Upgrade/Downgrade the Google Cloud Functions app (Optional)
+## Upgrade/Downgrade the Google Cloud Functions app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Functions app (Optional)
+## Uninstalling the Google Cloud Functions app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

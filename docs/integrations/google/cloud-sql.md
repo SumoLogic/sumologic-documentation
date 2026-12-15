@@ -43,7 +43,7 @@ project_id=* region=* cloud.platform=gcp_cloudsql database_id=* metric=database/
 
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for collecting logs from Google Cloud SQL.
 
-### Collection Process for GCP services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -91,7 +91,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 1. **Processing Rules**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 1. When you are finished configuring the Source, click **Save**.
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub.
 
@@ -116,7 +116,7 @@ We recommend the following:
 * Shard messages across topics within the above data limits.
 * Ask GCP to increase the allowable capacity for the topic.
 
-### Create export of Cloud SQL logs from Google Logging
+### Create export of Cloud SQL logs from Google logging
 
 In this step you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -160,7 +160,7 @@ The **Google Cloud SQL - Audit Logs** dashboard works with Cloud SQL audit logs.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-SQL/Google-Cloud-SQL-Audit-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud SQL - Audit Logs" width="800"/>
 
-### DB Instance
+### DB instance
 
 The **Google Cloud SQL - DB Instance** dashboard works with Google Cloud SQL metrics. This dashboard provides critical performance metrics for your cloud SQL instance, like CPU/memory/disk utilization, number of connections, received and sent bytes, CPU usage time, and memory utilization distribution trend. You can filter the data for respective database instance performance using the **database_id** filter.
 
@@ -178,13 +178,13 @@ The **Google Cloud SQL - MySQL - Slow Query Logs** is a MySQL-specific instance 
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-SQL/Google-Cloud-SQL-MySQL-Slow-Query-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud SQL - MySQL - Slow Query Logs" width="800"/>
 
-### MySQL Performance
+### MySQL performance
 
 The **Google Cloud SQL - MySQL Performance** dashboard works with Google Cloud SQL metrics for the MySQL database. This dashboard provides an overview of a number of queries, the number of questions, InnoDB data syncs, open tables, replica lag, sent and received bytes, and other InnoDB and replication-related MySQL metrics. 
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-SQL/Google-Cloud-SQL-MySQL-Performance.png')} style={{border: '1px solid gray'}} alt="Google Cloud SQL - MySQL Performance" width="800"/>
 
-### Performance Overview
+### Performance overview
 
 The **Google Cloud SQL - Performance Overview** dashboard works with Google Cloud SQL metrics. This dashboard provides an overview of the average disk/CPU/memory utilization across all Cloud SQL instances, the number of connections, disk input/output operations count, and memory used along with the database status.
 
@@ -202,19 +202,19 @@ The **Google Cloud SQL - PostgreSQL - Slow Query Logs** dashboard works with Goo
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-SQL/Google-Cloud-SQL-PostgreSQL-Slow-Query-Logs.png')} style={{border: '1px solid gray'}} alt="Google Cloud SQL - PostgreSQL - Slow Query Logs" width="800"/>
 
-### PostgreSQL Performance
+### PostgreSQL performance
 
 The **Google Cloud SQL - PostgreSQL Performance** dashboard works with Google Cloud SQL metrics for PostgreSQL. Monitor active backends, transaction rates, vacuum health, replication lag, deadlocks, cache hit ratio, and temp file spills.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Google-Cloud-SQL/Google-Cloud-SQL-PostgreSQL-Performance.png')} style={{border: '1px solid gray'}} alt="Google Cloud SQL - PostgreSQL Performance" width="800"/>
 
-## Upgrade/Downgrade the Google Cloud SQL app (Optional)
+## Upgrade/Downgrade the Google Cloud SQL app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud SQL app (Optional)
+## Uninstalling the Google Cloud SQL app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
