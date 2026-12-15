@@ -94,7 +94,7 @@ To configure a collector and source, do the following:
 2. Configure either a local or remote Windows Event Log source. To configure a Windows Event Log source set the following:
   * **Event Format.** Select Collect using JSON format.
 	* **Collect using JSON format.** Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
-  * **Event Collection Level.** When JSON format is selected you have to select Complete Message from the dropdown.
+  * **Event Collection Level.** When JSON format is selected you need to select Complete Message from the dropdown.
 **Complete Message** will ingest the entire event content along with metadata.
 
 For more information on local or remote Windows Event Log Source configuration, refer to [Local Windows Event Log Source](/docs/send-data/installed-collectors/sources/local-windows-event-log-source) and [Remote Windows Event Log Source](/docs/send-data/installed-collectors/sources/remote-windows-event-log-source).
