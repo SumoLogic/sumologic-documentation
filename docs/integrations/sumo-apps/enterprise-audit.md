@@ -253,7 +253,7 @@ Enterprise Audit - User and Role Management App dashboards provide visibility on
 
 #### User & role management overview
 
-User & Role Management Overview dashBoard provides an at-a-glance view of user activities and sessions, email account requests, and trends over time. You can also review user role data, such as user activities by role.
+User and Role Management Overview dashBoard provides an at-a-glance view of user activities and sessions, email account requests, and trends over time. You can also review user role data, such as user activities by role.
 
 Use this dashboard to:
 * Get an at-a-glance view of user activities, and activities over time.

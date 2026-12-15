@@ -71,7 +71,7 @@ The purpose of this playbook is the automated detection of a large number of mal
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on)
+- Flag Checkings and System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control.
 
@@ -82,7 +82,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts, such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag and so on)
+- Flag Checkings and System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control;
 

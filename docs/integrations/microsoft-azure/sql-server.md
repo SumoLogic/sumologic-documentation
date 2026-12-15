@@ -451,7 +451,7 @@ Use this dashboard to:
 
 ### Operations
 
-The **SQL Server - Operations** displays recent server configuration changes, number & type of configuration updates, error and warnings, high severity error, and warning trends.
+The **SQL Server - Operations** displays recent server configuration changes, number and type of configuration updates, error and warnings, high severity error, and warning trends.
 
 Use this dashboard to:
 * Get insights into configuration changes and updates to SQL server instance.

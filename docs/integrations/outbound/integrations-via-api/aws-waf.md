@@ -109,7 +109,7 @@ For information about AWS WAF, see [AWS WAF documentation](https://docs.aws.amaz
 
 ### Advanced usage
 
-Bulk Listing & Auditing: List all rule groups, regex sets, IP sets, and WebACLs and map their usage across resources.
+Bulk Listing and Auditing: List all rule groups, regex sets, IP sets, and WebACLs and map their usage across resources.
 
 ## API reference
 

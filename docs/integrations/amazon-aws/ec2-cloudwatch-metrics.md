@@ -231,10 +231,10 @@ The **AWS EC2 Summary (CloudWatch Metrics)** dashboard provides at-a-glance info
 
 Use this dashboard to:
 
-* Monitor CPU utilization along with CPU credit details & status check counts for EC2
+* Monitor CPU utilization along with CPU credit details and status check counts for EC2
 * EBS related metrics for EC2 instance
-* Observe Instance Disk Store (Disk Read/Write - Bytes & ops) for EC2 instance.
-* Monitor Network usage metrics (Network in/out - Byes & packets) for EC2 instance
+* Observe Instance Disk Store (Disk Read/Write - Bytes and ops) for EC2 instance.
+* Monitor Network usage metrics (Network in/out - Byes and packets) for EC2 instance
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSEC2CWMetrics/1.1.-AWS-EC2-Summary-CloudWatch-Metrics.png' alt="AWS EC2 Summary (CloudWatch Metrics) dashboard" style={{border: '1px solid gray'}} width="800" />
 

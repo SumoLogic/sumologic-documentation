@@ -208,7 +208,7 @@ The **Application - Web Resources and Change Management** dashboard monitors web
 
 ### IAM - Successful Logins and Sessions
 
-The **IAM - Successful Logins & Sessions** dashboard provides visibility into successful authentication and session authorization events normalized to the OCSF Identity & Access Management category. It tracks login volume, MFA adoption, logon type and protocol distribution, user role activity, and session privilege assignments. Geo-location panels map login origins and flag logins from embargoed locations, while trend charts reveal authentication patterns over time.
+The **IAM - Successful Logins & Sessions** dashboard provides visibility into successful authentication and session authorization events normalized to the OCSF Identity and Access Management category. It tracks login volume, MFA adoption, logon type and protocol distribution, user role activity, and session privilege assignments. Geo-location panels map login origins and flag logins from embargoed locations, while trend charts reveal authentication patterns over time.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonSecurityLake/Amazon-Security-Lake-IAM-Successful-Logins-and-Sessions.png')} alt="Amazon Security Lake IAM Successful Logins and Sessions" />
 

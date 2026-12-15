@@ -104,12 +104,12 @@ Use this Dashboard to:
 
 Panels include:
 * Alerted Queries IPv4 Resolution by GeoLocation
-* Alerted DNS Queries by Rule Group ID & Domain List ID
+* Alerted DNS Queries by Rule Group ID and Domain List ID
 * Alerted Queries by Instance ID and Source Address
 * Anomalies within Alerted DNS Queries
 * Alerted DNS Queries by Instance ID Over Time
 * Top 10 Alerted Domains
-* Blocked DNS Queries by Rule Group ID & Domain List ID
+* Blocked DNS Queries by Rule Group ID and Domain List ID
 * Blocked Queries by Instance ID and Source Address
 * Anomalies within Blocked DNS Queries
 * Blocked DNS Queries by Instance ID Over Time
@@ -139,10 +139,10 @@ Panels include:
 * Top 50 Domains by Query Length and InstanceID
 * DNS Queries by Instance ID and Source Address
 * Resolver Query Logs Detail
-* Reverse DNS Query to Non-Existent Domain by Query Name & Instance ID
+* Reverse DNS Query to Non-Existent Domain by Query Name and Instance ID
 * Reverse DNS Query to Non-Existent Domain by Query Name
 * Reverse DNS Query to Non-Existent Domain by Instance ID
-* Successful Reverse DNS Query by Query Name & Instance ID
+* Successful Reverse DNS Query by Query Name and Instance ID
 * Successful Reverse DNS Query by nstance ID
 * Successful Reverse DNS Query by Query Name
 * Total Hits from Threat Intel Source

@@ -51,7 +51,7 @@ Follow the below steps to configure the Uptime.com webhook.
 4. Select **Custom Postback URL(Webhook)**. The webhook form will appear.
 5. Enter webhook form data as follows:
     - **Name**. Provide a name for your webhook.
-    - **Assign To Contacts**. Assign your integration to a contact to receive alerts & metrics from checks.
+    - **Assign To Contacts**. Assign your integration to a contact to receive alerts and metrics from checks.
     - **URL**. Enter the Sumo Logic HTTP endpoint URL (source address) created above.
 6. Click **Save**.
 6. Verify Uptime.com events are getting ingested in Sumo Logic by executing the following query on Sumo Logic's Log Search panel.

@@ -634,13 +634,13 @@ The **LiteLLM - Error Analysis and Debugging** dashboard provides comprehensive 
 
 ### Security and compliance
 
-The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking & PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
+The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking and PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Security-and-Compliance.png" alt="LiteLLM - Security and Compliance" style={{border: '1px solid gray'}} width="800" />
 
 ### MCP overview
 
-The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management & A/B testing, vector store & RAG performance, and request tags classification for ML engineers and feature developers.
+The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management and A/B testing, vector store and RAG performance, and request tags classification for ML engineers and feature developers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-MCP-Overview.png" alt="LiteLLM - MCP Overview" style={{border: '1px solid gray'}} width="800" />
 

@@ -171,9 +171,9 @@ View counts of key information for you system as well as top and bottom 10 proce
 * **Number of User Accounts**. Number of user accounts found from each and every workloads managed by Halo (Single Number Panel with 15min time range.
 * **Number of SWs.** Number of SW packages found from each and every workloads managed by Halo (Single Number Panel with 15min time range)
 * **Halo Related Security Events and Metrics.** This is a line graphs for Halo related events and metrics from the account (Line graph with running average with 24hrs time range)
-* **Top 10 Linux Processes / Bottom 10 Linux Processes.** Top & Bottom 10 Linux processes found from the workloads managed by Halo (Table panel with 7min time range)
-* **Top 10 Windows Services / Bottom 10 Windows Services**. Top & Bottom 10 Windows services found from the workloads managed by Halo (Table panel with 7min time range
-* **Top 10 SW Vulnerabilities / Bottom 10 SW Vulnerabilities.** Top & Bottom 10 software vulnerabilities found from the workloads managed by Halo (Table panel with 7min time range)
+* **Top 10 Linux Processes / Bottom 10 Linux Processes.** Top and Bottom 10 Linux processes found from the workloads managed by Halo (Table panel with 7min time range)
+* **Top 10 Windows Services / Bottom 10 Windows Services**. Top and Bottom 10 Windows services found from the workloads managed by Halo (Table panel with 7min time range
+* **Top 10 SW Vulnerabilities / Bottom 10 SW Vulnerabilities.** Top and Bottom 10 software vulnerabilities found from the workloads managed by Halo (Table panel with 7min time range)
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage_overview_dashboard.png')} alt="cloudpassage dashboards" />
 
