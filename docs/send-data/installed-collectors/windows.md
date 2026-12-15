@@ -44,7 +44,7 @@ Install the collector using either the UI installer or command-line installer.
 
 You can build a collector into a [Windows machine image](collector-installation-reference/add-collector-windows-machine-image.md) such as an Amazon AMI or VMware image.
 
-After installing collectors, you can configure Sources directly in Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
+After installing collectors, you can configure sources directly in Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
 
 If necessary, you can use the binary package to install a collector on MacOS. See this [Collector FAQ](/docs/send-data/collector-faq) topic for details.
 

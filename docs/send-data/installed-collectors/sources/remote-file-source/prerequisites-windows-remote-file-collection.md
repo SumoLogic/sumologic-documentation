@@ -12,7 +12,7 @@ Sumo Logic requires a few extra steps when you set up collection in Windows en
 
 ## Collect Windows Logs from a UNC Share Path
 
-As an alternative to using SSH for remote Windows collections, Sumo Logic collectors can collect files remotely using CIFS/SMB by configuring a Local File Source (not a Remote File Source) with a UNC share path.
+As an alternative to using SSH for remote Windows collections, Sumo Logic collectors can collect files remotely using CIFS/SMB by configuring a Local File source (not a Remote File source) with a UNC share path.
 
 Here is an overview of the required steps:
 
@@ -43,7 +43,7 @@ where files reside.
 
     <img src={useBaseUrl('img/send-data/Win-UNC-share-permissions-sm.png')} alt="Set UNC share permissions" style={{border: '1px solid gray'}} width="300" />
 
-1. Click **OK**. When the Permissions dialog closes, you will see your UNC path listed under Network Path. This is the exact path you will enter when you are configuring a Local File Source in Sumo Logic.<br/><img src={useBaseUrl('img/send-data/Win-UNC-path.png')} alt="Network Path" style={{border: '1px solid gray'}} width="400" />
+1. Click **OK**. When the Permissions dialog closes, you will see your UNC path listed under Network Path. This is the exact path you will enter when you are configuring a Local File source in Sumo Logic.<br/><img src={useBaseUrl('img/send-data/Win-UNC-path.png')} alt="Network Path" style={{border: '1px solid gray'}} width="400" />
 1. Verify that you have set up the share correctly. Open Explorer on the machine where the collector is installed. Type in the UNC share path. If you can see the log files listed, you can collect them. If Explorer asks you to enter a password, then you have not set up permissions correctly. Make sure that permissions for the folder are set to "Everyone" and "Read-Only."
 1. From Sumo Logic, [create a new Local File Source](../local-file-source.md).
 1. Enter the file path to the UNC share. For this example, the UNC path looks like this:  **\\\\WIN-QR0406514NE\\LogFiles**
@@ -51,7 +51,7 @@ where files reside.
     In general, a UNC path has this format: **\\\\server\\share\\file_path**.
 
 1. The ***server*** portion of a UNC path references the server name set by a system administrator, or an IP address. The ***share*** portion of a UNC name references a labeled share point created by an administrator, as in Step 2. The ***file path*** portion of a UNC name references the local sub-directories beneath the share point.
-1. Save your Local File Source configuration. Wait a few seconds, and then click the **Status** tab to check the message volume for the collector.
+1. Save your Local File source configuration. Wait a few seconds, and then click the **Status** tab to check the message volume for the collector.
 
 ## Use a third-party client to handle SSH in Windows
 

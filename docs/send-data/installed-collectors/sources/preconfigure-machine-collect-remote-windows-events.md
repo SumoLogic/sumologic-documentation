@@ -6,7 +6,7 @@ description: Configure user accounts and firewall settings on Windows Server 201
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Use the instructions in this topic to configure a system for remote access by a Remote Windows Event Log Source. For information on collecting local Windows Event Logs, see [Configure a Local Windows Event Log Source](local-windows-event-log-source.md).
+Use the instructions in this topic to configure a system for remote access by a Remote Windows Event Log source. For information on collecting local Windows Event Logs, see [Configure a Local Windows Event Log Source](local-windows-event-log-source.md).
 
 :::important
 Windows events can only be collected remotely from systems running Windows Server 2012 or later.
@@ -23,7 +23,7 @@ There are two primary configuration requirements to enable remote event log coll
 
 ## User account
 
-When configuring the Source, you will enter a domain name, user name, and password. This user account will be used by the collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the collector's memory. The account must be configured such that it has permissions to read the event log from each of the specified remote systems.
+When configuring the source, you will enter a domain name, user name, and password. This user account will be used by the collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the collector's memory. The account must be configured such that it has permissions to read the event log from each of the specified remote systems.
 
 <img src={useBaseUrl('img/send-data/remotewin-sourceuser.png')} alt="User account configuration" style={{border: '1px solid gray'}} width="500" />
 

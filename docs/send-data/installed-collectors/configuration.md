@@ -6,11 +6,11 @@ description: Learn how to install and configure an Installed Collector to gather
 
 import Iframe from 'react-iframe';
 
-An installed collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service.
+An installed collector is a Java agent that receives logs and metrics from its sources and then encrypts, compresses, and sends the data to the Sumo Logic service.
 
-As the name implies, an installed collector is installed in your environment, as opposed to a hosted collector, which resides on the Sumo Logic service. After installing a collector, you add Sources, to which the collector connects to obtain data to send to the Sumo Logic service. 
+As the name implies, an installed collector is installed in your environment, as opposed to a hosted collector, which resides on the Sumo Logic service. After installing a collector, you add sources, to which the collector connects to obtain data to send to the Sumo Logic service. 
 
-A Sumo Logic Source is an object configured for a specific collector that sends data to Sumo Logic. There are a number of Source types that work with installed collectors. For a list of all Sources supported by installed collectors, see [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
+A Sumo Logic source is an object configured for a specific collector that sends data to Sumo Logic. There are a number of source types that work with installed collectors. For a list of all sources supported by installed collectors, see [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
 
 See [Choosing a Sumo Logic Collector and Source](/docs/send-data/choose-collector-source) for guidance on when to use a single or multiple installed collectors.
 
@@ -51,7 +51,7 @@ For details on supported operating systems and hardware restrictions, see [Insta
 An installed collector will use all CPU processing resources available on a machine to collect your data. We have benchmarked CPU performance based on the number of [Local File Sources](/docs/send-data/installed-collectors/sources/local-file-source) running on an installed collector and the size of log messages ingested. The default allocated memory of 128 MB of Java heap space was used.
 
 :::tip
-The collector can try to keep CPU usage at a targeted percentage when using Local and Remote File Sources.
+The collector can try to keep CPU usage at a targeted percentage when using Local and Remote File sources.
 :::
 
 Use the following observations to guide you when designing your deployment. The following data was generated from a collector on an Amazon EC2 m4.large [instance type](https://aws.amazon.com/ec2/instance-types/) with 2 virtual CPUs and 8 GiB of memory.
@@ -74,7 +74,7 @@ The columns are the Average CPU and Average Message Size.
 
 ### Number of Sources
 
-Generally, as the number of Sources increases, the number of threads also increases. The collector will use three threads per available CPU by default, you can [increase the max threads](/docs/send-data/collector-faq#increase-max-threads-for-collector) if needed.
+Generally, as the number of sources increases, the number of threads also increases. The collector will use three threads per available CPU by default, you can [increase the max threads](/docs/send-data/collector-faq#increase-max-threads-for-collector) if needed.
 
 **1,000 events per second with 1 KB message size:**
 
@@ -106,7 +106,7 @@ Generally, as the number of Sources increases, the number of threads also increa
 
 ## About Collector and Source installation and configuration
 
-This section is an overview of the multiple methods Sumo Logic provides for installing and configuring collectors and Sources.
+This section is an overview of the multiple methods Sumo Logic provides for installing and configuring collectors and sources.
 
 ### Collector installation and configuration
 
@@ -131,48 +131,48 @@ Any collector that has been inactive for 12 months or longer will be automatical
 
 ### Source configuration
 
-You can set up as many as 1,000 Sources on a given collector. A Source should be configured to collect similar data types. For example, you might set up three Local File Sources to collect router activity logs from three locations, and another Local File Source to collect logs from a web application.
+You can set up as many as 1,000 sources on a given collector. A source should be configured to collect similar data types. For example, you might set up three Local File sources to collect router activity logs from three locations, and another Local File source to collect logs from a web application.
 
-Each Source is tagged with its own metadata, as described in [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md). The more Sources you set up, the easier it is to isolate one of the Sources in a search since each Source can be identified by its metadata.
+Each source is tagged with its own metadata, as described in [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md). The more sources you set up, the easier it is to isolate one of the sources in a search since each source can be identified by its metadata.
 
-When you configure Sources that read from log files, you specify a path expression that defines what files to scan. You can optionally configure a denylist of files to exclude from collection.  
+When you configure sources that read from log files, you specify a path expression that defines what files to scan. You can optionally configure a denylist of files to exclude from collection.  
 
-You can create Sources using the Sumo Logic web app at any time after collector installation. For source-specific instructions, see the topics below [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
+You can create sources using the Sumo Logic web app at any time after collector installation. For source-specific instructions, see the topics below [Sources for Installed Collectors](/docs/send-data/installed-collectors/sources).
 
-Alternatively, you can define Sources for an installed collector in a UTF-8 encoded JSON file, in which case you must provide the file when starting the collector for the first time. For more information, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). Note that if you provide the Sources configuration in a JSON file, you can no longer manage the Sources through the Sumo Logic web app or the Collector Management API.
+Alternatively, you can define sources for an installed collector in a UTF-8 encoded JSON file, in which case you must provide the file when starting the collector for the first time. For more information, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). Note that if you provide the sources configuration in a JSON file, you can no longer manage the sources through the Sumo Logic web app or the Collector Management API.
 
 ## Installed Collectors and Sources in action
 
-This section is an overview of how installed collectors and their Sources operate.
+This section is an overview of how installed collectors and their sources operate.
 
 ### Installed Collector startup
 
-When you start up an installed collector for the first time it registers with Sumo Logic and creates any Sources that you have defined in a UTF-8 encoded JSON source configuration file.
+When you start up an installed collector for the first time it registers with Sumo Logic and creates any sources that you have defined in a UTF-8 encoded JSON source configuration file.
 
 When the collector tries to register with Sumo Logic it first sends the request to the US1 deployment. If your organization is in another deployment Sumo Logic will redirect the collector to your deployment URL based on the authentication credential's deployment. You can define the deployment URL in the collector's [user.properties](collector-installation-reference/user-properties.md) file with the `url` parameter.
 
 ### Sources scan source data
 
-Sources scan their target directory or data structure periodically. A Local File Source scans target directories every two seconds. For Windows Performance Monitor Sources and Script Sources, you configure the scan interval when you define the source.
+Sources scan their target directory or data structure periodically. A Local File source scans target directories every two seconds. For Windows Performance Monitor sources and Script sources, you configure the scan interval when you define the source.
 
 For support purposes, an installed collector automatically collects its version, uptime, OS version, OS architecture, Java version, and JVM instance ID. Installed collectors running on AWS also collect instance type, instance ID, and instance region.
 
 ### How an Installed Collector sends data to the Sumo Logic service
 
-An installed collector starts sending data to the Sumo Logic service as soon as it is available from the Sources configured on the collector. Before sending the data, a collector compresses (by a factor of 10x) and encrypts the data. A Collector sends data to the Sumo Logic service over HTTPS.
+An installed collector starts sending data to the Sumo Logic service as soon as it is available from the sources configured on the collector. Before sending the data, a collector compresses (by a factor of 10x) and encrypts the data. A Collector sends data to the Sumo Logic service over HTTPS.
 
 #### Fingerprint
 
-To keep track of what it has already sent to the Sumo Logic service, the collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the collector. This fingerprint is then compared to a list of known fingerprints from that Source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
+To keep track of what it has already sent to the Sumo Logic service, the collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the collector. This fingerprint is then compared to a list of known fingerprints from that source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
 
-An issue that could arise is seeing duplicated log messages for a log file that is written to slowly. When a file is slowly written and the first messages in the file are not larger than 2kb the fingerprint for the Source file can be overwritten with each log line, up to the point those first lines add up to 2kb.
+An issue that could arise is seeing duplicated log messages for a log file that is written to slowly. When a file is slowly written and the first messages in the file are not larger than 2kb the fingerprint for the source file can be overwritten with each log line, up to the point those first lines add up to 2kb.
 
 Another possible issue is seeing the collector not ingesting from a file where the first 2kb of the files match another file previously Collected due to fingerprint matching. In this case, the collector believes it has already read from the file and could wait at the last known line collected before we see collection begin again at that point.
 
 To resolve these issues, you can adjust the fingerprint size to match your needs. 
 1. Stop the current collector service/process.
 1. Locate the following collector configuration file, **`/<sumo_install_dir>/config/collector.properties`**.
-1. Add the following parameter to change the default fingerprint size  for all Sources on the collector. The number represents bytes: **`collector.wildcard.fpSize=2048`**.
+1. Add the following parameter to change the default fingerprint size  for all sources on the collector. The number represents bytes: **`collector.wildcard.fpSize=2048`**.
 1. Restart the collector process/service.
 
 ### Throttling, caching, and flushing

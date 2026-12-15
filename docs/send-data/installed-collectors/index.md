@@ -8,7 +8,7 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Our *Installed collector* is installed and operates on your local environment, as opposed to our hosted collector, which resides on the Sumo Logic service infrastructure. After installing a collector, the next step involves adding Sources. These Sources serve as endpoints that the collector connects to, facilitating the retrieval and transmission of data to the Sumo Logic service.
+Our *Installed collector* is installed and operates on your local environment, as opposed to our hosted collector, which resides on the Sumo Logic service infrastructure. After installing a collector, the next step involves adding sources. These sources serve as endpoints that the collector connects to, facilitating the retrieval and transmission of data to the Sumo Logic service.
 
 In this section, we'll introduce the following concepts:
 
@@ -40,7 +40,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
 <div className="container">
   <a href={useBaseUrl('docs/send-data/installed-collectors/sources')}><img src={useBaseUrl('img/icons/operations/data-collection.png')} alt="Data Collection icon" width="30"/><h4>Sources</h4></a>
-  <p>Learn how to configure a variety of local and remote Sources for your installed collector.</p>
+  <p>Learn how to configure a variety of local and remote sources for your installed collector.</p>
   </div>
 </div>
 <div className="box smallbox card">

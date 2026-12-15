@@ -79,7 +79,7 @@ Example JSON:
 }}
 ```
 
-For more information about configuring Sources in JSON files, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources).
+For more information about configuring sources in JSON files, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources).
 
 ## Step 4. Set up a Scheduled Search
 

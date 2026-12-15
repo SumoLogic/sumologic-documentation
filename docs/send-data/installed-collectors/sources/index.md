@@ -6,7 +6,7 @@ description: Configure a variety of data sources on Sumo Logic Installed Collect
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-You can configure a variety of Sources on [Installed Collectors](/docs/send-data/installed-collectors).
+You can configure a variety of sources on [Installed Collectors](/docs/send-data/installed-collectors).
 
 In this section, we'll introduce the following concepts:
 
@@ -20,7 +20,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/installed-collectors/sources/docker-sources')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Docker Sources</h4></a>
-  <p>Configure Docker Logs or a Docker Stats Source.</p>
+  <p>Configure Docker Logs or a Docker Stats source.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -44,13 +44,13 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/installed-collectors/sources/convert-ic-local-file-source-to-otel-st')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Convert Installed Collector Local File Sources to OpenTelemetry Source Templates</h4></a>
-  <p>Convert installed collectors Local File Sources to OpenTelemetry Source Templates for improved scalability, consistency, and future enhancements.</p>
+  <p>Convert installed collectors Local File sources to OpenTelemetry Source Templates for improved scalability, consistency, and future enhancements.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/installed-collectors/sources/windows-event-source-custom-channels')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Windows Event Source Custom Channels</h4></a>
-  <p>Find Windows event channels to collect with a Local Windows Event Source.</p>
+  <p>Find Windows event channels to collect with a Local Windows Event source.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -80,7 +80,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/send-data/installed-collectors/sources/preconfigure-machine-collect-remote-windows-events')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Preconfigure a Machine to Collect Remote Windows Events</h4></a>
-      <p>Configure a system for remote access by a Remote Windows Event Log Source.</p>
+      <p>Configure a system for remote access by a Remote Windows Event Log source.</p>
       </div>
     </div>
     <div className="box smallbox card">

@@ -30,4 +30,4 @@ If the Collector is already registered (activated) with Sumo Logic you need to 
 
 ## What happens to logs collected from ephemeral Collectors?
 
-Logs are only deleted from Sumo Logic when your organization’s retention period expires, including data from ephemeral collectors that have been deleted, meaning that you'll still be able to run searches against logs collected from deleted collectors. You can also search against metadata for collectors and Sources that have been deleted.
+Logs are only deleted from Sumo Logic when your organization’s retention period expires, including data from ephemeral collectors that have been deleted, meaning that you'll still be able to run searches against logs collected from deleted collectors. You can also search against metadata for collectors and sources that have been deleted.

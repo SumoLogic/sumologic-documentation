@@ -8,9 +8,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 For details on how the collector processes multiline logs see [Collecting MultilineLogs](/docs/send-data/reference-information/collect-multiline-logs.md)
 
-By default, Sumo Logic Sources have multiline processing enabled, which is useful when logs contain messages that span multiple lines separated by line breaks, such as a stack trace. This way, the Source can detect when a log message spans multiple lines and then indexes this message as a single message.
+By default, Sumo Logic sources have multiline processing enabled, which is useful when logs contain messages that span multiple lines separated by line breaks, such as a stack trace. This way, the source can detect when a log message spans multiple lines and then indexes this message as a single message.
 
-If you want your Source to treat each log line as a separate message, you can deselect this option, **Detect messages spanning multiple lines**. 
+If you want your source to treat each log line as a separate message, you can deselect this option, **Detect messages spanning multiple lines**. 
 
 <img src={useBaseUrl('img/send-data/multiline.png')} alt="Checkbox for Detect messages spanning multiple lines" style={{border: '1px solid gray'}} width="600" />
 
@@ -35,4 +35,4 @@ The boundary regular expression must match the entire first line of each distinc
 
 This expression uses the timestamp format found at the beginning of each new message to define that message as the start for the multiline logs. Note again that the regular expression supplied must match the entire first line of each message from your logs so the **.\*** at the end of the expression is used to detect the rest of the line.
 
-For information on Multiline Options in HTTP Sources, see [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). 
+For information on Multiline Options in HTTP sources, see [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). 

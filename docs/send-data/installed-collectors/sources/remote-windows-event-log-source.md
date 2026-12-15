@@ -7,27 +7,27 @@ description: Configure a Remote Windows Event Log Source to collect Windows even
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-Set up a Remote Windows Event Log Source to use a single Sumo Logic collector to collect Windows event log entries from multiple remote systems.
+Set up a Remote Windows Event Log source to use a single Sumo Logic collector to collect Windows event log entries from multiple remote systems.
 
 :::tip
-Events are delivered over WinRM, which has a throughput ceiling independent of the collector. If you're scaling this Source across many hosts or a high event rate, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput.
+Events are delivered over WinRM, which has a throughput ceiling independent of the collector. If you're scaling this source across many hosts or a high event rate, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput.
 :::
 
-The following about setting up a Remote Windows Event Log Source:
+The following about setting up a Remote Windows Event Log source:
 
 * Remote Windows Event Sources can only be run on, and collect remotely from, systems running Windows Server 2012 or later.
 * It is not necessary for the remote systems to have a Sumo Logic collector installed. 
 * You can specify a comma-separated list of remote hostnames to collect from.
 * You'll need to [configure a few settings](preconfigure-machine-collect-remote-windows-events.md) to enable remote access.
 
-To configure a remote Windows Event Log Source:
+To configure a remote Windows Event Log source:
 
 1. Complete the prerequisites for collecting remote events.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the name of the installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source-from-collection-page.png')} alt="Add source from collection page" style={{border: '1px solid gray'}} width="800" />
 1. Select the **Windows Event Log** source.<br/><img src={useBaseUrl('img/send-data/windows-event-log-source-icon.png')} alt="Windows event log source icon" style={{border: '1px solid gray'}} width="100" />
 1. Choose **Remote** for **Type of Windows Event Source**.
-1. (Available in version 19.361-3+) Check the **Domain Controller Mode** checkbox to set the Source as a part of Windows Active Directory Inventory (AD). The Source will detect any (potentially many) domain controllers on the AD network. Each domain controller contains an event log that includes a security log. The Source connects to each domain controller’s security log and begins monitoring events.<br/><img src={useBaseUrl('img/send-data/DCM.png')} alt="Domain Controller Mode" style={{border: '1px solid gray'}} width="500" />
+1. (Available in version 19.361-3+) Check the **Domain Controller Mode** checkbox to set the source as a part of Windows Active Directory Inventory (AD). The source will detect any (potentially many) domain controllers on the AD network. Each domain controller contains an event log that includes a security log. The source connects to each domain controller’s security log and begins monitoring events.<br/><img src={useBaseUrl('img/send-data/DCM.png')} alt="Domain Controller Mode" style={{border: '1px solid gray'}} width="500" />
   :::note
 **Domain Controller Mode** is available for OpenTelemetry collectors using the custom YAML source template. [Learn more](/docs/send-data/opentelemetry-collector/remote-management/source-templates/customyaml/#configure-domain-controller-mode-for-windows-ad-event-collection).
   :::
@@ -38,7 +38,7 @@ To configure a remote Windows Event Log Source:
      :::note
      The hostname values are parsed and applied to your event logs as `_sourceHost` [metadata](remote-windows-event-log-source.md) automatically. The value is parsed from the field `Computer` in your event logs. `Channel` or `LogFile` values are parsed and applied as `_sourceName` metadata automatically. The `_sourceHost` and `_sourceName` metadata fields are supported in log search but not Live Tail.
      :::
-   * **Source Category.** Enter a string to tag the logs collected from this Source with searchable metadata. For example, typing **web_apps** tags all the logs from this Source in the sourceCategory field. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories). You can define a Source Category value using system environment variables, see [Configuring sourceCategory using variables](#configuring-sourcecategory-using-variables) below.
+   * **Source Category.** Enter a string to tag the logs collected from this source with searchable metadata. For example, typing **web_apps** tags all the logs from this Source in the sourceCategory field. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories). You can define a Source Category value using system environment variables, see [Configuring sourceCategory using variables](#configuring-sourcecategory-using-variables) below.
    * **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
 
       * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
@@ -50,7 +50,7 @@ To configure a remote Windows Event Log Source:
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types" style={{border: '1px solid gray'}} width="500" />
      * **Standard Event Channels**. Select the main checkbox for all types, or individual checkboxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector.](collect-forwarded-events-windows-event-collector.md)
-     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from **custom event channels** the collector must have version 19.118 or later installed.
+     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from **custom event channels** the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
      * **Event Collection Level**. When JSON format is selected you have the option to select:
        * **Complete Message** will ingest the entire event content along with metadata.
@@ -93,17 +93,17 @@ To configure a remote Windows Event Log Source:
 
 1. Click **Save**.
 
-You can return to this dialog and edit the settings for the Source at
+You can return to this dialog and edit the settings for the source at
 any time.
 
 ## Configuring sourceCategory using variables
 Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
-Not all Sources can define a Source Host value.
+Not all sources can define a Source Host value.
 :::
 
-When configuring your Source, specify the system environment variables by prepending sys. and wrapping them in double curly brackets `{{}}` in this form:
+When configuring your source, specify the system environment variables by prepending sys. and wrapping them in double curly brackets `{{}}` in this form:
 
 ```
 {{sys.VAR_NAME}}

@@ -7,36 +7,36 @@ description: Configure a Local Windows Event Log Source on the Installed Collect
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-Set up a Local Windows Event Log Source to collect local events you would normally see in the Windows Event Viewer. Setting up a Local Windows Event Source is a quick process. There are no prerequisites for setting up the Source, and you'll begin collecting logs within a minute or so.
+Set up a Local Windows Event Log source to collect local events you would normally see in the Windows Event Viewer. Setting up a Local Windows Event source is a quick process. There are no prerequisites for setting up the source, and you'll begin collecting logs within a minute or so.
 
 :::note
-Local Windows Events Sources can only be configured on systems running Windows Server 2012 and later. New features require the latest collector version.
+Local Windows Events sources can only be configured on systems running Windows Server 2012 and later. New features require the latest collector version.
 :::
 
-Local Windows Event Log Sources are only for collecting Windows Event Logs. All other types of log Sources need to be configured either as a Remote File Source or as a Local File Source.
+Local Windows Event Log sources are only for collecting Windows Event Logs. All other types of log sources need to be configured either as a Remote File source or as a Local File source.
 
 import TerraformLink from '../../../reuse/terraform-link.md';
 
 :::tip
-You can use Terraform to provide a Local Windows Event Log Source with the [`sumologic_local_windows_event_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/local_windows_event_source) resource.
+You can use Terraform to provide a Local Windows Event Log source with the [`sumologic_local_windows_event_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/local_windows_event_source) resource.
 
 <TerraformLink/>
 :::
 
-To configure a Local Windows Event Log Source:
+To configure a Local Windows Event Log source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 
-1. Find the name of the installed collector to which you'd like to add a Source. Click **Add** and then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source-from-collection-page.png')} alt="Add source from collection page" style={{border: '1px solid gray'}} width="800" />
+1. Find the name of the installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source-from-collection-page.png')} alt="Add source from collection page" style={{border: '1px solid gray'}} width="800" />
 1. Click **Windows Event Log**.<br/><img src={useBaseUrl('img/send-data/windows-event-log-source-icon.png')} alt="Windows event log source icon" style={{border: '1px solid gray'}} width="100" />
 1. Choose **Local** for **Type of Windows Source**.<br/><img src={useBaseUrl('img/send-data/type-windows-event-log-source.png')} alt="Type of windows event log source" style={{border: '1px solid gray'}} width="300" />
 1. Set the following:
-   * **Name.** Type the name you'd like to display for the new Source. 
+   * **Name.** Type the name you'd like to display for the new source. 
      :::note
      Hostname values are parsed and applied to your event logs as `_sourceHost` metadata automatically. The value is parsed from the field `Computer` in your event logs. `Channel` or `LogFile` values are parsed and applied as `_sourceName` metadata automatically. The `_sourceHost` and `_sourceName` metadata fields are supported in log search, but not Live Tail.
      :::
    * **Description** is optional.
-   * **Source Category.** Enter a string used to tag the output collected from this Source with searchable metadata. For example, typing `web_apps` tags all the logs from this Source in the sourceCategory field, so running a search on `_sourceCategory=web_apps` would return logs from this Source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories). You can define a Source Category value using system environment variables, see [Configuring sourceCategory using variables](#configuring-sourcecategory-using-variables) below.
+   * **Source Category.** Enter a string used to tag the output collected from this source with searchable metadata. For example, typing `web_apps` tags all the logs from this Source in the sourceCategory field, so running a search on `_sourceCategory=web_apps` would return logs from this source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories). You can define a Source Category value using system environment variables, see [Configuring sourceCategory using variables](#configuring-sourcecategory-using-variables) below.
    * **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
 
       * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
@@ -52,7 +52,7 @@ To configure a Local Windows Event Log Source:
    * **Windows Event Types.** Select the event types you want to collect:<br/><img src={useBaseUrl('img/send-data/windows-events-types.png')} alt="Windows events types 2021 June" style={{border: '1px solid gray'}} width="500" />
      * **Standard Event Channels**. Select the main checkbox for all types, or individual checkboxes for specific types (Security, Application, and/or System).
      * **Forwarded Events**. See how to [Collect Forwarded Events from a Windows Event Collector](collect-forwarded-events-windows-event-collector.md). Note that this box is not selectable when **Standard Event Channels** is checked.
-     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the Source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event Source, the collector must have version 19.118 or later installed.
+     * **Custom Event Channels** to specify, in a comma-separated list, the channels you'd like to collect from. If you need help finding channels on the machine where the source is installed, see [Windows Event Source Custom Channels](local-windows-event-log-source.md).  To collect from custom event channels in a Local Event source, the collector must have version 19.118 or later installed.
    * Depending on the **Event Format** selected, you'll have different options.
      * **Event Collection Level**. When JSON format is selected you have the option to select:<br/><img src={useBaseUrl('img/send-data/event-levels.png')} alt="Event levels" style={{border: '1px solid gray'}} width="500" />
      * **Complete Message** will ingest the entire event content along with metadata.
@@ -94,7 +94,7 @@ To configure a Local Windows Event Log Source:
 
 1. Click **Save**.
 
-You can return to this dialog and edit the settings for the Source at
+You can return to this dialog and edit the settings for the source at
 any time.
 
 ## Configuring sourceCategory using variables
@@ -102,10 +102,10 @@ any time.
 Sumo Logic collector versions 19.216-22 and later allow you to define Source Category and Source Host metadata values with system environment variables from the host machine.
 
 :::note
-Not all Sources can define a Source Host value.
+Not all sources can define a Source Host value.
 :::
 
-When configuring your Source, specify the system environment variables by prepending sys. and wrapping them in double curly brackets `{{}}` in this form:
+When configuring your source, specify the system environment variables by prepending sys. and wrapping them in double curly brackets `{{}}` in this form:
 
 ```
 {{sys.VAR_NAME}}

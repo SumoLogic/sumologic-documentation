@@ -6,11 +6,11 @@ description: Find and configure Windows event channels for a Local or Remote Win
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-To configure a Local or Remote Windows Event Source, you must identify the channels to collect from. This section explains how to obtain this list of channel names from your systems, and describes channels which the Sumo Logic collector cannot process.
+To configure a Local or Remote Windows Event source, you must identify the channels to collect from. This section explains how to obtain this list of channel names from your systems, and describes channels which the Sumo Logic collector cannot process.
 
 ## Obtaining channel names
 
-To find the available event channels for collection, execute the following PowerShell commands from an administrator PowerShell prompt. Then copy and paste the channel names into Source's Custom Events Channels text box.
+To find the available event channels for collection, execute the following PowerShell commands from an administrator PowerShell prompt. Then copy and paste the channel names into source's Custom Events Channels text box.
 
 <img src={useBaseUrl('img/send-data/window-custom-channels.png')} alt=" Custom Events Channels text box" style={{border: '1px solid gray'}} width="500" />
 
@@ -44,7 +44,7 @@ Circular             1052672        2843 Microsoft-Windows-EapHost/Operational
 Circular             1052672        2496 Microsoft-Client-Licensing-Platform/Admin
 ```
 
-In the output, the `LogName` column contains the channel names to enter, comma-separated, into the Source's Custom Events Channels text box. You do not need to reenter the names of the standard Application, System, or Security logs, which are already selectable via checkboxes.
+In the output, the `LogName` column contains the channel names to enter, comma-separated, into the source's Custom Events Channels text box. You do not need to reenter the names of the standard Application, System, or Security logs, which are already selectable via checkboxes.
 
 For example, to collect events from the top 5 most active channels shown above, select the **Application** and **Security** checkboxes, then enter the following string into the text box:
 

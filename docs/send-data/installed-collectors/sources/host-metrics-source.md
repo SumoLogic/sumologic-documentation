@@ -8,13 +8,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 An installed Sumo Logic collector can collect host metrics pertaining to the local host. The metrics are ingested and become available for metrics visualization. The host metrics are gathered by the open-source [SIGAR library](https://github.com/hyperic/sigar). 
 
-This topic describes how to set up a host metrics Source, and lists the metrics that are collected, and the relevant time intervals. See [JSON Parameters for Installed Sources](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources) for a list of JSON parameters for this Source.
+This topic describes how to set up a host metrics source, and lists the metrics that are collected, and the relevant time intervals. See [JSON Parameters for Installed Sources](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources) for a list of JSON parameters for this source.
 
 :::note
 Host Metrics are available on collector versions 19.155 and later.
 :::
 
-You'll need an installed collector to set up a host metrics Source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and Sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
+You'll need an installed collector to set up a host metrics source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
 
 ## Permission Requirements
 
@@ -40,16 +40,16 @@ A host metric source running on an installed collector on an Amazon EC2 instance
 1. Select **Host Metrics** as the source type.<br/><img src={useBaseUrl('img/send-data/host-metrics-icon.png')} alt="Host Metrics tile" style={{border: '1px solid gray'}} width="600" />
 1. Set the following:
 
-   * **Name**. Enter the name you'd like to display for the new Source. Description is optional. Source name metadata is stored in a searchable field called `_sourceCategory`.
+   * **Name**. Enter the name you'd like to display for the new source. Description is optional. Source name metadata is stored in a searchable field called `_sourceCategory`.
    * **Source Host**. Enter the host name of the machine from which the metrics will be collected.
-   * **Source Category**. Enter any string to tag the output collected from this Source with searchable metadata. For example, enter **firewall** to tag all entries from this Source in a field called `_sourceCategory`. Type `_sourceCategory=firewall` in the Search field to return results from this Source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md).
+   * **Source Category**. Enter any string to tag the output collected from this source with searchable metadata. For example, enter **firewall** to tag all entries from this source in a field called `_sourceCategory`. Type `_sourceCategory=firewall` in the Search field to return results from this source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md).
    * **Fields**. Click the **+Add Field** link to add custom metric metadata. Define the fields you want to associate, providing a name (key) and value for each.
-   * **Scan Interval**. Select the frequency for the Source to scan for host metrics data. Selecting a short interval will increase the message volume and could cause your deployment to incur additional charges. The default is 1 minute.
+   * **Scan Interval**. Select the frequency for the source to scan for host metrics data. Selecting a short interval will increase the message volume and could cause your deployment to incur additional charges. The default is 1 minute.
    * **Metrics**. Select checkboxes for the metrics to collect. By default, all CPU and memory metrics are collected.
      * Select the top level checkbox to select all metrics in that category. A blue checkmark icon <img src={useBaseUrl('img/send-data/icon_blue_checkmark.png')} alt="Blue checkmark" width="20" /> indicates that the category is selected.
      * To select individual metrics, click the right-facing arrow to expand the category and select the individual metrics. The icon changes to <img src={useBaseUrl('img/send-data/icon_blue_minus.png')} alt="Minus mark" width="20" />, as shown in the screenshot.<br/><img src={useBaseUrl('img/send-data/host-metrics-source.png')} alt="Select individual metrics" style={{border: '1px solid gray'}} width="600" />
 
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 ## Collected Metrics
 
@@ -152,7 +152,7 @@ Example: `metric=Disk_WriteBytes | rate`
 
 ### Time Intervals
 
-The time interval determines how frequently the Source is scanned for metrics data. Sumo Logic supports pre-specified time intervals (10 seconds, 15 seconds, 30 seconds, 1 minute, and 5 minutes).
+The time interval determines how frequently the source is scanned for metrics data. Sumo Logic supports pre-specified time intervals (10 seconds, 15 seconds, 30 seconds, 1 minute, and 5 minutes).
 
 You can also specify a time interval in JSON by using the interval parameter, as follows:
 
@@ -164,4 +164,4 @@ The JSON parameter is in milliseconds. We recommend 60 seconds (60000 ms) or lon
 
 Collectors running on Amazon EC2 instances can optionally collect AWS Metadata such as EC2 tags to make it easier to search for Host Metrics.  For more information, see [AWS Metadata Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source.md).
 
-Only one AWS Metadata Source for Metrics is required to collect EC2 tags from multiple hosts.
+Only one AWS Metadata source for Metrics is required to collect EC2 tags from multiple hosts.

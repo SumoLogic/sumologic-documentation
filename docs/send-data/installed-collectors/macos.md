@@ -37,7 +37,7 @@ Open a browser and enter the static URL for your Sumo Logic deployment. See [
 
 Install the collector using either the UI or command line method.
 
-After installing the collector, you can configure Sources from Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector.
+After installing the collector, you can configure sources from Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector.
 
 If necessary, you can use the binary package to install a collector on macOS. See this [Collector FAQ](collector-installation-reference/binary-package-install-a-collector.md) topic for details.
 

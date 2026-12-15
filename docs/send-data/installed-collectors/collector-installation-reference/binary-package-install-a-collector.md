@@ -44,9 +44,9 @@ Before you begin:
 
 ## (Optional) Configure sources
 
-The Collector Management API allows you to pass all Source settings in a JSON file, including Source name, metadata tags, and pointer to the files you want to collect. For instructions, see [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources).
+The Collector Management API allows you to pass all source settings in a JSON file, including Source name, metadata tags, and pointer to the files you want to collect. For instructions, see [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources).
 
-Optionally, you can configure Source using Sumo Logic after the collector has been installed.
+Optionally, you can configure source using Sumo Logic after the collector has been installed.
 
 ## (Optional) Enable FIPS
 

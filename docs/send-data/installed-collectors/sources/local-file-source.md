@@ -7,20 +7,20 @@ description: Create a Local File Source to collect log messages from the same ma
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CollBegin from '../../../reuse/collection-should-begin-note.md';
 
-To collect log messages from files on the same machine where a collector is installed, create a Local File Source.
+To collect log messages from files on the same machine where a collector is installed, create a Local File source.
 
 :::note
 Local file sources for installed collectors (IC) are supported, but Sumo Logic recommends switching to OpenTelemetry (OTEL) source templates for improved scalability, consistency, and future enhancements. To learn more, see [Convert Installed Collector Local File Sources to OpenTelemetry Source Templates](/docs/send-data/installed-collectors/sources/convert-ic-local-file-source-to-otel-st).
 :::
 
-* The Source will run a scan to the target path every two seconds.
+* The source will run a scan to the target path every two seconds.
 * Compressed files that end with the following file extensions are not collected: * tar, bz2, gz, z, zip, jar, war, 7z, rar, exe, dll, xz, or /var/log/(lastlog\|btmp\|wtmp) binary files
 
 :::note
 tar.gz files are supported.
 :::
 
-If you are editing a Source, metadata changes are reflected going forward. Metadata for previously collected logs will not be retroactively changed.
+If you are editing a source, metadata changes are reflected going forward. Metadata for previously collected logs will not be retroactively changed.
 
 For details on the limitations of installed collectors and how they work see About installed collectors.
 
@@ -34,7 +34,7 @@ You can use Terraform to provide a local file source with the [`sumologic_local_
 
 ## Supported encoding for local file sources
 
-Local File Sources can collect logs that use the following encoding:
+Local File sources can collect logs that use the following encoding:
 
 * US-ASCII
 * UTF-8 (default)
@@ -45,7 +45,7 @@ Local File Sources can collect logs that use the following encoding:
 * UTF-32BE
 * UTF-32LE
 
-UTF-16 formats are often used internationally; additionally they are common with logs from Microsoft services, such as MS SQL Server and MS SharePoint. When using UTF-16 encoding, the setting applies to all logs collected by that Source. For example, when using a wildcard path expression, ensure that all the files that meet the filter are using the same content encoding.
+UTF-16 formats are often used internationally; additionally they are common with logs from Microsoft services, such as MS SQL Server and MS SharePoint. When using UTF-16 encoding, the setting applies to all logs collected by that source. For example, when using a wildcard path expression, ensure that all the files that meet the filter are using the same content encoding.
 
 ## Avoiding file contention
 
@@ -54,11 +54,11 @@ When the Sumo Logic collector accesses a log file to read its content, the colle
 ## Configure a Local File Source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the name of the installed collector to which you'd like to add a Source. Click **Add...** then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source.png')} alt="Add source button" style={{border: '1px solid gray'}} width="800" />
-1. Select **Local File** for the Source type.<br/><img src={useBaseUrl('img/send-data/local-file-source-icon.png')} alt="Local file source icon" style={{border: '1px solid gray'}} width="100" />
+1. Find the name of the installed collector to which you'd like to add a source. Click **Add...** then choose **Add Source** from the pop-up menu.<br/><img src={useBaseUrl('img/send-data/add-source.png')} alt="Add source button" style={{border: '1px solid gray'}} width="800" />
+1. Select **Local File** for the source type.<br/><img src={useBaseUrl('img/send-data/local-file-source-icon.png')} alt="Local file source icon" style={{border: '1px solid gray'}} width="100" />
 1. Set the following choices:<br/><img src={useBaseUrl('img/send-data/local-file-source.png')} alt="Local file source" style={{border: '1px solid gray'}} width="600" />
 
-   * **Name**. Type the name you'd like to display for the new Source. Description is optional.
+   * **Name**. Type the name you'd like to display for the new source. Description is optional.
 
    * **File Path**. List the full path to the file you want to collect. For files on Windows systems (not including [Windows Events](local-windows-event-log-source.md)), enter the absolute path including the drive letter. Escape special characters with a backslash (\\). If you are collecting from Windows using CIFS/SMB, see [Prerequisites for Remote Windows Event Log Collection](remote-file-source/prerequisites-windows-remote-file-collection.md). Use a single asterisk wildcard \[\*\] for file or folder names \[var/foo/\*.log\]. Use two asterisks \[\*\*\] to recurse within directories and subdirectories \[var/\*\*/\*.log\]. File paths in both Linux and Windows are case sensitive.
 
@@ -99,12 +99,12 @@ When the Sumo Logic collector accesses a log file to read its content, the colle
 1. Set any of the following options under **Advanced**:
 <img src={useBaseUrl('/img/send-data/advanced-options-local-file-source.png')} alt="Advanced options for log" style={{border: '1px solid gray'}} width="600"/>
 
-   * **Denylist.** Enter the path for files to exclude from the Source collection. Wildcard syntax is allowed when specifying unwanted files. For example, if you are collecting` /var/log/*.log` but do not want to collect `unwanted*.log`, then specify `/var/log/unwanted*.log`. You can also exclude subdirectories, for example, if you are collecting` /var/log/**/*.log` but do not want to collect anything from `/var/log/unwanted `directory, specify `/var/log/unwanted`. You do not need to denylist compressed files that end with the file extensions tar, bz2, gz, z, zip, jar, war, 7z, rar, exe, dll, xz, or /var/log/(lastlog\|btmp\|wtmp) binary files. Sumo Logic, automatically excludes these compressed file extensions when collecting data.  tar.gz files are supported
+   * **Denylist.** Enter the path for files to exclude from the source collection. Wildcard syntax is allowed when specifying unwanted files. For example, if you are collecting` /var/log/*.log` but do not want to collect `unwanted*.log`, then specify `/var/log/unwanted*.log`. You can also exclude subdirectories, for example, if you are collecting` /var/log/**/*.log` but do not want to collect anything from `/var/log/unwanted `directory, specify `/var/log/unwanted`. You do not need to denylist compressed files that end with the file extensions tar, bz2, gz, z, zip, jar, war, 7z, rar, exe, dll, xz, or /var/log/(lastlog\|btmp\|wtmp) binary files. Sumo Logic, automatically excludes these compressed file extensions when collecting data.  tar.gz files are supported
    * **Enable Timestamp Parsing.** This option is selected by default. If it's deselected, no timestamp information is parsed at all.
    * **Time Zone.** There are two options for Time Zone.
      * You can use the time zone present in your log files, and then choose an option in case time zone information is missing from a log message.
      * Or, you can have Sumo Logic completely disregard any time zone information present in logs by forcing a time zone. It's important to have the proper time zone set, no matter which option you choose. If the time zone of logs cannot be determined, Sumo Logic assigns logs UTC; if the rest of your logs are from another time zone your search results will be affected.
-   * **Timestamp Format.** By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a Source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference for more information.
+   * **Timestamp Format.** By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference for more information.
    * **Encoding.** UTF-8 is the default, but you can choose another encoding format from the menu.
    * **Enable Multiline Processing.** See [Collecting Multiline Logs](/docs/send-data/reference-information/collect-multiline-logs.md) for details on multiline processing and its options. This is enabled by default. Use this option if you're working with multiline messages (for example, log4J or exception stack traces). Deselect this option if you want to avoid unnecessary processing when collecting single-message-per-line files (for example, Linux system.log). Choose one of the following:
 
@@ -112,13 +112,13 @@ When the Sumo Logic collector accesses a log file to read its content, the colle
      * **Boundary Regex.** You can specify the boundary between messages using a regular expression. Enter a regular expression that matches the entire first line of every multiline message in your log files.
 
 1. Create any processing rules you'd like for the new Source.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
-You can return to this dialog and edit the settings for the Source at any time.
+You can return to this dialog and edit the settings for the source at any time.
 
 ### Configuring sourceCategory and sourceHost using variables
 
-In collector version 19.216-22 and later, when you configure the sourceCategory and sourceHost for a Docker Log Source or a Docker Stats Source, you can specify the value using variables available from Docker and its host.
+In collector version 19.216-22 and later, when you configure the sourceCategory and sourceHost for a Docker Log source or a Docker Stats source, you can specify the value using variables available from Docker and its host.
 
 You build templates for sourceCategory and sourceHost specifying component variables in this form:
 
@@ -172,18 +172,18 @@ For the collector to continue to monitor the rotated log file the path expressio
 
 ### Overlapping paths
 
-Sources with overlapping File Paths will duplicate ingestion. Each Source independently tracks and collects from its specified File Path.  
+Sources with overlapping File Paths will duplicate ingestion. Each source independently tracks and collects from its specified File Path.  
 
-To not have this happen you can use the Local File Source **Denylist** feature. This allows you to enter a file path to exclude from the Source collection.   
+To not have this happen you can use the Local File source **Denylist** feature. This allows you to enter a file path to exclude from the source collection.   
 
-Otherwise, instead of denylisting certain paths, you can specify specific log formats to include or exclude on each Source with Processing Rules.
+Otherwise, instead of denylisting certain paths, you can specify specific log formats to include or exclude on each source with Processing Rules.
 
 ## Troubleshooting
 
 ### Fingerprint
-To keep track of what it has already sent to the Sumo Logic service, the collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the collector. This fingerprint is then compared to a list of known fingerprints from that Source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
+To keep track of what it has already sent to the Sumo Logic service, the collector tracks a file by its fingerprint (the first 2048 bytes of the file) and by a read pointer that indicates the last line read by the collector. This fingerprint is then compared to a list of known fingerprints from that source. If the fingerprint does not match one in the known list we start reading that file's content from the beginning and send it to Sumo Logic. If a matching fingerprint is found in the list we start reading from the last known byte mark of that file. The collector updates this information approximately every second. A file's fingerprint is retained for some period of time after file deletion, otherwise it is removed.
 
-An issue that could arise is seeing duplicated log messages for a log file that is written to slowly. When a file is slowly written and the first messages in the file are not larger than 2kb the fingerprint for the Source file can be overwritten with each log line, up to the point those first lines add up to 2kb.
+An issue that could arise is seeing duplicated log messages for a log file that is written to slowly. When a file is slowly written and the first messages in the file are not larger than 2kb the fingerprint for the source file can be overwritten with each log line, up to the point those first lines add up to 2kb.
 
 Another possible issue is seeing the collector not ingesting from a file where the first 2kb of the files match another file previously Collected due to fingerprint matching. In this case, the collector believes it has already read from the file and could wait at the last known line collected before we see collection begin again at that point.
 
@@ -191,5 +191,5 @@ To resolve these issues you can adjust the fingerprint size to match your needs.
 
 1. Stop the current collector service/process.
 1. Locate the following collector configuration file, `/<sumo_install_dir>/config/collector.properties`
-1. Add the following parameter to change the default fingerprint size for all Sources on the collector. The number represents bytes: `collector.wildcard.fpSize=2048`
+1. Add the following parameter to change the default fingerprint size for all sources on the collector. The number represents bytes: `collector.wildcard.fpSize=2048`
 1. Restart the collector process/service.
