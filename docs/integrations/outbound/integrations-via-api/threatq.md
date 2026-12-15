@@ -31,7 +31,7 @@ The ThreatQ threat intelligence platform, automates the aggregation, operational
 ## ThreatQ configuration
 
 1. Log in to the ThreatQ.
-1. In the main page, click on the up-right corner in My Account. It opens a page where you can find your **API Credentials - Client ID**.
+1. In the main page, click the up-right corner in My Account. It opens a page where you can find your **API Credentials - Client ID**.
 
 ## Configure ThreatQ in Automation Service and Cloud SOAR
 

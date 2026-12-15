@@ -117,9 +117,9 @@ Follow these steps:
 
 1. Expand the configuration menu in the top right corner by hovering over the gear icon and click **Settings**.
 2. On the left menu expand **Customization** options.
-3. Then click on **Fields**.
+3. Then click **Fields**.
 4. Make sure the **Triage** section is selected.
-5. Click on the button to add a new field.
+5. Click the button to add a new field.
 6. Enter the name (for example: `CSOAR Email ID`).
 7. Make sure the Visible option is selected.
 8. Click **CREATE**.
@@ -148,7 +148,7 @@ Once IMAP is configured you have the possibility to create an Incident associate
 
 Once the playbook is ready, then you can create an Incident Template.
 
-1. In the Automation section click on Incident templates.
+1. In the Automation section click Incident templates.
 2. Click the button to create a new Template or jump to step 3 if you already have one.
 3. Select the template.
 4. Click the button to add a new playbook (more than one playbook can added).
@@ -161,7 +161,7 @@ Once the playbook is ready, then you can create an Incident Template.
 
 At this point you have to create a Daemon Rule.
 
-1. In the Automation section click on Rules.
+1. In the Automation section click Rules.
 2. Click the button to create a new rule.
 3. Fill in all the required fields and click SAVE.
 4. Next we will create a filter.

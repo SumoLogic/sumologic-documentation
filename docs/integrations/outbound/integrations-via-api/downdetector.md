@@ -24,7 +24,7 @@ Updated: April 29, 2026***
 
 ## Downdetector configuration
 
-1. [Log in to Downdetector](https://enterprise.downdetector.com/login/) with your username and password. On the left menu click on API.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/downdetector/downdetector-1.png')} style={{border:'1px solid gray'}} alt="downdetector" width="200"/>
+1. [Log in to Downdetector](https://enterprise.downdetector.com/login/) with your username and password. On the left menu click API.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/downdetector/downdetector-1.png')} style={{border:'1px solid gray'}} alt="downdetector" width="200"/>
 1. Under + sign create your token (Client Secret). 
 1. Make sure to [copy the Client ID and the Client Secret](https://cookbooks.downdetectorapi.com/cookbooks/Generating-tokens-and-credentials.html).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/downdetector/downdetector-2.png')} style={{border:'1px solid gray'}} alt="downdetector" width="600"/>
 

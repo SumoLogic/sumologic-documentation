@@ -139,8 +139,8 @@ Once API permission are added then Admin must consent to a grant these permissio
 1. Sign in to the [Exchange Admin Center (EAC)](https://admin.exchange.microsoft.com/#/).
 2. In the EAC, navigate to **Roles**.
 3. Click **Admin Roles**.
-4. Search for the role **Discovery Management** and click on it.
-5. Click on the **Assign** tab.
+4. Search for the role **Discovery Management** and click it.
+5. Click the **Assign** tab.
 6. Click **+** and search for the user you want to assign the role to.
 7. Click **Save**.
 

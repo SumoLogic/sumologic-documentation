@@ -25,7 +25,7 @@ Axonius is a cybersecurity asset management platform that provides comprehensive
 The API Key and Secret for an Axonius user is available from the [My Account page](https://docs.axonius.com/docs/account-settings).
 
 1. Log in to Axonius with a user account or Service Account whose role has the **API access enabled** permission.
-1. At the bottom of the Navigation toolbar, click on your account avatar. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/axonius/axonius-1.png')} style={{border:'1px solid gray'}} alt="Axonius 1" width="200"/>
+1. At the bottom of the Navigation toolbar, click your account avatar. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/axonius/axonius-1.png')} style={{border:'1px solid gray'}} alt="Axonius 1" width="200"/>
 1. Click **User Settings** and then click the **API Key** tab. Copy the existing API key and secret. To reset them, click **Reset** Key.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/axonius/axonius-2.png')} style={{border:'1px solid gray'}} alt="Axonius reset" width="600"/>
 
 **Enable API Access Permission**
