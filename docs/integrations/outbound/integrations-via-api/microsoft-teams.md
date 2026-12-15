@@ -328,7 +328,7 @@ For the action to work correctly and to avoid permission errors, ensure that one
 * The account must be added as a moderator
 * The account must be added as a team owner
 
-For more information please visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
+For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
 **Send Teams Message Action:**
 
@@ -361,7 +361,7 @@ For the action to work correctly and to avoid permission errors, ensure that one
 * The account must be added as a moderator
 * The account must be added as a team owner
 
-For more information please visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
+For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
 Microsoft Graph API need to be configure as listed the above permissions
 
