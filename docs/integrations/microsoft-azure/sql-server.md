@@ -55,7 +55,7 @@ Follow the below instructions to set up the metric collection:
 
 **Prerequisites**
 
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 
 
 #### Step 1: Configure metrics collection
@@ -216,7 +216,7 @@ This section explains the steps to collect SQL Server logs from a Kubernetes env
 </TabItem>
 <TabItem value="non-k8s">
 
-In Non-Kubernetes environments, Sumo Logic uses the Telegraf operator for SQL Server metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting SQL Server logs. The diagram below illustrates the components of the SQL Server collection in a non-Kubernetes environment. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/sql-nonk8s.png')} alt="Telegraf flow diagram" />
+In Non-Kubernetes environments, Sumo Logic uses the Telegraf operator for SQL Server metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting SQL Server logs. The diagram below illustrates the components of the SQL Server collection in a non-Kubernetes environment. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/sql-nonk8s.png')} alt="Telegraf flow diagram" />
 
 Telegraf uses the [SQL Server input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain SQL Server metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from SQL Server are collected by a [Local File source](/docs/send-data/installed-collectors/sources/local-file-source).
 
@@ -225,11 +225,11 @@ The process to set up collection for SQL Server data is done through the followi
 
 1. Configure Logs Collection
     * Configure logging in SQL Server
-    * Configure Sumo Logic Installed Collector
+    * Configure Sumo Logic installed collector
     * Configure a local file source
     * Save
 2. Configure Metrics Collection
-    * Configure a Hosted Collector
+    * Configure a hosted collector
     * Configure an HTTP Logs and Metrics Source
     * Install Telegraf
     * Configure and start Telegraf
@@ -286,9 +286,9 @@ At this point, the installed collector will start scanning the `ERRORLOG` and se
 
 Set up a Sumo Logic HTTP Source
 
-1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. Configure an HTTP Logs & Metrics source:
-   * On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+   * On the created hosted collector on the Collection Management screen, select **Add Source**.
    * Select **HTTP Logs & Metrics.**
       * **Name.** (Required). Enter a name for the source.
       * **Description.** (Optional).

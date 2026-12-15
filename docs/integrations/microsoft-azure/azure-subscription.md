@@ -34,7 +34,7 @@ Azure service sends monitoring data to Azure Monitor, which can then [stream dat
 
 ### Configure collector
 
-Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
+Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions in [Get your Azure AD B2C tenant name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
 
 ### Configure metrics collection
 
@@ -52,7 +52,7 @@ import AppInstallIndexV2 from '../../reuse/apps/app-install-index-option.md';
 
 As part of the app installation process, the following fields will be created by default:
 
-- `tenant_name`. This field is tagged at the collector level. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
+- `tenant_name`. This field is tagged at the collector level. You can get the tenant name using the instructions in [Get your Azure AD B2C tenant name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
 - `location`. The region to which the resource name belongs.
 - `subscription_name`. name associated with a subscription where the resource is present.
 - `provider_name`. Azure resource provider name (for example, Microsoft.Network).

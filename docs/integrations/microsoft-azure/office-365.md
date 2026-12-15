@@ -101,7 +101,7 @@ This section provides instructions for configuring log collection for the Micros
 
 To collect logs for the Microsoft Office 365 App, do the following:
 
-1. One [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. One [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. One [Microsoft Office 365 Audit Source](/docs/send-data/hosted-collectors/microsoft-source/ms-office-audit-source.md) for each content type you want to collect logs for. For example:
     * Office 365 Azure AD logs
     * Office 365 Exchange logs
@@ -365,7 +365,7 @@ Shows details of non-domain users' accesses, uploads, downloads, and views.
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Office365-SharePoint-SharedContentNon-DomainsActivities.png')} alt="Microsoft Office 365 dashboards" />
 
-To see your data in this dashboard, open the queries for each panel and add your domain to them as mentioned [here](#installing-the-microsoft-office-365-app).
+To see your data in this dashboard, open the queries for each panel and add your domain to them as mentioned in [Installing the Microsoft Office 365 app](#installing-the-microsoft-office-365-app).
 
 **Top 10 Users Sharing Outside Domain**. See the top 10 users sharing content outside the domain in a table chart, including user ID and frequency for the last 7 days.
 
