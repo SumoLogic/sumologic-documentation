@@ -133,14 +133,14 @@ This section has instructions for collecting logs and metrics for the Sumo Logic
 The Sumo Logic [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes) allows you to monitor worker node logs, as well as metrics for the EKS master and worker nodes.
 
 
-### Step 1. Set up and install the Kubernetes app  
+### Step 1. set up and install the Kubernetes app  
 
 The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You need to set up collection and install the Kubernetes app before configuring collection for the EKS - Control Plane app. You will configure log and metric collection during this process.
 
 To set up and install the Kubernetes app, follow the instructions in [this document](/docs/integrations/containers-orchestration/kubernetes).
 
 
-### Step 2. Configure CloudWatch log collection
+### Step 2. configure CloudWatch log collection
 
 To configure Amazon CloudWatch log collection, do the following:
 1. Follow the instructions for [Collecting Amazon CloudWatch Logs](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs).
@@ -164,7 +164,7 @@ All the dashboards are linked to the [monitoring dashboards](/docs/dashboards/ex
 Template variables provide dynamic dashboards that rescope data on the fly. As you apply variables to troubleshoot through your dashboard, you can view dynamic changes to the data for a fast resolution to the root cause. You can use template variables to drill down and examine the data on a granular level. For more information, see the [Filter with template variables](/docs/dashboards/filter-template-variables.md) help page.
 :::
 
-### API Server Audit
+### API server audit
 
 The **EKS - API Server Audit** dashboard displays information on Kubernetes audit logs. Panels provide records of individual users, administrators, or system components affected by your cluster.
 
@@ -179,7 +179,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/EKS-API-Server-Audit-Overview.png')} alt="Amazon EKS" />
 
 
-### API Server
+### API server
 
 The **EKS - API Server** dashboard displays information on the API server logs, the control plane component that exposes the Kubernetes API. Panels show details on the API server errors, warnings, and activities.
 
@@ -202,7 +202,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/EKS-authenticator.png')} alt="Amazon EKS" />
 
 
-### Controller Manager
+### Controller manager
 
 The **EKS - Controller Manager** dashboard displays information on the  controller manager, providing visibility into the core control loops for Kubernetes.
 

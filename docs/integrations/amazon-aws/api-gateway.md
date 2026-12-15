@@ -170,7 +170,7 @@ account=dev region=us-east-1 namespace=aws/apigateway apiname=* apiid stage doma
 
 ## Collecting logs and metrics for AWS API Gateway
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -241,7 +241,7 @@ Call the [UpdateStage](https://docs.aws.amazon.com/apigatewayv2/latest/api-refer
    aws apigatewayv2 update-stage --api-id 9pk1qlmpci --stage-name $default --default-route-settings "{\"DetailedMetricsEnabled\":true}" --output json --region eu-north-1
    ```
 
-### Collect AWS API Gateway Access logs
+### Collect AWS API Gateway access logs
 
 1. Configure the [AWS Kinesis Firehose for Logs Source](/docs/send-data/hosted-collectors/amazon-aws/aws-kinesis-firehose-logs-source/#create-an-aws-kinesis-firehose-for-logssource).
    1. **Name**. Enter a name to display the new Source.
@@ -506,7 +506,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an `account` field that maps to the alias you set for each sub account. For example, if you used the `dev` alias for an AWS account with ID `528560886094` and the `prod` alias for an AWS account with ID `567680881046`, your parse expression would look like this:
 
@@ -538,7 +538,7 @@ As part of the app installation process, the following **content** will be creat
 - `apiname` API Gateway API name.
 - `apiid` API Gateway API id.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityAPIGatewayCloudTrailLogsFER** to extract fields `accountid`, `namespace`, `region`, and `apiname` from CloudTrail logs will be created as a part of app installation.
 
@@ -587,7 +587,7 @@ Use these dashboards to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-API-Gateway/3.-AWS-API-Gateway-Overview-WebSocket-API.png' alt="Overview (WebSocket API)" />
 
-### Access Logs
+### Access logs
 
 Access logs contains information about who has accessed your API and how the caller accessed the API.
 To populate the dashboards, you need to explicitly [enable access logs](#collect-aws-api-gateway-access-logs).
@@ -616,7 +616,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-API-Gateway/5.-AWS-API-Gateway-Access-Logs-Errors.png' alt="Access logs - Errors" />
 
-### Audit Events
+### Audit events
 
 The **AWS API Gateway - Audit Events** dashboard provides detailed audit insights into API Gateway events by various dimensions including event names, trends, regions, user agents, and recipient account IDs.
 
@@ -629,7 +629,7 @@ Use these dashboards to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-API-Gateway/6.-AWS-API-Gateway-Audit-Events.png' alt="Audit Events" />
 
-### Latency and Cache
+### Latency and cache
 
 The **AWS API Gateway - Latency, Cache** dashboards provides insights into API Gateway performance including API requests, latency, integration latency, and its statistics, API cache hits, and back-end cache misses.
 
@@ -673,7 +673,7 @@ Use these dashboards to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-API-Gateway/4.-AWS-API-Gateway-Errors-HTTP-and-WebSocket-API.png' alt="Errors (HTTP and WebSocket API)" />
 
-### Enhanced Monitoring
+### Enhanced monitoring
 
 The **AWS API Gateway - Enhanced Monitoring** dashboards provides detailed insights into API Gateway performance throughout your infrastructure, including the number and types of API calls, API resources, cache hits, and misses, latency averages, data processed, and errors by HTTP method, resource and stage.
 
@@ -721,13 +721,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS API Gateway - High WAF Errors` | This alert fires when there are too many API requests (>5%) with WAF errors within 5 minutes. | Count > 5 | Count < = 5 |
 | `AWS API Gateway - High WAF Latency` | This alert fires when we detect the high WAF latency for the REST and WebSocket API requests in a stage within 5 minutes. | Count > 1000 | Count < = 1000 |
 
-## Upgrade/Downgrade the AWS API Gateway app (Optional)
+## Upgrade/Downgrade the AWS API Gateway app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS API Gateway app (Optional)
+## Uninstalling the AWS API Gateway app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

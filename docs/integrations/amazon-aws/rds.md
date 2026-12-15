@@ -126,7 +126,7 @@ The Sumo Logic app for Amazon RDS uses the following logs and metrics:
 ```
 </details>
 
-### Sample Database CloudWatch logs
+### Sample database CloudWatch logs
 
 <details>
 <summary>Recent Warning Events (Error Logs - MySQL)</summary>
@@ -335,7 +335,7 @@ account=* region=* namespace=aws/rds proxyname=* _sourceHost=/aws/rds/proxy/* "D
 
 ## Collecting logs and metrics for Amazon RDS
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -467,7 +467,7 @@ Applied at: Ingest Time
 Scope (Specific Data): _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub-account. For example, if you used the `“dev”` alias for an AWS account with ID `"528560886094"` and the `“prod”` alias for an AWS account with ID `"567680881046"`, your parse expression would look like:
 
@@ -501,13 +501,13 @@ As part of the app installation process, the following **content** will be creat
 - `dBClusterIdentifier` The identifier of the RDS DB cluster.
 - `proxyname` The name of the RDS Proxy.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityRDSCloudTrailLogsFER** to extract fields `region`, `namespace`, `dBInstanceIdentifier`, `dBClusterIdentifier`, `dbidentifier`, `proxyname`, and `accountid` will be created as a part of app installation.
 
 The FER **AwsObservabilityRDSCloudWatchLogsFER** to extract fields `namespace`, `dbidentifier`, and `proxyname` will be created as a part of app installation.
 
-#### Metric Rules
+#### Metric rules
 
 The Metric Rules **AwsObservabilityRDSClusterMetricsRule** and **AwsObservabilityRDSInstanceMetricsRule** for the aws/rds namespace will be created as a part of app installation.
 
@@ -530,7 +530,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/01.-Amazon-RDS-Overview.png' alt="Amazon RDS - Overview" style={{border: '1px solid gray'}} width="800" />
 
-### CloudTrail Audit Events
+### CloudTrail audit events
 
 The **Amazon RDS - CloudTrail Audit Events** dashboard provides insights into audit events of your database instances and clusters.
 
@@ -542,7 +542,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/02.-Amazon-RDS-CloudTrail-Audit-Events.png' alt="Amazon RDS - CloudTrail Audit Events" style={{border: '1px solid gray'}} width="800" />
 
-### Non-Describe CloudTrail Audit Events
+### Non-Describe CloudTrail audit events
 
 The **Amazon RDS - Non-Describe CloudTrail Audit Events** dashboard provides statistical and detailed insights into Non-Describe DB Instance, Snapshot, Cluster, and Security group events.
 
@@ -554,7 +554,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/03.-Amazon-RDS-Non-Describe-CloudTrail-Audit-Events.png' alt="Amazon RDS - Non-Describe CloudTrail Audit Events" style={{border: '1px solid gray'}} width="800" />
 
-### Overview By Database Instance
+### Overview by database instance
 
 The **Amazon RDS - Overview By Database Instance** dashboard provides insights into resource statistics and utilization per database instance throughout your infrastructure. Panels display data for CPU, memory, latency, storage, and network throughput per database instance.
 
@@ -564,7 +564,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/01.-Amazon-RDS-Overview-By-Database-Instance.png' alt="Amazon RDS - Overview By Database Instance" style={{border: '1px solid gray'}} width="800" />
 
-### Performance Insights   
+### Performance insights   
 
 The **Amazon RDS - Performance Insights** dashboard provides intuitive performance data from throughout your RDS infrastructure across CPU load, non-CPU load, active sessions, and performance trends.
 
@@ -575,7 +575,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/02.-Amazon-RDS-Performance-Insights.png' alt="Amazon RDS - Performance Insights" style={{border: '1px solid gray'}} width="800" />
 
-### 03. Amazon RDS Aurora Generic
+### 03. Amazon RDS Aurora generic
 
 The **Amazon RDS - Aurora Generic** dashboard provides generic AWS Aurora performance statistics across your infrastructure for uptime, replica lag, latency, network throughput, volume, and storage.
 
@@ -601,7 +601,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/04.-Amazon-RDS-Aurora-MySQL.png' alt="Amazon RDS - Aurora MySQL" style={{border: '1px solid gray'}} width="800" />
 
-### Aurora MySQL Global Database and BackTrack Activity
+### Aurora MySQL global database and BackTrack activity
 
 The **Amazon RDS - Aurora MySQL Global Database and BackTrack Activity** dashboard provides insights into Aurora MySQL performance data from across your infrastructure for Global Database activity and Backtrack activity.
 
@@ -815,7 +815,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/22.-Amazon-RDS-Oracle-Logs-Listener-Troubleshooting.png' alt="Amazon RDS - Oracle Logs Listener Troubleshooting" style={{border: '1px solid gray'}} width="800" />
 
-## Viewing the RDS Proxy dashboards
+## Viewing the RDS proxy dashboards
 
 ### Proxy - Overview
 
@@ -930,13 +930,13 @@ These alerts are available for the Amazon RDS app.
 | `Amazon RDS PostgreSQL - Statement Timeouts` | This alert fires when we detect Postgres logs show statement timeouts. | Count > 0 | Count &lt;= 0 |
 | `Amazon RDS - Unencrypted RDS resources created` | This alert fires when an CreateDBCluster or CreateDBInstance CloudTrail event is detected where StorageEncrypted is not set to true, indicating an unencrypted RDS resource was created. | Count >= 1 | Count < 1 |
 
-## Upgrade/Downgrade the Amazon RDS app (Optional)
+## Upgrade/Downgrade the Amazon RDS app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon RDS app (Optional)
+## Uninstalling the Amazon RDS app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

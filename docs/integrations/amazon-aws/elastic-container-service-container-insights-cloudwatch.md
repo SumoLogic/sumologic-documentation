@@ -307,7 +307,7 @@ _sourceCategory=ecs* (DeleteCluster or DeleteService or DeregisterContainerInsta
 
 ## Collecting logs and metrics for Amazon ECS
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -373,7 +373,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an "account" field that maps to the alias you set for each sub-account. For example, if you used the `"dev"` alias for an AWS account with ID `"528560886094"` and the `"prod"` alias for an AWS account with ID `"567680881046"`, your parse expression would look like this:
 
@@ -439,7 +439,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon ECS Service is AWS/ECS.
 - `clustername` The name of the ECS cluster.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityECSCloudTrailLogsFER** to extract fields `region`, `namespace`, `clustername`, and `accountid` will be created as part of app installation.
 
@@ -455,7 +455,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Cluster Overview
+### Cluster overview
 
 The **Amazon ECS - Cluster Overview** dashboard provides an overview of CPU and memory utilization, CPU and memory reservation percentages, network I/O (incoming and outgoing bytes), storage read/write activity, the number of EC2 instances registered, and task and service counts across all ECS clusters.
 
@@ -467,7 +467,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Cluster-Overview.png' alt="Amazon ECS - Cluster Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Container Insights Cluster Overview
+### Container Insights cluster overview
 
 The **Amazon ECS - Container Insights Cluster Overview** dashboard provides Container Insights metrics for ECS clusters, including task, service, EC2 instance counts, network I/O (incoming and outgoing bytes), and storage read/write activity.
 
@@ -479,7 +479,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Container-Insights-Cluster-Overview.png' alt="Amazon ECS - Container Insights Cluster Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Cluster Resource Reservation
+### Cluster resource reservation
 
 The **Amazon ECS - Cluster Resource Reservation** dashboard provides detailed insights into the average utilization of CPU, memory, and GPU reservations for a given ECS cluster.
 
@@ -491,7 +491,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Cluster-Resource-Reservation.png' alt="Amazon ECS - Cluster Resource Reservation" style={{border: '1px solid gray'}} width="800" />
 
-### Service Overview
+### Service overview
 
 The **Amazon ECS - Service Overview** dashboard provides an overview of ECS service-level standard CloudWatch metrics, including total service count, average CPU and memory utilization percentages, and CPU/memory utilization trends by service.
 
@@ -503,7 +503,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Service-Overview.png' alt="Amazon ECS - Service Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Container Insights Service Overview
+### Container Insights service overview
 
 The **Amazon ECS - Container Insights Service Overview** dashboard provides Container Insights metrics for ECS services, including running, desired and pending task counts, deployments, task sets, network I/O (incoming and outgoing bytes), and storage read/write activity.
 
@@ -515,7 +515,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Container-Insights-Service-Overview.png' alt="Amazon ECS - Container Insights Service Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Tasks Definition Family Overview
+### Tasks definition family overview
 
 The **Amazon ECS - Tasks Definition Family Overview** dashboard provides an overview of ECS task definition families, including the total family count, task counts by family, CPU and memory utilization, and storage read/write activity.
 
@@ -527,7 +527,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Tasks-Definition-Family-Overview.png' alt="Amazon ECS - Tasks Definition Family Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Tasks Definition Family Performance Monitoring
+### Tasks definition family performance monitoring
 
 The **Amazon ECS - Tasks Definition Family Performance Monitoring** dashboard provides trends around CPU and memory utilization, network I/O (incoming and outgoing bytes), and storage read/write activity for ECS task definition families.
 
@@ -538,7 +538,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Tasks-Definition-Family-Performance-Monitoring.png' alt="Amazon ECS - Tasks Definition Family Performance Monitoring" style={{border: '1px solid gray'}} width="800" />
 
-### Task Definition Family Resource Reservation
+### Task definition family resource reservation
 
 The **Amazon ECS - Task Definition Family Resource Reservation** dashboard provides detailed insights into the average CPU and memory reservation utilization across ECS task definition families.
 
@@ -549,7 +549,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Task-Definition-Family-Resource-Reservation.png' alt="Amazon ECS - Task Definition Family Resource Reservation" style={{border: '1px solid gray'}} width="800" />
 
-### Tasks Overview
+### Tasks overview
 
 The **Amazon ECS - Tasks Overview** dashboard provides an overview of task-level CPU and memory utilization, network I/O (incoming and outgoing bytes), storage read/write activity, and tasks with dropped packets and network errors.
 
@@ -561,7 +561,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Tasks-Overview.png' alt="Amazon ECS - Tasks Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Container Overview
+### Container overview
 
 The **Amazon ECS - Container Overview** dashboard provides an overview of container-level CPU and memory utilization, network I/O (incoming and outgoing bytes), storage read/write activity, container status trends, and tasks with dropped packets and network errors.
 
@@ -573,7 +573,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Container-Overview.png' alt="Amazon ECS - Container Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Container Logs
+### Container logs
 
 The **Amazon ECS - Container Logs** dashboard provides detailed information on container-level log activity, including error trends by cluster and container, top 10 errors, recent errors, and recent container log events.
 
@@ -609,7 +609,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-ECS-with-Container-Insights/Amazon-ECS-Fargate-LaunchType.png' alt="Amazon ECS - Fargate LaunchType" style={{border: '1px solid gray'}} width="800" />
 
-### Container Insight Audit Events
+### Container insight audit events
 
 The **Amazon ECS - Container Insight Audit Events** dashboard provides insights into changes in your ECS environment, including the top IAM users and the locations of events. The dashboard also shows the created, updated, and deleted events over time, along with details on the top 10 AWS Identity and Access Management users and the last 20 Container Registration and Deregistration Events.
 
@@ -637,13 +637,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon ECS Container Insights - No Running Tasks in Service` | This alert fires when a service has no running tasks for 5 minutes, indicating the service is unavailable and not serving traffic. | Count < 1 | Count >= 1 |
 | `Amazon ECS Container Insights - High CPU Reservation` | This alert fires when the average CPU reservation within a 5-minute interval for a cluster is high (>=85%), indicating the cluster is running out of capacity to schedule new tasks. | Count >= 85 | Count < 85 |
 
-## Upgrade/Downgrade the Amazon ECS (Container Insights and CloudWatch) app (Optional)
+## Upgrade/Downgrade the Amazon ECS (Container Insights and CloudWatch) app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon ECS (Container Insights and CloudWatch) app (Optional)
+## Uninstalling the Amazon ECS (Container Insights and CloudWatch) app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

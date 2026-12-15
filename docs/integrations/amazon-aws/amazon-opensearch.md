@@ -244,13 +244,13 @@ Sumo Logic supports several methods for collecting logs from Amazon CloudWatch. 
 4. **Metadata**. Add an account field to the source and assign it a value that is a friendly name/alias to your AWS account from which you are collecting metrics. The account field allows you to query metrics.  
 5. Click **Save**.
 
-### Configure field in Field Schema
+### Configure field in field schema
 
 1. [New UI](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**.  <br/>[Classic UI](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
 2. Search for the `domainname` field.  
 3. If not present, create it. Learn how to create and manage fields [here](/docs/manage/fields/#manage-fields).
 
-### Configure Field Extraction Rule(s)
+### Configure field extraction rule(s)
 
 Create a Field Extraction Rule for CloudTrail Logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule/).
 
@@ -268,7 +268,7 @@ Scope (Specific Data): account=* eventName eventSource "es.amazonaws.com"
 | fields region, namespace, domainname, accountid
 ```
 
-#### Create/Update Field Extraction Rule(s) for OpenSearch CloudWatch logs
+#### Create/Update field extraction rule(s) for OpenSearch CloudWatch logs
 
 ```metrics
 Rule Name: AwsObservabilityOpenSearchCloudWatchLogsFER
@@ -285,7 +285,7 @@ account=* region=* _sourceHost=/aws/OpenSearchService/*
 | fields namespace, domainname
 ```
 
-### Collecting Centralized AWS CloudTrail logs
+### Collecting centralized AWS CloudTrail logs
 
 In case you have a centralized collection of CloudTrail logs and are ingesting them from all accounts into a single Sumo Logic CloudTrail log source, create the following Field Extraction Rule to map a proper AWS account(s) friendly name/alias. Create it if not already present or update it as required.
 
@@ -332,7 +332,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/01.-Amazon-OpenSearch-Overview.png')} alt="Fields" />
 
-### Performance Overview
+### Performance overview
 
 The **Amazon OpenSearch - Performance Overview** dashboard provides a comprehensive view of the OpenSearch cluster's health, performance, and resource utilization. It offers real-time insights into cluster status, CPU and memory usage, storage metrics, document management, and read/write latencies across multiple domains.
 
@@ -346,7 +346,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/02.-Amazon-OpenSearch-Performance-Overview.png')} alt="Fields" />
 
-### CloudTrail Audit Events
+### CloudTrail audit events
 
 The **Amazon Opensearch - CloudTrail Audit Events** dashboard provides insights across CloudTrail events across location, status, and topic names.
 
@@ -396,7 +396,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/06.-Amazon-OpenSearch-Slow-Logs-Queries.png')} alt="Fields" />
 
-### Domain Name (Cluster) Performance
+### Domain name (cluster) performance
 
 The **Amazon OpenSearch - Domain Name (Cluster) Performance** dashboard provides a comprehensive view of cluster performance and resource utilization across different domains. It offers insights into node count, CPU and memory usage, request patterns, and storage metrics for OpenSearch clusters.
 
@@ -409,7 +409,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/07.-Amazon-OpenSearch-Domain-Name-Cluster-Performance.png')} alt="Fields" />
 
-### Nodes Performance
+### Nodes performance
 
 The **Amazon OpenSearch - Nodes Performance** dashboard provides a detailed view of node-level performance metrics for OpenSearch clusters across different domains. It offers insights into search and indexing operations, threadpool activities, and overall cluster health, allowing for granular monitoring and troubleshooting of OpenSearch nodes.  
 
@@ -422,7 +422,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/08.-Amazon-OpenSearch-Nodes-Performance.png')} alt="Fields" />
 
-### EBS Volume Performance
+### EBS volume performance
 
 The **Amazon OpenSearch - EBS Volume Performance** dashboard provides a comprehensive view of the performance metrics for Amazon Elastic Block Store (EBS) volumes associated with OpenSearch clusters. It displays various key performance indicators such as read and write latency, I/O operations per second (IOPS), throughput, burst balance, and disk queue depth.
 
@@ -435,7 +435,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-OpenSearch/09.-Amazon-OpenSearch-EBS-Volume-Performance.png')} alt="Fields" />
 
-### Cache Performance
+### Cache performance
 
 The **Amazon OpenSearch - Cache Performance** dashboard provides insights into cache performance, evictions, capacity, and memory usage, which are crucial for maintaining the optimal performance of OpenSearch clusters.
 
@@ -464,13 +464,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon OpenSearch - Unassigned Primary Shards Detected` | This alert is triggered when the cluster status is critical, indicating that at least one primary shard and its replicas are not allocated. This signifies a non-functional cluster and potential data loss. | Count > = 1 | Count < 1 |
 | `Amazon OpenSearch - Unassigned Replica Shards Detected` | This alert is triggered when all primary shards are active but one or more replica shards are not allocated to a node. This compromises high availability. | Count > = 1 | Count < 1 |
 
-## Upgrade/Downgrade the Amazon OpenSearch app (Optional)
+## Upgrade/Downgrade the Amazon OpenSearch app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon OpenSearch app (Optional)
+## Uninstalling the Amazon OpenSearch app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

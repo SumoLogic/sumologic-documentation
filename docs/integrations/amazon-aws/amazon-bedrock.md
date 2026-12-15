@@ -319,7 +319,7 @@ Sumo Logic supports several methods for collecting logs from Amazon CloudWatch. 
 1. Search for the `modelId` field.
 1. If not present, create it. Learn how to create and manage fields [here](/docs/manage/fields#manage-fields).
 
-### Configure Field Extraction Rule(s)
+### Configure field extraction rule(s)
 
 Create a Field Extraction Rule for CloudTrail Logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -338,7 +338,7 @@ json "eventSource", "awsRegion", "recipientAccountId" as event_source, region, a
 | fields accountid, region, namespace, modelId
 ```
 
-#### Create/Update Field Extraction Rule(s) for Bedrock CloudWatch logs
+#### Create/Update field extraction rule(s) for Bedrock CloudWatch logs
 
 ```metrics
 Rule Name: AwsObservabilityBedrockCloudWatchLogsFER
@@ -355,7 +355,7 @@ if (isEmpty(namespace),"unknown",namespace) as namespace
 | fields namespace, modelId
 ```
 
-### Collecting Centralized AWS CloudTrail logs
+### Collecting centralized AWS CloudTrail logs
 
 In case you have a centralized collection of CloudTrail logs and are ingesting them from all accounts into a single Sumo Logic CloudTrail log source, create the following Field Extraction Rule to map a proper AWS account(s) friendly name/alias. Create it if not already present / update it as required.
 
@@ -409,7 +409,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-Overview.png')} alt="Amazon Bedrock dashboard" style={{border: '1px solid gray'}} />
 
-### CloudTrail Audit Overview
+### CloudTrail audit overview
 
 The **Amazon Bedrock - CloudTrail Audit Overview** dashboard provides a record of actions taken by a user, role, or AWS service in Amazon Bedrock. CloudTrail captures all API calls for Amazon Bedrock as events.
 
@@ -421,7 +421,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-CloudTrail-Audit-Overview.png')} alt="Amazon Bedrock dashboard" style={{border: '1px solid gray'}} />
 
-### Model Invocation Log Analysis
+### Model invocation log analysis
 
 The **Amazon Bedrock - Model Invocation Log Analysis** dashboard provides insights into audit events of your invocation logs, model input data, and model output data for all invocations in your AWS account used in Amazon Bedrock.
 
@@ -432,7 +432,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-Model-Invocation-Log-Analysis.png')} alt="Amazon Bedrock dashboard" style={{border: '1px solid gray'}} />
 
-### Runtime Performance Monitoring
+### Runtime performance monitoring
 
 The **Amazon Bedrock - Runtime Performance Monitoring** dashboard provides statistical insights into runtime model invocation metrics.
 
@@ -458,13 +458,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Bedrock - High Number of Access Denied Errors` | This alert is triggered when there is a spike in AccessDeniedException errors in CloudTrail for the Bedrock service. This could indicate misconfigured IAM policies or a potential security threat. | Count > 5 | Count < = 5 |
 | `Amazon Bedrock - Model Invocation Server Error Detection` | This alert is triggered when the number of server-side errors from model invocations increases more than a configurable value (Default 5). This can indicate issues with the service, your input data, or permissions. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Amazon Bedrock app (Optional)
+## Upgrade/Downgrade the Amazon Bedrock app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Bedrock app (Optional)
+## Uninstalling the Amazon Bedrock app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

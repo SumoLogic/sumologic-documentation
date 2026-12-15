@@ -65,7 +65,7 @@ Statistic=Sum | sum by account, region, namespace, loadbalancername
 
 ## Collecting logs and metrics for AWS Classic Load Balancer
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -89,7 +89,7 @@ Follow the steps below to add custom metadata [fields](/docs/manage/fields) with
       * You will have the option to automatically add or enable the field.
       * If a field is sent but not present or enabled in the schema, it is ignored and marked as **Dropped**.
 
-### Collect AWS Classic Load Balancer Access logs
+### Collect AWS Classic Load Balancer access logs
 
 #### Prerequisites
 
@@ -142,7 +142,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an `account` field that maps to the alias you set for each sub account. For example, if you used the `dev` alias for an AWS account with ID `528560886094` and the `prod` alias for an AWS account with ID `567680881046`, your parse expression would look like this:
 
@@ -173,7 +173,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for AWS Classic Load Balancer Service is AWS/ELB.
 - `loadbalancername` Classic Load Balancer name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityCLBAccessLogsFER** to extract fields `loadbalancername` and `namespace` from access logs will be created as a part of app installation.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/1.-AWS-Classic-Load-Balancer-Overview.png' alt="AWS Classic Load Balancer - Overview" style={{border: '1px solid gray'}} width="800" />
 
 
-### Response Analysis
+### Response analysis
 
 The **AWS Classic Load Balancer - Response Analysis** dashboard provides insights into how your load balancers respond to clients.
 
@@ -208,7 +208,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/1.-AWS-Classic-Load-Balancer-Response-Analysis.png' alt="AWS Classic Load Balancer - Response Analysis" style={{border: '1px solid gray'}} width="800" />
 
 
-### Backend Response Analysis
+### Backend response analysis
 
 The **AWS Classic Load Balancer - Backend Response Analysis** dashboard provides insights into how various backend servers respond to client requests.
 
@@ -218,7 +218,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/2.-AWS-Classic-Load-Balancer-Backend-Response-Analysis.png' alt="AWS Classic Load Balancer - Backend Response Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### Latency Overview
+### Latency overview
 
 The **The AWS Classic Load Balancer - Latency Overview** dashboard provides insights into load balancers response times and availability zones, including backend log response times.
 
@@ -229,7 +229,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/3.-AWS-Classic-Load-Balancer-Latency-Overview.png' alt="AWS Classic Load Balancer - Latency Overview" style={{border: '1px solid gray'}} width="800" />
 
 
-### Latency Details  
+### Latency details  
 
 The **The AWS Classic Load Balancer - Latency Details** dashboard provides insights into client latency by domain and ELB server and processing times by ELB server throughout your infrastructure.
 
@@ -237,7 +237,7 @@ Use this dashboard to troubleshoot load balancer performance via detailed views 
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/4.-AWS-Classic-Load-Balancer-Latency-Details.png' alt="AWS Classic Load Balancer - Latency Details" style={{border: '1px solid gray'}} width="800" />
 
-### Connection and Host Status
+### Connection and host status
 
 The **AWS Classic Load Balancer - Connection and Host Status** dashboard provides insights into active and rejected connections, backend connection errors, and healthy and unhealthy hosts.
 
@@ -247,7 +247,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/5.-AWS-Classic-Load-Balancer-Connections-and-Host-Status.png' alt="AWS Classic Load Balancer - Connections and Host Status" style={{border: '1px solid gray'}} width="800" />
 
-### Requests and Processed Bytes  
+### Requests and processed bytes  
 
 The **AWS Classic Load Balancer - Requests and Processed Bytes** dashboard provides insights into client requests, network traffic, and processed data.
 
@@ -257,7 +257,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/6.-AWS-Classic-Load-Balancer-Requests-and-Processed-Bytes.png' alt="AWS Classic Load Balancer - Requests and Processed Bytes" style={{border: '1px solid gray'}} width="800" />
 
-### Threat Intel
+### Threat intel
 
 The **AWS Classic Load Balancer - Threat Intel** dashboard provides insights into incoming requests from malicious sources determined via Sumo Logic [threat intelligence](/docs/security/threat-intelligence/). Dashboard panels show detailed information on malicious IPs and the malicious confidence of each threat.
 
@@ -267,7 +267,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSClassicLoadBalancer/7.-AWS-Classic-Load-Balancer-Threat-Intel.png' alt="AWS Classic Load Balancer - Threat Intel" style={{border: '1px solid gray'}} width="800" />
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **AWS Classic Load Balancer - CloudTrail Audit** dashboard provides a comprehensive overview of activities through CloudTrail audit logs. It visualizes successful and failed events globally, event trends, error details, and user activities, offering insights into load balancer performance, security, and usage patterns.
 
@@ -298,13 +298,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS Classic Load Balancer - Spillover Count` | This alert fires when a Classic load balancer spillover count is greater than 0 within a 5 minute interval, indicating that the surge queue is full and new connections are being rejected. | Count > 0 | Count < = 0 |
 | `AWS Classic Load Balancer - High Unhealthy Host Count` | This alert fires when the unhealthy host percentage for a Classic load balancer is greater than or equal to 50% within a 5 minute interval. | Count > = 50 | Count < 50 |
 
-## Upgrade/Downgrade the AWS Classic Load Balancer app (Optional)
+## Upgrade/Downgrade the AWS Classic Load Balancer app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS Classic Load Balancer app (Optional)
+## Uninstalling the AWS Classic Load Balancer app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

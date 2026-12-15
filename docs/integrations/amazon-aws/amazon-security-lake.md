@@ -254,7 +254,7 @@ The **Network - Web and HTTP Activity** dashboard provides visibility into OCSF 
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonSecurityLake/Amazon-Security-Lake-Network-Web-and-HTTP-Activity.png')} alt="Amazon Security Lake Network Web and HTTP Activity" />
 
-### System Activity Overview
+### System activity overview
 
 The **System Activity Overview** dashboard provides a consolidated view of endpoint and host telemetry normalized into the OCSF System Activity category. It tracks event volume by event type, severity, outcome, operating system, host, and reporting product, while highlighting high, critical, and fatal system events. Trend charts reveal system event volume patterns over time, and a recent event summary enables rapid triage of the latest host-level activity.
 
@@ -291,13 +291,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Security Lake - Event from Embargoed Geo Location Detected`      | This alert is triggered when events originating from embargoed or restricted geographic locations are detected. Such activity may indicate a policy violation, unauthorized access, or attempts to bypass geographic access controls.                               | Critical                                        | Count > 0       |
 | `Amazon Security Lake - Critical Severity Event Detected`                | This alert is triggered when security events with Critical, High, or Fatal severity levels are detected in Amazon Security Lake data. These events may indicate significant security risks and should be reviewed promptly.                                         | Critical                                        | Count > 0       |
 
-## Upgrading/Downgrading the Amazon Security Lake app (Optional)
+## Upgrading/Downgrading the Amazon Security Lake app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Security Lake app (Optional)
+## Uninstalling the Amazon Security Lake app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

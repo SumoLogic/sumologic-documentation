@@ -49,17 +49,17 @@ account={{account}} region CostUsd CostType StartDate EndDate MetricType Granula
 | limit 10
 ```
 
-## Create a AWS Cost Explorer Collector Source
+## Create a AWS Cost Explorer collector source
 
 When you create an AWS Cost Explorer collector Source, you add it to an existing Sumo Logic hosted collector. Before creating the Source, you'll need to add a Field-in-Field Schema, Field Extraction Rules, and [identify or create the hosted collector you want to use](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-## Field-in-Field Schema
+## Field-in-Field schema
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
 1. Search for the **account** and **linkedaccount** field.
 1. If not present, create it. Learn how to create and manage fields [here](/docs/manage/fields#manage-fields).
 
-## Field Extraction Rules
+## Field extraction rules
 Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
 
 * **Rule Name:** AWSCostExplorerFER
@@ -75,7 +75,7 @@ Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to cr
   | if (LinkedAccount = "987654321",  "infraprod", LinkedAccount ) as LinkedAccount
   ```
 
-## Configure an AWS Cost Explorer Source
+## Configure an AWS Cost Explorer source
 
 To configure an AWS Cost Explorer Source:
 
@@ -119,7 +119,7 @@ To configure an AWS Cost Explorer Source:
 1. Add **[Processing Rules](/docs/send-data/collection/processing-rules)**.
 1. Click **Submit** when complete.
 
-## Installing the AWS Cost Explorer App
+## Installing the AWS Cost Explorer app
 
 Now that you have set up a collection for AWS Cost Explorer, install the Sumo Logic App to use the pre-configured dashboards that provide visibility into your environment for real-time analysis of overall usage.
 
@@ -127,7 +127,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing AWS Cost Explorer Dashboards
+## Viewing AWS Cost Explorer dashboards
 
 This section provides examples and descriptions for each of the AWS Cost Explorer pre-configured dashboards.
 

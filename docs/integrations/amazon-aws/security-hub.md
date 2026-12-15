@@ -99,7 +99,7 @@ AWS Security Hub CSPM forwarder creates a Lambda function along with an [Identit
 
 The configuration is defined using [SAM specification](https://docs.aws.amazon.com/lambda/latest/dg/serverless_app.html) and published in [AWS Serverless Application Repository](https://aws.amazon.com/serverless/serverlessrepo/).
 
-#### Step 1: Enable Sumo Logic as a Finding Provider
+#### Step 1: Enable Sumo Logic as a finding provider
 
 AWS Security Hub CSPM detects and consolidates those security findings from the supported AWS services that are generated after Security Hub is enabled in your AWS accounts. This section demonstrates how to enable Sumo Logic as an AWS Finding Provider (FP) to communicate with AWS Security Hub CSPM.
 
@@ -119,7 +119,7 @@ To deploy the AWS Security Hub CSPM forwarder, do the following:
 3. Select the **Show apps that create custom IAM roles or resource policies** checkbox, click the **sumo-logic-securityhub-forwarder** app link, and then click **Deploy**.
 4. After the stack is deployed, go to **CloudFormation > Stacks > Stack details > Outputs** and copy the value of **SecurityHubForwarderApiUrl**. This is the API Gateway endpoint.
 
-#### Step 3: Create a Webhook connection
+#### Step 3: Create a webhook connection
 
 This section demonstrates how to create a Webhook connection to trigger an AWS Lambda function.
 
@@ -230,7 +230,7 @@ For efficiency and seamless integration, Method 1 using AWS EventBridge is prefe
 
 Before collecting logs, ensure that Security Hub is enabled on your AWS account. For more information, see the AWS Security Hub CSPM documentation for [Setting Up AWS Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-settingup.html).
 
-### Method 1: Security Hub CSPM > EventBridge > Sumo Logic via HTTP (Preferred)
+### Method 1: Security Hub CSPM > EventBridge > Sumo Logic via HTTP (preferred)
 
 This method leverages AWS EventBridge to streamline the logging process by sending data directly to Sumo Logic via an HTTP endpoint. By eliminating intermediary services such as Lambda, it offers a more straightforward and cost-effective solution.
 
@@ -264,7 +264,7 @@ Follow the steps below to configure the EventBridge rule:
 1. Select **Create a new role for this specific resource** in the **Execution role**.
 1. Click **Create** to activate the rule.
 
-### Method 2: AWS Security Hub CSPM > Lambda Function > Amazon S3 > Sumo Logic via S3 Source (Alternative)
+### Method 2: AWS Security Hub CSPM > Lambda function > Amazon S3 > Sumo Logic via S3 source (alternative)
 
 This method uses an AWS Lambda function to process, store, and forward logs to Sumo Logic. While it offers a robust solution, it introduces additional AWS resources, such as Lambda, which can increase both cost and complexity.
 
@@ -290,7 +290,7 @@ To add a hosted collector and Amazon S3 source:
     2. Specify **Timestamp locator** as `.*"UpdatedAt":"(.*)".*`
     3. Click **Add**.
 
-#### Step 2: Deploy an AWS Security Hub CSPM App collector
+#### Step 2: Deploy an AWS Security Hub CSPM app collector
 
 The **AWS Security Hub CSPM App collector** transforms the received events and sends them to Sumo Logic. The AWS Security Hub CSPM App displays the results in pre-defined visual dashboards for you to analyze.
 
@@ -349,7 +349,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWS+Security+Hub+CSPM/AWS+Security+Hub+CSPM+-+Compliance+1.png')} alt="AWS Security Hub CSPM dashboard" />
 
-### Resources Affected
+### Resources affected
 
 The **AWS Security Hub CSPM - Resources Affected** dashboard provides a high-level visual analysis of findings by resource type by time interval, top critical resource IDs, AWS account, and the findings details. Each panel provides the ability to drill down for a more granular view of the data.
 

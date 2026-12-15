@@ -62,7 +62,7 @@ account="account" region="region" Namespace="AWS/ApplicationELB" loadbalancer="l
 
 ## Collecting logs and metrics for AWS Application Load Balancer
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -86,7 +86,7 @@ Follow the steps below to add custom metadata [fields](/docs/manage/fields) with
       * You will have the option to automatically add or enable the field.
       * If a field is sent but not present or enabled in the schema, it is ignored and marked as **Dropped**.
 
-### Collect AWS Application Load Balancer Access logs
+### Collect AWS Application Load Balancer access logs
 
 #### Prerequisites
 
@@ -140,7 +140,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an `account` field that maps to the alias you set for each sub account. For example, if you used the `dev` alias for an AWS account with ID `528560886094` and the `prod` alias for an AWS account with ID `567680881046`, your parse expression would look like this:
 
@@ -171,7 +171,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for AWS Application Load Balancer Service is AWS/ApplicationELB.
 - `loadbalancer` Application Load Balancer name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityALBAccessLogsFER** to extract fields `loadbalancer` and `namespace` from access logs will be created as a part of app installation.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/1.-AWS-Application-Load-Balancer-Overview.png' alt="AWS Application Load Balancer - Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Response Analysis
+### Response analysis
 
 The **AWS Application Load Balancer - Response Analysis** dashboard provides insights into how your load balancers are responding to clients.
 
@@ -207,7 +207,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/1.-AWS-Application-Load-Balancer-Response-Analysis.png' alt="AWS Application Load Balancer - Response Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### Target Group Response Analysis
+### Target group response analysis
 
 The **AWS Application Load Balancer - Target Group Response Analysis** dashboard provides insights into how various target groups are responding to client requests.
 
@@ -217,7 +217,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/2.-AWS-Application-Load-Balancer-Target-Group-Response-Analysis.png' alt="AWS Application Load Balancer - Target Group Response Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### Latency Overview
+### Latency overview
 
 The **AWS Application Load Balancer - Latency Overview** dashboard provides insights into response times for load balancers, target groups, and availability zones, including backend log response times.
 
@@ -227,7 +227,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/3.-AWS-Application-Load-Balancer-Latency-Overview.png' alt="AWS Application Load Balancer - Latency Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Latency Details
+### Latency details
 
 The **AWS Application Load Balancer - Latency Details** dashboard provides insights into client latency by domain and ELB server, as well as processing times by ELB server and target groups throughout your infrastructure.
 
@@ -236,7 +236,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/4.-AWS-Application-Load-Balancer-Latency-Details.png' alt="AWS Application Load Balancer - Latency Details" style={{border: '1px solid gray'}} width="800" />
 
-### Connection and Host Status
+### Connection and host status
 
 The **AWS Application Load Balancer - Connection and Host Status** dashboard provides insights into active and rejected connections, target connection errors, and healthy and unhealthy hosts.
 
@@ -246,7 +246,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/5.-AWS-Application-Load-Balancer-Connections-and-Host-Status.png' alt="AWS Application Load Balancer - Connections and Host Status" style={{border: '1px solid gray'}} width="800" />
 
-### Requests and Processed Bytes
+### Requests and processed bytes
 
 The **AWS Application Load Balancer - Requests and Processed Bytes** dashboard provides insights into client requests, network traffic, and processed data.
 
@@ -256,7 +256,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/6.-AWS-Application-Load-Balancer-Requests-and-Processed-Bytes.png' alt="AWS Application Load Balancer - Requests and Processed Bytes" style={{border: '1px solid gray'}} width="800" />
 
-### Threat Intel
+### Threat intel
 
 The **AWS Application Load Balancer - Threat Intel** dashboard provides insights into incoming requests from malicious sources determined through Sumo Logic [threat intelligence](/docs/security/threat-intelligence/). Panels show detailed information on malicious IPs and the malicious confidence of each threat.
 
@@ -266,7 +266,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSApplicationLoadBalancer/7.-AWS-Application-Load-Balancer-Threat-Intel.png' alt="AWS Application Load Balancer - Threat Intel" style={{border: '1px solid gray'}} width="800" />
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **AWS Application Load Balancer - CloudTrail Audit** dashboard provides a comprehensive overview of AWS Application Load Balancer activities through CloudTrail audit logs. It visualizes successful and failed events globally, event trends, error details, and user activities, offering insights into load balancer performance, security, and usage patterns.
 
@@ -296,13 +296,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS Application Load Balancer - Targets Deregistered`                 | This alert fires when targets are deregistered from an application load balancer within last 5 minutes.                                                              | Count > = 1       | Count < 1         |
 | `AWS Application Load Balancer - High Unhealthy Host Count`            | This alert fires when we detect that the number of unhealthy hosts for a given Application load balancer within a time interval of 5 minutes is greater than or equal to one. | Count > = 1       | Count < 1         |
 
-## Upgrade/Downgrade the AWS Application Load Balancer app (Optional)
+## Upgrade/Downgrade the AWS Application Load Balancer app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS Application Load Balancer app (Optional)
+## Uninstalling the AWS Application Load Balancer app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

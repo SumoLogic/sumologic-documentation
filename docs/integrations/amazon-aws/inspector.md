@@ -82,7 +82,7 @@ You can collect the Amazon Inspector logs using the following methods:
 
 For efficiency and seamless integration, Method 1 using AWS EventBridge is preferred, as it leverages native AWS services to reduce resource overhead and simplify the process.
 
-### Method 1: Inspector > EventBridge > Sumo Logic via HTTP (Preferred)
+### Method 1: Inspector > EventBridge > Sumo Logic via HTTP (preferred)
 
 This method leverages AWS EventBridge to streamline the logging process by sending data directly to Sumo Logic via an HTTP endpoint. By eliminating intermediary services such as Lambda, it offers a more straightforward and cost-effective solution.
 
@@ -116,7 +116,7 @@ Follow the steps below to create the EventBridge rule:
 1. Select **Create a new role for this specific resource** in the **Execution role**.
 1. Click **Create** to activate the rule.
 
-### Method 2: Inspector > Lambda Function > Sumo Logic via HTTP (Alternative)
+### Method 2: Inspector > Lambda function > Sumo Logic via HTTP (alternative)
 
 This method uses an AWS Lambda function to process, store, and forward logs to Sumo Logic. While it offers a robust solution, it introduces additional AWS resources, such as Lambda, which can increase both cost and complexity.
 
@@ -154,7 +154,7 @@ To deploy an AWS Security Hub app collector:
 5. In the **AWS Lambda > Functions > Application Settings** panel, enter the endpoint **HTTP endpoint** of the source that you configured.
 6. Scroll to the bottom of the window and click **Deploy**.
 
-### Method 3: Inspector > Lambda Function > Amazon S3 > Sumo Logic via S3 Source (Alternative)
+### Method 3: Inspector > Lambda function > Amazon S3 > Sumo Logic via S3 source (alternative)
 
 This method uses a Lambda function to process findings, store them in an S3 bucket, and retrieve them through Sumo Logic's S3 Source. It is ideal for scenarios that require data archiving.
 
@@ -195,7 +195,7 @@ import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing the Amazon Inspector Overview dashboard
+## Viewing the Amazon Inspector overview dashboard
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -205,7 +205,7 @@ The dashboard provides an overview of Security Hub findings broken down by sever
 
 <img src={useBaseUrl('img/integrations/amazon-aws/inspector-app-overview2.png')} alt="Amazon Inspector" />
 
-### Findings Summary
+### Findings summary
 
 The top panel of the dashboard presents:
 * All Findings. The count of total security findings during the last 24 hours by default, or during the currently selected time range.  
@@ -220,13 +220,13 @@ The other panels on the dashboard, for Critical, High, Medium, and Low Severity 
 * Severity [Outliers](/docs/search/search-query-language/search-operators/outlier). Shows the trending volume of findings at this severity level during the last 24 hours by default, or during the currently selected time range. The gray shaded area corresponds to 3 standard deviations of the past 10 mean values. Pink triangles show values that exceed that threshold and are likely points of investigation considering the large change in volume of findings.
 * Last 20 Severity Findings. A table detailing the 20 most recent findings at this severity level.
 
-## Upgrade/Downgrade the Amazon Inspector app (Optional)
+## Upgrade/Downgrade the Amazon Inspector app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Inspector app (Optional)
+## Uninstalling the Amazon Inspector app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

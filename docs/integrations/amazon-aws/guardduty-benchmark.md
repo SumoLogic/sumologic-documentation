@@ -25,7 +25,7 @@ The App includes pre-configured dashboards and searches with visual displays for
 The Sumo Logic App for GuardDuty requires the Amazon GuardDuty findings to be sent through the Amazon CloudWatch Events. For more details, see [GuardDuty findings](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings.html).
 
 
-## Configuring Log Collection and Deploying the App
+## Configuring log collection and deploying the app
 
 :::note
 If you have already Amazon GuardDuty data flowing into Sumo Logic, you can skip the steps in this section and [install the Amazon GuardDuty Benchmark App](#configuring-log-collection-and-deploying-the-app) from the Sumo Logic App Catalog.
@@ -49,7 +49,7 @@ After completing this process, logs are ingested into Sumo Logic in the followin
 This section shows you how to generate an access key and access ID for log collection, and then how to deploy the Amazon GuardDuty Benchmark App.
 
 
-### Step 1: Generate an Access Key and Access ID
+### Step 1: Generate an access key and access ID
 
 In this step, you need to generate access key and access ID from the Sumo Logic console.
 
@@ -58,7 +58,7 @@ To generate an access key and access ID, do the following:
 2. Copy down both the values as you’ll need them to deploy the Sumo Logic GuardDuty Benchmark SAM App.
 
 
-### Step 2: Deploy the Sumo Logic GuardDuty Benchmark SAM App
+### Step 2: Deploy the Sumo Logic GuardDuty Benchmark SAM app
 
 In this step, you deploy the SAM application, which creates the AWS resources described in the overview section at the beginning of this doc.
 
@@ -232,7 +232,7 @@ _sourceCategory=*guardduty*
 | transpose row _timeslice column region
 ```
 
-## Viewing the Amazon GuardDuty Benchmark Dashboards  
+## Viewing the Amazon GuardDuty Benchmark dashboards  
 
 Amazon GuardDuty is an intelligence threat detection service that provides accurate, continuous monitoring to protect AWS accounts and workloads. The Sumo Logic Amazon GuardDuty Benchmark App integrates Sumo Logic Global Intelligence Service (GIS) with Amazon GuardDuty for statistical baselines for KRIs (key risk indicators). These baselines enable you to optimize security configuration and threat detection on all your AWS accounts. The App includes preconfigured dashboards for global threat baselines and threat detection across your AWS environment.
 
@@ -240,7 +240,7 @@ Amazon GuardDuty is an intelligence threat detection service that provides accur
 
 **Each panel has a set of filters** that are applied to the results for that panel only, as shown in the following example. Click the funnel icon in the top panel menu bar to display a list of panel-specific filters.
 
-### 1. Amazon GuardDuty Global Baseline
+### 1. Amazon GuardDuty global baseline
 
 The **Amazon GuardDuty Global Baseline** dashboard displays a collection of stats averaged over Amazon GuardDuty findings for all Sumo Logic customers over the prior 7 days.
 
@@ -252,7 +252,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/GDB_Global_Baseline.png')} alt="Amazon GuardDuty Benchmark" />
 
 
-### 2. My Company's Amazon GuardDuty Threats
+### 2. my Company's Amazon GuardDuty threats
 
 The **My Company's Amazon GuardDuty Threats** dashboard shows a company's stats for Amazon GuardDuty findings over the specified time interval. This provides detailed and summary for your company's threat mix, threat maps, threat shares, and threat resources.
 
@@ -264,7 +264,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/GDB_My_Company_Amazon_GuardDuty_Threats.png')} alt="Amazon GuardDuty Benchmark" />
 
 
-### 3. My Company v. Global Baseline: All Threats
+### 3. my company v. global baseline: All threats
 
 The **My Company v. Global Baseline: All Threats** dashboard compares your company's threat profile, based on Amazon GuardDuty findings, with the average threat profile of Sumo Logic customers.  
 
@@ -278,7 +278,7 @@ Use this dashboard to:
 * Compare the severity mix of your company versus Sumo Logic customers.
 
 
-### 4. My Company v. Global Baseline: Rare Threats
+### 4. my company v. global baseline: Rare threats
 
 The **My Company v. Global Baseline: Rare Threats** dashboard compares your company against Sumo Logic customers with respect to rare threats, defined as threats that account for less than 0.2% of total GuardDuty findings.
 
@@ -291,7 +291,7 @@ Use this dashboard to:
 * Assess trends in rare GuardDuty findings.
 
 
-### 5. My Company's Threats: Timeline
+### 5. my Company's threats: Timeline
 
 The **My Company's Threats: Timeline** dashboard provides a high-level view of threats in your AWS environment over time. Panels show threats over time, broken down by region, as well as a one day comparison.
 

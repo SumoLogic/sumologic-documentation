@@ -29,7 +29,7 @@ _sourceCategory=vpc_flow_logs ACCEPT
 | sort by UniqueDestinationPorts
 ```
 
-## Collect Logs for the PCI Compliance for Amazon VPC Flow Logs App
+## Collect Logs for the PCI Compliance for Amazon VPC Flow Logs app
 
 VPC Flow Logs can be published to Amazon CloudWatch Logs and Amazon S3. Each method has advantages. Using an Amazon S3 source is more reliable, while using a CloudFormation template allows you to customize your logs by adding more information and filtering unwanted data.
 
@@ -48,7 +48,7 @@ import AppInstallV2 from '../../reuse/apps/app-install-v2.md';
 
 As part of the app installation process, the following **content** will be created by default along with dashboards and monitor template:
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **PciComplianceForAmazonVpcFlowFER** to extract fields `logStream`, `logGroup`, `msg`, `direction`, `version`, `accountID`, `interfaceID`, `src_ip`, `dest_ip`, `src_port`, `dest_port`, `Protocol`, `Packets`, `bytes`, `StartSample`, `EndSample`, `Action`, and `status` will be created as a part of app installation.
 
@@ -144,13 +144,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `PCI Compliance For Amazon VPC Flow Logs - Unencrypted HTTP Traffic to or from CDE` | This alert is triggered when unencrypted HTTP traffic (ports 80, 8008, 8080) is accepted to or from the cardholder data environment. PCI Req 04 requires all cardholder data to be encrypted during transmission over open, public networks. | Count > 0 | Count < = 0 |
 | `PCI Compliance For Amazon VPC Flow Logs - Large Outbound Data Transfer` | This alert is triggered when an internal host sends more than 100MB of data outbound in a 5 minute window. This is a potential data exfiltration indicator relevant to PCI Req 10.6 (review logs for anomalies) and Req 12.10 (incident response). | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the PCI Compliance for Amazon VPC Flow Logs app (Optional)
+## Upgrade/Downgrade the PCI Compliance for Amazon VPC Flow Logs app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI Compliance for Amazon VPC Flow Logs app (Optional)
+## Uninstalling the PCI Compliance for Amazon VPC Flow Logs app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

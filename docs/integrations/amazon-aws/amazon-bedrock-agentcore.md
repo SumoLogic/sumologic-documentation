@@ -355,11 +355,11 @@ While configuring the CloudWatch log source, the following fields can be added t
 
 1. If not present, create them. Learn how to create and manage fields [here](/docs/manage/fields#manage-fields).
 
-### Configure Field Extraction Rule(s)
+### Configure field extraction rule(s)
 
 Create Field Extraction Rules for Amazon Bedrock AgentCore logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
 
-#### CloudTrail Logs FER
+#### CloudTrail logs FER
 
 ```sql
 Rule Name: AwsObservabilityBedrockAgentcoreCloudTrailLogsFER
@@ -395,7 +395,7 @@ if(!isEmpty(identityId_req), "identity", ""))))))) as agentcore_resource_type
 | fields accountid, region, namespace, agentcore_resource_type, agentcore_resource_id
 ```
 
-#### CloudWatch Logs FER
+#### CloudWatch logs FER
 
 ```sql
 Rule Name: AwsObservabilityBedrockAgentCoreCloudWatchLogsFER
@@ -496,7 +496,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Overview.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Runtime Logs
+### Runtime logs
 
 The **Amazon Bedrock AgentCore - Runtime Logs** dashboard provides detailed insights into agent runtime execution by analyzing CloudWatch APPLICATION_LOGS and USAGE_LOGS. It tracks agent invocations, session activities, error patterns, and performance metrics at the runtime level.
 
@@ -510,7 +510,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Runtime-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Memory Logs
+### Memory logs
 
 The **Amazon Bedrock AgentCore - Memory Logs** dashboard provides detailed insights into memory operations by analyzing CloudWatch APPLICATION_LOGS. It tracks memory event creation, retrieval, consolidation, and extraction processes at the session and namespace level.
 
@@ -525,7 +525,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Memory-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
 
-### Gateway Logs
+### Gateway logs
 
 The **Amazon Bedrock AgentCore - Gateway Logs** dashboard provides detailed insights into gateway operations by analyzing CloudWatch APPLICATION_LOGS. It tracks MCP (Model Context Protocol) operations, tool invocations, gateway errors, and search activities.
 
@@ -568,7 +568,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Built-in-Tools-Code-Interpreter-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **Amazon Bedrock AgentCore - CloudTrail Audit** dashboard provides comprehensive visibility into CloudTrail audit events for all AgentCore API operations. It tracks user activities, API calls, authentication events, and error patterns across agent, memory, gateway, and identity resources.
 
@@ -582,7 +582,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-Agentcore-Cloudtrail-Audit.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Runtime Metrics
+### Runtime metrics
 
 The **Amazon Bedrock AgentCore - Runtime Metrics** dashboard provides CloudWatch metrics for agent runtime performance, resource utilization, and operational health. It complements the Runtime Logs dashboard with quantitative metrics data.
 
@@ -596,7 +596,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Runtime-Metrics.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Memory Metrics
+### Memory metrics
 
 The **Amazon Bedrock AgentCore - Memory Metrics** dashboard provides CloudWatch metrics for memory service performance, operation counts, and error rates. It complements the Memory Logs dashboard with quantitative metrics data.
 
@@ -610,7 +610,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Memory-Metrics.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Gateway Metrics
+### Gateway metrics
 
 The **Amazon Bedrock AgentCore - Gateway Metrics** dashboard provides CloudWatch metrics for gateway performance, latency, and operational health. It complements the Gateway Logs dashboard with quantitative metrics data.
 
@@ -653,7 +653,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Built-in-Tools-Code-Interpreter-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Identity Metrics
+### Identity metrics
 
 The **Amazon Bedrock AgentCore - Identity Metrics** dashboard provides CloudWatch metrics for workload identity operations, credential provider activities, and token fetch operations. It tracks identity-related performance, errors, and usage patterns.
 
@@ -673,7 +673,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Amazon Bedrock AgentCore Alerts
+### Amazon Bedrock AgentCore alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|
@@ -683,13 +683,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Bedrock AgentCore - High System Errors` | Detects abnormally high system errors across AgentCore components indicating infrastructure failures or service degradation that directly impact operations. System errors are non-user-caused and suggest platform instability requiring immediate investigation. | Count > = 50 | Count < 50 |
 | `Amazon Bedrock AgentCore - Throttling Events Detected` | Detects throttling across AgentCore operations indicating quota exhaustion or capacity constraints. Sustained throttling degrades user experience and signals need for capacity scaling before complete service degradation. | Count > = 20 | Count < 20 |
 
-## Upgrade/Downgrade the Amazon Bedrock AgentCore app (Optional)
+## Upgrade/Downgrade the Amazon Bedrock AgentCore app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Bedrock AgentCore app (Optional)
+## Uninstalling the Amazon Bedrock AgentCore app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

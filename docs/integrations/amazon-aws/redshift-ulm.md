@@ -178,7 +178,7 @@ dir="ltr">_sourceCategory=*/AWS/Redshift/Audit LOG
 
 This section has instruction for setting up collection of logs and metrics for the Amazon Redshift ULM app.
 
-### Step 1. Plan source categories
+### Step 1. plan source categories
 
 Before you configure the log and metric sources for the Amazon Redshift app, decide on the source category you will assign to each. A hierarchical approach allows you to make use of wildcards when you perform searches. For example:
 
@@ -187,7 +187,7 @@ Before you configure the log and metric sources for the Amazon Redshift app, dec
 * For the AWS CloudWatch source for Redshift metrics, you could specify a source category of `AWS/Metric/Redshift`.
 
 
-### Step 2. Enable Amazon Redshift Audit logging
+### Step 2. enable Amazon Redshift audit logging
 
 In this step, you enable audit logging for Amazon Redshift.
 
@@ -199,7 +199,7 @@ In this step, you enable audit logging for Amazon Redshift.
 For information about connection logs and user logs, see [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html) and [STL_USERLOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_USERLOG.html) in AWS help.
 
 
-### Step 3: Configure Amazon S3 source for Amazon Redshift Audit logs collection
+### Step 3: Configure Amazon S3 source for Amazon Redshift audit logs collection
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. To your Hosted Collector, add an [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
@@ -218,7 +218,7 @@ For information about connection logs and user logs, see [STL_CONNECTION_LOG](ht
 2. Click **Save**.
 
 
-### Step 4. Configure AWS CloudTrail source for Redshift CloudTrail Events  
+### Step 4. configure AWS CloudTrail source for Redshift CloudTrail events  
 
 1. Configure a [Hosted Collector.](/docs/send-data/hosted-collectors/configure-hosted-collector.md)
 2. To your Hosted Collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
@@ -406,7 +406,7 @@ See information about database user account events, including database user data
 **Recent User Related Events**. Shows an aggregation table with all user related events in the last 24 hours, along with time, command, database name, username, port id, x id, sql statement, and a count of events.
 
 
-### CloudTrail Events Overview
+### CloudTrail events overview
 
 See information about CloudTrail events for Amazon Redshift, including event locations and  event status and trend; event counts by event name, cluster, account ID, region, and user agent; and failed event locations, error codes, and details.
 
@@ -447,7 +447,7 @@ See information about CloudTrail events for Amazon Redshift, including event loc
 **Recent Failed Event Details**. Shows a detailed list of failed events for the last 24 hours.
 
 
-### Resource Utilization by ClusterIdentifier
+### Resource utilization by ClusterIdentifier
 
 See cluster-level resource utilization metrics, including CPU, network receive and transmit throughput, database connections, and disk.  
 
@@ -468,7 +468,7 @@ See cluster-level resource utilization metrics, including CPU, network receive a
 **Maintenance Mode**. Shows trends in maintenance mode by cluster identifier on a line chart for the last 24 hours.
 
 
-### Resource Utilization by NodeID
+### Resource utilization by NodeID
 
 See node-level resource utilization metrics, including CPU; disk; network; and read/write latency, throughput and I/O operations per second.
 
@@ -498,13 +498,13 @@ See node-level resource utilization metrics, including CPU; disk; network; and r
 
 **WLM Queue Length**. Shows trends in WLM queue length by NodeID on a line chart for the last three hours.
 
-## Upgrade/Downgrade the Amazon Redshift ULM app (Optional)
+## Upgrade/Downgrade the Amazon Redshift ULM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Redshift ULM app (Optional)
+## Uninstalling the Amazon Redshift ULM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

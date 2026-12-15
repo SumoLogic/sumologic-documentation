@@ -47,18 +47,18 @@ Before you can begin to collect logs from an S3 bucket, perform the following st
 3. [Grant Sumo Logic Access to the Amazon S3 Bucket](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
 
 
-### Configure a Collector
+### Configure a collector
 
 In Sumo Logic, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
-### Configure an S3 Audit Source
+### Configure an S3 Audit source
 
 import Aws3 from '../../reuse/apps/create-aws-s3-source.md';
 
 <Aws3/>
 
-### Field Extraction Rules
+### Field extraction rules
 
 Field Extraction Rules (FERs) tell Sumo Logic which fields to parse out automatically. For instructions, see [Create a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -116,19 +116,19 @@ This dashboard provides geolocation of s3 clients, data added, 4xx/5xx status co
 
 **Average Latency in Milliseconds by S3 Bucket.** Displays the average latency time per S3 bucket in milliseconds in an area chart on a timeline for the last three hours.
 
-### Threat Intel
+### Threat intel
 
 This dashboard provides high-level views of threats throughout your S3 Service. Dashboard panels display visual graphs and detailed information on Threats by Client IP, Threats by Actors, and Threat by Malicious Confidence.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/S3-Threat-Intel.png')} alt="S3 Audit dashboards" />
 
-## Upgrade/Downgrade the Amazon S3 Audit app (Optional)
+## Upgrade/Downgrade the Amazon S3 Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon S3 Audit app (Optional)
+## Uninstalling the Amazon S3 Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

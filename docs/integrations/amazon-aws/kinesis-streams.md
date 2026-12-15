@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Amazon Kinesis is a platform for streaming data on AWS. It makes it easy to load and analyze streaming data, and it provides the ability for you to build custom streaming data applications for your needs. Amazon Kinesis Streams is used to collect and process large streams of data records in real time. The Sumo Logic app for Amazon Kinesis - Streams is a unified logs and metrics (ULM) app which provides information on the events and metrics. The preconfigured dashboards help you monitor the events, API calls, errors, incoming and outgoing records, latencies, and throughput of Kinesis Streams.
 
-## Log and Metrics types
+## Log and metrics types
 For more information on Amazon Kinesis - Streams, see [here](https://aws.amazon.com/kinesis/).
 
 The app uses Kinesis logs and metrics for:
@@ -66,7 +66,7 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
 
 ## Collecting logs and metrics for the Amazon Kinesis - Streams app
 
-### Collecting Metrics
+### Collecting metrics
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [Amazon CloudWatch Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/amazon-cloudwatch-source-metrics).
@@ -159,13 +159,13 @@ See the details of the Kinesis metrics including the incoming bytes, incoming re
 
 **Iterator Age (ms) by Stream and Shard**. See the maximum of the metric iterator age in milliseconds by stream and shard for the last 24 hours on a line chart.
 
-## Upgrade/Downgrade the Amazon Kinesis - Streams app (Optional)
+## Upgrade/Downgrade the Amazon Kinesis - Streams app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Kinesis - Streams app (Optional)
+## Uninstalling the Amazon Kinesis - Streams app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

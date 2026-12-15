@@ -64,7 +64,7 @@ Before you begin, you need to configure AWS CloudTrail logging to an S3 bucket i
 2. Confirm that logs are being delivered to the Amazon S3 bucket.
 
 
-## Collecting logs for the AWS CloudTrail App
+## Collecting logs for the AWS CloudTrail app
 
 This section has instructions for configuring log collection for the AWS CloudTrail app. If you have more than one environment that generates CloudTrail data (such as ops, dev, and so on), you’ll need to configure a separate S3 Source for each environment. Learn more [here](#configuring-the-aws-cloudtrail-app-in-multiple-environments).
 
@@ -80,7 +80,7 @@ To configure an AWS CloudTrail Source, perform these steps:
 Once you begin uploading data, your daily data usage will increase. It's a good idea to check the **Account** page to make sure that you have enough quota to accommodate additional data in your account. If you need additional quota, you can [upgrade your account](/docs/manage/manage-subscription/upgrade-account/upgrade-cloud-flex-legacy-account) at any time.
 
 
-### Field Extraction Template
+### Field extraction template
 
 ```sumo
 | parse "\"sourceIPAddress\":\"*\"" as source_ipaddress nodrop
@@ -90,14 +90,14 @@ Once you begin uploading data, your daily data usage will increase. It's a good 
 | parse "\"userName\":\"*\"" as user nodrop
 ```
 
-### Enable Sumo Logic to track AWS Admin Activity
+### Enable Sumo Logic to track AWS admin activity
 
 To track Admin activity in your AWS account and to provide data for all Administrator Activity panels in the User Monitoring Dashboard, you'll need to inform Sumo Logic of the Admin AWS account. You can do this by uploading a CSV file via HTTP Source.
 
 **This step is optional**. But if you skip this step, three Administrator Activity panels in the app will not be populated (since the Sumo Logic service will not be aware of the specific activity of each Admin user). All other panels will work properly and will display information.
 
 
-### Configure an HTTP Source
+### Configure an HTTP source
 
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on a Hosted Collector, either the collector where you installed CloudTrail source, or another collector, if you prefer.  Use the following settings:
     * For **Name**, enter **Administrative Users**.
@@ -107,7 +107,7 @@ To track Admin activity in your AWS account and to provide data for all Administ
 2. Click **Save**, and make a note of the generated URL for the source.
 
 
-### Upload admin_users File to Sumo Logic
+### Upload admin_users file to Sumo Logic
 
 1. Create a file named `admin_users.csv` that contains a list of all the AWS usernames of Admin(s) in your AWS account, including one username on each line. For example:
   ```
@@ -134,7 +134,7 @@ Your search results should look similar to:
 <img src={useBaseUrl('img/integrations/amazon-aws/AdminUsers.png')} alt="AWS CloudTrail" />
 
 
-## Installing the AWS CloudTrail App
+## Installing the AWS CloudTrail app
 
 Now that you have set up collection for AWS CloudTrail, install the Sumo Logic App for CloudTrail to use the pre-configured searches and dashboards that provide visibility into your environment.
 
@@ -153,7 +153,7 @@ Amazon S3 buckets are scanned for new files according to the Scan Interval you s
 
 Additionally, you can change the time range of a Panel. Even though these  have been preconfigured, they can be edited just like any other Panel. You'll find instructions in [Changing the Time Range of a Panel](/docs/dashboards/set-custom-time-ranges).
 
-#### AWS Admin activity not tracked
+#### AWS admin activity not tracked
 
 To track Admin activity in your AWS account, and to provide data for all Administrator Activity Panels in the User Monitoring Dashboard, you need to supply a list of admin users to Sumo Logic. For instructions, see [Enable Sumo Logic to Track AWS Admin Activity](#enable-sumo-logic-to-track-aws-admin-activity)
 
@@ -198,7 +198,7 @@ See an overview of your AWS users, resources, network, and security events. The 
 **Created and Deleted Network and Security Events**. Displays a pie chart of created or deleted events for the past 24 hours.
 
 
-### User Monitoring
+### User monitoring
 
 See information about your AWS users, including user locations, administrative activities, and instance launch and termination by users.
 
@@ -217,7 +217,7 @@ See information about your AWS users, including user locations, administrative a
 **Recent Activity by Administrative Users**. Activity over the last three hours is displayed by the name of the event (CreateUser, PutUserPolicy, and so on) and by the user’s name and location.
 
 
-### Root User Monitoring
+### Root user monitoring
 
 See information about root user activity in your AWS account, including root user locations, administrative activities, and instance launch and termination by root user. This dashboard has the same panels as the User Monitoring dashboard but is filtered specifically for root user activity.
 
@@ -236,7 +236,7 @@ See information about root user activity in your AWS account, including root use
 **Recent Activity by Root Users**. Root user activity over the last three hours is displayed by the name of the event (CreateUser, PutUserPolicy, and so on) and by the user's location.
 
 
-### Network and Security
+### Network and security
 
 See information about network and security events, authorization failures, security group and network ACL changes, and short-lived critical operations.
 
@@ -278,7 +278,7 @@ See information about operations activity in your AWS account, including action 
 **Deleted Resources Over Time**. Displays the resources deleted every hour over the past 24 hours.
 
 
-### Console Logins
+### Console logins
 
 See information about CloudTrail console logins, including the location of users, login events by user, logins from multiple IP addresses, logins from outside the US, and logins without multi-factor authentication.
 
@@ -303,7 +303,7 @@ See information about CloudTrail console logins, including the location of users
 **Logins without MFA**. Shows users who have logged in without using multi-factor authentication (MFA) in an aggregation table, including the user name, login result status, and count for the last 24 hours.
 
 
-### S3 Public Objects and Buckets
+### S3 public objects and buckets
 
 See information about S3 public objects and buckets, including counts of new public objects, public buckets, and modified public objects.
 
@@ -341,13 +341,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS CloudTrail - IAM Policy Change Detected Alert` | This alert is triggered when an IAM policy change is detected. `Note: Please change the _sourceCategory to match your collector’s source category instead of using the default value.` | Count > 0 | Count < = 0 |
 | `AWS CloudTrail - KMS Key Deletion Alert` | This alert is triggered when a KMS key deletion is detected. `Note: Please change the _sourceCategory to match your collector’s source category instead of using the default value.` | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the AWS CloudTrail app (Optional)
+## Upgrade/Downgrade the AWS CloudTrail app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS CloudTrail app (Optional)
+## Uninstalling the AWS CloudTrail app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

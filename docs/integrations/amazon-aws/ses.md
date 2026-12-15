@@ -125,7 +125,7 @@ The following query works with both log formats. It reads `notificationType` or 
 
 This section provides instructions for collecting CloudTrail Event logs and SES Notifications Via SNS.
 
-### Step 1. Plan Source Categories
+### Step 1. plan source categories
 
 Before you configure the log sources for the Amazon SES app, decide on the source category you will assign to each. A hierarchical approach allows you to make use of wildcards when you perform searches. For example:
 
@@ -274,7 +274,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### CloudTrail Events Overview
+### CloudTrail events overview
 
 See the overview of SES CloudTrail events including failed and successful events, error codes, users, and event locations.
 
@@ -305,7 +305,7 @@ See the overview of SES CloudTrail events including failed and successful events
 **Events Trend by Event Name**. See the trend in events by event name in the last 24 hours on a stacked column chart.
 
 
-### CloudTrail Events by Event Name
+### CloudTrail events by event name
 
 See the details of various SES CloudTrail events including the identity, get send, domain, receipt, and email address events.
 
@@ -332,7 +332,7 @@ See the details of various SES CloudTrail events including the identity, get sen
 **Email Address Event Details**. See the details of the email address event in the last seven days including the event time, event name, event type, type, user, AWS region, source IP address, event status, account ID, request ID, error code, error message, and event count, displayed in a table.
 
 
-### Notification Overview
+### Notification overview
 
 See the overview of SES notifications including the source IP locations, notification types, mail source, and notification type.
 
@@ -349,7 +349,7 @@ See the overview of SES notifications including the source IP locations, notific
 **Notification Type Trend**. See the trend in the notification types in the last 24 hours on a line chart.
 
 
-### Delivered Notifications
+### Delivered notifications
 
 See the details of delivered notifications including the email destinations, domains, reporting MTA, and delivery processing time.
 
@@ -368,7 +368,7 @@ See the details of delivered notifications including the email destinations, dom
 **Delivery Processing Time Outlier**. See the outlier in the delivery processing time in the last 24 hours on a line chart.
 
 
-### Bounced Notifications
+### Bounced notifications
 
 See the details of bounced notifications by email addresses, domains, bounce types, and bounce subtypes.
 
@@ -399,7 +399,7 @@ See the details of bounced notifications by email addresses, domains, bounce typ
 **Undetermined Bounce.** Sub Type Trend. See the trend in the undetermined bounce type by subtype on a stacked column chart in the last 24 hours.
 
 
-### Complaint Notifications
+### Complaint notifications
 
 See information about complaints (a complaint occurs when a recipient reports that he does not want to receive an email), including the top email addresses, email domains, and user agents associated with complaints and the sender's AccountId, AWS region, SourceIP, and identity associated with complaints.
 
@@ -423,13 +423,13 @@ See information about complaints (a complaint occurs when a recipient reports th
 
 **Sending Identity.** See the identity of the users sending emails generating complaint notifications in the last 24 hours.
 
-## Upgrade/Downgrade the Amazon SES app (Optional)
+## Upgrade/Downgrade the Amazon SES app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon SES app (Optional)
+## Uninstalling the Amazon SES app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

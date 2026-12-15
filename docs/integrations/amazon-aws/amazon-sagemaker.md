@@ -247,7 +247,7 @@ Sumo Logic supports several methods for collecting logs from Amazon CloudWatch. 
     - `namespace`
     - `endpointname`
 
-### Configure Field Extraction Rule(s)
+### Configure field extraction rule(s)
 
 Create a Field Extraction Rule for CloudTrail Logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -266,7 +266,7 @@ json "eventSource", "awsRegion", "recipientAccountId" as event_source, region, a
 | fields accountid, region, namespace, endpoint
 ```
 
-#### Create/Update Field Extraction Rule(s) for SageMaker CloudWatch logs
+#### Create/Update field extraction rule(s) for SageMaker CloudWatch logs
 
 ```metrics
 Rule Name: AwsObservabilitySagemakerCloudWatchLogsFER
@@ -337,7 +337,7 @@ The **Amazon SageMaker - Overview** dashboard provides a high-level view of Sage
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Overview.png')} alt="Amazon Sagemaker dashboard" style={{border: '1px solid gray'}} />
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **Amazon SageMaker - CloudTrail Audit** dashboard provides a record of actions taken by a user, role, or an AWS service in Amazon SageMaker. CloudTrail captures all console actions and API/CLI calls for Amazon SageMaker as events.
 
@@ -361,13 +361,13 @@ The **Amazon SageMaker - Endpoints** dashboard provides operational visibility i
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Endpoints.png')} alt="Amazon SageMaker dashboard" style={{border: '1px solid gray'}} />
 
-### Endpoints Invocations
+### Endpoints invocations
 
 The **Amazon SageMaker - Endpoints Invocations** dashboard provides visibility into inference activity across your SageMaker endpoints. It tracks total invocations and invocations per instance, highlights 4XX/5XX and model errors, and measures overhead latency. Panels include per-endpoint breakdowns and time-series trends, filterable by account, region, and endpoint, to help monitor reliability and performance.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Endpoint-Invocations.png')} alt="Amazon SageMaker dashboard" style={{border: '1px solid gray'}} />
 
-### Feature Store
+### Feature store
 
 The **Amazon SageMaker - Feature Store** dashboard provides visibility into Feature Store usage and reliability, tracking consumed read/write request units, invocations, throttled requests, and 4XX/5XX errors across feature groups and operations. It also surfaces operational latency with time-series and honeycomb breakdowns, filterable by account, region, feature group, and operation for targeted analysis.
 
@@ -379,19 +379,19 @@ The **Amazon SageMaker - Pipeline** dashboard provides visibility into Model Bui
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Pipeline.png')} alt="Amazon SageMaker dashboard" style={{border: '1px solid gray'}} />
 
-### Processing Jobs
+### Processing jobs
 
 The **Amazon SageMaker - Processing Jobs** dashboard provides operational visibility into processing jobs, tracking CPU, GPU, GPU memory, memory, and disk utilization by job and algorithm in time-series and honeycomb views. It also surfaces recent logs for selected jobs to aid troubleshooting, with filters for account, region, processing job, and algorithm.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Processing-Jobs.png')} alt="Amazon SageMaker dashboard" style={{border: '1px solid gray'}} />
 
-### Transform Jobs
+### Transform jobs
 
 The **Amazon SageMaker - Transform Jobs** dashboard provides operational visibility into batch transform workloads, tracking CPU, GPU, GPU memory, memory, and disk utilization by job and instance in time-series and honeycomb views. It also surfaces recent logs for selected jobs to aid troubleshooting, with filters for account, region, transform job, and instance.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Sagemaker-Transform-Jobs.png')} alt="Amazon SageMaker dashboard" style={{border: '1px solid gray'}} />
 
-### Training Jobs
+### Training jobs
 
 The **Amazon SageMaker - Training Jobs** dashboard provides operational visibility into training workloads, tracking CPU, GPU, GPU memory, memory, and disk utilization by job and algorithm. It offers time-series and honeycomb breakdowns plus a recent logs table for selected jobs, filterable by account, region, training job, and algorithm.
 
@@ -416,13 +416,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Sagemaker - Transform Jobs CPU Utilization`  | This alert is triggered when high CPU Utilization is detected for Transform Jobs in Amazon SageMaker. | Count > 80    | Count < = 80 |
 | `Amazon Sagemaker - Transform Jobs GPU Utilization`  | This alert is triggered when high GPU Utilization is detected for Transform Jobs in Amazon SageMaker. | Count > 80    | Count < = 80 |
 
-## Upgrade/Downgrade the Amazon SageMaker app (Optional)
+## Upgrade/Downgrade the Amazon SageMaker app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon SageMaker app (Optional)
+## Uninstalling the Amazon SageMaker app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -109,7 +109,7 @@ account={{account}} region={{region}} namespace={{namespace}} "\"eventSource\":\
 
 ## Collecting logs and metrics for Amazon ElastiCache
 
-### Configure Hosted Collector
+### Configure hosted collector
 
 When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -166,7 +166,7 @@ Applied at: Ingest Time
 Scope (Specific Data): _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an `account` field that maps to the alias you set for each sub account. For example, if you used the `dev` alias for an AWS account with ID `528560886094` and the `prod` alias for an AWS account with ID `567680881046`, your parse expression would look like:
 
@@ -199,7 +199,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon ElastiCache service is AWS/ElastiCache.
 - `cacheclusterid` A cache cluster ID is a user-supplied, unique name used to identify and manage an Amazon ElastiCache cluster.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityElastiCacheCloudTrailLogsFER** to extract fields `accountid`, `namespace`, `region`, and `cacheclusterid` will be created as a part of app installation.
 
@@ -209,7 +209,7 @@ import DoNotModify from '../../reuse/apps/do-not-modify-installed-content.md';
 
 ## Viewing Amazon ElastiCache dashboards  
 
-### Host Performance Overview
+### Host performance overview
 
 **The Amazon ElastiCache - Host Performance Overview** dashboard provides detailed insights into CPU, memory and network performance metrics of hosts running your ElastiCache clusters.  
 
@@ -220,7 +220,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/1.-Amazon-ElastiCache-Host-Performance-Overview.png' alt="Amazon ElastiCache - Host Performance Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Audit Event Overview
+### Audit event overview
 
 **The Amazon ElastiCache - Audit Event Overview** dashboard provides detailed insights into all events associated with ElastiCache clusters and specifically helps identify changes, errors, users and replication groups.
 
@@ -232,7 +232,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/2.-Amazon-ElastiCache-Audit-Event-Overview.png' alt="Amazon ElastiCache - Audit Event Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Redis Performance Overview
+### Redis performance overview
 
 **The Amazon ElastiCache - Redis Performance Overview** dashboard provides an overview into performance, evictions and authentication and authorization failures of ElastiCache Redis clusters.
 
@@ -241,7 +241,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/3.-Amazon-ElastiCache-Redis-Performance-Overview.png' alt="Amazon ElastiCache - Redis Performance Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Audit Event Details
+### Audit event details
 
 **The Amazon ElastiCache - Audit Event Details** dashboard provides detailed insights into key operations made on your ElastiCache clusters.
 
@@ -251,7 +251,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/4.-Amazon-ElastiCache-Audit-Event-Details.png' alt="Amazon ElastiCache - Audit Event Details" style={{border: '1px solid gray'}} width="800" />
 
-### Host Performance Details
+### Host performance details
 
 The **Amazon ElastiCache - Host Performance Details** dashboard shows an overview of the resource utilization for a given ElastiCache cluster across its nodes and also showcases trends around CPU, memory, swap usage and network traffic.  
 
@@ -261,7 +261,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/1.-Amazon-ElastiCache-Host-Performance-Details.png' alt="Amazon ElastiCache - Host Performance Details" style={{border: '1px solid gray'}} width="800" />
 
-### Redis Performance Details
+### Redis performance details
 
 The **Amazon ElastiCache - Redis Performance Details** dashboard provides detailed insights into cache hits, keys, replication, connections and failures of Redis ElastiCache clusters.
 
@@ -272,7 +272,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/2.-Amazon-ElastiCache-Redis-Performance-Details.png' alt="Amazon ElastiCache - Redis Performance Details" style={{border: '1px solid gray'}} width="800" />
 
-### Redis Command Latency
+### Redis command latency
 
 The **Amazon ElastiCache - Redis Command Latency** dashboard provides detailed insights into latency of various Redis commands.
 
@@ -281,7 +281,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonElastiCache/3.-Amazon-ElastiCache-Redis-Command-Latency.png' alt="Amazon ElastiCache - Redis Command Latency" style={{border: '1px solid gray'}} width="800" />
 
-### Redis Command Stats
+### Redis command stats
 
 The **Amazon ElastiCache - Redis Command Stats** dashboard provides detailed insights into the number of commands being performed.
 
@@ -310,13 +310,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Elasticache - Low Redis Cache Hit Rate` | This alert fires when the average cache hit rate for Redis within a 5 minute interval is low (&lt;=80%). This indicates low efficiency of the Redis instance. If cache ratio is lower than 80%, that indicates a significant amount of keys are either evicted, expired, or do not exist. | Count &lt;= 80 | Count &gt; 80 |
 | `Amazon Elasticache - Multiple Failed Operations` | This alert fires when we detect multiple failed operations within a 15 minute interval for an ElastiCache service. | Count &gt;= 10 | Count &lt; 10 |
 
-## Upgrade/Downgrade the Amazon ElastiCache app (Optional)
+## Upgrade/Downgrade the Amazon ElastiCache app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon ElastiCache app (Optional)
+## Uninstalling the Amazon ElastiCache app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

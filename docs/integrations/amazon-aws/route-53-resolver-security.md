@@ -24,7 +24,7 @@ The Amazon Route 53 Resolver Security app uses:
 
 If you are not using DNS Resolver Firewall, the Amazon Route 53 Resolver Security app can still provide security insights from your [resolver query logs](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html), but data specific to the DNS Resolver Firewall data will not populate in the corresponding panels.
 
-## Collect Logs for the Amazon Route 53 Resolver Security app
+## Collect logs for the Amazon Route 53 Resolver Security app
 
 This topic has instructions for collecting logs for the Amazon Route 53 Resolver Security app.
 
@@ -59,7 +59,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Query Logging Overview
+### Query logging overview
 
 The Query Logging Overview Dashboard provides insights into DNS activities such as DNS queries by location, VPC and instance ID. Additional security information is provided, including blocked and alerted DNS queries from the Route 53 DNS Resolver Firewall, and threat intel matches from Sumo Logic [threat intelligence](/docs/security/threat-intelligence/).
 
@@ -90,7 +90,7 @@ Panels include:
 * Blocked DNS Queries by Instance ID Over Time
 
 
-### Resolver DNS Firewall
+### Resolver DNS firewall
 
 The Resolver DNS Firewall Dashboard provides monitoring and insights into DNS Firewall activity.
 
@@ -116,7 +116,7 @@ Panels include:
 * Top 10 Blocked Domains
 
 
-### Security Detail
+### Security detail
 
 Security Detail Dashboard provides insights into DNS activities such as number of DNS requests and data throughput by VPC and instance ID. The Dashboard also provides a detailed drill down per request, displaying information such as the request, request type, ASN Number and ASN Org Name and DNS Resolver Firewall Actions.
 
@@ -150,7 +150,7 @@ Panels include:
 * Threat Outlier
 
 
-### Threat Intel
+### Threat intel
 
 The Threat Intel Dashboard provides details of AWS DNS Resolver Queries that matches the Sumo Logic [threat intelligence](/docs/security/threat-intelligence/) data with known malicious IP addresses and Domains, allowing for real-time security analytics to help detect threats in your environment and protect against cyber attacks.
 
@@ -167,13 +167,13 @@ Panels include:
 * Malicious URIs
 * Malicious IPs
 
-## Upgrade/Downgrade the Amazon Route 53 Resolver Security app (Optional)
+## Upgrade/Downgrade the Amazon Route 53 Resolver Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Route 53 Resolver Security app (Optional)
+## Uninstalling the Amazon Route 53 Resolver Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -185,7 +185,7 @@ You can collect the Amazon GuardDuty logs using the following methods and send t
 
 For efficiency and seamless integration, Method 1 using AWS EventBridge is preferred, as it leverages native AWS services to reduce resource overhead and simplify the process.
 
-### Method 1: GuardDuty > EventBridge > Sumo Logic via HTTP (Preferred)
+### Method 1: GuardDuty > EventBridge > Sumo Logic via HTTP (preferred)
 
 This method leverages AWS EventBridge to streamline the logging process by sending data directly to Sumo Logic via an HTTP endpoint. By eliminating intermediary services such as Lambda, it offers a more straightforward and cost-effective solution.
 
@@ -219,7 +219,7 @@ Follow the steps below to create the EventBridge rule:
 1. Select **Create a new role for this specific resource** in the **Execution role**.
 1. Click **Create** to activate the rule.
 
-### Method 2: GuardDuty > Lambda Function > Sumo Logic via HTTP (Alternative)
+### Method 2: GuardDuty > Lambda function > Sumo Logic via HTTP (alternative)
 
 This method uses an AWS Lambda function to process, store, and forward logs to Sumo Logic via an HTTP endpoint. While it offers a robust solution, it introduces additional AWS resources, such as Lambda, which can increase both cost and complexity.
 
@@ -298,7 +298,7 @@ See the overview of GuardDuty threats including the severity, threat purpose, re
 
 **Severity and ResourceType**. See the count of severity levels in the last 24 hours by resource type on a bar chart.
 
-### CloudTrail Details
+### CloudTrail details
 
 See the details of GuardDuty CloudTrail threats including the count, title, the trend, and action type.
 
@@ -334,7 +334,7 @@ See the GuardDuty threat details including the count, account-region trend, thre
 
 **Threats by SecurityGroup**. See the count and percentage of threats in the last 24 hours by security group on a pie chart.
 
-### VPCs, Subnets, Security Group Details
+### VPCs, subnets, security group details
 
 See the details of GuardDuty threats by VPC, security group, and subnet ID.
 
@@ -363,13 +363,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon GuardDuty - IAMUser Threat Detected` | This alert is triggered when a GuardDuty threat targeting an IAM user resource is detected. | Count > 0 | Count < = 0 |
 | `Amazon GuardDuty - EC2 Instance Threat Burst` | This alert is triggered when a burst of GuardDuty threats targeting EC2 instances is detected. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Amazon GuardDuty app (Optional)
+## Upgrade/Downgrade the Amazon GuardDuty app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon GuardDuty app (Optional)
+## Uninstalling the Amazon GuardDuty app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

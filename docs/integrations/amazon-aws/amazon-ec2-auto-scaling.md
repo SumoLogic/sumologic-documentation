@@ -130,7 +130,7 @@ The namespace for Amazon EC2 Auto Scaling Service is AWS/AutoScaling.
 1. Search for the `autoscalinggroup` field.
 1. If not present, create it. Learn how to create and manage fields [here](/docs/manage/fields.md#manage-fields).
 
-## Configure Field Extraction Rule(s)
+## Configure field extraction rule(s)
 
 Create a Field Extraction Rule (FER) for Amazon EC2 Auto Scaling access logs and CloudTrail logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -181,7 +181,7 @@ Use this dashboard for:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/01.-Amazon-EC2-Auto-Scaling-Overview.png')} alt="Amazon EC2 Auto Scaling dashboard" style={{border: '1px solid gray'}} width="800"/>
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **Amazon EC2 Auto Scaling - CloudTrail Audit** dashboard provides a comprehensive overview of Amazon EC2 Auto Scaling activities and CloudTrail audit logs. The dashboard displays information on event locations, top error codes, users with the highest failure rates, disruptive events, error details, successful events, event status, and active users/roles.
 
@@ -218,7 +218,7 @@ Use this dashboard for:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/04.-Amazon-EC2-Auto-Scaling-Capacity.png')} alt="Amazon EC2 Auto Scaling dashboard" style={{border: '1px solid gray'}} width="800"/>
 
-### Warm Pool
+### Warm pool
 
 The **Amazon EC2 Auto Scaling - Warm Pool** dashboard provides a detailed view of Amazon EC2 Auto Scaling Warm Pool metrics, offering insights into the capacity and state of pre-initialized instances ready to quickly respond to sudden traffic spikes or workload demands. It allows users to monitor and analyze the warm pool behavior across different autoscaling groups.
 
@@ -246,13 +246,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon EC2 Auto Scaling - Instances in Pending State` | This alert is triggered when instances remain in a 'Pending' state for a prolonged period, indicating potential issues with instance launch or configuration. | Count > 0 | Count < = 0 |
 | `Amazon EC2 Auto Scaling - Instances in Terminating State` | This alert is triggered when instances remain in a 'Terminating' state for a prolonged period, often indicating issues with lifecycle hooks. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Amazon EC2 Auto Scaling app (Optional)
+## Upgrade/Downgrade the Amazon EC2 Auto Scaling app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon EC2 Auto Scaling app (Optional)
+## Uninstalling the Amazon EC2 Auto Scaling app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
