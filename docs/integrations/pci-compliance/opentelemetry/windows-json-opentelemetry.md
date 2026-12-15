@@ -25,7 +25,7 @@ Following tags will be created as part of PCI Compliance Windows JSON app instal
 
 - `sumo.datasource`: has the fixed value of **windows**.
 - `host.group`: user configured tag which signifies a group of hosts for the operating system.
-- `deployment.environment`: user configured tag which identifies the environment where the windows system resides. For example: dev, prod or qa.
+- `deployment.environment`: user configured tag which identifies the environment where the windows system resides. For example: dev, prod, or qa.
 
 ## Log types
 

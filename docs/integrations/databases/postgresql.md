@@ -104,7 +104,7 @@ Follow the steps below to collect metrics from a Kubernetes environment:
    * In the input plugins section which is `[[inputs.postgresql_extensible]]`
       * `address`. Specify the db user, db name and password used for connecting to the database. Example `host=localhost user=postgres dbname=postgres password=mypassword sslmode=disable`
    * In the tags section, which is `[inputs.postgresql_extensible.tags]`
-      * `environment`. This is the deployment environment where the postgresql cluster resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the postgresql cluster resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this PostgreSQL cluster. This cluster name will be shown in the Sumo Logic dashboards. For example: `analytics-dbcluster`, `webapp-dbcluster`.
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used
@@ -405,7 +405,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 The **PostgreSQL - Overview** dashboard gives you an at-a-glance view of the state of your database clusters by monitoring errors, failed logins, slow queries and trends over time.
 
 Use this dashboard to:
-* Determine the number of active databases, clusters and deadlocks.
+* Determine the number of active databases, clusters, and deadlocks.
 * Drill-down into database errors, failed logins and slow queries.
 * Determine if your database or queries need to be tuned based on comparing the number slow queries.
 * Monitor the number of insert, update, delete operations by cluster.

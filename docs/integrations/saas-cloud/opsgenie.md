@@ -119,7 +119,7 @@ The **Opsgenie - Alert Details Dashboard** provides detailed graphs and analytic
 
 Use this dashboard to:
 * Gain visibility into the summary and source of the incident to help DevOps teams debug the root cause of the issue.
-* Use panel filters to slice the information by source, priority, team and users.
+* Use panel filters to slice the information by source, priority, team, and users.
 * Track outlier in Alert Escalations to notify on-call teams to take appropriate action, and prevent any production outages.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/OpsGenie_Alert_Details.png')} alt="OpsGenie dashboards" />
@@ -131,7 +131,7 @@ The **Opsgenie - Alert Breakdown Dashboard** provides visual graphs and detailed
 
 Use this dashboard to:
 
-* Provide further visibility into alerts by breaking them down by different dimensions such as team, source, tags, users and priority.
+* Provide further visibility into alerts by breaking them down by different dimensions such as team, source, tags, users, and priority.
 * Use bar graphs to identify unusual behavior or spikes across these dimensions.
 * Compare current status of Opsgenie Alerts within your Infrastructure to Yesterday’s status
 

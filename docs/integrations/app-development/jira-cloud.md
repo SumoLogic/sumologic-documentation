@@ -185,7 +185,7 @@ The **Jira Cloud - Issue Overview** dashboard provides users with a high-level v
 
 Use this dashboard to:
 
-* Understand how issues are being created, closed and reopened.
+* Understand how issues are being created, closed, and reopened.
 * Quickly identify issue types, components, and projects that need the most attention.
 * Identify how work in progress could affect your development and delivery lifecycle.
 

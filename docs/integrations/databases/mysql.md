@@ -215,7 +215,7 @@ primary:
          * `gather_file_events_stats = true`
          * `gather_perf_events_statements = true`
     * In `[inputs.mysql.tags]`:
-        * `environment`. This is the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to uniquely identify this MySQL cluster. This cluster name will be shown in the Sumo Logic dashboards.
         * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
         * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -264,7 +264,7 @@ labels:
 ```
 Enter in values for the following parameters (marked `CHANGEME` in the snippet above):
 
-* `environment.` This is the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+* `environment.` This is the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
 * `db_cluster`. Enter a name to identify this MySQL cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
 There are additional configuration options that you should **not** modify, as changing them will prevent the MySQL app from functioning correctly. **The settings you should not modify are:**
@@ -372,7 +372,7 @@ The diagram below illustrates the components of the MySQL collection in a non-Ku
      gather_perf_events_statements = true
     ```
    * In the `[inputs.mysql.tags]` section:
-      * `environment`. Specify the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. Specify the deployment environment where the MySQL cluster identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to uniquely identify the MySQL cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -532,7 +532,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 ### Overview  
 
-The **MySQL - Overview** dashboard gives you an at-a-glance view of the state of your database clusters by monitoring key cluster information such as errors, failed logins, errors, queries executed, slow queries, lock waits, uptime and more.
+The **MySQL - Overview** dashboard gives you an at-a-glance view of the state of your database clusters by monitoring key cluster information such as errors, failed logins, errors, queries executed, slow queries, lock waits, uptime, and more.
 
 Use this dashboard to:
 * Quickly identify the state of a given database cluster.

@@ -86,7 +86,7 @@ annotations:
   * In the Input plugins section (`[[inputs.couchbase]]`):
      * `servers`: This is the endpoint of the management portal of couchbase server. For detail, see this [doc](https://docs.couchbase.com/server/current/manage/manage-ui/manage-ui.html) .
   * In the tags section (`[inputs.couchbase.tags]`):
-     * `environment`. This is the deployment environment where the Couchbase cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+     * `environment`. This is the deployment environment where the Couchbase cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
      * `db_cluster`. Enter a name to identify this Couchbase cluster. This cluster name will be shown in the Sumo Logic dashboards.  
      * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
      * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.

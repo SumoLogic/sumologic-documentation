@@ -177,7 +177,7 @@ annotations:
       * In the input plugins section:
          * `urls`: The URL to the Apache server
          * In the tags section  `[inputs.apache.tags]`
-         * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+         * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
          * `webserver_farm`: Enter a name to uniquely identify this Apache Webserver farm. This Apache webserver farm name will be shown in the Sumo Logic dashboards.
 
    :::warning **Do not modify the following values**
@@ -212,7 +212,7 @@ This section explains the steps to collect Apache logs from a Kubernetes environ
    webserver_farm: "<app1apacheeks_CHANGE_ME>"
    ```
    2. Enter in values for the parameters marked in brackets (`< >`) above.
-      * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `webserver_farm`: Enter a name to identify this Apache webserver farm. This Apache webserver farm name will be shown in the Sumo Logic dashboards.
 
    :::warning **Do not modify the following values**
@@ -298,7 +298,7 @@ This section provides instructions for configuring metrics collection for the Su
         * `response_timeout = "5s"`
       * In the tags section `[inputs.apache.tags]`
         * `webserver_farm`: Enter a name to uniquely identify this Apache web server farm. This web server farm name will be shown in the Sumo Logic dashboards.
-        * `environment`: This is the deployment environment where the Apache web server farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`: This is the deployment environment where the Apache web server farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * In the output plugins section:
         * `url`: This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
       * In the `[agent]` section, set `interval` and `flush_interval` to `“60s”` to collect metric every 60 seconds.
@@ -494,7 +494,7 @@ Use this dashboard to:
 
 ### Web server operations
 
-The **Apache - Web Server Operations** Dashboard provides an at-a-glance  view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors and URLs.
+The **Apache - Web Server Operations** Dashboard provides an at-a-glance  view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors, and URLs.
 
 Use this dashboard to:
 * Get insights into client locations, bots, and response codes.

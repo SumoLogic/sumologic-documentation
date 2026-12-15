@@ -107,7 +107,7 @@ Follow the steps listed below to collect Memcached metrics from a Kubernetes env
    * In the input plugins section (`[[inputs.memcached]]`):
       * `servers`. An array of addresses to gather stats about. Specify an IP on the hostname. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
    * In the tags section (`[inputs.memcached.tags]`):
-      * `environment`. This is the deployment environment where the Memcached cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Memcached cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Memcached cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -217,7 +217,7 @@ This section provides instructions for configuring logs and metrics collection f
   * In the input plugins section (`[[inputs.memcached]]`):
      * `servers`. An array of addresses to gather stats about. Specify an IP on hostname. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
      * In the tags section (`[inputs.memcached.tags]`):
-        * `environment`. This is the deployment environment where the Memcached cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Memcached cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this Memcached cluster. This cluster name will be shown in the Sumo Logic dashboards.
         * `db_cluster_address`. Enter the cluster hostname or IP address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
         * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.

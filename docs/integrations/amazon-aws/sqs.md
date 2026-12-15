@@ -205,7 +205,7 @@ The **1. Amazon SQS - Overview** dashboard provides insights into SQS metrics an
 
 Use this dashboard to:
 
-* Monitor events by status, type, queues, location and users.
+* Monitor events by status, type, queues, location, and users.
 * Monitor number of messages received, sent, deleted and other metrics.
 * Monitor message states, queue health, and message lag.
 
@@ -223,7 +223,7 @@ The **1. Amazon SQS - Queue Stats** dashboard provides details of SQS queue metr
 
 The **2. Amazon SQS - Audit Events** dashboard provides the details of SQS from CloudTrail audit logs including the top users, event locations, event status associated with queues. The dashboard has panels regarding successful and failure event locations, error code
 Use this dashboard to:
-* Monitor events by status, type, queues, location and users.
+* Monitor events by status, type, queues, location, and users.
 * Monitor successful, failure event locations and trends.
 * Monitor event details by users.
 * Monitor successful and error event details.

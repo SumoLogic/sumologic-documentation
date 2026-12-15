@@ -19,7 +19,7 @@ This section explains how to collect logs from Google Workspace Alert Center and
 
 ## Alert types
 
-All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
+All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type, and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
 
 
 ## Sample log messages

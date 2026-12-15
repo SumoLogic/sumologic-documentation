@@ -148,7 +148,7 @@ See information about content management actions performed to Library content (s
 
 ### Library Content - Imported/Exported/Installed/Shared Publicly
 
-See information about Library Content (searches, dashboards/reports, and folders) that has been shared, exported or imported.
+See information about Library Content (searches, dashboards/reports, and folders) that has been shared, exported, or imported.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/audit-library-content-imported-exported.png')} alt="test" />
 

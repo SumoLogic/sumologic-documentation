@@ -22,7 +22,7 @@ The ThreatQ threat intelligence platform, automates the aggregation, operational
 * Get All Indicators (*Enrichment*) - Get a list of Indicators.
 * Get All Events (*Enrichment*) - Get a list of Events.
 * Get All Adversaries (*Enrichment*) - Get a list of Adversaries.
-* Get Related ThreatQ Objects (*Enrichment*) - Get related objects of adversary, event or indicator.
+* Get Related ThreatQ Objects (*Enrichment*) - Get related objects of adversary, event, or indicator.
 * Search ThreatQ Object (*Enrichment*) - Search the Threat Library for objects (adversaries, events, indicators) using criteria and filters.
 * Set Indicator Status (*Containment*) - Update the status of an indicator.
 * List Of Indicator Statuses (*Enrichment*) - Get a list of Indicator Statuses.

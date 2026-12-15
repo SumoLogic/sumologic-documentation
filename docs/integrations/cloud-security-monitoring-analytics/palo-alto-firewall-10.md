@@ -62,7 +62,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 
 ### Step 2. Define the destination for the logs
 
-In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
+In this step you create a server profile where you can define the log destination. This will be the host name, port, and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
 To create a server profile specifying  the log destination, do the following:
 

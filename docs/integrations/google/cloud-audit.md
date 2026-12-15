@@ -284,7 +284,7 @@ See the details of operations including the actions, requested services, created
 
 ### Users
 
-See the details of user activities including the location, top users, creations and deletions.
+See the details of user activities including the location, top users, creations, and deletions.
 
 <img src={useBaseUrl('img/integrations/google/Google-Cloud-Audit-Users.png')} alt="Google Cloud Audit dashboards" />
 

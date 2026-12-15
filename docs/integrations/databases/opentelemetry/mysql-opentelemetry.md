@@ -202,7 +202,7 @@ Use this dashboard to:
 
 ### Failed logins
 
-The **MySQL - Failed Logins** dashboard provides insights into all failed login attempts by location, users and hosts.
+The **MySQL - Failed Logins** dashboard provides insights into all failed login attempts by location, users, and hosts.
 
 Use this dashboard to:
 

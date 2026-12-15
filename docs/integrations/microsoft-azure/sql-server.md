@@ -143,7 +143,7 @@ This section explains the steps to collect SQL Server logs from a Kubernetes env
    db_cluster: "SQLserver_prod_CHANGE_ME"
    ```
    Enter in values for the following parameters (marked **CHANGE_ME** above):
-   * `environment`. This is the deployment environment where the SQL server cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+   * `environment`. This is the deployment environment where the SQL server cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
    * `db_cluster`. Enter a name to identify this SQL server cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
         **Do not modify** the following values set by this configuration as it will cause the Sumo Logic app to not function correctly.

@@ -683,7 +683,7 @@ The Operations dashboards monitor database operations, such as indexing, shardin
 
 #### Errors and warnings
 
-The **MongoDB Atlas Errors and Warnings** dashboard provides information on errors, warnings by component, severity and type.. Panels also show information on daily error and warning summaries, socket exceptions, timeout events, and MongoDB exit events.
+The **MongoDB Atlas Errors and Warnings** dashboard provides information on errors, warnings by component, severity, and type.. Panels also show information on daily error and warning summaries, socket exceptions, timeout events, and MongoDB exit events.
 
 Use this dashboard to:
 * Identify and fix errors and warnings.

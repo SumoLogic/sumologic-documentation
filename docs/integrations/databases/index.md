@@ -48,7 +48,7 @@ This guide has documentation for Sumo Logic apps for database servers.
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/integrations/databases/mongodb')}><img src={useBaseUrl('img/integrations/databases/mongodb.png')} alt="MongoDB icon" width="150"/><h4>MongoDB</h4></a>
-      <p>Insight into overall system health, queries, logins, connections, errors and warnings, replication, and sharding.</p>
+      <p>Insight into overall system health, queries, logins, connections, errors, and warnings, replication, and sharding.</p>
       </div>
     </div>
     <div className="box smallbox card">

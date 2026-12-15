@@ -21,7 +21,7 @@ The following tag will be created as part of Windows app installation, if not al
 
 - `sumo.datasource`. Has a fixed value of **windows**.
 - `host.group`. User configured tag which signifies a group of hosts for the operating system.
-- `deployment.environment`. User configured tag which identifies the environment where the windows system resides. For example: dev, prod or qa.
+- `deployment.environment`. User configured tag which identifies the environment where the windows system resides. For example: dev, prod, or qa.
 
 ## Log types
 

@@ -446,7 +446,7 @@ The **Carbon Black - Endpoint Standard - Overview** dashboard provides a high-le
 Use this dashboard to:
 * Quickly review your infrastructure security status.
 * Understand what areas of the infrastructure are experiencing issues.
-* Determine how the infrastructure is being utilized by taking a look at top users, applications and devices.
+* Determine how the infrastructure is being utilized by taking a look at top users, applications, and devices.
 
 
 ### Endpoint Standard - Indicators of Compromise Dashboard

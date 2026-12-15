@@ -27,7 +27,7 @@ This dashboard provides several ways to monitor your logs based on the metadata 
 
 * **High Priority Keywords.** Displays how often the terms error, failure, and exception appear in all log messages over time.
 * **Medium Priority Keywords.** Displays how often the terms time out, warn, check, exist, reject, deny, and timeout appear in all log messages over time.
-* **Issues by Origin.** Displays how often high priority keywords occur by the origin of issue, which could be application, data or service.
+* **Issues by Origin.** Displays how often high priority keywords occur by the origin of issue, which could be application, data, or service.
 * **Issues in Top Categories.** This Panel shows the top 10 source categories by number of log messages that contain error, exception, or failure terms.
 * **Issues in Top 10 Hosts.** Displays the top 10 hosts by number of log messages that contain error, exception, or failure terms.
 * **Issues in Top 10 Files.** Shows the top 10 files by number of log messages that contain error, exception, or failure terms.

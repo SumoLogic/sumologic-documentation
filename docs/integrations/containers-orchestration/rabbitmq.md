@@ -115,7 +115,7 @@ Enter values for the following parameters (marked in **`CHANGE_ME`** above):
         * **`username`**: The Username of RabbitMQ's admin account. The default is `“guest”`.
         * **`password`**:  The password of RabbitMQ's admin account. The default is `“guest”`.
     * In the tags section `[inputs.rabbitmq.tags]`:
-        * `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * **`messaging_cluster`** - Enter a name to identify this RabbitMQ cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
 **Do not modify** the following values set by this configuration as it will cause the Sumo Logic app to not function correctly.
@@ -147,7 +147,7 @@ This section explains the steps to collect RabbitMQ logs from a Kubernetes envir
     ```
 
 Enter in values for the following parameters (marked `CHANGE_ME` above):
-* `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+* `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
 * `messaging_cluster`. Enter a name to identify this RabbitMQ cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
 **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
@@ -240,7 +240,7 @@ Enter values for the following parameters (marked `CHANGEME` above):
     * `username`. The Username of RabbitMQ's admin account . The default is “guest”.
     * `password`. The password of RabbitMQ's admin account. The default is “guest”.
     * In the tags section, that is `[inputs.rabbitmq.tags]`
-        * `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the RabbitMQ cluster identified by the value of **`servers`** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this RabbitMQ cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, that is `[[outputs.sumologic]]`:
     * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
@@ -267,7 +267,7 @@ By default, RabbitMQ logs are stored in a log file. Sumo Logic supports collecti
 
 Based on your infrastructure and networking setup choose one of these methods to collect RabbitMQ logs and follow the instructions below to set up log collection:
 
-1. **Configure logging in RabbitMQ**. RabbitMQ supports logging via the following methods: local text log files, syslog and stdout. RabbitMQ logs have six levels of verbosity: debug, info, warning, error, critical, none. For details visit this [page](https://www.rabbitmq.com/logging.html#log-levels). For the dashboards to work properly, you need to set log level = debug. Default, log level is info. All logging settings are located in [RabbitMQ.conf](https://www.rabbitmq.com/logging.html).
+1. **Configure logging in RabbitMQ**. RabbitMQ supports logging via the following methods: local text log files, syslog, and stdout. RabbitMQ logs have six levels of verbosity: debug, info, warning, error, critical, none. For details visit this [page](https://www.rabbitmq.com/logging.html#log-levels). For the dashboards to work properly, you need to set log level = debug. Default, log level is info. All logging settings are located in [RabbitMQ.conf](https://www.rabbitmq.com/logging.html).
 2. **Configure RabbitMQ log to a Local file**. By default, RabbitMQ logs are stored in `/var/log/rabbitmq/rabbit@<hostname>.log`. The default directory for log files is listed in the RabbitMQ.conf file.
 To configure the log output destination to a log file, use one of the following settings, either in the[ configuration file](https://www.rabbitmq.com/logging.html).
 

@@ -184,7 +184,7 @@ Use the dashboard to:
 
 #### Updated, moved, copied content
 
-The **Enterprise Audit- Updated, Moved, Copied Content** dashboard provides detailed information about content that is updated, moved and copied. The dashboard is organized according to activities performed by users in User Mode and Content Administrator Mode. You can view more granular data using pre-populated filters for Event Type, Content Type and Admin Mode.
+The **Enterprise Audit- Updated, Moved, Copied Content** dashboard provides detailed information about content that is updated, moved, and copied. The dashboard is organized according to activities performed by users in User Mode and Content Administrator Mode. You can view more granular data using pre-populated filters for Event Type, Content Type and Admin Mode.
 
 Use the dashboard to:
 

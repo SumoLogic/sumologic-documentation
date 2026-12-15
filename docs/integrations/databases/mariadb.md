@@ -94,7 +94,7 @@ annotations:
   * In the input plugins section, that is:
       * `servers` - The URL of your MariaDB server. For information about additional input plugin configuration options, see the [Readme ](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mysql)for the MySQL input plugin.
   * In the tags section (`[inputs.mysql.tags]`):
-      * `environment`. This is the deployment environment where the MariaDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the MariaDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this MariaDB cluster. This cluster name will be shown in the Sumo Logic dashboards.  
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -430,7 +430,7 @@ Use this dashboard to:
 
 ### Failed logins
 
-The **MariaDB - Failed Logins** dashboard provides insights into all failed login attempts by location, users and hosts.
+The **MariaDB - Failed Logins** dashboard provides insights into all failed login attempts by location, users, and hosts.
 
 Use this dashboard to:
 * Monitor all failed login attempts and identify any unusual or suspicious activity.

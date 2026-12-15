@@ -103,7 +103,7 @@ Follow these steps to collect metrics from a Kubernetes environment:
      * In the input plugins section:
         * `urls` - The URL to the Kafka server. As telegraf will be run as a sidecar the `urls` should always be localhost. This can be a comma-separated list to connect to multiple Kafka servers.
      * In the tags sections, (`[inputs.jolokia2_agent.tags]` and `[inputs.disk.tags]`):
-        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
 **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
@@ -172,7 +172,7 @@ This section explains the steps to collect Kafka logs from a Kubernetes environm
     `messaging_system: "kafka"` \
     `messaging_cluster: "kafka_prod_cluster01-CHANGE_ME”`
    2. Enter in values for the following parameters (marked in bold and `CHANGE_ME` above):
-      * `environment`. This is the deployment environment where the Kafka cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Kafka cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
       * `component: “messaging”` - This value is used by Sumo Logic apps to identify application components.
@@ -240,7 +240,7 @@ This section provides instructions for configuring metrics collection for the Su
 * In the input plugins section, which is `[[inputs.jolokia2_agent]]`:
     * `urls` - In the `[[inputs.jolokia2_agent]]` section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
     * In the tags sections (total 3) which is section[inputs.jolokia2_agent.tags], and [inputs.disk.tags]
-        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section:
     * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
@@ -311,7 +311,7 @@ Create or modify config.yaml. Refer to the [sample config](https://ot-distro.s3.
     * In the receivers > telegraf > agent_config > input plugins section which is :
         * `urls` - In the section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
         * In the tags sections (total 3) which is section`[inputs.jolokia2_agent.tags]`, and [inputs.disk.tags]
-            * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+            * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
             * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
     * In the receivers > filelog section, refer to the [filelog receiver instructions](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.54.0/receiver/filelogreceiver):
         * include: list of kafka log files with full directory path.
@@ -363,7 +363,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 ### Kafka - Cluster Overview
 
-The **Kafka - Cluster Overview** dashboard gives you an at-a-glance view of your Kafka deployment across brokers, controllers, topics, partitions and zookeepers.
+The **Kafka - Cluster Overview** dashboard gives you an at-a-glance view of your Kafka deployment across brokers, controllers, topics, partitions, and zookeepers.
 
 Use this dashboard to:
 * Identify when brokers don’t have active controllers
@@ -548,7 +548,7 @@ Use this dashboard to:
 
 ### Kafka - Topic Overview
 
-The Kafka - Topic Overview dashboard helps you quickly identify under-replicated partitions, and incoming bytes by Kafka topic, server and cluster.
+The Kafka - Topic Overview dashboard helps you quickly identify under-replicated partitions, and incoming bytes by Kafka topic, server, and cluster.
 
 Use this dashboard to:
 
@@ -565,7 +565,7 @@ Use this dashboard to:
 
 ### Kafka - Topic Details
 
-The Kafka - Topic Details dashboard gives you insight into throughput, partition sizes and offsets  across Kafka brokers, topics and clusters.
+The Kafka - Topic Details dashboard gives you insight into throughput, partition sizes and offsets  across Kafka brokers, topics, and clusters.
 
 Use this dashboard to:
 * Monitor metrics like Log partition size, log start offset, and log segment count metrics.

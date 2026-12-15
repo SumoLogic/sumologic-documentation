@@ -133,7 +133,7 @@ Enter in values for the following parameters (marked ENV_TO_BE_CHANGED above):
    * In the input plugins section (`[[inputs.jolokia2_agent]]`):
       * `urls` - The URL to the Cassandra server. This can be a comma-separated list to connect to multiple Cassandra servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Cassandra input plugin for Telegraf.
    * In the tags section (`[[inputs.jolokia2_agent]]`):
-      * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Cassandra cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used
@@ -181,7 +181,7 @@ This section explains the steps to collect Cassandra logs from a Kubernetes envi
      db_cluster_port: <database port>
      ```
      Enter values for the following parameters:
-     * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+     * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
      * `db_cluster`- Enter a name to identify the Cassandra cluster. The cluster name will be shown in the Sumo Logic dashboards.
 
     **Do not modify the following values** as it will cause the Sumo Logic apps to not function correctly.
@@ -334,7 +334,7 @@ Enter values for the following parameters:
 * In the input plugins section, which is `[[inputs. jolokia2_agent]]`:
     * `urls` - The URL to the jolokia server. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Cassandra input plugin for Telegraf.
 * In the tags section, which is `[inputs.Cassandra.tags]`:
-    * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of `servers` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+    * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
     * `db_cluster`. Enter a name to identify this Cassandra cluster. This cluster name will be shown in the Sumo Logic dashboards.
     * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
     * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -445,7 +445,7 @@ We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](http
    * In the input plugins section, that is `[[inputs.jolokia2_agent]]`:
      * **`urls`** - The URL to the jolokia server. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Cassandra input plugin for Telegraf.
    * In the tags section, which is `[inputs.Cassandra.tags]` and filelog section
-      * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Cassandra cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Cassandra cluster. This cluster name will be shown in the Sumo Logic dashboards.
    * In the exporter plugins section :
       * Enter details like `source_category` and `source_host`. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.

@@ -125,7 +125,7 @@ annotations:
      * In the input plugins section (`[inputs.MongoDB]`):
         * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
      * In the tags section (`[inputs.MongoDB.tags])`:
-        * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 				* `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 				* `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -164,7 +164,7 @@ This section explains the steps to collect MongoDB logs from a Kubernetes enviro
        db_cluster: "mongodb_prod_cluster01"
    ```
    2. Enter in values for the following parameters:
-     * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+     * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
      * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 		 * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 		 * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -236,7 +236,7 @@ This section provides instructions for configuring metrics collection for the Su
      * In the input plugins section, `[inputs.mongodb]`:
        * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
      * In the tags section, `[inputs.mongodb.tags]`
-       * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+       * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
        * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 			 * db_cluster_address - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 			 * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
