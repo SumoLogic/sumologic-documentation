@@ -18,7 +18,7 @@ A Windows Performance Monitor Log source collects the unique formats of Windows 
 
 To collect remote Performance Monitor logs, you first need to configure a domain user and adjust firewall and RPC settings. See [Preconfiguring a Machine to Collect Remote Windows Performance Monitoring Logs](preconfigure-machine-collect-remote-windows-performance-monitoring-logs.md) for more information.
 
-## Create a remote Windows Performance Monitor Log Source
+## Create a remote Windows Performance Monitor Log source
 
 To configure a remote Windows Performance Monitor Log source:
 

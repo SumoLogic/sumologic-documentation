@@ -23,7 +23,7 @@ When not using a root or administrator user you need to provide the necessary pe
 * Linux metrics are fetched from the `/proc` directory, so a non-root user needs read permission in this directory (and its subdirectories) to collect host metrics.
 * Windows needs the user to be added to the "Performance Monitor Users" local group.
 
-## Host Metrics Source on EC2 instances
+## Host Metrics source on EC2 instances
 
 A host metric source running on an installed collector on an Amazon EC2 instance will automatically apply the following EC2 tags to the metric it collects:
 
@@ -33,7 +33,7 @@ A host metric source running on an installed collector on an Amazon EC2 instance
 * Region
 * AccountID 
 
-## Manually Configure a Host Metrics Source
+## Manually Configure a Host Metrics source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.  
 1. Find the name of the installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source**.<br/><img src={useBaseUrl('img/send-data/add-source2.png')} alt="Add Source button" style={{border: '1px solid gray'}} width="800" />

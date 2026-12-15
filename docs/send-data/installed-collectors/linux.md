@@ -28,7 +28,7 @@ Download the collector in either of the following ways.
 
 Open a browser and enter the static URL for your Sumo Logic deployment. See [Which endpoint should I use?](/docs/api/about-apis/getting-started/#which-endpoint-should-i-should-use) if you are unsure. The download begins immediately. See [Download a Collector from a Static URL](collector-installation-reference/download-collector-from-static-url.md) for a list of URLs for your deployment pod.
 
-## Install Collector
+## Install collector
 
 Install the collector on Linux using any of the four methods below.
 

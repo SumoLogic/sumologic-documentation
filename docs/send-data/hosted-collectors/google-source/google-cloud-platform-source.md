@@ -23,7 +23,7 @@ You can use Terraform to provide a Google Cloud Platform source with the [`sumol
 <TerraformLink/>
 :::
 
-## Configure a Google Cloud Platform Source
+## Configure a Google Cloud Platform source
 
 The Google Cloud Platform (GCP) source receives log data from Google Pub/Sub.
 

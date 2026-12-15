@@ -12,7 +12,7 @@ Oracle Cloud supports the export of Oracle Cloud Infrastructure (OCI) Service lo
 <img src={useBaseUrl('img/send-data/oci-sumo.png')} alt="OCI to Sumo" style={{border: '1px solid gray'}} width="800" />
 
 
-### Configure a Hosted Collector and HTTP Source
+### Configure a hosted collector and HTTP source
 
 This section shows you how to set up a Hosted Collector and specify a Sumo Logic source.
 
@@ -337,7 +337,7 @@ For more details, see [Overview of Functions](https://docs.oracle.com/en-us/iaas
 4. The subscription will be created in "Pending" status. You will receive a confirmation email and will need to click the link in the email to confirm your email address.
 
 
-##### Check Metrics and Create an Alarm Definition from Metrics
+##### Check Metrics and create an Alarm Definition from Metrics
 
 1. From the navigation menu in the upper-left corner, select **Developer Services**, and then select **Functions**.
 2. Choose the application and the function that you want to monitor.

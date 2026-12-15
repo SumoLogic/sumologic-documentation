@@ -170,7 +170,7 @@ You can use the following command to determine the security group for the VPC
 aws ec2 describe-security-groups --filters Name=vpc-id,Values=VPC_ID --region us-west-1
 ```
 
-### Step 3: Verify logs in Sumo Logic
+### Step 3: verify logs in Sumo Logic
 
 The previous steps showed you how to configure container log collection. This section shows you how to verify the logs are appearing in Sumo Logic.
 

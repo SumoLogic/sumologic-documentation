@@ -61,7 +61,7 @@ To configure a TAXII 1 Client source:
     1. (Optional) **Polling Interval**. Set how frequently to poll for new or updated indicators. It must be between 5 minutes and 48 hours.
 1. When you are finished configuring the source, click **Save**.
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the Collector Management API. See [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources) for details. 
 
@@ -71,7 +71,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String      | `"Universal"`                                 | Yes      | Type of source.                  |
 | config     | JSON Object | [Configuration object](#configuration-object) | Yes      | Source type specific values.     |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type   | Required | Default | Description                                                                                                                                                                                               | Example      |
 |:----------|:-------|:---------|:--------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------|

@@ -66,7 +66,7 @@ Data Collection API.
 | Clobber | When selected, if there is any existing Collector with the same name, that Collector will be deleted (clobbered). See [Forcing a Collector's Name with Clobber](force-collectors-name-clobber.md) for more information. |
 | FIPS-compliant JCE | When selected, FIPS 140-2 compliant Java Cryptography Extension (JCE) will be enabled.<br/>This option is only supported in specific deployments, ask your Sumo Logic account representative for details. |
 
-## Proxy Settings
+## Proxy settings
 
 Configure these settings if you want to use a proxy.
 

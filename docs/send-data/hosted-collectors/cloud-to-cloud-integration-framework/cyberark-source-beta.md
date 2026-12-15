@@ -115,7 +115,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Mana
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -146,7 +146,7 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/cyberark/example-private.tf
 ```
 
-## API Limitations
+## API limitations
 
 * **Session Timeout**. The session timeout for all APIs is part of the session token and is defined by the token expiration period configured in the custom EPM API web app's Tokens tab.
 

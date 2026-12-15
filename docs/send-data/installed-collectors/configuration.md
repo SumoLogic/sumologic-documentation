@@ -72,7 +72,7 @@ The columns are the Average CPU and Average Message Size.
 | **50%** | 23,000 | 9,800 | 6,000 | 1,800 | 900 |
 | **90%** | > 35,000 | 17,000 | 11,000 | 3,300 | 1,700 |
 
-### Number of Sources
+### Number of sources
 
 Generally, as the number of sources increases, the number of threads also increases. The collector will use three threads per available CPU by default, you can [increase the max threads](/docs/send-data/collector-faq#increase-max-threads-for-collector) if needed.
 
@@ -104,7 +104,7 @@ Generally, as the number of sources increases, the number of threads also increa
 | 2 | 82.5% |
 | 4 | 90% |
 
-## About Collector and Source installation and configuration
+## About collector and source installation and configuration
 
 This section is an overview of the multiple methods Sumo Logic provides for installing and configuring collectors and sources.
 
@@ -141,11 +141,11 @@ You can create sources using the Sumo Logic web app at any time after collector 
 
 Alternatively, you can define sources for an installed collector in a UTF-8 encoded JSON file, in which case you must provide the file when starting the collector for the first time. For more information, see [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources). Note that if you provide the sources configuration in a JSON file, you can no longer manage the sources through the Sumo Logic web app or the Collector Management API.
 
-## Installed Collectors and Sources in action
+## Installed collectors and sources in action
 
 This section is an overview of how installed collectors and their sources operate.
 
-### Installed Collector startup
+### Installed collector startup
 
 When you start up an installed collector for the first time it registers with Sumo Logic and creates any sources that you have defined in a UTF-8 encoded JSON source configuration file.
 
@@ -157,7 +157,7 @@ Sources scan their target directory or data structure periodically. A Local File
 
 For support purposes, an installed collector automatically collects its version, uptime, OS version, OS architecture, Java version, and JVM instance ID. Installed collectors running on AWS also collect instance type, instance ID, and instance region.
 
-### How an Installed Collector sends data to the Sumo Logic service
+### How an installed collector sends data to the Sumo Logic service
 
 An installed collector starts sending data to the Sumo Logic service as soon as it is available from the sources configured on the collector. Before sending the data, a collector compresses (by a factor of 10x) and encrypts the data. A Collector sends data to the Sumo Logic service over HTTPS.
 

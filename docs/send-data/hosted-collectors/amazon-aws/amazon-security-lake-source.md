@@ -50,7 +50,7 @@ To create a subscriber in Amazon Security Lake Console, follow the steps below:
 
 You're all set to add a new Amazon Security Lake source to your Sumo Logic account.
 
-### Step 3. Create Amazon Security Lake Source in Sumo Logic
+### Step 3. Create Amazon Security Lake source in Sumo Logic
 
 When you create an Amazon Security Lake source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 

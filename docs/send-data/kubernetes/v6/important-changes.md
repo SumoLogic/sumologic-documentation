@@ -25,7 +25,7 @@ In the classic collection model, each data pipeline sends data to a dedicated HT
 
 `_collector` **is preserved.** The source processor in the OTel pipeline still populates `_collector` with the value of `sumologic.collectorName` (defaults to `sumologic.clusterName`). Queries that use `_collector` to identify your cluster continue to work without any changes.
 
-### 1.2 Sending data to a specific Hosted Collector source URL
+### 1.2 Sending data to a specific hosted collector source URL
 
 :::note
 This applies only if you need to continue sending specific data to a hosted collector HTTP or OTLP source URL. If you are not using custom source URLs or custom exporters through `config.merge` or `config.override`, skip this section.
@@ -53,7 +53,7 @@ metadata:
 
 Only exporters without an `endpoint` use the sourceless path. Exporters with an explicit endpoint continue sending data to that source. To move a custom exporter to sourceless ingestion, remove the `endpoint` parameter from its configuration.
 
-### 1.3 Hosted Collector cleanup
+### 1.3 hosted collector cleanup
 
 The hosted collector and its default sources are **not deleted automatically** when you enable sourceless mode. They remain in your account until you explicitly request cleanup.
 
@@ -73,7 +73,7 @@ Enabling `cleanupHostedCollector` permanently deletes the hosted collector and *
 
 **If you have custom sources**, do **not** enable `cleanupHostedCollector` until you have migrated all custom sources to an alternative ingestion path.
 
-### 1.4 Source type restriction
+### 1.4 source type restriction
 
 :::note
 This applies only to deployments using `sourceType: http` for logs, metrics, or events.
@@ -83,7 +83,7 @@ This applies only to deployments using `sourceType: http` for logs, metrics, or 
 - Switch to `sourceType: otlp` (recommended), or
 - Use `config.merge` to define an explicit endpoint for pipelines that need to continue using an HTTP source URL. See [section 1.2](#12-sending-data-to-a-specific-hosted-collector-source-url).
 
-### 1.5 Collector pods now visible under OpenTelemetry Collection
+### 1.5 collector pods now visible under OpenTelemetry Collection
 
 Once sourceless mode is enabled, all collection pods that send data to Sumo Logic will register as OpenTelemetry collectors and appear in **Manage Data > Collection > OpenTelemetry Collection**.
 

@@ -32,7 +32,7 @@ You can install our OpenTelemetry Collector using either of the following method
 
 If your environment restricts internet access, refer to [Packagecloud's security documentation](https://packagecloud.io/docs/security) for the hostnames to allowlist. For strict firewall policies, mirror the repository and use a configuration management tool (Chef, Puppet, or Ansible) instead of the UI installer.
 
-### UI Installation
+### UI installation
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **OpenTelemetry Collection**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collection**. 
 1. On the OpenTelemetry Collection page, click **Add Collector**.
@@ -51,11 +51,11 @@ If you choose to close this source template creation screen, you can navigate ba
 
 A single-line installation powered by Install Script.
 
-#### Get the Installation Token
+#### Get the installation Token
 
 Get your [installation token](/docs/manage/security/installation-tokens) if you do not already have it. We will refer to this token as `<TOKEN>` in the next steps.
 
-#### Run Installation Script
+#### Run installation Script
 
 Run the following command in the same PowerShell window, replacing `<TOKEN>` with your token from the previous step:
 
@@ -70,7 +70,7 @@ The script is going to perform the following operations:
 * Create user configuration directory (`C:\ProgramData\Sumo Logic\OpenTelemetry Collector\config\conf.d`) with `common.yaml` file, which will contain installation token
 * Create `OtelcolSumo` (`Sumo Logic OpenTelemetry Collector`) service
 
-#### Script Options
+#### Script options
 
 | Name | Description | Takes Value |
 |:--|:--|:--|
@@ -80,7 +80,7 @@ The script is going to perform the following operations:
 | `-Fips` | If set to `$True`, installs the FIPS-compliant binary. The default is `$False`. See [FIPS](#fips) section for more details. | Yes, for example: `-Fips $True` or `-Fips $False` |
 | `-Version` | Version of Sumo Logic Distribution for OpenTelemetry Collector to install. By default, it gets the latest version. | Yes, for example: `-Version 0.94.0-sumo-2` |
 
-### Manual Step-by-Step Installation
+### Manual Step-by-Step installation
 
 1. Go to the [latest release documentation](https://github.com/SumoLogic/sumologic-otel-collector-packaging/releases/latest).
 2. Download `otelcol-sumo_x.y.z.0_en-US.x64.msi` from the `Assets` section.<br/> <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-installation.png')} alt="Assets section" width="450" />
@@ -95,7 +95,7 @@ The script is going to perform the following operations:
    `C:\ProgramData` directory is hidden by default.
    :::
 
-### Verify the Installation
+### Verify the installation
 
 Run the following command in PowerShell:
 
@@ -108,7 +108,7 @@ Running  OtelcolSumo        Sumo Logic OpenTelemetry Collector
 ```
 Alternatively, you can open `Services.msc` and check whether the Sumo Logic OTel Collector Service is running or not.
 
-### Additional Settings
+### Additional settings
 
 This section describes common OpenTelemetry customizations.
 
@@ -184,7 +184,7 @@ Set-ExecutionPolicy RemoteSigned -Scope Process -Force; [System.Net.ServicePoint
 1. Find **OpenTelemetry Collector** and click **Uninstall**.<br/>  <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-uninstall-2.png')} alt="Add or remove programs" width="550" />
 1. Confirm the uninstallation.<br/>  <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-uninstall-3.png')} alt="Uninstall" width="350" />
 
-## Upgrading the Collector
+## Upgrading the collector
 
 The upgrade process depends on how the collector was originally installed.
 
@@ -212,7 +212,7 @@ After upgrading, verify that your OpenTelemetry Collector configuration is up to
 
 ## Troubleshooting
 
-### Cannot restart service during Installation
+### Cannot restart service during installation
 
 If you get the following output while restarting the service:
 

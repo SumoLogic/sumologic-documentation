@@ -32,7 +32,7 @@ Collecting from a Script source depends on a well-constructed script. When consi
 
 Data from `stdout` and `stderror` streams are collected.
 
-## Configuring a Script Source
+## Configuring a Script source
 
 To configure a Script source:
 

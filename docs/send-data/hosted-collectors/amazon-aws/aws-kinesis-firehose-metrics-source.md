@@ -52,7 +52,7 @@ The benefits of a streaming source over a polling source include:
 The AWS CloudWatch Metrics source uses AWS’s [GetMetricStatistics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricStatistics.html) API and as a result, supports the `Unit` parameter. When a request includes the `Unit` parameter, only metrics with the unit specified, for example, bytes, Microseconds, and so on, are reported. The Kinesis Firehose for Metrics does not currently support the `Unit` parameter.
 :::
 
-## Step 1: Set up the source
+## Step 1: set up the source
 
 In this step, you create the AWS Kinesis Firehose for Metrics source.
 
@@ -67,7 +67,7 @@ In this step, you create the AWS Kinesis Firehose for Metrics source.
 1. For **AWS Access** of a Kinesis Metric source, the role requires `tag:GetResources` permission. The Kinesis Log source does not require permissions.
 1. Click **Save**.
 
-## Step 2: Set up AWS Metric Streams
+## Step 2: set up AWS Metric Streams
 
 In this step, you set up the AWS Metric Streams service to stream metrics to Kinesis Data Firehose using a [CloudFormation template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html#w2ab1b5c15b7):
 

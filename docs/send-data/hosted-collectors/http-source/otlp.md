@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 An OTLP/HTTP source is an endpoint for receiving OTLP-formatted Logs, Metrics, and Traces. This is an alternative option to installing an OpenTelemetry Collector for sending OTLP data to Sumo Logic.
 
-## Tracing Prerequisites
+## Tracing prerequisites
 
 As indicated [here](/docs/apm/traces/quickstart/#prerequisites), the following prerequisites apply before Sumo Logic can accept tracing data:
 
@@ -54,7 +54,7 @@ If you need to access the source's URL again, click **Show URL**.
 
 <img src={useBaseUrl('img/send-data/show-url-traces.png')} alt="Show URL link" style={{border: '1px solid gray'}} width="700" />
 
-## Using the OTLP/HTTP Source
+## Using the OTLP/HTTP source
 
 ### Data differentiation
 
@@ -139,7 +139,7 @@ export OTEL_EXPORTER_OTLP_ENDPOINT=<source_url>
 
 ## JSON schema
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|

@@ -119,7 +119,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -146,7 +146,7 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ```
 ## Troubleshooting
 
-### 403 Error with "Account is not provisioned"
+### 403 error with "Account is not provisioned"
 
 
 The "**Unauthorized request - Account is not provisioned**" error occurs when Microsoft Defender For Cloud has not started collecting alerts. This issue is explained [here](https://stackoverflow.com/questions/79380921/microsoft-graph-api-security-alerts-v2-gives-error-unauthorized-request-acco). Make sure to go to your Microsoft Defender for Cloud account, click **Incidents** and then **Alerts**. If it's the first time, you will see a screen loading the information. Once you see the list of alerts screen, restart your source and you should no longer see the error.

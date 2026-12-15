@@ -33,13 +33,13 @@ You can use the following authentication methods for accessing AWS services usin
 - **[Method 1: Role Based Access (Recommended)](#method-1-role-based-access-recommended)**
 - **[Method 2: Key Access](#method-2-key-access)**
 
-#### Method 1: Role Based Access (Recommended)
+#### Method 1: Role Based access (Recommended)
 
 To generate a Role ARN, you can click the dropdown and select one of the following options:
 - Manually create an IAM Role. 
 - Generate role-based access template.
 
-#### Method 2: Key Access
+#### Method 2: Key access
 
 To generate the AWS access ID and AWS access key, see [Create access keys for the root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user_manage_add-key.html).
 
@@ -90,7 +90,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|

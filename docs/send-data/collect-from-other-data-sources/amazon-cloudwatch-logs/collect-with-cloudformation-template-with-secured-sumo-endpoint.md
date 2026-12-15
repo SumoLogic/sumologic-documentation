@@ -15,7 +15,7 @@ This method is similar to [Collect CloudWatch Logs using a CloudFormation Templa
 
 To collect Amazon CloudWatch Logs using a CloudFormation template with secured Sumo Logic endpoint, follow the below instructions.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).

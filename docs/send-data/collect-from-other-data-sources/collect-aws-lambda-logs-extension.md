@@ -55,7 +55,7 @@ Follow the steps below, to use the new extension to collect your Lambda logs.
 ## AWS Lambda Managed Instance Support
 Sumologic Lambda Extension from arn version 12 (release v1.4.0) has started supporting [Lambda Managed instances](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html). No additional steps are required. The same extension can be used with the same steps as below to work with managed instance.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 Identify an existing Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.
 
@@ -220,11 +220,11 @@ Add the following environment variables to your Lambda function:
 
         <img src={useBaseUrl('img/send-data/Sumo_AWS_source.png')} alt="Sumo Logic AWS source" style={{border: '1px solid gray'}} width="800" />
 
-## Step 4 (Optional): Disable logging to CloudWatch logs
+## Step 4 (optional): Disable logging to CloudWatch logs
 
 Since AWS Lambda continues to send logs to CloudWatch Logs even if extensions subscribe to the logs stream, you can disable logging to CloudWatch Logs for your function as described in the [documentation](https://aws.amazon.com/blogs/compute/using-aws-lambda-extensions-to-send-logs-to-custom-destinations/).
 
-## Step 5 (Optional): Receive logs during AWS Lambda execution time
+## Step 5 (optional): Receive logs during AWS Lambda execution time
 
 All the logs that are not sent to Sumo Logic during the Execution phase of the AWS Lambda, are sent during the shutdown phase instead. The **platform.report** and **platform.end** events are sent in next execution. If the time period is longer, AWS calls the shutdown event. In that case, Sumo Logic flushes out all of the logs.
 

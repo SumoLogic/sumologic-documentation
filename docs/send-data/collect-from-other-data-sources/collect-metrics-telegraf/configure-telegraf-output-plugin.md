@@ -9,7 +9,7 @@ description: Learn how to configure the Telegraf output plugin for Sumo Logic to
 
 This section has instructions for configuring the Telegraf output plugin for Sumo Logic.
 
-## Configure Hosted Collector and HTTP Source
+## Configure hosted collector and HTTP source
 
 To send data to Sumo Logic with Telegraf’s Sumo Logic output plugin you need to create a Hosted Collector with an HTTP source to ingest the data. For instructions see:
 

@@ -26,7 +26,7 @@ When you create a Zoom source, you add it to a hosted collector. Before creating
 
 Some Webhook events may not be available based on the plan type. Refer to the Prerequisite section for each Webhook event type on this [Zoom page](https://developers.zoom.us/docs/api/rest/reference/zoom-api/events/#operation/meeting.created) for account-created event types.
 
-## Setup and Configuration
+## Setup and configuration
 
 Follow the below steps to get the required fields for user configuration:
 1. Sign in to [Zoom Marketplace](https://marketplace.zoom.us/).
@@ -41,7 +41,7 @@ Follow the below steps to get the required fields for user configuration:
 1. Click **Continue** to copy the **Secret Token** value. <br/><img src={useBaseUrl('img/send-data/secret-token.png')} alt="Secret token" width="500"/>
 1. Keep this window open and configure the Zoom source on Sumo Logic.
 
-## Create Zoom Source
+## Create Zoom source
 
 To configure a Zoom source:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 

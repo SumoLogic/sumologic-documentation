@@ -4,7 +4,7 @@ title: Hash Rules
 description: With a hash rule, an expression you choose will be replaced by a hash code.
 ---
 
-### Hash Rules
+### Hash rules
 
 A hash rule is a processing rule that allows you to replace an expression with a hash code generated for that value. Hashed data is completely hidden (obfuscated) before being sent to Sumo Logic. This can be useful in situations where some type of data must not leave your premises, such as credit cards and social security numbers. Each unique value will have a unique hash code.
 

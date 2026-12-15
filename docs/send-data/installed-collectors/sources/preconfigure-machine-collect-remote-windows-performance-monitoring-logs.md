@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 Use the instructions in this topic to preconfigure a machine to work
 with the Remote Windows Performance Monitor Log source.
 
-## Domain user and Collector setup
+## Domain user and collector setup
 
 To setup the collector to pull windows perfmon logs, there
 are some prerequisite tasks you must perform:
@@ -105,7 +105,7 @@ C:\Program Files\Sumo Logic Collector\powershell\perfmon\sumo-remote-collector-c
 1. Click **Enable NetBIOS Over TCP/IP**.
 1. Click **OK** and exit the settings.
 
-## Validating Dynamic RPC Port Access Through Firewalls
+## Validating Dynamic RPC Port access Through Firewalls
 
 On Windows Vista and 2008+, the default dynamic port range is 49152-65535. On older Windows systems, the default dynamic port range is 1025-5000.
 

@@ -108,7 +108,7 @@ AnyTextYouWant_{{sys.PATH}}_{{sys.YourEnvVar}}
 
 If a user-defined variable does not exist, that portion of the metadata field will be blank.
 
-## Filtering AD Objects in the Collector Configuration
+## Filtering AD objects in the collector configuration
 
 When configuring the Windows Active Directory Inventory source, there are several options within the Attributes section to filter out specific AD objects. This section explains how to use these options and provides examples for each.
 
@@ -156,7 +156,7 @@ OU=Sales,DC=example,DC=com
 
 The Excluded Attributes option can be used to exclude specific attributes from being collected but does not filter out entire objects. This option is more relevant for privacy or compliance requirements where certain data fields should not be retrieved.
 
-### Summary of Filtering Options
+### Summary of Filtering options
 
 - **Directory Filter**. Use for filtering based on various AD properties using LDAP queries.
 - **Exclude Distinguished Name Suffixes**. Use for filtering based on the distinguishedName property.

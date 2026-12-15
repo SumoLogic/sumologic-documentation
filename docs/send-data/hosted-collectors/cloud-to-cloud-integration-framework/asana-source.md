@@ -63,7 +63,7 @@ To configure an Asana source:
 After configuring the Asana source, consider installing the Sumo Logic app for [Asana](/docs/integrations/saas-cloud/asana/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
 :::
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the Collector Management API. See [how to use JSON to configure Sources](/docs/send-data/use-json-configure-sources) for details. 
 
@@ -73,7 +73,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|

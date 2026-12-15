@@ -25,7 +25,7 @@ The collector executes the script as the user running the collector process.
 
 <img src={useBaseUrl('img/send-data/script_action_flow_diagram_white.png')} alt="Script_action_flow_diagram_white" width="600" />
 
-## Step 1. Enable Script Actions on the Collector
+## Step 1. Enable Script Actions on the collector
 
 Collectors using version 19.245-4 and later do not allow Script Actions to run by default. To allow Script Actions you need to set the collector parameter `enableActionSource` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties.md) to true and restart the collector.
 

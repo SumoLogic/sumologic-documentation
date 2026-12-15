@@ -40,7 +40,7 @@ The Docker Logging Driver is supported with Docker Version 18.03.0-ce or higher.
     * May not work in all Docker environments. Versions of Docker prior to Docker Version 18.03.0-ce may not support the new plugin architecture.
     * Does not support the Sumo Logic Docker app, which requires the use of Sumo Logic’s Docker Stats source.
 
-### Installed Collector on Docker Host
+### Installed collector on Docker Host
 
 In this method, you run an Installed Collector on each Docker host machine and use Sumo Logic sources for Docker, as described on Collect Logs and Stats from Docker. 
 

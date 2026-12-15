@@ -311,7 +311,7 @@ This example shows how to use WMI queries to collect performance metrics from W
 }
 ```
 
-### Windows Active Directory Inventory Source 
+### Windows Active Directory Inventory source 
 
 In addition to the [common parameters](/docs/send-data/use-json-configure-sources/#common-parameters-for-log-source-types), the following parameters are for a Windows Active Directory Inventory source.
 

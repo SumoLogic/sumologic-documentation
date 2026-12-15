@@ -44,7 +44,7 @@ sumologic:
   sourcelessModeAck: true
 ```
 
-#### Option 1a: Migrate and clean up the Hosted Collector
+#### Option 1a: Migrate and clean up the hosted collector
 
 Choose this only if you have confirmed there are **no custom sources** on your hosted collector beyond those created by default by the Helm chart.
 
@@ -59,7 +59,7 @@ sumologic:
 `cleanupHostedCollector: true` permanently deletes the hosted collector and **all sources** attached to it. This cannot be undone.
 :::
 
-#### Option 2: Disable sourceless mode and keep using the Hosted Collector
+#### Option 2: Disable sourceless mode and keep using the hosted collector
 
 After reviewing the impacts, add these values to your `values.yaml`:
 

@@ -75,7 +75,7 @@ wrapper.java.command = java
 
 See [user.properties](user-properties.md) for a full list of all the parameters that you can add to the file.
 
-## Start the Collector
+## Start the collector
 
 Use either of the following commands to start the collector.
 

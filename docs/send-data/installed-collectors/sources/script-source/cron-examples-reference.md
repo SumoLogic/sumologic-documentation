@@ -46,7 +46,7 @@ There are several special characters that are used to specify values:
 | L | The last day of a month or week. | `L` means the last day of the month. If used in the day of week field by itself, it means` 7` or `SAT`. If used in the day of week field after another value, it means the last \[day\] of the month; for example` 6L` means the last Friday of the month. You can also specify an offset from the last day of the month; `L-3` means the third to last day of the month. Make sure not to use `L` to specify lists or ranges of values. |
 | W | The weekday (Mon-Fri) nearest the specified day. | Specifying `15W` means the CRON job will fire on the nearest weekday to the 15th of the month. If the 15th is a Saturday, the trigger fires on Friday the 14th. If the 15th is a Sunday, the trigger fires on Monday the 16th. W can only be specified when the day of month is a single day (not a range or list of days). |
 
-### CRON Examples
+### CRON examples
 
 These are examples of CRON expressions.
 

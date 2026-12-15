@@ -79,7 +79,7 @@ To configure an Atlassian source:
 After configuring the Atlassian source, consider installing the Sumo Logic app for [Atlassian](/docs/integrations/saas-cloud/atlassian/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
 :::
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the Collector Management API. See [Use JSON to Configure Sources](/docs/send-data/use-json-configure-sources) for details. 
 
@@ -89,7 +89,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|

@@ -30,7 +30,7 @@ Starting with collector 19.170+, the installation directory is secured to users 
     * On Windows: `net start sumo-collector`
     * On Linux: `sudo ./collector start`
 
-## Default Collector installation location
+## Default collector installation location
 The default collector installation locations are:
 
 Linux:

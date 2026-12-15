@@ -14,11 +14,11 @@ Below are some frequently asked questions about the Sumo Logic OpenTelemetry Col
 
 By default, the collector's configuration can be found in `/etc/otelcol-sumo/` directory.
 
-#### On Windows, I am running the Collector install command on CMD. Why does it fail?
+#### On Windows, I am running the collector install command on CMD. Why does it fail?
 
 On Windows, the Collector installation command must be run in PowerShell.
 
-#### How can I install the Sumo Logic Collector on my operating system if the install script is not working?
+#### How can I install the Sumo Logic collector on my operating system if the install script is not working?
 
 To install the script manually on your OS, refer to one of the following docs:
 
@@ -222,7 +222,7 @@ The `sumologicexporter` sends data to Sumo Logic in batches. If the batches are 
 
 ## App installation errors
 
-#### When installing an App, I get the error `Could not receive data` even though I have installed the Collector and source, and I can confirm that data is flowing in. How do I resolve this?
+#### When installing an App, I get the error `Could not receive data` even though I have installed the collector and source, and I can confirm that data is flowing in. How do I resolve this?
 
 If you are using the **Upstream OpenTelemetry collector** (instead of the **Sumo Logic OpenTelemetry collector**) and have a custom `config.yaml` file to collect data, then you might see this error. Sumo Logic expects specific tags on the data, which the Sumo Logic Distribution for OpenTelemetry Collector creates by default.
 

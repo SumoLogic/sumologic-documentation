@@ -17,7 +17,7 @@ This method is highly not recommended as it does not handle failures and may lea
 
 The following instructions describe how to download and configure an AWS Lambda function for Amazon CloudWatch Logs and send them to Sumo Logic.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).

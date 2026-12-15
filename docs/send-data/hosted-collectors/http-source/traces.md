@@ -21,7 +21,7 @@ See also: [RUM Traces Source](/docs/apm/real-user-monitoring/configure-data-coll
 * [Zipkin JSON v2](https://zipkin.io/zipkin-api/) and [OTLP/HTTP](https://github.com/open-telemetry/opentelemetry-specification/blob/master/specification/protocol/otlp.md#otlphttp) are the only supported formats.
 * Traces up to 1,000 spans are supported, this includes metadata. Traces above 1,000 spans per trace may be throttled and/or the critical path by service may be inaccurate.
 
-## Create an HTTP Traces Source
+## Create an HTTP Traces source
 
 To configure an HTTP Traces source:
 

@@ -63,7 +63,7 @@ Do one of the following:
 * In the Sumo Logic web app, choose **Local Configuration File** in the **Edit Collector** dialog box.
 * In the Collector Management API, use the PUT method to update the collector's `sourceSyncMode` to "`Json`". For more information, see [Collector API Methods and Examples](/docs/api/collector-management/collector-api-methods-examples). The following example shows the `sourceSyncMode` of a collector using UI mode: `"sourceSyncMode":"UI",`
 
-## Step 4. Restart the Collector
+## Step 4. Restart the collector
 
 Restart the collector for the changes to take effect.
 
@@ -78,7 +78,7 @@ net stop sumo-collector
 net start sumo-collector
 ```
 
-## Step 5. Verify the Sources are configured properly
+## Step 5. Verify the sources are configured properly
 
 Examine the collector log file to verify that the collector is ingesting data from all sources.
 

@@ -21,7 +21,7 @@ You can use Terraform to add a hosted collector with the [`sumologic_collector`]
 <TerraformLink/>
 :::
 
-## Step 1: Configure Hosted Collector
+## Step 1: Configure hosted collector
 
 Steps to configure a hosted collector:
 
@@ -38,7 +38,7 @@ Steps to configure a hosted collector:
 1. Review your input and when finished click **Save**.<br/><img src={useBaseUrl('img/send-data/add-hosted-collector.png')} alt="Add Hosted Collector dialog" style={{border: '1px solid gray'}} width="600" />
 1. After the Collector has been set up, it appears on the Collection page as a hosted collector. <br/><img src={useBaseUrl('img/send-data/Collector-types-hosted.png')} alt="Hosted status with a green checkmark" style={{border: '1px solid gray'}} width="400" />
 
-## Step 2: Configure a Source
+## Step 2: Configure a source
 
 Once you've configured your hosted collector, the next step is to configure a source(s). 
 

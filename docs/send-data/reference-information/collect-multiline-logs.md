@@ -17,7 +17,7 @@ menu.
 
 Messages will be further broken down when they are received and indexed. When collecting log messages that are larger than 256KB in size, Sumo Logic slices the messages into a stream of smaller message chunks. Chunks are ideally created at a line break depending on the source type, protocol, and size of the message. Each section of the large messages is annotated with metadata to keep the message in order when viewing or searching the log. Review the relevant source's documentation for additional information.
 
-## Multiline Processing Options
+## Multiline Processing options
 
 Sources have the option to be configured to automatically infer log boundaries or to specify a boundary regular expression that matches the entire first line of each multiline log. These options are called **Infer Boundaries** and **Boundary Regex** in your source's configuration settings.
 
@@ -63,13 +63,13 @@ Unacceptable boundary expressions would include the following, since they do not
 
 ## Multiline FAQs
 
-### How Does Multiline Work With Syslog Sources?
+### How Does Multiline Work With Syslog sources?
 
 Sumo Logic does not provide any options for multiline detection within Syslog sources. For Syslog messages received over UDP, Sumo Logic will treat all content contained within a single syslog request as a single message.  
 
 When syslog messages are received over TCP, Sumo Logic will treat each line within a request as a new message. This is because TCP is received as a data stream, and the collector will flush a message whenever a line feed is detected.
 
-### How Does Multiline Work With HTTP Sources?
+### How Does Multiline Work With HTTP sources?
 
 Multiline detection on an HTTP source only works within the confines of a single HTTP request. If you send multiple multiline messages within a single HTTP post request, the multiline options will apply to those messages. If you send a multiline message as separate POST requests, the multiline options do not apply.
 

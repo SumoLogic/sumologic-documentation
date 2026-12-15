@@ -20,7 +20,7 @@ If you’re an experienced admin, local configuration file management is a quick
 * If you have a large scale deployment, it can be impractical to add or edit sources one at a time. Using local configuration management allows you to manage sources more easily.
 * You can use deployment tools so that established policies for deployments are not interrupted.
 
-### Options for specifying Sources in local configuration file(s) 
+### Options for specifying sources in local configuration file(s) 
 
 There are two ways to implement local configuration file management:
 
@@ -37,7 +37,7 @@ The configuration files remain on the collector and are checked nearly constantl
 Before deploying your configuration to production collectors, check it out in a test environment. Errors in the JSON can cause problems, including deletion of sources.
 :::
 
-## Define one Source in a JSON file
+## Define one source in a JSON file
 
  This is an example of a JSON file that defines a single source.
 
@@ -52,7 +52,7 @@ Before deploying your configuration to production collectors, check it out in a 
 }
 ```
 
-## Define multiple Sources in a JSON file
+## Define multiple sources in a JSON file
 
 When you define multiple sources in a JSON file, you can define each
 source in a `sources` JSON array.

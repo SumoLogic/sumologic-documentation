@@ -16,7 +16,7 @@ If you are already running a syslog server, you can either switch to using a Sys
 
 If you are editing a source, metadata changes are reflected going forward. Metadata for previously collected log data will not be retroactively changed.
 
-## Configure a Syslog Source
+## Configure a Syslog source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the installed collector to which you'd like to add the Syslog Source. Click **Add** and then choose **Add Source** from the pop-up menu.
@@ -182,7 +182,7 @@ Alternatively, you can turn off IPv6 completely using these steps:
     sysctl -p.
     ```
 
-## Troubleshooting Syslog Sources
+## Troubleshooting Syslog sources
 
 If data is not being ingested into your syslog source, you may need to add firewall rules to allow inbound traffic on the port that the collector is listening on. 
 

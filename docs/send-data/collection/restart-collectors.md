@@ -40,7 +40,7 @@ You cannot restart a Collector if:
 * The Collector is not running or [offline](/docs/send-data/installed-collectors).
 * The requesting user does not have the necessary privileges to perform a restart. 
 
-## Restart a Collector
+## Restart a collector
 
 To restart your Installed Collector in the Sumo Logic platform:
 

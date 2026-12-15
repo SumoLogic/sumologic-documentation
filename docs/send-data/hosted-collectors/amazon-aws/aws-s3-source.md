@@ -37,14 +37,14 @@ Data is treated as plain text by default, but gzip decompression will be used if
 Files are transferred in their compressed form and decompressed when ingested. Data volume is calculated by the size of your data decompressed.
 :::
 
-## Configure an Amazon S3 Source
+## Configure an Amazon S3 source
 
 1. [Grant Sumo Logic access](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product/) to an Amazon S3 bucket.
 1. [Enable logging in AWS](https://docs.aws.amazon.com/AmazonS3/latest/dev/enable-logging-console.html) using the Amazon Console.
 1. Confirm that logs are being delivered to the Amazon S3 bucket.
 1. Add an Amazon S3 source to collect objects from your Amazon S3 bucket. See below for details.
 
-## Amazon S3 Source
+## Amazon S3 source
 
 When you create an Amazon source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
@@ -89,7 +89,7 @@ Enabling event based notifications is an S3 bucket-level operation that subscrib
 
 You can adjust the configuration of when and how AWS handles communication attempts with Sumo Logic. See [Setting Amazon SNS Delivery Retry Policies](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for details.
 
-## Create an Amazon S3 Source
+## Create an Amazon S3 source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the **Collectors** page, click **Add Source** next to a hosted collector, either an existing hosted collector, or one you have created for this purpose.
@@ -195,7 +195,7 @@ The following steps use the Amazon SNS Console. You may instead use AWS CloudFo
 1. Create any Processing Rules you'd like for the AWS Source.
 1. When you are finished configuring the source, click **Save**.
 
-### SNS with one bucket and multiple Sources
+### SNS with one bucket and multiple sources
 
 :::important
 S3 Event Notifications do not allow you to have overlapping suffixes in two rules if the prefixes are overlapping for the same event type. In this scenario, you will likely need to have a single Event Notification for the suffix that sends to an SNS Topic, and then have multiple SNS Subscriptions to the same Topic. This will allow you to have parallel data streams for the same Event Notifications (that is, one that points to a Sumo Logic Endpoint, and one that points elsewhere).
@@ -207,7 +207,7 @@ Each topic needs a separate filter (prefix/suffix) so that collection does not o
 
 <img src={useBaseUrl('img/send-data/S3-bucket-two-notifications-for-SNS.png')} alt="Events filter settings for SNS notifications in AWS S3" style={{border: '1px solid gray'}} width="400" />
 
-### Update Source to use S3 Event Notifications
+### Update source to use S3 Event Notifications
 
 :::tip
 There is a [community supported script](https://github.com/SumoLogic/sumologic-content/tree/master/Sumo-Logic-Tools/Event_Based_S3_Automation) available that configures event based object discovery on existing AWS sources.

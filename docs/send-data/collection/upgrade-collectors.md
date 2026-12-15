@@ -152,7 +152,7 @@ If you are performing a manual upgrade, make sure that you backup your `/<sumo_h
 
 We go to great lengths to test each new collector version before making it generally available to our customers. However, given the number of small differences possible in customer environments, corner cases can get past our testing and into our generally available collector versions. For this reason, we strongly recommend that you always try a new collector version in a representative staging environment or on a small number of Production servers before rolling out across your entire environment.
 
-### Check These 3 Items When Testing Your Collector
+### Check These 3 Items When Testing Your collector
 
 Although regressions and new bugs are rare in our collectors, when they do occur, they typically show themselves in one of a few known ways. So, after rolling out a new collector version into a test, staging or fractional production environment, monitor the following things:
 

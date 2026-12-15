@@ -156,7 +156,7 @@ Google reports GCP metrics at different granularities (1-minute and 5-minute int
 
 Under some circumstances, Sumo Logic automatically increases the scan interval to avoid data loss due to throttling of data by Google Cloud Platform. See [Enable and Manage the Audit Index](/docs/manage/security/audit-indexes/audit-index.md) for details.
 
-### Costs for using GCP Metric Sources  
+### Costs for using GCP Metric sources  
 
 The monetary costs incurred for your Google accounts is based on the API calls made and amount of data accessed and scanned. Consider your source configuration of services and intervals to reduce costs. The number of collectors does not affect your credits or costs.
 

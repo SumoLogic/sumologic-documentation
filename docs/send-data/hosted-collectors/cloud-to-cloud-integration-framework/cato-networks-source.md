@@ -83,7 +83,7 @@ After configuring the Cato Networks source, consider installing the Sumo Logic a
 | :--- | :--- | :--- |
 | `_siemParser` | `/Parsers/System/Cato Networks/Cato Networks` | Set when **Forward To SIEM** is checked. |
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the Collector Management API. See [how to use JSON to configure Sources](/docs/send-data/use-json-configure-sources) for details. 
 
@@ -93,7 +93,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | `schemaRef` | JSON Object  | Yes | Use `{"type":"Cato Networks"}` for Cato Networks Source. | not modifiable |
 | `sourceType` | String | Yes | Use `Universal` for Cato Networks Source. | not modifiable |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|

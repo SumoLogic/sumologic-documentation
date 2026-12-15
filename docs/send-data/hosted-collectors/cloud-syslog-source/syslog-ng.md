@@ -32,7 +32,7 @@ To set up your AWS Certificate Manager (AWS) certificate, follow these steps:
     $ sudo /etc/init.d/syslog-ng restart
     ```
 
-### Send data to a Cloud Syslog Source with syslog-ng
+### Send data to a Cloud Syslog source with syslog-ng
 
 If you are new to syslog-ng, follow this [link to install syslog-ng](/docs/send-data/hosted-collectors/cloud-syslog-source/install-syslog-ng). 
 

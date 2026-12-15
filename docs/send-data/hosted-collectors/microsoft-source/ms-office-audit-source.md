@@ -181,7 +181,7 @@ To search for these events use the Audit Index.
 
 ## JSON schema
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|

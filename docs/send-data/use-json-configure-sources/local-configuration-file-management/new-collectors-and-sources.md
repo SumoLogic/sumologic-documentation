@@ -8,7 +8,7 @@ description: Local Configuration File Management is a straightforward way to get
 
 With local configuration file management, you cannot use the API or the web app for source configuration. In the web app, the **Add Source** option is disabled on the **Collection** page.
 
-## Step 1. Determine the Sources you need
+## Step 1. Determine the sources you need
 
 Depending on the data you’re planning to upload to Sumo Logic, there are several sources you can configure. For details, see [sources](/docs/send-data/choose-collector-source).
 
@@ -23,7 +23,7 @@ There are two ways to implement local configuration file management:
 * Specify all sources in a single UTF-8 encoded JSON file following [RFC 8259](https://tools.ietf.org/html/rfc8259). For more information, see [Define one Source in a JSON file](/docs/send-data/use-json-configure-sources/local-configuration-file-management).
 * Use multiple UTF-8 encoded JSON files to specify your sources, and put all of those files in a single folder. You can put each source definition in its own file, or define multiple sources per file, if you like. For more information, see [Define multiple Sources in a JSON file](/docs/send-data/use-json-configure-sources/local-configuration-file-management).
 
-## Step 3. Install Collector with syncSources parameter
+## Step 3. Install collector with syncSources parameter
 
 When installing the collector, specify the `syncSources` parameter. See the topics in [Installed Collectors](/docs/send-data/installed-collectors/sources) for information on specifying parameters during installation.
 

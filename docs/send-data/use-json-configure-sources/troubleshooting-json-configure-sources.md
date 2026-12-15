@@ -28,7 +28,7 @@ com.sumologic.scala.collector.auth.UpdateFailedException: * Could not synchroniz
  * To help verify the format of your JSON, you can copy and paste the content into a JSON validation tool such as [jsonlint.com](https://jsonlint.com). jsonlint.com will highlight any potential formatting errors such as missing commas, quotes, curly braces, brackets, and so on.
  * We recommend using JSON from of an existing collector to get a valid JSON configuration of sources. See [View or Download Source JSON Configuration](/docs/send-data/use-json-configure-sources/local-configuration-file-management/view-download-source-json-configuration.md) for details.
 
-## Valid Source configuration
+## Valid source configuration
 
 Sumo Logic requires certain key/values be present in your JSON file for each source. If the value supplied for a required key (parameter) is not in the proper casing or the proper data type the collector will fail to read and apply the source configuration. A few common problems which may prevent a JSON source from being applied are:
 

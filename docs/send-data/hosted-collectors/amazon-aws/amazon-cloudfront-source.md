@@ -27,11 +27,11 @@ You can use Terraform to provide an Amazon CloudFront source with the [`sumologi
 <TerraformLink/>
 :::
 
-## AWS Source
+## AWS source
 
 See [AWS Source](aws-sources.md) for full details on the AWS source, configuration and more.
 
-## Multiline Processing Boundary Regex Example
+## Multiline Processing Boundary Regex example
 
 If your CloudFront log message is of this format:
 

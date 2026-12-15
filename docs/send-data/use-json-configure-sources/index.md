@@ -28,7 +28,7 @@ When registering a collector, you can define a source JSON file using the `sou
 
 For more information on setting the `syncSources` parameter, see [Local Configuration File Management](/docs/send-data/use-json-configure-sources/local-configuration-file-management). 
 
-## Using JSON to configure multiple Sources
+## Using JSON to configure multiple sources
 
 You can use JSON to configure multiple sources in either of the following ways:
 
@@ -41,13 +41,13 @@ The maximum number of sources allowed on a collector is 1,000.
 
 See [Options for specifying Sources in local configuration file(s)](/docs/send-data/use-json-configure-sources/local-configuration-file-management) for more information.
 
-## Types of Sources
+## Types of sources
 
 Each source can have its own unique fields in addition to the generic fields listed in the previous table. The next table lists the valid field types. The sections that follow list the unique parameters for each and the associated JSON examples.
 
-## Installed Collectors
+## Installed collectors
 
-### Log Sources
+### Log sources
 
 | Field Type | Type Value |
 |:--|:--|
@@ -70,7 +70,7 @@ Each source can have its own unique fields in addition to the generic fields lis
 | [Streaming Metrics Source](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources#streaming-metrics-source) | StreamingMetrics |
 | [Docker Stats Source](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources#docker-statssource) | DockerStats |
 
-## Hosted Collectors
+## Hosted collectors
 
 ### Log Sources
 
@@ -112,7 +112,7 @@ Each source can have its own unique fields in addition to the generic fields lis
 | [Sophos Central Source](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/sophos-central-source) | Universal |
 | [Tenable Source](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/tenable-source) | Universal |
 
-### Metrics Sources
+### Metrics sources
 
 | Field Type | Type Value |
 |:--|:--|

@@ -28,6 +28,6 @@ If the Collector is already registered (activated) with Sumo Logic you need to 
 1. Type `ephemeral=true` in the file, then save and close it.
 1. Start the collector.
 
-## What happens to logs collected from ephemeral Collectors?
+## What happens to logs collected from ephemeral collectors?
 
 Logs are only deleted from Sumo Logic when your organization’s retention period expires, including data from ephemeral collectors that have been deleted, meaning that you'll still be able to run searches against logs collected from deleted collectors. You can also search against metadata for collectors and sources that have been deleted.

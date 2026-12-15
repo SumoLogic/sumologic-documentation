@@ -34,7 +34,7 @@ You can install our OpenTelemetry Collector using one of the following methods:
 * [Install script](#install-script)
 * [Manual step-by-step installation](#manual-step-by-step-installation)
 
-### UI Installation
+### UI installation
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **OpenTelemetry Collection**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collection**. 
 1. On the OpenTelemetry Collection page, click **Add Collector**.
@@ -50,7 +50,7 @@ If you choose to close this source template creation screen, you can navigate ba
 
 ### Install Script
 
-#### Get the Installation token
+#### Get the installation token
 
 Get your [installation token](/docs/manage/security/installation-tokens) (if you do not have it already) and assign it to an environment variable:
 
@@ -82,7 +82,7 @@ It will perform the following operations:
 * Get [static configuration](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/examples/sumologic.yaml) and place it as `/etc/otelcol-sumo/sumologic.yaml`
 * Create user configuration directory (`/etc/otelcol-sumo/conf.d`) with `common.yaml` file which will contain installation token
 
-#### Script Options
+#### Script options
 
 The following arguments can be passed to the script:
 
@@ -107,7 +107,7 @@ The following env variables can be used along with script:
 |:-------------------------------|:-------------------|
 | `SUMOLOGIC_INSTALLATION_TOKEN` | Installation token |
 
-### Manual step-by-step Installation
+### Manual step-by-step installation
 
 #### Step 1. Download the binary
 
@@ -147,7 +147,7 @@ chmod +x otelcol-sumo
 sudo mv otelcol-sumo /usr/local/bin/otelcol-sumo
 ```
 
-#### Step 3. Verify the Installation
+#### Step 3. Verify the installation
 
 To verify installation, run the OpenTelemetry Collector.
 

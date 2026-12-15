@@ -48,7 +48,7 @@ You'll need the Manage or View Collectors [role capability](/docs/manage/users-r
 * [Show or regenerate a source URL](/docs/send-data/hosted-collectors/http-source/generate-new-url.md) (HTTP sources only)
 * [Show or regenerate a source token](/docs/send-data/hosted-collectors/cloud-syslog-source) (cloud syslog source only)
 
-## View Information about Collectors and Sources
+## View Information about collectors and sources
 
 * **Name**. Displays the name of the collector, and any sources that are configured under it. It also displays the type of source (HTTP, Local File, Local Windows Event Log, and so on).
   * **Open in Search**. Hover over the Name of the collector or source and click the Open in Search icon to start a search in the Search page.

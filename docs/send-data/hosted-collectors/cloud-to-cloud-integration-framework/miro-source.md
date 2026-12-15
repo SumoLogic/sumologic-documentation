@@ -21,7 +21,7 @@ The Miro Source API integration ingests audit logs obtained from the [Audit log 
 
 To collect audit logs, you must have a Miro Enterprise account.
 
-## Setup and Configuration
+## Setup and configuration
 
 In this configuration, you will set up a Miro source account with your Enterprise account and configure it to be authorized and authenticated to use audit logs from Miro API.
 

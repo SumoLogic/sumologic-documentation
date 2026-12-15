@@ -261,7 +261,7 @@ Each message is one JSON record for one group, one metric and one day. Credits a
 Problems with credentials, permissions, or Cost Explorer not being enabled are not detected when you save the source. They appear in the source status after the first poll.
 :::
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the [Collector Management API](/docs/api/collector-management). See [how to use JSON to configure Sources](/docs/send-data/use-json-configure-sources) for details.
 

@@ -43,7 +43,7 @@ To check the version of the collector: 
 You may also view an installed collector's version on the Collection page.
 :::
 
-## Log Rotation Settings
+## Log Rotation settings
 
 The collector uses the log4j2 framework. You can tailor log rotation behavior for collector.log by editing the **log4j2.xml** file in the collector’s '**/config**' directory.
 

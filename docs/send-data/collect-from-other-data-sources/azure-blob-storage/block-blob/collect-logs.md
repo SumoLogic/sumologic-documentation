@@ -124,7 +124,7 @@ This section describes how to push logs from a network security group into Azure
 If logs from Azure Blob Storage do not start to flow into Sumo Logic, see the [Troubleshoot Azure Storage Log Collection](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/troubleshoot-log-collection).
 :::
 
-## Ingesting from Multiple Storage Accounts (Optional)
+## Ingesting from Multiple Storage Accounts (optional)
 
 If you want to ingest data into Sumo Logic from multiple storage accounts, perform following tasks for each storage account separately.
 
@@ -198,7 +198,7 @@ To create an event grid subscription, do the following:
 
 1. Verify the deployment was successful by checking **Notifications** in the top right corner of the Azure Portal.
 
-## Enabling VNet Integration (Optional)
+## Enabling VNet Integration (optional)
 
 This assumes that your storage account access is not public and is enabled for selected networks that is, your storage account is behind a virtual network. This requires you to used the modified template which uses standard/premium plan for BlobTaskConsumer and DLQTaskConsumer functions. In case you want the whole data pipeline sending logs to sumo logic, to be under a virtual network follow the instruction [here](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/full-vnet-integration.md).
 

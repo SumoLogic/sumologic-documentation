@@ -16,9 +16,9 @@ You cannot delete the individual log lines once they are ingested and stored in 
 An administrator can set up a role filter, but other administrators in the your environment with the appropriate rights can reverse it. Alternatively, the Sumo Logic engineering team can implement a role filter that is invisible and unchangeable by any users, including admins.
 :::
 
-## Sumo Logic Collectors
+## Sumo Logic collectors
 
-### OpenTelemetry Distribution (Installed Agent)
+### OpenTelemetry Distribution (installed Agent)
 
 **Distribution of OpenTelemetry** is the next-generation agent for data collection.
 
@@ -38,7 +38,7 @@ It's supported on Linux, macOS, Windows, and Kubernetes environments and can use
 
 For full details on limitations, what's supported, and what's different see our [comparison documentation](/docs/send-data/choose-collector-source/#when-to-choose-installed-collector-vs-opentelemetry-collector).
 
-### Installed Collectors (Installed Agent)
+### Installed collectors (installed Agent)
 
 Installed collectors are a good fit for small log messages at low CPU utilization, source types only available on installed collectors, or security data that requires them.
 
@@ -62,7 +62,7 @@ To help design your deployment, see [how installed collectors work](/docs/send-d
 
 For details on system requirements, see [installed collector requirements](/docs/get-started/system-requirements/#installed-collector-requirements).
 
-### Compare Installed Collectors and OpenTelemetry Collectors​
+### Compare installed collectors and OpenTelemetry Collectors​
 
 :::tip
 For most log ingestion workloads, we recommend the OpenTelemetry Collector. It has stronger CPU efficiency and scales across more sources than the installed collector, especially as throughput grows. See [Installed Collector vs OpenTelemetry Collector Performance Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/) for the data behind this recommendation.
@@ -91,7 +91,7 @@ Watch this micro lesson to learn why OpenTelemetry Collector should be your firs
 
 :::
 
-#### When to Choose Installed Collector vs. OpenTelemetry Collector
+#### When to Choose installed collector vs. OpenTelemetry Collector
 
 The following table shows the comparison between the installed collector and OpenTelemetry Collector based on their supported platforms and sources, and their ideal use cases.
 
@@ -164,7 +164,7 @@ The following table shows the comparison between the installed collector and Ope
   </tbody>
 </table>
 
-### Hosted Collectors
+### Hosted collectors
 
 **Hosted collectors** reside in the Cloud allowing for seamless collection from Amazon Web Services, Google, Microsoft, and many other Cloud services.
 
@@ -181,7 +181,7 @@ The more sensitive the logging level settings are for your applications and devi
 If you have additional questions, a [Sumo Logic sales representative](https://www.sumologic.com/contact-us) can help determine specific recommendations for your installation.
 
 
-### Compare Installed and Hosted Collectors
+### Compare installed and hosted collectors
 
 Depending on the method you'd like to collect logs, and the types of logs you'd like to collect, Sumo Logic has two types of collectors you can choose from. Learn how to choose your collector that's right for your environment through our video, "Choosing Your Collector Type".
 
@@ -208,7 +208,7 @@ The following table shows the major differences between them.
 | <ul><li>Installed on a system within your deployment locally or remotely.</li><li>Sources collect data available in your deployment.</li><li>Troubleshooting is based on collector logs.</li><li>Supports using Local Configuration File Management so you can use JSON files to configure sources.</li></ul> | <ul><li>Hosted by Sumo Logic. Agentless: no software to install or activate on a system in your deployment.</li><li>Hosts sources to collect seamlessly from AWS, Google, and Microsoft products.</li><li>Can receive logs and metrics uploaded via a URL.</li></ul> |
 
 
-## Sumo Logic Sources
+## Sumo Logic sources
 
 <img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="75"/>
 

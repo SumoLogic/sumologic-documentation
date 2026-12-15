@@ -52,7 +52,7 @@ Identify your **Deployment** region based on your Base URL. The deployment regio
 | US1 |	`https://api.sumologic.com/`     |
 | US2 |	`https://api.us2.sumologic.com/` |
 
-#### Access ID and Access Key
+#### Access ID and access Key
 
 To generate the Access ID and Access Key, refer to [Create an access key](/docs/manage/security/access-keys/#create-an-access-key).
 
@@ -93,7 +93,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|

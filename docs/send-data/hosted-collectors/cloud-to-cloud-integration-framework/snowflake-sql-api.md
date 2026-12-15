@@ -63,7 +63,7 @@ To configure the Snowflake SQL API source:
 1. (Optional) In **Snowflake Schema**, provide a database schema name if required.
 1. When you are finished configuring the source, click **Save**.
 
-### Metrics JSON Configuration
+### Metrics JSON configuration
 This source requires you upload a JSON configuration containing the details for which SQL queries to execute, the polling interval for how often to execute each query, and additional configuration for translating the results into metrics using the Prometheus format.
 
 :::note
@@ -96,7 +96,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String      | `"Universal"`                                 | Yes      | Type of source.                  |
 | config     | JSON Object | [Configuration object](#configuration-object) | Yes      | Source type specific values.     |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type   | Required | Default | Description  | Example   |
 |:--|:--|:--|:--|:--|:--|

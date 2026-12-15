@@ -12,7 +12,7 @@ flag to skip registration. This way, the collector is installed as a
 service that will start and register automatically when the image is
 launched.
 
-## Initial Collector installation
+## Initial collector installation
 
 Download the appropriate collector from the Sumo Logic **Collection** page, or from the list below.
 

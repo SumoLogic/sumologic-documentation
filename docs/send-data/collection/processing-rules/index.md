@@ -31,7 +31,7 @@ Filtered data is fed to the collector, but does not upload to the Sumo Logic clo
 * The maximum number of Processing Rules allowed on a source is 100.
 * Regular expressions must be [RE2 compliant](https://github.com/google/re2/wiki/Syntax).
 
-## How do Processing Rules Work Together?
+## How do Processing rules Work Together?
 
 You can create one or more processing rules for a source, combining the different types of filters to generate the exact data set you want sent to Sumo Logic.  
 

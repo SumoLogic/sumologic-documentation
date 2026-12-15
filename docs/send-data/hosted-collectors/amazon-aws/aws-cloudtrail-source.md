@@ -40,7 +40,7 @@ You can use Terraform to provide an AWS CloudTrail source with the [`sumologic_c
 <TerraformLink/>
 :::
 
-### Configure an AWS CloudTrail Source
+### Configure an AWS CloudTrail source
 
 1. [Configure CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-add-a-trail-using-the-console.html) in your AWS account. This will create an S3 bucket for you if you so choose.
 1. [Grant Sumo Logic access](grant-access-aws-product.md) to an Amazon S3 bucket created or used above.
@@ -203,6 +203,6 @@ CloudTrail events as seen in Sumo Logic:
 
 <img src={useBaseUrl('img/send-data/cloudtrail_events.png')} alt="CloudTrail events" style={{border: '1px solid gray'}} width="800" />
 
-## AWS Sources
+## AWS sources
 
 See [AWS Sources](aws-sources.md) for more information.

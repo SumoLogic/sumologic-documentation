@@ -111,7 +111,7 @@ Once you have completed installation, you can [install the Kubernetes App and vi
 
 <img src={useBaseUrl('img/kubernetes/K8s_Cluster_Overview.png')} alt="A Kubernetes Cluster Overview dashboard in Sumo Logic showing CPU utilization (12.27%), memory utilization (45.19%), disk space usage (21.06%), dropped network traffic (0%), total CPUs (4), total memory (74,964.75 MB), errors by namespace (2,443 in 'sumologic'), and pod status in various namespaces with green for running pods and red for issues."/>
 
-## Customizing Installation
+## Customizing installation
 
 We recommend creating a new `user-values.yaml` for each Kubernetes cluster you wish to install collection in and setting only the properties
 you wish to override. Once you have customized it you should use the following commands to install or upgrade.
@@ -231,7 +231,7 @@ kubectl delete secret sumologic
 
 and the associated hosted collector can be deleted in the Sumo Logic UI.
 
-## Troubleshooting Installation
+## Troubleshooting installation
 
 See the [Troubleshooting document](/docs/send-data/kubernetes/troubleshoot-collection/installation).
 

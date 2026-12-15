@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 This document contains common troubleshooting scenarios and frequently asked questions about the Sumo Logic OpenTelemetry Collector.
 
-## About the Sumo Logic OTel Collector
+## About the Sumo Logic OTel collector
 
 #### What's the difference between OpenTelemetry and the Sumo Logic Distribution for OpenTelemetry?
 
@@ -18,7 +18,7 @@ This document contains common troubleshooting scenarios and frequently asked que
 
 The **Sumo Logic Distribution for OpenTelemetry** is a custom build of the OpenTelemetry collector that's optimized for interacting with Sumo Logic’s API. It supports everything the standard collector does, but has some additional extensions for Sumo Logic.
 
-#### How is the Sumo Logic OpenTelemetry Collector different from the Installed Collector? Which one should I use?
+#### How is the Sumo Logic OpenTelemetry Collector different from the installed collector? Which one should I use?
 
 You can compare the OpenTelemetry and Installed Collector [here](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/comparison.md) to decide which one is right for you.
 
@@ -45,7 +45,7 @@ The OpenTelemetry Collector uses the [OTLP protocol](https://github.com/open-tel
 
 By default, the OpenTelemetry Collector will flush data either every second or every time it accumulates 1024 data points, whichever comes first. These default values can be modified by adjusting the configuration settings of the collector.
 
-#### What is the size of the Sumo Logic OpenTelemetry Collector cache? Under what conditions does the Collector cache the data? How does caching work for the OpenTelemetry Collector?
+#### What is the size of the Sumo Logic OpenTelemetry Collector cache? Under what conditions does the collector cache the data? How does caching work for the OpenTelemetry Collector?
 
 The default cache size for the Sumo Logic OpenTelemetry Collector is 5000 batches, each containing up to 1024 data points. The actual on-disk size of the cache depends on the size of the data points, but it's typically around 700 bytes per data point.
 

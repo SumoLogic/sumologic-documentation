@@ -22,7 +22,7 @@ If you need to collect from different channels you need to create a separate so
 * Windows Server 2012 and later.
 * Collector version 19.338-5 or newer.
 
-## Create a Windows Event Log Source
+## Create a Windows Event Log source
 
 To configure a Windows Event Log source:
 

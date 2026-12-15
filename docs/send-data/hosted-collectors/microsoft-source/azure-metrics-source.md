@@ -68,7 +68,7 @@ To configure the Azure Metrics source:
 
 ## JSON schema
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|

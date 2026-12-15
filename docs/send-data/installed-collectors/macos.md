@@ -33,7 +33,7 @@ Download the collector in either of the following ways.
 
 Open a browser and enter the static URL for your Sumo Logic deployment. See [Which endpoint should I use?](/docs/api/about-apis/getting-started/#which-endpoint-should-i-should-use) if you are unsure. The download begins immediately. See [Download a Collector from a Static URL](collector-installation-reference/download-collector-from-static-url.md) for a list of URLs for your deployment pod.
 
-## Install Collector
+## Install collector
 
 Install the collector using either the UI or command line method.
 
@@ -98,7 +98,7 @@ Using access ID and access key with proxy settings:
 sudo ./JavaApplicationStub -q -Vsumo.accessid=<accessId> -Vsumo.accesskey=<accessKey> -Vproxy.host=<proxyHost> -Vproxy.port=<proxyPort>
 ```
 
-## Uninstall Collector
+## Uninstall collector
 
 If you uninstall a collector, no more data is sent to Sumo Logic from that machine. Uninstalling a collector does not cancel your Sumo Logic account or delete any data from Sumo Logic.
 
@@ -129,7 +129,7 @@ Uninstalling a Sumo Logic installed collector requires the following steps:
    sudo Sumo\ Logic\ Collector\ Uninstaller.app/Contents/MacOS/JavaApplicationStub -q
    ```
 
-### Delete the Collector from Sumo Logic
+### Delete the collector from Sumo Logic
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the collector you want to remove, and click **Delete**.

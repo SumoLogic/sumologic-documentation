@@ -22,7 +22,7 @@ Here is an overview of the required steps:
 
 The collector must reside within the same Active Directory domain as the target host, and the target host must allow access without requiring a password.
 
-### Step 1. Install a Sumo Logic Collector.
+### Step 1. Install a Sumo Logic collector.
 
 [Install a Collector on Windows](/docs/send-data/installed-collectors/windows.md) on a machine within the same Active Directory domain as the target system
 where files reside.

@@ -38,7 +38,7 @@ Download the collector in either of the following ways.
 
 Open a browser and enter the static URL for your Sumo Logic deployment. See [Which endpoint should I use?](/docs/api/about-apis/getting-started/#which-endpoint-should-i-should-use) if you are unsure. The download begins immediately. See [Download a Collector from a Static URL](collector-installation-reference/download-collector-from-static-url.md) for a list of URLs for your deployment pod.
 
-## Install Collector
+## Install collector
 
 Install the collector using either the UI installer or command-line installer.
 
@@ -141,7 +141,7 @@ Uninstalling a Sumo Logic installed collector requires the following steps:
 
 1. When you see the `Finishing installation...` message you can close the command prompt window. The uninstallation is complete.
 
-### Remove the Collector from Sumo Logic
+### Remove the collector from Sumo Logic
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the collector you want to remove, and click **Delete**.

@@ -25,7 +25,7 @@ Each source can have its own unique fields in addition to the generic fields lis
 
 The Google Workspace Apps Audit source cannot be created with JSON. This source requires manual 0Auth confirmation which is only supported in the Sumo Logic web interface.
 
-## Log Sources for Installed Collectors
+## Log sources for installed collectors
 
 | Field Type | Type Value |
 |:--|:--|
@@ -41,7 +41,7 @@ The Google Workspace Apps Audit source cannot be created with JSON. This source
 | [Docker Log Source](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources#docker-logsource) | DockerLog |
 | [Docker Stats Source](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources#docker-statssource) | DockerStats |
 
-## Metric Sources for Installed Collectors
+## Metric Sources for installed collectors
 
 | Field Type | Type Value |
 |:--|:--|
@@ -49,7 +49,7 @@ The Google Workspace Apps Audit source cannot be created with JSON. This source
 | [Streaming Metrics Source](/docs/send-data/use-json-configure-sources/json-parameters-installed-sources#streaming-metrics-source) | StreamingMetrics |
 
 
-### Log Sources for Hosted Collectors
+### Log Sources for hosted collectors
 
 | Field Type | Type Value |
 |:--|:--|
@@ -95,9 +95,9 @@ The Google Workspace Apps Audit source cannot be created with JSON. This source
 | [AWS CloudWatch Source](/docs/send-data/use-json-configure-sources/json-parameters-hosted-sources#awscloudwatchsource) | Polling |
 | [Azure Metrics Source](#azure-metrics-source) | Polling |
 
-## Log Source parameters for Hosted Collectors
+## Log source parameters for Hosted Collectors
 
-### HTTP Source
+### HTTP source
 
 In addition to the common parameters, the following parameters are for an HTTP source.
 
@@ -123,7 +123,7 @@ In addition to the common parameters, the following parameters are for an HTTP 
 }
 ```
 
-### Cloud Syslog Source
+### Cloud Syslog source
 
 In addition to the [common parameters](/docs/send-data/use-json-configure-sources), the following parameters are for a Cloud Syslog source.
 
@@ -143,7 +143,7 @@ Cloud Syslog source JSON example: 
 }
 ```
 
-### Google Cloud Platform Source
+### Google Cloud Platform source
 
 In addition to the [common parameters](/docs/send-data/use-json-configure-sources),
 the following parameters are for a Google Cloud Platform Source.
@@ -171,7 +171,7 @@ Google Cloud Platform Source JSON example: 
 }
 ```
 
-### AWS Log Sources
+### AWS Log sources
 
 In addition to the [common parameters](/docs/send-data/use-json-configure-sources), the following parameters are for all AWS log sources except Kinesis.
 
@@ -228,7 +228,7 @@ In addition to the [common parameters](/docs/send-data/use-json-configure-sourc
     }
 ```
 
-#### AWS S3 Archive Source
+#### AWS S3 Archive source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources) section. This is an AWS S3 Archive source JSON example:
 
@@ -269,7 +269,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### Amazon S3 Source
+#### Amazon S3 source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources)  section. This is an Amazon S3 source JSON example: 
 
@@ -302,7 +302,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### AWS Elastic Load Balancing Source
+#### AWS Elastic Load Balancing source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources) section. This is an AWS Elastic Load Balancing Source JSON example: 
 
@@ -395,7 +395,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### Amazon S3 Audit Source
+#### Amazon S3 Audit source
 
 The parameters for this source can be referenced in the [AWS Log Sources](#aws-log-sources) section. This is an AWS S3 Audit source JSON example: 
 
@@ -469,7 +469,7 @@ The parameters for this source can be referenced in the [AWS Log Sources](#aws-l
 }
 ```
 
-#### AWS Kinesis Firehose for Logs Source
+#### AWS Kinesis Firehose for Logs source
 
 This is an AWS Kinesis Firehose for Logs source JSON example. It uses the `thirdPartyRef` parameter to enable **S3 Replay**.
 
@@ -545,7 +545,7 @@ To disable S3 Replay use the `NoPathExpression` placeholder for `path` and `a
 }
 ```
 
-### Microsoft Office 365 Audit Source
+### Microsoft Office 365 Audit source
 
 :::note
 When creating a Microsoft Office 365 Audit source via JSON in Sumo Logic, only the **App Registration**–based authentication method is supported. Authentication using user account credentials is not supported for JSON-based source creation. [Learn more](/docs/send-data/hosted-collectors/microsoft-source/ms-office-audit-source/#vendor-configuration).
@@ -629,7 +629,7 @@ Krutrim Object Storage JSON example: 
 }
 ```
 
-## Metrics Source parameters for Hosted Collectors
+## Metrics source parameters for Hosted Collectors
 
 ### AWS CloudWatch Source
 
@@ -719,7 +719,7 @@ This is an AWS Kinesis Firehose for Metrics Source JSON example:
 }
 ```
 
-### Azure Metrics Source
+### Azure Metrics source
 
 The following parameters are for an Azure Metrics source.
 

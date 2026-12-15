@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 This guide provides answers to frequently asked questions (FAQ) about integrating Azure into an enterprise environment using ARM (Azure Resource Manager) architecture.
 
-## Common Error Messages
+## Common error Messages
 
 * For Event Hub, see [Event Hub error messages](#event-hub-export-error-messages).
 * For Blob Storage, see [Blob Reader error messages](#blob-reader-error-messages).

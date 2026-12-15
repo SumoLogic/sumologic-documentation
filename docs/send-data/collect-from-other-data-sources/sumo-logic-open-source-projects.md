@@ -30,7 +30,7 @@ The following open-source solutions are collected in Sumo Logic’s GitHub repos
 | [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector) | Sumo Logic Distribution for OpenTelemetry Collector is a Sumo Logic-supported distribution of the OpenTelemetry Collector. It is a single agent to send logs, metrics and traces to Sumo Logic. |
 | [Kubernetes Collection](https://github.com/SumoLogic/sumologic-kubernetes-collection) | Sumo Logic Helm Chart lets you collect Kubernetes logs, metrics, traces and events; enrich them with deployment, pod, and service level metadata; and send them to Sumo Logic. |
 
-## Logging Integration Libraries
+## Logging Integration libraries
 
 | Solution | Description |
 |:-- |:--|
@@ -50,7 +50,7 @@ The following open-source solutions are collected in Sumo Logic’s GitHub repos
 | [okta-events](https://github.com/SumoLogic/okta-events) | This solution is a Python script to collect event logs from Okta. |
 | [Scala](https://github.com/SumoLogic/scalalogging) | This solution provides a Scala logging library wrapping SLF4J and Log4j 2 in a convenient and performant fashion. |
 
-## Metrics Integration Libraries
+## Metrics Integration libraries
 
 | Solution | Description |
 |:-- |:--|
@@ -58,7 +58,7 @@ The following open-source solutions are collected in Sumo Logic’s GitHub repos
 | [Prometheus](https://github.com/SumoLogic/sumologic-prometheus-scraper) | The Prometheus Scraper provides a configurable mechanism to send Prometheus formatted metrics to Sumo Logic.  |
 | [StatsD](/docs/send-data/collect-from-other-data-sources/collect-statsd-metrics) | See [Collect StatsD Metrics](collect-statsd-metrics.md) for information. |
 
-## Tracing Integration Libraries
+## Tracing Integration libraries
 
 | Solution | Description |
 |:-- |:--|

@@ -26,7 +26,7 @@ When you upload the template to AWS, it creates the AWS resources described in t
 
 To collect Amazon CloudWatch Logs using a CloudFormation template, follow the below instructions.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
@@ -45,7 +45,7 @@ Before you upload the CloudFormation template, there are some optional configur
 
 If you want to use the CloudFormation Template as is, proceed to [Create a stack on the AWS CloudFormation console](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#step-4-create-a-stack-on-the-aws-cloudformation-console).
 
-### Configure environment variables for Lambda functions (Optional)
+### Configure environment variables for Lambda functions (optional)
 
 To customize `_sourceCategory`, `_sourceHost`, `_sourceName` or add additional fields you need to configure environment variables for Lambda functions​.
 
@@ -100,7 +100,7 @@ SumoCWSpilloverAlarm:
         - SumoCWEmailSNSTopic
 ```
 
-### Remove alarm resources (Optional)
+### Remove alarm resources (optional)
 
 If you do not want the `SumoCWSpilloverAlarm` alarm to be created, remove the definitions of the `SumoCWEmailSNSTopic` and `SumoCWSpilloverAlarm` resources from the CloudFormation template. Delete the sections shown below.
 

@@ -90,7 +90,7 @@ To manually upgrade the collector from 32-bit to 64-bit
 This should safely update the collector and keep all your existing configurations and sources. The collector will start back where it left off in the logs when the previous collector was stopped.
 
 
-## Windows - This Collector does not seem to have tanuki wrapper integration enabled
+## Windows - This collector does not seem to have tanuki wrapper integration enabled
 
 Error messages on Windows: "This Collector does not seem to have tanuki wrapper integration enabled."
 
@@ -117,7 +117,7 @@ This is a known issue regarding upgrading a Windows collector from versions 19.6
      1. Click **Upgrade Collectors**, and select the **Retry** option next to the failed collector.
 
 
-## Configure Limits for Collector Caching
+## Configure limits for collector caching
 
 Caching of outbound data is supported for installed collectors when a collector is throttled or paused or the connection is broken. Data is cached first in memory and then on disk.
 
@@ -191,7 +191,7 @@ Sumo Logic does not support the deletion of specific log messages. You can eithe
 
 It is also important to note that deleting data has no effect on the log ingestion rate that is displayed on the Accounts Page. Once data has been received by Sumo Logic it is counted against your account limits. However, on-demand charges are based on a daily average across the entire billing cycle and most daily spikes can be absorbed over a billing period. 
 
-## Enabling updated Remote Windows Event Collection with 19.155 Collector
+## Enabling updated Remote Windows Event Collection with 19.155 collector
 
 The 19.155 release of the Sumo Logic collector introduces a new collection approach for Remote Windows Event sources.  The new approach provides increased collection throughput, lower resource consumption, and easier configuration.
 
@@ -226,7 +226,7 @@ Take the following steps to opt-in to the updated Remote Windows Event source:
 You can revert back to legacy WMI-based event collection at any time by removing this line from "collector.properties" (or setting the value to "false"), and restarting the collector service.
 
 
-## File Locking problems when using Windows UNC with Local File Sources
+## File Locking problems when using Windows UNC with Local File sources
 
 :::note
 The contents of this article are only valid for collector versions later than 19.73.
@@ -252,11 +252,11 @@ The collector has an option to override the default path it uses for collection.
 1. Restart the collector service.
 
 
-## Increase Collector Memory
+## Increase collector Memory
 
 Collectors are set to use 128MB of RAM by default. If your collectors ingest more than a few files, you should consider increasing the max heap size the collector can use.
 
-#### Memory Error
+#### Memory error
 
 A collector may fail to launch if there is not adequate memory available. The collector logs will have the following error: 
 
@@ -293,7 +293,7 @@ For example, the parameter with a memory setting of 2048MB would look like:
 |:--|:--|:--|
 | `wrapper.java.maxmemory` | Sets the maximum java heap size, in MB.<br/>Default: 128 | Yes, with collector restart. |
 
-#### Existing Collector
+#### Existing collector
 
 :::note
 If user.properties contains the content listed in [Increase memory for collectors upgraded from versions before 19.137](#increase-memory-for-collectors-upgraded-from-versions-before-19137) below, follow the instructions in that section.
@@ -363,7 +363,7 @@ Then update `user.properties` as follows:
 You can now restart the collector as described in Start or Stop a Collector Using Scripts.
 
 
-## Increase Max Threads for Collector
+## Increase Max Threads for collector
 
 The collector will use three threads per available CPU by default. For example, if you have a six CPU system the default number of threads used by sources would be 18. This may not be enough to keep up with data collection.
 
@@ -386,7 +386,7 @@ If this log is present you need to increase the threads available to the collec
 1. Restart the collector process/service.
 
 
-## Increase the number of Windows Event messages a Collector can retrieve
+## Increase the number of Windows Event messages a collector can retrieve
 ---
 
 
@@ -572,7 +572,7 @@ Collected data should be searchable within a couple of minutes. You can run a se
 
 If your user account is not an administrator check your role assignment for any search filters that may be restricting access to the data.
 
-#### Verify that your Collectors are running
+#### Verify that your collectors are running
 
 Collectors and sources in your account are listed on the Collectors page. Collectors and sources that are running (able to communicate with Sumo Logic and configured to send data) are marked with <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/>. Stopped collectors and sources are marked with <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/>. Stopped collectors do not send any data.
 

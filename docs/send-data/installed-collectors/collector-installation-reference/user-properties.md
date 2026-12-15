@@ -26,7 +26,7 @@ To create `user.properties` manually:
 Be sure to save the `user.properties` file in UTF-8 format. If you use a script to create a `user.properties` file, note that some scripting utilities, such as PowerShell, default to ANSI—if you use such a tool, make sure that the file is saved in UTF-8 format.
 :::
 
-### Default Collector installation location
+### Default collector installation location
 
 The default collector installation locations are:
 

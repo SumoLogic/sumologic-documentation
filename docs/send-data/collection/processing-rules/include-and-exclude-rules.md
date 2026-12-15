@@ -23,7 +23,7 @@ you could use the following filter expression:
 .*%ASA-\d-\d{6}.*
 ```
 
-## Rules and Limitations
+## Rules and limitations
 
 When writing regular expression rules, you must follow these rules:
 

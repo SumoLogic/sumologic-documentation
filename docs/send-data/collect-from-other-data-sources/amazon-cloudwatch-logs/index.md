@@ -6,7 +6,7 @@ description: Learn how to collect Amazon CloudWatch Logs.
 
 Sumo Logic provides multiple methods to collect logs from Amazon CloudWatch.
 
-## AWS Kinesis Firehose for Logs Source (recommended)
+## AWS Kinesis Firehose for Logs source (recommended)
 
 We recommend using the [AWS Kinesis Firehose for Logs Source](/docs/send-data/hosted-collectors/amazon-aws/aws-kinesis-firehose-logs-source/).
 

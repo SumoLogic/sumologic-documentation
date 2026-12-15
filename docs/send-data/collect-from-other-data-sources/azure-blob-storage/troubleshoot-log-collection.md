@@ -67,7 +67,7 @@ Make sure that the resources you created in the Collect Logs from Azure Blob Sto
 1. In the left pane of the Azure Portal, click **AppServices**, and search for “SUMOBRTaskConsumer”. You should find the `“SUMOBRTaskConsumer\<random-string\>”` Function App and click it.
 1. Click the **Application settings** link. Check that the value of the **SumoLogEndpoint** field matches the HTTP source URL.
 
-## Verify Blob Create Events are getting published
+## Verify Blob create Events are getting published
 
 1. Click **All Services**. Go to Event Grid Subscription services.
 1. Select Storage Account and region from the dropdown.

@@ -480,7 +480,7 @@ metadata:
 These settings affect persistence for metrics as well.
 :::
 
-## Advanced Configuration
+## Advanced configuration
 
 This section covers more advanced ways of configuring logging. Knowledge of OpenTelemetry Collector configuration format and concepts will
 be required.

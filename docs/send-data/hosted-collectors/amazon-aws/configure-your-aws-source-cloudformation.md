@@ -51,7 +51,7 @@ Both methods require a YAML file with the template. You can create a file with t
 
 1. The topic is created by AWS and named based on the following format: `SumoSNSTopic-<AWS::StackName>`
 
-## YAML Template to Create Topic and SNS Subscription
+## YAML Template to create Topic and SNS Subscription
 
 ```yaml
 AWSTemplateFormatVersion: "2010-09-09"

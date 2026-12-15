@@ -352,7 +352,7 @@ service:
 
 For more details, see the [Syslog receiver][syslog_receiver_docs].
 
-### Collecting Syslog logs in format compatible with Sumo Logic Installed Collector
+### Collecting Syslog logs in format compatible with Sumo Logic installed collector
 
 To collect Syslog logs in format compatible with the Sumo Logic Installed Collector, use the [TCP Log][tcp_log_receiver_docs] or [UDP Log][udp_log_receiver_docs] receiver.
 
