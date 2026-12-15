@@ -91,7 +91,7 @@ See information about permissions added or removed to Library content scheduled 
 
 **Added Permission breakdown by Type.** Displays the type (user, role, organization) that was given permission on a pie chart for the last 24 hours.
 
-**Removed Permission breakdown by Type.** Displays the type (i.e. user, role, organization) that was removed of permission on a pie chart for the last 24 hours.
+**Removed Permission breakdown by Type.** Displays the type (that is, user, role, organization) that was removed of permission on a pie chart for the last 24 hours.
 
 **Added Permission by Content.** Shows the number of users that were given permission to library content (searches, dashboards, folders) on a bar chart for the last 24 hours.
 

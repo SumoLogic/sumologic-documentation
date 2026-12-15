@@ -83,7 +83,7 @@ See Telegraf’s [Metric filtering capabilities](https://github.com/influxdata/t
 
 On Linux servers, the strings that you specify in an exe or pattern section are evaluated as regular expressions.
 
-Example: For filtering executable name containing nginx (i.e., `pgrep <exe>`)
+Example: For filtering executable name containing nginx (that is, `pgrep <exe>`)
 
 ```sql
 [[inputs.procstat]]
@@ -92,7 +92,7 @@ Example: For filtering executable name containing nginx (i.e., `pgrep <exe>`)
 ```
 
 
-Example: For filtering command lines containing config (i.e., `pgrep -f <pattern>`)
+Example: For filtering command lines containing config (that is, `pgrep -f <pattern>`)
 
 ```sql
 [[inputs.procstat]]

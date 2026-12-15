@@ -59,7 +59,7 @@ Follow the below steps to configure the Hosted Collector to receive VMware Tanzu
       :::
 	1. **Sumo Logic Post Minimum Delay**. Enter a time in milliseconds for the post minimum delay. The default is 2000ms.
 	1. (Optional) **Sumo Logic Category**. Specify a source category to call data with that specific metadata tag. For example, `MyOrg/MyCategory`.
- 	1. (Optional) **Sumo Logic Name**. Specify a source name locally to distinguish it from the configured HTTP Source configuration and prevent metadata overwrites if you have more than one use for that source (e.g., `MyPivotalApp`).
+ 	1. (Optional) **Sumo Logic Name**. Specify a source name locally to distinguish it from the configured HTTP Source configuration and prevent metadata overwrites if you have more than one use for that source (for example, `MyPivotalApp`).
    1. (Optional) **Sumo Logic Host**. If you have a local file source, you can specify a hostname. If you are using a Remote Host, do not use this field.
 	1. (Optional) **Custom Metadata**. Add custom metadata to the JSON. For example, `key1:value1,key2:value2`.
 	1. (Optional) **Include Only Matching Filter**. Include only designated events.

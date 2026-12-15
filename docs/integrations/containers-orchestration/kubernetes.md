@@ -45,7 +45,7 @@ The Sumo Logic app for Kubernetes uses logs and metrics.
 ### Metrics sources
 
 * [Node-exporter Metrics](https://prometheus.io/docs/guides/node-exporter/) - System-level statistics about bare-metal nodes or virtual machines and generates metrics.
-* [Kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) - Metrics about the state of Kubernetes logical objects, including node status, node capacity (CPU and memory), number of desired/available/unavailable/updated replicas per deployment, pod status (e.g., waiting, running, ready), and containers.
+* [Kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) - Metrics about the state of Kubernetes logical objects, including node status, node capacity (CPU and memory), number of desired/available/unavailable/updated replicas per deployment, pod status (for example, waiting, running, ready), and containers.
 * Container (cAdvisor), CoreDNS, and Kubernetes API server metrics.
 
 For more information, see [this page](https://github.com/SumoLogic/sumologic-kubernetes-collection). Metrics are collected using the [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector), which also enriches them with metadata.
