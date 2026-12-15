@@ -125,7 +125,7 @@ The following query works with both log formats. It reads `notificationType` or 
 
 This section provides instructions for collecting CloudTrail Event logs and SES Notifications Via SNS.
 
-### Step 1. plan source categories
+### Step 1. Plan source categories
 
 Before you configure the log sources for the Amazon SES app, decide on the source category you will assign to each. A hierarchical approach allows you to make use of wildcards when you perform searches. For example:
 

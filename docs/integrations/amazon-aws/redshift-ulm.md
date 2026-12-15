@@ -178,7 +178,7 @@ dir="ltr">_sourceCategory=*/AWS/Redshift/Audit LOG
 
 This section has instruction for setting up collection of logs and metrics for the Amazon Redshift ULM app.
 
-### Step 1. plan source categories
+### Step 1. Plan source categories
 
 Before you configure the log and metric sources for the Amazon Redshift app, decide on the source category you will assign to each. A hierarchical approach allows you to make use of wildcards when you perform searches. For example:
 
@@ -187,7 +187,7 @@ Before you configure the log and metric sources for the Amazon Redshift app, dec
 * For the AWS CloudWatch source for Redshift metrics, you could specify a source category of `AWS/Metric/Redshift`.
 
 
-### Step 2. enable Amazon Redshift audit logging
+### Step 2. Enable Amazon Redshift audit logging
 
 In this step, you enable audit logging for Amazon Redshift.
 
@@ -218,7 +218,7 @@ For information about connection logs and user logs, see [STL_CONNECTION_LOG](ht
 2. Click **Save**.
 
 
-### Step 4. configure AWS CloudTrail source for Redshift CloudTrail events  
+### Step 4. Configure AWS CloudTrail source for Redshift CloudTrail events  
 
 1. Configure a [hosted collector.](/docs/send-data/hosted-collectors/configure-hosted-collector.md)
 2. To your hosted collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).

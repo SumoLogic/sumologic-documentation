@@ -133,14 +133,14 @@ This section has instructions for collecting logs and metrics for the Sumo Logic
 The Sumo Logic [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes) allows you to monitor worker node logs, as well as metrics for the EKS master and worker nodes.
 
 
-### Step 1. set up and install the Kubernetes app  
+### Step 1. Set up and install the Kubernetes app  
 
 The Sumo Logic Kubernetes app provides the services for managing and monitoring Kubernetes worker nodes. You need to set up collection and install the Kubernetes app before configuring collection for the EKS - Control Plane app. You will configure log and metric collection during this process.
 
 To set up and install the Kubernetes app, follow the instructions in [this document](/docs/integrations/containers-orchestration/kubernetes).
 
 
-### Step 2. configure CloudWatch log collection
+### Step 2. Configure CloudWatch log collection
 
 To configure Amazon CloudWatch log collection, do the following:
 1. Follow the instructions for [Collecting Amazon CloudWatch Logs](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs).

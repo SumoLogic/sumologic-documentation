@@ -252,7 +252,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/GDB_Global_Baseline.png')} alt="Amazon GuardDuty Benchmark" />
 
 
-### 2. my Company's Amazon GuardDuty threats
+### 2. My Company's Amazon GuardDuty threats
 
 The **My Company's Amazon GuardDuty Threats** dashboard shows a company's stats for Amazon GuardDuty findings over the specified time interval. This provides detailed and summary for your company's threat mix, threat maps, threat shares, and threat resources.
 
@@ -264,7 +264,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/GDB_My_Company_Amazon_GuardDuty_Threats.png')} alt="Amazon GuardDuty Benchmark" />
 
 
-### 3. my company v. global baseline: All threats
+### 3. My company v. global baseline: All threats
 
 The **My Company v. Global Baseline: All Threats** dashboard compares your company's threat profile, based on Amazon GuardDuty findings, with the average threat profile of Sumo Logic customers.  
 
@@ -278,7 +278,7 @@ Use this dashboard to:
 * Compare the severity mix of your company versus Sumo Logic customers.
 
 
-### 4. my company v. global baseline: Rare threats
+### 4. My company v. global baseline: Rare threats
 
 The **My Company v. Global Baseline: Rare Threats** dashboard compares your company against Sumo Logic customers with respect to rare threats, defined as threats that account for less than 0.2% of total GuardDuty findings.
 
@@ -291,7 +291,7 @@ Use this dashboard to:
 * Assess trends in rare GuardDuty findings.
 
 
-### 5. my Company's threats: Timeline
+### 5. My Company's threats: Timeline
 
 The **My Company's Threats: Timeline** dashboard provides a high-level view of threats in your AWS environment over time. Panels show threats over time, broken down by region, as well as a one day comparison.
 

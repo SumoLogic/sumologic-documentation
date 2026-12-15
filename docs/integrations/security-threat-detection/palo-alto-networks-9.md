@@ -92,7 +92,7 @@ _sourceCategory=Loggen/PAN* ",THREAT," !(",file," or ",url,")
 
 This section provides instructions for configuring log collection for the Sumo Logic app for Palo Alto Networks 9. You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks. Configuring log collection for Palo Alto Networks 9 includes the following tasks:
 
-### Step 1. create a hosted collector and Cloud Syslog source
+### Step 1. Create a hosted collector and Cloud Syslog source
 
 In this step you configure a hosted collector with a Cloud Syslog source that will act as Syslog server to receive logs and events from Palo Alto Networks devices.
 
@@ -106,7 +106,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 4. Copy the Token, host URL and TCP TLS Port to a safe place. You will need this information in the tasks that follow.
 
 
-### Step 2. define the destination for the logs
+### Step 2. Define the destination for the logs
 
 In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
@@ -152,12 +152,12 @@ To create a server profile specifying  the log destination, do the following:
 8. Commit the changes.
 
 
-### Step 3. configure syslog forwarding
+### Step 3. Configure syslog forwarding
 
 To configure syslog forwarding for each log type (`config`, `system`, `threat`, `traffic`, `HIPMatch`, `USERID`), follow the steps to [Configure Log Forwarding](https://docs.paloaltonetworks.com/pan-os/9-1/pan-os-admin/monitoring/configure-log-forwarding) as described in the Palo Networks documentation.
 
 
-### Step 4. verify logs in Palo Alto Networks
+### Step 4. Verify logs in Palo Alto Networks
 
 In this step, you view logs using the Palo Alto Network Web interface to confirm the logs are generated on the firewall.
 

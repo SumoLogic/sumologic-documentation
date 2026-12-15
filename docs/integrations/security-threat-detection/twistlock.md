@@ -33,7 +33,7 @@ This section provides instructions for configuring log collection for the Sumo L
 * Configure a Sumo Logic syslog source
 * Send Twistlock logs to Sumo Logic
 
-### Step 1. configure a Sumo Logic syslog source
+### Step 1. Configure a Sumo Logic syslog source
 
 In this step you configure an installed collector with a Syslog source that will act as Syslog server to receive logs and events from Twistlock.
 
