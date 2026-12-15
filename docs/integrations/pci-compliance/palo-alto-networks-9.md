@@ -39,7 +39,7 @@ In this step you configure a hosted collector with a Cloud Syslog source that wi
 
 To configure a hosted collector with a Cloud Syslog source, do the following:
 
-1. Sign in to Sumo Logic and [create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
+1. Sign in to Sumo Logic and [create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
 2. Create a [Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source) on the hosted collector, specifying the following:
     1. Enter a Source Name.
     2. Provide a Source Category: **NW/PAN/V9**
@@ -49,7 +49,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 
 ### Step 2. Define the destination for the logs
 
-In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
+In this step you create a server profile where you can define the log destination. This will be the host name, port, and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
 To create a server profile specifying the log destination, do the following:
 
@@ -148,13 +148,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/pci-compliance/PCI-Compliance-For-Palo-Alto-Networks-9-PCI-Req-02-04-Insecure-Data-In-Transit.png')} alt="Palo Alto 9 dashboards" />
 
-## Upgrade/Downgrade the PCI for Palo Alto Networks 9 app (Optional)
+## Upgrade/Downgrade the PCI for Palo Alto Networks 9 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI for Palo Alto Networks 9 app (Optional)
+## Uninstalling the PCI for Palo Alto Networks 9 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

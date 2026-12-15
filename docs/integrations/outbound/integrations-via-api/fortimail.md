@@ -17,8 +17,8 @@ Work with Access Rules, Domains, IP Policies and Recipient Policies in Fortinet 
 * **Get Domain Info** (*Enrichment*) - Get information for a domain.
 * **Get IP Policies** (*Enrichment*) - Get IP policies.
 * **Get Recipient Policies** (*Enrichment*) - Get recipient policies.
-* **Get Blacklist** (*Enrichment*) - Gather blacklists from FortiMail.
-* **Add to Blacklist** (*Containment*) - Add a new entry to a blacklist.
+* **Get Blacklist** (*Enrichment*) - Gather denylists from FortiMail.
+* **Add to Blacklist** (*Containment*) - Add a new entry to a denylist.
 * **Create Access Rule** (*Containment*) - Create a new access rule.
 * **Create IP Policy** (*Containment*) - Create a new IP policy.
 * **Create Inbound Recipient Policy** (*Containment*) - Create a new inbound recipient policy.

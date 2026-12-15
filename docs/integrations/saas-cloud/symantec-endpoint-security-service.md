@@ -243,7 +243,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Incidents Overview
+### Incidents overview
 
 The **Symantec Endpoint Security - Incidents Overview** dashboard provides details on security incidents, their severity, priority, and current status across your endpoint environment.
 
@@ -256,7 +256,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Symantec+Endpoint+Security+Service/Symantec-Endpoint-Security-Incidents-Overview.png')} alt="Symantec Endpoint Security - Incidents Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Events Overview
+### Events overview
 
 The **Symantec Endpoint Security - Events Overview** dashboard provides details on security events, their severity, types, and geographical distribution across the protected endpoints.
 
@@ -288,13 +288,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Spike in Impacted Devices Count` | This alert is triggered when a spike is detected in the number of impacted devices. It helps you to monitor and stop potentially harmful devices, enhancing your ability to identify suspicious activity. | Critical | Count > 0 |
 | `Unresolved Incident Aging Beyond 7 days` | This alert is triggered when an incident is created and remains unresolved for 7 days. It helps you to monitor pending incidents for an extended period, enhancing your ability to identify suspicious activity. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Symantec Endpoint Security app (Optional)
+## Upgrade/Downgrade the Symantec Endpoint Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Symantec Endpoint Security app (Optional)
+## Uninstalling the Symantec Endpoint Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

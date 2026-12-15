@@ -16,7 +16,7 @@ Redis is an in-memory data structure implementing a distributed, in-memory key-v
 The Sumo Logic app for Redis helps you monitor the state of the database cluster. The preconfigured dashboards provide information about cluster status, resource usage, commands running, and cache hit rate. You can easily determine the health of the cluster by just a glance at the dashboards.
 
 
-## Log and Metrics types
+## Log and metrics types
 
 This Sumo Logic app for Redis supports Metrics and Logs for Redis in Cluster or Standalone mode. The Redis logs are generated in files as configured in the cluster node configuration files in /etc/redis/redis.conf. For more details on Redis logs, [click here](https://redislabs.com/ebook/part-2-core-concepts/chapter-5-using-redis-for-application-support/5-1-logging-to-redis/).
 
@@ -71,9 +71,9 @@ This sample Query is from the the **Redis - Logs** dashboard > **Logs** panel.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Redis. Configuring log and metric collection for the Redis ULM app includes the following tasks:
 
-### Configure Collection for Redis
+### Configure collection for Redis
 
-Sumo Logic supports collection of logs and metrics data from Redis in both Kubernetes and non-Kubernetes environments. Click on the appropriate tab below based on the environment where your Redis clusters are hosted.
+Sumo Logic supports collection of logs and metrics data from Redis in both Kubernetes and non-Kubernetes environments. Click the appropriate tab below based on the environment where your Redis clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -94,7 +94,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 :::note prerequisites
 Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator. If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to do so.
@@ -121,7 +121,7 @@ Ensure that you are monitoring your Kubernetes clusters with the Telegraf operat
      * In the input plugins section i.e.:
         * `servers`. The URL to the Redis server. This can be a comma-separated list to connect to multiple Redis servers.
      * In the tags section, `[inputs.redis.tags]`:
-        * `environment`. This is the deployment environment where the Redis cluster identified by the value of **`servers`** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Redis cluster identified by the value of **`servers`** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this Redis cluster. This cluster name will be shown in the Sumo Logic dashboards.
         * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
         * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -151,7 +151,7 @@ Ensure that you are monitoring your Kubernetes clusters with the Telegraf operat
   and db_system="redis"
   ```
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Redis logs from a Kubernetes environment.
 
@@ -166,7 +166,7 @@ This section explains the steps to collect Redis logs from a Kubernetes environm
     db_cluster_port = "ENV_TO_BE_CHANGED"
     ```
    2. Enter in values for the following parameters (marked `ENV_TO_BE_CHANGED` above):
-      * `environment`. This is the deployment environment where the Redis  cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Redis  cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Redis cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -209,13 +209,13 @@ This section explains the steps to collect Redis logs from a Kubernetes environm
 </TabItem>
 <TabItem value="non-k8s">
 
-For Non-Kubernetes environments, we use the Telegraf Operator for Redis metric collection and Sumo Logic Installed Collector for collecting Redis logs. The diagram below illustrates the components of the Redis collection in a non-Kubernetes environment. Telegraf runs on the same system as Redis, and uses the Redis input plugin to obtain Redis metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Redis on the other hand are sent to either a Sumo Logic Local File or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/redis-nonk8.png')} alt="Redis non-Kubernetes" />
+For Non-Kubernetes environments, we use the Telegraf Operator for Redis metric collection and Sumo Logic installed collector for collecting Redis logs. The diagram below illustrates the components of the Redis collection in a non-Kubernetes environment. Telegraf runs on the same system as Redis, and uses the Redis input plugin to obtain Redis metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Redis on the other hand are sent to either a Sumo Logic Local File or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/redis-nonk8.png')} alt="Redis non-Kubernetes" />
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Redis. Follow the instructions below to set up metrics and logs collection for a given Redis cluster:
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
-1. Configure a Hosted Collector. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. Configure a hosted collector. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 3. Install Telegraf. Follow the steps in [this document ](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md)Use the [in this document following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 4. Configure and start Telegraf. As part of collecting metrics data from Telegraf, we will use the [Redis input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.  
@@ -238,9 +238,9 @@ This section provides instructions for configuring metrics collection for the Su
     ```
    2. Enter values for the following parameters (marked ENV_TO_BE_CHANGED above):
      * For the input plugins section:
-        * `servers`. The URL to the Redis server. This can be a comma-separated list to connect to multiple Redis servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on additional parameters for configuring the Redis input plugin for Telegraf.
+        * `servers`. The URL to the Redis server. This can be a comma-separated list to connect to multiple Redis servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on additional parameters for configuring the Redis input plugin for Telegraf.
      * For tags section (`[inputs.redis.tags]`):
-        * `environment`. This is the deployment environment where the Redis cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Redis cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this Redis cluster. This cluster name will be shown in the Sumo Logic dashboards.
         * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
         * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -264,7 +264,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Redis add
 At this point, Redis metrics should start flowing into Sumo Logic.
 
 
-#### Configure Redis Logs Collection
+#### Configure Redis logs collection
 
 This section provides instructions for configuring log collection for Redis running on a non-Kubernetes environment for the Sumo Logic app for Redis. By default, Redis logs are stored in a log file. Redis also supports forwarding of logs via Syslog.
 
@@ -305,7 +305,7 @@ After determining the location of conf file modify the **redis.conf** configurat
 <details>
 <summary>Option B: Configure Redis logs to stream data to a Syslog source</summary>
 
-With this option, Redis logs can be streamed to the [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) of a Sumo Logic Installed Collector.
+With this option, Redis logs can be streamed to the [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) of a Sumo Logic installed collector.
 
 To configure the Redis syslog, locate your local **redis.conf** configuration file in the database directory.
 
@@ -333,7 +333,7 @@ After determining the location of conf file, modify the **redis.conf** configura
 
 </details>
 
-3. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector.](/docs/send-data/installed-collectors)
+3. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an installed collector.](/docs/send-data/installed-collectors)
 4. **Configure a Source**. To add a Local File Source source for Redis, do the following:
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) in the installed collector configured in the previous step.
    2. Configure the Local File Source fields as follows:
@@ -415,7 +415,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/Redis-Overview.png')} alt="Redis dashboards" />
 
-### Cluster Overview
+### Cluster overview
 
 The **Redis - Cluster Overview** dashboard provides a high-level view of cluster infrastructure, comparisons, and trends.
 
@@ -426,7 +426,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/redis-cluster-overview.png')} alt="Redis dashboards" />
 
-### Cluster Operations
+### Cluster operations
 
 The **Redis - Cluster Operations** dashboard provides a high-level view of the activity and health of Master and Slaves on your network. Dashboard panels display visual graphs and detailed information on replication offsets, cache rate, and most importantly, resource usage.
 
@@ -447,7 +447,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/redis-log.png')} alt="Redis dashboards" />
 
-### Command Stats Deltas
+### Command stats deltas
 
 The **Redis - Command Stats Deltas** dashboard provides an at-a-glance view of commands running on your Redis server.
 
@@ -516,19 +516,19 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
   </tr>
   <tr>
    <td>Redis - Replica Lag </td>
-   <td>This alert fires when we detect that the replica lag for a given Redis cluster is greater than 60 seconds. Please review how replication has been configured. </td>
+   <td>This alert fires when we detect that the replica lag for a given Redis cluster is greater than 60 seconds. Review how replication has been configured. </td>
    <td> &#62;60   </td>
    <td> &#60;&#61;60   </td>
   </tr>
   <tr>
    <td>Redis - Replication Broken   </td>
-   <td>This alert fires when we detect that a Redis instance has lost all slaves. This will affect the redundancy of data stored in Redis. Please review how replication has been configured.   </td>
+   <td>This alert fires when we detect that a Redis instance has lost all slaves. This will affect the redundancy of data stored in Redis. Review how replication has been configured.   </td>
    <td> &#60;0   </td>
    <td> &#62;&#61;0   </td>
   </tr>
   <tr>
    <td>Redis - Replication Offset   </td>
-   <td>This alert fires when the replication offset in a given Redis cluster is greater than 1 MB for the last five minutes. Please review how replication has been configured.   </td>
+   <td>This alert fires when the replication offset in a given Redis cluster is greater than 1 MB for the last five minutes. Review how replication has been configured.   </td>
    <td> &#62;&#61;1 </td>
    <td> &#60;1   </td>
   </tr>

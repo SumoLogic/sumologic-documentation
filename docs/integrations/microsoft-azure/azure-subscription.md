@@ -34,7 +34,7 @@ Azure service sends monitoring data to Azure Monitor, which can then [stream dat
 
 ### Configure collector
 
-Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
+Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions in [Get your Azure AD B2C tenant name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
 
 ### Configure metrics collection
 
@@ -52,7 +52,7 @@ import AppInstallIndexV2 from '../../reuse/apps/app-install-index-option.md';
 
 As part of the app installation process, the following fields will be created by default:
 
-- `tenant_name`. This field is tagged at the collector level. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
+- `tenant_name`. This field is tagged at the collector level. You can get the tenant name using the instructions in [Get your Azure AD B2C tenant name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
 - `location`. The region to which the resource name belongs.
 - `subscription_name`. name associated with a subscription where the resource is present.
 - `provider_name`. Azure resource provider name (for example, Microsoft.Network).
@@ -106,13 +106,13 @@ These alerts are metric-based and will work for all Azure Subscriptions.
 | `Azure Subscription - ARM Latency SLO Breach (Subscription‑wide)` | This alert is triggered when Azure Resource Manager is slow for your whole subscription, and latency is greater than 2000 milliseconds. | Critical: `> 2000`<br/>Warning: `> 1500` | Critical: `<= 2000`<br/>Warning: `<= 1500` |
 | `Azure Subscription - ARM Error-Rate Spike (4XX or 5XX)` | This alert is triggered when failing ARM operations, deployments, reads, and policy calls at the subscription level are detected, and their count is greater than 100. | Critical: `> 100`<br/>Warning: `> 75` | Critical: `<= 100`<br/>Warning: `<= 75` |
 
-## Upgrade/Downgrade the Azure Subscription app (Optional)
+## Upgrade/Downgrade the Azure Subscription app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Subscription app (Optional)
+## Uninstalling the Azure Subscription app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -120,7 +120,7 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).
 

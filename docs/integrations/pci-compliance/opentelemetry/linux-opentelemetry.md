@@ -72,7 +72,7 @@ import SetupColl from '../../../reuse/apps/opentelemetry/set-up-collector.md';
 
 In this step, you will configure the yaml required for Linux Collection. The app requires path for system log file based on the Linux version used.
 
-#### Required Logs for Ubuntu
+#### Required logs for Ubuntu
 
 The following logs, located in the `/var/log` folder, are required for using the Sumo Logic app for PCI compliance for Linux with Ubuntu.
 
@@ -82,7 +82,7 @@ The following logs, located in the `/var/log` folder, are required for using the
 - dpkg.log
 - kern.log
 
-#### Required Logs for CentOS, Amazon Linux, and Red Hat
+#### Required logs for CentOS, Amazon Linux, and Red Hat
 
 The following logs, located in the `/var/log` folder, are required for using the Sumo Logic app for PCI compliance for Linux with CentOS, Amazon Linux, and Red Hat.
 
@@ -91,7 +91,7 @@ The following logs, located in the `/var/log` folder, are required for using the
 - Messages
 - yum.log
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -190,7 +190,7 @@ import FilterDashboards from '../../../reuse/filter-dashboards.md';
 
 <FilterDashboards/>
 
-### Account, User, System Monitoring
+### Account, user, system monitoring
 
 The **PCI Compliance for Linux - PCI Requirements 02, 07, 08, 10 - Account, User, System Monitoring** dashboard meets PCI Requirements 02, 07, 08 and 10 by monitoring user accounts and services. This dashboard provides information about user accounts created and deleted, stopped services, running services, and active services over time.
 
@@ -203,7 +203,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/PCI-Compliance-For-Linux/OpenTelemetry/PCI-Compliance-Req-02-07%2C08%2C10.png')} alt="PCI Compliance for Linux dashboards" style={{border: '1px solid gray'}}/>
 
-### Login Activity
+### Login activity
 
 The **PCI Compliance for Linux - PCI Requirements 02, 10 - Login Activity** dashboard meets PCI Requirements 02 and 10 by tracking login activity. This dashboard provides information about failed and successful logins of users and super-user.
 
@@ -215,7 +215,7 @@ Use this dashboard to:
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/PCI-Compliance-For-Linux/OpenTelemetry/PCI-Compliance-Req-02-10.png')} alt="PCI Compliance for Linux dashboards" style={{border: '1px solid gray'}}/>
 
 
-### Privileged Activity
+### Privileged activity
 
 The **PCI Compliance for Linux - PCI Requirements 10 - Privileged Activity** dashboard meets PCI Requirement 10. This dashboard provides information about total sudo attempts, failed sudo attempts, top 10 users and hosts that have issued sudo attempts, recent sudo attempts, and sudo attempts over time.
 

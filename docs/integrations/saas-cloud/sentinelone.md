@@ -377,7 +377,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Agent Overview
+### Agent overview
 
 The **SentinelOne - Agent Overview** provides valuable insights related to SentinelOne agents deployed across an organization. The dashboard includes widgets that display key information on the total number of agents, active threats, and infected agents. It also provides information on the distribution of agents by mitigation, machine type, and scan status.
 
@@ -387,13 +387,13 @@ The SentinelOne Agent Overview enables organizations to quickly identify any iss
 
 <img src={useBaseUrl('img/integrations/saas-cloud/SentinelOne-Agent-Overview.png')} alt="SentinelOne - Agent Overview dashboard" width="600"/>
 
-### Threat Overview
+### Threat overview
 
 The **SentinelOne - Threat Overview** provides a comprehensive overview of threats detected by SentinelOne, a threat intelligence and response platform. The dashboard includes widgets that display key information on unresolved threats, suspicious threats detected, threats to be mitigated, resolved threats, and threats that require a reboot. The dashboard also provides insights into the types of threats detected, their current status, and their classification source. With this dashboard, security teams can quickly identify and respond to potential security threats, minimizing the risk of security breaches and data loss.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/SentinelOne-Threat-Overview.png')} alt="SentinelOne - Threat Overview dashboard" width="600"/>
 
-### Threat Analysis
+### Threat analysis
 
 The **SentinelOne - Threat Analysis** provides a comprehensive view of the threat landscape and enables security teams to quickly identify and respond to potential threats. The dashboard includes widgets that display key information on the confidence level of threats detected, their location across various sites, the top initiated threats, and the engines used to detect them. The dashboard also provides insights into the status of threats over time, recent incidents, and the most infected devices.
 
@@ -417,13 +417,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Sentinelone - Open Malicious Threat Since More than 24 Hours` | Monitors and highlights open malicious threat since more than 24 hours. | Critical | Count > 0 |
 | `Sentinelone - Open Suspicious Threat Since More than 24 Hours` | Monitors and highlights open suspicious threat since more than 24 hours. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the SentinelOne app (Optional)
+## Upgrade/Downgrade the SentinelOne app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the SentinelOne app (Optional)
+## Uninstalling the SentinelOne app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

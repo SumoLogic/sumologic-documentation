@@ -38,13 +38,13 @@ Azure service sends monitoring data to Azure Monitor, which can then [stream dat
 * Activity logs collection from [Azure Monitor](https://docs.microsoft.com/en-us/azure/monitoring-and-diagnostics/monitoring-get-started) using our [Azure Event Hubs source](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/). We recommend you create a separate source for activity logs. If you are already collecting these logs, you can skip this step.
 * Metrics collection using our [Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source).
 
-You must explicitly enable diagnostic settings for each Azure SQL Managed Instance that you want to monitor. You can forward logs to the same Event Hub, provided they satisfy the limitations and permissions as described [here](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings?tabs=portal#destination-limitations).
+You need to explicitly enable diagnostic settings for each Azure SQL Managed Instance that you want to monitor. You can forward logs to the same Event Hub, provided they satisfy the limitations and permissions as described in [Destination limitations](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings?tabs=portal#destination-limitations).
 
 When you configure the Event Hubs source or the Azure Metrics source, plan your source category to simplify querying. A hierarchical approach allows you to make use of wildcards. For example: `Azure/SQLManagedInstance/Logs`, `Azure/SQLManagedInstance/ActivityLogs`, and `Azure/SQLManagedInstance/Metrics`.
 
 ### Configure collector
 
-Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
+Create a hosted collector if not already configured and tag the `tenant_name` field. You can get the tenant name using the instructions in [Get your Azure AD B2C tenant name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name). Make sure you create the required sources in this collector. <br/><img src={useBaseUrl('img/integrations/microsoft-azure/Azure-Storage-Tag-Tenant-Name.png')} alt="Azure Tag Tenant Name" style={{border: '1px solid gray'}} width="500" />
 
 ### Configure metrics collection
 
@@ -161,7 +161,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Metrics.png')} alt="Azure SQL Managed Instance - Metrics" style={{border: '1px solid gray'}} width="800" />
 
-### Database Errors
+### Database errors
 
 The **Azure SQL Managed Instance - Database Errors** dashboard tracks error counts, severity distribution, affected databases, and top error patterns over time.
 
@@ -173,7 +173,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Database-Errors.png')} alt="Azure SQL Managed Instance - Database Errors" style={{border: '1px solid gray'}} width="800" />
 
-### Database Wait Statistics
+### Database wait statistics
 
 The **Azure SQL Managed Instance - Database Wait Statistics** dashboard provides insights into wait patterns, wait-type distribution, signal versus resource waits, and per-database wait-time analysis.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Timeouts.png')} alt="Azure SQL Managed Instance - Timeouts" style={{border: '1px solid gray'}} width="800" />
 
-### Query Performances
+### Query performances
 
 The **Azure SQL Managed Instance - Query Performances** dashboard monitors query CPU consumption, execution duration, I/O usage, and memory grants across databases.
 
@@ -209,7 +209,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Query-Performances.png')} alt="Azure SQL Managed Instance - Query Performance" style={{border: '1px solid gray'}} width="800" />
 
-### SQL Security Audit
+### SQL security audit
 
 The **Azure SQL Managed Instance - SQL Security Audit** dashboard provides comprehensive visibility into authentication events, DML/DDL activity, client connection patterns, and privilege usage across all managed instance databases.
 
@@ -221,7 +221,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-SQL-Security-Audit.png')} alt="Azure SQL Managed Instance - SQL Security Audit" style={{border: '1px solid gray'}} width="800" />
 
-### DevOps Operations Audit
+### DevOps operations audit
 
 The **Azure SQL Managed Instance - DevOps Operations Audit** dashboard covers control-plane audit events, including session changes, server-level operations, and configuration events at the managed instance level.
 
@@ -233,7 +233,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-DevOps-Operations-Audit.png')} alt="Azure SQL Managed Instance - DevOps Operations Audit" style={{border: '1px solid gray'}} width="800" />
 
-### Administrative Operations
+### Administrative operations
 
 The **Azure SQL Managed Instance - Administrative Operations** dashboard provides details on operational activities, including operation type distribution, status breakdown, and recent write and delete operations.
 
@@ -245,7 +245,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Administrative-Operations.png')} alt="Azure SQL Managed Instance - Administrative Operations" style={{border: '1px solid gray'}} width="800" />
 
-### Policy and Recommendations
+### Policy and recommendations
 
 The **Azure SQL Managed Instance - Policy and Recommendations** dashboard provides visibility into policy event success and failure rates and recent recommendation events for managed instances.
 
@@ -257,7 +257,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Policy-and-Recommendations.png')} alt="Azure SQL Managed Instance - Policy and Recommendations" style={{border: '1px solid gray'}} width="800" />
 
-### Security and Access Governance
+### Security and access governance
 
 The **Azure SQL Managed Instance - Security and Access Governance** dashboard monitors privilege escalations, permission changes, TLS compliance, and schema access patterns across managed instances.
 
@@ -269,7 +269,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AzureSQLManagedInstance/Azure-SQL-Managed-Instance-Security-and-Access-Governance.png')} alt="Azure SQL Managed Instance - Security and Access Governance" style={{border: '1px solid gray'}} width="800" />
 
-### Database Health and Workload Summary
+### Database health and workload summary
 
 The **Azure SQL Managed Instance - Database Health and Workload Summary** dashboard provides a combined health view that integrates error counts, wait statistics, and query performance metrics for each database.
 
@@ -300,13 +300,13 @@ These alerts are metric-based and will work for all Azure SQL Managed Instances.
 | `Azure SQL Managed Instance - Storage Space Used` | This alert is triggered when storage space used is greater than 6442450 MB. | Critical: `> 6442450` | Critical: `<= 6442450` |
 
 
-## Upgrade/Downgrade the Azure SQL Managed Instance app (Optional)
+## Upgrade/Downgrade the Azure SQL Managed Instance app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure SQL Managed Instance app (Optional)
+## Uninstalling the Azure SQL Managed Instance app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -314,6 +314,6 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Troubleshooting
 
-### Metrics collection via Azure Metrics Source
+### Metrics collection via Azure metrics source
 
 To troubleshoot metrics collection via Azure Metrics Source, follow the instructions in [Troubleshooting Azure Metrics Source](/docs/send-data/hosted-collectors/microsoft-source/azure-metrics-source/#troubleshooting).

@@ -26,7 +26,7 @@ This app uses LSS to send the following logs:
 
 ## Collect logs for the Zscaler Private Access app
 
-ZPA uses the LSS to stream logs from the Zscaler service and delivers them to the Sumo Logic Hosted Collector via Syslog.
+ZPA uses the LSS to stream logs from the Zscaler service and delivers them to the Sumo Logic hosted collector via Syslog.
 
 LSS is deployed using two components, a log receiver and a ZPA App Connector. LSS resides in ZPA and initiates a log stream through a ZPA Public Service Edge (formerly Zscaler Enforcement Node or ZEN). The App Connector resides in your company's enterprise environment. It receives the log stream and then forwards it to Sumo Logic Cloud Syslog.
 
@@ -34,7 +34,7 @@ To collect logs for ZPA, follow the below steps in Sumo Logic.
 
 ### Step 1: Configure Sumo Logic hosted collector and a Cloud Syslog source
 
-1. Configure a [Sumo Logic Hosted Collector](/docs/send-data/hosted-collectors).
+1. Configure a [Sumo Logic hosted collector](/docs/send-data/hosted-collectors).
 2. Perform the steps in [Configure a Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source#configure-a-cloudsyslogsource) and configure the following Source fields:
     * **Name**. (Required) A name is required. Description is optional.
     * **Source Category**. (Required) Provide a realistic Source Category example for this data type. The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see [Best Practices](/docs/send-data/best-practices).
@@ -51,12 +51,12 @@ To collect logs for ZPA, follow the below steps in Sumo Logic.
 
 Copy and paste the **Token, Host and Port** in a secure location. You will need these when you configure ZPA LSS.
 
-### Step 2: Configure App Connector in ZPA
+### Step 2: Configure app connector in ZPA
 
 1. Open ZPA and configure a new [App Connector](https://help.zscaler.com/zpa/configuring-connectors).
 2. Copy the provisioning key created/selected during App Connector configuration.
 
-### Step 3: Deploy an App Connector on a Supported Platform
+### Step 3: Deploy an app connector on a supported platform
 
 After adding an [App Connector](https://help.zscaler.com/zpa/about-connectorprovisioningwizard), you'll need to deploy it. Deployment consists of installing and enrolling the App Connector, which allows the App Connector to obtain a TLS client certificate for authenticating to the ZPA cloud. Once deployed, the App Connector is ready to send logs to Sumo Logic.
 
@@ -66,7 +66,7 @@ The deployment process varies depending on the platform used for the App Connect
 
 To deploy the App Connector, see the [Deployment Guide](https://help.zscaler.com/knowledge-base-categories/supported-platforms-connectors) for your platform.
 
-### Step 4: Configure Log Receivers in ZPA to send logs to Sumo Logic
+### Step 4: Configure log receivers in ZPA to send logs to Sumo Logic
 
 Once you have deployed the App Connector, you'll need to configure log receivers to send logs to the Sumo Logic cloud syslog endpoint by doing the following:
 
@@ -115,7 +115,7 @@ import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing ZPA Dashboards  
+## Viewing ZPA dashboards  
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -161,7 +161,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/ZPA-Performance.png')} alt="zscaler private access Dashboard" />
 
-### User Activity
+### User activity
 
 The **ZPA - User Activity** Dashboard focuses on the users activity.
 

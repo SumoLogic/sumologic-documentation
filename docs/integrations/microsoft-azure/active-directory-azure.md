@@ -21,7 +21,7 @@ Only global administrators, security administrators, security readers, and repor
 
 ## Prerequisites
 
-* An Azure subscription must be associated (attached) to AAD. For more information, see the [Azure Active Directory documentation](https://docs.microsoft.com/en-us/azure/active-directory/fundamentals/active-directory-how-subscriptions-associated-directory).
+* An Azure subscription needs to be associated (attached) to AAD. For more information, see the [Azure Active Directory documentation](https://docs.microsoft.com/en-us/azure/active-directory/fundamentals/active-directory-how-subscriptions-associated-directory).
 * To export Azure Activity logs to reports, be sure you have met the [Azure Active Directory requirements](https://docs.microsoft.com/en-us/azure/active-directory/reports-monitoring/concept-activity-logs-azure-monitor).
 
 ## Collect logs for the Azure Active Directory app
@@ -32,9 +32,9 @@ To set up the logs collection in Sumo Logic:
     1. Sign in to the Microsoft Entra admin center as at least a Security Administrator.
     1. Browse to **Identity** > **Monitoring & health** > **Diagnostic settings**. You can also select **Export Settings** from either the **Audit Logs** or **Sign-ins** page.
     1. Select **+ Add diagnostic setting** to create a new integration or select **Edit setting** for an existing integration.
-    1. Enter a **Diagnostic setting name**. If you're editing an existing integration, you can't change the name.
+    1. Enter a **Diagnostic setting name**. If you're editing an existing integration, you cannot change the name.
     1. Select the log categories that you want to stream ([Audit and Sign-in logs](https://docs.microsoft.com/en-us/azure/active-directory/reporting-azure-monitor-diagnostics-overview#supported-reports)).
-    1. Select the **Stream to an event hub** check box.
+    1. Select the **Stream to an event hub** checkbox.
     1. Select the Azure subscription, event hubs namespace, and event hub where you want to route the logs.<br/><img src={useBaseUrl('img/integrations/microsoft-azure/diagnostic-setting.png')} style={{border: '1px solid gray'}} alt="Diagnostic setting" width="800"/>
 
 When you configure the event hubs source, define your source category to ease the querying process. A hierarchical approach allows you to make use of wildcards. For example: `Azure/AAD/Logs`.
@@ -59,67 +59,67 @@ The **Azure Active Directory - Overview** dashboard provides a high-level view o
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Overview.png')} alt="Azure Active Directory Overview" />
 
-### Application Management
+### Application management
 
 The **Azure Active Directory - Application Management** dashboard provides visibility into application consent, deleted applications, applications added or updated, service principal credential changes, and high-risk permissions granted.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Application-Management.png')} alt="Azure Active Directory Application Management" />
 
-### Authorization, Authentication, and Other
+### Authorization, authentication, and other
 
 The **Azure Active Directory - Authorization, Authentication, and Other** dashboard shows authorization policy events, OAuth token issuance failures, authentication method changes, successful and failed events, and result breakdowns.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Authorization-Authentication-and-Other.png')} alt="Azure Active Directory Authorization Authentication Other" />
 
-### Conditional Access & MFA Posture
+### Conditional access & MFA posture
 
 The **Azure Active Directory - Conditional Access & MFA Posture** dashboard measures Conditional Access policy effectiveness, MFA coverage, users signing in without MFA, users repeatedly hitting MFA prompts, and detects bypasses or policy coverage gaps.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Conditional-Access-%26-MFA-Posture.png')} alt="Azure Active Directory Conditional Access and MFA Posture" />
 
-### Directory Management
+### Directory management
 
 The **Azure Active Directory - Directory Management** dashboard covers directory management events, failed and successful events, operation trends, and disabled desktop SSOs.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Directory-Management.png')} alt="Azure Active Directory Directory Management" />
 
-### Failure Sign-In Events
+### Failure Sign-In events
 
 The **Azure Active Directory - Failure Sign-In Events** dashboard provides insight into failed sign-in activity, risky sign-ins, geo-location of sign-in attempts, browser and application breakdowns, and login anomalies.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Failure-Sign-In-Events.png')} alt="Azure Active Directory Failure Sign In Events" />
 
-### Group Management
+### Group management
 
 The **Azure Active Directory - Group Management** dashboard tracks group creation, membership changes, members added or removed, and group-related operation trends.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Group-Management.png')} alt="Azure Active Directory Group Management" />
 
-### Privileged Identity Management (PIM)
+### Privileged identity management (PIM)
 
 The **Azure Active Directory - Privileged Identity Management (PIM)** dashboard surfaces just-in-time privileged role activations, justifications, expirations, and detects abuse of the PIM workflow.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Privileged-Identity-Management-(PIM).png')} alt="Azure Active Directory Privileged Identity Management" />
 
-### Role Management
+### Role management
 
 The **Azure Active Directory - Role Management** dashboard provides details on role updates, successful and failed events, users added or removed from roles, and privileged admin role assignments.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Role-Management.png')} alt="Azure Active Directory Role Management" />
 
-### Service Principal & Managed Identity Activity
+### Service principal & managed identity activity
 
 The **Azure Active Directory - Service Principal & Managed Identity Activity** dashboard monitors non-human identities (service principals, managed identities) accessing Azure resources, credential abuse, and anomalous service principal usage.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Service-Principal-%26-Managed-Identity-Activity.png')} alt="Azure Active Directory Service Principal Managed Identity Activity" />
 
-### Successful Sign-In Events
+### Successful Sign-In events
 
 The **Azure Active Directory - Successful Sign-In Events** dashboard provides insight into successful sign-in activity, geo-location of sign-ins, risky sign-ins, browser and application breakdowns, and login anomalies.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Azure-Active-Directory/Azure-Active-Directory-Successful-Sign-In-Events.png')} alt="Azure Active Directory Successful Sign In Events" />
 
-### User Management
+### User management
 
 The **Azure Active Directory - User Management** dashboard covers external user invites, user additions, updates, deletions, and user management event outliers.
 
@@ -144,13 +144,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Azure Active Directory - Sign-Ins from Risky or Compromised Accounts` | Detects sign-in activity from accounts flagged as at risk or confirmed compromised by Azure AD Identity Protection. This may indicate credential theft, account takeover, or ongoing unauthorized access. | Count > 0 | Count < = 0 |
 | `Azure Active Directory - User Account Disabled` | Triggers when a user account is disabled in Azure Active Directory. This may indicate insider sabotage, a compromised admin account, or an attacker disrupting access for legitimate users. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Azure Active Directory app (Optional)
+## Upgrade/Downgrade the Azure Active Directory app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Active Directory app (Optional)
+## Uninstalling the Azure Active Directory app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

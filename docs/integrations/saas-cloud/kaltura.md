@@ -188,13 +188,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Entries Overview
+### Entries overview
 
 The **Kaltura - Entries Overview** dashboard provides a detailed view of content management metrics, including total and active entries, categorized by status, type, application, and moderation status. Using visualizations like pie charts and bar graphs, it helps you track entry distribution, identify trends, and optimize content strategies. Insights into virus-infected entries, flagged actions, and top license types support informed decision-making and help maintain data integrity within the Kaltura platform.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Kaltura/Kaltura+-+Entries+Overview.png')} alt="Entries Overview dashboard" />
 
-### Audits Overview
+### Audits overview
 
 The **Kaltura - Audits Overview** dashboard provides a clear view of audit trail data, highlighting key metrics like total events, actions, and contextual details. Visualizations such as pie charts and bar graphs display event distributions by action, context, status, and critical object changes. You can identify anomalies, monitor user behavior, and improve security by analyzing trends, user activity, and geographical data. The dashboard supports informed decision-making and helps optimize auditing processes within the Kaltura platform.
 
@@ -215,13 +215,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Virus Scan Failed Entry Detected` | This alert is triggered when virus scans fail on entries, highlighting vulnerabilities and possible malware presence within the platform. | Critical | Count > 0|
 | `Critical Object Changes` | This alert is triggered when critical changes occur in essential object types, ensuring system integrity and security. | Critical | Count > 0|
 
-## Upgrade/Downgrade the Kaltura app (Optional)
+## Upgrade/Downgrade the Kaltura app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Kaltura app (Optional)
+## Uninstalling the Kaltura app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

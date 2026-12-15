@@ -28,7 +28,7 @@ You can collect the logs and metrics for Sumo Logic's Google Cloud Dataproc inte
    (resource.type=audited_resource resource.labels.service=dataproc.googleapis.com)
    ```
 
-* Collect **Platform Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). Dataproc platform logs include job logs and cluster logs. [Here](https://cloud.google.com/dataproc/docs/guides/logging#permissions) are the permissions required to access job and cluster logs. While creating the sync in GCP, as part of the **Choose logs to include in sink** section, you can use the following query:
+* Collect **Platform Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). Dataproc platform logs include job logs and cluster logs. See [permissions](https://cloud.google.com/dataproc/docs/guides/logging#permissions) for the permissions required to access job and cluster logs. While creating the sync in GCP, as part of the **Choose logs to include in sink** section, you can use the following query:
    ```sql
    (resource.type=(cloud_dataproc_cluster OR cloud_dataproc_job))
    ```

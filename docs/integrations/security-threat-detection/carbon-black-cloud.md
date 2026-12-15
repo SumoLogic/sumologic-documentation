@@ -23,7 +23,7 @@ For sample log messages, see [Data Samples](https://developer.carbonblack.com/re
 
 ### Sample queries  
 
-#### Endpoint Standard
+#### Endpoint standard
 
 ```sumo title="Alerts"
 _sourceCategory=CBCloud
@@ -107,10 +107,10 @@ Use this dashboard to:
 
 ### Endpoint Standard - Overview
 
-The **Carbon Black Cloud - Endpoint Standard - Overview** dashboard gives a quick overview of the Alerts, devices and TTPs.
+The **Carbon Black Cloud - Endpoint Standard - Overview** dashboard gives a quick overview of the Alerts, devices, and TTPs.
 
 Use this dashboard to:
-* See a count of items of interest (Devices, Alerts, TTPs, etc.)
+* See a count of items of interest (Devices, Alerts, TTPs and so on)
 * An overview of top users, processes, and devices
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Endpoint-Standard-Overview.png')} alt="Carbon_Black_Cloud dashboards" />
@@ -157,10 +157,10 @@ Use this dashboard to:
 
 ### Enterprise EDR - Overview
 
-The **Carbon Black Cloud - Enterprise EDR - Overview** dashboard gives a quick overview of the Alerts, devices and IOCs.
+The **Carbon Black Cloud - Enterprise EDR - Overview** dashboard gives a quick overview of the Alerts, devices, and IOCs.
 
 Use this dashboard to:
-* See a count of items of interest (Devices, Alerts, IOCs, etc.)
+* See a count of items of interest (Devices, Alerts, IOCs and so on)
 * An overview of top users, processes, and devices
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Enterprise-EDR-Overview.png')} alt="Carbon_Black_Cloud dashboards" />
@@ -209,13 +209,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Carbon-Black-Cloud-Enterprise-EDR-IOCs.png')} alt="Carbon_Black_Cloud dashboards" />
 
-## Upgrade/Downgrade the Carbon Black Cloud app (Optional)
+## Upgrade/Downgrade the Carbon Black Cloud app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Carbon Black Cloud app (Optional)
+## Uninstalling the Carbon Black Cloud app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

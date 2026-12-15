@@ -228,13 +228,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Microsoft Defender for Endpoint - High Severity Alerts` | This alert is triggered when a high-severity threat is detected, allowing you to promptly monitor and respond to potentially harmful events that may compromise endpoint security. It ensures critical incidents are prioritised for swift investigation and mitigation. | Critical | Count > 0|
 | `Microsoft Defender for Endpoint - Embargoed Device` | This alert is triggered when a single device generates multiple alerts, indicating potentially malicious behaviour. It helps you identify high-risk devices, monitor suspicious activity more effectively, and take swift action to prevent further compromise. | Critical | Count > 5 |
 
-## Upgrade/Downgrade the Azure Security - Microsoft Defender for Endpoint app (Optional)
+## Upgrade/Downgrade the Azure Security - Microsoft Defender for Endpoint app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Security - Microsoft Defender for Endpoint app (Optional)
+## Uninstalling the Azure Security - Microsoft Defender for Endpoint app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

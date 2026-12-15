@@ -18,7 +18,7 @@ Updated: April 30, 2026***
 * **Get Case Details** (*Enrichment*) - Get Case Details.
 * **Update Case Status** (*Containment*) - Update Specific Case.
 * **List Messages** *(Enrichment)* - List messages from the result of a search using Search Messages Job.
-* **Override Message** *(Containment)* - Applies one or more overrides to a message that can alter the message in a given mailbox. The target account must have Phishing Herd Immunity enabled for overrides to take effect.
+* **Override Message** *(Containment)* - Applies one or more overrides to a message that can alter the message in a given mailbox. The target account needs to have Phishing Herd Immunity enabled for overrides to take effect.
 * **Get Message Details** *(Enrichment)* - Get details for a single message.
 * **Get Message Details Batch** *(Enrichment)* - Get message details for a batch of messages.
 * **Search Messages** *(Enrichment)* - Issues a job with a search query for messages. The result includes groupListId for retrieving the list of messages via the List Messages action.

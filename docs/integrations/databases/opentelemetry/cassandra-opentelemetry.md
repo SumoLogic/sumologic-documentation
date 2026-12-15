@@ -78,7 +78,7 @@ Below are the inputs required:
 - The path to system.log is required here. This file is typically located in `/var/log/cassandra`. If you're using a customized path, check the respective conf file for this information.
 - For metrics, you're required to provide the JMX endpoint (default is `localhost:7199`) along with the `collection_interval` (default is 1 minute).
 
-You can add any custom fields which you want to be tagged with the data ingested in Sumo Logic. Click on the **Download YAML File** button to get the yaml file.
+You can add any custom fields which you want to be tagged with the data ingested in Sumo Logic. Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -224,13 +224,13 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Overview.png' alt="Collector" />
 
-### Cache Stats
+### Cache stats
 
 The **Cassandra - Cache Stats** dashboard provides insight into the database cache status, schedule, and items. Use this dashboard to monitor cache performance and identify cache usage statistics.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Cache-Stats.png' alt="Cache Stats" />
 
-### Errors and Warnings
+### Errors and warnings
 
 The **Cassandra - Errors and Warnings** dashboard provides details of the database errors and warnings.
 
@@ -258,7 +258,7 @@ The **Cassandra - Memtable** dashboard provides insights into memtable statistic
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Cassandra-OpenTelemetry/Cassandra-Memtable.png' alt="Memtable" />
 
-### Resource Usage
+### Resource usage
 
 The **Cassandra - Resource Usage** dashboard provides details of resource utilization across Cassandra clusters. Use this dashboard to identify resource utilization. This can help you to determine whether resources are over-allocated or under-allocated.
 

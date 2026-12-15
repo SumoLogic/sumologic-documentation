@@ -27,10 +27,10 @@ This integration streamlines ticket lifecycle management, from creation to resto
 
 This integration supports two primary authentication methods:
 
-* Username and API Token - For instructions on setting up authentication using a username and API token, please refer to [Managing API token access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_tcb_fk1_2yb).
+* Username and API Token - For instructions on setting up authentication using a username and API token, refer to [Managing API token access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_tcb_fk1_2yb).
 * Username and Password - To configure authentication with a username and password, follow the steps outlined in [Managing password access to the API](https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API#topic_zbv_ck1_2yb).
 
-Please ensure that you consult the corresponding guide to activate the API and generate the necessary credentials for your chosen method of authentication.
+Ensure that you consult the corresponding guide to activate the API and generate the necessary credentials for your chosen method of authentication.
 
 ## Configure Zendesk in Automation Service and Cloud SOAR
 

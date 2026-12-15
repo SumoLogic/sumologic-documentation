@@ -19,7 +19,7 @@ Using the integration with [ANY.RUN](https://any.run/api-documentation/), you ca
 
 ## ANY.RUN configuration
 
-Sign in to ANY.RUN. Click on your profile on the left menu. In the API and Limits tab generate your API KEY and copy it.
+Sign in to ANY.RUN. Click your profile on the left menu. In the API and Limits tab generate your API KEY and copy it.
 
 ## Configure ANY.RUN in Automation Service and Cloud SOAR
 
