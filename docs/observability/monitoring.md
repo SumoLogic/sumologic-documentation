@@ -26,6 +26,8 @@ For example, the following example error `get_billing_info` on Lambda can pinpo
 
 <img src={useBaseUrl('img/observability/aws-alert-response.png')} alt="AWS alert response" style={{border: '1px solid gray'}} width="800" />
 
+When an alert fires, the [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) can investigate it automatically or on demand. Its verdict appears in the **AI Verdict** column of the alert list.
+
 ## Create more intuitive visualizations
 
 You can [create dashboards](/docs/dashboards/create-dashboard-new) to analyze metric and log data in a single view, with the ability to quickly navigate through your data through graphs and data mappings to enable you to quickly identify issues and begin analysis.

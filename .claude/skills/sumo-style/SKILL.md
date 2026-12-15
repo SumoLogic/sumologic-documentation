@@ -97,7 +97,7 @@ keywords:              # optional but recommended
 ## Lists
 
 - **Numbered lists** for sequential steps.
-- **Bulleted lists** (using `-`) for non-sequential items.
+- **Bulleted lists** for non-sequential items.
 - **Always use `1.`** for all numbered steps -- Docusaurus auto-numbers on build.
 - **End each bullet with a terminal period.**
 - **Introduce lists with a stem sentence** before the list.
@@ -160,6 +160,15 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 - **Always include descriptive `alt` text.**
 - **Store images in `/static/img/`.**
+
+### Screenshots
+
+Minimize screenshots. The goal is the right visual support at the right time, not the most screenshots. When writing or editing a doc, evaluate every screenshot and remove ones that are outdated or redundant.
+
+- **Include a screenshot** to orient readers in an unfamiliar or complex UI, show the expected result or required settings at the end of a complex procedure, draw attention to a specific area, or distinguish similar-looking UI elements.
+- **Skip a screenshot** when text explains the step clearly, the UI changes often, the visual focus is unclear, it is only decorative, it would be the sole source of the information (readers, search engines, and AI assistants rely on text), or the content is localized.
+- **Crop tightly** around the relevant part of the UI, so unrelated UI changes do not force a retake. Crop out empty or irrelevant space in the middle and join the remaining parts.
+- **Never wider than 800px.** Mask sensitive information such as usernames, email addresses, and IP addresses.
 
 ## Reusable snippets
 

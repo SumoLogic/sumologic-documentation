@@ -39,6 +39,9 @@ The following hold whether or not the skill runs:
 
 **On a PR, use inline comments whenever possible.** Attach each point to the line or file it refers to instead of collecting everything in one top-level comment. Reserve a single summary comment for feedback that is not tied to a specific line, such as overall scope or a concern that spans several files.
 
+## Screenshots
+Every PR that adds or changes a screenshot (files under `/static/img/` or `<img>` tags in docs) must follow the [Screenshots](https://www.sumologic.com/help/docs/contributing/style-guide/#screenshots) section of the style guide. Before creating a PR, and when reviewing one, check each new or revised screenshot: it must clarify a complex step, expected result, or hard-to-find UI element; it must not be decorative, replace a simple text instruction, or be the only source of the information; it must be cropped tightly to the relevant UI, with empty or irrelevant middle space cropped out; it must be 800px wide or less; and sensitive information must be masked. Flag or remove screenshots that fail these checks.
+
 ## Bulk Changes
 For any change touching 50+ files (e.g. terminology migrations, frontmatter audits, link updates, admonition format changes), follow these rules:
 

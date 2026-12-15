@@ -43,56 +43,6 @@ module.exports = {
         title: 'LLM Documentation Index',
       },
     },
-    // Intellimize
-    {
-      tagName: 'style',
-      attributes: {},
-      innerHTML:
-        '.anti-flicker, .anti-flicker * { visibility: hidden !important; opacity: 0 !important; }',
-    },
-    {
-      tagName: 'script',
-      attributes: {},
-      innerHTML:
-        "(function(e,t,p){var n=document.documentElement,s={p:[],r:[]},u={p:s.p,r:s.r,push:function(e){s.p.push(e)},ready:function(e){s.r.push(e)}};e.intellimize=u,n.className+=' '+p,setTimeout(function(){n.className=n.className.replace(RegExp(' ?'+p),'')},t)})(window, 4000, 'anti-flicker');",
-    },
-    {
-      tagName: 'script',
-      attributes: {},
-      innerHTML: `(function() {
-        var s = document.createElement('script');
-        s.src = 'https://cdn.intellimize.co/snippet/117845498.js';
-        s.async = true;
-        s.onerror = function() {
-          document.documentElement.className =
-            document.documentElement.className.replace(RegExp(' ?anti-flicker'), '');
-        };
-        document.head.appendChild(s);
-      })();`,
-    },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'preconnect',
-        href: 'https://api.intellimize.co',
-        crossorigin: 'anonymous'
-      },
-    },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'preconnect',
-        href: 'https://117845498.intellimizeio.com'
-      },
-    },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'preconnect',
-        href: 'https://log.intellimize.co',
-        crossorigin: 'anonymous'
-      },
-    },
     // Sumo Logic RUM
     {
       tagName: 'script',
@@ -150,6 +100,11 @@ module.exports = {
       ({
         docs: {
           sidebarPath: require.resolve('./sidebars.ts'),
+          // A category that links to its own index doc must not list that doc again as an item.
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            return items.filter((item) => !(item.type === 'doc' && item.id.endsWith('/index')));
+          },
           editUrl: 'https://github.com/SumoLogic/sumologic-documentation/edit/main/',
           //sidebarCollapsible: true,
           //sidebarCollapsed: false,
@@ -363,9 +318,9 @@ module.exports = {
       { property: 'og:type', content: 'article' },
     ],
     announcementBar: {
-      id: 'mobot-banner-v3',
-      content: `<img src="https://cdn-service.us2.sumologic.com/ui/images/app/mobot-welcome.png?v=2" height="24" style="vertical-align:middle;margin-right:5px" alt="Mobot"/>Meet the new <a href="https://www.sumologic.com/help/docs/search/mobot/"><strong>Mobot</strong></a> — now a full investigation partner, not just a query tool.`,
-      backgroundColor: '#0055B7',
+      id: 'dojoai-banner-v1',
+      content: `<strong>Meet DojoAI:</strong> agent teammates for security and observability. Detect, investigate, and resolve faster, with you in control. <a href="${process.env.BASE_URL || "/"}docs/dojo-ai"><strong>Learn more →</strong></a>`,
+      backgroundColor: '#020146',
       textColor: '#fff',
     },
     imageZoom: {
@@ -434,6 +389,12 @@ module.exports = {
               },
               {
                 type: 'docSidebar',
+                sidebarId: 'ai',
+                label: 'DojoAI ✨',
+                icon: 'auto_awesome',
+              },
+              {
+                type: 'docSidebar',
                 sidebarId: 'integrations',
                 label: 'Apps & Integrations',
                 svgIcon: 'M5.714 6.476H.762A.764.764 0 0 1 0 5.714V.762C0 .342.343 0 .762 0h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M15.238 6.476h-4.952a.764.764 0 0 1-.762-.762V.762c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M5.714 16H.762A.764.764 0 0 1 0 15.238v-4.952c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762M15.238 16h-4.952a.764.764 0 0 1-.762-.762v-4.952c0-.42.343-.762.762-.762h4.952c.42 0 .762.343.762.762v4.952a.764.764 0 0 1-.762.762',
@@ -457,7 +418,7 @@ module.exports = {
               {
                 type: 'docSidebar',
                 sidebarId: 'alertsdashboards',
-                label: 'Alerts and Dashboards',
+                label: 'Alerts & Dashboards',
                 svgIcon: 'M15.32 12.8s-2.62-1.886-2.82-5.429c-.2-3.295-.18-5.485-3.84-5.79.12-.171.2-.362.2-.571 0-.553-.46-.991-1.04-.991s-1.04.438-1.04.99c0 .21.08.42.2.591-3.56.305-3.3 2.495-3.48 5.771C3.3 10.914.68 12.8.68 12.8c-.84.59-.66 1.105.38 1.105H5.9v.038C5.9 15.086 6.88 16 8.08 16s2.18-.914 2.18-2.057v-.038h4.7c1.02 0 1.2-.514.36-1.105',
                 svgViewBox: '0 0 16 16',
               },

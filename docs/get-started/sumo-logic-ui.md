@@ -19,6 +19,7 @@ You open Sumo Logic to get answers, not to hunt for where things moved. This gui
 The current Sumo Logic UI offers:
 
 * **Everything in one place**. Unified experience across operational and security analytics products, so you do not have to switch between different interfaces.
+* **AI built in**. Open [Mobot](/docs/dojo-ai/mobot) and [DojoAI](/docs/dojo-ai) agents from the same interface where you work with your data.
 * **Accelerate your work**. Faster load times and improved caching mean less waiting and more doing.
 * **Pick up where you left off**. Stateful URLs automatically save your session, making it easy to resume work after logging in.
 * **Find what you need instantly**. Use-case-driven navigation helps you locate key features without digging through menus.
@@ -37,7 +38,7 @@ Watch this quick overview video to explore the key features of our UI.
   allow="autoplay; fullscreen"
   allowfullscreen
 />
-  
+
 :::
 
 :::warning Classic UI retirement notice
@@ -47,49 +48,65 @@ Starting October 29, 2026, newly created standalone Sumo Logic accounts default 
 
 ## Home
 
-You'll land on the Sumo Logic **Home** page, which provides an at-a-glance view of the following:
+Your Sumo Logic **Home** page > **Home** tab shows an at-a-glance view of the following:
 
+* Shortcut tiles, such as **Ask Mobot**, **Log Search**, **Metrics**, and **Traces**
 * Recently Opened Dashboards
 * Recently Run Searches
 * Recommended Dashboards 
-* Pinned Searches<br/><img src={useBaseUrl('img/get-started/dashboard-searches.png')} alt="Dashboard searches" style={{border: '1px solid gray'}} width="500" />
+* Pinned Searches
+
+<img src={useBaseUrl('img/get-started/home-tab.png')} alt="Home tab showing shortcut tiles, recently opened dashboards, and recently run searches" style={{border: '1px solid gray'}} width="800" />
 
 ## Left navigation panel
 
-The left nav panel lets you access all Sumo Logic features, such as Logs, Observability, Cloud SIEM, and more.
+The left navigation panel lets you access all Sumo Logic features, such as Logs, Observability, Cloud SIEM, and more.
 
 ### Dashboards and searches
 
-Access your dashboard libraries, searches, folders, and your personal collection of dashboards. Click the icons at the top of the left-side nav panel to view:
+Access your dashboard libraries, searches, folders, and your personal collection of dashboards. Click the icons at the top of the left-side navigation panel to view:
 
 * Your **Library**, which contains:
    * Your own **Installed Apps** from the App Catalog.
    * Your **Personal** dashboards and searches.
-   * Dashboards and searches shared within your organization.<br/><img src={useBaseUrl('/img/get-started/library.png')} alt="Library" style={{border: '1px solid gray'}} width="500"/> <br/>Click **Open library page** to use the **Library** search bar to find items quickly. **View as** mode should be set to **Me**.<br/><img src={useBaseUrl('img/get-started/library-search.png')} alt="Library search" style={{border: '1px solid gray'}} width="700"/> <br/>If you're an admin, you can view the Library in Content Administrator mode. The **Content Administrator** library is available to Administrator roles only. To browse this content, go to **Library** > click **Open Library page** > click the **View as** dropdown > click **Content Administrator**.<br/><img src={useBaseUrl('img/get-started/library-content-admin.gif')} alt="Library content admin" width="800"/>
+   * Dashboards and searches shared within your organization.<br/><img src={useBaseUrl('/img/get-started/library.png')} alt="Library" style={{border: '1px solid gray'}} width="500"/> <br/>Click **Open library page** to use the **Library** search bar to find items quickly. **View as** mode should be set to **Me**.<br/><img src={useBaseUrl('img/get-started/library-search.png')} alt="Library search" style={{border: '1px solid gray'}} width="700"/> <br/>If you're an admin, you can view the Library in Content Administrator mode. The **Content Administrator** library is available to Administrator roles only. To browse this content, click the **View as** dropdown and click **Content Administrator**.<br/><img src={useBaseUrl('img/get-started/library-content-admin.png')} alt="Library with View as set to Content Administrator" style={{border: '1px solid gray'}} width="700"/>
 * **Recent** dashboards and searches.<br/><img src={useBaseUrl('/img/get-started/recent.png')} alt="Recent" width="400"/>
 * Your **Favorites** list of favorited dashboards and searches.<br/><img src={useBaseUrl('/img/get-started/favs.png')} alt="Favs" style={{border: '1px solid gray'}} width="400"/>
 
 :::tip
-Enlarge your working area by hiding the left-side nav panel. Just click the hamburger menu icon. To unhide it, click the hamburger menu icon again.<br/><img src={useBaseUrl('/img/get-started/hamburger.gif')} alt="Hamburger" width="300"/>
+To enlarge your working area, click the hamburger menu icon to hide the left navigation panel. Click the icon again to show the panel.<br/><img src={useBaseUrl('/img/get-started/hamburger.gif')} alt="Hamburger" width="300"/>
 :::
+
+### Mobot and Dojo AI
+
+[DojoAI](/docs/dojo-ai) is Sumo Logic's multi-agent AI platform for security and cloud operations. You can reach it from the left navigation panel:
+
+* **Mobot**. Ask questions about your data or the platform in plain language. You can also open it from the **Ask Mobot** tile on the **Home** page. Learn more about [Mobot](/docs/dojo-ai/mobot).
+* **Dojo AI**. Use the **Studio** tab to configure agents, and the **Recommendations** tab (Preview) to review proactive recommendations. Learn more about [Dojo Studio](/docs/dojo-ai/dojo-studio).
+
+Administrators can turn AI features on or off in [Feature Management](/docs/dojo-ai/about/#feature-management).
 
 ## Top navigation bar
 
-The global toolbar (top nav bar) provides access to critical functions and settings, in the following order: [Go To...](#go-to-menu-options), [Help](/docs/get-started/help), and your user profile options ([Notifications](/docs/get-started/account-settings-preferences) and [Preferences](/docs/get-started/account-settings-preferences)).
+The top navigation bar provides access to critical functions and settings, including the [search bar](#search-from-the-top-navigation-bar), [Help](/docs/get-started/help), and your user profile options ([Notifications](/docs/get-started/account-settings-preferences) and [Preferences](/docs/get-started/account-settings-preferences)).
 
-<img src={useBaseUrl('/img/get-started/admin-config.png')} alt="Admin config" style={{border: '1px solid gray'}} width="300"/>
+<img src={useBaseUrl('/img/get-started/admin-config.png')} alt="Top navigation bar with the search bar, notifications, Ask Mobot button, theme toggle, Help, and user profile" style={{border: '1px solid gray'}} width="800"/>
 
-### Go To... menu options
+### Search from the top navigation bar
 
-Use the **Go To...** menu for quick access to settings, features, library content, monitors, and SLOs. <img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Go To menu bar" style={{border: '1px solid gray'}} width="600"/>
+Use the search bar at the top of the screen to jump to any page or feature in Sumo Logic. You can also search for Library content, monitors, and SLOs.
+
+<img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Search bar open with a list of pages to jump to" style={{border: '1px solid gray'}} width="800"/>
 
 ### Preferences
 
 You can manage your personal account settings from the **Preferences** page. These settings apply only to your account. Changes you make to your preferences take effect the next time you sign in, not during the current session.
 
+<img src={useBaseUrl('img/get-started/acct-pref-main.png')} alt="Account Preferences page with profile and preference settings" width="700"/>
+
 To manage your personal Sumo Logic account preferences:
 
-1. From the top nav bar, click the person icon <img src={useBaseUrl('img/get-started/acct-pref.png')} alt="Account Preferences" width="25"/>, and then from the dropdown, select **Preferences**.
+1. From the top navigation bar, click the person icon <img src={useBaseUrl('img/get-started/acct-pref.png')} alt="Account Preferences" width="25"/>, and then from the dropdown, select **Preferences**.
 1. In the Preferences page, you can modify the following settings:
     * **My Profile**. Username and password.
     * **My Preferences**. Your account session settings.
@@ -211,13 +228,13 @@ The Sumo Logic Unified Experience, known internally as Project Kanso, takes its 
 ### How does navigation work across products?
 Log Analytics, Cloud SIEM, and Cloud SOAR share one navigation system, so you do not have to learn different interface patterns for different tools.
 
-The left nav panel organizes features around use cases, such as infrastructure monitoring, application monitoring, log analysis, and security monitoring and analytics, so you can find what you need without digging through a list of tool names.
+The left navigation panel organizes features around use cases, such as infrastructure monitoring, application monitoring, log analysis, and security monitoring and analytics, so you can find what you need without digging through a list of tool names.
 
 Each page you open runs in its own browser tab, so you can use your browser's native navigation features, like the back button and tab grouping, to organize your work.
 
 ### What are the key features of the UI?
 * **Unified navigation**. One consistent navigation system across Log Analytics, Cloud SIEM, and Cloud SOAR, for a single experience across observability and security use cases.
-* **Use-case-based organization**. The left nav panel organizes features around use cases like infrastructure monitoring, application monitoring, log analysis, and security monitoring.
+* **Use-case-based organization**. The left navigation panel organizes features around use cases like infrastructure monitoring, application monitoring, log analysis, and security monitoring.
 * **Native browser tabs**. Each page opens in its own browser tab, so pages load quickly and you can organize tabs the way you already do in other applications.
 * **Stateful URLs**. Most page URLs reflect your current view, so you can copy and share a URL with a teammate, or navigate back to a previous view using your browser's back button.
 
@@ -232,12 +249,12 @@ If you leave browser tabs open across sessions, Sumo Logic automatically reloads
 The **Recents** feature in the navigation bar gives you quick access to recently opened content instead. We're working to extend it to more content types over time.
 
 ### Can I still use the Classic UI?
-Starting October 29, 2026, newly created standalone Sumo Logic accounts no longer have the option to switch to the Classic UI. Parent organizations and their child organizations keep their current settings for now. If your account still has access to the Classic UI, you can select **Switch to classic UI** from the left navigation menu to use it temporarily. See the [Classic UI documentation](/docs/get-started/sumo-logic-ui-classic) if you need it in the meantime. The Classic UI will eventually be retired for all accounts; we will communicate the exact date closer to the transition.
+Yes, if your account still has access to it. To use it temporarily, select **Switch to classic UI** from the left navigation menu. Newly created standalone accounts do not have this option, and the Classic UI will eventually be retired for all accounts. For the dates and details, see the retirement notice at the top of this page. If you need the old interface in the meantime, see the [Classic UI documentation](/docs/get-started/sumo-logic-ui-classic).
 
 <img src={useBaseUrl('img/get-started/return-to-classic.png')} alt="Return to classic" width="200"/>
 
 ## Get support
 
-For questions or issues, contact [Support](https://support.sumologic.com/) or join our [Sumo Logic Slack](https://sumodojo.slack.com/) channel.
+For questions or issues, contact [Support](https://support.sumologic.com/) or join our [Sumo Logic Slack community](https://sumodojo.slack.com/).
 
 Have feedback? Send it to [our UX Team](mailto:sumologic-ux-research@sumologic.com).

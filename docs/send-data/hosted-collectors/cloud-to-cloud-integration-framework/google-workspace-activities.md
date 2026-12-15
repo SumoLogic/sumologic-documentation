@@ -67,6 +67,9 @@ Follow the steps below to create Google Workspace Activities service account cre
 1. **Fields.** (Optional) Click **+Add Field** to define the fields you want to associate. Each field needs a name (key) and value. For more information, see [Fields](/docs/manage/fields).
     * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark is shown when the field exists in the Fields table schema.
     * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   :::note
+   Do not add the `_siemForward = true` field. Forwarding to Cloud SIEM is not supported for this source because the parser is not ready yet.
+   :::
 1. **Delegated User Email.** Enter the admin email address for the domain. This email should be the address that is configured for the specific service account in the Google Cloud console.
 1. **Google Workspace Activities Credentials**. You can authenticate your service account credentials directly by uploading a JSON file, rather than breaking it into separate sections for the UI schema. Click **Upload** and select the JSON file that you downloaded in the [Service Account Credentials section](#vendor-configuration).
 1. **Exclude Application Names**. (Optional) Enter the application names and scopes that you do not want to send to Sumo Logic.
@@ -95,7 +98,7 @@ Sources can be configured using UTF-8-encoded JSON files via the Collector Man
 | name | String | Yes | `null` | Type a desired name of the source. The name must be unique per Collector. This value is assigned to the [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field `_source`. | `"mySource"` |
 | description | String | No | `null` | Type a description of the source. | `"Testing source"`
 | category | String | No | `null` | Type a category of the source. This value is assigned to the [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field `_sourceCategory`. See [best practices](/docs/send-data/best-practices) for details. | `"mySource/test"`
-| fields | JSON Object | No | `null` | JSON map of key-value fields (metadata) to apply to the Collector or Source. Use the boolean field _siemForward to enable forwarding to SIEM.|`{"_siemForward": false, "fieldA": "valueA"}` |
+| fields | JSON Object | No | `null` | JSON map of key-value fields (metadata) to apply to the collector or source. |`{"fieldA": "valueA"}` |
 | delegatedUserEmail | String | Yes | `null` | Provide the super-administrator email address for the domain that granted access to the service account you created. | `xyz@domain.com` |
 | credentialsJson | String | Yes | `null` | Authentication service account's credentials to access Google Workspace Platform. |  |
 | excludedApplicationNames | Array of Strings | No |  | Defines the application names that the user wants to exclude. | `["admin", "login"]` |

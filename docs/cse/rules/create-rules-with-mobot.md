@@ -13,7 +13,7 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-[Mobot](/docs/search/mobot) enables you to create and edit Cloud SIEM rules using natural language. Instead of writing a rule expression and configuring each field manually, you describe the detection you want in plain language, and Mobot proposes a rule, asks clarifying questions, and builds it for you.
+[Mobot](/docs/dojo-ai/mobot) enables you to create and edit Cloud SIEM rules using natural language. Instead of writing a rule expression and configuring each field manually, you describe the detection you want in plain language, and Mobot proposes a rule, asks clarifying questions, and builds it for you.
 
 ### Supported rule types
 
@@ -72,12 +72,12 @@ Review every rule before enabling it in production. Test it against your data to
 - Include a severity if you have one in mind, such as `High`.
 - Refine the result with follow-up prompts instead of starting over.
 
-For more examples, see [Mobot Example Prompts](/docs/search/mobot/example-prompts/#rule-creation).
+For more examples, see [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts/#rule-creation).
 
 ### Related resources
 
-- [Mobot](/docs/search/mobot)
-- [Mobot Example Prompts](/docs/search/mobot/example-prompts/#rule-creation)
+- [Mobot](/docs/dojo-ai/mobot)
+- [Mobot Example Prompts](/docs/dojo-ai/mobot/example-prompts/#rule-creation)
 - [About Cloud SIEM Rules](/docs/cse/rules/about-cse-rules/)
 - [Before You Write a Custom Rule](/docs/cse/rules/before-writing-custom-rule/)
 - [Write a Match Rule](/docs/cse/rules/write-match-rule/)
