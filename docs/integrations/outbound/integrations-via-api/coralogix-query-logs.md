@@ -34,7 +34,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 <IntegrationsAuth/>
 * <IntegrationLabel/>
-* **Server URL**. Choose between the following [Coralogix URLs](https://coralogix.com/docs/user-guides/account-management/account-settings/coralogix-domain/) depending on the top level domain of your Coralogix account (.com, .in, etc.):
+* **Server URL**. Choose between the following [Coralogix URLs](https://coralogix.com/docs/user-guides/account-management/account-settings/coralogix-domain/) depending on the top level domain of your Coralogix account (.com, .in and so on.):
 	* For `.eu` use `https://coralogix-esapi.coralogix.com`
 	* For `.us` use `https://esapi.coralogix.us`
 	* For `.in` use `https://es-api.app.coralogix.in`

@@ -114,7 +114,7 @@ Use [Check-Host](https://check-host.net/) to monitor website and host availabili
 
 ### AWS integrations
 
-This section applies to all AWS integrations, (for example, [AWS EC2](/docs/integrations/outbound/integrations-via-api/aws-ec2/), [AWS S3](/docs/integrations/outbound/integrations-via-api/aws-s3/), etc.)
+This section applies to all AWS integrations, (for example, [AWS EC2](/docs/integrations/outbound/integrations-via-api/aws-ec2/), [AWS S3](/docs/integrations/outbound/integrations-via-api/aws-s3/) and so on.)
 
 For AWS service endpoints information, see [AWS documentation](https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html).
 

@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.2  
 Updated: April 30, 2026***
 
-SpiderFoot is an open source intelligence automation tool. SpiderFoot can be used offensively (e.g. in a red team exercise or penetration test) for reconnaissance of your target or defensively to gather information about what you or your organisation might have exposed over the Internet. You can target the following entities in a SpiderFoot scan: IP address, domain/sub-domain name, hostname, network subnet (CIDR), ASN, e-mail address, phone number, username, person's name, bitcoin address.
+SpiderFoot is an open source intelligence automation tool. SpiderFoot can be used offensively (for example, in a red team exercise or penetration test) for reconnaissance of your target or defensively to gather information about what you or your organisation might have exposed over the Internet. You can target the following entities in a SpiderFoot scan: IP address, domain/sub-domain name, hostname, network subnet (CIDR), ASN, e-mail address, phone number, username, person's name, bitcoin address.
 
 SpiderFoot's 200+ modules feed each other in a publisher/subscriber model to ensure maximum data extraction to do things like:
 
@@ -18,7 +18,7 @@ SpiderFoot's 200+ modules feed each other in a publisher/subscriber model to ens
 * Bitcoin and Ethereum address extraction
 * Bitcoin and Ethereum address extraction
 * Threat intelligence and Denylist queries
-* API integration with SHODAN, HaveIBeenPwned, GreyNoise, AlienVault, SecurityTrails, etc.
+* API integration with SHODAN, HaveIBeenPwned, GreyNoise, AlienVault, SecurityTrails and so on.
 * Social media account enumeration
 * S3/Azure/Digitalocean bucket enumeration/scraping
 * IP geo-location
@@ -27,7 +27,7 @@ SpiderFoot's 200+ modules feed each other in a publisher/subscriber model to ens
 * Image, document and binary file meta data analysis
 * Dark web searches
 * Port scanning and banner grabbing
-* Data breach searches, etc.
+* Data breach searches and so on.
 
 ## Actions
 

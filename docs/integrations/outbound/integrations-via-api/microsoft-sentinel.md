@@ -28,7 +28,7 @@ This documentation outlines the Microsoft Sentinel integration, providing detail
 
 * Microsoft Sentinel API (2023-02-01 and compatible preview versions)
 * Azure Resource Manager endpoints
-* Compatible with Azure Workspaces in supported regions like uksouth, westeurope, etc.
+* Compatible with Azure Workspaces in supported regions like uksouth, westeurope and so on.
 
 ### Prerequisites
 * Active Azure subscription with Microsoft Sentinel enabled
@@ -139,7 +139,7 @@ Environment variables or parameters:
   * status (Active | Closed) (optional)
   * owner (optional)
   * classification (optional)
-  * severity (optional) etc.
+  * severity (optional) and so on.
 
 ```python title="Sample Request (Python)"
 response = requests.patch(

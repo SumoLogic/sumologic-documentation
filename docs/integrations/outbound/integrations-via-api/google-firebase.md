@@ -27,7 +27,7 @@ Our Google Firebase integration support two types of authentication, Service Acc
 ## Required AWS details from Sumo Logic
 
 To configure the Google Firebase integration using WIF authentication, you need the following AWS details from Sumo Logic. These details are essential for setting up the Workload Identity Federation (WIF) credentials in Google Workspace:
-* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra`, etc.
+* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra` and so on.
 * Sumo Logic AWS account ID: `926226587429`
 * Sumo Logic AWS role: `<deployment_name>-csoar-automation-gcpiam`
 * Sumo Logic AWS Lambda function: `<deployment_name>-csoar-automation-gcpiam`

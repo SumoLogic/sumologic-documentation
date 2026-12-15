@@ -23,8 +23,8 @@ Updated: Aug 28, 2026***
    **Inputs**:
    | Field | Required | Description |
    |---|---|---|
-   | Service Name | Yes | Cloud Run service name backing the function (e.g., `my-function`) |
-   | Location | Yes | GCP region where the function is deployed (e.g., `us-central1`) |
+   | Service Name | Yes | Cloud Run service name backing the function (for example, `my-function`) |
+   | Location | Yes | GCP region where the function is deployed (for example, `us-central1`) |
    | Payload | No | JSON body to send to the function. Defaults to `{}` if not provided. |
 
    **Outputs**: `function_name`, `function_url` (resolved Cloud Run URL), `status` (HTTP status), `received` (response body).
@@ -40,7 +40,7 @@ Our Google Cloud Functions integration supports two types of authentication: Ser
 ## Required Sumo Logic details for WIF authentication
 
 To configure the Google Cloud Functions integration using WIF authentication, you need the following AWS details from Sumo Logic. These details are essential for setting up the Workload Identity Federation (WIF) credentials in Google Cloud:
-* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra`, etc.
+* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra` and so on.
 * Sumo Logic AWS account ID: `926226587429`
 * Sumo Logic AWS role: `<deployment_name>-csoar-automation-gcpiam`
 * Sumo Logic AWS Lambda function: `<deployment_name>-csoar-automation-gcpiam`
