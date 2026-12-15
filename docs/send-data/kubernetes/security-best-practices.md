@@ -275,7 +275,7 @@ Unfortunately, there is not a uniform way of adding root certificates to applica
 
 Adding certificates during container build using the underlying Linux distribution's management facilities tends to be straightforward. There are three different base distributions among container images used by the collection Helm Chart: `debian`, `alpine` and `scratch`.
 
-For Debian and Alpine Linux, please consult the documentation of these distributions. For example, assuming `cert.pem` is the certificate file, the following suffices for Alpine Linux and `scratch`:
+For Debian and Alpine Linux, consult the documentation of these distributions. For example, assuming `cert.pem` is the certificate file, the following suffices for Alpine Linux and `scratch`:
 
 ```Dockerfile
 COPY cert.pem /usr/local/share/ca-certificates/cert.crt

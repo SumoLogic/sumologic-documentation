@@ -25,7 +25,7 @@ If you are still using Prometheus Operator in Helm chart v4 and have not migrate
 ## Prometheus remote write
 
 :::note
-This change applies only to customers who are forwarding metrics from their own Prometheus instance into the Sumo Logic Kubernetes metrics collection pipeline via remote write. If you are not using Prometheus remote write, please skip this section.
+This change applies only to customers who are forwarding metrics from their own Prometheus instance into the Sumo Logic Kubernetes metrics collection pipeline via remote write. If you are not using Prometheus remote write, skip this section.
 :::
 
 The Sumologic metrics collector previously used to accept Prometheus remote write requests using [telegraf receiver](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/receiver/telegrafreceiver) has been replaced by the `prometheusremotewritereceiver`. This new receiver **only supports Prometheus Remote Write v2 protocol**.

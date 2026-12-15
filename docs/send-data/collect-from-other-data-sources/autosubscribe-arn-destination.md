@@ -54,7 +54,7 @@ This section describes the parameters you can configure for the Lambda function.
 
   :::note
   * Do not use forward slashes (`/`) to encapsulate the regex. While normally they are needed for raw code, it's not necessary here.
-  * For auto-subscribing all log groups, please use regex `.*`.
+  * For auto-subscribing all log groups, use regex `.*`.
   :::
 
 * **UseExistingLogs**—Controls whether this function will be used to create subscription filters for existing log groups. Select "True" if you want to use the function for subscribing to existing log groups.

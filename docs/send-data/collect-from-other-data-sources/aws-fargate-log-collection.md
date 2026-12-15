@@ -335,4 +335,4 @@ For Fargate, to create, deploy, and use custom fluent bit image, do the follow
 ## Troubleshooting
 
  * Make sure cluster has access to the internet to allow it to send logs to Sumo Logic. 
- * For FireLens troubleshooting and log parsing examples, please refer to this [link](https://github.com/aws-samples/amazon-ecs-firelens-examples).
+ * For FireLens troubleshooting and log parsing examples, refer to this [link](https://github.com/aws-samples/amazon-ecs-firelens-examples).

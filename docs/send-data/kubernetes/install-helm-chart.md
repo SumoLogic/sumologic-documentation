@@ -136,13 +136,13 @@ If you want to override the names of the resources created by the chart, see
 ### Using a custom container registry
 
 Container images used by this Helm Chart are currently hosted on [Amazon Public ECR][aws-public-ecr-docs] which requires authentication to
-provide a higher quota for image pulls. To find a comprehensive information on this please refer to [Amazon Elastic Container Registry
+provide a higher quota for image pulls. To find a comprehensive information on this refer to [Amazon Elastic Container Registry
 pricing][aws-ecr-pricing].
 
-Please refer to [our instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#authenticating-with-container-registry) on how to provide
+Refer to [our instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#authenticating-with-container-registry) on how to provide
 credentials to authenticate with Public ECR.
 
-An alternative would be to host Sumo Logic container images in one's container registries. To do so please refer to the following
+An alternative would be to host Sumo Logic container images in one's container registries. To do so refer to the following
 [instructions](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/working-with-container-registries.md#hosting-sumo-logic-images)
 
 [aws-public-ecr-docs]: https://aws.amazon.com/blogs/aws/amazon-ecr-public-a-new-public-container-registry/
@@ -154,7 +154,7 @@ Refer to the [FIPS compliant binaries](security-best-practices.md#fips-compliant
 
 ### Proxy
 
-If you are installing the collection in a cluster that requires proxying outbound requests, please see the following
+If you are installing the collection in a cluster that requires proxying outbound requests, see the following
 [additional properties](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/installing-behind-proxy.md) you will need to set.
 
 ### Collecting container logs
@@ -269,10 +269,10 @@ or exclude namespaces for Prometheus Operator installed with Sumo Logic Kubernet
 
 ## Non-helm installation
 
-If you do not want to use Helm to manage the installation, please use `helm template` to generate Kubernetes templates and apply them using
+If you do not want to use Helm to manage the installation, use `helm template` to generate Kubernetes templates and apply them using
 Kubectl.
 
-> **Warning:** > Before upgrade, please delete the old jobs:
+> **Warning:** > Before upgrade, delete the old jobs:
 
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-setup`
 - `kubectl delete job -n ${NAMESPACE} my-release-sumologic-ot-operator-instr` (needed only if `opentelemetry-operator.enabled=true`)

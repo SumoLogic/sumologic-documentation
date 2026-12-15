@@ -11,14 +11,14 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/LambdaExtension.png')} alt="Lambda extension" style={{border: '1px solid gray'}} width="800" />
 
-To learn more please see the following links:
+To learn more see the following links:
 
 * [Performance Impact of the Sumo Logic AWS Lambda extension and Failover Capabilities](performance-impact-failover-handling.md)
 * [About AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/introducing-aws-lambda-extensions-in-preview/)
 * [How to build AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/building-extensions-for-aws-lambda-in-preview/)
 * [Sending logs to custom destinations](https://aws.amazon.com/blogs/compute/using-aws-lambda-extensions-to-send-logs-to-custom-destinations/)
 
-To review and submit enhancements for this extension, please visit the [Sumo Logic GitHub repository](https://github.com/SumoLogic/sumologic-lambda-extensions).
+To review and submit enhancements for this extension, visit the [Sumo Logic GitHub repository](https://github.com/SumoLogic/sumologic-lambda-extensions).
 
 ## SumoLogic Lambda Extension AWS region availability
 
@@ -79,7 +79,7 @@ The Sumo Logic Lambda Extension can be added to your AWS Lambda function that is
 
 For AWS Lambda functions created using Zip files, blueprint or serverless applications:
 
-To add the Sumo Logic Lambda Extension to your AWS Lambda function, please follow the steps below:
+To add the Sumo Logic Lambda Extension to your AWS Lambda function, follow the steps below:
 
 1. In the AWS Management Console, navigate to the definition of your Lambda function, Select **Layers** and click **Add a Layer**. <br/><img src={useBaseUrl('img/send-data/Add_Layer.png')} alt="Add layer" style={{border: '1px solid gray'}} width="800" />
 
@@ -116,7 +116,7 @@ For the **eusc-de-east-1** region, the Lambda layer ARNs use the `aws-eusc` part
 
 ### AWS Lambda Functions Created Container Images
 
-To package the Sumo Logic Lambda Extension with the AWS Lambda function created using [container images](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/), please follow the steps below:
+To package the Sumo Logic Lambda Extension with the AWS Lambda function created using [container images](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/), follow the steps below:
 
 1. Download the latest binary tar file from the [GitHub Release page](https://github.com/SumoLogic/sumologic-lambda-extensions).
 
@@ -230,4 +230,4 @@ All the logs that are not sent to Sumo Logic during the Execution phase of the A
 
 If you would like to always send logs during the execution phase however, you can add extra execution time via a sleep function at the end of lambda code, which will give your extension time to run and send logs to Sumo Logic. We recommend setting this to two seconds.
 
-For more details on phases on the lifecycle and AWS Lambda phases please see the [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).
+For more details on phases on the lifecycle and AWS Lambda phases see the [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).

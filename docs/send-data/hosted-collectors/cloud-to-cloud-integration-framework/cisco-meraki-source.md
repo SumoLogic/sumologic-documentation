@@ -62,7 +62,7 @@ To configure Cisco Meraki Source:
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 7. **Base URL**. It refers to the default URL where your Meraki account is hosted. If you are located in China, you have the option to modify the base URL.
 8. **API Key**. Provide the [API key](#vendor-configuration) you generated from your Meraki account. 
-9. **Meraki Organization ID**. Provide the numeric [Meraki organization ID](#vendor-configuration) of the Meraki org you want to collect data from. You can only provide one ID. Please create multiple sources for multiple Meraki organizations.
+9. **Meraki Organization ID**. Provide the numeric [Meraki organization ID](#vendor-configuration) of the Meraki org you want to collect data from. You can only provide one ID. Create multiple sources for multiple Meraki organizations.
 10. **API Collection**. Choose the APIs below to collect data. Organization and Network details are fetched by default.
     - **Security Event Collection**
     - **Organization Configuration Changes Collection**
@@ -108,7 +108,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 
 ## Troubleshooting
 
-* You may receive the following error if you enter an invalid Cisco Meraki organization ID in your configuration. Please follow the steps in the section [Gather Meraki Organization IDs](#gather-meraki-organization-ids) to ensure you are using an ID for a Meraki organization returned in that query.
+* You may receive the following error if you enter an invalid Cisco Meraki organization ID in your configuration. Follow the steps in the section [Gather Meraki Organization IDs](#gather-meraki-organization-ids) to ensure you are using an ID for a Meraki organization returned in that query.
 
   ```json
   {

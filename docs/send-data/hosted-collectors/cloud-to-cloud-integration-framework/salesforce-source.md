@@ -230,7 +230,7 @@ If the error still occurs after following the above instructions, contact the Sa
 
 ### More Memory Required
 
-**Error**: MoreMemoryRequired: Available: 100 FileSize: 200. Please create a support ticket.
+**Error**: MoreMemoryRequired: Available: 100 FileSize: 200. Create a support ticket.
 
 **Solution**: Create a support ticket with sumo logic to increase the memory for your container.
 

@@ -88,7 +88,7 @@ kube-prometheus-stack:
 #### Update custom resource definition for OpenTelemetry operator
 
 :::note
-Starting with v4.12.0, please follow the steps below.
+Starting with v4.12.0, follow the steps below.
 :::
 
 Delete any existing CRDs:
@@ -153,7 +153,7 @@ kube-prometheus-stack:
     enabled: true
 ```
 
-Starting with v4.12.0, please use the configuration below:
+Starting with v4.12.0, use the configuration below:
 
 ```yaml
 sumologic:
@@ -245,7 +245,7 @@ helm upgrade --namespace "${NAMESPACE}" "${HELM_RELEASE_NAME}" sumologic/sumolog
 Make sure to replace `--version=4.0.0` with the version of the helm chart you prefer to use. The latest release can be found in our [Sumo Logic Kubernetes Collection GitHub Repository](https://github.com/SumoLogic/sumologic-kubernetes-collection/releases).
 :::
 
-After you're done, please review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
+After you're done, review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
 
 [application_metrics_annotation]: /docs/send-data/kubernetes/collecting-metrics#application-metrics-are-exposed-one-endpoint-scenario
 [kubernetes_metrics_v3]: https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/release-v3/docs/collecting-kubernetes-metrics.md#collecting-kubernetes-metrics

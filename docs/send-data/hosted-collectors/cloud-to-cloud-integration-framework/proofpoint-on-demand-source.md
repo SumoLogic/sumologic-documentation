@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Proofpoint On Demand (PoD) Source collects data from the Proofpoint On Demand (PoD) Log Service and uses the secure WebSocket (WSS) protocol to stream logs. It securely stores the required authentication, scheduling, and state tracking information.
 
 :::note
-This Source requires you to be licensed for Proofpoint On Demand’s Remote Syslog feature. Please reach out to Proofpoint for more information.
+This Source requires you to be licensed for Proofpoint On Demand’s Remote Syslog feature. Reach out to Proofpoint for more information.
 
 The Proofpoint PoD API is not public; you'll need to request details on the API from Proofpoint.
 :::

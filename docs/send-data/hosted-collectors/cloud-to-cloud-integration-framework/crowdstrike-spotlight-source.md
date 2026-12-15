@@ -142,7 +142,7 @@ We recently observed an increasing number of unexpected 500 errors from CrowdStr
 ```
 **Solution**
 
-This issue is from CrowdStrike platform. If you come across this error, please contact CrowdStrike Spotlight support with trace id included in the error response.
+This issue is from CrowdStrike platform. If you come across this error, contact CrowdStrike Spotlight support with trace id included in the error response.
 
 ### Limitation
 

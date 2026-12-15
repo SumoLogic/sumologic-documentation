@@ -15,7 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Microsoft Exchange Trace Logs source collects the [Message Trace](https://learn.microsoft.com/en-us/graph/api/messagetracingroot-list-messagetraces?view=graph-rest-1.0&tabs=http) logs via the Microsoft Graph API.
 
 :::note
-The MS Exchange TraceLogs Source is supported only for **Commercial / Multi-Tenant** environments. **GCC, GCC-High, DoD, and other sovereign cloud regions are not supported.** because Microsoft has not enabled the Graph API for them, so SumoLogic is currently unable to support MS Exchange trace log collection in these Microsoft regions. Please refer to this [Microsoft doc](https://techcommunity.microsoft.com/blog/exchange/message-trace-support-using-graph-api-is-now-in-public-preview/4488587#:~:text=Migration%20guidance%20and%20deprecation%20timeline) for  more details.
+The MS Exchange TraceLogs Source is supported only for **Commercial / Multi-Tenant** environments. **GCC, GCC-High, DoD, and other sovereign cloud regions are not supported.** because Microsoft has not enabled the Graph API for them, so SumoLogic is currently unable to support MS Exchange trace log collection in these Microsoft regions. Refer to this [Microsoft doc](https://techcommunity.microsoft.com/blog/exchange/message-trace-support-using-graph-api-is-now-in-public-preview/4488587#:~:text=Migration%20guidance%20and%20deprecation%20timeline) for  more details.
 :::
 
 ## Data collected

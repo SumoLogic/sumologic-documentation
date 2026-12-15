@@ -170,7 +170,7 @@ Starting from version 4.26.0, We have changed our Bitnami based metrics server t
 
 ### How to upgrade
 
-The default configurations for metrics-server has been changed. If you have overridden any values under metrics-server.* in your local values.yaml, please migrate them to new naming convention.
+The default configurations for metrics-server has been changed. If you have overridden any values under metrics-server.* in your local values.yaml, migrate them to new naming convention.
 Example:
 ```yaml
 metrics-server:
@@ -184,5 +184,5 @@ metrics-server:
   args: --types=InternalIP
 ```
 
-There are some other configs changed in new metrics server, please refer metrics-server.* in [readme](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/deploy/helm/sumologic/README.md)
+There are some other configs changed in new metrics server, refer metrics-server.* in [readme](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/deploy/helm/sumologic/README.md)
 

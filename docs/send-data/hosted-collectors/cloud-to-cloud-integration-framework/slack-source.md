@@ -96,7 +96,7 @@ Use the table below to reference the required scope permissions you need to add 
 | Audit API | Enterprise Grid Plan |  auditlogs:read |
 
 #### Install the Slack App on a Workspace for Web API Logs
-Only follow these steps if you are installing a Slack App on a specific workspace to monitor Web API logs. Please ensure
+Only follow these steps if you are installing a Slack App on a specific workspace to monitor Web API logs. Ensure
 you have followed the prior steps for creating the Slack app with the appropriate permissions before continuing to this
 section.
 

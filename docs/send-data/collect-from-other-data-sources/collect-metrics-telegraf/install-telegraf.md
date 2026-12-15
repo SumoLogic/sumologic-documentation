@@ -131,7 +131,7 @@ When Telegraf runs as a Windows service, Telegraf logs messages to Windows event
 | `telegraf.exe --service stop`      | Stop the telegraf service     |
 
 
-If you're seeing the following error in Microsoft’s Services Control Panel Application (“Services.msc”) after clicking on telegraf service, please verify whether you have opened the powershell as administrator. [Learn more](https://github.com/influxdata/telegraf/issues/4235).<br/><img src={useBaseUrl('img/send-data/ms-error.png')} alt="MS" width="400"/>
+If you're seeing the following error in Microsoft’s Services Control Panel Application (“Services.msc”) after clicking on telegraf service, verify whether you have opened the powershell as administrator. [Learn more](https://github.com/influxdata/telegraf/issues/4235).<br/><img src={useBaseUrl('img/send-data/ms-error.png')} alt="MS" width="400"/>
 
 
 

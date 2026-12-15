@@ -25,7 +25,7 @@ When you create a source template, the following [fields](/docs/manage/fields/) 
 ## Prerequisites
 
 ### For logs collection
-Log collection is pre-populated with default paths for common mac system log files.Please modify the list of files as required or leave the default values.
+Log collection is pre-populated with default paths for common mac system log files.Modify the list of files as required or leave the default values.
 
 ### For metrics collection
 Host metrics for CPU and disk are not supported by otel as of now.
