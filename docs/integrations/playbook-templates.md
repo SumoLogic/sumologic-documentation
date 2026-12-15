@@ -118,11 +118,11 @@ Playbook can be activated after receiving alarms from different sources, such as
 
 <SamplePlaybooks/>
 
-### 8 - Blacklisting a Sender
+### 8 - Denylisting a Sender
 
 *Data Breach*
 
-A use case for blacklisting the sender with actions composed to perform blacklisting by domain/IP address/URL. 
+A use case for denylisting the sender with actions composed to perform denylisting by domain/IP address/URL. 
 
 <SamplePlaybooks/>
 
@@ -1222,7 +1222,7 @@ This playbook will block email address at your email gateway.
 
 *Intrusion*
 
-This playbook parses MD5 hashes that refer to a specific file. If certain suspicious hashes are not on the company's blacklist, the playbook will add them. 
+This playbook parses MD5 hashes that refer to a specific file. If certain suspicious hashes are not on the company's denylist, the playbook will add them. 
 
 <SamplePlaybooks/>
 
@@ -2151,9 +2151,9 @@ Once it receives a brute force alert from GuardDuty, this playbook will create a
 
 This playbook allows you to integrate the ZScaler technology and automate containment processes using Cloud SOAR.
 
-When a user tries to view a particular website and Cloud SOAR receives input that generates an incident, the playbook proceeds to collect categories present on ZScaler. Once the playbook obtains the necessary information, if a category is allowed, it checks the whitelist from ZScaler and creates a user choice. The user choice invites the SOC analyst to perform the action they consider to be the most appropriate.
+When a user tries to view a particular website and Cloud SOAR receives input that generates an incident, the playbook proceeds to collect categories present on ZScaler. Once the playbook obtains the necessary information, if a category is allowed, it checks the allowlist from ZScaler and creates a user choice. The user choice invites the SOC analyst to perform the action they consider to be the most appropriate.
 
-If the category is not allowed, the playbook gets the ZScaler blacklist. As in the previous case, it creates a user choice that presents the SOC analyst with four different options depending on the incident. Once the analyst makes a choice, the playbook sends an email to the SOC Manager notifying him of what happened. In the end, it creates a task to review the created incident.
+If the category is not allowed, the playbook gets the ZScaler denylist. As in the previous case, it creates a user choice that presents the SOC analyst with four different options depending on the incident. Once the analyst makes a choice, the playbook sends an email to the SOC Manager notifying him of what happened. In the end, it creates a task to review the created incident.
 
 ### 289 - ZeroFOX Essential
 
@@ -2573,11 +2573,11 @@ This playbook is suitable for when you need to execute a phishing email handling
 
 This playbook is suitable for a brute force attack on an account use case.
 
-### 344 - Blacklisting a Sender Advanced
+### 344 - Denylisting a Sender Advanced
 
 *Data Breach*
 
-This is an advanced playbook that allows you to blacklist a malicious sender. It performs blacklisting by domain, IP address, and URL. 
+This is an advanced playbook that allows you to denylist a malicious sender. It performs denylisting by domain, IP address, and URL. 
 
 <SamplePlaybooks/>
 
@@ -3247,7 +3247,7 @@ This playbook deals with incoming alerts declaring a found malware on an endpoin
 
 *Malware*
 
-This playbook ingests CTI alerts referring to malicious IOCs that need to be enriched and blocked in the firewall, DNS, and blacklist. The input is presented in individual files. The workflow continues if the enrichment is successful. Otherwise, the playbook informs the team that something is missing, and a new task asks the analyst to verify the input file passed to the playbook. 
+This playbook ingests CTI alerts referring to malicious IOCs that need to be enriched and blocked in the firewall, DNS, and denylist. The input is presented in individual files. The workflow continues if the enrichment is successful. Otherwise, the playbook informs the team that something is missing, and a new task asks the analyst to verify the input file passed to the playbook. 
 
 <SamplePlaybooks/>
 
