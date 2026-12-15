@@ -115,7 +115,7 @@ Before you begin configuring the Virtual Network Flow Log collection, make sure 
 * You also need to have Microsoft Authorization/role Assignments/write permissions, so they should be a "User Access Administrator" or "Owner".
 * Location: The storage account must be in the same region as the virtual network.
 * Subscription: The storage account must be in the same subscription of the virtual network or in a subscription associated with the same Microsoft Entra tenant of the virtual network's subscription.
-* Performance tier: The storage account must be standard. Premium storage accounts aren't supported.
+* Performance tier: The storage account must be standard. Premium storage accounts are not supported.
 * Self-managed key rotation: If you change or rotate the access keys to your storage account, virtual network flow logs stop working. To fix this problem, you must disable and then re-enable virtual network flow logs.
 
 Resource group names should not contain underscores (`_`).
