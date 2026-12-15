@@ -196,7 +196,7 @@ Below are the inputs required:
 
 You can add any custom fields which you want to tag along with the data ingested in Sumo Logic.
 
-Once the details are filled, click on the **Download YAML File** button to get the yaml file.
+Once the details are filled, click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

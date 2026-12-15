@@ -24,7 +24,7 @@ Intelligence X is a search engine and data archive. The search works with select
 Follow these steps to get your API Key and URL from Intelligence X:
 
 1. Sign up to [IntelX](https://intelx.io/) platform.
-1. Click Account.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/intelligence-x/intelligence-x-1.png')} style={{border:'1px solid gray'}} alt="Click on Account" width="400"/>
+1. Click Account.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/intelligence-x/intelligence-x-1.png')} style={{border:'1px solid gray'}} alt="Click Account" width="400"/>
 1. Click the Developer tab.
 1. Copy the API Key.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/intelligence-x/intelligence-x-2.png')} style={{border:'1px solid gray'}} alt="API key" width="400"/>
 
