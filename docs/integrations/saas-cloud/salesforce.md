@@ -76,9 +76,9 @@ _sourceCategory=salesforce EVENT_TYPE REPORT_ID_DERIVED Report
 
 Before you begin setting up log collection, review the required prerequisites and process overview described in the following sections. Installing the Sumo Logic App for Salesforce requires the following:
 
-* Your Salesforce subscription must include the [Salesforce Event Monitoring](https://www.salesforce.com/form/pdf/platform-event-monitoring.jsp) add-on, which is required to obtain all of the data presented in the app dashboards. The add-on enables access to all event types in the Salesforce EventLogFile, the LoginEvent object, Transaction Security, and the Event Monitoring Analytics App. For more information, see [Get Started with Event Monitoring](https://trailhead.salesforce.com/en/modules/event_monitoring/units/event_monitoring_intro) and [Enable Event Monitoring](https://help.salesforce.com/articleView?id=Enabling-Event-Monitoring&language=en_US&type=1).
+* Your Salesforce subscription needs to include the [Salesforce Event Monitoring](https://www.salesforce.com/form/pdf/platform-event-monitoring.jsp) add-on, which is required to obtain all of the data presented in the app dashboards. The add-on enables access to all event types in the Salesforce EventLogFile, the LoginEvent object, Transaction Security, and the Event Monitoring Analytics App. For more information, see [Get Started with Event Monitoring](https://trailhead.salesforce.com/en/modules/event_monitoring/units/event_monitoring_intro) and [Enable Event Monitoring](https://help.salesforce.com/articleView?id=Enabling-Event-Monitoring&language=en_US&type=1).
 * You will need a user with the permissions API Enabled and View Event Log Files (or View All Data). For assistance, you may need to contact your Salesforce administrator. (See Salesforce Configuration for steps.)
-* Your system must run JRE 7. If you do not meet this requirement, you may see an exception similar to:
+* Your system needs to run JRE 7. If you do not meet this requirement, you may see an exception similar to:
   ```bash
   Exception in thread "main" java.lang.UnsupportedClassVersionError: \
   com/sumologic/content/tools/apiclient/SumoJanus : Unsupported major.minor version 51.0

@@ -233,7 +233,7 @@ The Universal Connector collects activity logs only. It does not support chat me
 1. Configure the **General** settings:
    - **Name**. Enter a name for the source.
    - **Description**. (Optional) Enter a description.
-   - **Source Category**. Enter a value such as `claude_compliance`. This value is stored in the `_sourceCategory` metadata field and must match the source category used when installing the app.
+   - **Source Category**. Enter a value such as `claude_compliance`. This value is stored in the `_sourceCategory` metadata field and needs to match the source category used when installing the app.
    - **Fields**. (Optional) Click **+Add** to define any additional fields to associate with the source.
         <img src={useBaseUrl('img/integrations/saas-cloud/claude-compliance-source-configuration.png')} alt="Universal Connector - General settings" width="400" style={{border: '1px solid gray'}} />
 1. Configure the **Authentication Configuration**:

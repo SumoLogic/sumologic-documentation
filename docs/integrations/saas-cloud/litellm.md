@@ -97,7 +97,7 @@ Set the following environment variable:
 
 | Variable | Required | Description |
 |:--|:--|:--|
-| `PROMETHEUS_MULTIPROC_DIR` | Yes | Directory for Prometheus multiprocess metric aggregation. Set to `/prometheus_multiproc`. The directory must exist before LiteLLM starts. Required when running LiteLLM with multiple workers. |
+| `PROMETHEUS_MULTIPROC_DIR` | Yes | Directory for Prometheus multiprocess metric aggregation. Set to `/prometheus_multiproc`. The directory needs to exist before LiteLLM starts. Required when running LiteLLM with multiple workers. |
 
 ---
 

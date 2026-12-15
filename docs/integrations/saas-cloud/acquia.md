@@ -243,7 +243,7 @@ To configure a cloud syslog source, do the following:
 
 ### Step 3: Configure logging for Acquia
 
-In order to start ingesting Acquia Cloud logs you must setup log forwarding in Acquia Cloud.  
+In order to start ingesting Acquia Cloud logs you need to set up log forwarding in Acquia Cloud.  
 
 To configure Acquia log forwarding, follow the instructions in the Acquia [documentation](https://docs.acquia.com/acquia-cloud/monitor/logs/forwarding/).
 

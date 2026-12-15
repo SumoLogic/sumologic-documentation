@@ -87,7 +87,7 @@ To enable the Cloudflare Logpush service:
 5. Select the dataset you want to push to a storage service.
 6. Select the data fields to include in your logs. Add or remove fields later by modifying your settings in **Logs > Logpush**.
 7. Select **Sumo Logic**.
-8. Enter or select the HTTP Source Address. Note that the same collector can be used for multiple Logpush jobs, but each job must have a dedicated source.
+8. Enter or select the HTTP Source Address. Note that the same collector can be used for multiple Logpush jobs, but each job needs to have a dedicated source.
 9. Click **Validate access**.
 10. Enter the Ownership token (included in a file or log Cloudflare sends to your provider) and click **Prove ownership**. To find the ownership token, click the **Open** button in the Overview tab of the ownership challenge file.
 11. Click **Save** and **Start Pushing** to finish enabling Logpush.
