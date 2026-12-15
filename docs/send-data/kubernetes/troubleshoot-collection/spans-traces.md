@@ -9,7 +9,7 @@ description: Learn how to diagnose and resolve common Kubernetes collection issu
 
 You can print spans on stdout of instrumentation related pods, and validate if they are correct. It may happen that spans are ingested, but with different metadata than you expect.
 
-In order to print them on stdout, two steps are required:
+To print them on stdout, two steps are required:
 
 1. Disable ingesting logs from instrumentation related pods. This is required to prevent logs ingest spike. Add the following configuration to `user-values.yaml`:
 
@@ -52,7 +52,7 @@ It's important to perform the first step exactly as-is, especially waiting for a
 
 You can use Sumo Logic Mock to see what data has been send to Sumo Logic.
 
-In order to do that, add the following to your `user-values.yaml`:
+To do that, add the following to your `user-values.yaml`:
 ```yaml
 debug:
   sumologicMock:

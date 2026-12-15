@@ -29,7 +29,7 @@ Processing rules for metrics collection support the following rule types:
 
 You can create one or more processing rules for a source template, combining different filter types to generate the exact dataset you want sent to Sumo Logic.  
 
-When a Source has multiple rules, they are processed in the following order: includes, excludes, followed by the order of occurrence of hashing or masking rules.
+When a source has multiple rules, they are processed in the following order: includes, excludes, followed by the order of occurrence of hashing or masking rules.
 
 Exclude rules take priority over include rules. Include rules are processed first. However, if an exclude rule matches data that matched the include rule filter, the data is excluded.
 

@@ -6,7 +6,7 @@ title: Performance Benchmarks
 ## Logs collection
 
 The following benchmark has been compiled on an Amazon `m4.large`
-instance, which has 2 CPU cores and 8 GB of memory available.
+instance, which has 2 CPU cores and 8GB of memory available.
 
 CPU benchmarking was done using [`filelogreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver).
 
@@ -42,10 +42,10 @@ Events Per Second (EPS) achieved for a particular average message size and CPU u
 
 
 Using the information from the above table, if you had an average CPU usage of 5%:
-* 10 KB logs can be ingested at 200 logs/sec (2000 KB/sec).
-* 1 KB logs can be ingested at 1000 logs/sec (1000 KB/sec).
+* 10KB logs can be ingested at 200 logs/sec (2000KB/sec).
+* 1KB logs can be ingested at 1000 logs/sec (1000KB/sec).
 
-This shows that the collector performs better when it is made to ingest bigger log entries (which is expected due to less overhead coming from timestamp parsing, etc.).
+This shows that the collector performs better when it is made to ingest bigger log entries (which is expected due to less overhead coming from timestamp parsing, and so on).
 
 ## Memory usage guidelines
 
@@ -64,11 +64,11 @@ Measured memory usage (in MB) for particular Events Per Second (EPS) average mes
 | **2000** | 130.62 | 125.27 | 144.59 | 98.62  | 134.61 |
 
 
-## Fine Tuning Performance
+## Fine tuning performance
 
 There are a couple configuration options that can help with performance in specific scenarios.
 
-### Sumo Logic Exporter
+### Sumo Logic exporter
 
 The [Sumo Logic Exporter](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/exporter/sumologicexporter)
 sends data to Sumo Logic. It has the following features that can help with performance:
@@ -79,7 +79,7 @@ sends data to Sumo Logic. It has the following features that can help with perfo
 
 Read more about these features in the [Sumo Logic Exporter docs](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/exporter/sumologicexporter/README.md).
 
-### Memory Limiter Processor
+### Memory limiter processor
 
 The [Memory Limiter Processor](https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/memorylimiterprocessor) prevents out-of-memory crashes for the collector process
 by monitoring the amount of memory used by the collector and forcing it to lower its memory consumption.
