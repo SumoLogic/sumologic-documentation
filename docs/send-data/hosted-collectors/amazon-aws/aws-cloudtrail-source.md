@@ -64,7 +64,7 @@ You can use Terraform to provide an AWS CloudTrail source with the [`sumologic_c
 12. **Timestamp Format.** Select **Automatically detect the format**.
 13. **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 1. Click **SAVE**.
-1. **Optional:** Install the Sumo Logic App for AWS CloudTrail.
+1. **Optional:** Install the Sumo Logic app for AWS CloudTrail.
 
 ## CloudTrail log objects
 
