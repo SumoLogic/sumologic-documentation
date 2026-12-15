@@ -441,7 +441,7 @@ We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](http
    * [macOS](/docs/send-data/opentelemetry-collector/install-collector/macos)
    * [Windows](/docs/send-data/opentelemetry-collector/install-collector/windows)
 2. Configure and start sumologic-otel-collector. As part of collecting metrics data from Cassandra, we will use the [jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for Telegraf to get data from otel and then send data to Sumo Logic. Create or modify config.yaml. Sample config is [here](https://ot-distro.s3.amazonaws.com/config_cassandra.yaml). Enter values for the following parameters.
-   * Enter Sumo Logic collection details in the section; extensions > sumologic by referring to [these](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/extension/sumologicextension) instructions. Configure details like collector name, category, install token, endpoint etc.
+   * Enter Sumo Logic collection details in the section; extensions > sumologic by referring to [these](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/extension/sumologicextension) instructions. Configure details like collector name, category, install token, endpoint and so on.
    * In the input plugins section, that is `[[inputs.jolokia2_agent]]`:
      * **`urls`** - The URL to the jolokia server. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Cassandra input plugin for Telegraf.
    * In the tags section, which is `[inputs.Cassandra.tags]` and filelog section

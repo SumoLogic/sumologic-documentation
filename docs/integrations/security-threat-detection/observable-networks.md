@@ -65,7 +65,7 @@ Your Observable Networks deployment will now publish alert and endpoint informat
 
 #### Configure Log Monitoring (optional)
 
-If you have Sumo Logic API access, you can integrate Observable Networks and Sumo Logic even further. You can configure Observable Networks to identify devices on your network that do not have Collectors installed. Additionally, Observable Networks can parse authentication log ("auth.log") data from certain Linux distributions (e.g., Ubuntu) to monitor user access.
+If you have Sumo Logic API access, you can integrate Observable Networks and Sumo Logic even further. You can configure Observable Networks to identify devices on your network that do not have Collectors installed. Additionally, Observable Networks can parse authentication log ("auth.log") data from certain Linux distributions (for example, Ubuntu) to monitor user access.
 
 #### Identify Missing Collectors
 
@@ -173,11 +173,11 @@ The Observable Networks Overview dashboard is intended to provide a high level a
 
 **Effective Session Count.** Displays the number of effective "flows" ("sessions") as a single value chart for the last hour.
 
-**Roles.** Provides a breakdown of the types of endpoints currently on the network in a pie chart for the last hour. Endpoint types could be WebServer, iOS, Printer, etc. Roles are published every hour, so this Panels displays the latest role distribution on your network.
+**Roles.** Provides a breakdown of the types of endpoints currently on the network in a pie chart for the last hour. Endpoint types could be WebServer, iOS, Printer and so on. Roles are published every hour, so this Panels displays the latest role distribution on your network.
 
 **Recent Alert Updates.** Shows a list of recently updated alerts in a table with a URL link to their alert detail page on the Observable Networks portal for the last six hours. Click the links for more details about an alert. If this Panel is empty, that means there have been no alerts for the last six hours.
 
-**Observation Origins.** Displays observations that relate to activity with external endpoints (e.g., "New External Server") on a map of the world for the last six hours.
+**Observation Origins.** Displays observations that relate to activity with external endpoints (for example, "New External Server") on a map of the world for the last six hours.
 
 **Recent Observations.** Lists the latest observations on the system and their counts in a table for the last six hours. Observations are notable events about your network, which are the building blocks for alerts.
 
@@ -187,7 +187,7 @@ The Observable Networks Overview dashboard is intended to provide a high level a
 
 ### Searches
 
-**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP, etc.). Flows are the main input to the Observable Networks platform.
+**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP and so on.). Flows are the main input to the Observable Networks platform.
 
 **Role History.** This multi-line graph shows the population of each role type on the network. Here you can track how the population of your network has changed over time. For example, the number of iOS devices and printers.
 
