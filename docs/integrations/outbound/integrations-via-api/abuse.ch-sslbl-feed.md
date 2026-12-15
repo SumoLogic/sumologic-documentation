@@ -13,7 +13,7 @@ An SSL certificate can be associated with one or more servers (IP address:port c
 
 ## Actions
 
-* **Get Botnet C2 IP Denylist** *(Enrichment)* - Collects IP addresses that are running with an SSL certificate denylisted on SSLBL
+* **Get Botnet C2 IP Blacklist** *(Enrichment)* - Collects IP addresses that are running with an SSL certificate denylisted on SSLBL
 
 ## Notes
 

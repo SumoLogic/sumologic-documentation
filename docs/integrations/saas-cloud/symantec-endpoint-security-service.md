@@ -30,7 +30,7 @@ This app uses [Symantec Endpoint Security Source](/docs/send-data/hosted-collect
     "incident_uid": "afb07d00-89dd-4813-8e1e-3ed5fa83444d",
     "type": "INCIDENT_UPDATE",
     "conclusion": "Suspicious Activity",
-    "remediation": "Change the credentials for accounts which have accessed this endpoint. Employ software allowlisting tools to prevent unauthorized access to the LSASS process and the Windows Registry Security Accounts Manager. Mandate that administrator accounts have unique passwords per system to limit the exposure caused by the theft of credentials. Similarly, avoid the inclusion of user or domain accounts in local administrator groups to limit exposure due to credential theft associated with such accounts.",
+    "remediation": "Change the credentials for accounts which have accessed this endpoint. Employ software whitelisting tools to prevent unauthorized access to the LSASS process and the Windows Registry Security Accounts Manager. Mandate that administrator accounts have unique passwords per system to limit the exposure caused by the theft of credentials. Similarly, avoid the inclusion of user or domain accounts in local administrator groups to limit exposure due to credential theft associated with such accounts.",
     "priority_id": 4,
     "category_id": 1,
     "modified": "2023-04-26T23:38:48.634+00:00",
