@@ -39,15 +39,15 @@ Interact with multiple Gmail mailboxes.
 5) During the service account creation, you will see **Create key**. In the **Create key** section, click **CREATE KEY**.
 6) Select **Key type JSON** and click **CREATE**.
 7) A JSON is generated and automatically downloads.
-8) From the **Service accounts** page you have to copy your client ID. It will need domain-wide delegation.
-9) From the **Service accounts** details page you must **Enable the G Suite Domain-wide Delegation**.
-10) At this link [http://admin.google.com/ac/owl/domainwidedelegation](https://admin.google.com/ac/owl/domainwidedelegation), you have to add the following xcopes:
+8) From the **Service accounts** page you need to copy your client ID. It will need domain-wide delegation.
+9) From the **Service accounts** details page you need to **Enable the G Suite Domain-wide Delegation**.
+10) At this link [http://admin.google.com/ac/owl/domainwidedelegation](https://admin.google.com/ac/owl/domainwidedelegation), you need to add the following xcopes:
     * `https://mail.google.com/`
     * `https://www.googleapis.com/auth/gmail.settings.basic`
     * `https://www.googleapis.com/auth/admin.directory.user.readonly`
     * `https://www.googleapis.com/auth/admin.directory.rolemanagement.readonly`
     * `https://www.googleapis.com/auth/admin.directory.rolemanagement`
-11) In the last stage, you have to activate the API at this link: [https://console.developers.google.com/apis/library/admin.googleapis.com](https://console.developers.google.com/apis/library/admin.googleapis.com)
+11) In the last stage, you need to activate the API at this link: [https://console.developers.google.com/apis/library/admin.googleapis.com](https://console.developers.google.com/apis/library/admin.googleapis.com)
 12) You have also to enable the Gmail API: [https://console.developers.google.com/apis/api/gmail.googleapis.com/overview](https://console.developers.google.com/apis/api/gmail.googleapis.com/overview)
 
 If the API has been recently enabled, wait a few minutes for the action to propagate to the system and retry.

@@ -287,7 +287,7 @@ The following permissions are required to call this Action.
 | Delegated (work or school account) | Not supported. |
 | Application | ChannelMessage.Read.All |
 
-Note: Before you call this Action with application permissions, you must request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis)
+Note: Before you call this Action with application permissions, you need to request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis)
 
 **Search Chats Messages Action:**
 
@@ -298,7 +298,7 @@ The following permissions are required to call this Action.
 | Delegated (work or school account) | Not supported. |
 | Application | Chat.Read.All, Chat.ReadWrite.All |
 
-Note: Before you call this Action with application permissions, you must request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis).
+Note: Before you call this Action with application permissions, you need to request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis).
 
 **Send Chat Message Action:**
 

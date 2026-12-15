@@ -63,7 +63,7 @@ To set several criteria, separate them with commas (,). Only results matching al
 
 ### Entity Selector
 
-The entity scope of the query. You must set one of these criteria:
+The entity scope of the query. You need to set one of these criteria:
 
 * Entity type: type("TYPE")
 * Dynatrace entity ID: entityId("id"). You can specify several IDs, separated by a comma (entityId("id-1","id-2")). All requested entities must be of the same type.
@@ -105,12 +105,12 @@ You can set additional transformation operators, separated by a colon (:). See [
 
 Only aggregation, merge, parents, and splitBy transformations are supported by this endpoint.
 
-If the metric key contains any symbols you must quote (") the key. The following characters inside of a quoted metric key must be escaped with a tilde (~):
+If the metric key contains any symbols you need to quote (") the key. The following characters inside of a quoted metric key must be escaped with a tilde (~):
 
 * Quotes (")
 * Tildes (~)
 
-For example, to query the metric with the key of ext:selfmonitoring.jmx.Agents: Type "APACHE" you must specify this selector:
+For example, to query the metric with the key of ext:selfmonitoring.jmx.Agents: Type "APACHE" you need to specify this selector:
 
 "ext:selfmonitoring.jmx.Agents: Type ~"APACHE~""
 

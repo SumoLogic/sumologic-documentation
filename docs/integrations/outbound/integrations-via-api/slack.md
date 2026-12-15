@@ -39,9 +39,9 @@ Create a public or private channel, Send messages or Files to channels or Users 
 1. Click **Create an App** button.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-1.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
 1. Choose **From scratch**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-2.png')} style={{border:'1px solid gray'}} alt="slack" width="400"/>
 1. Insert a name for the app and select the workspace.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-3.png')} style={{border:'1px solid gray'}} alt="slack" width="400"/>
-1. Once you create your App, you have to add **Permissions**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-4.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
+1. Once you create your App, you need to add **Permissions**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-4.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
 1. Alternatively, you can see **OAuth & Permissions** from this page.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-5.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
-1. Now you have to add the Scopes for User Token and Bot Token. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-6.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
+1. Now you need to add the Scopes for User Token and Bot Token. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-6.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
     * Tokens
         * Bot tokens let your app act independently.
         * User tokens allow you to work directly on behalf of users, based on the OAuth scopes that installing users awards to your app.

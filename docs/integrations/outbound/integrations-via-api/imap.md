@@ -111,7 +111,7 @@ You can use the List Cloud SOAR Emails action directly from the Mail Tools integ
 
 ### Create custom fields
 
-Now you have to create two Custom Fields, one for Incident and the other for Triage. We will need this custom Field in playbook and incoming events automation rule mapping.
+Now you need to create two Custom Fields, one for Incident and the other for Triage. We will need this custom Field in playbook and incoming events automation rule mapping.
 
 Follow these steps:
 
@@ -159,7 +159,7 @@ Once the playbook is ready, then you can create an Incident Template.
 
 ### Create a new Rule
 
-At this point you have to create a Daemon Rule.
+At this point you need to create a Daemon Rule.
 
 1. In the Automation section click Rules.
 2. Click the button to create a new rule.

@@ -42,7 +42,7 @@ Therefore, the first requirement is to [enable ERS](https://www.cisco.com/c/en/u
       * Super Admin
       * System Admin
       * MnT Admin
-   So you have to use both Admins Groups together to use all the actions inside CSOAR.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/cisco-ise/cisco-ise-3.png')} style={{border:'1px solid gray'}} alt="Cisco ise" width="800"/>
+   So you need to use both Admins Groups together to use all the actions inside CSOAR.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/cisco-ise/cisco-ise-3.png')} style={{border:'1px solid gray'}} alt="Cisco ise" width="800"/>
 
 ## Configure Cisco ISE in Automation Service and Cloud SOAR
 

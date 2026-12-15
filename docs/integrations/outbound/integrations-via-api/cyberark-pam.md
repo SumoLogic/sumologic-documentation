@@ -68,7 +68,7 @@ It is necessary to encode the certificates in Base64 format. To encode a certifi
 
 The integration has different types of actions, and different permissions are required depending on the specific action you want to perform:
 * **Add Safe** - The user who runs this web service must have **Add Safes** permissions in the Vault.
-* **Add Account** - To run this web service, you must have the following permissions in the Vault:
+* **Add Account** - To run this web service, you need to have the following permissions in the Vault:
     * **Add account**
     * **Update password** or **Update password properties**
 * **Delete Account** - The user who runs this web service requires **Delete Accounts** permissions in the Vault
