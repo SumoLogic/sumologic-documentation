@@ -69,7 +69,7 @@ The steps in the following procedure should be done as the “root” user on yo
 
 To configure the collection of VMware Carbon Black EDR events:
 
-1. If it isn't already present, install the CbOpenSource repository.
+1. If it is not already present, install the CbOpenSource repository.
    ```bash
    cd /etc/yum.repos.d
    curl -O https://opensource.carbonblack.com/release/x86_64/CbOpenSource.repo
