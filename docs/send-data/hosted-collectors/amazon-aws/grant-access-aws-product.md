@@ -202,7 +202,7 @@ Replace the `your_bucketname` placeholders in the `Resource` section of the JSON
 
 This policy is for an [Amazon CloudWatch Source for Metrics](amazon-cloudwatch-source-metrics.md).
 
-The `tag:GetResources` parameter is needed only if you are creating a CloudWatch Source to collect tags from AWS namespaces that support tags. 
+The `tag:GetResources` parameter is needed only if you are creating a CloudWatch source to collect tags from AWS namespaces that support tags. 
 
 ```json
 {

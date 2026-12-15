@@ -25,7 +25,7 @@ where `YOUR_DEPLOYMENT` is `au`, `ca`, `ch`, `de`, `esc`, `eu`, `fed`, `jp`, `k
 FIPS 140-2 compliance is not available for Cloud Syslog in the FedRAMP deployment. It is with great emphasis that you must recognize and understand that the responsibility to mitigate information spillage is solely yours. We have no insight into your data or how it is classified.
 :::
 
-In the procedure below, you configure a Cloud Syslog Source. This will generate a Sumo Logic token and the endpoint hostname. 
+In the procedure below, you configure a Cloud Syslog source. This will generate a Sumo Logic token and the endpoint hostname. 
 
 Then you set up TLS by downloading a cert to your server (see procedures for [rsyslog](/docs/send-data/hosted-collectors/cloud-syslog-source/rsyslog/#setup-tls) and [syslog-ng](/docs/send-data/hosted-collectors/cloud-syslog-source/syslog-ng/#setup-tls)). Download the AWS Certificate Manager (ACM) certificate from the following location: https://www.amazontrust.com/repository/AmazonRootCA1.cer.
 
@@ -146,7 +146,7 @@ Then, enter a test message, for example:
 <165>1 2017-10-24T06:00:15.003Z mymachine.example.com evntslog - ID47 - YOUR_TOKEN This is a message
 ```
 
-where `YOUR_TOKEN` is the token that Sumo Logic generated when you created the Cloud Syslog Source above.
+where `YOUR_TOKEN` is the token that Sumo Logic generated when you created the Cloud Syslog source above.
 
 #### Verify client configuration
 
@@ -194,4 +194,4 @@ If you followed the documentation for syslog-ng or rsyslog configurations but st
     21:46:35.955326 IP server-host > client-host.client-port: Flags [.], ack 389, win 181, options [nop,nop,TS val 112586129 ecr 523153927], length 0 ...
     ```
 
-1. If the previous steps do not solve the problem, file a support case with information about the specific collector and Source setup. You can also include the `tcpdump` if available.
+1. If the previous steps do not solve the problem, file a support case with information about the specific collector and source setup. You can also include the `tcpdump` if available.

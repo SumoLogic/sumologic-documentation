@@ -19,4 +19,4 @@ In addition, be aware that uploading data to Sumo Logic can incur data transfe
 
 If **no new files are found** in a scan or we get an **access denied response** from AWS when we try to list objects, the scan interval is automatically doubled, up to a maximum of 1 hour. For example, if your scan interval is set to the default of 5 minutes, after a scan is completed with no new files or access denial, the scan interval goes to 10 minutes. Likewise, if no new files are found or we still get an access denied response after 10 minutes, the scan interval increases to 20 minutes. This continues up until the interval is set to 1 hour, which means that uploading a new file could be delayed up to 1 hour.
 
-The scanning interval resets once a file is found or the Source's **AWS Access** configuration is updated.
+The scanning interval resets once a file is found or the source's **AWS Access** configuration is updated.

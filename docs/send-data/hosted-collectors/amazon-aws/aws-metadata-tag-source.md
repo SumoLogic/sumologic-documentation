@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/aws-metadata-tag.png')} alt="AWS Metadata Tag icon" width="40"/>
 
-A Sumo Logic AWS Metadata Source allows you to collect tags from EC2 instances running on AWS. Tags are returned in your search results and can be referenced in queries. For information about assigning tags to EC2 instances, see [Tagging Your Amazon EC2 Resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in AWS help. Only one AWS Metadata Source is required to collect tags from multiple hosts.
+A Sumo Logic AWS Metadata source allows you to collect tags from EC2 instances running on AWS. Tags are returned in your search results and can be referenced in queries. For information about assigning tags to EC2 instances, see [Tagging Your Amazon EC2 Resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in AWS help. Only one AWS Metadata source is required to collect tags from multiple hosts.
 
 :::note
 Collecting AWS Metadata requires [Collector](/docs/send-data/installed-collectors/sources) version 19.162+.
@@ -18,7 +18,7 @@ Collecting AWS Metadata requires [Collector](/docs/send-data/installed-collecto
 import TerraformLink from '../../../reuse/terraform-link.md';
 
 :::tip
-You can use Terraform to provide an AWS Metadata Source with the [`sumologic_metadata_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/metadata_source) resource.
+You can use Terraform to provide an AWS Metadata source with the [`sumologic_metadata_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/metadata_source) resource.
 
 <TerraformLink/>
 :::
@@ -34,10 +34,10 @@ You can also apply AWS tags to Graphite and Carbon 2.0 metrics ingested by an HT
 
 ## Logs
 
-A Sumo Logic AWS Metadata Source collects custom tags from EC2 instances running on AWS. An installed collector automatically pulls [AWS instance identity documents](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-identity-documents.html) (IMDSv2) from instances to get their accountID, availabilityZone, instanceId,
+A Sumo Logic AWS Metadata source collects custom tags from EC2 instances running on AWS. An installed collector automatically pulls [AWS instance identity documents](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-identity-documents.html) (IMDSv2) from instances to get their accountID, availabilityZone, instanceId,
 instanceType, and region.
 
-Logs ingested by installed collectors on EC2 instances will be tagged as long as the tag, including instance information tags, exists in the organization's Fields table. See how to define fields in the manage fields section. EC2 resource tags take precedence over EC2 instance information. Only one AWS Metadata Source is required to collect tags from multiple hosts.
+Logs ingested by installed collectors on EC2 instances will be tagged as long as the tag, including instance information tags, exists in the organization's Fields table. See how to define fields in the manage fields section. EC2 resource tags take precedence over EC2 instance information. Only one AWS Metadata source is required to collect tags from multiple hosts.
 
 Tags are returned in your search results and can be referenced in queries. For information about assigning tags to EC2 instances, see [Tagging Your Amazon EC2 Resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in AWS help.
 
@@ -49,7 +49,7 @@ Tags are returned in your search results and can be referenced in queries. For i
 1. Select **AWS Metadata**.
 1. Configure the following:
 
-   * **Name**. Enter a name to display for the new Source.
+   * **Name**. Enter a name to display for the new source.
    * **Description**. Optional description.
    * **Regions**. Select one or more Amazon regions.
    * **Tag Filters.** Leave this field blank to collect all tags configured for the EC2 instance. To collect a subset of tags, follow the instructions in [Define EC2 tag filters](#define-ec2-tag-filters). Review the above [Metrics](#metrics) and [Logs](#logs) sections for important information.
@@ -60,7 +60,7 @@ Tags are returned in your search results and can be referenced in queries. For i
 
 1. Click **Save**.
 
-After creating an AWS Metadata Source, it may take up to 10 minutes for EC2 tags to appear in search results.
+After creating an AWS Metadata source, it may take up to 10 minutes for EC2 tags to appear in search results.
 
 ### Define EC2 tag filters 
 

@@ -17,7 +17,7 @@ Metrics you upload to an HTTP source must be in seconds or milliseconds. Metrics
 
 ## Content-Type headers for metrics
 
-The table below lists the types of metrics you can upload to an HTTP Source and Content-Type header you must use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
+The table below lists the types of metrics you can upload to an HTTP source and Content-Type header you must use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
 
 You must specify the Content-Type header value exactly as shown in the table below. If a Content-Type header value contains any extra text other than one of the Content-Type values below, Sumo Logic ignores the extraneous text. (Some metric frameworks append or prepend extra text in Content-Type headers.)
 
@@ -78,7 +78,7 @@ net_conntrack_dialer_conn_failed_total{dialer_name="default",reason="unknown"} 3
 
 ## Supported HTTP headers
 
-The table below lists parameter you can specify in HTTP headers when sending data to an HTTP Source. The settings will apply to all messages in the request. For Source Name, Host, and Category, the header value will override any default value already specified for the Source and/or collector.
+The table below lists parameter you can specify in HTTP headers when sending data to an HTTP source. The settings will apply to all messages in the request. For Source Name, Host, and Category, the header value will override any default value already specified for the source and/or collector.
 
 :::note
 Overridden metadata field values are not returned with [Search Autocomplete](/docs/search/get-started-with-search/search-basics/search-autocomplete).

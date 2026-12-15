@@ -34,13 +34,13 @@ Steps to configure a hosted collector:
     * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
     * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **Assign to a Budget** allows you to assign an ingest budget to the collector. The dropdown displays your ingest budgets in the following format: `<budget name> (<field value>) (<allocated capacity>)`
-1. **Time Zone**. Set the default time zone when it is not extracted from the log timestamp. Time zone settings on Sources override a collector time zone setting.
+1. **Time Zone**. Set the default time zone when it is not extracted from the log timestamp. Time zone settings on sources override a collector time zone setting.
 1. Review your input and when finished click **Save**.<br/><img src={useBaseUrl('img/send-data/add-hosted-collector.png')} alt="Add Hosted Collector dialog" style={{border: '1px solid gray'}} width="600" />
 1. After the Collector has been set up, it appears on the Collection page as a hosted collector. <br/><img src={useBaseUrl('img/send-data/Collector-types-hosted.png')} alt="Hosted status with a green checkmark" style={{border: '1px solid gray'}} width="400" />
 
 ## Step 2: Configure a Source
 
-Once you've configured your hosted collector, the next step is to configure a Source(s). 
+Once you've configured your hosted collector, the next step is to configure a source(s). 
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -82,7 +82,7 @@ Once you've configured your hosted collector, the next step is to configure a So
       <div className="container">
       <img src={useBaseUrl('img/send-data/http-logs-metrics.png')} alt="HTTP Logs Metrics icon" width="50"/>
       <h4><a href={useBaseUrl('docs/send-data/hosted-collectors/http-source')}>HTTP Sources</a></h4>
-      <p>Receive logs, metrics, traces, and OTLP data uploaded to a unique URL generated for the Source.</p>
+      <p>Receive logs, metrics, traces, and OTLP data uploaded to a unique URL generated for the source.</p>
       </div>
     </div>
   </div>

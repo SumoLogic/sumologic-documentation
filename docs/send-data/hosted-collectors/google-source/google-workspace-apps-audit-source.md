@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/google-workspace-audit.png')} alt="Google Workspace Audit icon" width="40"/>
 
-A Google Workspace Apps Audit Source uses the [Google Apps Reports API](https://developers.google.com/admin-sdk/reports/v1/get-start/getting-started) to ingest all audit logs through watchpoints. [Activity from the following Google apps](https://developers.google.com/admin-sdk/reports/v1/reference/activities/list) can be collected:
+A Google Workspace Apps Audit source uses the [Google Apps Reports API](https://developers.google.com/admin-sdk/reports/v1/get-start/getting-started) to ingest all audit logs through watchpoints. [Activity from the following Google apps](https://developers.google.com/admin-sdk/reports/v1/reference/activities/list) can be collected:
 
  * Admin
  * Calendar
@@ -28,13 +28,13 @@ A Google Workspace Apps Audit Source uses the [Google Apps Reports API](https:/
  * Chat
 
 
-Only one Source should be configured per app. In other words, you’d set up one Source to collect Calendar audit logs, another to collect Token audit logs, and so on.
+Only one source should be configured per app. In other words, you’d set up one source to collect Calendar audit logs, another to collect Token audit logs, and so on.
 
 ## Google Authentication and Authorization
 
-This Source uses OAuth to integrate with the Google Apps Reports API. Therefore, your Google Apps credentials are never stored by Sumo Logic, and we have no visibility into the details of your Google Apps account. Sumo Logic only stores OAuth tokens that are generated after authentication and authorization.
+This source uses OAuth to integrate with the Google Apps Reports API. Therefore, your Google Apps credentials are never stored by Sumo Logic, and we have no visibility into the details of your Google Apps account. Sumo Logic only stores OAuth tokens that are generated after authentication and authorization.
 
-When creating or modifying a Google Apps Audit Source, you will be required to authenticate with Google using the credentials of a user that has access rights to the account, and to the Reports API. See Google's [Reports API: Prerequisites](https://developers.google.com/admin-sdk/reports/v1/guides/prerequisites) documentation for more details. During Google's OAuth consent flow, you will also be asked to grant the Sumo Logic app permission to use the Reports API.
+When creating or modifying a Google Apps Audit source, you will be required to authenticate with Google using the credentials of a user that has access rights to the account, and to the Reports API. See Google's [Reports API: Prerequisites](https://developers.google.com/admin-sdk/reports/v1/guides/prerequisites) documentation for more details. During Google's OAuth consent flow, you will also be asked to grant the Sumo Logic app permission to use the Reports API.
 
 :::important
 Authentication must be with a new Google Workspace Apps Audit Source. We do not support re-authenticating existing sources.
@@ -55,13 +55,13 @@ To provide Sumo Logic access to google services, follow the manage third-party a
 
 Once you've set up a Hosted Collector and have your credentials ready, you're all set to configure the Source. Each Google Workspace App must have its own source. For each Google Workspace App you wish to collect, follow the steps below.
 
-To configure a Google Workspace Apps Audit Source:
+To configure a Google Workspace Apps Audit source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. In the Collectors page, click **Add Source** next to a Hosted Collector.
 1. Select **Google Workspace Apps Audit**.
-1. For **Name**, type the name of the Source. Enter an optional Description.
-1. For **Application**, select the Google Workspace app that you’d like this Source to collect data from. Steps may be repeated for each Google Workspace app you want to collect data from.
+1. For **Name**, type the name of the source. Enter an optional Description.
+1. For **Application**, select the Google Workspace app that you’d like this source to collect data from. Steps may be repeated for each Google Workspace app you want to collect data from.
 1. **Source Category**. Enter a string to tag the output collected from the source. The string that you supply will be saved in a metadata field called `_sourceCategory`.
 1. **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
 
@@ -79,7 +79,7 @@ To confirm events are being logged, you can compare the data in Sumo Logic to th
 
 A few known issues are due to limitations of the Google API and cannot be changed by Sumo Logic. 
 
-**Authentication Token Limit:** Google limits an application (such as Sumo Logic) to 25 active authentication tokens per Google Apps account. According to Google’s documentation, the oldest token is invalidated if a 26th token is created. However, during testing, we found that once the 26th token is issued, all previous 25 tokens become invalid. In this situation, the only workaround is to delete and recreate all Google Apps Audit Sources in Sumo Logic.
+**Authentication Token Limit:** Google limits an application (such as Sumo Logic) to 25 active authentication tokens per Google Apps account. According to Google’s documentation, the oldest token is invalidated if a 26th token is created. However, during testing, we found that once the 26th token is issued, all previous 25 tokens become invalid. In this situation, the only workaround is to delete and recreate all Google Apps Audit sources in Sumo Logic.
 
 **Duplicate records:** The following situations might result in the collection of duplicate log messages:
 
@@ -94,7 +94,7 @@ To provide feedback on these limitations, and known issues, contact Google sup
 
 ### Access Tokens
 
-An access token is granted by a third party service, such as Google Workspace, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Google Workspace Apps Audit Source.
+An access token is granted by a third party service, such as Google Workspace, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Google Workspace Apps Audit source.
 
 ### Subscription Watchpoints
 

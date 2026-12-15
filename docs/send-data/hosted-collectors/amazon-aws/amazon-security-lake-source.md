@@ -48,13 +48,13 @@ To create a subscriber in Amazon Security Lake Console, follow the steps below:
 1. Navigate to the Subscribers tab on the left and select the recently created Subscriber.
 1. Copy and secure the AWS Role ID of the subscriber, you'll need it in later steps. <br/> <img src={useBaseUrl('img/send-data/aws-role-id.png')} alt="AWS role ID" width="600"/>
 
-You're all set to add a new Amazon Security Lake Source to your Sumo Logic account.
+You're all set to add a new Amazon Security Lake source to your Sumo Logic account.
 
 ### Step 3. Create Amazon Security Lake Source in Sumo Logic
 
 When you create an Amazon Security Lake source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To create an Amazon Security Lake Source, follow the steps below:
+To create an Amazon Security Lake source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the **Collectors page** click **Add Source** next to a hosted collector.
 1. Select an existing hosted collector or the one you have just created.
@@ -73,7 +73,7 @@ To create an Amazon Security Lake Source, follow the steps below:
     :::note
     Remember to copy and secure the subscription endpoint. If you closed the window and could not copy the URL, do not worry. Click the **Edit** button under the list of sources and copy the URL.
     :::
-1. Optional: You can create any **Processing Rules** that you want for the Source. For more information, see [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
+1. Optional: You can create any **Processing Rules** that you want for the source. For more information, see [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 
 The next step is to update your Amazon Security Lake subscriber to fill in the subscriber endpoint on the Subscribers page.
 

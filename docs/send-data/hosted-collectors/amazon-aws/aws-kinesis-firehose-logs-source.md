@@ -13,7 +13,7 @@ An AWS Kinesis Firehose for Logs Source allows you to ingest CloudWatch logs or
 
 Amazon Kinesis Data Firehose is an AWS service that can reliably load streaming data into any analytics platform, such as Sumo Logic. It is a fully managed service that automatically scales to match the throughput of data and requires no ongoing administration. With Kinesis Data Firehose, you do not need to write applications or manage resources. You configure your AWS service logs like VPC flow logs to send logs to AWS CloudWatch that can then stream logs to Kinesis Data Firehose which automatically delivers the logs to your Sumo Logic account. This eliminates the need for creating separate log processors or forwarders such as AWS Lambda functions, that are limited by time out, concurrency, and memory limits.
 
-The following diagram shows the flow of data with an AWS Kinesis Firehose for Logs Source:
+The following diagram shows the flow of data with an AWS Kinesis Firehose for Logs source:
 
 <img src={useBaseUrl('img/send-data/kinesis-architecture.png')} alt="A diagram showing the flow of logs from AWS CloudWatch to Sumo Logic via Kinesis Firehose" style={{border: '1px solid gray'}} width="800" />
 
@@ -31,7 +31,7 @@ You can use Terraform to provide an AWS Kinesis Firehose for Logs source with th
 
 ## Create an AWS Kinesis Firehose for Logs Source
 
-When you create an AWS Kinesis Firehose for Logs Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Kinesis Firehose for Logs source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To create an AWS Kinesis Firehose for Logs Source:
 
@@ -39,7 +39,7 @@ To create an AWS Kinesis Firehose for Logs Source:
 1. On the Collectors page, click **Add Source** next to a hosted collector.
 1. Select **AWS Kinesis Firehose for Logs Source**. <br/><img src={useBaseUrl('img/send-data/AWS-Kinesis-Firehost-for-Logs-Icon.png')} alt="AWS Kinesis Firehose for Logs Source icon" style={{border: '1px solid gray'}} width="100" />
 
-1. Enter a **Name** for the Source. A description is optional.<br/><img src={useBaseUrl('img/send-data/AWS-Kinesis-logs-source.png')} alt="AWS Kinesis logs source options" style={{border: '1px solid gray'}} width="600" />
+1. Enter a **Name** for the source. A description is optional.<br/><img src={useBaseUrl('img/send-data/AWS-Kinesis-logs-source.png')} alt="AWS Kinesis logs source options" style={{border: '1px solid gray'}} width="600" />
 
 1. (Optional) The **Enable S3 Replay** option allows you to collect any logs that were deemed undelivered by Kinesis.<br/><img src={useBaseUrl('img/send-data/s3-replay-enabled-on-Kinesis-Logs-Source.png')} alt="S3 replay enabled in Kinesis Logs Source options" style={{border: '1px solid gray'}} width="500" />  
 
@@ -53,7 +53,7 @@ To create an AWS Kinesis Firehose for Logs Source:
     Do not use the same bucket and prefix for different Kinesis Sources. We cannot differentiate logs from multiple Kinesis Data Firehoses.
     :::
 
-1. (Optional) For **Source Host **and** Source Category**, enter any string to tag the output collected from the Source. (Category metadata is stored in a searchable field called _sourceCategory.)    
+1. (Optional) For **Source Host **and** Source Category**, enter any string to tag the output collected from the source. (Category metadata is stored in a searchable field called _sourceCategory.)    
 
 1. **SIEM Processing**. Check the checkbox to forward your data to Cloud SIEM.    
 
@@ -75,8 +75,8 @@ To create an AWS Kinesis Firehose for Logs Source:
    * **Enable One Message Per Request.** Select this option if you'll be sending a single message with each HTTP request. For more information, see [Multiline options in HTTP sources](/docs/send-data/hosted-collectors/http-source/logs-metrics). 
 
 1. **Processing Rules for Logs.** Configure desired filters—such as include, exclude, hash, or mask—as described in Create a Processing Rule. Processing rules are applied to log data, but not to metric data. Note that while the Sumo Logic service will receive your data, data ingestion will be performed in accordance with the regular expressions you specify in processing rules.    
-1. When you are finished configuring the Source, click **Save**.    
-1. Copy the provided URL for the Source. You'll provide this to AWS in the next section.<br/><img src={useBaseUrl('img/send-data/http-source-address.png')} alt="HTTP Source Address dialog" style={{border: '1px solid gray'}} width="400" />
+1. When you are finished configuring the source, click **Save**.    
+1. Copy the provided URL for the source. You'll provide this to AWS in the next section.<br/><img src={useBaseUrl('img/send-data/http-source-address.png')} alt="HTTP Source Address dialog" style={{border: '1px solid gray'}} width="400" />
 
 ## Set up CloudWatch to stream logs to Kinesis Data Firehose
 
@@ -88,7 +88,7 @@ You can use the AWS console or our CloudFormation Template.
 
 1. Follow these steps from AWS to set up a [CloudWatch Logs subscription](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html#FirehoseExample) to send any incoming log events that match defined filters to your Amazon Kinesis Data Firehose delivery stream.
 
-1. Use the [**Create Delivery Stream** wizard](https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html#create-destination-http) to configure Firehose to deliver logs to Sumo Logic. You will provide the wizard with the Source URL you copied after creating the AWS Kinesis Firehose for Logs Source.
+1. Use the [**Create Delivery Stream** wizard](https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html#create-destination-http) to configure Firehose to deliver logs to Sumo Logic. You will provide the wizard with the Source URL you copied after creating the AWS Kinesis Firehose for Logs source.
 
 ### CloudFormation Template
 
@@ -97,7 +97,7 @@ Download <a href={useBaseUrl('files/KinesisFirehoseCWLogs.template.yaml')} targe
 When you [Specify a stack name and parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-parameters.html) on the AWS CloudFormation console you'll provide the following:
 
 * Stack name
-* Sumo Logic Source endpoint URL provided when you created the AWS Kinesis Firehose for Logs Source.
+* Sumo Logic Source endpoint URL provided when you created the AWS Kinesis Firehose for Logs source.
 * S3 path prefix (this is the prefix under which all failed logs will go in the S3 bucket).
 
 ### Subscribe AWS Kinesis Firehose to CloudWatch Log Groups

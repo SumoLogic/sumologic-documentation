@@ -20,7 +20,7 @@ If you believe some data that was uploaded to a source was not ingested, check t
 
 ## Client not sending data
 
-You can use Live Tail to check whether a specific HTTP Source is receiving data. For instructions, see [Live Tail](/docs/search/live-tail). If a Source is not receiving data, the problem may be:
+You can use Live Tail to check whether a specific HTTP source is receiving data. For instructions, see [Live Tail](/docs/search/live-tail). If a source is not receiving data, the problem may be:
 
 * You are sending log data that is encoded in an unsupported format or has been compressed using an unsupported method. HTTP sources support UTF-8 data only. The supported compression methods are gzip and deflate.
 * Your HTTP request is malformed. For more information, see upload [logs](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-logs) and [metrics](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).
@@ -54,7 +54,7 @@ To resolve the problem, report the problem to Heroku support, and provide the qu
 
 ## Ingest Budgets
 
- When an Ingest Budget instructs a hosted collector to stop collecting data, HTTP Sources will drop data requests and still return a `200` response.
+ When an Ingest Budget instructs a hosted collector to stop collecting data, HTTP sources will drop data requests and still return a `200` response.
 
 ## Missing or unsupported Content-Type header
 

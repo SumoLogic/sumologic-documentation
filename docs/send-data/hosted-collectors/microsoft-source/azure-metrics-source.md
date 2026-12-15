@@ -7,7 +7,7 @@ description: Learn how to collect Azure metrics.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Azure Metrics Source is used to collect all available metrics from Azure Monitor into Sumo Logic. To obtain a complete list of metrics that are collected using this source, refer to the [Azure Documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/metrics-index#supported-metrics-and-log-categories-by-resource-type).
+Azure Metrics source is used to collect all available metrics from Azure Monitor into Sumo Logic. To obtain a complete list of metrics that are collected using this source, refer to the [Azure Documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/metrics-index#supported-metrics-and-log-categories-by-resource-type).
 
 import TerraformLink from '../../../reuse/terraform-link.md';
 
@@ -43,7 +43,7 @@ The Azure Metrics Source requires you to provide **Tenant Id**, **Client Id**
 
 When you create a Azure Metrics source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure the Azure Metrics Source:
+To configure the Azure Metrics source:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the collectors page, click **Add Source** next to a hosted collector.
      :::note
@@ -95,7 +95,7 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/host
 
 ### Unable to authenticate to Azure
 
-During Source creation, if you encounter errors such as `Unable to get subscriptions. Please check credentials.` or `Unable to authenticate to Azure`. 
+During source creation, if you encounter errors such as `Unable to get subscriptions. Please check credentials.` or `Unable to authenticate to Azure`. 
 
 To rectify this ensure you verify your credentials are valid in the Azure portal by following the below steps:
 
@@ -103,7 +103,7 @@ To rectify this ensure you verify your credentials are valid in the Azure portal
 1. Navigate to app registrations and locate the app that was created during the **Deploy to Azure** process.
 1. Go to **Certificates & Secrets**.
 1. Ensure that a valid **Client Secret** exists. If no secret is present or the existing one has expired, create a new Client Secret.
-1. Retry the Source creation process using the updated credentials.
+1. Retry the source creation process using the updated credentials.
 
 ### Subscriptions not present in the View Subscriptions list
 
@@ -128,19 +128,19 @@ If you continue to experience throttling, reach out to Sumo Logic Support for as
 
 ## Best practices
 
-The Sumo Logic Azure Metrics Source uses the Azure Monitor API to retrieve metrics from your Azure environment. Following the best practices below will help reduce the number of API requests, avoid hitting Microsoft’s API throttling limits, and ensure efficient and reliable metric collection.
+The Sumo Logic Azure Metrics source uses the Azure Monitor API to retrieve metrics from your Azure environment. Following the best practices below will help reduce the number of API requests, avoid hitting Microsoft’s API throttling limits, and ensure efficient and reliable metric collection.
 
 ### Limit one source per subscription
 
-Microsoft enforces API throttling for each subscription. Since each Sumo Logic Azure Metrics Source sends independent requests to the Azure Monitor API, Sumo Logic strongly recommends you to use only one Azure Metrics Source per Azure subscription.
+Microsoft enforces API throttling for each subscription. Since each Sumo Logic Azure Metrics source sends independent requests to the Azure Monitor API, Sumo Logic strongly recommends you to use only one Azure Metrics source per Azure subscription.
 
 :::note
-A single Sumo Logic Source can collect metrics from multiple Azure subscriptions without issue. However, avoid assigning more than one Source to collect from the same subscription, as this may lead to throttling.
+A single Sumo Logic source can collect metrics from multiple Azure subscriptions without issue. However, avoid assigning more than one source to collect from the same subscription, as this may lead to throttling.
 :::
 
 ### Increase the scan interval to reduce API load
 
-The scan interval determines how often the Azure Metrics Source queries the Azure Monitor API. Adjusting this interval can significantly impact API usage:
+The scan interval determines how often the Azure Metrics source queries the Azure Monitor API. Adjusting this interval can significantly impact API usage:
 - Shorter scan intervals (for example, 1 minute) result in more frequent API calls.
 - Longer scan intervals reduce the request rate, helping to avoid throttling—especially in environments with a high number of resources.
 
@@ -159,7 +159,7 @@ Increasing the scan interval does not reduce metric granularity. The frequency o
 
 ### Estimate API request rate per subscription
 
-The API request rate for the Azure Metrics Source depends on the scan interval and the number of resources in a subscription. Since Microsoft enforces API throttling per subscription, you can estimate the rate of requests made per subscription using the following formula:
+The API request rate for the Azure Metrics source depends on the scan interval and the number of resources in a subscription. Since Microsoft enforces API throttling per subscription, you can estimate the rate of requests made per subscription using the following formula:
 
 `(CEILING((T / 50) / N) * N * (180 / S)) + (V * (144 / S))`
 
@@ -169,4 +169,4 @@ V = Total number of VMs (only for users collecting Virtual Machine Guest metrics
 N = Number of distinct namespaces with active resources  
 S = Scan Interval (in minutes)
 
-Understanding this rate helps you proactively configure your Sources to stay within Microsoft’s service limits and avoid interruptions due to throttling.
+Understanding this rate helps you proactively configure your sources to stay within Microsoft’s service limits and avoid interruptions due to throttling.

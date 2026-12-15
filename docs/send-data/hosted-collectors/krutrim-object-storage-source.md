@@ -12,7 +12,7 @@ import CollBegin from '../../reuse/collection-should-begin-note.md';
 
 Krutrim is a part of the Ola group’s AI computing stack, which provides S3-compatible object storage as part of its broader AI infrastructure and cloud platform.
 
-Sumo Logic can collect and analyze logs from Krutrim Object Storage using the existing Amazon Web Services S3 Source, since Krutrim implements the standard S3 API. This allows reuse of the same connector logic, authentication model, and ingestion pipeline with only a custom endpoint configuration specific to Krutrim.
+Sumo Logic can collect and analyze logs from Krutrim Object Storage using the existing Amazon Web Services S3 source, since Krutrim implements the standard S3 API. This allows reuse of the same connector logic, authentication model, and ingestion pipeline with only a custom endpoint configuration specific to Krutrim.
 
 This integration enables how Sumo Logic extends its existing S3 ingestion capabilities to support Krutrim and other S3-compatible storage systems with minimal changes, enabling centralized observability across multiple cloud providers while maintaining consistent data collection and analytics.
 
@@ -26,7 +26,7 @@ S3 compatibility enables seamless interoperability across storage providers by a
 
 ## Supported ingestion behavior
 
-- If you're editing the `Collection should begin` date on a Source the new date must be after the current `Collection should begin` date.
+- If you're editing the `Collection should begin` date on a source the new date must be after the current `Collection should begin` date.
 
  :::note
 
@@ -47,15 +47,15 @@ This ensures reliable and consistent ingestion without dependency on external ev
 1. Grant Sumo Logic access to the storage bucket.
 1. Ensure logs are being delivered to the Krutrim Object Storage bucket.
 1. Identify or create a hosted collector in Sumo Logic.
-    When you create a Krutrim Object Storage Source, you add it to a hosted collector. Before creating the Source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+    When you create a Krutrim Object Storage source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ## Create a Krutrim Object Storage Source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the **Collectors** page, click **Add Source** next to a hosted collector, either an existing hosted collector, or one you have created for this purpose.
 1. Select **Krutrim Object Storage**.
-1. Enter a name for the new Source. A description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from this Source. (Category metadata is stored in a searchable field called _sourceCategory.)
+1. Enter a name for the new source. A description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from this source. (Category metadata is stored in a searchable field called _sourceCategory.)
 1. **Region**. Select the appropriate region:
     - Bangalore (ap-south-1)
     - Hyderabad (ap-south-1)
@@ -66,7 +66,7 @@ This ensures reliable and consistent ingestion without dependency on external ev
    * Enter a relative value. To enter a relative value, click the **Collection should begin** field and press the delete key on your keyboard to clear the field. Then, enter a relative time expression, for example `-1w`. You can define when you want collection to begin in terms of months (M), weeks (w), days (d), hours (h), and minutes (m).
 
     :::note
-    If you paused the Source and want to skip some data when you resume, update the **Collection should begin** setting to a time after it was paused.
+    If you paused the source and want to skip some data when you resume, update the **Collection should begin** setting to a time after it was paused.
     :::
 
     :::note
@@ -77,4 +77,4 @@ This ensures reliable and consistent ingestion without dependency on external ev
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **Krutrim Access**. Enter the **Access ID** and **Secret Key.** See [Accessing Buckets](https://docs.cloud.olakrutrim.com/basics/core-infrastructure/storage/object-storage#accessing-buckets).
 1. **Log File Discovery**. Configure the **Scan Interval** from the dropdown to periodically scan your Krutrim Object Storage for new items. **Automatic** is recommended to not incur additional charges.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
