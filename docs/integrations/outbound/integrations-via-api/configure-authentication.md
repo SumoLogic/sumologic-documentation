@@ -68,11 +68,11 @@ These integrations execute without additional authentication:
 
 ## Troubleshooting general issues
 
-### Sumo Logic access key doesn't work
+### Sumo Logic access key does not work
 
 To resolve access key issues:
 * Confirm the Access ID and Access Key are correctly copied from the [Access Keys](/docs/manage/security/access-keys/) page.
-* Ensure your key has the **Default** scope and hasn't expired.
+* Ensure your key has the **Default** scope and has not expired.
 * Ensure permissions tied to your access key allow the specific integration actions being attempted.
 * If issues persist, regenerate your access key and retry.
 

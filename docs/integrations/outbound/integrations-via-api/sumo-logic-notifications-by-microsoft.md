@@ -30,7 +30,7 @@ Follow these steps to create the app registration:
 4. Under **Manage**, select **App registrations > New registration**.
 5. Enter a Name for your application. Users of your app might see this name, and you can change it later.
 6. Select **Register** to complete the initial app registration.
-7. Don't enter anything for **Redirect URI (optional)**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews/microsoft-ews-2.png')} style={{border:'1px solid gray'}} alt="/microsoft-ews" width="800"/>
+7. Do not enter anything for **Redirect URI (optional)**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews/microsoft-ews-2.png')} style={{border:'1px solid gray'}} alt="/microsoft-ews" width="800"/>
 
 When registration completes, the Azure portal displays the app registration's Overview pane, which includes its Application (client) ID. Also referred to as just client ID, this value uniquely identifies your application in the Microsoft identity platform.
 
@@ -102,7 +102,7 @@ Microsoft Graph (7)
 3. Populate the name and click **Create Key**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/sumo-logic-notifications-by-gmail/sumo-logic-notifications-by-gmail-3.png')} style={{border:'1px solid gray'}} alt="Sumo logic notifications" width="400"/>
 4. Copy the **Access ID** and **Access Key** and store them (temporally) into a text editor.
    :::note
-   They won't be available again once you close this screen.
+   They will not be available again once you close this screen.
    :::
 5. Click **Done** after you copied the Access ID and Access Key.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/sumo-logic-notifications/sumo-logic-notifications-4.png')} style={{border:'1px solid gray'}} alt="Sumo logic notifications" width="400"/>
 

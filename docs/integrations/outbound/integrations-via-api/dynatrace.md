@@ -134,7 +134,7 @@ To be authenticated to use the Dynatrace API, you need a valid access token. To 
 1. In the "Dynatrace menu", select **Access tokens**.
 2. Select **Generate new token**.
 3. Enter a name for your token.   
-   Dynatrace doesn't enforce unique token names. You can create multiple tokens with the same name. Be sure to provide a meaningful name for each token you generate. Proper naming helps you to efficiently manage your tokens and perhaps delete them when they're no longer needed.
+   Dynatrace does not enforce unique token names. You can create multiple tokens with the same name. Be sure to provide a meaningful name for each token you generate. Proper naming helps you to efficiently manage your tokens and perhaps delete them when they're no longer needed.
 4. Select the required scopes for the token.
 5. Select **Generate**.
 6. Copy the generated token to the clipboard. Store the token in a password manager for future use. 

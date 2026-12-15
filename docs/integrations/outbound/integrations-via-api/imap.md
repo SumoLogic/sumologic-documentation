@@ -25,7 +25,7 @@ Allows you to connect your mailbox with Cloud SOAR and receive mail via IMAP pro
 [Create a Sumo Logic access key](/docs/manage/security/access-keys/#create-an-access-key) and copy the resulting **Access ID** and **Access Key**. Store the ID and access key (temporally) into a text editor.
 
 :::note
-The ID and key won't be available again once you close the confirmation screen.
+The ID and key will not be available again once you close the confirmation screen.
 :::
 
 ## Configure IMAP in Cloud SOAR
@@ -54,7 +54,7 @@ import AccessKey from '../../../reuse/automation-service/access-key.md';
 * <IntegrationTimeout/>
 * **Do not allow trusted certificates**. Select to allow untrusted certificates.
 
-* **Mailbox Account**. Enter the mailbox account. Only required if the username isn't already an email address (for example, when for username `admin` the mailbox account is `admin@test.com`).
+* **Mailbox Account**. Enter the mailbox account. Only required if the username is not already an email address (for example, when for username `admin` the mailbox account is `admin@test.com`).
 * <CloudSOARAPIURL/>
 * <AccessID/>
 * <AccessKey/>
