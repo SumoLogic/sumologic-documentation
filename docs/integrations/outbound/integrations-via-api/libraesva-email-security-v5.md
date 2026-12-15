@@ -15,13 +15,13 @@ Libraesva Email Security V5 is active defense against phishing, 0-day malware, i
 
 * **Get URLsand Report** *(Enrichment)* - Retrieve the collection of Sandbox/Urlsand resources.
 * **Get Current User** *(Enrichment)* - Retrieve the collection of User resources.
-* **Get Whitelist** *(Enrichment)* - Retrieve the collection of Whitelist resources.
-* **Get Blacklist** *(Enrichment)* - Retrieve the collection of Blacklist resources.
+* **Get Allowlist** *(Enrichment)* - Retrieve the collection of Allowlist resources.
+* **Get Denylist** *(Enrichment)* - Retrieve the collection of Denylist resources.
 * **List Valid Recipients** *(Enrichment)* - Retrieve the collection of ValidRecipient resources.
 * **Search Email** *(Enrichment)* - Retrieve the collection of Message resources.
 * **Get Quicksand Report** *(Enrichment)* - Retrieve the collection of Sandbox/Quicksand resources.
-* **Add to Blacklist** *(Containment)* - Creates a Blacklist resource.
-* **Remove From Blacklist** *(Containment)* - Removes the Blacklist resource.
+* **Add to Denylist** *(Containment)* - Creates a Denylist resource.
+* **Remove From Denylist** *(Containment)* - Removes the Denylist resource.
 * **Generate Token** *(Enrichment)* - Generate token to populate the integration resource.
 * **Get Message** *(Enrichment)* - Retrieves a Message resource.
 * **Download Attachment Content** *(Enrichment)* - Fetch message attachment content or download attachment to incident attachments.

@@ -17,7 +17,7 @@ SpiderFoot's 200+ modules feed each other in a publisher/subscriber model to ens
 * Email address, phone number and human name extraction
 * Bitcoin and Ethereum address extraction
 * Bitcoin and Ethereum address extraction
-* Threat intelligence and Blacklist queries
+* Threat intelligence and Denylist queries
 * API integration with SHODAN, HaveIBeenPwned, GreyNoise, AlienVault, SecurityTrails, etc.
 * Social media account enumeration
 * S3/Azure/Digitalocean bucket enumeration/scraping
