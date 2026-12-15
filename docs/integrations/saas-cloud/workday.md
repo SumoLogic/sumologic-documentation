@@ -166,7 +166,7 @@ The **Workday - API Activity** dashboard gives you insight into all analytics fo
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-APIActivity1.png')} alt="workday dashboards" />
 
-The API activity dashboard populates if there is any API activity happening in their tenant. If there aren't any Workday rest APIs (not SOAP) they are using, they can verify this by going to the User Activity report in their Workday tenant and running the report with the following filters.
+The API activity dashboard populates if there is any API activity happening in their tenant. If there are not any Workday rest APIs (not SOAP) they are using, they can verify this by going to the User Activity report in their Workday tenant and running the report with the following filters.
 
 Task contains `api/` and System Account is not equal to `SumoLogic_ISU`.
 
