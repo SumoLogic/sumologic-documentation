@@ -5,7 +5,7 @@ description: Data Forwarding rules forward data collected from an installed coll
 ---
 
 
-A data forwarding rule specifies how data is forwarded from an Sumo Logic installed collector source to non-Sumo Logic destinations, so that data is made available immediately to all the systems that need to consume it. Data forwarding rules are processed after all other processing rules.
+A data forwarding rule specifies how data is forwarded from a Sumo Logic installed collector source to non-Sumo Logic destinations, so that data is made available immediately to all the systems that need to consume it. Data forwarding rules are processed after all other processing rules.
 
 For instructions on how to use the Sumo Logic web app to configure data forwarding rules, see [Forward data from an installed collector](/docs/manage/data-forwarding).
 

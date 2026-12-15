@@ -57,7 +57,7 @@ The Azure-Sumo Logic pipelines for Azure log and metric collection use event hub
 
 ### Logs
 
-You need to create a Event Hub namespace and Event Hub instance in Azure in the same region as the resource being monitored, configures a Shared Access Policy to the newly created Event Hub instance which is then used to configure a Azure Event Hubs source to a Hosted Collector. Then, you can start pushing your monitoring data from Azure Monitor into Event Hub (created manually) by configuring Diagnostic Settings on your azure resource.
+You need to create a Event Hub namespace and Event Hub instance in Azure in the same region as the resource being monitored, configures a Shared Access Policy to the newly created Event Hub instance which is then used to configure a Azure Event Hubs source to a hosted collector. Then, you can start pushing your monitoring data from Azure Monitor into Event Hub (created manually) by configuring Diagnostic Settings on your azure resource.
 
 For detailed instructions, refer [Azure Event Hubs Source for Logs](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source).
 

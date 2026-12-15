@@ -14,9 +14,9 @@ Oracle Cloud supports the export of Oracle Cloud Infrastructure (OCI) Service lo
 
 ### Configure a hosted collector and HTTP source
 
-This section shows you how to set up a Hosted Collector and specify a Sumo Logic source.
+This section shows you how to set up a hosted collector and specify a Sumo Logic source.
 
-1. Configure a Hosted Collector or skip to the next step if you are using an existing Sumo Logic hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a hosted collector or skip to the next step if you are using an existing Sumo Logic hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an HTTP Logs and Metrics source under the hosted collector. For instructions, see [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the HTTP Source URL.
 
 

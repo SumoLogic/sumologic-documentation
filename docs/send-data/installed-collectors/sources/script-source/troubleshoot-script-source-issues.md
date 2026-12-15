@@ -10,11 +10,11 @@ This document covers common issues with Script sources not ingesting log data. 
 
 To check the status of a Script source, you can look at the **Manage Data > Collection** tab of Sumo Logic. If you need more information about the reason a Script source is not generating log data, you can look at the collector's logs to help identify what needs to change.
 
-## Checking the collectors Tab to verify a Source's Operation
+## Checking the Collectors tab to verify a source's operation
 
 The simplest way to confirm that a source is online, connected to Sumo Logic, and is collecting data is to check the status of the source in the Collectors tab. Note that if the source has been configured to run a script once daily and that time has not yet occurred the source will not yet be online.
 
-To view source status in the Collectors Tab:
+To view source status in the Collectors tab:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Scroll to the name of the collector hosting the Script source.

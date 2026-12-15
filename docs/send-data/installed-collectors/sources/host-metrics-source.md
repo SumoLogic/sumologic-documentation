@@ -14,7 +14,7 @@ This topic describes how to set up a host metrics source, and lists the metrics 
 Host Metrics are available on collector versions 19.155 and later.
 :::
 
-You'll need an Sumo Logic installed collector to set up a host metrics source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
+You'll need a Sumo Logic installed collector to set up a host metrics source. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for instructions on installing collectors. After your collector and sources are installed, you can install the Host Metrics App with preconfigured searches and Dashboards, to analyze your metrics data.
 
 ## Permission Requirements
 

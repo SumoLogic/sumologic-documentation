@@ -42,7 +42,7 @@ The Docker Logging Driver is supported with Docker Version 18.03.0-ce or higher.
 
 ### Installed collector on Docker Host
 
-In this method, you run an Installed Collector on each Docker host machine and use Sumo Logic sources for Docker, as described on Collect Logs and Stats from Docker. 
+In this method, you run an installed collector on each Docker host machine and use Sumo Logic sources for Docker, as described on Collect Logs and Stats from Docker. 
 
 The Docker Logs source collects logs from the containers running on the host and events from the Docker daemon. The Docker Stats source collects container metrics.
 

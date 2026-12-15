@@ -70,7 +70,7 @@ The Event Hub does not have to be in the same subscription as the resource sendi
 
 ### Source configuration
 
-When you create an Azure Event Hubs source, you add it to a Hosted Collector. Before creating the source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
+When you create an Azure Event Hubs source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
 
 To configure an Azure Event Hubs source:
 

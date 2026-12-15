@@ -16,7 +16,7 @@ Follow the steps in this topic to install or uninstall a collector on  macOS. 
 * 8GB disk space
 
 :::note
-If your machine has already had an Sumo Logic installed collector installed in the past and you want a fresh install, you'll need to delete the previously installed base application folder path `/Application/Sumo Logic Installer` before installing.
+If your machine has already had a Sumo Logic installed collector installed in the past and you want a fresh install, you'll need to delete the previously installed base application folder path `/Application/Sumo Logic Installer` before installing.
 :::
 
 ## Download

@@ -6,7 +6,7 @@ description: Enhanced file system security protects the log cache and configurat
 
 
 
-The log cache and configuration files for an Sumo Logic installed collector can contain sensitive information. To address possible security issues associated with the cache and configuration files, collector release 19.170 introduces an enhanced file system security mode for collector installation.
+The log cache and configuration files for a Sumo Logic installed collector can contain sensitive information. To address possible security issues associated with the cache and configuration files, collector release 19.170 introduces an enhanced file system security mode for collector installation.
 
 The enhanced security mode protects the collector installation folder at the file system level. When enabled, only the users in the **sumologic_collector** group have access to the collector folder.
 
