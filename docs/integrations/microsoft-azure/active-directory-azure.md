@@ -34,7 +34,7 @@ To set up the logs collection in Sumo Logic:
     1. Select **+ Add diagnostic setting** to create a new integration or select **Edit setting** for an existing integration.
     1. Enter a **Diagnostic setting name**. If you're editing an existing integration, you cannot change the name.
     1. Select the log categories that you want to stream ([Audit and Sign-in logs](https://docs.microsoft.com/en-us/azure/active-directory/reporting-azure-monitor-diagnostics-overview#supported-reports)).
-    1. Select the **Stream to an event hub** check box.
+    1. Select the **Stream to an event hub** checkbox.
     1. Select the Azure subscription, event hubs namespace, and event hub where you want to route the logs.<br/><img src={useBaseUrl('img/integrations/microsoft-azure/diagnostic-setting.png')} style={{border: '1px solid gray'}} alt="Diagnostic setting" width="800"/>
 
 When you configure the event hubs source, define your source category to ease the querying process. A hierarchical approach allows you to make use of wildcards. For example: `Azure/AAD/Logs`.
