@@ -9,13 +9,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 Use the instructions in this topic to preconfigure a machine to work
 with the Remote Windows Performance Monitor Log source.
 
-## Domain user and Collector setup
+## Domain user and collector setup
 
-In order to setup the Collector to pull windows perfmon logs, there
-are some prerequisite tasks you must perform:
+To setup the collector to pull windows perfmon logs, there
+are some prerequisite tasks you need to perform:
 
-* The Collector must belong to the same domain as the systems it's going to collect from.
-* You must create a domain user, who also belongs to local administrator group on the target machine.
+* The collector needs to belong to the same domain as the systems it's going to collect from.
+* You need to create a domain user, who also belongs to local administrator group on the target machine.
 * Windows firewall must be configured to allow RPC connections inbound.
 * Remote Registry service must be running.
 * NetBIOS over TCP/IP must be enabled.
@@ -48,7 +48,7 @@ Create a domain user, who belongs to the local administrator group on the target
    * TCP Port 445 (Windows shares)
    * UDP 137
    * UDP 138
-1. Click **Next**, then enter the IP restrictions (optional, but more secure). The local address should be the network address the Collector will connect to. The remote address should be the IP address the collect will use to talk to this Windows system. In the following screenshot, it's set to Any IP address. <br/><img src={useBaseUrl('img/send-data/new_rule.png')} alt="Enter the IP restrictions " style={{border: '1px solid gray'}} width="500" />
+1. Click **Next**, then enter the IP restrictions (optional, but more secure). The local address should be the network address the collector will connect to. The remote address should be the IP address the collect will use to talk to this Windows system. In the following screenshot, it's set to Any IP address. <br/><img src={useBaseUrl('img/send-data/new_rule.png')} alt="Enter the IP restrictions " style={{border: '1px solid gray'}} width="500" />
 1. Click **Next**, then Select **Allow the connection**. <br/><img src={useBaseUrl('img/send-data/allow_connection.png')} alt="Select Allow the connection" style={{border: '1px solid gray'}} width="500" />
 1. Click **Next**, then select the **Domain**. <br/><img src={useBaseUrl('img/send-data/aws_firewall.png')} alt="Select the domain" style={{border: '1px solid gray'}} width="500" /> 
      :::note
@@ -56,14 +56,14 @@ Create a domain user, who belongs to the local administrator group on the target
      :::
 1. Give the rule a name, for example, "Allow Sumo Logic Collector IN".
 
-## Grant Admin full control to Registry Key
+## Grant admin full control to registry key
 
 1. Launch **regedit.exe** as Administrator.  
 1. Find the following registry key: `HKEY_CLASSES_ROOT\CLSID{76A64158-CB41-11D1-8B02-00600806D9B6}`  
 1. Right-click and select **Permissions**.<br/><img src={useBaseUrl('img/send-data/reg_perms.png')} alt="Select permissions" style={{border: '1px solid gray'}} width="500" />
 1. Click **Advanced**.<br/><img src={useBaseUrl('img/send-data/reg_perms_adv.png')} alt="Click Advanced" style={{border: '1px solid gray'}} width="400" />
 1. Click the **Owner** tab, and set the new owner as Administrators (group). 
-1. Click **Apply**. By default, windows sets the owner to Trustednstaller, which doesn't work. We switch it to be owned by the Administrators group, which your user is a "MemberOf".<br/><img src={useBaseUrl('img/send-data/reg_perms_admin.png')} alt="Click Apply" style={{border: '1px solid gray'}} width="600" />
+1. Click **Apply**. By default, windows sets the owner to Trustednstaller, which does not work. We switch it to be owned by the Administrators group, which your user is a "MemberOf".<br/><img src={useBaseUrl('img/send-data/reg_perms_admin.png')} alt="Click Apply" style={{border: '1px solid gray'}} width="600" />
 1. Click **OK**. You will be returned to the main permissions page and set the new owner, Administrators, to have full control of this object:<br/><img src={useBaseUrl('img/send-data/reg_perms_full.png')} alt="Click OK" style={{border: '1px solid gray'}} width="400" />
 1. Click **OK**.
 1. Repeat steps 3-9 for the following registry key (if it exists):
@@ -72,13 +72,13 @@ Create a domain user, who belongs to the local administrator group on the target
 
 1. Finally, from **services.msc**, restart Remote Registry Service. 
 
-These registry key changes are necessary because Sumo Logic leverages Jinterop, a Java-DCOM bridge, to communicate with the remote machine and gather perf logs via WMI through DCOM. Several major software vendors have documented a requirement to make a similar change in order to allow script access. 
+These registry key changes are necessary because Sumo Logic leverages Jinterop, a Java-DCOM bridge, to communicate with the remote machine and gather perf logs via WMI through DCOM. Several major software vendors have documented a requirement to make a similar change to allow script access. 
 
 The reason that the key's owner is changed from Trustedinstaller to Administrators is so that Sumo Logic can grant Administrators full control. If you can directly grant Administrators full control via GPO, you can skip this step. You can also change the owner back to Trustedinstaller afterwards.
 
 ## Troubleshooting
 
-The Collector comes with a PowerShell script that can be used to verify or apply the above configuration automatically on a list of remote systems. The script is located in the Collector installation directory, at `.\powershell\perfmon\sumo-remote-collector-config.ps1`. A detailed usage page can be seen by running the command `Get-Help .\sumo-remote-collector-config.ps1 -Full` from the script's directory.
+The collector comes with a PowerShell script that can be used to verify or apply the above configuration automatically on a list of remote systems. The script is located in the collector installation directory, at `.\powershell\perfmon\sumo-remote-collector-config.ps1`. A detailed usage page can be seen by running the command `Get-Help .\sumo-remote-collector-config.ps1 -Full` from the script's directory.
 
 The following command checks for connectivity based on user permissions,firewalls, or registry keys:
 
@@ -105,14 +105,14 @@ C:\Program Files\Sumo Logic Collector\powershell\perfmon\sumo-remote-collector-c
 1. Click **Enable NetBIOS Over TCP/IP**.
 1. Click **OK** and exit the settings.
 
-## Validating Dynamic RPC Port Access Through Firewalls
+## Validating dynamic RPC port access through firewalls
 
 On Windows Vista and 2008+, the default dynamic port range is 49152-65535. On older Windows systems, the default dynamic port range is 1025-5000.
 
 Make sure that:
 
 1. The firewall is properly configured on the remote machine. Dynamic port ranges must be open. 
-1. If the remote machine IP is mapped to the range (10.\*.\*.\*, 172.16\>31.\*.\*, 192.168.\*.\*) and the Collector machine is not in the same private network then the remote machine will not be accessible. 
+1. If the remote machine IP is mapped to the range (10.\*.\*.\*, 172.16\>31.\*.\*, 192.168.\*.\*) and the collector machine is not in the same private network then the remote machine will not be accessible. 
 1. Run port query to check if the remote machine ip:port is listening.
 
 Download https://www.microsoft.com/en-us/download/details.aspx?id=17148

@@ -31,7 +31,7 @@ As of version 3 of the Chart, Fluent Bit and Fluentd were replaced by the OpenTe
 
 OpenTelemetry cannot collect Prometheus recording rule metrics. The new version therefore stops collecting recording rule metrics and updates will be made to the Kubernetes App to remove these metrics. See the [scraped metrics reference](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/scraped-metrics.md#aggregations-removed) for instructions on how to recover these recording rule metrics in Sumo Logic.
 
-### Drop Histogram metrics
+### Drop histogram metrics
 
 Histogram metrics are not collected for any version later than 4.9.0. You can collect these metrics with an allowlist (regex) using the following key: `sumologic.metrics.allowHistogramRegex`
 
@@ -101,9 +101,9 @@ kubectl apply -f https://raw.githubusercontent.com/open-telemetry/opentelemetry-
 
 ### Use OTLP sources by default
 
-This Helm Chart automatically creates the necessary Collector and Sources in Sumo Logic. Up until this point, these were generic HTTP sources accepting data in different formats. As Sumo Logic now has native support for the OTLP protocol used by OpenTelemetry, we've decided to switch to using these new sources by default. This is a completely transparent change **unless** you use the `_sourceName` or `_source` fields in your Sumo Logic queries.
+This Helm Chart automatically creates the necessary collector and sources in Sumo Logic. Up until this point, these were generic HTTP sources accepting data in different formats. As Sumo Logic now has native support for the OTLP protocol used by OpenTelemetry, we've decided to switch to using these new sources by default. This is a completely transparent change **unless** you use the `_sourceName` or `_source` fields in your Sumo Logic queries.
 
-### Use Routing connector from release 4.19 onwards (breaking change)
+### Use routing connector from release 4.19 onwards (breaking change)
 
 Starting from release 4.19, the Routing connector is used by default. This connector is a replacement for the existing routing processor. Routing processor has been deprecated and removed from the `otel-collector-contrib`. If your Kubernetes config is still referring to those configurations, you need to update it to use the Routing connector.
 
@@ -164,13 +164,13 @@ Routing configurations are still defined under `sumologic.logs.otelcol.routing.t
 
 Internally, Sumo Logic Helm Chart will convert this configuration into Routing connector configurations.
 
-## Metrics Server source chart changed
+## Metrics server source chart changed
 
 Starting from version 4.26.0, We have changed our Bitnami based metrics server to the open source Metrics Server.
 
 ### How to upgrade
 
-The default configurations for metrics-server has been changed. If you have overridden any values under metrics-server.* in your local values.yaml, please migrate them to new naming convention.
+The default configurations for metrics-server has been changed. If you have overridden any values under metrics-server.* in your local values.yaml, migrate them to new naming convention.
 Example:
 ```yaml
 metrics-server:
@@ -184,5 +184,5 @@ metrics-server:
   args: --types=InternalIP
 ```
 
-There are some other configs changed in new metrics server, please refer metrics-server.* in [readme](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/deploy/helm/sumologic/README.md)
+There are some other configs changed in new metrics server, refer metrics-server.* in [readme](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/deploy/helm/sumologic/README.md)
 

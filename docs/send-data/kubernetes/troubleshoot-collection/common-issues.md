@@ -6,7 +6,7 @@ description: Troubleshoot common Kubernetes collection issues such as missing me
 
 Here's how to troubleshoot common Kubernetes collection issues such as missing metrics, unhealthy pods, Prometheus errors, and OpenTelemetry configuration problems.
 
-## Missing metrics - cannot see cluster in Explore
+## Missing metrics - cannot see cluster in explore
 
 If you are not seeing metrics coming in to Sumo Logic or/and your cluster is not showing up in the [Explore](/docs/observability/kubernetes/monitoring#open-kubernetes-views) it is most likely due to the fact that Prometheus pod is not running.
 
@@ -84,7 +84,7 @@ helm upgrade collection sumologic/sumologic --reuse-values --version=<RELEASE-VE
 
 ## Missing `kube-controller-manager` or `kube-scheduler` metrics
 
-There’s an issue with backwards compatibility in the current version of the kube-prometheus-stack helm chart that requires us to override the selectors for kube-scheduler and kube-controller-manager in order to see metrics from them. If you are not seeing metrics from these two targets, you can use the following config.
+There’s an issue with backwards compatibility in the current version of the kube-prometheus-stack helm chart that requires us to override the selectors for kube-scheduler and kube-controller-manager to see metrics from them. If you are not seeing metrics from these two targets, you can use the following config.
 
 ```yaml
 kube-prometheus-stack:
@@ -114,7 +114,7 @@ If you receive errors similar to below, this typically points to a schema (CRD) 
 unmarshal errors: field collector_selector not found in type config.Config
 ```
 
-## HorizontalPodAutoscaler (Metrics Server Disabled)
+## HorizontalPodAutoscaler (metrics server disabled)
 
 If you receive warning events similar to below, this typically means that the HorizontalPodAutoscaler (HPA) cannot connect to the metrics-server or the metrics-server is disabled.
 
@@ -243,7 +243,7 @@ If the OpenTelemetry operator is restarting after upgrade, and the following err
 {"level":"error","ts":"2024-01-10T09:32:24Z","logger":"controller-runtime.source.EventHandler","msg":"if kind is a CRD, it should be installed before calling Start","kind":"OpAMPBridge.opentelemetry.io","error":"no matches for kind \"OpAMPBridge\" in version \"opentelemetry.io/v1alpha1\"","stacktrace":"sigs.k8s.io/controller-runtime/pkg/internal/source.(*Kind).Start.func1.1\n\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/source/kind.go:63\nk8s.io/apimachinery/pkg/util/wait.loopConditionUntilContext.func2\n\t/home/runner/go/pkg/mod/k8s.io/apimachinery@v0.28.4/pkg/util/wait/loop.go:73\nk8s.io/apimachinery/pkg/util/wait.loopConditionUntilContext\n\t/home/runner/go/pkg/mod/k8s.io/apimachinery@v0.28.4/pkg/util/wait/loop.go:74\nk8s.io/apimachinery/pkg/util/wait.PollUntilContextCancel\n\t/home/runner/go/pkg/mod/k8s.io/apimachinery@v0.28.4/pkg/util/wait/poll.go:33\nsigs.k8s.io/controller-runtime/pkg/internal/source.(*Kind).Start.func1\n\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.16.3/pkg/internal/source/kind.go:56"}
 ```
 
-It means that Custom Resource Definition has not been applied by Helm. It is [Helm known issue](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/#some-caveats-and-explanations), and it has to be applied manually:
+It means that Custom Resource Definition has not been applied by Helm. It is [Helm known issue](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/#some-caveats-and-explanations), and it needs to be applied manually:
 
 ```shell
 kubectl apply -f https://raw.githubusercontent.com/open-telemetry/opentelemetry-helm-charts/opentelemetry-operator-0.44.0/charts/opentelemetry-operator/crds/crd-opentelemetry.io_opampbridges.yaml
@@ -263,7 +263,7 @@ Run the following command to confirm that the finalizer has been removed:
 kubectl get opentelemetrycollectors.opentelemetry.io -o yaml > my-resource.yaml
 ```
 
-If the patch command doesn't work, edit the CRD to remove the finalizer:
+If the patch command does not work, edit the CRD to remove the finalizer:
 
 ```shell
 kubectl edit crd opentelemetrycollectors.opentelemetry.io
@@ -321,7 +321,7 @@ Where `1707732583 Metrics:       1522 Logs:         44; 0.000075 MB/s Spans:    
 
 You can also send every signal separately at the same time as ingesting it to Sumo Logic.
 
-Add one of the following to your `user-values.yaml` in order to achieve that:
+Add one of the following to your `user-values.yaml` to achieve that:
 
 ```yaml
 debug:

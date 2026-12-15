@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/gcp-icon.png')} alt="GCP icon" width="40"/>
 
-The Sumo Logic GCP Metrics Source gives you complete visibility into all Google Cloud Platform (GCP) infrastructure and managed services using an integrated Google Service account.
+The Sumo Logic GCP Metrics source gives you complete visibility into all Google Cloud Platform (GCP) infrastructure and managed services using an integrated Google Service account.
 
 :::note
 For information on API calls and collected metrics, see the [Collected metrics](#collected-metrics) section.
@@ -18,7 +18,7 @@ For information on API calls and collected metrics, see the [Collected metrics](
 import TerraformLink from '../../../reuse/terraform-link.md';
 
 :::tip
-You can use Terraform to provide a GCP Metrics Source with the [`sumologic_gcp_metrics_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/gcp_metrics_source) resource.
+You can use Terraform to provide a GCP Metrics source with the [`sumologic_gcp_metrics_source`](https://registry.terraform.io/providers/SumoLogic/sumologic/latest/docs/resources/gcp_metrics_source) resource.
 
 <TerraformLink/>
 :::
@@ -55,7 +55,7 @@ To create and configure a Service Account and download the JSON authentication f
 
 For more information, see [Service account credentials](https://developers.google.com/workspace/guides/create-credentials#service-account).
 
-### Add Principals to the Project
+### Add principals to the project
 
 If you create and manage all service accounts in one project which is different than the project Sumo Logic will collect metrics from, you need to add the Principal to the project you will collect GCP metrics.
 
@@ -66,13 +66,13 @@ If you create and manage all service accounts in one project which is different 
 3. Click **Save**.
 4. You will need to make one change in the service account JSON if you have added a Principal. Change the project ID in the downloaded service account key to the projectId value where Sumo Logic will collect the metrics, not the project where the service account was created.
 
-## Set up a GCP Metrics source  
+## Set up a GCP metrics source  
 
 For information on available metrics, see [GCP Metrics](https://cloud.google.com/monitoring/api/metrics_gcp).
 
-1. Select an existing Hosted Collector upon which to add the Source. If you do not already have a Collector you would like to use, create one, using the instructions on [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Select an existing hosted collector upon which to add the source. If you do not already have a collector you would like to use, create one, using the instructions on [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-3. Click **Add Source** next to a Hosted Collector.
+3. Find your Sumo Logic hosted collector and click **Add Source**.
 4. Search for and select **GCP Metrics**. <br/><img src={useBaseUrl('img/send-data/gcp-icon.png')} alt="GCP icon" width="80"/>
 5. **Name**. Enter a name to display for the new source.
 <img src={useBaseUrl('img/send-data/gcp-metrics-basic.png')} alt="GCP metrics basic" />
@@ -132,7 +132,7 @@ For information on available metrics, see [GCP Metrics](https://cloud.google.com
 10. **Source Category** (Optional). The Source Category value is tagged to each log and stored in a searchable [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field called `_sourceCategory`. See our [Best Practices: Good Source Category, Bad Source Category](/docs/send-data/best-practices#good-and-bad-source-categories). Avoid using spaces so you do not have to quote them in [keyword search expressions](/docs/search/get-started-with-search/build-search/keyword-search-expressions). This can be a maximum of 1,024 characters.
 11. **Fields**. Click the **+Add link** to add custom log metadata [Fields](/docs/manage/fields), then define the fields you want to associate. Each field needs a name (key) and value. Look for one of the following icons and act accordingly:
     * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 
 12. **GCP Access**. Upload the JSON Google service account credentials file. This allows Sumo Logic to make API calls to Google Cloud.
 
@@ -156,7 +156,7 @@ Google reports GCP metrics at different granularities (1-minute and 5-minute int
 
 Under some circumstances, Sumo Logic automatically increases the scan interval to avoid data loss due to throttling of data by Google Cloud Platform. See [Enable and Manage the Audit Index](/docs/manage/security/audit-indexes/audit-index.md) for details.
 
-### Costs for using GCP Metric Sources  
+### Costs for using GCP Metric sources  
 
 The monetary costs incurred for your Google accounts is based on the API calls made and amount of data accessed and scanned. Consider your source configuration of services and intervals to reduce costs. The number of collectors does not affect your credits or costs.
 
@@ -169,7 +169,7 @@ Metric ingestion costs include the following:
 
 For details on GCP collected metrics, refer to the [Google Cloud metrics documentation](https://cloud.google.com/monitoring/api/metrics_gcp).
 
-## API Call Optimization for GCP Metrics
+## API call optimization for GCP metrics
 
 The minimum sample period for GCP metrics is 60 seconds, in which only 1 data point is returned with the same value for min, max, sum, avg, and count. To reduce the number of API calls and chance of throttling, Sumo Logic fetches one statistic which reduces five API calls to one with a sample period of 60 seconds. Which statistics will be queries depends on Metric Kind and Value type. For more information, see [Google Value types and metric kinds](https://cloud.google.com/monitoring/api/v3/kinds-and-types#:~:text=A%20gauge%20metric%2C%20in%20which,at%20the%20time%20of%20measurement).
 
@@ -181,7 +181,7 @@ The minimum sample period for GCP metrics is 60 seconds, in which only 1 data po
 | BOOL | N/A | N/A | Count |
 
 
-## Health Events
+## Health events
 
 Health events are provided for the following:
 
@@ -198,6 +198,6 @@ Sumo Logic makes the following API calls for GCP metrics:
 * List Time Series
 
 
-## Create Queries and Alerts
+## Create queries and alerts
 
 With the source collecting metrics from GCP, see [Metric Queries and Alerts](/docs/metrics/metrics-queries/) for more information on queries and alerts.

@@ -8,7 +8,7 @@ description: Install and configure the Sumo Logic Installed Collector for Window
 
 Follow the steps in this topic to install or uninstall a collector on Windows. See [Installed Collectors](/docs/send-data/installed-collectors/sources) for information on other OSs.
 
-## System Requirements
+## System requirements
 
 * Windows 7, 32 or 64 bit
 * Windows 8, 32 or 64 bit
@@ -26,27 +26,27 @@ Follow the steps in this topic to install or uninstall a collector on Windows.�
 
 ## Download
 
-Download the Collector in either of the following ways.
+Download the collector in either of the following ways.
 
 ### Via installation
     1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
     1. Click **Add Collector**.
     1. Click **Installed Collector**.
-    1. Click the link for the Collector to begin the download.
+    1. Click the link for the collector to begin the download.
 
 ### Via browser
 
 Open a browser and enter the static URL for your Sumo Logic deployment. See [Which endpoint should I use?](/docs/api/about-apis/getting-started/#which-endpoint-should-i-should-use) if you are unsure. The download begins immediately. See [Download a Collector from a Static URL](collector-installation-reference/download-collector-from-static-url.md) for a list of URLs for your deployment pod.
 
-## Install Collector
+## Install collector
 
-Install the Collector using either the UI installer or command-line installer.
+Install the collector using either the UI installer or command-line installer.
 
-You can build a Collector into a [Windows machine image](collector-installation-reference/add-collector-windows-machine-image.md) such as an Amazon AMI or VMware image.
+You can build a collector into a [Windows machine image](collector-installation-reference/add-collector-windows-machine-image.md) such as an Amazon AMI or VMware image.
 
-After installing Collectors, you can configure Sources directly in Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you must provide the file before starting the Collector. The JSON file needs to be UTF-8 encoded.
+After installing collectors, you can configure sources directly in Sumo Logic or by providing the [Source settings in a JSON file](/docs/send-data/use-json-configure-sources). If you're using a UTF-8 encoded JSON file, you need to provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
 
-If necessary, you can use the binary package to install a Collector on MacOS. See this [Collector FAQ](/docs/send-data/collector-faq) topic for details.
+If necessary, you can use the binary package to install a collector on MacOS. See this [Collector FAQ](/docs/send-data/collector-faq) topic for details.
 
 ### Using the UI installer
 
@@ -60,14 +60,14 @@ Run the installer on your server with root or Administrator privileges. For Wind
 1. If prompted, enter the root or Administrator user name and password for the system.
 1. Open the wizard to show the Welcome page. Click **Next**.
 1. Accept the license agreement and click **Next**.
-1. Browse to select a location for the Collector or accept the default and click **Next** to install the Collector files on your machine.
+1. Browse to select a location for the collector or accept the default and click **Next** to install the collector files on your machine.
 1. The Installer displays the summary of the default settings. If you want to change any of these, click [Advanced UI Installer Settings](collector-installation-reference/advanced-ui-installer-settings.md) and follow the instructions. Click **Next**.
 1. Choose an authentication method.
    * [Access Key](/docs/manage/security/access-keys/). If you have a Sumo Logic access ID and key, click **Next**, enter the access ID and key, and click **Next**.
-   * [Installation Token](/docs/manage/security/installation-tokens/). Enter the **Token String** you want to use to register the Collector in the input box.
+   * [Installation Token](/docs/manage/security/installation-tokens/). Enter the **Token String** you want to use to register the collector in the input box.
 1. Click **Finish** to complete the setup.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Verify that you can see the Collector. Look for the name that is listed as Collector Name in the confirmation step of this procedure (the name can be customized under **Advanced Settings**). If a Collector with that name already exists, a suffix is appended to uniquely identify it. If you don’t see the Collector, check the [Error Codes](collector-installation-reference/collector-installation-error-messages.md) list to help troubleshoot.
+1. Verify that you can see the collector. Look for the name that is listed as Collector Name in the confirmation step of this procedure (the name can be customized under **Advanced Settings**). If a collector with that name already exists, a suffix is appended to uniquely identify it. If you do not see the collector, check the [Error Codes](collector-installation-reference/collector-installation-error-messages.md) list to help troubleshoot.
 
 ### Using the command line installer
 
@@ -111,11 +111,11 @@ SumoCollector.exe -console -q "-Vsumo.accessid=<accessId>" "-Vsumo.accesskey=<ac
 
 ## Uninstall
 
-If you uninstall a Collector, no more data is sent to Sumo Logic from that machine. Uninstalling a Collector doesn't cancel your Sumo Logic account or delete any data from Sumo Logic.
+If you uninstall a collector, no more data is sent to Sumo Logic from that machine. Uninstalling a collector does not cancel your Sumo Logic account or delete any data from Sumo Logic.
 
-Uninstalling a Sumo Logic installed Collector requires the following steps:
+Uninstalling a Sumo Logic installed collector requires the following steps:
 
-1. Uninstall the Collector from the host machine using either of these methods.
+1. Uninstall the collector from the host machine using either of these methods.
    * [Uninstall using the installer](#uninstall-using-the-installer)
    * [Uninstall from the command line](#uninstall-from-the-command-line)
 1. [Remove the Collector from Sumo Logic](#remove-the-collector-from-sumo-logic).
@@ -123,8 +123,8 @@ Uninstalling a Sumo Logic installed Collector requires the following steps:
 ### Uninstall using the installer
 
 1. From the Windows Control Panel choose **Uninstall a program**.
-1. Right-click Sumo Logic Collector and choose **Uninstall**.
-1. Click **Next** to uninstall the Collector.
+1. Right-click Sumo Logic collector and choose **Uninstall**.
+1. Click **Next** to uninstall the collector.
 1. When the success message is displayed, click **Finish**.
 
 ### Uninstall from the command line
@@ -141,10 +141,10 @@ Uninstalling a Sumo Logic installed Collector requires the following steps:
 
 1. When you see the `Finishing installation...` message you can close the command prompt window. The uninstallation is complete.
 
-### Remove the Collector from Sumo Logic
+### Remove the collector from Sumo Logic
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the Collector you want to remove, and click **Delete**.
+1. Find the collector you want to remove, and click **Delete**.
 1. When the Confirm dialog displays, click **OK**.
 
-A success message is displayed and the Collector is removed from the list.
+A success message is displayed and the collector is removed from the list.

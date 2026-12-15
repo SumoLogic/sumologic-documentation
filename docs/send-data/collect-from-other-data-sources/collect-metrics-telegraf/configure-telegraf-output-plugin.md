@@ -9,9 +9,9 @@ description: Learn how to configure the Telegraf output plugin for Sumo Logic to
 
 This section has instructions for configuring the Telegraf output plugin for Sumo Logic.
 
-## Configure Hosted Collector and HTTP Source
+## Configure hosted collector and HTTP source
 
-In order to send data to Sumo Logic with Telegraf’s Sumo Logic output plugin you need to create a Hosted Collector with an HTTP Source to ingest the data. For instructions see:
+To send data to Sumo Logic with Telegraf’s Sumo Logic output plugin you need to create a hosted collector with an HTTP source to ingest the data. For instructions see:
 
  * [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
  * [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics)
@@ -100,7 +100,7 @@ This section describes the configuration options for the Telegraf output plugin 
 
 ### url
 
-Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP Source running on a Sumo Logic Hosted Collector. 
+Specifies the URL to which the plugin will send metrics. This will be the URL for an HTTP source running on a Sumo Logic hosted collector. 
 
 **Example**
 
@@ -110,7 +110,7 @@ url = "https://events.sumologic.net/receiver/v1/http/<UniqueHTTPCollectorCode>"
 
 ### data_format
 
-The format of the metrics to be sent. The value you specify will be used to set the `Content-Type` header. For more information about content type headers for metrics, see the [Content type headers for metrics](../../hosted-collectors/http-source/logs-metrics/upload-metrics.md) section of the *Upload Metrics to an HTTP Source* topic.
+The format of the metrics to be sent. The value you specify will be used to set the `Content-Type` header. For more information about content type headers for metrics, see the [Content type headers for metrics](../../hosted-collectors/http-source/logs-metrics/upload-metrics.md) section of the *Upload Metrics to an HTTP source* topic.
 
 Supported values for `data_format` are: 
 
@@ -121,7 +121,7 @@ Supported values for `data_format` are: 
 | “prometheus” | application/vnd.sumologic.prometheus |
 
 :::note
-If you don’t define a value for `data_format`, Telegraf will use the Influx serializer which Sumo Logic does not currently support.
+If you do not define a value for `data_format`, Telegraf will use the Influx serializer which Sumo Logic does not currently support.
 :::
 
 **Example**
@@ -145,7 +145,7 @@ Supported values:
  * "POST" 
 
 :::note
-If you don’t specify a value for `method`, "POST" is used.
+If you do not specify a value for `method`, "POST" is used.
 :::
 
 **Example**
@@ -156,10 +156,10 @@ method = "POST"
 
 #### max_request_body_size 
 
-The maximum  HTTP request body size in bytes before compression. The recommended value is 1 MB, which you would specify as 1000000.
+The maximum  HTTP request body size in bytes before compression. The recommended value is 1MB, which you would specify as 1000000.
 
 :::note
-With some serializers, a metric, even if serialized to multiple lines, can’t be split any further, so a very low value for `max_request_body_size` might not work as expected.
+With some serializers, a metric, even if serialized to multiple lines, cannot be split any further, so a low value for `max_request_body_size` might not work as expected.
 :::
 
 **Example**

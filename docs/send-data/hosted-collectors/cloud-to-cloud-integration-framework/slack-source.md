@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/saas-cloud/slack.png')} alt="Slack icon" width="60"/>
 
-This topic describes the Slack Source, part of Sumo Logic's [Cloud-to-Cloud Integration Framework](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework).
+This topic describes the Slack source, part of Sumo Logic's [Cloud-to-Cloud Integration Framework](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework).
 
 ## Data collected
 
@@ -22,12 +22,12 @@ This topic describes the Slack Source, part of Sumo Logic's [Cloud-to-Cloud Inte
 | 5 mins | Messages |
 | 5 mins | Audit Logs |
 
-The Slack Source uses the following Slack APIs to ingest web and audit events.
+The Slack source uses the following Slack APIs to ingest web and audit events.
 
 - [Slack Web API](https://api.slack.com/web)
 - [Slack Audit API](https://api.slack.com/admins/audit-logs)
 
-By default, the Slack Source collects from Slack's commercial endpoints. If your organization uses GovSlack, enable the **Government Endpoint** option to collect from Slack's government endpoints instead. See [Government endpoint support](#government-endpoint-support) for details.
+By default, the Slack source collects from Slack's commercial endpoints. If your organization uses GovSlack, enable the **Government Endpoint** option to collect from Slack's government endpoints instead. See [Government endpoint support](#government-endpoint-support) for details.
 
 
 The source collects the following API endpoints and routes.
@@ -58,7 +58,7 @@ We recommend creating a Slack App for each Slack Workspace you want to monitor. 
 
 #### Government endpoint support
 
-The Slack Source supports collecting data from Slack's government endpoints in addition to the standard commercial endpoints. This is controlled by the **Government Endpoint** (`is_gov`) option in the Source configuration, which is disabled (`false`) by default. When enabled, the Source uses the following base URLs instead of the commercial ones:
+The Slack source supports collecting data from Slack's government endpoints in addition to the standard commercial endpoints. This is controlled by the **Government Endpoint** (`is_gov`) option in the source configuration, which is disabled (`false`) by default. When enabled, the source uses the following base URLs instead of the commercial ones:
 
 | API | Government Base URL |
 |:----|:---------------------|
@@ -96,7 +96,7 @@ Use the table below to reference the required scope permissions you need to add 
 | Audit API | Enterprise Grid Plan |  auditlogs:read |
 
 #### Install the Slack App on a Workspace for Web API Logs
-Only follow these steps if you are installing a Slack App on a specific workspace to monitor Web API logs. Please ensure
+Only follow these steps if you are installing a Slack App on a specific workspace to monitor Web API logs. Ensure
 you have followed the prior steps for creating the Slack app with the appropriate permissions before continuing to this
 section.
 
@@ -125,23 +125,23 @@ and `<CLIENT_SECRET>` variables in the following URL. <br/> `https://slack.com/a
 
 ### Source configuration
 
-When you create a Slack Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Slack source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Slack Source:
+To configure a Slack source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collectors page, click **Add Source** next to a Hosted Collector.
+1. On the Collectors page, find your hosted collector and click **Add Source**.
 1. Search for and select **Slack**.
-1. Enter a **Name** for the Source. The **Description** is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The **Description** is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **API Auth Bearer Token**. Enter the Slack App access token from the previous steps.
 1. **Slack API Collection**. Select the Slack collection API you want to collect logs from (Web or Audit).
 1. **Government Endpoint**. Enable this option (`is_gov`) if you want to collect data from Slack's government endpoints instead of the commercial endpoints. Disabled by default. See [Government endpoint support](#government-endpoint-support) for the base URLs used.
 1. **Polling Interval in Minutes**. Enter the frequency in minutes for collecting the data. Default is 5 mins.
-1. When you are finished configuring the Source, click **Submit**.
+1. When you are finished configuring the source, click **Submit**.
 
 :::tip
 After configuring the Slack source, consider installing the Sumo Logic app for [Slack](/docs/integrations/saas-cloud/slack/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -176,7 +176,7 @@ Each page adds to the overall number of API calls needed and adds time due to th
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ## Additional resources

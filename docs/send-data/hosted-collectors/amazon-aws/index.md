@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Amazon Web Services (AWS) is a secure [cloud](https://aws.amazon.com/what-is-cloud-computing/) services platform, offering compute power, database storage, content delivery and other functionality to help businesses scale and grow.
 
-Sumo Logic offers hosted Sources to collect from many AWS products.
+Sumo Logic offers hosted sources to collect from many AWS products.
 
 :::note
 Package installers require Transport Layer Security (TLS) 1.2 or higher.
@@ -32,19 +32,19 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/amazon-path-expressions')}><img src='https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' alt="Amazon Web Services icon" width="50"/><h4>Amazon Path Expressions</h4></a>
-  <p>Sample path expressions you can use to collect data from Amazon Sources.</p>
+  <p>Sample path expressions you can use to collect data from Amazon sources.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/aws-s3-source')}><img src={useBaseUrl('img/integrations/amazon-aws/s3audit.png')} alt="Amazon S3 Audit icon" width="40"/><h4>Amazon S3</h4></a>
-  <p>Add an Amazon S3 Source to upload messages to Sumo Logic.</p>
+  <p>Add an Amazon S3 source to upload messages to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/amazon-s3-audit-source')}><img src={useBaseUrl('img/integrations/amazon-aws/s3audit.png')} alt="Amazon S3 Audit icon" width="40"/><h4>Amazon S3 Audit</h4></a>
-  <p>Add the Amazon S3 Audit Source to upload messages to Sumo Logic.</p>
+  <p>Add the Amazon S3 Audit source to upload messages to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -68,7 +68,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source')}><img src={useBaseUrl('img/send-data/cloudtrail-source.png')} alt="Cloudtrail Source icon" width="40"/><h4>AWS CloudTrail</h4></a>
-  <p>AWS CloudTrail Source records API calls made to AWS.</p>
+  <p>AWS CloudTrail source records API calls made to AWS.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -80,7 +80,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/aws-elastic-load-balancing-source')}><img src={useBaseUrl('img/integrations/amazon-aws/elb.png')} alt="AWS Elastic Load Balancing icon" width="40"/><h4>AWS Elastic Load Balancing</h4></a>
-  <p>Add the AWS ELB Source to upload messages to Sumo Logic.</p>
+  <p>Add the AWS ELB source to upload messages to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -116,7 +116,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/aws-sources')}><img src='https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' alt="Amazon Web Services icon" width="50"/><h4>AWS Source Config</h4></a>
-  <p>Get started configuring AWS Sources for Sumo Logic ingestion.</p>
+  <p>Get started configuring AWS sources for Sumo Logic ingestion.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -128,7 +128,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product')}><img src='https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg' alt="Amazon Web Services icon" width="50"/><h4>Grant Access to an AWS Product</h4></a>
-  <p>Before configuring your Source, enable access to your AWS product.</p>
+  <p>Before configuring your source, enable access to your AWS product.</p>
   </div>
 </div>
 </div>
