@@ -38,7 +38,7 @@ To set this permission:
 1. Select the relevant role as described in [Manage Roles](https://docs.axonius.com/manage-roles). For the selected role, under the **API Access** category, select the **API access enabled** checkbox.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/axonius/axonius-4.png')} style={{border:'1px solid gray'}} alt="Axonius API access settings" width="700"/>
 1. Click **Save**.
 
-More info related to creating queries is [here](https://docs.axonius.com/docs/query-wizard-and-query-filter).
+More info related to creating queries is in the [Axonius query wizard documentation](https://docs.axonius.com/docs/query-wizard-and-query-filter).
 
 ## Configure Axonius in Automation Service and Cloud SOAR
 

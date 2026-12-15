@@ -24,7 +24,7 @@ Netskope provides unrivaled visibility and real-time data and threat protection 
 
 ## Neskope RBACv3 token configuration
 
-[Netskope RBACv3 configuration](https://docs.netskope.com/en/netskope-rbac-v3-overview) use an auth token to make authorized calls to the API. Netskope REST APIs provide access to resources via URI paths. The token must be used in every REST API call for the tenant. The token can be created for use with specified APIs in the Netskope UI by going to **Settings &gt; Administration &gt; Administrators & Roles**.
+[Netskope RBACv3 configuration](https://docs.netskope.com/en/netskope-rbac-v3-overview) use an auth token to make authorized calls to the API. Netskope REST APIs provide access to resources via URI paths. The token needs to be used in every REST API call for the tenant. The token can be created for use with specified APIs in the Netskope UI by going to **Settings &gt; Administration &gt; Administrators & Roles**.
 
 ### Netskope role and service account setup
 

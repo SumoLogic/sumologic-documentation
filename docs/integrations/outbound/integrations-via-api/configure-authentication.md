@@ -49,7 +49,7 @@ The following outlines the authentication requirements for commonly used integra
 * **[Sumo Logic Notifications by Gmail](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/)**:
    * Provide the **Sumo Logic API URL** (for example, `https://api.sumologic.com`). Enter the [API endpoint URL](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) for your region.
    * Enter the **Access ID** and **Access Key** from a Sumo Logic [access key](/docs/manage/security/access-keys/). Select **Default** as the scope when generating access keys.
-   * Provide **Client ID (Gmail)** and **Client Secret ID (Gmail)** setup steps obtained as described [here](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/#sumo-logic-notifications-by-gmail-configuration).
+   * Provide **Client ID (Gmail)** and **Client Secret ID (Gmail)** setup steps obtained as described in [Sumo Logic notifications by Gmail](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/#sumo-logic-notifications-by-gmail-configuration).
    * Configure authorization separately from the playbook (initial one-time setup).
 * **[Sumo Logic Notifications by Microsoft](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-microsoft/)**:
    * For the first **API URL** field, provide the Microsoft Graph API URL.
@@ -126,7 +126,7 @@ AWS recommends using IAM roles with temporary security credentials over long-ter
 
 #### Regional configuration
 
-A single integration can be used across multiple AWS regions. However, if region-specific actions are required in playbooks, separate resources must be created, and conditional logic can be applied for selection.
+A single integration can be used across multiple AWS regions. However, if region-specific actions are required in playbooks, separate resources need to be created, and conditional logic can be applied for selection.
 
 #### Service specifics
 

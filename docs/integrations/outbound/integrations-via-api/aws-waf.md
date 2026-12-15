@@ -233,7 +233,7 @@ Yes, an IPSet can be used in several rule groups or WebACLs. You don’t need to
 
 REGIONAL is used for AWS services like Application Load Balancers, API Gateway, and App Runner.
 
-CLOUDFRONT is specifically for CloudFront distributions and must be managed in the US East (N. Virginia) region.
+CLOUDFRONT is specifically for CloudFront distributions and needs to be managed in the US East (N. Virginia) region.
 
 #### Why aren’t my changes showing up right away?
 

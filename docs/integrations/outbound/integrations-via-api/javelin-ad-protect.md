@@ -32,7 +32,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 * **Password**. Enter the password for the admin user. 
 
-* **Server Name**. Enter the NetBIOS machine name of the remote server. On Windows, you can find out the machine name by right-clicking on the "My Computer" and selecting "Properties". This parameter must be the same as what has been configured on the remote server, or else the connection will be rejected.
+* **Server Name**. Enter the NetBIOS machine name of the remote server. On Windows, you can find out the machine name by right-clicking on the "My Computer" and selecting "Properties". This parameter needs to be the same as what has been configured on the remote server, or else the connection will be rejected.
 
 * **Share Directory**. Enter the shared folder path.
 

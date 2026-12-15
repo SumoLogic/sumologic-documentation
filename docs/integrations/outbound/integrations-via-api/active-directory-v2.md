@@ -100,7 +100,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 * **CA Certificate Format**. Select the format (**PFX, P12** or **PEM**).
 
-* **CA Certificate**. Enter the certificate. Only required if you selected **LDAP over TLS**. The certificate must be in Base64 encoded format.
+* **CA Certificate**. Enter the certificate. Only required if you selected **LDAP over TLS**. The certificate needs to be in Base64 encoded format.
 
 * **Certificate Passphrase**. Enter the passphrase. Only required if you selected the **PFX, P12** certificate format.
 

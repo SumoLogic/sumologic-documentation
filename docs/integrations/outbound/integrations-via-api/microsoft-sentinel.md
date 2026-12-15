@@ -42,7 +42,7 @@ This documentation outlines the Microsoft Sentinel integration, providing detail
   * Microsoft.OperationalInsights/*
 
 ### Limitations
-* Pagination (nextLink) must be handled carefully to avoid incorrect URL construction.
+* Pagination (nextLink) needs to be handled carefully to avoid incorrect URL construction.
 * Certain API versions may not be available in all regions.
 * Incident response APIs may have throttling under the high load.
 * Only incidents created after a specified timestamp can be fetched using filters.
@@ -284,7 +284,7 @@ response = requests.get(
 
 #### What permissions are required to use this integration?
 
-To access Microsoft Sentinel incidents and related data, the service principal must have Microsoft Sentinel Reader or Contributor role on the workspace. Additionally, it needs Reader access at the subscription or resource group level.
+To access Microsoft Sentinel incidents and related data, the service principal needs to have Microsoft Sentinel Reader or Contributor role on the workspace. Additionally, it needs Reader access at the subscription or resource group level.
 
 #### Is incident deletion reversible?
 

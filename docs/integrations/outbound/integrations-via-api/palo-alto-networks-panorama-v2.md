@@ -56,7 +56,7 @@ Utilize Palo Alto Panorama to list current applications and issue containment ac
 
 **Dynamic User Groups**
 
-* The following actions must be committed to the firewall:
+* The following actions need to be committed to the firewall:
 	+ Create Tag
 	+ List Tags
 	+ List Devices Group (Device Group - Location)

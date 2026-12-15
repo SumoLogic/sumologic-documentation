@@ -324,9 +324,9 @@ One of the following permissions is required to call this Action.
 
 For the action to work correctly and to avoid permission errors, ensure that one of the following criteria is met:
 
-* The Channel moderation must be Off
-* The account must be added as a moderator
-* The account must be added as a team owner
+* The Channel moderation needs to be Off
+* The account needs to be added as a moderator
+* The account needs to be added as a team owner
 
 For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
@@ -357,9 +357,9 @@ One of the following permissions is required to call this Action.
 
 For the action to work correctly and to avoid permission errors, ensure that one of the following criteria is met:
 
-* The Channel moderation must be Off
-* The account must be added as a moderator
-* The account must be added as a team owner
+* The Channel moderation needs to be Off
+* The account needs to be added as a moderator
+* The account needs to be added as a team owner
 
 For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
@@ -367,7 +367,7 @@ Microsoft Graph API need to be configure as listed the above permissions
 
 Applications are authorized to call APIs when they are granted permissions by **users/admins** as part of the consent process. The list of configured permissions should include all the permissions the application needs.
 
-Once API permission are added then **Admin** must consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps)
+Once API permission are added then **Admin** needs to consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps)
 
 For detailed API documentation visit [**https://docs.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0**](https://docs.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0)
 

@@ -29,7 +29,7 @@ Updated: Aug 28, 2026***
 
    **Outputs**: `function_name`, `function_url` (resolved Cloud Run URL), `status` (HTTP status), `received` (response body).
 
-   The caller principal must have `roles/run.invoker` on the underlying Cloud Run service.
+   The caller principal needs to have `roles/run.invoker` on the underlying Cloud Run service.
 * **Monitor Function Logs** (*Daemon*) - Continuously monitor execution logs for a Cloud Function to detect anomalies.
 * **Update Function IAM Policy** (*Containment*) - Modify the IAM policy on a Cloud Function to restrict or expand invoker access.
 

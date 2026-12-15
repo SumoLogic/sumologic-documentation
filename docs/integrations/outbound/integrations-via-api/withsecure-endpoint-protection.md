@@ -19,7 +19,7 @@ WithSecure™ (formerly F-Secure) Elements Endpoint Protection is cloud-native, 
 
 ## WithSecure Endpoint Protection configuration
 
-To use the Endpoint Protection API, you need EPP user credentials and an API key. The user must have MFA disabled in order for API integration to work.   
+To use the Endpoint Protection API, you need EPP user credentials and an API key. The user needs to have MFA disabled in order for API integration to work.   
 
 To generate an API key:
 1. Log in to the protal with the account used for the API.

@@ -132,7 +132,7 @@ Office 365 Exchange Online (3)
 
 full\_access\_as\_app Use Exchange Web Services with full access to all mailboxes
 
-Once API permission are added then Admin must consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
+Once API permission are added then Admin needs to consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
 
 ### Assign the required roles in the Exchange Admin Center
 

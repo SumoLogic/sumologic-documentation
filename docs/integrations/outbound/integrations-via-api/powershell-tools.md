@@ -28,13 +28,13 @@ Runs commands on a Local or Remote Window Host and returns all output from the c
 
 **Note**: [PowerShell Tools](https://learn.microsoft.com/en-us/powershell/) was tested on **Windows Server 2016 and 2008**, PowerShell Remoting is using **WinRM**, So it's strongly suggested to test this integration on test environments before testing it on production environments. In this configuration guide, you will be directed on how to prepare a environment for testing on a window host but this guide is only related to the environment we tested on it, so it may differ in case you are using a different window server/host version
 
-You need to have **Windows Server/Host** to do the following setup on that Window Server/Host, So that Cloud SOAR can connect to the window Server/host and run PowerShell commands, also a user who will run the PowerShell command must have admin access for the local or remote window host.
+You need to have **Windows Server/Host** to do the following setup on that Window Server/Host, So that Cloud SOAR can connect to the window Server/host and run PowerShell commands, also a user who will run the PowerShell command needs to have admin access for the local or remote window host.
 
 The *Enable-PSRemoting* cmdlet configures the computer to receive PowerShell remote commands that are sent by using the WS-Management technology. WS-Management-based PowerShell remoting is currently supported only on the Windows platform. PowerShell remoting is enabled by default on Windows Server platforms. You can use *Enable-PSRemoting* to enable PowerShell remoting on other supported versions of Windows and to re-enable remoting if it becomes disabled.
 
-You need to run this command only one time on each computer that will receive commands. You do not have to run anything on Cloud SOAR that only sends commands. Because the configuration starts listeners to accept remote connections, it is prudent to run it only where it is needed.
+You need to run this command only one time on each computer that will receive commands. You do not need to run anything on Cloud SOAR that only sends commands. Because the configuration starts listeners to accept remote connections, it is prudent to run it only where it is needed.
 
-PowerShell remoting must be enabled on the remote/local computer. The remoting features of PowerShell are supported by the WinRM service, which is the Microsoft implementation of the Web Services for Management (WS-Management) protocol. When you enable PowerShell remoting, you change the default configuration of WS-Management and add a system configuration that allows users to connect to WS-Management
+PowerShell remoting needs to be enabled on the remote/local computer. The remoting features of PowerShell are supported by the WinRM service, which is the Microsoft implementation of the Web Services for Management (WS-Management) protocol. When you enable PowerShell remoting, you change the default configuration of WS-Management and add a system configuration that allows users to connect to WS-Management
 
 To configure PowerShell to receive remote commands:
 
@@ -73,7 +73,7 @@ To configure PowerShell to receive remote commands:
    
 **Basic Authentication Limitations:**
 
-Basic Authentication over HTTP is not supported. Basic Authentication can be used over HTTPS by installing a certificate on the target server. The certificate must have a CN name that matches the hostname, is not expired or revoked. A self-signed certificate may be used for testing purposes. See [How To: Configure WINRM for HTTPS](https://support.microsoft.com/help/2019527/how-to-configure-winrm-for-https) for additional details.
+Basic Authentication over HTTP is not supported. Basic Authentication can be used over HTTPS by installing a certificate on the target server. The certificate needs to have a CN name that matches the hostname, is not expired or revoked. A self-signed certificate may be used for testing purposes. See [How To: Configure WINRM for HTTPS](https://support.microsoft.com/help/2019527/how-to-configure-winrm-for-https) for additional details.
 
 ### Configuration on Domain Controller for WinRM over HTTPS
 
@@ -164,7 +164,7 @@ Basic Authentication over HTTP is not supported. Basic Authentication can be use
    
 **Whois Action Configuration:**
 
-You need to need to download the whois.exe from [Here](https://learn.microsoft.com/en-us/sysinternals/downloads/whois) and Drop the whois.exe file in c:/windows/system32 so that the commands are global and do not have to change the directory to where the files are
+You need to download the whois.exe from the [Whois download page](https://learn.microsoft.com/en-us/sysinternals/downloads/whois) and Drop the whois.exe file in c:/windows/system32 so that the commands are global and do not need to change the directory to where the files are
 
 **Query User Action:**
 

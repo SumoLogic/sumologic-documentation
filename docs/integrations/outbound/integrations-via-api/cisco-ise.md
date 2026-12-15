@@ -38,7 +38,7 @@ Therefore, the first requirement is to [enable ERS](https://www.cisco.com/c/en/u
    * SuperAdmin Read/Write
    * ERSAdmin Read/Write
    * ERSOperator Read Only <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/cisco-ise/cisco-ise-2.png')} style={{border:'1px solid gray'}} alt="Cisco ise" width="800"/>
-   To perform Get Sessions action, the users must be assigned to one of the following Admin Groups:   
+   To perform Get Sessions action, the users need to be assigned to one of the following Admin Groups:   
       * Super Admin
       * System Admin
       * MnT Admin
