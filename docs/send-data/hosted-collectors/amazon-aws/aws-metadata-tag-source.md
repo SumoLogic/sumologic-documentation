@@ -27,17 +27,17 @@ You can use Terraform to provide an AWS Metadata Source with the [`sumologic_met
 
 Tags are automatically applied to:
 
-* Metrics ingested by [host metric sources](/docs/send-data/installed-collectors/sources/host-metrics-source.md) on Installed Collectors.
-* Graphite and Carbon 2.0 metrics ingested by [streaming metric sources](/docs/send-data/installed-collectors/sources/streaming-metrics-source.md) on Installed Collectors.
+* Metrics ingested by [host metric sources](/docs/send-data/installed-collectors/sources/host-metrics-source.md) on installed collectors.
+* Graphite and Carbon 2.0 metrics ingested by [streaming metric sources](/docs/send-data/installed-collectors/sources/streaming-metrics-source.md) on installed collectors.
 
 You can also apply AWS tags to Graphite and Carbon 2.0 metrics ingested by an HTTP source. To enable tagging of metrics from an HTTP source, you must specify the `InstanceID` and `Region` tags in the header using `X-Sumo-Dimensions` or `X-Sumo-Metadata` as well as to the metric itself. For reference see [Supported HTTP Headers](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).
 
 ## Logs
 
-A Sumo Logic AWS Metadata Source collects custom tags from EC2 instances running on AWS. An Installed Collector automatically pulls [AWS instance identity documents](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-identity-documents.html) (IMDSv2) from instances to get their accountID, availabilityZone, instanceId,
+A Sumo Logic AWS Metadata Source collects custom tags from EC2 instances running on AWS. An installed collector automatically pulls [AWS instance identity documents](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-identity-documents.html) (IMDSv2) from instances to get their accountID, availabilityZone, instanceId,
 instanceType, and region.
 
-Logs ingested by Installed Collectors on EC2 instances will be tagged as long as the tag, including instance information tags, exists in the organization's Fields table. See how to define fields in the manage fields section. EC2 resource tags take precedence over EC2 instance information. Only one AWS Metadata Source is required to collect tags from multiple hosts.
+Logs ingested by installed collectors on EC2 instances will be tagged as long as the tag, including instance information tags, exists in the organization's Fields table. See how to define fields in the manage fields section. EC2 resource tags take precedence over EC2 instance information. Only one AWS Metadata Source is required to collect tags from multiple hosts.
 
 Tags are returned in your search results and can be referenced in queries. For information about assigning tags to EC2 instances, see [Tagging Your Amazon EC2 Resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in AWS help.
 
@@ -45,7 +45,7 @@ Tags are returned in your search results and can be referenced in queries. For i
 
 1. Grant permission for Sumo Logic to describe EC2 instances. See [Grant Access to an AWS Product](grant-access-aws-product.md) for details.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Next to a Hosted Collector, click **Add Source**.
+1. Next to a hosted collector, click **Add Source**.
 1. Select **AWS Metadata**.
 1. Configure the following:
 

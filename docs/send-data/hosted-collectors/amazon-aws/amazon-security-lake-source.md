@@ -52,12 +52,12 @@ You're all set to add a new Amazon Security Lake Source to your Sumo Logic accou
 
 ### Step 3. Create Amazon Security Lake Source in Sumo Logic
 
-When you create an Amazon Security Lake source, you add it to a Hosted Collector. Before creating the source, identify the Hosted Collector you want to use from the existing ones or create a new Hosted Collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an Amazon Security Lake source, you add it to a hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To create an Amazon Security Lake Source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the **Collectors page** click **Add Source** next to a Hosted Collector.
-1. Select an existing Hosted Collector or the one you have just created.
+1. On the **Collectors page** click **Add Source** next to a hosted collector.
+1. Select an existing hosted collector or the one you have just created.
 1. Select **Amazon Security Lake**. <br/><img src={useBaseUrl('img/send-data/aws-security-lake.png')} alt="AWS Security Lake" width="900"/>
 1. Enter a name for the new **Source**. The **Description** is optional.
 1. In the **Source Category**, enter any string to tag the output collected from this distinct source. (Category metadata is stored in a searchable field called **_sourceCategory**).

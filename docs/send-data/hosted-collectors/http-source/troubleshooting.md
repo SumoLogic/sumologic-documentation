@@ -54,7 +54,7 @@ To resolve the problem, report the problem to Heroku support, and provide the qu
 
 ## Ingest Budgets
 
- When an Ingest Budget instructs a Hosted Collector to stop collecting data, HTTP Sources will drop data requests and still return a `200` response.
+ When an Ingest Budget instructs a hosted collector to stop collecting data, HTTP Sources will drop data requests and still return a `200` response.
 
 ## Missing or unsupported Content-Type header
 
@@ -82,7 +82,7 @@ The following pages will help you troubleshoot a throttling incident:
 
 * [Manage Ingestion](/docs/manage/ingestion-volume/log-ingestion), see this page for information about:
   * How your account ingestion rate is calculated and throttled.
-  * How to figure out how which Collectors are contributing to excess ingestion.
+  * How to figure out how which collectors are contributing to excess ingestion.
   * How to be alerted when throttling occurs.
 * [Account Page](/docs/manage/manage-subscription), see this page for information about your ingestion rates for the current and previous billing period.
 

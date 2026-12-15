@@ -105,7 +105,7 @@ AWS tag filtering is supported for the following AWS namespaces.
 
 1. Before you begin, grant permission for Sumo Logic to list available metrics and get metric data points. See [Grant Access to an AWS Product](grant-access-aws-product.md) for details.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Click **Add Source** next to a Hosted Collector.
+1. Click **Add Source** next to a hosted collector.
 1. Select **AWS CloudWatch Metrics**. <br/><img src={useBaseUrl('img/send-data/cloudwatch-metrics-configure.png')} alt="CloudwWtch metrics configure" style={{border: '1px solid gray'}} width="500" />
 
 1. **Name**. Enter a name to display for the new source.

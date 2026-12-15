@@ -58,7 +58,7 @@ This section provides instructions for creating an S3 source and using the Gener
 
 To create a role automatically using a CloudFormation template:
 
-This procedure applies to the **AWS Access** method part of the source configuration process when adding a new [S3 Source](aws-s3-source.md) to an existing Hosted Collector. 
+This procedure applies to the **AWS Access** method part of the source configuration process when adding a new [S3 Source](aws-s3-source.md) to an existing hosted collector. 
 
 Before generating the template, the source’s configuration must have the AWS-specific fields filled out (for example, Bucket Name, Path Expression, and so on). 
 
