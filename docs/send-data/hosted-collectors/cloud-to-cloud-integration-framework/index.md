@@ -9,14 +9,14 @@ The Cloud-to-Cloud Integration Framework is a fully-managed collection system th
 
 ## Limitations
 
-* Each account is limited to 50 Cloud-to-Cloud Sources.
-* A warning is issued when you reach 80% of the limit (40 Sources).
+* Each account is limited to 50 Cloud-to-Cloud sources.
+* A warning is issued when you reach 80% of the limit (40 sources).
 * You are notified when the maximum limit is reached.
-* In the [Fed deployment](/docs/api/about-apis/troubleshooting#deployments-and-sumo-logic-endpoints), supported Cloud-to-Cloud Sources are limited.
+* In the [Fed deployment](/docs/api/about-apis/troubleshooting#deployments-and-sumo-logic-endpoints), supported Cloud-to-Cloud sources are limited.
 
 ## Static IP addresses
 
-The following table provides the static IP addresses used for Cloud-to-Cloud Integration Sources by deployment. These are provided in case you want to explicitly allow the IP addresses on your third-party target SaaS or Cloud platform.
+The following table provides the static IP addresses used for Cloud-to-Cloud Integration sources by deployment. These are provided in case you want to explicitly allow the IP addresses on your third-party target SaaS or Cloud platform.
 
 | Deployment | Static IP addresses     |
 |:------------|:----------|
@@ -44,7 +44,7 @@ For the Federal environments, a different set of Static IPs is available for eac
 
 ## Integrations
 
-The topics below are the available integrations. In Sumo Logic these are called Sources. Check out the Sources we have available in beta.
+The topics below are the available integrations. In Sumo Logic these are called sources. Check out the sources we have available in beta.
 
 import TerraformLink from '../../../reuse/terraform-link.md';
 
@@ -78,13 +78,13 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/abnormal-security-source')}><img src={useBaseUrl('img/send-data/abnormal-security-logo.png')} alt="Abnormal Security icon" width="100"/><h4>Abnormal Security Source</h4></a>
-  <p>Abnormal Security Source helps to collect abnormal threat log from the Abnormal Security platform.</p>
+  <p>Abnormal Security source helps to collect abnormal threat log from the Abnormal Security platform.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/airtable-source')}><img src={useBaseUrl('img/send-data/airtable-icon.png')} alt="Airtable icon" width="50"/><h4>Airtable Source</h4></a>
-  <p>Airtable Source helps to retrieve Airtable audit logs into the Sumo Logic environment.</p>
+  <p>Airtable source helps to retrieve Airtable audit logs into the Sumo Logic environment.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -102,7 +102,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/armis-source')}><img src={useBaseUrl('img/send-data/armis-icon.png')} alt="Armis icon" width="80"/><h4>Armis Source</h4></a>
-  <p>Armis Source helps to fetch device and alert logs from the Armis platform and send it to Sumo Logic.</p>
+  <p>Armis source helps to fetch device and alert logs from the Armis platform and send it to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -126,7 +126,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/aws-cost-explorer-source')}><img src={useBaseUrl('img/send-data/aws-cost-explorer-icon.png')} alt="AWS Cost Explorer icon" width="50"/><h4>AWS Cost Explorer</h4></a>
-  <p>Learn to collect cost and usage reports from AWS Cost Explorer Source.</p>
+  <p>Learn to collect cost and usage reports from AWS Cost Explorer source.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -162,7 +162,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cato-networks-source')}><img src={useBaseUrl('img/send-data/cato-logo.png')} alt="Cato icon" width="90"/><h4>Cato Networks</h4></a>
-  <p>Cato Networks Source helps to retrieve Cato audit and security logs into the Sumo Logic environment.</p>
+  <p>Cato Networks source helps to retrieve Cato audit and security logs into the Sumo Logic environment.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -264,7 +264,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cyberark-source')}><img src={useBaseUrl('img/send-data/cyberark.png')} alt="CyberArk icon" width="50"/><h4>CyberArk EPM</h4></a>
-  <p>Before configuring an AWS Source give Sumo Logic access to your AWS product</p>
+  <p>Before configuring an AWS source give Sumo Logic access to your AWS product</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -522,7 +522,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
     <div className="container">
     <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/qualys-vmdr-source')}><img src={useBaseUrl('img/integrations/saas-cloud/qualys-icon.png')} alt="Qualys icon" width="150" /><h4>Qualys VMDR</h4></a>
-    <p>The Qualys VMDR Source tracks errors, reports its health, and start-up progress.</p>
+    <p>The Qualys VMDR source tracks errors, reports its health, and start-up progress.</p>
     </div>
 </div>
     <div className="box smallbox card">
@@ -552,7 +552,7 @@ In this section, we'll introduce the following concepts:
       <div className="box smallbox card">
         <div className="container">
         <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/slack-source')}><img src={useBaseUrl('img/integrations/saas-cloud/slack.png')} alt="Slack icon" width="50"/><h4>Slack</h4></a>
-        <p>Learn about the Slack Source, part of Sumo Logic's Cloud-to-Cloud Integration Framework.</p>
+        <p>Learn about the Slack source, part of Sumo Logic's Cloud-to-Cloud Integration Framework.</p>
         </div>
       </div>
       <div className="box smallbox card">
@@ -672,7 +672,7 @@ In this section, we'll introduce the following concepts:
       <div className="box smallbox card">
         <div className="container">
         <a href={useBaseUrl('docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/workday-source')}><img src={useBaseUrl('img/integrations/saas-cloud/workday.png')} alt="Workday icon" width="50"/><h4>Workday</h4></a>
-        <p>Learn to create a Workday Source.</p>
+        <p>Learn to create a Workday source.</p>
         </div>
       </div>
       <div className="box smallbox card">

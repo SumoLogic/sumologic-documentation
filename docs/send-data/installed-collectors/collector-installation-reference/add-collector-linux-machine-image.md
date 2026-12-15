@@ -4,7 +4,7 @@ title: Add a Collector to a Linux Machine Image
 description: You can build a Sumo Logic Collector into a Linux machine image such as an Amazon AMI or VMware image.
 ---
 
-You can build a Sumo Logic Collector into a Linux machine image such as an Amazon AMI or VMware image.
+You can build a Sumo Logic collector into a Linux machine image such as an Amazon AMI or VMware image.
 
 Collectors will normally register with Sumo Logic during the
 installation process, but you can pass the `‑VskipRegistration=true`
@@ -12,7 +12,7 @@ flag to skip registration. This way, the collector is installed as a
 service that will start and register automatically when the image is
 launched.
 
-## Initial Collector installation
+## Initial collector installation
 
 Download the appropriate collector from the Sumo Logic **Collection** page, or from the list below.
 
@@ -26,7 +26,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
 
 1. To configure custom sources, create a source JSON file that lists all the sources you want the collector to scan and submit to the Sumo Logic service. These source configurations are only applied during the initial registration of the collector, any updates to the sources.json file will *not* be applied during a simple restart of the collector.
 
-    The following sample JSON file includes local file source and syslog source configuration samples. For a full list of available source types and parameters, which can be used within the sources.json file, please review the [JSON help documentation](/docs/send-data/use-json-configure-sources).
+    The following sample JSON file includes local file source and syslog source configuration samples. For a full list of available source types and parameters, which can be used within the sources.json file, review the [JSON help documentation](/docs/send-data/use-json-configure-sources).
 
     :::important
     JSON files need to be UTF-8 encoded.
@@ -68,7 +68,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
     }
     ```
 
-1. Set up auto-registration details for the Collector:  
+1. Set up auto-registration details for the collector:  
 
    * [Create a New User account](/docs/manage/users-roles/users/create-edit-users) with Administrator permissions or a role with permissions to "Manage Collectors".
    * Create an [installation token](/docs/manage/security/installation-tokens).
@@ -78,7 +78,7 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
 
    * `q` starts the installer in quiet mode (no UI)  
    * `-VskipRegistration=true` to skip collector registration during installation  
-   * `-Vephemeral=true` to set the Collector as ephemeral (will be removed after 12 hours offline)  
+   * `-Vephemeral=true` to set the collector as ephemeral (will be removed after 12 hours offline)  
    * `-Vsumo.token_and_url=<installationToken>` to use an installation token, or:
    * `-Vsumo.accessid=<access_id>` to specify access id generated above  
    * `-Vsumo.accesskey=<access_key>` to specify access key generated above  
@@ -102,9 +102,9 @@ Download the appropriate collector from the Sumo Logic **Collection** page, or 
     To ensure collectors created using this image will use the correct hostname, you can modify the user.properties file, located at `/opt/SumoCollector/config/user.properties` or `/usr/local/SumoCollector/user.properties`. Remove the line that specifies `"hostName = <hostname>"` and save the file.
 
 :::note
-Do not start the collector before building the image, if you're using `-VskipRegistration=true`. Starting the collector prematurely will register the collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the Collector and it registered you can remove the Collector's registration by navigating to the Collector's installation directory under `/config/creds/` and deleting all of its contents, and then add the Accesskey parameter in the `user.properties` file to bake the AMI.
+Do not start the collector before building the image, if you're using `-VskipRegistration=true`. Starting the collector prematurely will register the collector with Sumo Logic, causing ingestion issues when using baked AMI. If you did start the collector and it registered you can remove the collector's registration by navigating to the collector's installation directory under `/config/creds/` and deleting all of its contents, and then add the Accesskey parameter in the `user.properties` file to bake the AMI.
 :::
 
 ## Build your image
 
-Now you are ready to take the machine at its current state and generate an image. Follow the AWS procedure to create an image. Instances launched from the image will automatically be registered with the DNS name of the instance. The installed collector service will start and register automatically when the instance is launched.
+Now you are ready to take the machine at its current state and generate an image. Follow the AWS procedure to create an image. Instances launched from the image will automatically be registered with the DNS name of the instance. The Sumo Logic installed collector service will start and register automatically when the instance is launched.

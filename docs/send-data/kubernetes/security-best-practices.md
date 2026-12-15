@@ -9,7 +9,7 @@ description: This page explains the basic requirements for the collection soluti
 
 This section explains the basic requirements for the collection solution in terms of network and security policies. It is intended to serve as a guide for running collection in highly locked-down environments.
 
-Pipelines for the three different data types collection supports - logs, metrics and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will simply not be started.
+Pipelines for the three different data types collection supports - logs, metrics, and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will not be started.
 
 Logically, the pipeline for a data type is composed of the following components:
 ```
@@ -20,7 +20,7 @@ Different applications may serve the same role here - for example, OpenTelemetry
 
 ### Logs
 
-Log collection is done by a node agent, which reads them directly from the node by having the right directories - `/var/log/containers` for container logs and `/var/log/journal` for journald logs - mounted as volumes in the agent container. In order to read them, the agent container needs to run as a user with the right permissions.
+Log collection is done by a node agent, which reads them directly from the node by having the right directories - `/var/log/containers` for container logs and `/var/log/journal` for journald logs - mounted as volumes in the agent container. To read them, the agent container needs to run as a user with the right permissions.
 
 As Kubernetes distributions have different ACLs set for these directories, the log collector runs as the root user by default for maximum out-of-the-box compatibility. This can be set to any user or group id with permission to read log files in the aforementioned directories on the node. In terms of collection configuration, the value to modify is `otellogs.daemonset.securityContext` for the log collector.
 
@@ -174,7 +174,7 @@ spec:
     - {}
 ```
 
-The above configuration is very permissive for Prometheus egress. You're encouraged to make it more restrictive based on your specific requirements.
+The above configuration is permissive for Prometheus egress. You're encouraged to make it more restrictive based on your specific requirements.
 
 ### Tracing
 
@@ -222,7 +222,7 @@ spec:
     - {}
 ```
 
-You should only leave the ports for the protocol you're actually using to deliver spans to the receiver in the above definition. As with Prometheus, the above configuration is very permissive for ingress. You're encouraged to make it more restrictive based on your specific requirements.
+You should only leave the ports for the protocol you're actually using to deliver spans to the receiver in the above definition. As with Prometheus, the above configuration is permissive for ingress. You're encouraged to make it more restrictive based on your specific requirements.
 
 ## Hardening OpenTelemetry Collector StatefulSets with `securityContext`
 
@@ -266,7 +266,7 @@ metadata:
 
 ## Using a custom root CA for TLS interception
 
-Unfortunately, there isn't a uniform way of adding root certificates to application containers. Generally speaking, this can be done in two ways:
+Unfortunately, there is not a uniform way of adding root certificates to application containers. Generally speaking, this can be done in two ways:
 
 - At container image build time, making use of the underlying OS certificate management facilities
 - At Pod start time, using `initContainers` and `extraVolumes`, also making use of the underlying OS certificate management facilities
@@ -275,7 +275,7 @@ Unfortunately, there isn't a uniform way of adding root certificates to applicat
 
 Adding certificates during container build using the underlying Linux distribution's management facilities tends to be straightforward. There are three different base distributions among container images used by the collection Helm Chart: `debian`, `alpine` and `scratch`.
 
-For Debian and Alpine Linux, please consult the documentation of these distributions. For example, assuming `cert.pem` is the certificate file, the following suffices for Alpine Linux and `scratch`:
+For Debian and Alpine Linux, consult the documentation of these distributions. For example, assuming `cert.pem` is the certificate file, the following suffices for Alpine Linux and `scratch`:
 
 ```Dockerfile
 COPY cert.pem /usr/local/share/ca-certificates/cert.crt

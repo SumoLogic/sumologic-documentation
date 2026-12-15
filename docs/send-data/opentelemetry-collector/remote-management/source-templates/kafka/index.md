@@ -15,7 +15,7 @@ The Kafka source template generates an OpenTelemetry configuration that can be s
 
 ## Fields created by the source template
 
-When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they don’t already exist):
+When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they do not already exist):
 
 - **`sumo.datasource`**. Fixed value of **kafka**.
 - **`messaging.system`**. Fixed value of **kafka**.

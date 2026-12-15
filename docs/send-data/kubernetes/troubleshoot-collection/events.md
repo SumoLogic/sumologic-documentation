@@ -10,7 +10,7 @@ Here's how to troubleshoot issues that prevent Kubernetes events from being coll
 
 You can print events on stdout of events collector pod, and validate if they are correct.
 
-In order to print them on stdout, follow the steps below:
+To print them on stdout, follow the steps below:
 
 1. Disable ingesting logs from events collector. This is required to prevent logs ingest spike.
    - Add the following configuration to `user-values.yaml`:
@@ -35,7 +35,7 @@ It's important to perform the first step exactly as-is, especially waiting for a
 
 ## View events being sent to Sumo Logic
 
-You can use Sumo Logic Mock to see what data has been send to Sumo Logic. In order to do that, add the following to your `user-values.yaml`:
+You can use Sumo Logic Mock to see what data has been send to Sumo Logic. To do that, add the following to your `user-values.yaml`:
 
 ```yaml
 debug:

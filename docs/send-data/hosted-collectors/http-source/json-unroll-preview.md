@@ -32,7 +32,7 @@ JSON Unroll lets an [HTTP Logs source](/docs/send-data/hosted-collectors/http-so
 * HTTP POST payloads larger than 1MB are not guaranteed to unroll correctly.
 * The request payload needs to be a single JSON object. The object can span multiple lines, for example pretty-printed JSON. Newline-delimited JSON (NDJSON) and multiple separate JSON objects in one payload are not supported.
 
-## Configure JSON Unroll
+## Configure JSON unroll
 
 To configure JSON Unroll on an HTTP Logs source:
 

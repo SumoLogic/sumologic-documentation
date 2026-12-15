@@ -123,6 +123,31 @@ To allow only specific MCP clients, select **Restrict to pre-registered clients 
 
 For how Sumo Logic implements OAuth 2.0 and CIMD in more detail, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
 
+## How to securely set up MCP OAuth clients
+
+By default, Sumo Logic creates a CIMD client the first time a user connects with a new client metadata URL, and that client has all scopes. To control which MCP clients can connect and what they can do, an administrator can create each client in advance with only the scopes it needs.
+
+1. In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. Confirm that the **MCP Server access** toggle is set to **Enabled**.
+1. Go to **Administration** > **Account Security Settings** > **Policies**.
+1. Under **OAuth Clients**, select the **Enable CIMD Clients** and **Restrict to pre-registered clients only** check boxes, and then click **Save**.
+1. Go to **Administration** > **Account Security Settings** > **OAuth Clients**, and click **+ Add OAuth Client**.
+1. For **Client Type**, select **CIMD Authorization Code**.
+1. For **Client ID URL**, enter the URL of the client's metadata document. See [CIMD URLs for common clients](/docs/manage/security/oauth#manually-create-a-cimd-client).
+1. Under **Scopes**, click **Apply MCP Scopes**.
+1. Review the selected scopes, clear any that the client does not need, and then click **Save**.
+
+If your organization already has CIMD clients, [review and edit their scopes](/docs/manage/security/oauth#edit-cimd-scopes).
+
+### What permissions does an MCP access token have?
+
+The effective permissions of a token are the intersection of:
+
+* The scopes configured on the OAuth client.
+* The roles of the user who authorizes the client (role-based access control).
+* The scopes requested during authorization.
+
+A few scopes are granted whenever they are configured on the client, regardless of the user's role. See [How permissions work](/docs/manage/security/oauth#how-permissions-work).
+
 ## How to switch Sumo Logic organizations
 
 If you connected with Claude Code, you can switch to a different Sumo Logic org as follows:
@@ -570,7 +595,7 @@ The agent needs an MCP client that supports HTTP/SSE transport and OAuth 2.0. Cl
 
 ### How do I secure access to the Sumo Logic MCP server?
 
-Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [OAuth clients](/docs/manage/security/oauth/) and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
+Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [How to securely set up MCP OAuth clients](#how-to-securely-set-up-mcp-oauth-clients), [OAuth clients](/docs/manage/security/oauth/), and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
 
 ### How do I build guardrails for agents using MCP?
 
