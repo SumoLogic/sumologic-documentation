@@ -118,7 +118,7 @@ Playbook can be activated after receiving alarms from different sources, such as
 
 <SamplePlaybooks/>
 
-### 8 - Denylisting a Sender
+### 8 - Blacklisting a Sender
 
 *Data Breach*
 
@@ -2573,7 +2573,7 @@ This playbook is suitable for when you need to execute a phishing email handling
 
 This playbook is suitable for a brute force attack on an account use case.
 
-### 344 - Denylisting a Sender Advanced
+### 344 - Blacklisting a Sender Advanced
 
 *Data Breach*
 
