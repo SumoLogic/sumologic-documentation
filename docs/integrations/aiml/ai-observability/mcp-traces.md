@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="AI Observability icon" width="60"/>
 
-The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every Model Context Protocol (MCP) request, so you don't change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP Observability** dashboard.
+The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every MCP request, so you don't change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP Observability** dashboard.
 
 Each MCP call produces two spans in the same trace:
 
