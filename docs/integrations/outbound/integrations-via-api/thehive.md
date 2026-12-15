@@ -94,7 +94,7 @@ To configure the integration:
 * Create Observable
 * Update Observable
 * Search Observable/Case
-  * Use filtering parameters (dataType, tags, date and so on.) to retrieve specific artifacts or cases.
+  * Use filtering parameters (dataType, tags, date and so on) to retrieve specific artifacts or cases.
 
 ### Rate Limits and Quotas
 * There are no specific limits enforced by TheHive unless configured externally.

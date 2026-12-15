@@ -14,7 +14,7 @@ DFIR-IRIS is an open-source collaborative incident response platform that enable
 ## Actions
 
 * **Add Asset to Case** *(Notification)* - Adds an asset to an existing case for tracking and analysis.
-* **Add IOC to Case** *(Notification)* - Adds an indicator of compromise (IP address, domain, hash and so on.) to an existing case.
+* **Add IOC to Case** *(Notification)* - Adds an indicator of compromise (IP address, domain, hash and so on) to an existing case.
 * **Add Note to Case** *(Notification)* - Adds a note or comment to an existing case.
 * **Add Timeline Event** *(Notification)* - Adds a timeline event to document the chronology of an incident.
 * **Close Case** *(Notification)* - Closes an existing incident response case.
