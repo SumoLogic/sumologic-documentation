@@ -54,7 +54,7 @@ This section provides instructions for configuring log and metric collection for
 
 Sumo Logic supports collection of logs and metrics data from RabbitMQ in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate links below based on the host environment.
+Click the appropriate links below based on the host environment.
 
 <Tabs
   groupId="k8s-nonk8s"

@@ -112,7 +112,7 @@ The predefined searches in the Apache app are based on the Apache Access logs an
 
 ## Collecting logs and metrics for Apache
 
-Sumo Logic supports the collection of logs and metrics data from Apache in both Kubernetes and non-Kubernetes environments. Click on the appropriate link below based on the environment where your Apache farms are hosted.
+Sumo Logic supports the collection of logs and metrics data from Apache in both Kubernetes and non-Kubernetes environments. Click the appropriate link below based on the environment where your Apache farms are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

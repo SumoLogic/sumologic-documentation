@@ -99,7 +99,7 @@ Path of the different log file configured to capture Artifactory logs is needed 
 
 You can add any custom fields which you want to tag along with the data ingested in sumo.
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

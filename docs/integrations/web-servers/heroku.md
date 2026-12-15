@@ -124,19 +124,19 @@ To monitor multiple applications, you can share the same Sumo Logic add-on with 
     Opening sumologic for sharp-mountain-4005
     ```
 
-This opens up a Sumo Logic free trial account. Fill up the Sumo Logic onboarding form with the relevant details and click on **Get Started** to use Sumo Logic. The Sumo Logic add-on for Heroku sets the value of `_sourceCategory` for your Heroku log data to **heroku**. It is recommended to use a single add-on for multiple applications.
+This opens up a Sumo Logic free trial account. Fill up the Sumo Logic onboarding form with the relevant details and click **Get Started** to use Sumo Logic. The Sumo Logic add-on for Heroku sets the value of `_sourceCategory` for your Heroku log data to **heroku**. It is recommended to use a single add-on for multiple applications.
 
 #### Provisioning the Sumo Logic add-on via the UI
 
 Provisioning the Sumo Logic add-on via the UI allows us to monitor a single app. The steps to do so are as follows:
 
 1. Sign in to your [Heroku Dashboard](https://dashboard.heroku.com/) to view information about your apps.
-2. Click on an app to view an in-depth page about the app, which also shows all the **Installed add-ons** in the **Overview** tab.
-3. Click on the **Configure Add-ons** and then search for **Sumo Logic**.
-4. Click on the **Sumo Logic** add-on to open up a add-on order form.
-5. Choose the **Plan name** and click on the **Submit Order Form** button.
+2. Click an app to view an in-depth page about the app, which also shows all the **Installed add-ons** in the **Overview** tab.
+3. Click the **Configure Add-ons** and then search for **Sumo Logic**.
+4. Click the **Sumo Logic** add-on to open up a add-on order form.
+5. Choose the **Plan name** and click the **Submit Order Form** button.
 
-You will now be able to see the **Sumo Logic** add-on in the **Installed add-ons** section of your app's **Overview** tab. Clicking on that add-on redirects you to open up a Sumo Logic free trial account, with a limited feature set, a daily data volume limit of 500MB per day, and 7 days of data retention. Fill up the Sumo Logic onboarding form with the relevant details and click on **Get Started** to use Sumo Logic. The Sumo Logic add-on for Heroku sets the value of **`_sourceCategory`** for your Heroku log data to **heroku**. Your application logs are automatically forwarded to this account. To monitor multiple applications, you can share the same Sumo Logic add-on with multiple applications.
+You will now be able to see the **Sumo Logic** add-on in the **Installed add-ons** section of your app's **Overview** tab. Clicking on that add-on redirects you to open up a Sumo Logic free trial account, with a limited feature set, a daily data volume limit of 500MB per day, and 7 days of data retention. Fill up the Sumo Logic onboarding form with the relevant details and click **Get Started** to use Sumo Logic. The Sumo Logic add-on for Heroku sets the value of **`_sourceCategory`** for your Heroku log data to **heroku**. Your application logs are automatically forwarded to this account. To monitor multiple applications, you can share the same Sumo Logic add-on with multiple applications.
 
 There are two places you can access the Sumo Logic add-on for Heroku: from the Heroku application panel and the Sumo Logic UI, where you'll see a new Heroku navigation bar above the Sumo Logic main navigation bar. Otherwise, there are no other changes to Sumo Logic.
 

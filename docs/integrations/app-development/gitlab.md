@@ -115,7 +115,7 @@ Do the following to resolve:
 2. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
 1. Delete the **x-gitlab-event field.**
 1. Add it again using the Dropped Fields section:
-    * At **Dropped Fields** dropdown, click on **x-gitlab-event**, then click **Create Field** to create the field.
+    * At **Dropped Fields** dropdown, click **x-gitlab-event**, then click **Create Field** to create the field.
     * Wait for new events to be pushed from GitLab. The app should work without any `Field x-gitlab-event not found` errors.
 1. Re-open GitLab dashboards.
 

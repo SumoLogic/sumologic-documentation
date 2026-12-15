@@ -155,7 +155,7 @@ In this step, you will configure the yaml required for Puppet collection.
 
 Path of the log file configured to capture puppet access logs and puppet report are needed to be given here. Refer to the Prerequisites section of this document.
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

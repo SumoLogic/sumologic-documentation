@@ -112,7 +112,7 @@ Path of the different log file configured to capture Jira logs is needed to be g
 - Jira Security Logs. Security-related information. Default path `/home/jira/atlassian/application-data/jira/log/atlassian-jira-security.log`.
 - Jira Catalina Logs. The application server log file. Default path `/home/jira/atlassian/application-data/jira/log/*.log`.
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

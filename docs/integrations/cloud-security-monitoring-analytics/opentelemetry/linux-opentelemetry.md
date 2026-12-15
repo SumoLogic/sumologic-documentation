@@ -85,7 +85,7 @@ The following logs, located in the `/var/log` folder, are required for using the
 - Messages
 - yum.log
 
-Click on the **Download YAML File** button to get the YAML file.
+Click the **Download YAML File** button to get the YAML file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

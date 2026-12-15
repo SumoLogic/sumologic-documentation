@@ -41,7 +41,7 @@ Learn to set up NGINX for non-Kubernetes Sources.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Nginx. The following tasks are required:
 
-Sumo Logic supports the collection of logs and metrics data from Nginx in both Kubernetes and non-Kubernetes environments. Click on the appropriate links below based on the environment where your Nginx farms are hosted.
+Sumo Logic supports the collection of logs and metrics data from Nginx in both Kubernetes and non-Kubernetes environments. Click the appropriate links below based on the environment where your Nginx farms are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

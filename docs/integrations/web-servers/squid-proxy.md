@@ -25,7 +25,7 @@ This section provides instructions for configuring log and metric collection for
 
 Sumo Logic supports the collection of logs and metrics data from Squid Proxy in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate tabs below based on the environment where your Squid Proxy clusters are hosted.
+Click the appropriate tabs below based on the environment where your Squid Proxy clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

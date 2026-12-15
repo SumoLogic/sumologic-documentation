@@ -71,7 +71,7 @@ This section provides instructions for configuring log and metric collection for
 
 Sumo Logic supports collection of logs and metrics data from Kafka in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate link below based on the environment where your Kafka clusters are hosted.
+Click the appropriate link below based on the environment where your Kafka clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"

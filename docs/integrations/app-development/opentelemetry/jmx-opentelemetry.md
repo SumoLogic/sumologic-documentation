@@ -100,7 +100,7 @@ Below is the input required:
 - **Username**. Username for JMX authentication, if applicable.
 - **Password**. Password for JMX authentication, if applicable.
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
