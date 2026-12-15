@@ -17,7 +17,7 @@ More information on this initiative and how to contribute can be found [here](#f
 
 ## Community Content Catalog
 
-Community content is stored in our [Community Content Repository](https://github.com/SumoLogic/sumologic-content). Please visit the following links to access related content:
+Community content is stored in our [Community Content Repository](https://github.com/SumoLogic/sumologic-content). Visit the following links to access related content:
 
 :::note
 The overall ratings for content are listed on a scale of 0 to 5, with 5 being the highest. You can view detailed ratings and comments on the Community Content Repository.
@@ -59,12 +59,12 @@ The overall ratings for content are listed on a scale of 0 to 5, with 5 being th
 
 ## Contributing Guidelines
 
-Content can include vendor-based/custom applications, dashboards, search queries, field extraction rules (FERs), tooling, etc. Please complete each of the required fields in the [Sumo Logic Community Content Submission](https://forms.gle/KQBLBuMuUw85xtRi9) form, and follow the guidelines below:
+Content can include vendor-based/custom applications, dashboards, search queries, field extraction rules (FERs), tooling, etc. Complete each of the required fields in the [Sumo Logic Community Content Submission](https://forms.gle/KQBLBuMuUw85xtRi9) form, and follow the guidelines below:
 - Verify that all sensitive data has been removed or redacted BEFORE submitting content. This includes PII, credentials, network data, etc. If you provided screenshots, either blur or mark over this sensitive data.
-- All application, dashboard, and search content should be in JSON format (exported from Sumo Logic). Please use a descriptive naming convention for files, preferably Company-Product-Function (example: **aws-kinesis-errors.json**).
+- All application, dashboard, and search content should be in JSON format (exported from Sumo Logic). Use a descriptive naming convention for files, preferably Company-Product-Function (example: **aws-kinesis-errors.json**).
 - When possible, include a screenshot of your dashboards in .png or .jpg format. Name your screenshots the same as their respective JSON content.
-- If you have notes on how to collect data for specific content, please provide those steps as well.
-- If you have a GitHub Repository for your content already, please feel free to provide the link to this repository, and make sure it has Public access.
+- If you have notes on how to collect data for specific content, provide those steps as well.
+- If you have a GitHub Repository for your content already, feel free to provide the link to this repository, and make sure it has Public access.
 
 Once submitted, Sumo Logic will review your content for publishing to our Community Ecosystem repository.
 
@@ -76,8 +76,8 @@ Follow the "fork-and-pull" Git workflow:
 - **Create** any new folders/subfolders necessary for your content.
    - Add your content to these folders.
    - Verify that all sensitive data has been removed or redacted BEFORE submitting a PR. This includes PII, Credentials, and Network data. Screenshots included (either blur or mark over).
-   - All application, dashboard and search content should be in JSON format (exported from Sumo Logic). Please use a descriptive naming convention for files, preferably Company-Product-Function (example: **aws-kinesis-errors.json**).
-   - When possible, include a screenshot of your dashboards in .png or .jpg format. Name your screenshots the same as their respective JSON content. If there is more than one, please place these images in a Screenshots folder.
+   - All application, dashboard and search content should be in JSON format (exported from Sumo Logic). Use a descriptive naming convention for files, preferably Company-Product-Function (example: **aws-kinesis-errors.json**).
+   - When possible, include a screenshot of your dashboards in .png or .jpg format. Name your screenshots the same as their respective JSON content. If there is more than one, place these images in a Screenshots folder.
    - Create README.md file within each subfolder to track descriptions of the app, guidance on setting up the data collection, authors, versions, dates, and links to third party docs.
 - **Commit** the changes on your local machine to your own fork/branch.
 - **Push** your work back up to your fork.

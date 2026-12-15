@@ -3718,7 +3718,7 @@ Create a ServiceNow Ticket when an insight is created.
 
 *Cloud SIEM*
 
-When an insight is updated, please make sure to update the assignee of the ServiceNow Ticket.
+When an insight is updated, make sure to update the assignee of the ServiceNow Ticket.
 
 ### 519 - Send Insight Slack Notification
 
