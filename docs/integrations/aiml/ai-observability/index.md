@@ -34,7 +34,7 @@ In this section, we'll walk you through the Sumo Logic AI Observability solution
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic')}><img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="Send MCP traces icon" width="40"/><h4>Send MCP Traces</h4></a>
-  <p>Set up the prerequisites to send traces from your Model Context Protocol (MCP) servers and clients to Sumo Logic.</p>
+  <p>Set up the prerequisites to send traces from your MCP servers and clients to Sumo Logic.</p>
   </div>
 </div>
 <div className="box smallbox card">
