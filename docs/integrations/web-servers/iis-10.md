@@ -34,13 +34,13 @@ Sumo Logic supports the collection of logs and metrics data from the IIS server 
         * Set up Source for IIS Performance (Perfmon) Logs
 2. [Configure Metrics Collection](#configure-metrics-collection)
     * Configure HTTP Logs and Metrics Source
-    * Configure a Hosted Collector
+    * Configure a hosted collector
     * Install Telegraf
     * Configure Telegraf (telegraf.conf), and start it
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-flow.png')} alt="Collect Internet Information Services (IIS) Logs and Metrics for Standalone environments" />
 
-Sumo Logic uses the Telegraf operator for IIS metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting IIS logs. The diagram below illustrates the components of the IIS collection in a standalone environment. Telegraf uses the [Windows Performance Counters Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain IIS metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from the IIS Server are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
+Sumo Logic uses the Telegraf operator for IIS metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting IIS logs. The diagram below illustrates the components of the IIS collection in a standalone environment. Telegraf uses the [Windows Performance Counters Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain IIS metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from the IIS Server are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 
 ### Configure log collection
 
@@ -67,7 +67,7 @@ This section provides instructions for configuring log collection for IIS runnin
      ```
      #Fields: date time c-ip c-port s-ip s-port protocol_version verb cookedurl_query protocol_status siteId Reason_Phrase Queue_Name
      ```
-   * **Performance Logs**. These logs are the output of Perfmon queries which will be configured at Installed Collector, "**Windows Performance**" Source.
+   * **Performance Logs**. These logs are the output of Perfmon queries which will be configured at installed collector, "**Windows Performance**" Source.
 
 ### Enable logging on your IIS server
 
@@ -104,7 +104,7 @@ If you have not already done so, install and configure an installed collector fo
 
 ### Configure source for IIS access logs
 
-This section demonstrates how to configure a Local File Source for IIS Access Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible. To configure a local file source for IIS Access Logs, do the following:
+This section demonstrates how to configure a Local File Source for IIS Access Logs, for use with an [installed collector](/docs/integrations/web-servers/iis-10). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible. To configure a local file source for IIS Access Logs, do the following:
 
 1. Configure a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Specify the Local File Source Fields as follows:
@@ -132,7 +132,7 @@ After a few minutes, your new Source should be propagated down to the Collector 
 
 ### Configure source for HTTP error logs
 
-This section demonstrates how to configure a Local File Source for HTTP Error Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). To configure a local file source for HTTP Error Logs, do the following:
+This section demonstrates how to configure a Local File Source for HTTP Error Logs, for use with an [installed collector](/docs/integrations/web-servers/iis-10). To configure a local file source for HTTP Error Logs, do the following:
 
 1. Configure a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Specify the Local File Source Fields as follows:
@@ -160,7 +160,7 @@ After a few minutes, your new Source should be propagated down to the Collector 
 
 ### Configure source for IIS performance (perfmon) logs
 
-This section demonstrates how to configure a Windows Performance Source, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). Use the appropriate source for your environment:
+This section demonstrates how to configure a Windows Performance Source, for use with an [installed collector](/docs/integrations/web-servers/iis-10). Use the appropriate source for your environment:
 * [Local Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/local-windows-performance-monitor-log-source) (**recommended**)
 * [Remote Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/remote-windows-performance-monitor-log-source)
 
@@ -191,9 +191,9 @@ To configure a Source for IIS Performance Logs, do the following:
 
 ### Set up a Sumo Logic HTTP source
 
-1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. **Configure an HTTP Logs & Metrics source**:
-    1. On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+    1. On the created hosted collector on the Collection Management screen, select **Add Source**.
     2. Select **HTTP Logs & Metrics**.
         1. **Name**. (Required). Enter a name for the source.
         2. **Description**. (Optional).

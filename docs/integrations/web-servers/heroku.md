@@ -60,7 +60,7 @@ Heroku is a cloud platform that lets companies build, deliver, monitor, and scal
 
 There are two ways to send Heroku logs to Sumo Logic.
 * **[HTTPS Log Drain](https://devcenter.heroku.com/articles/log-drains#https-drains)**. A HTTPS Log Drain can be attached to a Heroku application via the CLI. It can be used to send logs to a [http logs source](/docs/send-data/hosted-collectors/http-source/logs-metrics/) for any type of [Sumo Logic account](/docs/manage/manage-subscription/) as per your requirement. The Sumo Logic Add-on internally wraps this method.
-* **[Sumo Logic Add-on](https://elements.heroku.com/addons/sumologic)**. The Sumo Logic add-on can be attached to a Heroku application via the CLI or the UI. It automatically creates a Sumo Logic free trial account that contains a [HTTPS logs source](/docs/send-data/hosted-collectors/http-source/logs-metrics/) on a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+* **[Sumo Logic Add-on](https://elements.heroku.com/addons/sumologic)**. The Sumo Logic add-on can be attached to a Heroku application via the CLI or the UI. It automatically creates a Sumo Logic free trial account that contains a [HTTPS logs source](/docs/send-data/hosted-collectors/http-source/logs-metrics/) on a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 :::note
 We recommended attaching a Heroku add-on just after creating an app or running the `heroku create` command to help observe Heroku logs for all events that may follow for the app.
@@ -337,7 +337,7 @@ The **Heroku - Infrastructure Errors** dashboard demonstrates the use cases for 
 
 * **application_name**. Denotes an application name from the Heroku platform. It works on all panels of the dashboard.
 
-The panels of this dashboard try to cover a few error cases from the list of errors present [here](https://devcenter.heroku.com/articles/error-codes).
+The panels of this dashboard try to cover a few error cases from the list of errors present in [Heroku error codes](https://devcenter.heroku.com/articles/error-codes).
 
 <img src={useBaseUrl('img/integrations/web-servers/heroku-infrastructure-errors.png')} style={{border: '1px solid gray'}} alt="Heroku dashboards" />
 

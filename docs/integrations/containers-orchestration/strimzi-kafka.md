@@ -45,11 +45,11 @@ messaging_cluster=* messaging_system="kafka" \
 
 ## Metrics
 
-The list of metrics collected can be found [here](/docs/integrations/containers-orchestration/kafka/#kafka-metrics).
+The list of metrics collected can be found in [Kafka metrics](/docs/integrations/containers-orchestration/kafka/#kafka-metrics).
 
 ## Collecting logs and metrics for Strimzi Kafka pods
 
-Collection architecture is similar to Kafka and described [here](/docs/integrations/containers-orchestration/strimzi-kafka/#collecting-logs-and-metrics-for-strimzi-kafka-pods).
+Collection architecture is similar to Kafka and described in [Collecting logs and metrics](/docs/integrations/containers-orchestration/strimzi-kafka/#collecting-logs-and-metrics-for-strimzi-kafka-pods).
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic App for Strimzi Kafka.
 
@@ -75,7 +75,7 @@ Before configuring the collection, you will require the following items:
 
 3. Generate the Sumo Logic access IDs and keys in the Sumo Logic [portal](/docs/manage/security/access-keys/#create-an-access-key).
 
-4. Install the Sumo Logic Kubernetes Collection using **sumologic_values_eks.yaml** file (in folder) by following the instructions [here](/docs/send-data/kubernetes/install-helm-chart). Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator enabled. If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf/) to do so. The following command enables traces and telegraf operators using the credentials generated in the previous step and deploys the 2.10.0 helm chart version.
+4. Install the Sumo Logic Kubernetes Collection using **sumologic_values_eks.yaml** file (in folder) by following the instructions in [Install Helm chart](/docs/send-data/kubernetes/install-helm-chart). Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator enabled. If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf/) to do so. The following command enables traces and telegraf operators using the credentials generated in the previous step and deploys the 2.10.0 helm chart version.
 
   ```bash
   helm upgrade --install sumologic sumologic/sumologic \

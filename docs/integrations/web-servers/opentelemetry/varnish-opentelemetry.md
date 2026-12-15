@@ -25,11 +25,11 @@ Varnish logs are sent to Sumo Logic through OpenTelemetry [filelog receiver](htt
 
 ## Prerequisites
 
-* Configure logging in Varnish. Varnish supports logging via local text log files. For details visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, set the Varnish log format as explained [here](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
+* Configure logging in Varnish. Varnish supports logging via local text log files. For details visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, set the Varnish log format as explained in [Enabling logging with varnishncsa](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
   ```bash
   %h %l %u %t \"%r\" %s %b \"%{Referer}i\" \"%{User-agent}i\"
   ```
-* Configure Varnish to log to a local file. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log, and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps [here](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging). By default, Varnish logs are stored in `/var/log/varnish/varnishncsa.log`. For customized options, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1).
+* Configure Varnish to log to a local file. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log, and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps in [Enabling logging with varnishncsa](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging). By default, Varnish logs are stored in `/var/log/varnish/varnishncsa.log`. For customized options, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1).
 
 import LogsCollectionPrereqisites from '../../../reuse/apps/logs-collection-prereqisites.md';
 

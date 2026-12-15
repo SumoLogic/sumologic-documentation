@@ -106,7 +106,7 @@ This section provides instructions for configuring log and metric collection for
 
 ### For Kubernetes environments
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Nginx Plus in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Nginx Plus in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/web-servers/nginxk8s.png')} alt="Web servers" />
 
@@ -158,7 +158,7 @@ The following steps assume you are collecting Nginx Plus metrics from a Kubernet
 
 ### For Non-Kubernetes environments
 
-We use the Telegraf operator for Nginx Plus metric collection and the Sumo Logic Installed Collector for collecting Nginx Plus logs. The diagram below illustrates the components of the Nginx Plus collection in a non-Kubernetes environment.<br/><img src={useBaseUrl('img/integrations/web-servers/nginxplus-nonk8s.png')} alt="Nginx Plus non-Kubernetes" />
+We use the Telegraf operator for Nginx Plus metric collection and the Sumo Logic installed collector for collecting Nginx Plus logs. The diagram below illustrates the components of the Nginx Plus collection in a non-Kubernetes environment.<br/><img src={useBaseUrl('img/integrations/web-servers/nginxplus-nonk8s.png')} alt="Nginx Plus non-Kubernetes" />
 
 Telegraf runs on the same system as Nginx Plus and uses the [Nginx Plus input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/nginx_plus_api) to obtain Nginx Plus metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Nginx on the other hand are sent to either a Sumo Logic Local File source.
 
@@ -170,14 +170,14 @@ This section provides instructions for configuring log collection for the Sumo L
 
 1. **Configure logging in Nginx**. Before you can configure Sumo Logic to ingest logs, you need to configure the logging of errors and processed requests in NGINX Open Source and NGINX Plus. For instructions, refer to the following documentation: [https://www.nginx.com/resources/admin-guide/logging-and-monitoring/](https://www.nginx.com/resources/admin-guide/logging-and-monitoring/)
 2. **Configure a Collector**. Use one of the following Sumo Logic Collector options:
-   * To collect logs directly from the Nginx Plus machine, configure an [Installed Collector](/docs/send-data/installed-collectors).
-   * If you're using a service like Fluentd, or you would like to upload your logs manually, [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
+   * To collect logs directly from the Nginx Plus machine, configure an [installed collector](/docs/send-data/installed-collectors).
+   * If you're using a service like Fluentd, or you would like to upload your logs manually, [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
 3. **Configure a Source**. Choose a method:
 
 <details>
-<summary>For an Installed Collector</summary>
+<summary>For an installed collector</summary>
 
-To collect logs directly from your Nginx Plus machine, use an Installed Collector and a Local File Source.
+To collect logs directly from your Nginx Plus machine, use an installed collector and a Local File Source.
 
 1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Configure the Local File Source fields as follows:
@@ -199,9 +199,9 @@ To collect logs directly from your Nginx Plus machine, use an Installed Collecto
 </details>
 
 <details>
-<summary>For a Hosted Collector</summary>
+<summary>For a hosted collector</summary>
 
-If you're using a service like Fluentd, or you would like to upload your logs manually, use a Hosted Collector and an HTTP Source.
+If you're using a service like Fluentd, or you would like to upload your logs manually, use a hosted collector and an HTTP Source.
 
 1. Add an[ HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 2. Configure the HTTP Source fields as follows:
@@ -230,7 +230,7 @@ This section provides instructions for configuring metrics collection for the Su
 1. **Configure Metrics in Nginx Plus**. Before you can configure Sumo Logic to ingest metrics, you need to enable the API module to expose metrics in NGINX Plus.
    * The live activity monitoring data is generated by the [NGINX Plus API](https://nginx.org/en/docs/http/ngx_http_api_module.html). Visit [live activity monitoring](https://www.nginx.com/products/nginx/live-activity-monitoring/) to configure the API module.
    * Make a note of the URL where the API is exposed. It will match the format like[ http://localhost/api](https://127.0.0.1:8080/nginx_status).
-2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 3. **Configure a Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the HTTP Source URL.
 4. **Install Telegraf**. Use the[ following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md#install-telegraf-in-a-non-kubernetes-environment) to install Telegraf.
 5. **Configure and start Telegraf**. Create a file called telegraf.conf and add the appropriate configuration. The following is a basic example:

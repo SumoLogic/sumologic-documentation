@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker.png')} alt="Docker icon" width="90"/>
 
 :::note
-The Docker app will be fully functional working with Docker setup using cgroup v1. For more details on cgroup click [here](https://docs.docker.com/config/containers/runmetrics/#control-groups).
+The Docker app will be fully functional working with Docker setup using cgroup v1. For more details on cgroup, see [Docker runtime metrics](https://docs.docker.com/config/containers/runmetrics/#control-groups).
 :::
 
 The Sumo Logic app for Docker ULM is a unified logs and metrics app that allows you to monitor your Docker deployment. The preconfigured dashboards present information about container state and resource usage, including CPU, memory, block I/O, and network. This app has been tested with Docker v8.03.1-ce and Docker API v1.37.
@@ -32,7 +32,7 @@ Docker is a lightweight open platform that provides a way to package application
 
 Windows operating systems are not supported.
 
-You can add the following types of Docker Sources to an Installed Collector on Linux:
+You can add the following types of Docker Sources to an installed collector on Linux:
 * **Docker Logs.** Collects stdout/stderr logs from processes that are running within Docker containers.
 * **Docker Stats.** Collects metrics about Docker containers.
 

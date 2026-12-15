@@ -80,7 +80,7 @@ This section provides instructions for configuring metrics collection for the Su
    #Jolokia is already attached to PID 723#http://127.0.0.1:8778/${agentContext}/
    ```
    More information can be found using a [JVM agent](https://jolokia.org/reference/html/agents.html#agents-jvm). Make a note of the URL that will be used in telegraf configuration.
-2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)section of the Sumo Logic documentation
+2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)section of the Sumo Logic documentation
 3. **Configure a HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics)
    * Make a note of **HTTP Source URL**.
 4. **Install Telegraf**. Use the [following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
@@ -174,7 +174,7 @@ telegraf --config /path/to/telegraf.conf
 
 ### Step 2: Metric collection in Kubernetes environment
 
-The following steps assume you are collecting JMX metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
+The following steps assume you are collecting JMX metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
 1. [Set up Kubernetes Collection with the Telegraf Operator.](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md)
 2. On your Pods, add the following annotations to configure Telegraf.

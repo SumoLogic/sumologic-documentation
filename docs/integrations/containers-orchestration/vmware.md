@@ -76,7 +76,7 @@ This section walks you through the process of installing Sumo Logic scripts for 
 To install and configure the Sumo Logic scripts, do the following:
 
 1. On the server, host, or VM, create a directory in which to put the Sumo Logic scripts from [Sumo Logic Scripts](https://github.com/SumoLogic/sumologic-vmware/tree/master/vsphere) for VMware. We recommend that you name the directory **/var/log/vmware* or something similar.
-2. Download the Sumo Logic VMware scripts from [here](https://s3.amazonaws.com/appdevstore/VMWare/sumo-vsphere-ulm.zip), into the directory you just created.
+2. Download the Sumo Logic VMware scripts from the [download page](https://s3.amazonaws.com/appdevstore/VMWare/sumo-vsphere-ulm.zip), into the directory you just created.
 3. Install [python](https://www.python.org/) version 3.9, or later.
 4. Install libraries required by the Python script by running the following command : 
 ```bash
@@ -84,7 +84,7 @@ pip install -r requirements.txt
 ``` 
 
 :::note
- You can change the [pyvmomi](https://pypi.org/project/pyvmomi/) version in **requirement.txt** based on the compatible vSphere version from [here](https://github.com/vmware/pyvmomi?tab=readme-ov-file#compatibility-policy).
+ You can change the [pyvmomi](https://pypi.org/project/pyvmomi/) version in **requirement.txt** based on the compatible vSphere version from the [pyvmomi compatibility policy](https://github.com/vmware/pyvmomi?tab=readme-ov-file#compatibility-policy).
 :::
 
 5. Verify that the user account that will run the Sumo Logic VMware scripts has full read/write/execute permissions for the directories where the scripts will be placed. Without adequate permissions (read/write/execute) for the directories in which the script files reside, unexpected script errors will occur.
@@ -93,7 +93,7 @@ pip install -r requirements.txt
 
 ### Step 2: Set up the Sumo Logic installed collector
 
-Our Installed Collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
+Our installed collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
 
 See [Installed Collectors](/docs/send-data/installed-collectors) for installation instructions.
 

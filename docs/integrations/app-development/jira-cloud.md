@@ -65,7 +65,7 @@ _sourceCategory="jira_cloud" *issue*
 This section provides instructions for configuring log collection for the Jira Cloud App.
 
 Configuring log collection consists of the following tasks:
-* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A Hosted Collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not need to monitor whether changes have occurred
+* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A hosted collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not need to monitor whether changes have occurred
 * **Registering a Webhook in Jira Cloud:** Webhooks are registered in Jira for various events by Jira administration console or Jira REST API methods. These Webhooks can be used as an alert to the remote application when the issues are updated or sprints are started.
 
 For more information, see the [documentation](https://developer.atlassian.com/server/jira/platform/webhooks/) for Webhooks in Jira Cloud.
@@ -74,7 +74,7 @@ For more information, see the [documentation](https://developer.atlassian.com/se
 ### Step 1: Configure hosted collector to receive webhooks
 
 In this step, you create a host collector to receive Webhooks from Jira and set up an HTTP source on it.
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
 2. Configure an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the hosted collector.
     * For **Source Category**, specify `jira_cloud/events`.
     * Make a note of the HTTP address for the source. You will supply it when you configure a Jira Webhook in the next step.

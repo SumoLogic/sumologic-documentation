@@ -38,7 +38,7 @@ Use the Auth0 Management Portal to configure the extension. For more information
 
 ### Configure a collector
 
-Configure a hosted collector. Follow the directions in [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector/).
+Configure a hosted collector. Follow the directions in [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector/).
 
 ### Configure a source
 

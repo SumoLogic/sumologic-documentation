@@ -31,7 +31,7 @@ This section provides instructions for configuring log and metric collection for
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Apache Tomcat in the Kubernetes environment. Four services in the architecture shown below make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Apache Tomcat in the Kubernetes environment. Four services in the architecture shown below make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/web-servers/apachetomcat-k8s.png')} alt="Apache Kubernetes" />
 
@@ -52,7 +52,7 @@ Follow the below instructions to set up metrics collection:
 
 **Prerequisites**
 
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 
 
 ### Step 1: Configure metrics collection
@@ -245,7 +245,7 @@ This section explains the steps to collect Apache Tomcat logs from a Kubernetes 
 </TabItem>
 <TabItem value="non-k8s">
 
-We use the Telegraf operator for Apache Tomcat metric collection and Sumo Logic Installed Collector for collecting Apache Tomcat logs. The diagram below illustrates the components of the Apache Tomcat collection in a non-Kubernetes environment.
+We use the Telegraf operator for Apache Tomcat metric collection and Sumo Logic installed collector for collecting Apache Tomcat logs. The diagram below illustrates the components of the Apache Tomcat collection in a non-Kubernetes environment.
 
 <img src={useBaseUrl('img/integrations/web-servers/apache-nonk8s.png')} alt="Apache non-Kubernetes" />
 
@@ -254,18 +254,18 @@ Telegraf runs on the same system as Apache Tomcat and uses the [Apache Tomcat](h
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Apache Tomcat. Follow the below instructions to set up the metric collection:
 
 1. Configure Metrics Collection
-    1. Configure a Hosted Collector
+    1. Configure a hosted collector
     2. Configure HTTP Logs and Metrics Source
     3. Install Telegraf
     4. Download and setup Jolokia on each Apache Tomcat node
     5. Configure and start Telegraf
 2. Configure Logs Collection
     1. Configure logging in Apache Tomcat
-    2. Configure Sumo Logic Installed Collector
+    2. Configure Sumo Logic installed collector
 
 ### Step 1: Configure metrics collection
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 1. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics)Make a note of the **HTTP Source URL**.
 1. **Install Telegraf**. Follow [these steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to install Telegraf.
 1. **Download and setup Jolokia on each Apache Tomcat node**. As part of collecting metrics data from Telegraf, we will use the [Jolokia input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.
@@ -508,8 +508,8 @@ Log format description: [https://docs.oracle.com/javase/8/docs/api/java/util/log
 Log format description: [https://stackoverflow.com/questions/4468546/explanation-of-tomcat-gc-log-statements](https://stackoverflow.com/questions/4468546/explanation-of-tomcat-gc-log-statements)
 1. **Configure Tomcat to log to a Local file**. By default, Tomcat logs are stored in /usr/share/tomcat/logs/ The default directory for log files is listed in the /usr/share/tomcat/conf/logging.properties file. Logs from the Tomcat log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
 
-1. **Configuring a Collector**. To collect logs directly from the Tomcat machine, configure an[ Installed Collector](/docs/send-data/installed-collectors).
-1. **Configuring a Source**. To add a Local File Source source for Apache Tomcat, do the following. To collect logs directly from your Tomcat machine, use an Installed Collector and a Local File Source.
+1. **Configuring a Collector**. To collect logs directly from the Tomcat machine, configure an[ installed collector](/docs/send-data/installed-collectors).
+1. **Configuring a Source**. To add a Local File Source source for Apache Tomcat, do the following. To collect logs directly from your Tomcat machine, use an installed collector and a Local File Source.
 1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 1. Configure the Local File Source fields as follows:
    * **Name.** (Required)

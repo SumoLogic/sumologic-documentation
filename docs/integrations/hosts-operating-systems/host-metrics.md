@@ -18,7 +18,7 @@ This procedure explains how to collect metrics from a host machine and ingest th
 
 ### Configure a collector
 
-Configure an [Installed Collector](/docs/send-data/installed-collectors). Collectors can be installed on Linux, Windows, or Mac OS hosts.
+Configure an [installed collector](/docs/send-data/installed-collectors). Collectors can be installed on Linux, Windows, or Mac OS hosts.
 
 
 ### Configure a source

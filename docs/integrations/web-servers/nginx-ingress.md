@@ -31,7 +31,7 @@ For more details on Nginx Ingress Metrics, see [Prometheus](https://docs.nginx.c
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Nginx Ingress.
 
-In the Kubernetes environment, we use our Sumo Logic Kubernetes collection. You can learn more about this [here](/docs/observability/kubernetes/collection-setup).
+In the Kubernetes environment, we use our Sumo Logic Kubernetes collection. You can learn more in [Kubernetes collection setup](/docs/observability/kubernetes/collection-setup).
 
 Configuring log and metric collection for the Nginx Ingress app includes the following tasks:
 
@@ -40,7 +40,7 @@ Configuring log and metric collection for the Nginx Ingress app includes the fol
 Sumo Logic supports the collection of logs and metrics data from Nginx Ingress in Kubernetes environments.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version if not upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version if not upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 1. Before you can configure Sumo Logic to ingest metrics, you need to enable the Prometheus metrics in the Nginx Ingress controller and annotate the Nginx Ingress pods, so Prometheus can find the Nginx Ingress metrics. For instructions on Nginx Open Source, refer to [this documentation](https://docs.nginx.com/nginx-ingress-controller/logging-and-monitoring/prometheus/).

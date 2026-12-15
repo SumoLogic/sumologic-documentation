@@ -288,7 +288,7 @@ The Sumo Logic Jenkins plugin is compatible with Jenkins version 2.426.3 and abo
 
 ### Step 1: Configure a collector
 
-To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 
 ### Step 2: Configure an HTTP log and metric source
 

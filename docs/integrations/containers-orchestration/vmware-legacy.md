@@ -22,7 +22,7 @@ The Sumo Logic App for VMware allows you to:
 The Sumo Logic App for VMware works with vCenter and vSphere 5.0, 5.1.0.1, 5.0.0.2, 5.5, and 6.0.
 
 * For vCenter and vSpherevMA 5.0 or its dot releases, use vMA 5.0, 5.0.0.1, or 5.0.0.2.
-* For vMA version 5.1, use the vMA 5.1 Patch 1, found [here](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&amp;cmd=displayKC&amp;externalId=2044135)
+* For vMA version 5.1, use the vMA 5.1 Patch 1, found in the [VMware knowledge base](http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&amp;cmd=displayKC&amp;externalId=2044135)
 * For vCenter and vSphere 5.5, use vMA 5.5.
 * For vCenter and vSphere 6.0, use vMA 6.0.
 

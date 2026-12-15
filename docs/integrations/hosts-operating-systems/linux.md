@@ -40,7 +40,7 @@ The following logs, located in your Linux machine's `/var/log` folder, are requi
 
 ### Configure a collector
 
-Configure an [Installed Collector](/docs/send-data/installed-collectors).
+Configure an [installed collector](/docs/send-data/installed-collectors).
 
 ### Configure a source
 

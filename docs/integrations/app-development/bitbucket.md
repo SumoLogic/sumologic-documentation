@@ -104,8 +104,8 @@ This section provides instructions for configuring log collection for the Bitbuc
 
 ### Step 1: Configure hosted collector to receive Bitbucket events
 
-In this step, you configure a Hosted Collector to receive Webhook Events from Bitbucket and set up an HTTP source on it.
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
+In this step, you configure a hosted collector to receive Webhook Events from Bitbucket and set up an HTTP source on it.
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
 2. Configure an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the hosted collector.
     * For Source Category, specify `bitbucket/events`.
     * Click **+Add Field** and provide the following:
@@ -120,7 +120,7 @@ In this step, you configure a Hosted Collector to receive Webhook Events from Bi
 3. From the links on the **Settings** page, click the **Webhooks** link.
 4. Click the **Add Webhook** button to create a Webhook for the repository. The **Add New Webhook** page appears.<br/><img src={useBaseUrl('img/integrations/app-development/Collect_Log_BB.png')} alt="Bitbucket" />
 5. Enter a **Title** with a short description.
-6. Enter Sumo Logic Http source **URL**, you configured this in [Configure Hosted Collector to Receive Bitbucket events](#step-1-configure-hosted-collector-to-receive-bitbucket-events).
+6. Enter Sumo Logic Http source **URL**, you configured this in [Configure hosted collector to Receive Bitbucket events](#step-1-configure-hosted-collector-to-receive-bitbucket-events).
 7. Click **Status** to make it **Active**.
 8. **Triggers** - Click Choose from a full list of triggers, and choose all triggers under Repository, Issue and Pull Request.
 9. Click **Save**

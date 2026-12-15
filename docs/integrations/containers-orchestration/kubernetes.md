@@ -31,7 +31,7 @@ For an end-to-end solution for deploying, managing, monitoring, and administerin
 
 ## Supported versions
 
-The Sumo Logic Kubernetes app is compatible with the latest version of [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection). A list of supported platforms can be found [here](https://github.com/SumoLogic/sumologic-kubernetes-collection/tree/main/docs#support-matrix).
+The Sumo Logic Kubernetes app is compatible with the latest version of [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection). A list of supported platforms can be found in the [support matrix](https://github.com/SumoLogic/sumologic-kubernetes-collection/tree/main/docs#support-matrix).
 
 ## Log and metric types
 
@@ -292,7 +292,7 @@ Use this dashboard to:
 ### Security overview
 
 :::note
-This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml, as described [here](/docs/send-data/kubernetes/install-helm-chart).
+This dashboard relies on Falco. If the dashboard is not populated, enable Falco by setting the flag `falco.enabled` to `"true"` in values.yaml, as described in [Install Helm chart](/docs/send-data/kubernetes/install-helm-chart).
 :::
 
 The **Kubernetes - Security Overview** dashboard provides high-level details of anomalous container, application, host, and network activity.
