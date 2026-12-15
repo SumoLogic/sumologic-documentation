@@ -131,9 +131,9 @@ For specific details, see the following Azure pricing pages:
 
 Functions Example:
 
-Function executes 3 million times during the month with  memory consumption of 512 MB, execution duration 1 sec and 64KB is the message size.
+Function executes 3 million times during the month with  memory consumption of 512MB, execution duration 1 sec and 64KB is the message size.
 
-Resource consumption: (512 MB / 1,024(in GB)) * 1sec  * 3 million = 1.5 million GB-sec - 4,00,000 GB-s(free plan) = 1.1 million GB-sec => x 0.000016$/GB-s = 17.6$
+Resource consumption: (512MB / 1,024(in GB)) * 1sec  * 3 million = 1.5 million GB-sec - 4,00,000GB-s(free plan) = 1.1 million GB-sec => x 0.000016$/GB-s = 17.6$
 
 Execution consumption: 3 million - 1 million(free plan) = 2 million => x 0.20$ = 0.40$
 
@@ -141,7 +141,7 @@ Execution consumption: 3 million - 1 million(free plan) = 2 million => x 0.20$ =
 
 **Event Hub Example:**
 
-Ingress events(billed in multiples of 64 KB): 3 million * $0.028 per million events = 0.084$
+Ingress events(billed in multiples of 64KB): 3 million * $0.028 per million events = 0.084$
 
 Throughput units(1TU = 1MB/sec ingress events + 2MB/sec egress events + 84GB event storage aggregated across all eventhubs in a namespace): $0.015/hour * 30*24 = 10.8$
 

@@ -22,7 +22,7 @@ For Remote Windows Event Log specifically, the OpenTelemetry Collector is the be
 
 ## Test environment
 
-- **Host**. A t2.medium instance (2 CPU cores, 4 GB RAM) running Windows Server 2019 as the collector host, with a separate t3.medium Windows instance serving as the remote event source.
+- **Host**. A t2.medium instance (2 CPU cores, 4GB RAM) running Windows Server 2019 as the collector host, with a separate t3.medium Windows instance serving as the remote event source.
 - **Log generation**. A synthetic Windows Event Log generator wrote events directly into the Application and System channels on the remote host.
 - **Collection path**. Both collectors read the Application and System channels remotely, over WinRM.
 - **Versions tested**. installed collector 19.536-14 (Windows) and Sumo Logic Distribution for OpenTelemetry Collector 0.155.0 (Windows, amd64). The OpenTelemetry Collector was configured with raw: true, which is required when a provider is not registered on the host. As is the case with a synthetic test generator.
@@ -37,7 +37,7 @@ Each collector was tested the way it's actually deployed. The installed collecto
 ### Test conditions
 
 - A single remote host generated events at a fixed message size, starting at 100 EPS and increasing by 500 EPS every 5 minutes.
-- Message size was tested at 2 KB and 4 KB.
+- Message size was tested at 2KB and 4KB.
 - One host, one source. No source-count scaling in this test.
 
 ### Results
@@ -63,7 +63,7 @@ Maximum EPS each collector sustained at a given average CPU usage, on a 2-core h
 ### Test conditions
 
 - Multiple RWEL/`windows_event_log` sources were configured against the same single remote host.
-- Message size was fixed at 1 KB, tested at three fixed rates: 1,000, 5,000, and 10,000 EPS.
+- Message size was fixed at 1KB, tested at three fixed rates: 1,000, 5,000, and 10,000 EPS.
 - Source count doubled after each 10-minute interval (1 → 2 → 4 → 8 → 16 → 32).
 - Each new source started reading from the beginning of the log, which produces a brief CPU spike at each transition as it drains the backlog.
 
@@ -121,7 +121,7 @@ Source-count-32 results are lower-bound estimates. CPU had not fully stabilized 
 
 ### Test conditions
 
-- Message size was fixed at 1 KB, ingested at 1,000 EPS per host.
+- Message size was fixed at 1KB, ingested at 1,000 EPS per host.
 - Host/source count doubled every 10 minutes: 1 → 2 → 4 → 8 → 16 → 32 → 60.
 
 ### Results: 1,000 EPS per host

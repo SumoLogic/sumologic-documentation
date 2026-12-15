@@ -653,7 +653,7 @@ No, this source only collects the data. You can use the Sumo Logic platform feat
 If you leave the time parsing configuration blank, it will cause the source to use current time for the collected logs. Be sure to configure the HTTP response log ingestion configuration section to ensure time parsing is correctly handled. The source will enter an error health status if time parsing is configured and is unsuccessful.
 
 :::note
-By default, this source supports up to *512 MB* of memory in a single API response. For higher limits or additional requirements, contact Sumo Logic Support.
+By default, this source supports up to *512MB* of memory in a single API response. For higher limits or additional requirements, contact Sumo Logic Support.
 :::
 
 ## Additional resources

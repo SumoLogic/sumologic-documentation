@@ -156,7 +156,7 @@ method = "POST"
 
 #### max_request_body_size 
 
-The maximum  HTTP request body size in bytes before compression. The recommended value is 1 MB, which you would specify as 1000000.
+The maximum  HTTP request body size in bytes before compression. The recommended value is 1MB, which you would specify as 1000000.
 
 :::note
 With some serializers, a metric, even if serialized to multiple lines, cannot be split any further, so a low value for `max_request_body_size` might not work as expected.

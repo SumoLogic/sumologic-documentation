@@ -81,8 +81,8 @@ If you prefer to restrict access and keep your storage account behind a firewall
           2. Enable partitioning.
           3. Initially allow public access (can restrict later).
        2. Create a new queue named `blobrangetaskqueue` with the following parameters:
-          1. Maximum queue size: 40 GB
-          2. Maximum message size: 1024 KB
+          1. Maximum queue size: 40GB
+          2. Maximum message size: 1024KB
           3. Maximum delivery count: 3
           4. Time to live: 14 days
           5. Message lock duration: 5 minutes

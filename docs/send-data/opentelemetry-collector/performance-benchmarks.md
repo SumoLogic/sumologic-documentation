@@ -6,7 +6,7 @@ title: Performance Benchmarks
 ## Logs collection
 
 The following benchmark has been compiled on an Amazon `m4.large`
-instance, which has 2 CPU cores and 8 GB of memory available.
+instance, which has 2 CPU cores and 8GB of memory available.
 
 CPU benchmarking was done using [`filelogreceiver`](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver).
 
@@ -42,8 +42,8 @@ Events Per Second (EPS) achieved for a particular average message size and CPU u
 
 
 Using the information from the above table, if you had an average CPU usage of 5%:
-* 10 KB logs can be ingested at 200 logs/sec (2000 KB/sec).
-* 1 KB logs can be ingested at 1000 logs/sec (1000 KB/sec).
+* 10KB logs can be ingested at 200 logs/sec (2000KB/sec).
+* 1KB logs can be ingested at 1000 logs/sec (1000KB/sec).
 
 This shows that the collector performs better when it is made to ingest bigger log entries (which is expected due to less overhead coming from timestamp parsing, and so on).
 

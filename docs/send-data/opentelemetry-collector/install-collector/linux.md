@@ -19,8 +19,8 @@ The Sumo Logic OpenTelemetry Collector is supported on both amd64 and arm64 arch
 
 Minimal resource requirements are the following:
 
-* 200 MB of disk space
-* 64 MB of RAM
+* 200MB of disk space
+* 64MB of RAM
 
 Supported Versions
 

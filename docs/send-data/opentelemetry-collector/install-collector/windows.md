@@ -15,8 +15,8 @@ Follow the steps in this topic to install or uninstall an OpenTelemetry Collect
 
 Minimal resource requirements are the following:
 
-* 200 MB of disk space
-* 64 MB of RAM
+* 200MB of disk space
+* 64MB of RAM
 
 Supported Versions
 

@@ -48,7 +48,7 @@ You can use Terraform to provide an install collector with the [`sumologic_colle
 For details on supported operating systems and hardware restrictions, see [Installed Collector Requirements](/docs/get-started/system-requirements/#installed-collector-requirements).
 :::
 
-An installed collector will use all CPU processing resources available on a machine to collect your data. We have benchmarked CPU performance based on the number of [Local File Sources](/docs/send-data/installed-collectors/sources/local-file-source) running on an installed collector and the size of log messages ingested. The default allocated memory of 128 MB of Java heap space was used.
+An installed collector will use all CPU processing resources available on a machine to collect your data. We have benchmarked CPU performance based on the number of [Local File Sources](/docs/send-data/installed-collectors/sources/local-file-source) running on an installed collector and the size of log messages ingested. The default allocated memory of 128MB of Java heap space was used.
 
 :::tip
 The collector can try to keep CPU usage at a targeted percentage when using Local and Remote File sources.
@@ -58,7 +58,7 @@ Use the following observations to guide you when designing your deployment. The 
 
 ### Size of messages
 
-An installed collector performs better when collecting larger sized log messages. For example, at 5% CPU usage 10 KB of logs can be ingested at 100 logs per second (**1,000 KB/sec**). Whereas, 1 KB of logs can be ingested at 500 logs per second (**500 KB/sec**).
+An installed collector performs better when collecting larger sized log messages. For example, at 5% CPU usage 10KB of logs can be ingested at 100 logs per second (**1,000 KB/sec**). Whereas, 1KB of logs can be ingested at 500 logs per second (**500 KB/sec**).
 
 **Events Per Second (EPS) achieved by message size and CPU usage:**
 

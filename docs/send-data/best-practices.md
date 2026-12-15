@@ -142,7 +142,7 @@ For Windows, using an [installed collector](/docs/send-data/installed-collectors
 The centralized data collection method uses [installed collectors](best-practices.md)  with [Remote File sources](/docs/send-data/installed-collectors/sources/remote-file-source) or [Syslog sources](/docs/send-data/installed-collectors/sources/syslog-source) to collect all data in a centralized location before sending that data to Sumo Logic. This method is widely used for logs and is familiar to IT systems administrators.
 
 :::important
-If you use centralized data collection, be sure to increase collector memory, as the default setting of 128 MB will not suffice. In addition, configure additional disk capacity if you are collecting a large volume of logs.
+If you use centralized data collection, be sure to increase collector memory, as the default setting of 128MB will not suffice. In addition, configure additional disk capacity if you are collecting a large volume of logs.
 :::
 
 **Customers using the centralized collection method usually have the following characteristics:**

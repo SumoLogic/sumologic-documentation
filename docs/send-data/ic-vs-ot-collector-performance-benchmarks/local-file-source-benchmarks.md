@@ -31,8 +31,8 @@ For OpenTelemetry Collector-only benchmark data, see [Performance Benchmarks](/d
 
 Both collectors were benchmarked under the same conditions:
 
-- **Host**. Amazon m4.large instance (2 CPU cores, 8 GB RAM), reflecting a typical customer deployment profile.
-- **Storage**. 150 GB, sized to support CPU benchmarking above 90% utilization without disk contention.
+- **Host**. Amazon m4.large instance (2 CPU cores, 8GB RAM), reflecting a typical customer deployment profile.
+- **Storage**. 150GB, sized to support CPU benchmarking above 90% utilization without disk contention.
 - **Log generation**. A synthetic log-generation tool ran alongside each collector, capped at 25% CPU allocation so it would not skew collector-side CPU measurements.
 - **Versions tested**. installed collector 19.536-4 (Linux) and Sumo Logic Distribution for OpenTelemetry Collector 0.153.0 (Linux, amd64).
 
@@ -60,13 +60,13 @@ The table below shows the maximum Events Per Second (EPS) each collector sustain
 
 - In the 512B–5KB range, OpenTelemetry Collectors are markedly more CPU-efficient at 20%–50% CPU usage, sustaining 2–4x the throughput of installed collectors at the same CPU level.
 - For small messages (100B), installed collectors hold a slight edge at low CPU usage (5%–20%).
-- Installed collectors' efficiency improves with payload size. At 5% CPU, an installed collector processing 10KB logs at 100 EPS (1000 KB/sec) is more efficient than processing 1KB logs at 500 EPS (500 KB/sec).
+- Installed collectors' efficiency improves with payload size. At 5% CPU, an installed collector processing 10KB logs at 100 EPS (1000KB/sec) is more efficient than processing 1KB logs at 500 EPS (500KB/sec).
 
 ## Performance as a function of number of sources
 
 ### Test conditions
 
-- Each collector ingested 1 KB log lines at three fixed rates: 1,000, 5,000, and 10,000 EPS.
+- Each collector ingested 1KB log lines at three fixed rates: 1,000, 5,000, and 10,000 EPS.
 - The number of Local File sources was doubled after each 15-minute interval.
 - A test run was automatically stopped if process CPU usage exceeded 160%.
 
