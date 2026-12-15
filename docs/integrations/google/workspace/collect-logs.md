@@ -68,7 +68,7 @@ This source uses OAuth to integrate with the Google apps Reports API. Therefore,
 When creating or modifying a Google Workspace Audit Source app, you will be required to authenticate with Google using the credentials of a user that has access rights to the account, and to the Reports API. See Google's [Reports API: Prerequisites](https://developers.google.com/admin-sdk/reports/v1/guides/prerequisites) documentation for more details. During Google's OAuth consent flow, you will also be asked to grant the Sumo Logic app permission to use the Reports API.
 
 :::note
-Authentication must be with a new Google Workspace Audit Source app. We do not support re-authenticating existing sources.
+Authentication needs to be with a new Google Workspace Audit Source app. We do not support re-authenticating existing sources.
 :::
 
 ### Configure a Collector
@@ -106,7 +106,7 @@ The Google API has a few known issues that cannot be changed by Sumo Logic.
 
 **Duplicate records**. The following situations might result in the collection of duplicate log messages:
 * **Complex events**. When a complex event is logged that contains multiple sub-events, such as a new calendar entry, a JSON object is created to log the event. That object will have an array of event details for each included action (such as inviting guests). When this happens, duplicate event logs might be created for each sub-action. So, if there is one event with three sub actions, the exact same message event data might be duplicated three times, most likely due to a bug in the Google API.
-* **Watchpoint expiration**. Google API watchpoints expire after about one week. Unfortunately, there does not appear to be a method for refreshing the expiration of a watchpoint. Sumo Logic must keep track of when each watchpoint expires, and in very close sequence, create a new watchpoint and kill the old watchpoint. This results in a slight overlap, typically only a few seconds, when there are two watchpoints for the same application. This might result in duplicate logs during that overlapping period, both of which are collected (which is preferable to the possibility of losing some data).
+* **Watchpoint expiration**. Google API watchpoints expire after about one week. Unfortunately, there does not appear to be a method for refreshing the expiration of a watchpoint. Sumo Logic needs to keep track of when each watchpoint expires, and in very close sequence, create a new watchpoint and kill the old watchpoint. This results in a slight overlap, typically only a few seconds, when there are two watchpoints for the same application. This might result in duplicate logs during that overlapping period, both of which are collected (which is preferable to the possibility of losing some data).
 
 **Service Availability**. Logging is dependent on the availability of Google services. In some cases, apps may stop producing logs for a period of time. We have observed this during our development and QA testing.
 
