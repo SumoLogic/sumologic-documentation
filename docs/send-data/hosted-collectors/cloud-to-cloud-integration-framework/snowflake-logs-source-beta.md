@@ -55,7 +55,7 @@ The Snowflake Logs source requires you to provide the following data to set up t
 - **Password**. Snowflake account's login password. For example, `yufncixxxxxxxxxp55hbdy7`.
 - **Programmatic Access Token**. Collect your Snowflake Programmatic Access Token following the instructions in the [Snowflake Documentation](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens).
   :::note
-  Starting November 2025, Snowflake will block single-factor authentication (password-only sign-ins) as part of its enhanced security protocols. Sumo Logic recommends that you update to [Programmatic Access Tokens (PATs)](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens) before 1st November 2025 to ensure continued access.
+  Starting November 2025, Snowflake will block single-factor authentication (password-only sign-ins) as part of its enhanced security protocols. Sumo Logic recommends that you update to [Programmatic Access Tokens (PATs)](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens) before November 1, 2025 to ensure continued access.
   :::
 - **OAuth Client ID**, **OAuth Client Secret**, and **OAuth Authorization Code**. Collect these values by completing the [OAuth prerequisites](#oauth-prerequisites).
 

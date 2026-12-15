@@ -79,7 +79,7 @@ To confirm events are being logged, you can compare the data in Sumo Logic to th
 
 A few known issues are due to limitations of the Google API and cannot be changed by Sumo Logic. 
 
-**Authentication Token Limit:** Google limits an application (such as Sumo Logic) to 25 active authentication tokens per Google Apps account. According to Google’s documentation, the oldest token is invalidated if a 26th token is created. However, during testing, we found that once the 26th token is issued, all previous 25 tokens become invalid. In this situation, the only workaround is to delete and recreate all Google Apps Audit sources in Sumo Logic.
+**Authentication Token Limit:** Google limits an application (such as Sumo Logic) to 25 active authentication tokens per Google Apps account. According to Google’s documentation, the oldest token is invalidated if token 26 is created. However, during testing, we found that once token 26 is issued, all previous 25 tokens become invalid. In this situation, the only workaround is to delete and recreate all Google Apps Audit sources in Sumo Logic.
 
 **Duplicate records:** The following situations might result in the collection of duplicate log messages:
 

@@ -49,7 +49,7 @@ To configure a Script source:
 1. For **Frequency**, choose one of the following:
 
    * An option to run the script at the selected frequency.
-   * **Other (CRON Expression)** if you'd like to set a customized frequency using a CRON Expression, then type the [CRON Expression](cron-examples-reference.md) in the **Expression** text box. Using a CRON Expression allows you to specify an exact time for your script to run, like each day at 2:15 pm, or Monday through Friday at midnight.
+   * **Other (CRON Expression)** if you'd like to set a customized frequency using a CRON Expression, then type the [CRON Expression](cron-examples-reference.md) in the **Expression** text box. Using a CRON Expression allows you to specify an exact time for your script to run, like each day at 2:15pm, or Monday through Friday at midnight.
 
     See details below on the behavior of unfinished script executions related to its frequency.
 1. If you'd like to [set a timeout for your script](#when-should-i-set-a-timeout-for-my-script), select **Specify a timeout for your command**. If you do not need a timeout, or if you're running a script once daily, we recommend that you leave this option deselected. 

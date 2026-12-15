@@ -183,7 +183,7 @@ The source drops records that did not change since it last sent them, so only ne
 
 ### Monthly reconciliation
 
-On the 5th of each month (UTC), or on the first poll after it, the source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
+On day 5 of each month (UTC), or on the first poll after it, the source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
 
 Adjustments that AWS applies to a month after it closes, for a day older than 7 days, are not collected. A month total in Sumo Logic can differ slightly from the AWS console.
 

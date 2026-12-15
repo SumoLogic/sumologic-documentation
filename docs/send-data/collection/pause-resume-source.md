@@ -31,4 +31,4 @@ To pause a source:
 
 ## Metrics source rules
 
-* The AWS CloudWatch source ingests data points only from the past two hours, so you will lose data if you pause the CloudWatch source for more than two hours. For example, if a CloudWatch source is paused at 6:00 am and resumed at 10:00 am, the data points generated between 6:00 am and 8:00 am are lost.
+* The AWS CloudWatch source ingests data points only from the past two hours, so you will lose data if you pause the CloudWatch source for more than two hours. For example, if a CloudWatch source is paused at 6:00am and resumed at 10:00am, the data points generated between 6:00am and 8:00am are lost.

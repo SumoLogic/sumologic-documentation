@@ -115,7 +115,7 @@ Unix epoch timestamps are supported in the following formats:
 * 16-digit epoch time. The 16 digits must be at the start of the message. For example, `1234567890123...` followed by the rest of the message.
 * 19-digit epoch time. The 19 digits must be at the start of the message. For example, `1496756806.655123456...` followed by the rest of the message.
 * We also recognize the time format for the Akamai log delivery service. The format is 13 digits with a period before the last three (ms) digits. For example, `1234567890.123`.
-* Comma-separated values where the 5th value from the start of the message is a 10 digit epoch time. For example, `field1, field2, field3, field4, 1234567890`.
+* Comma-separated values where the value in position 5 from the start of the message is a 10 digit epoch time. For example, `field1, field2, field3, field4, 1234567890`.
 * JSON-formatted property called `"timestamp"`, followed by a 13-digit epoch time. For example: `"timestamp":"123456789013"`.
 * Format of Cisco Fortigate/Meraki log message:
      ```json
