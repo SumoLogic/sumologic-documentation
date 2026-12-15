@@ -75,7 +75,7 @@ This document provides instructions for configuring the collection of NSG Flow L
 
 Before you begin configuring NSG Flow Log collection, make sure the following environment prerequisites are met:
 
-* Your Storage Account must be of type General-purpose v2 or Blob storage.
+* Your Storage Account needs to be of type General-purpose v2 or Blob storage.
 * Your Network Security Group and Storage Account should be in same resource location.
 * You also need to have Microsoft Authorization/role Assignments/write permissions, so they should be a "User Access Administrator" or "Owner".
 
@@ -85,7 +85,7 @@ Resource group names should not contains underscores (`_`).
 
 In this step you configure a storage account to which you will export monitoring data for your Azure service.   
 
-The storage account must be a General-purpose v2 (GPv2) storage account
+The storage account needs to be a General-purpose v2 (GPv2) storage account
 
 If you have a storage account with a container that you want to use for this purpose, make a note of its resource group, storage account name and container name and proceed to [step 2](#step-2-configure-an-http-source).
 

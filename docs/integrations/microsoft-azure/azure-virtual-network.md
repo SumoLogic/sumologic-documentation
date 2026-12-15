@@ -110,12 +110,12 @@ import MetricsSource from '../../reuse/metrics-source.md';
 
 Before you begin configuring the Virtual Network Flow Log collection, make sure the following environment prerequisites are met:
 
-* Your Storage Account must be of type General-purpose v2 or Blob storage.
+* Your Storage Account needs to be of type General-purpose v2 or Blob storage.
 * Your Network Security Group and Storage Account should be in the same resource location.
 * You also need to have Microsoft Authorization/role Assignments/write permissions, so they should be a "User Access Administrator" or "Owner".
-* Location: The storage account must be in the same region as the virtual network.
-* Subscription: The storage account must be in the same subscription of the virtual network or in a subscription associated with the same Microsoft Entra tenant of the virtual network's subscription.
-* Performance tier: The storage account must be standard. Premium storage accounts are not supported.
+* Location: The storage account needs to be in the same region as the virtual network.
+* Subscription: The storage account needs to be in the same subscription of the virtual network or in a subscription associated with the same Microsoft Entra tenant of the virtual network's subscription.
+* Performance tier: The storage account needs to be standard. Premium storage accounts are not supported.
 * Self-managed key rotation: If you change or rotate the access keys to your storage account, virtual network flow logs stop working. To fix this problem, you need to disable and then re-enable virtual network flow logs.
 
 Resource group names should not contain underscores (`_`).
@@ -123,7 +123,7 @@ Resource group names should not contain underscores (`_`).
 #### Step 1: Configure Azure Storage Account
 
 In this step, you'll configure a storage account to export monitoring data for your Azure service.
-The storage account must be a General-purpose v2 (GPv2) storage account. If you have a storage account with a container that you want to use for this purpose, make a note of its resource group, storage account name, and container name, and proceed to [step 2](#step-2-configure-an-http-source).
+The storage account needs to be a General-purpose v2 (GPv2) storage account. If you have a storage account with a container that you want to use for this purpose, make a note of its resource group, storage account name, and container name, and proceed to [step 2](#step-2-configure-an-http-source).
 
 To configure an Azure storage account, do the following:
 
