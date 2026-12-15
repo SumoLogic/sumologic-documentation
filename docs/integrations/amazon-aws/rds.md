@@ -571,7 +571,7 @@ The **Amazon RDS - Performance Insights** dashboard provides intuitive performan
 Use this dashboard to:
 * Monitor Amazon RDS DB instance loads to analyze and troubleshoot database performance.
 * Identify when the CPU is overloaded, so you can throttle connections to the instance, tune SQL queries with a high CPU load, or consider a larger instance class to remedy the situation.
-* Identify high and consistent instances of any wait state (Non-CPU Load)  that indicate potential bottlenecks or resource contention issues that need to be resolved, which can be an issue even when the load doesn't exceed maximum CPU.
+* Identify high and consistent instances of any wait state (Non-CPU Load)  that indicate potential bottlenecks or resource contention issues that need to be resolved, which can be an issue even when the load does not exceed maximum CPU.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonRDS/02.-Amazon-RDS-Performance-Insights.png' alt="Amazon RDS - Performance Insights" style={{border: '1px solid gray'}} width="800" />
 
@@ -915,7 +915,7 @@ These alerts are available for the Amazon RDS app.
 | `Amazon RDS - High Read Latency` | This alert fires when the average read latency of a database within a 5 minutes time interval is high (>=5 seconds). High read latency will affect the performance of your application. | Seconds >= 5 | Seconds < 5 |
 | `Amazon RDS - High Write Latency` | This alert fires when the average write latency of a database within a 5 minute interval is high (>=5 seconds). High write latencies will affect the performance of your application. | Seconds >= 5 | Seconds < 5 |
 | `Amazon RDS - Low Aurora Buffer Cache Hit Ratio` | This alert fires when the average RDS Aurora buffer cache hit ratio within a 5 minute interval is low (&lt;= 50%). This indicates that a lower percentage of requests were served by the buffer cache, which could further indicate a degradation in application performance. | Percentage &lt;= 50% | Percentage > 50% |
-| `Amazon RDS - Low Burst Balance` | This alert fires when we observe a low burst balance (&lt;= 50%) for a given database. A low burst balance indicates you won't be able to scale up as fast for burstable database workloads on gp2 volumes. | Percentage &lt;= 50% | Percentage > 50% |
+| `Amazon RDS - Low Burst Balance` | This alert fires when we observe a low burst balance (&lt;= 50%) for a given database. A low burst balance indicates you will not be able to scale up as fast for burstable database workloads on gp2 volumes. | Percentage &lt;= 50% | Percentage > 50% |
 | `Amazon RDS - Low Free Storage` | This alert fires when the average free storage space of a RDS instance is low (< 512MB) for an interval of 15 minutes. | MB < 512 | MB >= 512 |
 | `Amazon RDS - Low Freeable Memory` | This alert fires when the average Freeable memory of an RDS instance is &lt; 128 MB for an interval of 15 minutes. If this value is lower you may need to scale up to a larger instance class. | MB &lt;= 128 | MB > 128 |
 | `Amazon RDS MSSQL - Authentication failures from the same client IP on multiple databases` | This alert fires when we detect a specific client IP attempting authentication failures on more than or equal to 10 databases over a 15 minute time-period. | Count >= 1 | Count < 1 |

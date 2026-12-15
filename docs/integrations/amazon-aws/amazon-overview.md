@@ -40,7 +40,7 @@ To install the app:
 
 **Post-installation**
 
-Once your app is installed, it will appear in your **Personal** folder or the folder that you specified. From here, you can share it with other users in your organization. Dashboard panels will automatically start to fill with data matching the time range query received since you created the panel. Results won't be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
+Once your app is installed, it will appear in your **Personal** folder or the folder that you specified. From here, you can share it with other users in your organization. Dashboard panels will automatically start to fill with data matching the time range query received since you created the panel. Results will not be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
 
 ## Viewing the Amazon Overview dashboards
 

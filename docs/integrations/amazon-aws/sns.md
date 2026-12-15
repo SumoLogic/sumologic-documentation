@@ -251,7 +251,7 @@ These alerts are available for the AWS SNS app.
 | `AWS SNS - Failed Events` | This alert fires when an SNS app has high number of failed events (>5) within last 5 minutes. | Count > 5 | Count &lt;= 5 |
 | `AWS SNS - Failed Notifications` | This alert fires where there are many failed notifications (>=5) within an interval of 5 minutes. | Count > 2 | Count &lt;= 2 |
 | `AWS SNS - Notification to DLQ` | This alert fires when an SNS topic messages are moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
-| `AWS SNS - Notification to DLQ Failure` | This alert fires when an SNS topic messages that couldn't be moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
+| `AWS SNS - Notification to DLQ Failure` | This alert fires when an SNS topic messages that could not be moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
 
 
 ## Upgrade/Downgrade the Amazon SNS app (Optional)
