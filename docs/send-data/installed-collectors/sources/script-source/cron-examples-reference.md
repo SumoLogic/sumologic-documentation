@@ -53,7 +53,7 @@ These are examples of CRON expressions.
 * A run frequency of 12:00pm (noon) every day: `0 0 12 * * ?`
 * A run frequency of 11:00pm every weekday night: `0 0 23 ? * MON-FRI`
 * A run frequency of 10:15am every day:` 0 15 10 * * ?`
-* A run frequency of 10:15am every Monday, Tuesday, Wednesday, Thursday and Friday: `0 15 10 ? * MON-FRI`
+* A run frequency of 10:15am every Monday, Tuesday, Wednesday, Thursday, and Friday: `0 15 10 ? * MON-FRI`
 * A run frequency of 12:00pm (noon) every first day of the month: `0 0 12 1 1/1 ? *`
 * A run frequency of every hour between 8:00am and 5:00pm Monday-Friday: `0 0 8-17 ? * MON-FRI`
 

@@ -154,7 +154,7 @@ We go to great lengths to test each new collector version before making it gener
 
 ### Check these 3 items when testing your collector
 
-Although regressions and new bugs are rare in our collectors, when they do occur, they typically show themselves in one of a few known ways. So, after rolling out a new collector version into a test, staging or fractional production environment, monitor the following things:
+Although regressions and new bugs are rare in our collectors, when they do occur, they typically show themselves in one of a few known ways. So, after rolling out a new collector version into a test, staging, or fractional production environment, monitor the following things:
 
 * Observe if the collector is ingesting roughly the amount of data you expect.  You can monitor this from the Account / Status page.
 * For file-based sources on the new collector version, ensure the log files are rotating at the frequency you’d expect.

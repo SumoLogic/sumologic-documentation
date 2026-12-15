@@ -7,7 +7,7 @@ description: Collect Oracle Cloud Infrastructure (OCI) service, audit, applicati
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Oracle Cloud supports the export of Oracle Cloud Infrastructure (OCI) Service logs, Audit logs, Application logs and Security logs to Sumo Logic. The solution architecture at a high level is as shown below:
+Oracle Cloud supports the export of Oracle Cloud Infrastructure (OCI) Service logs, Audit logs, Application logs, and Security logs to Sumo Logic. The solution architecture at a high level is as shown below:
 
 <img src={useBaseUrl('img/send-data/oci-sumo.png')} alt="OCI to Sumo" style={{border: '1px solid gray'}} width="800" />
 

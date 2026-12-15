@@ -9,7 +9,7 @@ description: This page explains the basic requirements for the collection soluti
 
 This section explains the basic requirements for the collection solution in terms of network and security policies. It is intended to serve as a guide for running collection in highly locked-down environments.
 
-Pipelines for the three different data types collection supports - logs, metrics and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will not be started.
+Pipelines for the three different data types collection supports - logs, metrics, and traces - are completely independent in this respect, so we're going to discuss each one separately. If a particular data type is not enabled in the configuration, there is no need to do anything, as the respective components will not be started.
 
 Logically, the pipeline for a data type is composed of the following components:
 ```

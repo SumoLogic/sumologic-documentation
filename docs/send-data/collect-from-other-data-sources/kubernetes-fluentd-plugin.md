@@ -207,7 +207,7 @@ The recommended way to collect metrics from Kubernetes clusters is to use Heapst
 
 Heapster aggregates metrics across a Kubernetes cluster. Heapster runs as a pod in the cluster, and discovers all nodes in the cluster and queries usage information from each node's kubelet—the on-machine Kubernetes agent.
 
-Heapster provides metrics at the cluster, node and pod level.
+Heapster provides metrics at the cluster, node, and pod level.
 
 Install Heapster in your Kubernetes cluster and configure a Graphite Sink to send the data in Graphite format to Sumo Logic. For instructions, see https://github.com/kubernetes/heapster/blob/master/docs/sink-configuration.md#graphitecarbon.
 

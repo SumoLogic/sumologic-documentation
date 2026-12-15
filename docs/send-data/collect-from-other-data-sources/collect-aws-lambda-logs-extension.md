@@ -72,12 +72,12 @@ To add a Sumo Logic hosted collector and HTTP source, do the following:
 
 The Sumo Logic Lambda Extension can be added to your AWS Lambda function that is created through all supported methods.
 
- * [AWS Lambda functions created using Zip files, blueprint or serverless applications](#aws-lambda-functions-created-using-zip-files-blueprint-serverless-applications)
+ * [AWS Lambda functions created using Zip files, blueprint, or serverless applications](#aws-lambda-functions-created-using-zip-files-blueprint-serverless-applications)
  * [AWS Lambda functions created using Container Images](#aws-lambda-functions-created-container-images)
 
 ### AWS Lambda functions created using zip files, blueprint, serverless applications
 
-For AWS Lambda functions created using Zip files, blueprint or serverless applications:
+For AWS Lambda functions created using Zip files, blueprint, or serverless applications:
 
 To add the Sumo Logic Lambda Extension to your AWS Lambda function, follow the steps below:
 

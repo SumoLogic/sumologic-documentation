@@ -34,7 +34,7 @@ It's supported on Linux, macOS, Windows, and Kubernetes environments and can use
 * HTTP Traces
 * Syslog
 * HTTP with OTLP formats
-* And more than 60 ways to collector logs, metrics and traces.
+* And more than 60 ways to collector logs, metrics, and traces.
 
 For full details on limitations, what's supported, and what's different see our [comparison documentation](/docs/send-data/choose-collector-source/#when-to-choose-installed-collector-vs-opentelemetry-collector).
 
@@ -145,7 +145,7 @@ The following table shows the comparison between the installed collector and Ope
           <li>MongoDB</li>
           <li>Journald</li>
           <li>Kubernetes</li>
-          <li>And more than 60 additional way to collect logs, metrics and traces</li>
+          <li>And more than 60 additional way to collect logs, metrics, and traces</li>
         </ul>
       </td>
       <td style={{verticalAlign: 'top'}}>

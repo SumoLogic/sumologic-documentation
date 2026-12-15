@@ -293,7 +293,7 @@ Kubelet logs are a subset of systemd logs, but can be configured separately due 
 
 ## Modification and filtering
 
-These settings are identical for container, systemd and kubelet logs. The only difference is the top-level section name.
+These settings are identical for container, systemd, and kubelet logs. The only difference is the top-level section name.
 
 ### Setting source name and other built-in metadata
 

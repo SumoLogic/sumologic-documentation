@@ -10,7 +10,7 @@ The Sumo Logic Distribution for OpenTelemetry Collector provides various receive
 * [Collecting logs from local files](#collecting-logs-from-local-files)
   * [Parsing JSON logs](#parsing-json-logs)
 * [Collecting logs from Windows Event Log](#collecting-logs-from-windows-event-log)
-  * [Collecting Application, Security and System channels](#collecting-application-security-and-system-channels)
+  * [Collecting Application, Security, and System channels](#collecting-application-security-and-system-channels)
   * [Collect from Custom channels (PowerShell, Sysmon)](#collect-from-custom-channels-powershell-sysmon)
 * [Collecting logs from Syslog](#collecting-logs-from-syslog)
   * [Parsing Syslog logs into structured logs](#parsing-syslog-logs-into-structured-logs)
@@ -172,7 +172,7 @@ Windows Log Event Receiver reads and parses logs from windows event log API to c
 
 Following configuration demonstrates:
 
-* **Collect**: Collect Application, Security and System channels.
+* **Collect**: Collect Application, Security, and System channels.
 * **Transform**: Set `_sourceCategory` field to `windows_event_log_prod`.
 * **Export**: Send data to authenticated Sumo Logic organization.
 
@@ -410,7 +410,7 @@ For more details, see the [TCP Log][tcp_log_receiver_docs] or [UDP Log][udp_log_
 
 ## Collecting logs from SQL databases
 
-The [SQL Query receiver][sqlquery_receiver_docs] retrieves logs from SQL databases, including MySQL, Oracle and PostgreSQL. See below for configuration for a specific database engine.
+The [SQL Query receiver][sqlquery_receiver_docs] retrieves logs from SQL databases, including MySQL, Oracle, and PostgreSQL. See below for configuration for a specific database engine.
 
 :::note
 This section describes the configuration to collect logs stored in DB tables using queries. If you intend to monitor database applications availability, performance, and resource utilization of MySQL database clusters, visit [Database Monitoring](/docs/integrations/databases) and find the database of your choice.

@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 With the Sumo Logic OpenTelemetry collector Auto Discovery feature, you can detect, monitor, and observe services that are installed on the server on which the collector is running. Once the services are discovered, you can evaluate the information on Sumo Logic platform and proceed with the onboarding of applications.
 
 :::note
-- Auto Discovery is supported only in Windows, Linux and macOS operating systems.
+- Auto Discovery is supported only in Windows, Linux, and macOS operating systems.
 - To use this feature on Linux and macOS, the minimum required collector version is `v0.89.0-sumo-0`.
 - To use this feature on Windows, the minimum required collector version is `v0.151.0-sumo-0`.
 :::

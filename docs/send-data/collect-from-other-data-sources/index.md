@@ -104,7 +104,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/send-data/collect-from-other-data-sources/collect-logs-oracle-cloud-infrastructure')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="40"/><h4>Oracle Cloud Infrastructure</h4></a>
-      <p>Export OCI Service logs, Audit logs, Application logs and Security logs.</p>
+      <p>Export OCI Service logs, Audit logs, Application logs, and Security logs.</p>
       </div>
 </div>
     <div className="box smallbox card">

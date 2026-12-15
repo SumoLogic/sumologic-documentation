@@ -177,13 +177,13 @@ The source also fetches the whole previous month once a month, which adds about 
 
 ### Rolling window
 
-Cost Explorer restates recent days: it marks them as estimated and applies credits, refunds and adjustments later. To pick up these changes, every poll fetches from 7 days before the last day it collected, up to yesterday (UTC). The current UTC day is never requested, because its data is incomplete. The newest cost you see is therefore always from the previous UTC day or earlier.
+Cost Explorer restates recent days: it marks them as estimated and applies credits, refunds, and adjustments later. To pick up these changes, every poll fetches from 7 days before the last day it collected, up to yesterday (UTC). The current UTC day is never requested, because its data is incomplete. The newest cost you see is therefore always from the previous UTC day or earlier.
 
 The source drops records that did not change since it last sent them, so only new and changed values are sent. The record of what was sent is kept in memory only. After a restart, upgrade or crash, the 7-day window is sent once more.
 
 ### Monthly reconciliation
 
-On day 5 of each month (UTC), or on the first poll after it, the source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
+On day 5 of each month (UTC), or on the first poll after it, the source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds, and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
 
 Adjustments that AWS applies to a month after it closes, for a day older than 7 days, are not collected. A month total in Sumo Logic can differ slightly from the AWS console.
 

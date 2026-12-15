@@ -27,7 +27,7 @@ The Sumo Logic AWS Lambda extension memory usage is dependent upon the amount of
 
 ## Lifecycle events 
 
-With the introduction of AWS Lambda extensions, the lifecycle of your AWS Lambda environment has some additional steps during Init, Invoke and Shutdown phase. For details, see [the AWS Lambda Extension Lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-lifecycle).
+With the introduction of AWS Lambda extensions, the lifecycle of your AWS Lambda environment has some additional steps during Init, Invoke, and Shutdown phase. For details, see [the AWS Lambda Extension Lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-extensions-api.html#runtimes-extensions-api-lifecycle).
 
 Additional details on how the Extension works:
 
