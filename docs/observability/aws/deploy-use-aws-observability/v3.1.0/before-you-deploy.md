@@ -113,7 +113,7 @@ In the sections of the Terraform scripts or CloudFormation template that relate 
 
 #### Failed logs bucket for the Kinesis Firehose Log Source
 
-When you collect CloudWatch logs with the Kinesis Firehose Log Source, Amazon Kinesis Data Firehose writes any log messages that it fails to deliver to Sumo Logic into an S3 bucket. The bucket is empty until a delivery fails.
+When you collect CloudWatch logs with the Kinesis Firehose Log Source, Firehose writes any log messages that it fails to deliver to Sumo Logic into an S3 bucket. The bucket is empty until a delivery fails.
 
 By default, the solution configures S3 auto replay on the source, so Sumo Logic reads these failed messages from the bucket and ingests them automatically. It scans the bucket every 5 minutes, so a replayed message can take several minutes to appear after Firehose writes it. The source reads the following location:
 
