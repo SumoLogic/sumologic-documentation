@@ -34,13 +34,13 @@ Sumo Logic supports the collection of logs and metrics data from the IIS server 
         * Set up Source for IIS Performance (Perfmon) Logs
 2. [Configure Metrics Collection](#configure-metrics-collection)
     * Configure HTTP Logs and Metrics Source
-    * Configure a Hosted Collector
+    * Configure a hosted collector
     * Install Telegraf
     * Configure Telegraf (telegraf.conf), and start it
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-flow.png')} alt="Collect Internet Information Services (IIS) Logs and Metrics for Standalone environments" />
 
-Sumo Logic uses the Telegraf operator for IIS metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting IIS logs. The diagram below illustrates the components of the IIS collection in a standalone environment. Telegraf uses the [Windows Performance Counters Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain IIS metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from the IIS Server are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
+Sumo Logic uses the Telegraf operator for IIS metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting IIS logs. The diagram below illustrates the components of the IIS collection in a standalone environment. Telegraf uses the [Windows Performance Counters Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain IIS metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from the IIS Server are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 
 ### Configure log collection
 
@@ -58,7 +58,7 @@ This section provides instructions for configuring log collection for IIS runnin
    %SystemDrive%\inetpub\logs\LogFiles
    #Example c:\inetpub\logs\LogFiles\
    ```
-   Within the folder, you will find subfolders for each site configured with IIS. The logs are stored in folders that follow a naming pattern like W3SVC1, W3SVC2, W3SVC3, etc. The number at the end of the folder name corresponds to your site ID. For example, W3SVC2 is for site ID 2.
+   Within the folder, you will find subfolders for each site configured with IIS. The logs are stored in folders that follow a naming pattern like W3SVC1, W3SVC2, W3SVC3 and so on. The number at the end of the folder name corresponds to your site ID. For example, W3SVC2 is for site ID 2.
    * **IIS Access Logs (W3C default format)**. Sumo Logic expects logs in W3C format with the following fields. IIS allows you to choose fields to log in to IIS access logs. To learn more about the various fields and their significance, see [Microsoft | W3C Logging](https://docs.microsoft.com/en-us/windows/desktop/http/w3c-logging).
      ```
      #Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken
@@ -67,7 +67,7 @@ This section provides instructions for configuring log collection for IIS runnin
      ```
      #Fields: date time c-ip c-port s-ip s-port protocol_version verb cookedurl_query protocol_status siteId Reason_Phrase Queue_Name
      ```
-   * **Performance Logs**. These logs are the output of Perfmon queries which will be configured at Installed Collector, "**Windows Performance**" Source.
+   * **Performance Logs**. These logs are the output of Perfmon queries which will be configured at installed collector, "**Windows Performance**" Source.
 
 ### Enable logging on your IIS server
 
@@ -102,9 +102,9 @@ Perform the following task to enable HTTP Error Logs on your Windows Server that
 
 If you have not already done so, install and configure an installed collector for Windows by following the [Install a Collector on Windows](/docs/send-data/installed-collectors/windows) documentation.
 
-### Configure source for IIS Access logs
+### Configure source for IIS access logs
 
-This section demonstrates how to configure a Local File Source for IIS Access Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible. To configure a local file source for IIS Access Logs, do the following:
+This section demonstrates how to configure a Local File Source for IIS Access Logs, for use with an [installed collector](/docs/integrations/web-servers/iis-10). You may configure a [Remote File Source](/docs/send-data/installed-collectors/sources/remote-file-source), but the configuration is more complex. Sumo Logic recommends using a Local File Source whenever possible. To configure a local file source for IIS Access Logs, do the following:
 
 1. Configure a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Specify the Local File Source Fields as follows:
@@ -132,7 +132,7 @@ After a few minutes, your new Source should be propagated down to the Collector 
 
 ### Configure source for HTTP error logs
 
-This section demonstrates how to configure a Local File Source for HTTP Error Logs, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). To configure a local file source for HTTP Error Logs, do the following:
+This section demonstrates how to configure a Local File Source for HTTP Error Logs, for use with an [installed collector](/docs/integrations/web-servers/iis-10). To configure a local file source for HTTP Error Logs, do the following:
 
 1. Configure a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Specify the Local File Source Fields as follows:
@@ -158,9 +158,9 @@ This section demonstrates how to configure a Local File Source for HTTP Error Lo
 
 After a few minutes, your new Source should be propagated down to the Collector and will begin submitting your IIS HTTP Error log files to the Sumo Logic service.
 
-### Configure source for IIS Performance (Perfmon) logs
+### Configure source for IIS performance (perfmon) logs
 
-This section demonstrates how to configure a Windows Performance Source, for use with an [Installed Collector](/docs/integrations/web-servers/iis-10). Use the appropriate source for your environment:
+This section demonstrates how to configure a Windows Performance Source, for use with an [installed collector](/docs/integrations/web-servers/iis-10). Use the appropriate source for your environment:
 * [Local Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/local-windows-performance-monitor-log-source) (**recommended**)
 * [Remote Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/remote-windows-performance-monitor-log-source)
 
@@ -191,9 +191,9 @@ To configure a Source for IIS Performance Logs, do the following:
 
 ### Set up a Sumo Logic HTTP source
 
-1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+1. **Configure a Hosted Collector for Metrics**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. **Configure an HTTP Logs & Metrics source**:
-    1. On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+    1. On the created hosted collector on the Collection Management screen, select **Add Source**.
     2. Select **HTTP Logs & Metrics**.
         1. **Name**. (Required). Enter a name for the source.
         2. **Description**. (Optional).
@@ -432,7 +432,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Overview.png')} alt="IIS Overview" />
 
-### HTTP Error
+### HTTP error
 
 The **IIS - HTTP Error** dashboard provides detailed information on IIS error logging in HTTP. Dashboard panels show details on error events, top client and server IP addresses, top protocol versions, and protocol status. Panels also show information on top reason phrases and verbs associated with HTTP errors, as well as top request details by reason.
 
@@ -443,7 +443,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-HTTP-Error.png')} alt="IIS HTTP Error" />
 
-### Performance Snapshot
+### Performance snapshot
 
 The **IIS - Performance Snapshot** dashboard provides detailed information on your IIS infrastructure integrity and performance. Dashboard panels show details on Web Service uptime, active connections, requests, user activity, and total bytes transferred. Panels also provide HTTP Service Request Queues details, such as arrivals, queue size, cache hit rate, and rejection rate.
 
@@ -456,7 +456,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Performance-Snapshot.png')} alt="IIS Performance Snapshot" />
 
-### Performance Trends
+### Performance trends
 
 The **IIS - Performance Trends** dashboard provides details on ISS infrastructure trends for requests, active connections, bytes received and sent, files received and sent, queue size, arrival rate, and cache hit rate.
 
@@ -466,7 +466,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Performance-Trends.png')} alt="IIS Performance Trends" />
 
-### Threat Analysis
+### Threat analysis
 
 The **IIS - Threat Analysis** dashboard provides high-level views of threats throughout your IIS network. Dashboard panels display visual graphs and detailed information on Threats by Client IP, Threats by Actors, and Threats by Malicious Confidence.
 
@@ -482,13 +482,13 @@ The **IIS - Latency** dashboard provides visual graphs and detailed information 
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Latency.png')} alt="IIS Latency" />
 
-### Web Server Operations
+### Web server operations
 
 The **IIS - Web Server Operations** dashboard provides visual graphs and detailed information on server operation errors in your IIS infrastructure. Dashboard panels show server errors by the server, server errors over time, server error outliers, and redirections by the server. Panels also show client errors by the server, client error outliers, top URLs with 404 errors, and response codes over time.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Web-Server-Operations.png')} alt="IIS Web Server Operations" />
 
-### Requests Stats
+### Requests stats
 
 The **IIS - Requests Stats** dashboard provides visual graphs and statistics for requests made throughout your IIS infrastructure. Dashboard panels show the number of requests, request methods, request outliers, and requests by server. Panels also show details on GET, PUT, POST, and DELETE requests, as well as requests time compare and unique visitors outlier.
 
@@ -500,25 +500,25 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Requests-Stats.png')} alt="IIS Requests Stats" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **IIS - Visitor Access Types** Dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Access-Types.png')} alt="IIS Visitor Access Types" />
 
-### Visitor Locations  
+### Visitor locations  
 
 The **IIS - Visitor Locations** Dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by US region over time.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Locations.png')} alt="IIS Visitor Locations" />
 
-### Visitor Traffic Insights
+### Visitor traffic insights
 
 The **IIS - Visitor Traffic Insights** Dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Visitor-Traffic-Insights.png')} alt="IIS Visitor Traffic Insights" />
 
-### Application Pool
+### Application pool
 
 The **IIS - Application Pool** dashboard provides a high-level view of the Application Pool State, Information, and Worker Process Metrics.
 
@@ -536,7 +536,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/IIS-ASP.NET.png')} alt="IIS ASP.NET" />
 
-### ASP.NET Applications
+### ASP.NET applications
 
 The **IIS - ASP.NET Applications** dashboard provides a high-level view of the ASP.NET application performance counters.
 
@@ -553,7 +553,7 @@ Use this dashboard to monitor the following key metrics:
 <img src={useBaseUrl('img/integrations/web-servers/IIS-ASP.NET-Applications.png')} alt="IIS ASP.NET Applications" />
 
 
-### Cache Performance
+### Cache performance
 
 The **IIS - Cache Performance** dashboard provides a high-level view of the Web Service Cache Counters object including cache counters specific to the World Wide Web Publishing Service.
 
@@ -567,7 +567,7 @@ Use this dashboard to monitor the following key metrics:
 <img src={useBaseUrl('img/integrations/web-servers/IIS-Cache-Performance.png')} alt="IIS Cache Performance" />
 
 
-### Web Service
+### Web service
 
 The **IIS - Web Service** dashboard provides a high-level view of the Web Service object including counters specific to the World Wide Web Publishing Service.
 

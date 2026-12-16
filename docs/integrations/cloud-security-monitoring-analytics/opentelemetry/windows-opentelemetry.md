@@ -21,7 +21,7 @@ The following tag will be created as part of Windows app installation, if not al
 
 - `sumo.datasource`. Has a fixed value of **windows**.
 - `host.group`. User configured tag which signifies a group of hosts for the operating system.
-- `deployment.environment`. User configured tag which identifies the environment where the windows system resides. For example: dev, prod or qa.
+- `deployment.environment`. User configured tag which identifies the environment where the windows system resides. For example: dev, prod, or qa.
 
 ## Log types
 
@@ -55,7 +55,7 @@ In this step, you will configure the YAML file required for Windows event logs a
 
 Any custom fields can be tagged along with the data in this step.
 
-Once the details are filled in, click on the **Download YAML File** button to get the yaml file.
+Once the details are filled in, click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -250,31 +250,31 @@ import FilterDashboards from '../../../reuse/filter-dashboards.md';
 
 <FilterDashboards/>
 
-### Default Accounts Usage​
+### Default accounts usage​
 
 The **Windows - Security Analytics - Default Accounts Usage** dashboard displays analytics of default account usage including Administrator, Guest, System, and Root accounts.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-Default-Accounts-Usage.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-Default-Accounts-Usage" />
 
-### TLS Certificates and Secure Channels​
+### TLS certificates and secure channels​
 
 The **Windows - Security Analytics - TLS Certificates and Secure Channels** dashboard provides security analytics on TLS and Schannel events.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-TLS-Certificates-and-Secure-Channels.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-TLS-Certificates-and-Secure-Channels" />
 
-### User Account Changes​
+### User account changes​
 
 The **Windows - Security Analytics - User Account Changes** dashboard provides analytics on user account changes and events.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-User-Account-Changes.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-User-Account-Changes" />
 
-### User Authentication​
+### User authentication​
 
 The **Windows - Security Analytics - User Authentication** dashboard provides security analytics on successful and failed account logins.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-User-Authentication.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-User-Authentication" />
 
-### User Group Updates
+### User group updates
 
 The **Windows - Security Analytics - User Group Updates** dashboard provides security analytics on user group updates.
 
@@ -292,13 +292,13 @@ The **Windows - Security Analytics - Windows Firewall** dashboard provides secur
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-Windows-Firewall.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-Windows-Firewall" />
 
-### Windows Updates
+### Windows updates
 
 The **Windows - Security Analytics - Windows Updates** dashboard provides security Windows Updates events.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Cloud-Security-Monitoring-and-Analytics/OpenTelemetry/Windows-Security-Analytics-Windows-Updates.png' style={{border: '1px solid gray'}} alt="Windows-Security-Analytics-Windows-Updates" />
 
-### Critical Events​
+### Critical events​
 
 The **WWindows - Security Monitoring - Critical Events** dashboard provides analysis of critical security events related to services stopped, audit logs tampered, and logging ingestion delays.
 

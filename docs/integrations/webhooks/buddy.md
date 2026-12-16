@@ -24,16 +24,16 @@ To set up the Buddy integration, follow the instructions provided. These instruc
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Buddy events:
+Follow the below steps to configure the hosted collector to receive Buddy events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP Source - for example, `webhook/buddy` - for the Buddy integration.
 3. Copy and save the endpoint URL of the source.
 
 ### Vendor configuration
 
 :::note
-You must be a workspace admin or an owner to access the Buddy webhooks.
+You need to be a workspace admin or an owner to access the Buddy webhooks.
 :::
 
 Configure the webhook integration in Buddy to send events to the Sumo Logic HTTP source. Once configured, it will be triggered each time the events occur within your Buddy account.

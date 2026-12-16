@@ -73,12 +73,12 @@ This procedure demonstrates how to collect logs from Cylance into Sumo Logic. Cy
 The Sumo Logic App for Cylance allows you to analyze Cylance security events by type, status, and detection method. You can use the App to investigate Cylance-specific events and provide operational visibility to team members without needing to log into Cylance.
 
 
-### Step 1: Configure a Collector
+### Step 1: Configure a collector
 
-To create a new Sumo Logic Hosted Collector, perform the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+To create a new Sumo Logic hosted collector, perform the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
-### Step 2: Configure a Source
+### Step 2: Configure a source
 
 1. Perform the steps in [Configure a Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source#configure-a-cloudsyslogsource). and configure the following Source fields:
     1. **Name**. (Required) A name is required. Description is optional.
@@ -94,16 +94,16 @@ For details, see [Best Practices](/docs/send-data/best-practices).
 Copy and paste the **token** in a secure location. You will need this when you configure Cylance Syslog Settings.
 
 
-### Step 3: Configure Logging in Cylance
+### Step 3: Configure logging in Cylance
 
-Before your can configure Sumo Logic to ingest logs, you must set up remote log streaming on Cylance. For instructions, refer to the following documentation:
+Before your can configure Sumo Logic to ingest logs, you need to set up remote log streaming on Cylance. For instructions, refer to the following documentation:
 
 1. In Cylance, go to **Settings > Application**.
-2. In the **Integrations** section, activate the **Syslog/SIEM** check box.  
+2. In the **Integrations** section, activate the **Syslog/SIEM** checkbox.  
 3. Under **Event Types**, activate the checkboxes for all events.  
 4. For **SIEM**, select **Sumo Logic** as the destination.
 5. For **Protocol,** select TCP.
-6. Activate the check box **TLS/SSL**.
+6. Activate the checkbox **TLS/SSL**.
 7. Enter your **IP/Domain**.
 8. Enter your **Port**.
 9. For **Severity,** select **Alert (1)**.
@@ -112,7 +112,7 @@ Before your can configure Sumo Logic to ingest logs, you must set up remote log 
 12. Click **Save**.
 
 
-### Field Extraction Rules
+### Field extraction rules
 
 The following extraction rules use different approaches.
 
@@ -227,7 +227,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cylance-Threat.png')} alt="Cylance dashboards" />
 
 
-### Threat Classification
+### Threat classification
 
 The **Cylance - Threat Classification** dashboard provides an insightful view of the types of threats experienced on your network. Dashboard panels are a mixture of graphs and detailed information on events, event names, threat class, subclass trends, safe files, malware files, and an event breakdown.
 
@@ -239,7 +239,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cylance-Threat-Classification.png')} alt="Cylance dashboards" />
 
 
-### Memory Exploit Attempts
+### Memory exploit attempts
 
 The **Cylance - Memory Exploit Attempts** dashboard provides a high-level view of threats on your network that attempt to exploit memory. Dashboard panels show detailed information on events, violations, blocked and terminated processes, policies, users, hosts, actions, and event trends by action.
 
@@ -271,7 +271,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cylance-Device.png')} alt="Cylance dashboards" />
 
 
-### Device Control
+### Device control
 
 The **Cylance - Device Control** dashboard provides insights into external devices involved in threats on your network. Dashboard panels provide graphs and detailed information on events, hosts, unique external devices, event and action trends, and device control event details.
 
@@ -287,7 +287,7 @@ You can set an exception for a Vendor ID. Use a Product ID and Serial Number for
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cylance-Device-Control.png')} alt="Cylance dashboards" />
 
 
-### Script Control
+### Script control
 
 The **Cylance - Script Control** dashboard provides insights regarding scripts on your network. Dashboard panels provide graphs and detailed information on events, devices, interpreters, users, zones, hosts, files, and event trends.
 
@@ -314,13 +314,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Cylance-AuditLog.png')} alt="Cylance dashboards" />
 
-## Upgrade/Downgrade the Cylance app (Optional)
+## Upgrade/Downgrade the Cylance app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cylance app (Optional)
+## Uninstalling the Cylance app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

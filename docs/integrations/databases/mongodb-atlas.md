@@ -239,23 +239,23 @@ Sumo Logic provides a solution which pulls logs and metrics from MongoDB Atlas w
 
 By default, the collection starts from the current date and time, but this setting is also configurable. For more information, see the [Advanced Configuration](#advanced-configuration) options.
 
-### Step 1: Acquire Authentication Info from MongoDB Atlas Portal
+### Step 1: Acquire authentication info from MongoDB Atlas portal
 
 This section shows you how to acquire MongoDB Atlas portal authentication information. Generate programmatic API Keys with project owner permissions using the instructions in the Atlas [documentation](https://docs.atlas.mongodb.com/configure-api-access/#create-an-api-key-for-a-project). Then, copy the public key and private key. These serve the same function as a username and API Key, respectively.
-1. Generate programmatic API Keys with project owner permissions using the instructions in the Atlas [documentation](https://docs.atlas.mongodb.com/configure-api-access/#create-an-api-key-for-a-project). Then, copy the public key and private key. These serve the same function as a username and API Key respectively. You may also have to configure [ip access list](https://www.mongodb.com/docs/atlas/configure-api-access-org/#edit-the-api-access-list) for the host from which you want Atlas to accept API requests.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/createapikey.png')} alt="MongoDB Atlas create api key" style={{border: '1px solid gray'}} width="800" />
+1. Generate programmatic API Keys with project owner permissions using the instructions in the Atlas [documentation](https://docs.atlas.mongodb.com/configure-api-access/#create-an-api-key-for-a-project). Then, copy the public key and private key. These serve the same function as a username and API Key respectively. You may also need to configure [ip access list](https://www.mongodb.com/docs/atlas/configure-api-access-org/#edit-the-api-access-list) for the host from which you want Atlas to accept API requests.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/createapikey.png')} alt="MongoDB Atlas create api key" style={{border: '1px solid gray'}} width="800" />
 1. Specify the API key **Organization Member** permissions, under **Organization > Access Manager > API Keys**, as shown in the following example.
-1. Go to **Project Settings** > **Access Manager** > **API Keys** and then click on **Invite To Project** to add the API key created above for this project as shown in the following example.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/invitetoproject.png')} alt="MongoDB Atlas invite to project" style={{border: '1px solid gray'}} width="800" />
+1. Go to **Project Settings** > **Access Manager** > **API Keys** and then click **Invite To Project** to add the API key created above for this project as shown in the following example.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/invitetoproject.png')} alt="MongoDB Atlas invite to project" style={{border: '1px solid gray'}} width="800" />
 1. Specify **Project Data Access Read Only** permission, under **Project Settings > Access Manager > API Keys**, as shown in the following example.
 1. Go to your project, click **Settings**, and copy the **Project ID**, as shown in the following example.
 1. Go to your organization by using context dropdown at the top, click **Settings**, and copy the **Organization ID**.
 1. Enable Database Auditing for the Atlas project for which you want to monitor logs, as described in [this Atlas document](https://docs.atlas.mongodb.com/database-auditing/#procedure). Leave **Database Auditing** set to **ON**, as shown in the following example.
 
-### Step 2: Add a Hosted Collector and HTTP Source
+### Step 2: Add a hosted collector and HTTP source
 
 This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs and Metrics source, to collect logs for MongoDB Atlas. When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this later to configure the configuration file.
 1. Do one of the following:
-   * If you already have a Sumo Logic Hosted Collector, identify the one you want to use; or
-   * Create a new Hosted Collector as described in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+   * If you already have a Sumo Logic hosted collector, identify the one you want to use; or
+   * Create a new hosted collector as described in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Add two HTTP sources, one for logs and another for metrics.
 1. Go to the source you created for ingesting logs, navigate to **Timestamp Format > Advanced Options**, and click **Specify a format**.
 4. Enter the following information in the respective fields for the **log source**:
@@ -281,7 +281,7 @@ A single instance of the collector is responsible for collecting logs from a sin
 
 In this section, you deploy the SAM application, which creates the necessary resources in your AWS account. To deploy the Sumo Logic MongoDB Atlas SAM application, do the following:
 1. Go to [https://serverlessrepo.aws.amazon.com/applications](https://serverlessrepo.aws.amazon.com/applications).
-1. Search for **sumologic-mongodb-atlas**, select the **Show apps that create custom IAM roles or resource policies** check box, and click the app link when it appears.
+1. Search for **sumologic-mongodb-atlas**, select the **Show apps that create custom IAM roles or resource policies** checkbox, and click the app link when it appears.
 1. When the Sumo Logic app page appears, click **Deploy**.
 1. In the **AWS Lambda** > **Functions** > **Application Settings** panel, specify the following parameters in the corresponding text fields:
    * **HTTPLogsEndpoint**: Copy and paste the URL for the HTTP Logs source from this [Step 2](#step-2-add-a-hosted-collector-and-http-source).
@@ -292,8 +292,8 @@ In this section, you deploy the SAM application, which creates the necessary res
    * **Public API Key**: Copy and paste the Public Key from [Step 1](#step-1-acquire-authentication-info-from-mongodb-atlas-portal).
 1. Click **Deploy**.
 1. Search for Lambda in the AWS console, select Functions tab and open the function just created.
-1. Go to the **Configuration** > **Permissions** tab of the function, and click on the Execution role name link to open up the IAM window containing all the permission policies.
-1. Click on **Add permissions** > **Create inline policy**. Choose JSON and copy this policy statement:
+1. Go to the **Configuration** > **Permissions** tab of the function, and click the Execution role name link to open up the IAM window containing all the permission policies.
+1. Click **Add permissions** > **Create inline policy**. Choose JSON and copy this policy statement:
    ```json
    {
      "Version":"2012-10-17",
@@ -312,10 +312,10 @@ In this section, you deploy the SAM application, which creates the necessary res
      ]
    }
    ```
-1. Click on **Review policy**, and provide an appropriate name. Then click on Create policy. Some users might already have these permissions enabled.
+1. Click **Review policy**, and provide an appropriate name. Then click Create policy. Some users might already have these permissions enabled.
 1. We then [follow these steps](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/generate-a-static-outbound-ip-address-using-a-lambda-function-amazon-vpc-and-a-serverless-architecture.html) to create elastic IP/IPs for the lambda function and add a VPC to our function. We note down the elastic IPs.
-1. We go to the mongo console, click on **Organization Access** > **Access Manager** > **API Keys**, and click on ‘...’ of the API Key as mentioned in step 2. Then click on Edit Permissions.
-1. Click **Next** > **Add Access List Entry**. Enter the elastic IPs noted above and, then click Save to save the elastic IPs, and click on Done to apply the settings.
+1. We go to the mongo console, click **Organization Access** > **Access Manager** > **API Keys**, and click ‘...’ of the API Key as mentioned in step 2. Then click Edit Permissions.
+1. Click **Next** > **Add Access List Entry**. Enter the elastic IPs noted above and, then click Save to save the elastic IPs, and click Done to apply the settings.
 
 The lambda function should be working now in sending logs to Sumo Logic. You can check the CloudWatch logs in **Monitor** > **Logs** to see the logs of the function.
 
@@ -333,13 +333,13 @@ By default the solution collects all log types and metrics for all the clusters.
   1. By default the solution collects logs types and metrics which are used in the app. If you want to collect specific log types and metric types, uncomment to collect the respective log type or metric name as shown below.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/updatemetricslogs.png')} alt="MongoDB Atlas filter by log and metric type" style={{border: '1px solid gray'}} width="700" />
   1. After editing the file, Choose **Deploy**. The next Lambda invocation will use the new configuration file.
 
-#### Configure Script-Based Collection for MongoDB Atlas
+#### Configure script-based collection for MongoDB Atlas
 
 This section shows you how to configure script-based log collection for the Sumo Logic MongoDB Atlas app. The _sumologic-mongodb-atlas_ script is compatible with python 3.11 and python 2.7, and has been tested on Ubuntu 18.04 LTS.
 
 :::note prerequisites
 This task makes the following assumptions:
-* You've successfully added a hosted collector and HTTP source, and copied the configuration parameters (ProjectID, OrganizationID, PublicKey and PrivateKey) from MongoDB Atlas console, as described in [Add a Hosted Collector and HTTP Source](#step-2-add-a-hosted-collector-and-http-source).
+* You've successfully added a hosted collector and HTTP source, and copied the configuration parameters (ProjectID, OrganizationID, PublicKey and PrivateKey) from MongoDB Atlas console, as described in [Add a hosted collector and HTTP Source](#step-2-add-a-hosted-collector-and-http-source).
 * You're logged into the user account with which you will install the collector. If not, use the following command to switch to that account: `sudo su <username>`.
 :::
 
@@ -403,14 +403,14 @@ By default the solution collects all log types and metrics for all the clusters.
 1. By default the solution collects logs types and metrics which are used in the app. If you want to collect specific log types and metric types uncomment to collect the respective log type or metric name as shown below.<br/><img src={useBaseUrl('img/integrations/databases/mongodbatlas/updatemetricslogs.png')} alt="MongoDB Atlas filter by log and metric type" style={{border: '1px solid gray'}} width="800" />
 1. After saving the changes in your file, the next invocation (as per cron job schedule) will use the new configuration file.
 
-### Step 4: Configure Webhooks for Alerts Collection
+### Step 4: Configure webhooks for alerts collection
 
 You configure Webhooks for real-time alerts. This section explains how to configure alert collection using Webhooks.
 1. Go to the **MongoDBAtlas** console and select **Project Integrations.** Click **Configure** under **Webhook Settings**.
 1. Copy and paste the Logs endpoint from [Step 2](#step-2-add-a-hosted-collector-and-http-source) to set up Webhook.
 1. When configuring an alert, specify the **Webhook** as shown in the following example, and then click **Save**.
 
-### Advanced Configuration
+### Advanced configuration
 
 This section is common for both [AWS Lambda-based collection](#deploy-the-sumo-logic-mongodb-atlas-sam-application) and [script-based collection](#configure-script-based-collection-for-mongodb-atlas).
 
@@ -579,7 +579,7 @@ To run the function manually, do the following:
    ```
 1. Look for common error codes:
    * **TENANT_CLUSTER_LOGS_FOR_HOST_NOT_SUPPORTED**. This means that logs are not supported for that tier.
-   * **IP_ADDRESS_NOT_ON_ACCESS_LIST**. This means that you may also have to configure [ip access list](https://www.mongodb.com/docs/atlas/configure-api-access-org/#edit-the-api-access-list) for the host from which you want Atlas to accept API requests.
+   * **IP_ADDRESS_NOT_ON_ACCESS_LIST**. This means that you may also need to configure [ip access list](https://www.mongodb.com/docs/atlas/configure-api-access-org/#edit-the-api-access-list) for the host from which you want Atlas to accept API requests.
    * **METRIC_TYPE_UNSUPPORTED**. This means that some metric type has been deprecated, refer the logs and remove that particular metric type from mongodbatlas.yaml file.
 
 ## Installing the MongoDB Atlas app
@@ -599,7 +599,7 @@ import FilterDashboards from '../../reuse/filter-dashboards.md';
 The **MongoDB Atlas Overview** dashboard provides an at-a-glance overview of server availability, messages, and commands. Panels display information on messages by severity and component, trends in messages by component and severity, as well as trends for database (DB) commands and create, read, update, and delete (**CRUD**) function commands.
 
 Use this dashboard to:
-* Identify key operational metrics. You can drill down for granular data by clicking any of the first row panels. Monitor recent events and alerts. Click on the ID links to drill-down into the MongoDB Atlas console for more details.
+* Identify key operational metrics. You can drill down for granular data by clicking any of the first row panels. Monitor recent events and alerts. Click the ID links to drill-down into the MongoDB Atlas console for more details.
 * Monitor unreachable nodes, running and stopped servers, and identify and fix host errors.
 
 <img src={useBaseUrl('img/integrations/databases/MongoDBAtlas_Overview.png')} alt="MongoDB Atlas dashboards" style={{border: '1px solid gray'}} width="800" />
@@ -644,7 +644,7 @@ Use this dashboard to:
 
 Performance dashboards provide visual representations of key MongoDB Atlas metrics. You can use this data to correlate system health and performance and use Atlas logs to identify and fix the root cause of any problems. These dashboards are also provide the ability to fine tune your queries and database operations.
 
-#### Cluster Metrics
+#### Cluster metrics
 
 The **MongoDB Atlas - Cluster Metrics** dashboard provides a high-level view of cluster performance, disk and cache usage. Panel graphs show details for read and write operations and their execution times, network traffic, connections, data sizes, and disk read and write IOPs.
 
@@ -665,7 +665,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDBAtlas_Metrics.png')} alt="MongoDB Atlas dashboards" style={{border: '1px solid gray'}} width="800" />
 
-#### Slow Queries
+#### Slow queries
 
 The **MongoDB Atlas Slow Queries** dashboard provides details on the number of slow queries by type,trends, and slow server status.
 
@@ -681,9 +681,9 @@ Use this dashboard to:
 
 The Operations dashboards monitor database operations, such as indexing, sharding, and replication. These dashboards allow you to view detailed error logs for troubleshooting and track login activities in your database including failed attempts.
 
-#### Errors and Warnings
+#### Errors and warnings
 
-The **MongoDB Atlas Errors and Warnings** dashboard provides information on errors, warnings by component, severity and type.. Panels also show information on daily error and warning summaries, socket exceptions, timeout events, and MongoDB exit events.
+The **MongoDB Atlas Errors and Warnings** dashboard provides information on errors, warnings by component, severity, and type.. Panels also show information on daily error and warning summaries, socket exceptions, timeout events, and MongoDB exit events.
 
 Use this dashboard to:
 * Identify and fix errors and warnings.
@@ -692,7 +692,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDBAtlas_Errors_and_Warnings.png')} alt="MongoDB Atlas dashboards" style={{border: '1px solid gray'}} width="800" />
 
-#### Logins and Connections
+#### Logins and connections
 
 The **MongoDB Atlas Logins and Connections** dashboard provides a high-level view of the geographic locations of client connection requests, logins from malicious remote IPS, and geographic locations of failed logins. Panels also display information on overall failed login attempts, threat intel by remote IP, and failed logins by user.
 
@@ -722,13 +722,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDBAtlas_Sharding.png')} alt="MongoDB Atlas dashboards" style={{border: '1px solid gray'}} width="800" />
 
-## Upgrade/Downgrade the MongoDB Atlas app (Optional)
+## Upgrade/Downgrade the MongoDB Atlas app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the MongoDB Atlas app (Optional)
+## Uninstalling the MongoDB Atlas app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

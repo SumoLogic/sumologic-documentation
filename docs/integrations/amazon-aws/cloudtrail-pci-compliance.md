@@ -73,7 +73,7 @@ import AppInstallV2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstallV2/>
 
-## Viewing PCI Compliance for AWS CloudTrail Dashboards
+## Viewing PCI Compliance for AWS CloudTrail dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -137,22 +137,22 @@ See the successful and failed configuration changes, policy changes, and securit
 
 <img src={useBaseUrl('img/integrations/amazon-aws/AWS-CloudTrail-PCI-Req-08-10-Privileged-Activity.png')} alt="PCI Compliance for AWS CloudTrail" />
 
-#### Successful Configuration Changes
+#### Successful configuration changes
 * **Successful Configuration Changes.** Pie chart of the successful configuration changes over the last 24 hours.
 * **Successful Configuration Changes.** Aggregation table of the successful configuration changes over the last 24 hours.
 
-#### Failed Configuration Changes
+#### Failed configuration changes
 * **Failed Configuration Changes.** Pie chart of the failed configuration changes over the last 24 hours.
 * **Failed Configuration Changes.** Aggregation table of the failed configuration changes over the last 24 hours.
 
-#### Security Groups
+#### Security groups
 * **Created Security Groups.** Aggregation table of security groups created in the last 24 hours.
 * **Deleted Security Groups.** Aggregation table of security groups created in the last 24 hours.
 * **Operation Failure - Authorize, Revoke Security Groups Ingress, Egress Rules**. See the details of failed events - authorize security group ingress, authorize security group egress, revoke security group ingress, and revoke security group egress, in the last 24 hours, including the event time, event name, user, group ID, account ID, error code, error message, and source IP address.
 * **Operation Success - Authorize, Revoke Security Groups Ingress, Egress Rules**. See the details of successful events - authorize security group ingress, authorize security group egress, revoke security group ingress, and revoke security group egress, in the last 24 hours, including the event time, event name, user, group ID, account ID, AWS region, and source IP address.
 * **Security Group Activity Over Time.** Histogram of security group activity over the last 24 hours time sliced by hour.
 
-#### Policy Operations
+#### Policy operations
 * **Failed Policy Changes**. See the details of failed policy changes, in the last 24 hours, including the event time, event name, event source, policy name, user, account ID, AWS region, source IP address, error code, and error message.
 * **Successful Policy Changes**. See the details of successful policy changes, in the last 24 hours, including the event time, event name, event source, policy name, user, account ID, AWS region, and source IP address.
 
@@ -174,13 +174,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `PCI Compliance For AWS CloudTrail - Root Account Login` | This alert is triggered when a successful AWS root account console login is detected. Root bypasses all IAM controls and should never be used in normal operations. Any successful root login requires immediate investigation. | Count > 0 | Count < = 0 |
 | `PCI Compliance For AWS CloudTrail - Root Account Login Failure` | This alert is triggered when a failed AWS root account console login attempt is detected. Any attempt to log in as root is extremely suspicious and warrants immediate investigation. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the PCI Compliance for AWS CloudTrail app (Optional)
+## Upgrade/Downgrade the PCI Compliance for AWS CloudTrail app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI Compliance for AWS CloudTrail app (Optional)
+## Uninstalling the PCI Compliance for AWS CloudTrail app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

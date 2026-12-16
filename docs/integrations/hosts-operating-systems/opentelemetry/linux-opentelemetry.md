@@ -23,7 +23,7 @@ We use the Sumo Logic Distribution for OpenTelemetry Collector to collect Linux 
 This app includes [built-in monitors](#linux-alerts). For details on creating custom monitors, refer to [Create monitors for Linux app](#create-monitors-for-linux-app).
 :::
 
-## Fields Created in Sumo Logic for Linux
+## Fields created in Sumo Logic for Linux
 
 Following are the [fields](/docs/manage/fields) that will be created as part of Linux app install if not already present. 
 

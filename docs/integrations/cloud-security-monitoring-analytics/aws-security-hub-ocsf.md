@@ -190,7 +190,7 @@ _sourcecategory="yl/webhook" category_name activity_name
 
 This integration enables the ingestion of AWS Security Hub findings into Sumo Logic using Amazon EventBridge and a Sumo Logic HTTP Source. It provides a scalable and real-time pipeline: **Security Hub** > **EventBridge** > **Sumo Logic HTTP Source**
 
-### Step 1: Create an HTTP Source in Sumo Logic
+### Step 1: Create an HTTP source in Sumo Logic
 
 1. To create an HTTP source in Sumo Logic, refer to [Configure an HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 1. After creation, copy and save the **HTTP Source URL** and **Source Category** for further steps.
@@ -246,7 +246,7 @@ Additionally, this dashboard highlights recently discovered findings and affecte
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-Security-Hub-OCSF/AWS-Security-Hub-OCSF-Overview.png')} alt="AWS Security Hub - OCSF - Overview Dashboard" style={{border: '1px solid gray'}} />
 
-### Compliance Summary
+### Compliance summary
 
 The **AWS Security Hub - OCSF - Compliance Summary** dashboard provides a focused analysis of your AWS compliance posture, aggregating finding data across key compliance standards. The dashboard highlights the failures that occurs across accounts, resources, and time, providing teams the visibility needed to assess audit readiness and take corrective action.
 
@@ -256,7 +256,7 @@ This dashboard is ideal for security and compliance teams who need to ensure ong
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-Security-Hub-OCSF/AWS-Security-Hub-OCSF-Compliance-Summary.png')} alt="AWS Security Hub - OCSF - Compliance Summary Dashboard" style={{border: '1px solid gray'}} />
 
-### Regulatory Compliance
+### Regulatory compliance
 
 The **AWS Security Hub - OCSF - Regulatory Compliance** dashboard presents an in-depth view of your organization's alignment with major cloud security benchmarks and compliance standards, such as AWS Foundational Security Best Practices, CIS Benchmarks, NIST publications, and PCI DSS.
 
@@ -266,7 +266,7 @@ Use this dashboard to assess policy adherence in detail, validate control covera
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-Security-Hub-OCSF/AWS-Security-Hub-OCSF-Regulatory-Compliance.png')} alt="AWS Security Hub - OCSF - Regulatory Compliance Dashboard" style={{border: '1px solid gray'}} />
 
-### Resources Affected
+### Resources affected
 
 The **AWS Security Hub - OCSF - Resources Affected** dashboard helps security teams understand which AWS resources are impacted by security findings and where those resources are distributed across cloud accounts and regions.
 
@@ -276,7 +276,7 @@ With this information, teams can quickly assess the blast radius of an incident,
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AWS-Security-Hub-OCSF/AWS-Security-Hub-OCSF-Resources-Affected.png')} alt="AWS Security Hub - OCSF - Resources Affected Dashboard" style={{border: '1px solid gray'}} />
 
-### Action Plan
+### Action plan
 
 The **AWS Security Hub - OCSF - Action Plan** dashboard provides a tactical view into common misconfigurations and high-risk behaviors across your AWS environment. It surfaces key remediation opportunities such as exposed credentials, weak password policies, non-compliant security group rules, public access violations, and critical S3 and EC2 misconfigurations.
 
@@ -302,13 +302,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Security Groups Allowing Unrestricted Access` | This alert is triggered when a finding identifies overly permissive security group rules that could expose cloud resources to unauthorized access. Alert is activated when the finding matches any of the following:<br/><ul><li>Security groups should not allow unrestricted access to ports with high risk.</li> <li>Security groups should not allow ingress from `0.0.0.0/0` or `::/0` to port `3389` or `22`.</li> <li>EC2 security groups should not allow ingress from `0.0.0.0/0` or `::/0` to the remote server administration ports.</li></ul> <br/> These configurations can create open attack surfaces and significantly increase the likelihood of brute-force attacks, lateral movement, or unauthorized remote access.| Critical | Count > 0 |
 | `Public Access Violations` | This alert is triggered when publicly accessible cloud resources, such as S3 buckets, CloudTrail log storage, or KMS keys are detected. These cloud resources pose a significant risk of data leakage or unauthorized access. Alert is activated when the finding matches any of the following: <br/> <ul><li>S3 general purpose buckets should have block public access settings enabled.</li> <li>S3 general purpose buckets should block public read access.</li> <li>S3 general purpose buckets should block public write access.</li> <li>S3 general purpose buckets should block public access.</li> <li>S3 access points should have block public access settings enabled.</li> <li>Ensure the S3 bucket used to store CloudTrail logs is not publicly accessible.</li> <li>KMS keys should not be publicly accessible</li></ul> <br/> These above findings highlight the misconfigurations that can expose sensitive data or services to the public internet and should be remediated promptly. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the AWS Security Hub - OCSF app (Optional)
+## Upgrade/Downgrade the AWS Security Hub - OCSF app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS Security Hub - OCSF app (Optional)
+## Uninstalling the AWS Security Hub - OCSF app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

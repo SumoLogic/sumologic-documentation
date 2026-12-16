@@ -50,7 +50,7 @@ Approval applies to the entire organization and cannot be restricted to specific
 
 Create the OAuth app under a GitHub organization rather than a personal account. The app owner's name appears on the consent screen, and an organization-owned app remains available even when staff members leave the organization.
 
-You must be an owner of the GitHub organization to create the app.
+You need to be an owner of the GitHub organization to create the app.
 1. Open your GitHub organization and navigate to **Settings > Developer settings > OAuth Apps**.
 1. Click **New OAuth App**.
 1. Enter the following details:

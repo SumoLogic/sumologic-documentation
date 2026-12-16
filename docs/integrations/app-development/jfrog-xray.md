@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray.png')} alt="JFrog Xray icon" width="50"/>
 
-The JFrog Xray app provides visibility into the state of artifacts and components in your JFrog Artifactory repository. The pre-configured dashboards present information about issues detected in your software components in Artifactory, including vulnerable containers, artifacts and components; license and security issues; and top Common Vulnerabilities and Exposures (CVEs). The app also helps identify all incoming threats detected via Sumo Logic Threat Intel.
+The JFrog Xray app provides visibility into the state of artifacts and components in your JFrog Artifactory repository. The pre-configured dashboards present information about issues detected in your software components in Artifactory, including vulnerable containers, artifacts, and components; license and security issues; and top Common Vulnerabilities and Exposures (CVEs). The app also helps identify all incoming threats detected via Sumo Logic Threat Intel.
 
 The Sumo Logic app for JFrog Xray and collection are tested on JFrog Xray 2.9.0 version.
 
@@ -153,16 +153,16 @@ If you have set up a Docker repository in Artifactory and are running containers
 
 To perform this setup, follow the instructions in [Collect Logs for Kubernetes](/docs/integrations/containers-orchestration/kubernetes#collecting-metrics-and-logs-for-the-kubernetes-app).
 
-### Step 4: Add Hosted Collector and HTTP Source
+### Step 4: Add hosted collector and HTTP source
 
 In this step you set up a hosted Sumo Logic collector and HTTP source to collect JFrog Xray logs.
 
-Identify an existing Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.
+Identify an existing Sumo Logic hosted collector you want to use, or create a new hosted collector as described in the following task.
 
 When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need it when you configure the webhook in [Step 5](#step-5-set-up-a-collection-method-for-jfrog-xray).  
 
 To add a hosted collector and HTTP source:
-1. Create a new Sumo Logic hosted collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Create a new Sumo Logic hosted collector by performing the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Create a new HTTP source on the hosted collector created above by following instructions in [HTTP Logs and Metrics Source]](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 ### Step 5: Set up a collection method for JFrog Xray
@@ -205,8 +205,8 @@ This section provides instructions for configuring script based collection for t
 The _sumologic-jfrog-xray_ script is compatible with python 3.7 and python 2.7, and has been tested on Ubuntu 18.04 LTS.
 
 #### Prerequisites
-* You must have successfully added a **Hosted Collector** and **HTTP source **and copied details for JFrog Xray instance, as described in [Step 4](#step-4-add-hosted-collector-and-http-source).
-* You must be logged in to the user account with which you will install the collector. If you are not, use the following command to switch to that account:  
+* You need to have successfully added a **Hosted Collector** and **HTTP source **and copied details for JFrog Xray instance, as described in [Step 4](#step-4-add-hosted-collector-and-http-source).
+* You need to be logged in to the user account with which you will install the collector. If you are not, use the following command to switch to that account:  
 ```bash
 sudo su <user_name>
 ```
@@ -307,7 +307,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 ### Overview
 
-The **JFrog Xray - Overview dashboard** provides an at-a-glance overview of issues detected in your software components in Artifactory, including vulnerable containers, artifacts and components, as well as the top Common Vulnerabilities and Exposures (CVEs) detected.
+The **JFrog Xray - Overview dashboard** provides an at-a-glance overview of issues detected in your software components in Artifactory, including vulnerable containers, artifacts, and components, as well as the top Common Vulnerabilities and Exposures (CVEs) detected.
 
 Use this dashboard to:
 * Monitor watches invoked, policies invoked, vulnerable artifacts and components.
@@ -319,7 +319,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-overview.png')} alt="jfrog xray" />
 
-### Detected Vulnerabilities
+### Detected vulnerabilities
 
 The **JFrog Xray - Detected Vulnerabilities** dashboard provides insight around users and client IP addresses that both uploaded and downloaded vulnerable artifacts into Artifactory.
 
@@ -332,7 +332,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-detected-vulnerabilities.png')} alt="jfrog xray" />
 
-### Vulnerable Containers
+### Vulnerable containers
 
 The **JFrog Xray - Vulnerable Containers** dashboard provides information on vulnerable containers as well as hosts and namespaces associated with them.
 * Use this dashboard to:
@@ -342,7 +342,7 @@ The **JFrog Xray - Vulnerable Containers** dashboard provides information on vul
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-container-analysis.png')} alt="jfrog xray" />
 
-### Threat Analysis
+### Threat analysis
 
 The **JFrog Xray - Threat Analysis** dashboard provides insight into threats and indicators of compromise of all vulnerable artifacts detected by Xray by correlating  Artifactory logs with Xray logs.
 
@@ -353,7 +353,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-threat-analysis.png')} alt="jfrog xray" />
 
-### Vulnerable Artifacts
+### Vulnerable artifacts
 
 The **JFrog Xray - Vulnerable Artifacts** dashboard provides detailed insight into Xray issues, vulnerable artifacts and files.
 
@@ -364,13 +364,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/jfrog-xray-vulnerable-artifacts.png')} alt="jfrog xray" />
 
-## Upgrade/Downgrade the JFrog Xray app (Optional)
+## Upgrade/Downgrade the JFrog Xray app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the JFrog Xray app (Optional)
+## Uninstalling the JFrog Xray app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

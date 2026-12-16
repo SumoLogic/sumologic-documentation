@@ -416,13 +416,13 @@ The **Microsoft Graph Azure AD Reporting - Audits** dashboard delivers a compreh
 ### Sign-Ins
 The **Microsoft Graph Azure AD Reporting - Sign-Ins** dashboard provides a broad operational view of all authentication activities, tracking total sign-ins, failure rates, and trends over time while breaking down data by client applications, operating systems, geographic locations, and error codes. It highlights the most active users and applications, distinguishes between interactive and non-interactive sign-ins, and maps authentication activity globally to identify regional patterns. Detailed summaries of recent and failed sign-in events, along with top failure reasons, guide administrators toward targeted fixes to improve the overall sign-in experience.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Graph-Azure-AD-Reporting/Microsoft-Graph-Azure-AD-Reporting-Sign-Ins.png' alt="Microsoft Graph Azure AD Reporting - Sign-Ins" />
 
-### Sign-Ins Security Overview
+### Sign-Ins security overview
 The **Microsoft Graph Azure AD Reporting - Sign-Ins Security Overview** dashboard provides a security-focused view of authentication activities, highlighting risky sign-in events, risk levels, and sign-ins from embargoed countries to help analysts rapidly identify compromised accounts. It tracks conditional access policy effectiveness, non-compliant device sign-ins, and risk state transitions to assess how well security controls are enforcing access policies. Detailed panels for high-risk sign-ins and risky user details support granular investigation and incident response workflows.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Graph-Azure-AD-Reporting/Microsoft-Graph-Azure-AD-Reporting-Sign-Ins-Security-Overview.png' alt="Microsoft Graph Azure AD Reporting - Sign-Ins Security Overview" />
 
-### Provisioning Overview
+### Provisioning overview
 The **Microsoft Graph Azure AD Reporting - Provisioning Overview** dashboard provides a holistic view of identity provisioning activities, presenting key metrics including total activities, failure rates, average duration, and breakdowns by action, initiator, status, and error categories. It highlights top service principals, source systems, targeted identity types, and most modified resources to reveal which integrations and objects are most active. Time-series trend analysis and recent activity details enable teams to identify performance degradations and troubleshoot provisioning issues in real time.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Graph-Azure-AD-Reporting/Microsoft-Graph-Azure-AD-Reporting-Provisioning-Overview.png' alt="Microsoft Graph Azure AD Reporting - Provisioning Overview" />
 
-### Provisioning Error Analysis
+### Provisioning error analysis
 
 The **Microsoft Graph Azure AD Reporting - Provisioning Error Analysis** dashboard offers a deep-dive view into provisioning failures, identifying top targeted systems, most frequent error codes, and error categories to reveal systemic issues such as schema mismatches or permission problems. The error code trend panel visualizes how errors evolve over time, helping teams assess whether issues are recurring or resolving after remediation efforts. Failed activity details and long-running activity panels provide event-level context for troubleshooting individual failures and surfacing performance bottlenecks.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Microsoft-Graph-Azure-AD-Reporting/Microsoft-Graph-Azure-AD-Reporting-Provisioning-Error-Analysis.png' alt="Microsoft Graph Azure AD Reporting - Provisioning Error Analysis" />
 
@@ -432,7 +432,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Microsoft Graph Azure AD Reporting Alerts
+### Microsoft Graph Azure AD Reporting alerts
 
 | Name  | Description | Alert Condition |
 |:--|:--|:--|
@@ -445,13 +445,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Microsoft Graph Azure AD Reporting - Sign-In Attempt from Embargoed Location` | This alert is triggered when a sign-in attempt originates from an embargoed or restricted region, indicating potential unauthorized access or policy violations. | Count > 0 |
 
 
-## Upgrade/Downgrade the Microsoft Graph Azure AD Reporting app (Optional)
+## Upgrade/Downgrade the Microsoft Graph Azure AD Reporting app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Graph Azure AD Reporting app (Optional)
+## Uninstalling the Microsoft Graph Azure AD Reporting app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

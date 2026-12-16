@@ -80,9 +80,9 @@ This section has instructions for collecting logs for the Sumo Logic iLert webho
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive iLert events:
+Follow the below steps to configure the hosted collector to receive iLert events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP Source - for example, `webhook/ilert` - for the iLert integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -95,7 +95,7 @@ Follow the steps to configure the iLert Webhook.
 1. Sign in to the [iLert account](https://app.ilert.com/account-search).
 2. Select **Alert sources** from the **Alert Sources** dropdown menu.
 3. Select the alert source for which you want to send events to Sumo Logic.
-4. Go to **Alert actions**. Click on **Create a new alert action**.
+4. Go to **Alert actions**. Click **Create a new alert action**.
 5. Select **Webhook** as the type. The webhook form appears.
 6. Enter webhook form data as follows:
     - **Trigger mode**. Select Automatic.
@@ -132,13 +132,13 @@ The **iLert - Overview** dashboard presents a comprehensive insight into the ale
 
 <img src={useBaseUrl('img/integrations/webhooks/iLert_overview.png')} style={{border: '1px solid black'}} alt="iLert Overview"/>
 
-## Upgrade/Downgrade the iLert app (Optional)
+## Upgrade/Downgrade the iLert app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the iLert app (Optional)
+## Uninstalling the iLert app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

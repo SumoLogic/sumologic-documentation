@@ -7,7 +7,7 @@ description: This page describes how to collect application container logs from 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This page describes how to collect application container logs from AWS ECS clusters launched with AWS Fargate using AWS FireLens. This method also works with ECS clusters with EC2 containers. However, the recommended method for collecting EC2 logs is to utilize the [Docker logging driver](docker-collection-methods.md).
+This page describes how to collect application container logs from AWS ECS clusters launched with AWS Fargate using AWS FireLens. This method also works with ECS clusters with EC2 containers. However, the recommended method for collecting EC2 logs is to use the [Docker logging driver](docker-collection-methods.md).
  
 
 * [Collect Fargate container logs](#collectfargatecontainer-logs)
@@ -33,10 +33,10 @@ This section show you how to create AWS resources and Sumo Logic resources for
 
 ### Step 1: Add a hosted collector and HTTP source
 
-A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP Source is an endpoint for receiving logs and metrics uploaded via a URL.
+A Sumo Logic hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP source is an endpoint for receiving logs and metrics uploaded via a URL.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
 :::
 
 To add a hosted collection and HTTP source, do the following:
@@ -208,7 +208,7 @@ You can use the following command to determine the security group for the VPC ID
 aws ec2 describe-security-groups --filters Name=vpc-id,Values=VPC_ID --region us-west-1
 ```
 
-### Step 3: Verify logs in Sumo Logic
+### Step 3: verify logs in Sumo Logic
 
 The previous steps showed you how to configure container log collection. This section shows you how to verify the logs are appearing in Sumo Logic.
 
@@ -220,16 +220,16 @@ _sourceCategory=ECS/Fargate
 
 ## Collect EC2 container logs
 
-This method also works with ECS clusters with EC2 containers however, the recommended method for collecting EC2 logs is to utilize the [Docker logging driver](docker-collection-methods.md).
+This method also works with ECS clusters with EC2 containers however, the recommended method for collecting EC2 logs is to use the [Docker logging driver](docker-collection-methods.md).
 
 Follow the steps in this procedure to configure EC2 container log collection using the sample EC2 task definition [file](https://script-collection.s3.amazonaws.com/fargate/httpd_ec2_sumologic.json).
 
 ### Step 1: Add a hosted collector and HTTP source
 
-A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP Source is an endpoint for receiving logs and metrics uploaded via a URL.
+A hosted collector allows you to upload data stored in the cloud to Sumo Logic, and an HTTP source is an endpoint for receiving logs and metrics uploaded via a URL.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this URL to configure the task definition.
 :::
 
 To add a hosted collection and HTTP source, do the following:
@@ -283,9 +283,9 @@ To create a centralized Fluentd aggregator, do the following:
   }
 ```
 
-## (Optional) Support for Multiple HTTP Headers
+## (Optional) Support for multiple HTTP headers
 
-At present, FireLens supports only one header in the task definition. If you need to add multiple headers, for EC2 you can store the fluent bit configuration on S3, however S3 config doesn’t work for Fargate. For Fargate you can create a custom fluent bit image and specify custom fluent bit configuration in an external configuration file.
+At present, FireLens supports only one header in the task definition. If you need to add multiple headers, for EC2 you can store the fluent bit configuration on S3, however S3 config does not work for Fargate. For Fargate you can create a custom fluent bit image and specify custom fluent bit configuration in an external configuration file.
 
 For EC2, to store the fluent configuration on S3, do the following:
 
@@ -308,7 +308,7 @@ For EC2, to store the fluent configuration on S3, do the following:
 
 For Fargate, to create, deploy, and use custom fluent bit image, do the following:
 
-1. Clone the AWS Fluent Bit Image available [here](https://github.com/aws/aws-for-fluent-bit).
+1. Clone the [AWS for Fluent Bit image](https://github.com/aws/aws-for-fluent-bit).
 1. Add a new file with custom configuration at the root folder, fluent-bit-custom.conf.
    ```
    [OUTPUT]
@@ -349,7 +349,7 @@ For Fargate, to create, deploy, and use custom fluent bit image, do the follow
    }
    ```
    :::note
-   In this case, the application container doesn’t need the following options:
+   In this case, the application container does not need the following options:
 
    ```
    "logConfiguration": {
@@ -373,4 +373,4 @@ For Fargate, to create, deploy, and use custom fluent bit image, do the follow
 ## Troubleshooting
 
  * Make sure cluster has access to the internet to allow it to send logs to Sumo Logic. 
- * For FireLens troubleshooting and log parsing examples, please refer to this [link](https://github.com/aws-samples/amazon-ecs-firelens-examples).
+ * For FireLens troubleshooting and log parsing examples, refer to this [link](https://github.com/aws-samples/amazon-ecs-firelens-examples).

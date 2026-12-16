@@ -138,7 +138,7 @@ The **Atlassian - Jira, Confluence, and Bitbucket** dashboard provides a holisti
 
 Security professionals can use this dashboard to track the frequency of Jira events, such as sprint creations, updates, and closures, along with user roles and permission changes. The Confluence section monitors critical events related to permission alterations, while Bitbucket tracks password resets, user activations, and deactivations, helping detect unauthorized account actions. The *Events Over Time* section enables trend analysis of activity spikes and the *Recently Added Security Levels* highlights any updates in project security. The geolocation mapping of actors offers added visibility into where activities originate, helping identify potential geographic threats.<br/><img src={useBaseUrl('img/integrations/saas-cloud/atlassian-jira-confluence-and-bitbucket.png')} alt="Atlassian Jira Confluence and Bitbucket" width="750"/>
 
-### User Activity
+### User activity
 
 The **Atlassian - User Activity** dashboard provides a comprehensive overview of critical user actions and security-related events within the Atlassian platform. It monitors key activities such as user creation, role assignment, API token generation, and policy changes, helping security teams detect unauthorized account modifications or policy alterations. The dashboard includes visualizations of login attempts (both successful and failed attempts) and tracks access granted to users over time, aiding in the identification of potential security breaches or abnormal access patterns. A detailed events summary table provides insights into who performed specific actions and from which geographical locations, which is crucial for identifying suspicious activity. This dashboard is a valuable tool for security teams to oversee user activity, policy enforcement, and system integrity.<br/><img src={useBaseUrl('img/integrations/saas-cloud/atlassian-user-activity.png')} alt="Atlassian user activity" width="750"/>
 
@@ -162,13 +162,13 @@ The Atlassian monitors are designed for security purpose to focus on monitoring 
 | `Login exceeds set parameters` | This alert is fired when logins exceed predefined thresholds, such as login attempts or unusual session durations, which could signal suspicious activity. | Critical | Count > 1 |
 | `Change in Policy` | This alert is fired when there is changes in organizational policies, such as user access controls or security settings, helping prevent unauthorized modifications that could lead to vulnerabilities. | Critical | Count > 0 |
 
-## Upgrading the Atlassian app (Optional)
+## Upgrading the Atlassian app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Atlassian app (Optional)
+## Uninstalling the Atlassian app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

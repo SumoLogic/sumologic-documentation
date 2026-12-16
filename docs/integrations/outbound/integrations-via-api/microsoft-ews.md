@@ -46,7 +46,7 @@ Follow these steps to create the app registration:
 4. Under **Manage**, select **App registrations > New registration**.
 5. Enter a Name for your application. Users of your app might see this name, and you can change it later.
 6. Select Register to complete the initial app registration.
-7. Don't enter anything for **Redirect URI (optional)**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews/microsoft-ews-2.png')} style={{border:'1px solid gray'}} alt="/microsoft-ews" width="800"/>
+7. Do not enter anything for **Redirect URI (optional)**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews/microsoft-ews-2.png')} style={{border:'1px solid gray'}} alt="/microsoft-ews" width="800"/>
 
 When registration completes, the Azure portal displays the app registration's Overview pane, which includes its Application (client) ID. Also referred to as just client ID, this value uniquely identifies your application in the Microsoft identity platform.
 
@@ -132,15 +132,15 @@ Office 365 Exchange Online (3)
 
 full\_access\_as\_app Use Exchange Web Services with full access to all mailboxes
 
-Once API permission are added then Admin must consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
+Once API permission are added then Admin needs to consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
 
 ### Assign the required roles in the Exchange Admin Center
 
 1. Sign in to the [Exchange Admin Center (EAC)](https://admin.exchange.microsoft.com/#/).
 2. In the EAC, navigate to **Roles**.
 3. Click **Admin Roles**.
-4. Search for the role **Discovery Management** and click on it.
-5. Click on the **Assign** tab.
+4. Search for the role **Discovery Management** and click it.
+5. Click the **Assign** tab.
 6. Click **+** and search for the user you want to assign the role to.
 7. Click **Save**.
 

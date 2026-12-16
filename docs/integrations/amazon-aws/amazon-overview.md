@@ -40,13 +40,13 @@ To install the app:
 
 **Post-installation**
 
-Once your app is installed, it will appear in your **Personal** folder or the folder that you specified. From here, you can share it with other users in your organization. Dashboard panels will automatically start to fill with data matching the time range query received since you created the panel. Results won't be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
+Once your app is installed, it will appear in your **Personal** folder or the folder that you specified. From here, you can share it with other users in your organization. Dashboard panels will automatically start to fill with data matching the time range query received since you created the panel. Results will not be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
 
 ## Viewing the Amazon Overview dashboards
 
 The Sumo Logic app for Amazon Overview provides preconfigured dashboards that give you a unified view of your AWS infrastructure. These dashboards aggregate key metrics and logs from multiple AWS services, helping you monitor performance, track resource utilization, and identify issues across your entire AWS environment.
 
-### AWS Account Overview
+### AWS account Overview
 
 The **Amazon Overview - AWS Account Overview** dashboard provides a comprehensive view of your AWS account activity and resource performance across all services.
 
@@ -61,7 +61,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonOverview/1.-AWS-Account-Overview.png' alt="Amazon Overview - AWS Account Overview" style={{border: '1px solid gray'}} width="800" />
 
-### AWS Region Overview
+### AWS region Overview
 
 The **Amazon Overview - AWS Region Overview** dashboard provides detailed information about your AWS infrastructure filtered by region.
 
@@ -73,7 +73,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonOverview/1.-AWS-Region-Overview.png' alt="Amazon Overview - AWS Region Overview" style={{border: '1px solid gray'}} width="800" />
 
-## Uninstalling the Amazon Overview app (Optional)
+## Uninstalling the Amazon Overview app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

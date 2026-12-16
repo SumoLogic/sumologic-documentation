@@ -27,12 +27,12 @@ Following are the [Fields](/docs/manage/fields/) which will be created as part o
 
 * `db.cluster.name`. User configured. Enter a name to identify this Couchbase cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * `db.system`. Has a fixed value of `couchbase`.
-* `deployment.environment`. User configured. Through this Couchbase cluster is identified by the environment where it resides. For example: dev, prod or qa.
+* `deployment.environment`. User configured. Through this Couchbase cluster is identified by the environment where it resides. For example: dev, prod, or qa.
 * `sumo.datasource`. Has a fixed value of `couchbase`.
 
 ## Prerequisite
 
-By default, the Couchbase will write the log to the log directory that was configured during installation. For example, on Linux, the log directory would be `/opt/couchbase/var/lib/couchbase/logs`. By default, the Audit log is disabled, you must enable the audit log following [these instructions](https://docs.couchbase.com/server/current/manage/manage-security/manage-auditing.html). Query log, error log, the access log will be enabled by default.
+By default, the Couchbase will write the log to the log directory that was configured during installation. For example, on Linux, the log directory would be `/opt/couchbase/var/lib/couchbase/logs`. By default, the Audit log is disabled, you need to enable the audit log following [these instructions](https://docs.couchbase.com/server/current/manage/manage-security/manage-auditing.html). Query log, error log, the access log will be enabled by default.
 
 import LogsCollectionPrereqisites from '../../../reuse/apps/logs-collection-prereqisites.md';
 
@@ -84,7 +84,7 @@ The files are typically located in folder `/opt/couchbase/var/lib/couchbase/logs
 * For Query Log: `/opt/couchbase/var/lib/couchbase/logs/query.log`
 
 You can add any custom fields which you want to tag along with the data ingested in Sumo Logic.
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -184,7 +184,7 @@ Following query is from **Average Latency of All HTTP Requests** panel from Couc
 | avg(latency)
 ```
 
-## Viewing Couchbase Dashboards
+## Viewing Couchbase dashboards
 
 ### Overview
 
@@ -221,7 +221,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Couchbase-OpenTelemetry/Couchbase-Events.png' alt="Events" />
 
 
-### HTTP Access
+### HTTP access
 
 The **Couchbase - HTTP Access** dashboard provides insights into HTTP Rest API requests from clients to couchbase servers and couchbase clusters: the latency, HTTP codes, client agents, IP clients, errors with 4XX 5XX response code.
 

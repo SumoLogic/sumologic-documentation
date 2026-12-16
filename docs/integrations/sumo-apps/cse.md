@@ -72,9 +72,9 @@ Requires multiple indexes to be enabled, including `sec_record_failure`, `sec_re
 
 ### Install and configure Cloud SIEM
 
-The Enterprise Audit - Cloud SIEM app provides data on your Cloud SIEM installation. Therefore, before you can install the app, you must install and configure Cloud SIEM. See [Onboarding Checklist for Cloud SIEM Administrators](/docs/cse/get-started-with-cloud-siem/onboarding-checklist-cse/) for an overview.
+The Enterprise Audit - Cloud SIEM app provides data on your Cloud SIEM installation. Therefore, before you can install the app, you need to install and configure Cloud SIEM. See [Onboarding Checklist for Cloud SIEM Administrators](/docs/cse/get-started-with-cloud-siem/onboarding-checklist-cse/) for an overview.
 
-Most importantly, before you can see data in the app dashboards, you must have already set up data ingestion to Cloud SIEM. See [Cloud SIEM Ingestion Best Practices](/docs/cse/ingestion/cse-ingestion-best-practices/) for an introduction.
+Most importantly, before you can see data in the app dashboards, you need to have already set up data ingestion to Cloud SIEM. See [Cloud SIEM Ingestion Best Practices](/docs/cse/ingestion/cse-ingestion-best-practices/) for an introduction.
 
 ### Install the Enterprise Audit - Cloud SIEM app
 
@@ -86,9 +86,9 @@ To install the app:
 1. Click **Next**. The app installs.
 1. Look for the dialog confirming that your app was installed successfully.
 
-Dashboard panels will automatically start to fill with data matching the time range query received since you installed the app. Results won't be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
+Dashboard panels will automatically start to fill with data matching the time range query received since you installed the app. Results will not be available immediately, but within about 20 minutes, you'll see completed graphs and maps.
 
-### View the app in the Installed Apps folder
+### View the app in the installed apps folder
 
 Once the app is installed, it will appear in the **Installed Apps** folder of your [library](/docs/get-started/library/). From there, you can share the app with other users in your organization. 
 
@@ -155,7 +155,7 @@ The **Cloud SIEM - Insights Overview** dashboard displays a high level view of i
 
 ### Cloud SIEM - Overview
 
-The **Cloud SIEM - Overview** dashboard provides metrics related to insight, signals and records. Use dashboard filters to look for specific insight, signals and records.
+The **Cloud SIEM - Overview** dashboard provides metrics related to insight, signals, and records. Use dashboard filters to look for specific insight, signals, and records.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/cloud-siem-overview-dashboard.png')} alt="Cloud SIEM - Overview dashboard" style={{border: '1px solid gray'}} width="800" />
 
@@ -321,13 +321,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Enterprise Audit - Cloud SIEM - Privileged Account Activity Spike` | Detect anomalous admin/privileged account usage | Count > 0 | Count < = 0 |
 | `Enterprise Audit - Cloud SIEM - Remediation SLA Breach` | Critical incidents resolved beyond the expected SLA (>4 hours) | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Enterprise Audit - Cloud SIEM app (Optional)
+## Upgrade/Downgrade the Enterprise Audit - Cloud SIEM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Audit - Cloud SIEM app (Optional)
+## Uninstalling the Enterprise Audit - Cloud SIEM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

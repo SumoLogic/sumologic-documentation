@@ -1,17 +1,17 @@
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 #### Rules
 
-* If you're editing the `Collection should begin` date on a Source, the new date must be after the current `Collection should begin` date. (Note that if you set this property to a collection time that overlaps with data that was previously ingested on a source, it may result in duplicated data to be ingested into Sumo Logic.)
+* If you're editing the `Collection should begin` date on a Source, the new date needs to be after the current `Collection should begin` date. (Note that if you set this property to a collection time that overlaps with data that was previously ingested on a source, it may result in duplicated data to be ingested into Sumo Logic.)
 * Sumo Logic supports log files (S3 objects) that do NOT change after they are uploaded to S3. Support is not provided if your logging approach relies on updating files stored in an S3 bucket. S3 does not have a concept of updating existing files, you can only overwrite an existing file. When this overwrite happens, S3 considers it as a new file object, or a new version of the file, and that file object gets its own unique version ID.
 * Sumo Logic scans an S3 bucket based on the path expression supplied, or receives an SNS notification when a new file object is created. As part of this, we receive a file name (key) and the object's ID. It's compared against a list of file objects already ingested. If a matching file ID is not found the contents of the file are ingested in full.
 * When you overwrite a file in S3, the file object gets a new version ID and as a result, Sumo Logic sees it as a new file and ingests all of it. If with each version you post to S3 you are simply adding to the end of the file, then this will lead to duplicate messages ingested, one message for each version of the file you created in S3.
 * Glacier objects will not be collected and are ignored.
 * If you're using SNS you need to create a separate topic and subscription for each Source.
 
-#### S3 Event Notifications Integration
+#### S3 event notifications integration
 
 The Sumo Logic S3 integration combines scan-based discovery and event-based discovery into a unified integration that gives you the ability to maintain a low-latency integration for new content and provide assurances that no data was missed or dropped.
 
@@ -23,12 +23,12 @@ Enabling event-based notifications is an S3 bucket-level operation that subscrib
 
 You can adjust the configuration of when and how AWS handles communication attempts with Sumo Logic. See [Setting Amazon SNS Delivery Retry Policies](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for details.
 
-#### Create an AWS Source
+#### Create an AWS source
 
 These configuration instructions apply to log collection from all AWS Source types.
 
 1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. 
-2. On the **Collectors** page, click **Add Source** next to a Hosted Collector, either an existing Hosted Collector, or one you have created for this purpose.
+2. On the **Collectors** page, find a hosted collector and click **Add Source**. You can use an existing hosted collector or one you created for this purpose.
 3. Select your AWS Source type.
 4. Enter a name for the new Source. A description is optional.
 5. Select an **S3 region** or keep the default value of **Others**. The S3 region must match the appropriate S3 bucket created in your Amazon account.
@@ -94,13 +94,13 @@ These configuration instructions apply to log collection from all AWS Source typ
 15. When you're finished configuring the Source, click **Save**.
 
 
-#### SNS with one bucket and multiple Sources
+#### SNS with one bucket and multiple sources
 
 When collecting from one Amazon S3 bucket with multiple Sumo Logic Sources, you need to create a separate topic and subscription for each Source. Subscriptions and Sumo Logic Sources should both map to only one endpoint. If you were to have multiple subscriptions Sumo Logic would collect your objects multiple times.
 
 Each topic needs a separate filter (prefix/suffix) so that collection does not overlap. For example, the following image shows a bucket configured with two notifications that have filters (prefix/suffix) set to notify Sumo Logic separately about new objects in different folders.
 
-#### Update Source to use S3 Event Notifications
+#### Update source to use S3 event notifications
 
 You can use this [community-supported script](https://github.com/SumoLogic/sumologic-content/tree/c67b9b81c7828708eeda1970da23b29129cf52c4/Retired%20Content/Retired%20Sumo%20Tools/Event_Based_S3_Automation) to configure event-based object discovery on existing AWS Sources.
 
@@ -109,7 +109,7 @@ You can use this [community-supported script](https://github.com/SumoLogic/sumol
 3. Complete steps 12.B through 12.E under [Create an AWS Source > 12. Log File Discovery](#create-an-aws-source).
 
 
-#### Troubleshoot S3 Event Notifications
+#### Troubleshoot S3 event notifications
 
 **In the Sumo Logic UI, under 'Log File Discovery', there is a red exclamation mark with the message 'Sumo Logic has not received a validation request from AWS'.**
 

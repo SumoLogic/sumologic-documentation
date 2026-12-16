@@ -41,7 +41,7 @@ _sourceCategory = Labs/PaloAltoNetworksv10 TRAFFIC
 
 ## Prerequisites
 
-You must have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
+You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
 
 ## Collecting logs for Palo Alto Firewall 10
 
@@ -52,7 +52,7 @@ In this step you configure a hosted collector with a Cloud Syslog source that wi
 
 To configure a hosted collector with a Cloud Syslog source, do the following:
 
-1. Sign in to Sumo Logic and [create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Sign in to Sumo Logic and [create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Create a [Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source) on the hosted collector, specifying the following:
    * Enter a Source Name.
    * Provide a Source Category: **NW/PAN/V10**
@@ -62,7 +62,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 
 ### Step 2. Define the destination for the logs
 
-In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
+In this step you create a server profile where you can define the log destination. This will be the host name, port, and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
 To create a server profile specifying  the log destination, do the following:
 
@@ -189,13 +189,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Palo Alto Firewall 10 - Vertical Port Scan Detected` | This alert is triggered when a single source IP scans multiple destination ports on one host, indicating vertical port scanning activity. | Count > 5 | Count < = 5 |
 | `Palo Alto Firewall 10 - Horizontal Port Scan Detected` | This alert is triggered when a single source IP contacts many destination hosts on the same port, indicating horizontal port scanning or worm-like lateral spread. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the PAN Firewall 10 Security app (Optional)
+## Upgrade/Downgrade the PAN Firewall 10 Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PAN Firewall 10 Security app (Optional)
+## Uninstalling the PAN Firewall 10 Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -143,7 +143,7 @@ sumo.datasource=rabbitmq metric=rabbitmq.consumer.count deployment.environment=*
 ```
 
 
-## Viewing RabbitMQ Dashboards
+## Viewing RabbitMQ dashboards
 
 ### Logs
 

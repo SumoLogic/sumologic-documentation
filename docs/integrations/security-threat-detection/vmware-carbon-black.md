@@ -26,7 +26,7 @@ Sumo Logic analyzes the following required VMware Carbon Black events for more e
 Carbon Black events are forwarded to Sumo Logic by Carbon Black, as defined in [Collect Logs for Carbon Black](#collect-logs-for-vmware-carbon-black). For more information, see [Endpoint Detection Response](https://developer.carbonblack.com/reference/enterprise-response/) and [Endpoint Standard](https://developer.carbonblack.com/reference/cb-defense/) documentation.
 
 
-## Collect Logs for VMware Carbon Black
+## Collect logs for VMware Carbon Black
 
 This section provides instructions for adding a hosted collector, HTTP, and S3 sources, then configuring collection agents to collect findings for the Carbon Black App.
 
@@ -40,15 +40,15 @@ This section provides instructions for adding a hosted collector, HTTP, and S3 s
 
 For more in-depth information, see [Endpoint Standard](https://developer.carbonblack.com/reference/cb-defense/) and [EDR](https://developer.carbonblack.com/reference/enterprise-response/) documentation.
 
-### Step 1: Add a Hosted Collector
+### Step 1: Add a hosted collector
 
-**To add a hosted collector**, perform the steps as defined on the page[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+**To add a hosted collector**, perform the steps as defined on the page[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-### Step 2: Configure Collection for VMware Carbon Black EDR
+### Step 2: Configure collection for VMware Carbon Black EDR
 
 To configure collection, add an HTTP Source, get credentials for VMware Carbon Black, and configure the event forwarder.
 
-#### Add an HTTP Source for VMware Carbon Black EDR
+#### Add an HTTP source for VMware Carbon Black EDR
 
 To add an HTTP source for VMware Carbon Black EDR, do the following:
 
@@ -69,7 +69,7 @@ The steps in the following procedure should be done as the “root” user on yo
 
 To configure the collection of VMware Carbon Black EDR events:
 
-1. If it isn't already present, install the CbOpenSource repository.
+1. If it is not already present, install the CbOpenSource repository.
    ```bash
    cd /etc/yum.repos.d
    curl -O https://opensource.carbonblack.com/release/x86_64/CbOpenSource.repo
@@ -80,7 +80,7 @@ To configure the collection of VMware Carbon Black EDR events:
    ```
 1. Configure [cb-event-forwarder](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/)
    * If installing on a machine _other than the_ Carbon Black EDR server, copy the RabbitMQ username and password into the rabbit_mq_username and rabbit_mq_password variables in /etc/cb/integrations/event-forwarder/cb-event-forwarder.conf file. Also fill out the cb_server_hostname with the hostname or IP address where the Carbon Black EDR server can be reached.
-   * If the cb-event-forwarder is forwarding events from a Carbon Black EDR cluster, the cb_server_hostname should be set to the hostname or IP address of the Carbon Black EDR master node. More details [here](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/).
+   * If the cb-event-forwarder is forwarding events from a Carbon Black EDR cluster, the cb_server_hostname should be set to the hostname or IP address of the Carbon Black EDR master node. For more details, see [Event Forwarder](https://developer.carbonblack.com/reference/enterprise-response/event-forwarder/).
    * Additionally set the following variables in the cb-event-forwarder.conf:
         - `output_type` as http
         - `output_format` as JSON or LEEF as required
@@ -103,20 +103,20 @@ To configure the collection of VMware Carbon Black EDR events:
 Once the service is installed, it is configured to start automatically on system boot.
 
 
-### Step 3: Configure Collection for VMware Carbon Black Cloud Endpoint Standard
+### Step 3: Configure collection for VMware Carbon Black Cloud endpoint standard
 
-#### Add an S3 Source for VMware Carbon Black Cloud Endpoint Standard
+#### Add an S3 source for VMware Carbon Black Cloud endpoint standard
 
 To add an S3 source for VMware Carbon Black Cloud Endpoint Standard, do the following
 
 1. Create a new bucket in S3 for Cloud Endpoint Standard events collection.
 2. Add an S3 for Cloud Endpoint Standard as per the below example. Populate the bucket name and path as created in the previous step.
 
-### Configure VMware Carbon Black Cloud Endpoint Standard to send alerts and events to S3
+### Configure VMware Carbon Black Cloud endpoint standard to send alerts and events to S3
 
 **VMware Carbon Black Cloud Endpoint Standard** events will be pushed to S3 via VMware Carbon Black [Event Forwarder S3](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/data-forwarder-api/) and will be collected via [Sumo Logic S3](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) source.
 
-To configure the Event Forwarder, follow the steps mentioned [here](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Please carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
+To configure the Event Forwarder, follow the steps in [Event Forwarder configuration](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/eventforwarder-api/). Carefully evaluate this information to assure that your configuration reflects the data set you would like to send to Sumo Logic.
 
 Utilize the S3 bucket created in the previous steps while configuring the Event Forwarder.
 
@@ -278,7 +278,7 @@ This section provides a sample query from the **Top Processes** panel of the **C
 * Process_Name: *
 
 
-#### Query String
+#### Query string
 
 
 ```sumo
@@ -295,7 +295,7 @@ _sourceCategory="Labs/cb-edr-json" | parse regex "(?:process_name)(?:\"\:\"|=')
  count by process_name | sort by _count | limit 10
 ```
 
-## Installing the VMware Carbon Black App
+## Installing the VMware Carbon Black app
 
 This section demonstrates how to install the VMware Carbon Black EDR and Cloud Endpoint Standard App and has examples of each of the App dashboards. The VMware Carbon Black App dashboards are organized in the following categories, according to their function:
 
@@ -306,7 +306,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing VMware Carbon Black Dashboards
+## Viewing VMware Carbon Black dashboards
 
 ### Dashboard filters   
 
@@ -446,7 +446,7 @@ The **Carbon Black - Endpoint Standard - Overview** dashboard provides a high-le
 Use this dashboard to:
 * Quickly review your infrastructure security status.
 * Understand what areas of the infrastructure are experiencing issues.
-* Determine how the infrastructure is being utilized by taking a look at top users, applications and devices.
+* Determine how the infrastructure is being utilized by taking a look at top users, applications, and devices.
 
 
 ### Endpoint Standard - Indicators of Compromise Dashboard

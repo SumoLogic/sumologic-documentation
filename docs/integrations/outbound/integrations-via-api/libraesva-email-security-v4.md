@@ -13,13 +13,13 @@ Libraesva Email Security V4 provides security, continuity, and compliance capabi
 
 ## Actions
 
-* **Get Black List** (*Enrichment*) - Return a list of blacklist for a mailbox.
+* **Get Black List** (*Enrichment*) - Return a list of denylist for a mailbox.
 * **Get Mail Log** (*Enrichment*) - View the emails of a user for a given day (ISO notation Y / m / d or Ymd).
 * **Get Spam Log** (*Enrichment*) - Display a user’s email for a given day (ISO notation Y / m / d or Ymd).
 * **Get Valid Recipients** (*Enrichment*) - Get All Address in Valid Recipient.
 * **Get Recipients Exist** (*Enrichment*) - Check if an address belongs to a Valid Recipient.
 * **Get User List** (*Enrichment*) - Show the list of users with attributes.
-* **Get White List** (*Enrichment*) - Return the list of whitelisted for a mailbox, code 802 if the list is empty.
+* **Get White List** (*Enrichment*) - Return the list of allowlisted for a mailbox, code 802 if the list is empty.
 
 ## Category
 

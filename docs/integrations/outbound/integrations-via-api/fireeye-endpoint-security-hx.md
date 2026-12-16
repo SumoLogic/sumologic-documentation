@@ -18,8 +18,8 @@ Interact with FireEye Endpoint Security (HX) during incident investigations.
 * **List Endpoints** (*Enrichment*) - List endpoints.
 * **Search into Events** (*Enrichment*) - Search events based on the specified search criteria.
 * **System Info** (*Enrichment*) - Get system information for the specified system ID, IP, or hostname.
-* **Quarantine** (*Containment*) - Quarantine the specified system ID, IP or hostname.
-* **Unquarantine** (*Containment*) - Unquarantine the specified system ID, IP or hostname.
+* **Quarantine** (*Containment*) - Quarantine the specified system ID, IP, or hostname.
+* **Unquarantine** (*Containment*) - Unquarantine the specified system ID, IP, or hostname.
 
 ## Configure FireEye Endpoint Security (HX) in Automation Service and Cloud SOAR
 

@@ -128,11 +128,11 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Alerts Overview
+### Alerts overview
 
 The **Sophos - Alerts Overview** dashboard offers a comprehensive overview of security alerts across your network. This dashboard helps you to visualize the total number of alerts and their severity, breaking them into High, Medium, and Low categories to facilitate a prioritized response to critical threats. The dashboard highlights the top 10 most common alert types, providing insight into recurring security issues that require attention. It tracks alert trends over time and by categories such as panic, runtime detections, and policy, helping to identify patterns and shifts in the threat landscape. Additionally, it provides a detailed breakdown of alerts by their source (for example: computer, mobile) and the products affected (for example, encryption, endpoint), as well as a ranking of tenants based on the number of alerts, useful for organizations with multi-tenant environments. The recent alerts section lists the latest incidents with detailed descriptions, enabling quick analysis and response.<br/> <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Sophos/Sophos-Alerts-Events.png')} alt="Sophos Alerts Events" />
 
-### Events Overview
+### Events overview
 
 The **Sophos - Events Overview** dashboard provides a comprehensive summary of security events detected by Sophos across your network. This dashboard also provides a high-level view of the total number of security events, categorized by severity and type, helping you to quickly assess the security posture of your environment.<br/> <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Sophos/Sophos-Events-Overview.png')} alt="Sophos Events Overview" />
 
@@ -160,13 +160,13 @@ The Sumo Logic app for Sophos includes a comprehensive set of monitors designed 
 | `Sophos - Real Time Protection Disabled` | This alert is fired when real-time protection is disabled for more than 2.5 hours, leaving systems vulnerable to threats. | Critical | Count > 0 | 
 | `Sophos - Running Manual Not Cleaned Up` | This alert is fired when a program running on a computer exhibits malicious or suspicious behavior that cannot be cleaned up. | Critical | Count > 0 | 
 
-## Upgrade/Downgrade the Sophos app (Optional)
+## Upgrade/Downgrade the Sophos app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Sophos app (Optional)
+## Uninstalling the Sophos app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

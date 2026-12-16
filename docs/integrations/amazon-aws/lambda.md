@@ -39,7 +39,7 @@ The Sumo Logic App for AWS Lambda provide insights into the Lambda Functions inv
 
 ### AWS Lambda CloudWatch metrics
 
-AWS Lambda automatically monitors functions on your behalf, reporting [AWS Lambda metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions-metrics.html) through Amazon CloudWatch. These metrics are collected by our Hosted Collector by configuring the Amazon CloudWatch source.
+AWS Lambda automatically monitors functions on your behalf, reporting [AWS Lambda metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions-metrics.html) through Amazon CloudWatch. These metrics are collected by our hosted collector by configuring the Amazon CloudWatch source.
 
 The Sumo Logic App for AWS Lambda provide insights into the Lambda Functions invocations, IteratorAge for stream-based invocations, Errors, Dead Letter Errors, Concurrent Executions, Unreserved Concurrent Executions, Duration, Throttles by Function and Time based Comparison.
 
@@ -146,9 +146,9 @@ namespace=aws/lambda metric=Errors statistic=Sum account=* region=* functionname
 
 ## Collecting logs and metrics for AWS Lambda
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect AWS Lambda CloudWatch logs
 
@@ -214,7 +214,7 @@ Follow the steps below to add custom metadata [fields](/docs/manage/fields) with
 
 Continue with the process of [enabling Provisioned Concurrency configurations](#enable-provisioned-concurrency-configurations-for-lambda-functions) for Lambda functions, as needed.
 
-### Enable Provisioned Concurrency configurations for Lambda functions
+### Enable provisioned concurrency configurations for Lambda functions
 
 AWS Lambda provides Provisioned Concurrency for greater control over the start-up time for Lambda functions. When enabled, [Provisioned Concurrency](https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html) keeps functions initialized and hyper-ready to respond in double-digit milliseconds. AWS Lambda provides additional metrics for provisioned concurrency with CloudWatch.
 
@@ -238,7 +238,7 @@ These metrics can then be queried using Sumo Logic [Metrics queries](/docs/metri
 
 <img src={useBaseUrl('img/integrations/amazon-aws/AWS-Lambda-Search-Provisioned-Concurrency-Metrics.png')} alt="Search Provisioned Concurrency Metrics" />
 
-### Centralized AWS CloudTrail Log collection
+### Centralized AWS CloudTrail log collection
 
 In case you have a centralized collection of CloudTrail logs and are ingesting them from all accounts into a single Sumo Logic CloudTrail log source, create the following Field Extraction Rule to map the proper AWS account(s) friendly name/alias. Create it if not already present / update it as required.
 
@@ -248,7 +248,7 @@ Applied at: Ingest Time
 Scope (Specific Data): _sourceCategory=<SourceCategory_of_CloudTrail_source_created_in_sumo>
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an `account` field that maps to the alias you set for each sub-account. For example, if you used the `dev` alias for an AWS account with ID `528560886094` and the `prod` alias for an AWS account with ID `567680881046`, your parse expression would look like:
 
@@ -279,7 +279,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon Lambda Service is AWS/Lambda.
 - `functionname` Lambda resource function name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityLambdaCloudTrailLogsFER** to extract fields `region`, `namespace`, `accountid`, and `functionname` will be created as a part of app installation.
 
@@ -317,7 +317,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/1.-AWS-Lambda-Overview.png' alt="AWS Lambda - Overview" style={{border: '1px solid gray'}} width="800" />
 
 
-### Request Analysis
+### Request analysis
 
 The **AWS Lambda - Request Analysis** dashboard provides deeper insights into the invocations, operations, and performance of your AWS Lambda functions.
 
@@ -331,7 +331,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/1.-AWS-Lambda-Request-Analysis.png' alt="AWS Lambda - Request Analysis" style={{border: '1px solid gray'}} width="800" />
 
 
-### Usage Analysis
+### Usage analysis
 
 The **AWS Lambda - Usage Analysis** dashboard offers insights into function usage, including invocations, calling AWS services, user agents, IAM users, and detailed information about function callers.
 
@@ -350,7 +350,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/2.-AWS-Lambda-Usage-Analysis.png' alt="AWS Lambda - Usage Analysis" style={{border: '1px solid gray'}} width="800" />
 
 
-### Error Analysis
+### Error analysis
 
 The **AWS Lambda - Error Analysis** dashboard provides insights into errors and warnings in your AWS Lambda functions.
 
@@ -367,7 +367,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/3.-AWS-Lambda-Error-Analysis.png' alt="AWS Lambda - Error Analysis" style={{border: '1px solid gray'}} width="800" />
 
 
-### Resource Usage
+### Resource usage
 
 The **AWS Lambda - Resource Usage** dashboard provides insights on recent AWS Lambda request details, memory usage trends, function duration, claimed concurrency, and compute usage.
 
@@ -380,7 +380,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/4.-AWS-Lambda-Resource-Usage.png' alt="AWS Lambda - Resource Usage" style={{border: '1px solid gray'}} width="800" />
 
 
-### Performance Trends
+### Performance trends
 
 The **AWS Lambda - Performance Trends** dashboard displays log data analytics to provide insights on memory usage, function duration, recent request details, and compute usage.
 
@@ -393,7 +393,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSLambda/5.-AWS-Lambda-Performance-Trends.png' alt="AWS Lambda - Performance Trends" style={{border: '1px solid gray'}} width="800" />
 
 
-### Threat Intel
+### Threat intel
 
 The **AWS Lambda - Threat Intel** dashboard provides insights into incoming requests to your AWS Lambda functions from malicious sources determined via Sumo Logic [threat intelligence](/docs/security/threat-intelligence/). Panels show detailed information on malicious IPs and the malicious confidence of each threat.
 
@@ -419,13 +419,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS Lambda - Low Provisioned Concurrency Utilization` | This alert fires when the average provisioned concurrency utilization for 5 minutes is low (&lt;= 50%). This indicates low provisioned concurrency utilization efficiency. | Count &lt;= 50 | Count &gt; 50 |
 | `AWS Lambda - Throttling` | This alert fires when we detect a Lambda running into throttling within an interval of 10 minutes. | Count &gt; 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the AWS Lambda app (Optional)
+## Upgrade/Downgrade the AWS Lambda app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS Lambda app (Optional)
+## Uninstalling the AWS Lambda app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

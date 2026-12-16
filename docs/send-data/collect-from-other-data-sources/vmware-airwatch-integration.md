@@ -7,13 +7,13 @@ description: This page shows you how to configure AirWatch cloud syslog events f
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-[VMware AirWatch](https://www.air-watch.com) is an enterprise mobility management (EMM) software and standalone management systems for content, applications and email. Sumo Logic integrates with VMware AirWatch to provide visibility for monitoring enterprise mobility management in your deployment. The unified digital workspace platform simplifies and secures app access and IT management throughout your environment.
+[VMware AirWatch](https://www.air-watch.com) is an enterprise mobility management (EMM) software and standalone management systems for content, applications, and email. Sumo Logic integrates with VMware AirWatch to provide visibility for monitoring enterprise mobility management in your deployment. The unified digital workspace platform simplifies and secures app access and IT management throughout your environment.
 
 VMware Airwatch is an integral part of [Workspace ONE](https://www.air-watch.com/why-workspace-one-airwatch/), an any app, any device experience that provides 1-click workflows with a virtual assistant for an intuitive and engaging experience.
 
-## Collecting AirWatch Events
+## Collecting AirWatch events
 
-AirWatch supports sending events to syslog. For Sumo Logic to receive AirWatch events, you must create a cloud syslog in Sumo Logic. This section shows you how to do the following:
+AirWatch supports sending events to syslog. For Sumo Logic to receive AirWatch events, you need to create a cloud syslog in Sumo Logic. This section shows you how to do the following:
 
 1. Configure cloud syslog in Sumo Logic.
 1. Integrate AirWatch and configure syslog.

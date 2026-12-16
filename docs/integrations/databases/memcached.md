@@ -53,7 +53,7 @@ Jun 23 07:35:01 node03 memcached: \
 Configuring log and metric collection for the Memcached app includes the following tasks.
 
 
-### Configure Logs and Metrics Collection for Memcached
+### Configure logs and metrics collection for Memcached
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -65,7 +65,7 @@ Configuring log and metric collection for the Memcached app includes the followi
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
 The diagram below illustrates how data is collected from Memcached in a Kubernetes environment. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
@@ -77,10 +77,10 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Follow the steps listed below to collect Memcached metrics from a Kubernetes environment.
 
@@ -103,11 +103,11 @@ Follow the steps listed below to collect Memcached metrics from a Kubernetes env
 ```
 
 3. Enter in values for the following parameters (marked `ENV_TO_BE_CHANGED` above):
-   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Memcached Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Memcached input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Memcached Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Memcached input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
    * In the input plugins section (`[[inputs.memcached]]`):
-      * `servers`. An array of addresses to gather stats about. Specify an IP on the hostname. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
+      * `servers`. An array of addresses to gather stats about. Specify an IP on the hostname. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
    * In the tags section (`[inputs.memcached.tags]`):
-      * `environment`. This is the deployment environment where the Memcached cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Memcached cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Memcached cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -132,7 +132,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “Memcached
 4. Sumo Logic Kubernetes collection will automatically start collecting metrics from the pods having the labels and annotations defined in the previous step.
 5. Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Memcached logs from a Kubernetes environment.
 
@@ -189,15 +189,15 @@ This section explains the steps to collect Memcached logs from a Kubernetes envi
 </TabItem>
 <TabItem value="non-k8s">
 
-In non-Kubernetes environments, we use the Telegraf operator for Memcached metric collection and Sumo Logic Installed Collector for collecting Memcached logs. The diagram below illustrates the components of the Memcached collection in a non-Kubernetes environment. <img src={useBaseUrl('img/integrations/databases/memcachednonk8s.png')} alt="memcached"/>
+In non-Kubernetes environments, we use the Telegraf operator for Memcached metric collection and Sumo Logic installed collector for collecting Memcached logs. The diagram below illustrates the components of the Memcached collection in a non-Kubernetes environment. <img src={useBaseUrl('img/integrations/databases/memcachednonk8s.png')} alt="memcached"/>
 
 Telegraf runs on the same system as Memcached and uses the [Memcached input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached#configuration) to obtain Memcached metrics. The Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Memcached on the other hand are sent to a Sumo Logic Local File source.
 
 This section provides instructions for configuring logs and metrics collection for the Sumo Logic app for Memcached. Follow the below instructions to set up the logs and metrics collection:
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 3. **Install Telegraf** using the [following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 4. **Configure and start Telegraf**. As part of collecting metrics data from Telegraf, we will use the Memcached [input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic. Create or modify `telegraf.conf` and copy and paste the text below:  
@@ -213,11 +213,11 @@ This section provides instructions for configuring logs and metrics collection f
     url = "<URL Created in Step 3_ENV_TO_BE_CHANGED>"
     data_format = "prometheus"
 ```
-5. Please enter values for the following parameters (marked in `ENV_TO_BE_CHANGED` above):
+5. Enter values for the following parameters (marked in `ENV_TO_BE_CHANGED` above):
   * In the input plugins section (`[[inputs.memcached]]`):
-     * `servers`. An array of addresses to gather stats about. Specify an IP on hostname. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
+     * `servers`. An array of addresses to gather stats about. Specify an IP on hostname. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/memcached) for more information on additional parameters for configuring the Memcached input plugin for Telegraf.
      * In the tags section (`[inputs.memcached.tags]`):
-        * `environment`. This is the deployment environment where the Memcached cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Memcached cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this Memcached cluster. This cluster name will be shown in the Sumo Logic dashboards.
         * `db_cluster_address`. Enter the cluster hostname or IP address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
         * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -231,7 +231,7 @@ This section provides instructions for configuring logs and metrics collection f
         Pivoting to Tracing data from Entity Inspector is possible only for “Memcached address” Entities.
         :::
   * In the output plugins section (`[[outputs.sumologic]]`):
-     * `url`. This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+     * `url`. This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
    * **Do not modify the following values** set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
      * `data_format - “prometheus”` in the output plugins section. Metrics are sent in the Prometheus format to Sumo Logic
      * `component: “database”` in the input plugins section. This value is used by Sumo Logic apps to identify application components.
@@ -241,7 +241,7 @@ This section provides instructions for configuring logs and metrics collection f
 At this point, Memcached metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for Memcached running on a non-Kubernetes environment for the Sumo Logic app for Memcached.
 
@@ -261,8 +261,8 @@ By default, Memcached logs are stored in a log file. Local log files can be coll
   OPTIONS="-vv >> /var/log/memcached/memcached.log 2>&1"
   ```
   Save the file and  restart Memcached.
-2. **Configuring a Collector** To collect logs directly from the Memcached machine, configure an[ Installed Collector](/docs/send-data/installed-collectors).
-3. **Configuring a Source** To collect logs directly from your Memcached machine, use an Installed Collector and a Local File Source.
+2. **Configuring a Collector** To collect logs directly from the Memcached machine, configure an[ installed collector](/docs/send-data/installed-collectors).
+3. **Configuring a Source** To collect logs directly from your Memcached machine, use an installed collector and a Local File Source.
     1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
     2. Configure the Local File Source fields as follows:
         * **Name**. (Required)
@@ -328,7 +328,7 @@ Additionally, if you're using Memcached in the Kubernetes environment, the follo
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing Memcached Dashboards
+## Viewing Memcached dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -346,13 +346,13 @@ The **Memcached - Operations** Dashboard provides detailed analysis on connectio
 
 <img src={useBaseUrl('img/integrations/databases/Memcached-Operations.png')} alt="Memcached dashboards" />
 
-### Command Stats
+### Command stats
 
 The **Memcached - Command Stats** dashboard provides detailed insights into the number of commands being performed.
 
 <img src={useBaseUrl('img/integrations/databases/Memcached-Command-Stats.png')} alt="Memcached dashboards" />
 
-### Cache Information
+### Cache information
 
 The **Memcached - Cache Information** dashboard provides insight into cache states, cache hit, and miss rate over time.
 

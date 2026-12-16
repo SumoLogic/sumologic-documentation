@@ -69,9 +69,9 @@ This section has instructions for collecting logs for the Sumo Logic Stripe webh
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Stripe events.
+Follow the below steps to configure the hosted collector to receive Stripe events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source - for example, `webhook/stripe` - for the Stripe integration.
 4. Expand **Advanced Options for Logs (Optional)** section in the HTTP Source, then uncheck **Multiline Processing** option and check **One Message Per Request**.
@@ -126,19 +126,19 @@ The **Stripe - Products** provides valuable insights and statistics concerning e
 
 <img src={useBaseUrl('img/integrations/webhooks/Stripe-Products.png')} style={{border: '1px solid black'}} alt="Stripe Products"/>
 
-### Customers and Billing
+### Customers and billing
 
 The **Stripe - Customers and Billing** offers valuable insights and statistical data about customer and billing-related events including subscriptions and invoices.
 
 <img src={useBaseUrl('img/integrations/webhooks/Stripe-Customers_and_Billing.png')} style={{border: '1px solid black'}} alt="Stripe Customers_and_Billing"/>
 
-## Upgrade/Downgrade the Stripe app (Optional)
+## Upgrade/Downgrade the Stripe app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Stripe app (Optional)
+## Uninstalling the Stripe app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

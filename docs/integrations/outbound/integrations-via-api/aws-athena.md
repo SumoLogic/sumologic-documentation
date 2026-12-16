@@ -25,9 +25,9 @@ Amazon Athena is a cloud-based service that enables you to run SQL queries on da
 To [get access key and secret access key](https://docs.aws.amazon.com/athena/latest/ug/key-management.html), you will need to follow these steps:
 
 1. Sign in to your [AWS Management Console](https://console.aws.amazon.com/).
-1. Click on your account name in the top-right corner of the screen and select **My Security Credentials** from the drop-down menu.
-1. Click on the **Access keys** section in the left-hand menu.
-1. Click on the **Create New Access Key** button.
+1. Click your account name in the top-right corner of the screen and select **My Security Credentials** from the drop-down menu.
+1. Click the **Access keys** section in the left-hand menu.
+1. Click the **Create New Access Key** button.
 1. Your new access key and secret access key will be displayed on the screen. Make sure to copy and save them in a secure location as you will not be able to access them again.
 
 ## Configure Amazon Athena in Automation Service and Cloud SOAR

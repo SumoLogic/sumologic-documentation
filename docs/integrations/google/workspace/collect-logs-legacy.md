@@ -19,7 +19,7 @@ This section explains how to collect logs from Google Workspace Alert Center and
 
 ## Alert types
 
-All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
+All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type, and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
 
 
 ## Sample log messages
@@ -80,12 +80,12 @@ Sumo Logic provides a serverless solution which pulls logs from Google Workspace
 
 <img src={useBaseUrl('img/integrations/google/GSuite_AlertCenter_Collection_Overview3.png')} alt="GSuite_AlertCenter_Collection_Overview3" />
 
-## Add a Hosted Collector and HTTP Source
+## Add a hosted collector and HTTP source
 
 This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs and Metrics source, to collect alerts for Google Workspace Alert Center.
 
-1. Identify the Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure in configuration file.
-1. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Identify the Sumo Logic hosted collector you want to use, or create a new hosted collector as described in the following task.When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure in configuration file.
+1. Create a new Sumo Logic hosted collector by performing the steps in [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Add an  HTTP Logs and Metrics Source.
 1. In the Advanced Options for Logs, under Timestamp Format, click **Specify a format** and enter the following information in the respective fields:
    * **Format:** `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`
@@ -99,7 +99,7 @@ This section demonstrates how to add a hosted Sumo Logic collector and HTTP Logs
 
 In this section, we explore various mechanisms to collect findings from Google Workspace Alert Center and send them to Sumo Logic, where they are shown in dashboards as part of the Google Workspace App. You can configure your Google Workspace Alert Center collector in Google Cloud Platform (GCP) or by deploying script-based collection on a Linux machine.
 
-### Using GCP Collection
+### Using GCP collection
 
 This section provides instructions for configuring Google Workspace Alert Center collection in your GCP environment. The Google Workspace Alert Center collector function fetches the findings from Google Workspace and sends them to Sumo Logic.
 
@@ -132,7 +132,7 @@ This section explains how to configure Google Workspace Alert Center to allow AP
 
 Follow the step 2 and step 3 under “Set up the Alert Center API” [docs](https://developers.google.com/admin-sdk/alertcenter/guides/prerequisites) to enable alert center API and grant domain-wide access to the application.
 
-To configure GCP Collection for Google Workspace Alert Center, use the **Client ID** for the service account copied in Step 6 [here](#using-gcp-collection).
+To configure GCP Collection for Google Workspace Alert Center, use the **Client ID** for the service account copied in Step 6 of [Using GCP collection](#using-gcp-collection).
 
 If you're using the [Configure Script-Based Collection for Google Workspace Alert Center](#using-script-based-collection) use the **Client ID** present in the JSON generated after adding the key in the service account.
 
@@ -144,7 +144,7 @@ To configure Google Workspace Alert Center:
 1. Click **Authorise**.
 
 
-#### Adding new Alert types
+#### Adding new alert types
 
 In the future, if Google adds a new alert type do the following to add new alert types:
 
@@ -153,13 +153,13 @@ In the future, if Google adds a new alert type do the following to add new alert
 3. In the editor, edit the **gsuitealertcenter.yaml** file and add the new alert types in `ALERT_TYPES` parameter from the “Alert type” column present in Google Workspace [Alert types documentation](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types). <br/><img src={useBaseUrl('img/integrations/google/Alert_Type_Step3.png')} alt="google workspace" />
 4. Click **Deploy**.
 
-#### Advanced Configuration
+#### Advanced configuration
 
 This section provides a list of environment variables for Google Workspace Alert Center and their usage. For information on how to set these environment variables, refer to this [Google Cloud document](https://cloud.google.com/functions/docs/env-var).
 
 | Environment Variable   | Usage        |
 |:-----------|:-----------|
-| `ALERT_TYPES`          | "Customer takeout initiated"<br/>"Misconfigured whitelist"<br/>"User reported phishing"<br/>"User reported spam spike"<br/>"Suspicious message reported"<br/>"Phishing reclassification"<br/>"Malware reclassification"<br/>"Leaked password"<br/>"Suspicious login"<br/>"Suspicious login (less secure app)"<br/>"Suspicious programmatic login"<br/>"User suspended"<br/>"User suspended (spam)"<br/>"User suspended (spam through relay)"<br/>"User suspended (suspicious activity)"<br/>"Google Operations"<br/>"Government attack warning"<br/>"Device compromised"<br/>"Suspicious activity" |
+| `ALERT_TYPES`          | "Customer takeout initiated"<br/>"Misconfigured allowlist"<br/>"User reported phishing"<br/>"User reported spam spike"<br/>"Suspicious message reported"<br/>"Phishing reclassification"<br/>"Malware reclassification"<br/>"Leaked password"<br/>"Suspicious login"<br/>"Suspicious login (less secure app)"<br/>"Suspicious programmatic login"<br/>"User suspended"<br/>"User suspended (spam)"<br/>"User suspended (spam through relay)"<br/>"User suspended (suspicious activity)"<br/>"Google Operations"<br/>"Government attack warning"<br/>"Device compromised"<br/>"Suspicious activity" |
 | `BACKFILL_DAYS`        | Number of days before the event collection will start. If the value is 1, then events are fetched from yesterday to today.                                                                                                                              |
 | `PAGINATION_LIMIT`     | Number of events to fetch in a single API call.                                                                                                                                                                                                          |
 | `LOG_FORMAT`           | Log format used by the Python logging module to write logs in a file.                                                                                                                                                                                   |
@@ -172,7 +172,7 @@ This section provides a list of environment variables for Google Workspace Alert
 | `TIMEOUT`              | Request timeout used by the `requests` library.                                                                                                                                                                                                         |
 | `SUMO_ENDPOINT`        | HTTP source endpoint URL created in Sumo Logic.                                                                                                                                                                                                         |
 
-#### Troubleshooting the GCP Function
+#### Troubleshooting the GCP function
 
 This section shows you how to troubleshoot the function and resolve errors you may have encountered.
 
@@ -188,7 +188,7 @@ To verify whether the cloud scheduler job is triggering the function:
 1. In the newly opened window, you should be able to see logs with no errors seen under **Severity**. If there is an error, you can see more details by clicking on the **Error** section under **Severity**.<br/><img src={useBaseUrl('img/integrations/google/Cloud_Scheduler_3.png')} alt="google workspace" />
 
 
-### Using Script-Based Collection
+### Using Script-Based collection
 
 This section provides instructions for deploying script-based collection for Google Workspace Alert Center. This script collects logs for the Sumo Logic Google Workspace Alert Center App.
 
@@ -234,7 +234,7 @@ Collection:
 */5 * * * * /usr/bin/python -m sumogsuitealertscollector.main > /dev/null 2>&1
 ```
 
-#### Advanced Configuration
+#### Advanced configuration
 
 This section provides a list of environment variables for Google Workspace Alert Center that you can define in the configuration file, as shown in this example. See the following table for explanations for each of the environment variables.
 
@@ -242,7 +242,7 @@ For information on how to set these environment variables, refer to this [Google
 
 | Environment Variable   | Usage             |
 |:-----------|:-----------|
-| `ALERT_TYPES`          | "Customer takeout initiated"<br/>"Misconfigured whitelist"<br/>"User reported phishing"<br/>"User reported spam spike"<br/>"Suspicious message reported"<br/>"Phishing reclassification"<br/>"Malware reclassification"<br/>"Leaked password"<br/>"Suspicious login"<br/>"Suspicious login (less secure app)"<br/>"Suspicious programmatic login"<br/>"User suspended"<br/>"User suspended (spam)"<br/>"User suspended (spam through relay)"<br/>"User suspended (suspicious activity)"<br/>"Google Operations"<br/>"Government attack warning"<br/>"Device compromised"<br/>"Suspicious activity" |
+| `ALERT_TYPES`          | "Customer takeout initiated"<br/>"Misconfigured allowlist"<br/>"User reported phishing"<br/>"User reported spam spike"<br/>"Suspicious message reported"<br/>"Phishing reclassification"<br/>"Malware reclassification"<br/>"Leaked password"<br/>"Suspicious login"<br/>"Suspicious login (less secure app)"<br/>"Suspicious programmatic login"<br/>"User suspended"<br/>"User suspended (spam)"<br/>"User suspended (spam through relay)"<br/>"User suspended (suspicious activity)"<br/>"Google Operations"<br/>"Government attack warning"<br/>"Device compromised"<br/>"Suspicious activity" |
 | `BACKFILL_DAYS`        | Number of days before the event collection will start. If the value is 1, then events are fetched from yesterday to today.                                                                                                                              |
 | `PAGINATION_LIMIT`     | Number of events to fetch in a single API call.                                                                                                                                                                                                          |
 | `LOG_FORMAT`           | Log format used by the Python logging module to write logs in a file.                                                                                                                                                                                   |

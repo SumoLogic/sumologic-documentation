@@ -94,7 +94,7 @@ To configure the integration:
 * Create Observable
 * Update Observable
 * Search Observable/Case
-  * Use filtering parameters (dataType, tags, date, etc.) to retrieve specific artifacts or cases.
+  * Use filtering parameters (dataType, tags, date and so on) to retrieve specific artifacts or cases.
 
 ### Rate Limits and Quotas
 * There are no specific limits enforced by TheHive unless configured externally.
@@ -107,7 +107,7 @@ To configure the integration:
 ### FAQ
 
 #### What happens if an invalid range is passed?
-The input will be cleaned (e.g., 5 - 10 to 5-10) and validated. If the format is incorrect or the range is invalid (start > end), an error is raised.
+The input will be cleaned (for example, 5 - 10 to 5-10) and validated. If the format is incorrect or the range is invalid (start > end), an error is raised.
 
 ### Support
 For issues, questions, or improvements:
