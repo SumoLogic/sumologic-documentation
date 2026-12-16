@@ -6,8 +6,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/any.run.png')} alt="any.run" width="80"/>
 
-***Version: 1.6.0  
-Updated: December 11, 2026***
+***Version: 1.6.2  
+Updated: December 16, 2026***
 
 Using the integration with [ANY.RUN](https://any.run/api-documentation/), you can detonate files and URLs and gather the detonation reports.
 
@@ -58,6 +58,7 @@ For information about ANY.RUN, see [ANY.RUN documentation](https://any.run/api-d
 
 | Version | Date              | Description |
 |:--------|:------------------|:--|
+| v1.6.2 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.6.0  | December 11, 2026 | Fixed the **Detonate URL** action failing with the error "file parameter was not provided". **Detonate URL** now sends `obj_type=url`, and **Detonate File** now sends `obj_type=file` explicitly. |
 | v1.5    | April 13, 2026    | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.4    | February 04, 2025 | Updated the **Get Report** action with environmental variables. |

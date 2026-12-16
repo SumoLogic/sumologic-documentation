@@ -7,8 +7,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/abnormal-security.png')} alt="Abnormal security" width="90"/>
 
-***Version: 1.4.0  
-Updated: December 14, 2026***
+***Version: 1.4.3  
+Updated: December 16, 2026***
 
 [Abnormal Security](https://abnormal.ai/) provides advanced email security to prevent credential phishing, business email compromise, account takeover, and more.
 
@@ -64,6 +64,7 @@ Email Security
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.4.3 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.4.0 | December 14, 2026 | Fixed an issue where Abnormal Security actions failed with a `src property must be a valid json object` error. Improved the reliability of all actions and the error messages returned when a request fails. |
 | v1.3 | April 13, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.2 | June 21, 2023 | Removed trailing spaces from the integration. |
