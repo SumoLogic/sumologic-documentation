@@ -22,7 +22,7 @@ For [CloudTrail log](https://docs.aws.amazon.com/ebs/latest/userguide/logging-eb
 ## Setup
 You can collect the metrics for Sumo Logic's Amazon Elastic Block Store (Amazon EBS) integration by following the below steps.
 
-### Collect CloudWatch Metrics
+### Collect CloudWatch metrics
 
 Sumo Logic supports collecting metrics using two source types:
 
@@ -58,7 +58,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-EBS-Overview.png')} alt="Elastic Block Store" style={{border: '1px solid gray'}} />
 
-### Performance Monitoring
+### Performance monitoring
 
 The **Amazon EBS - Performance** dashboard provides detail visibility into the performance and utilization of your EBS volumes, fast snapshot restore capabilities, and snapshot lifecycle. It enables monitoring of key metrics related to volume activity, latency.
 
@@ -86,19 +86,19 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Amazon Elastic Block Store Alerts
+### Amazon Elastic Block Store alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|
 | `Amazon EBS - Volume Stalled IO Detected` | This alert triggers when the stalled I/O value on a volume is greater than or equal to 1 over a 5-minute interval. A stalled I/O indicates that the volume is unable to complete read or write operations, which could impact the performance or availability of applications relying on the volume. | Count >= 1 | Count < 1 |
 
-## Upgrade/Downgrade the Amazon Elastic Block Store app (Optional)
+## Upgrade/Downgrade the Amazon Elastic Block Store app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Elastic Block Store app (Optional)
+## Uninstalling the Amazon Elastic Block Store app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

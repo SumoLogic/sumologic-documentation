@@ -154,7 +154,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Events Overview
+### Events overview
 
 The **Trust Login - Events Overview** dashboard provides a snapshot of the authentication events, user activities, and system changes. It includes visuals like event breakdowns, trends, and geo-location monitoring to detect suspicious behavior in your organization.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Trust+Login/Trust+Login+-+Events+Overview.png' alt="Trust Login Events Overview" />
 
@@ -171,13 +171,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Unusual account status changes` | This alert is triggered when an unusual event is performed frequently. This alert helps you to detect potential security threats like account takeovers or insider threats. | Critical | Count > 3 |
 | `Embargoed Geo Location of Events` | This alert is triggered when an event is detected from a location identified as high-risk. This alert helps you monitor activity from unusual or restricted geographic locations, enhancing your ability to identify suspicious activity. | Critical | Count > 0|
 
-## Upgrading/Downgrading the Trust Login app (Optional)
+## Upgrading/Downgrading the Trust Login app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Trust Login app (Optional)
+## Uninstalling the Trust Login app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

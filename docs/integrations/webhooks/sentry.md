@@ -78,14 +78,14 @@ This section provides instructions for collecting logs from Sentry's internal in
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Sentry events.
+Follow the below steps to configure the hosted collector to receive Sentry events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Set the **Source Category** as `webhook/sentry` in the HTTP Source, `webhook/sentry` to be used with the Sentry integration.
 3. Copy and save the endpoint URL of the source.
 
 :::note
-You must specify a **Source Category** in the HTTP Source to ensure more efficient and optimized query performance in the Sentry app's dashboards.
+You need to specify a **Source Category** in the HTTP Source to ensure more efficient and optimized query performance in the Sentry app's dashboards.
 :::
 
 ### Vendor configuration
@@ -97,7 +97,7 @@ Follow the below steps to configure the Sentry webhook.
 1. Sign in to your [Sentry account](https://sentry.io/auth/login/).
 2. Click **Settings**.
 3. Select **Integrations** under the **Organization** section.
-4. Click on **Create New Integration**.
+4. Click **Create New Integration**.
 5. Select **Internal Integration** and Click **Next**. Internal Integration's configuration page will appear.
 6. Enter Internal Integration's form data as follows:
      - **Name**. Enter human readable name of your integration.
@@ -183,20 +183,20 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Sentry Alerts
+### Sentry alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|
 | `Sentry Errors` | This fires upon detection of a new error or exception in the project within a 5-minute timeframe. | Count `>` 0 | Count `<=` 0 |
 | `Sentry - Issue` | This alert fires when a new issue is captured by indicating an error or exception in the project within the last 5 minutes. | Count `>` 0 | Count `<=` 0 |
 
-## Upgrade/Downgrade the Sentry app (Optional)
+## Upgrade/Downgrade the Sentry app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Sentry app (Optional)
+## Uninstalling the Sentry app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

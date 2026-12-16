@@ -9,17 +9,17 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.3  
 Updated: March 31, 2026***
 
-An SSL certificate can be associated with one or more servers (IP address:port combination). SSLBL collects IP addresses that are running with an SSL certificate blacklisted on SSLBL. These are usually botnet Command&Control servers (C&C). SSLBL hence publishes a blacklist containing these IPs which can be used to detect botnet C2 traffic from infected machines towards the internet, leaving your network. 
+An SSL certificate can be associated with one or more servers (IP address:port combination). SSLBL collects IP addresses that are running with an SSL certificate denylisted on SSLBL. These are usually botnet Command&Control servers (C&C). SSLBL hence publishes a denylist containing these IPs which can be used to detect botnet C2 traffic from infected machines towards the internet, leaving your network. 
 
 ## Actions
 
-* **Get Botnet C2 IP Blacklist** *(Enrichment)* - Collects IP addresses that are running with an SSL certificate blacklisted on SSLBL
+* **Get Botnet C2 IP Blacklist** *(Enrichment)* - Collects IP addresses that are running with an SSL certificate denylisted on SSLBL
 
 ## Notes
 
-* The Botnet C2 IP Blacklist gets generated every 5 minutes. Do not fetch it more often than every 5 minutes.
-* As IP addresses are getting recycled and reused, this blacklist only contains IP addresses that have been see to be associated with malicious SSL certificate in past 30 days. The false positive rate for this blacklist should therefore be low.
-* I strongly recommend you to not use the aggressive version of the Botnet C2 IP blacklist as it definitely will cause false positives. If you want to reduce the amount of false positives, do not use this option. If you want to get maximum protection and do not care about false positives, you can enable the action by selecting the checkbox (not recommended).
+* The Botnet C2 IP Denylist gets generated every 5 minutes. Do not fetch it more often than every 5 minutes.
+* As IP addresses are getting recycled and reused, this denylist only contains IP addresses that have been see to be associated with malicious SSL certificate in past 30 days. The false positive rate for this denylist should therefore be low.
+* I strongly recommend you to not use the aggressive version of the Botnet C2 IP denylist as it definitely will cause false positives. If you want to reduce the amount of false positives, do not use this option. If you want to get maximum protection and do not care about false positives, you can enable the action by selecting the checkbox (not recommended).
 * More info: 'https://sslbl.abuse.ch/'
 
 ## Configure Abuse.ch SSLBL Feed in Automation Service and Cloud SOAR

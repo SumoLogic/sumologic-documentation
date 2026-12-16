@@ -82,7 +82,7 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest Helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest Helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 ### Configure metrics collection
@@ -110,9 +110,9 @@ This section explains the steps to collect Varnish metrics from a Kubernetes env
 
 Enter in values for the following parameters (marked `CHANGEME` in the snippet above):
 
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Varnish input plugin. Please refer to this [doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Varnish input plugin for Telegraf. Note: As Telegraf will be run as a sidecar, the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Varnish input plugin. Refer to this [doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Varnish input plugin for Telegraf. Note: As Telegraf will be run as a sidecar, the host should always be localhost.
     * In the input plugins section, which is `[[inputs.varnish]]`
-        * `binary`. The default location of the Varnish stat binary. Please override as per your configuration.
+        * `binary`. The default location of the Varnish stat binary. Override as per your configuration.
         * `use_sudo`. If running as a restricted user, prepend sudo for additional access.
         * `stats`. Stats may also be set to `["*"]`, which will collect all stats. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
     * In the tags section, which is `[inputs.varnish.tags]`
@@ -180,7 +180,7 @@ For all other parameters, see [this doc](/docs/send-data/collect-from-other-data
 </TabItem>
 <TabItem value="non-k8s">
 
-We use the Telegraf operator for Varnish metric collection and the Sumo Logic Installed Collector for collecting Varnish logs. The diagram below illustrates the components of the Varnish collection in a non-Kubernetes environment.
+We use the Telegraf operator for Varnish metric collection and the Sumo Logic installed collector for collecting Varnish logs. The diagram below illustrates the components of the Varnish collection in a non-Kubernetes environment.
 
 <img src={useBaseUrl('img/integrations/web-servers/varnish-nonk8s.png')} alt="Varnish" />
 
@@ -190,7 +190,7 @@ Telegraf runs on the same system as Varnish and uses the [Varnish input plugin](
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Varnish.
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following the instructions given in this [document](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 3. **Install Telegraf**. Use the[ following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 4. **Configure and start Telegraf**. As part of collecting metrics data from Telegraf, we will use the [Varnish input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.  
@@ -210,17 +210,17 @@ Create or modify telegraf.conf and copy and paste the text below:
   data_format = "prometheus"
 ```
 
-Please enter values for the following parameters (marked `CHANGEME` above):
+Enter values for the following parameters (marked `CHANGEME` above):
 
 * In the input plugins section, which is `[[inputs.varnish]]`
-    * **`binary`** -  The default location of the Varnish stat binary. Please override as per your configuration.
+    * **`binary`** -  The default location of the Varnish stat binary. Override as per your configuration.
     * `use_sudo` - If running as a restricted user, prepend sudo for additional access.
-    * **`stats`** - Stats may also be set to ["*"], which will collect all stats. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
+    * **`stats`** - Stats may also be set to ["*"], which will collect all stats. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/varnish) for more information on additional parameters for configuring the Varnish input plugin for Telegraf.
     * In the tags section, which is `[inputs.varnish.tags]`
         * `environment`. This is the deployment environment where the Varnish cluster identified by the value of **servers** resides. For example, dev, prod, or qa. While this value is optional, we highly recommend setting it.
         * `cache_cluster`. Enter a name to identify this Varnish cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, which is `[[outputs.sumologic]]`
-    * `url` - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
 **Do not modify** the following values set by this Telegraf configuration, as it will cause the Sumo Logic app to not function correctly.
 * `data_format=“prometheus”`. In the output plugins section, which is `[[outputs.sumologic]]`. Metrics are sent in the Prometheus format to Sumo Logic
@@ -238,13 +238,13 @@ This section provides instructions for configuring log collection for Varnish ru
 
 By default, Varnish logs are stored in a log file. Sumo Logic supports collecting logs via a local log file. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors). An installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. For detailed requirements for installed collectors, see this [page](/docs/get-started/system-requirements#installed-collector-requirements).
 
-1. **Configure logging in Varnish**. Varnish supports logging via the following methods: local text log files. For details, please visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, please set the below-specified log format as explained [here](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
+1. **Configure logging in Varnish**. Varnish supports logging via the following methods: local text log files. For details, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/). For the dashboards to work properly, set the below-specified log format as explained in [Enabling logging with varnishncsa](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1):
 ```bash
 %h %l %u %t \"%r\" %s %b \"%{Referer}i\" \"%{User-agent}i\"
 ```
-2. **Configure Varnish to log to a Local file**. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps on [this](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging) page. By default, Varnish logs are stored in **/var/log/varnish/varnishncsa.log**. For customized options, please visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1). Logs from the Varnish log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
-3. **Configuring a Collector**. To add an installed collector, perform the steps given in the [Configure an Installed Collector](/docs/send-data/installed-collectors) document.
-4. **Configuring a Source**: To add a Local File Source for Varnish, do the following. To collect logs directly from your Varnish machine, use an Installed Collector and a Local File Source.  
+2. **Configure Varnish to log to a Local file**. By default, any installation of varnishd will not write any request logs to disk. Instead, Varnish has an in-memory log and supplies tools to tap into this log and write to disk. To configure logging to a local file, follow the steps on [this](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#enable-varnishncsa-logging) page. By default, Varnish logs are stored in **/var/log/varnish/varnishncsa.log**. For customized options, visit this [page](https://docs.varnish-software.com/tutorials/enabling-logging-with-varnishncsa/#step-3-customise-options-1). Logs from the Varnish log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
+3. **Configuring a Collector**. To add an installed collector, perform the steps given in the [Configure an installed collector](/docs/send-data/installed-collectors) document.
+4. **Configuring a Source**: To add a Local File Source for Varnish, do the following. To collect logs directly from your Varnish machine, use an installed collector and a Local File Source.  
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
    2. Configure the Local File Source fields as follows:
      * **Name.** (Required)
@@ -309,7 +309,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Overview.png')} alt="Varnish dashboard" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Varnish (Classic) - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -321,7 +321,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Visitor-Traffic-Insight.png')} alt="Varnish dashboard" />
 
-### Web Server Operations
+### Web server operations
 
 The **Varnish (Classic) - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non-200 response code status codes. Dashboard panels also show server error logs, error log levels, error responses by the server, and the top URLs responsible for 404 responses.
 
@@ -332,7 +332,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Web-Server-Operations.png')} alt="Varnish dashboard" />
 
-### Traffic Timeline Analysis
+### Traffic timeline analysis
 
 The **Varnish (Classic) - Traffic Timeline Analysis** dashboard provides a high-level view of the activity and health of Varnish servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -342,7 +342,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Traffic-Timeline-Analysis.png')} alt="Varnish dashboard" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Varnish (Classic) - Outlier Analysis** dashboard provides a high-level view of Varnish server outlier metrics for bytes served, the number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -352,7 +352,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Outlier-Analysis.png')} alt="Varnish dashboard" />
 
-### Threat Intel
+### Threat intel
 
 The **Varnish (Classic) - Threat Intel** dashboard provides an at-a-glance view of threats to Varnish servers on your network. Dashboard panels display threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -362,7 +362,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Threat-Intel.png')} alt="Varnish dashboard" />
 
-### Backend Servers
+### Backend servers
 
 The **Varnish (Classic) - Backend Servers** dashboard provides several metrics that describe the communication between Varnish and its backend servers.
 
@@ -371,7 +371,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Backend-Servers.png')} alt="Varnish dashboard" />
 
-### Bans and Bans Lurker
+### Bans and bans lurker
 
 The **Varnish (Classic) - Bans and Bans Lurker** dashboard provides you with the list of Bans filters applied to keep Varnish from serving stale content.
 
@@ -380,7 +380,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Varnish-Bans-and-Bans-Lurker.png')} alt="Varnish dashboard" />
 
-### Cache Performance
+### Cache performance
 
 The **Varnish (Classic) - Cache Performance** dashboard provides worker thread-related metrics to tell you if your thread pools are healthy and functioning well.
 

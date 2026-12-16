@@ -37,9 +37,9 @@ This section has instructions for installing and configuring Sumo Logic Nozzle f
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive VMware Tanzu events:
+Follow the below steps to configure the hosted collector to receive VMware Tanzu events:
 
-1. In the Sumo Logic portal, create a new Hosted Collector or use an existing one. Then add an HTTP Logs and Metrics Source.
+1. In the Sumo Logic portal, create a new hosted collector or use an existing one. Then add an HTTP Logs and Metrics Source.
 1. Configure **Source Category** in the HTTP Source - for example, `vmware-tanzu/logs` - for the VMware Tanzu integration.
 1. Copy and save the endpoint URL of the source.
 
@@ -59,7 +59,7 @@ Follow the below steps to configure the Hosted Collector to receive VMware Tanzu
       :::
 	1. **Sumo Logic Post Minimum Delay**. Enter a time in milliseconds for the post minimum delay. The default is 2000ms.
 	1. (Optional) **Sumo Logic Category**. Specify a source category to call data with that specific metadata tag. For example, `MyOrg/MyCategory`.
- 	1. (Optional) **Sumo Logic Name**. Specify a source name locally to distinguish it from the configured HTTP Source configuration and prevent metadata overwrites if you have more than one use for that source (e.g., `MyPivotalApp`).
+ 	1. (Optional) **Sumo Logic Name**. Specify a source name locally to distinguish it from the configured HTTP Source configuration and prevent metadata overwrites if you have more than one use for that source (for example, `MyPivotalApp`).
    1. (Optional) **Sumo Logic Host**. If you have a local file source, you can specify a hostname. If you are using a Remote Host, do not use this field.
 	1. (Optional) **Custom Metadata**. Add custom metadata to the JSON. For example, `key1:value1,key2:value2`.
 	1. (Optional) **Include Only Matching Filter**. Include only designated events.
@@ -100,7 +100,7 @@ Once the nozzle is set up, you can create [dashboards](/docs/dashboards/) and [a
 To troubleshoot the Sumo Logic Nozzle integration with VMware Tanzu:
 1. Log in to **Apps Manager**.
 1. Navigate to **Home** > **ORG** `<sumo-logic-nozzle-org>` > **SPACE** `<sumo-logic-nozzle-space>`.
-1. Click on **Name**. <br/><img src={useBaseUrl('img/integrations/containers-orchestration/Troubleshooting.png')} alt="Troubleshooting" style={{border: '1px solid gray'}} width="800" />
+1. Click **Name**. <br/><img src={useBaseUrl('img/integrations/containers-orchestration/Troubleshooting.png')} alt="Troubleshooting" style={{border: '1px solid gray'}} width="800" />
 1. The app page appears. Click **Logs**. <br/><img src={useBaseUrl('img/integrations/containers-orchestration/TroubleshootingApp.png')} alt="Troubleshooting app" style={{border: '1px solid gray'}} width="800" />
 1. On the **Logs** page it will show you logs related to the Sumo Logic Nozzle integration. <br/><img src={useBaseUrl('img/integrations/containers-orchestration/TroubleshootingLogs.png')} alt="Troubleshooting logs" style={{border: '1px solid gray'}} width="800" />
 

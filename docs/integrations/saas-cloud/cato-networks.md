@@ -139,7 +139,7 @@ The **Cato Networks - Events** dashboard provides a detailed summary of the even
 - **Top 10 POP Names**. The top POP names shed light on specific points of presence that might require attention.
 - **Source Site/VPN Details**. Source site/VPN details offer insights into the source of events and the usage of VPNs.
 
-### Threat Analysis
+### Threat analysis
 
 The **Cato Networks - Threat Analysis** dashboard provides a comprehensive overview of threat-related information, enabling you to understand and address potential risks effectively.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Cato-Networks-Threat-Analysis.png')} alt="Cato Networks Threat Analysis" />
 - **Total Threat Events**. Displays the total number of threat events, giving you an overall understanding of the threat landscape.
@@ -153,7 +153,7 @@ The **Cato Networks - Threat Analysis** dashboard provides a comprehensive overv
 - **MTRE Attack Summary**. The MITRE summary provides a concise overview of the relevant MITRE AT and CK framework for understanding the tactics and techniques associated with threats.
 - **Threats Over Time**. The threats over time widget shows the trend of threats, assisting in monitoring the evolving threat landscape.
 
-### Audit Feed
+### Audit feed
 
 The **Cato Networks - Audit Feed** dashboard offers a comprehensive summary of audit log activities, which provides valuable insights into system administration and changes. <br/><img src={useBaseUrl('img/integrations/saas-cloud/Cato-Networks-Audit-Feed.png')} alt="Cato Networks Audit Feed"/>
 - **Total Audit Logs**. Displays the total number of audit logs which gives you an overview of the scale and volume of recorded activities.
@@ -178,13 +178,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cato Networks - Events Destination from Embargoed Geo Locations` | This alert is triggered when events are detected with a destination located in sanctioned or embargoed regions, helping ensure compliance with legal and regulatory requirements. | Critical | Count > 0 |
 | `Cato Networks - Events Source from Embargoed Geo Locations` | This alert is triggered when events originate from sources located in sanctioned or embargoed regions, enabling organizations to monitor activity and maintain adherence to legal and regulatory standards. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Cato Networks app (Optional)
+## Upgrade/Downgrade the Cato Networks app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cato Networks app (Optional)
+## Uninstalling the Cato Networks app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

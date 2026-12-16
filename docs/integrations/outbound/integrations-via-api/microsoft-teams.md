@@ -51,7 +51,7 @@ Follow these steps to create the app registration:
 1. Under Manage, select **App registrations** > **New registration**.
 1. Enter a **Name** for your application. Users of your app might see this name, and you can change it later.
 1. Select **Register** to complete the initial app registration. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-teams/microsoft-teams-2.png')} style={{border:'1px solid gray'}} alt="Register" width="800"/>
-1. Don't enter anything for **Redirect URI (optional)**.
+1. Do not enter anything for **Redirect URI (optional)**.
 1. When registration completes, the Azure portal displays the app registration's Overview pane, which includes its **Application (client) ID**. Also referred to as just *client ID*, this value uniquely identifies your application in the Microsoft identity platform.
 
 The client ID as one aspect in validating the security tokens it receives from the identity platform.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-teams/microsoft-teams-3.png')} style={{border:'1px solid gray'}} alt="Client ID" width="800"/>
@@ -287,7 +287,7 @@ The following permissions are required to call this Action.
 | Delegated (work or school account) | Not supported. |
 | Application | ChannelMessage.Read.All |
 
-Note: Before you call this Action with application permissions, you must request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis)
+Note: Before you call this Action with application permissions, you need to request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis)
 
 **Search Chats Messages Action:**
 
@@ -298,7 +298,7 @@ The following permissions are required to call this Action.
 | Delegated (work or school account) | Not supported. |
 | Application | Chat.Read.All, Chat.ReadWrite.All |
 
-Note: Before you call this Action with application permissions, you must request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis).
+Note: Before you call this Action with application permissions, you need to request access. For details, see [**Protected APIs in Microsoft Teams**](https://docs.microsoft.com/en-us/graph/teams-protected-apis).
 
 **Send Chat Message Action:**
 
@@ -324,11 +324,11 @@ One of the following permissions is required to call this Action.
 
 For the action to work correctly and to avoid permission errors, ensure that one of the following criteria is met:
 
-* The Channel moderation must be Off
-* The account must be added as a moderator
-* The account must be added as a team owner
+* The Channel moderation needs to be Off
+* The account needs to be added as a moderator
+* The account needs to be added as a team owner
 
-For more information please visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
+For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
 **Send Teams Message Action:**
 
@@ -357,17 +357,17 @@ One of the following permissions is required to call this Action.
 
 For the action to work correctly and to avoid permission errors, ensure that one of the following criteria is met:
 
-* The Channel moderation must be Off
-* The account must be added as a moderator
-* The account must be added as a team owner
+* The Channel moderation needs to be Off
+* The account needs to be added as a moderator
+* The account needs to be added as a team owner
 
-For more information please visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
+For more information visit: [Change moderator roles and settings in a channel](https://support.microsoft.com/en-us/office/change-moderator-roles-and-settings-in-a-channel-6ac54758-3440-4f6a-9bd5-cebf97cb7ea6)
 
 Microsoft Graph API need to be configure as listed the above permissions
 
 Applications are authorized to call APIs when they are granted permissions by **users/admins** as part of the consent process. The list of configured permissions should include all the permissions the application needs.
 
-Once API permission are added then **Admin** must consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps)
+Once API permission are added then **Admin** needs to consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps)
 
 For detailed API documentation visit [**https://docs.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0**](https://docs.microsoft.com/en-us/graph/api/resources/teams-api-overview?view=graph-rest-1.0)
 

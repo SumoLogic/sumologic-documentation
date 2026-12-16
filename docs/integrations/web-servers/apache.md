@@ -81,10 +81,10 @@ webserver_system=apache webserver_farm=* HTTP (40* OR 41* OR 42* OR 43* OR 44* o
 | limit 5
 ```
 
-### Apache app Searches
+### Apache app searches
 The predefined searches in the Apache app are based on the Apache Access logs and Apache Error logs.
 
-#### Searches based on Apache Access logs
+#### Searches based on Apache access logs
 * Apache - All HTTP Response codes with their count
 * Apache - Client Errors (4xx response codes) per day
 * Apache - HTTP status code summary over time
@@ -100,7 +100,7 @@ The predefined searches in the Apache app are based on the Apache Access logs an
 * Apache - Traffic volume and bytes served per day
 
 
-#### Search based on Apache Error logs
+#### Search based on Apache error logs
 * Apache - Critical log messages
 * Apache - Log Level counts
 * Apache - Server start and stop events
@@ -112,7 +112,7 @@ The predefined searches in the Apache app are based on the Apache Access logs an
 
 ## Collecting logs and metrics for Apache
 
-Sumo Logic supports the collection of logs and metrics data from Apache in both Kubernetes and non-Kubernetes environments. Please click on the appropriate link below based on the environment where your Apache farms are hosted.
+Sumo Logic supports the collection of logs and metrics data from Apache in both Kubernetes and non-Kubernetes environments. Click the appropriate link below based on the environment where your Apache farms are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -124,7 +124,7 @@ Sumo Logic supports the collection of logs and metrics data from Apache in both 
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).The diagram below illustrates how data is collected from Apache in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).The diagram below illustrates how data is collected from Apache in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-flow.png')} alt="Apache" />
 
@@ -173,11 +173,11 @@ annotations:
         webserver_farm = "<app1apacheeks_CHANGE_ME>"
 ```
 3. Enter in values for the parameters marked in brackets (`< >`) above.
-   * `telegraf.influxdata.com/inputs`: This contains the required configuration for the Telegraf Apache Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) for more information on configuring the Apache input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+   * `telegraf.influxdata.com/inputs`: This contains the required configuration for the Telegraf Apache Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) for more information on configuring the Apache input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
       * In the input plugins section:
          * `urls`: The URL to the Apache server
          * In the tags section  `[inputs.apache.tags]`
-         * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+         * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
          * `webserver_farm`: Enter a name to uniquely identify this Apache Webserver farm. This Apache webserver farm name will be shown in the Sumo Logic dashboards.
 
    :::warning **Do not modify the following values**
@@ -212,7 +212,7 @@ This section explains the steps to collect Apache logs from a Kubernetes environ
    webserver_farm: "<app1apacheeks_CHANGE_ME>"
    ```
    2. Enter in values for the parameters marked in brackets (`< >`) above.
-      * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`: This is the deployment environment where the Apache webserver farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `webserver_farm`: Enter a name to identify this Apache webserver farm. This Apache webserver farm name will be shown in the Sumo Logic dashboards.
 
    :::warning **Do not modify the following values**
@@ -220,12 +220,12 @@ This section explains the steps to collect Apache logs from a Kubernetes environ
    * `component: “webserver”`: This value is used by Sumo Logic apps to identify application components.
    * `webserver_system: “apache”`: This value identifies the webserver system.
    :::
-   * For all other parameters, please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
+   * For all other parameters, see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
    3. Make sure that the Apache pods are running and annotations are applied by using the command:
    ```xml
    kubectl describe pod <apache_pod_name>
    ```
-   The Sumo Logic Kubernetes Collection process will automatically capture the logs from `stdout`/`stderr` and will send the logs to Sumo Logic. For more information on deploying the Sumo Logic-Kubernetes-Collection, please see [this page](/docs/integrations/containers-orchestration/kubernetes#collecting-metrics-and-logs-for-the-kubernetes-app).
+   The Sumo Logic Kubernetes Collection process will automatically capture the logs from `stdout`/`stderr` and will send the logs to Sumo Logic. For more information on deploying the Sumo Logic-Kubernetes-Collection, see [this page](/docs/integrations/containers-orchestration/kubernetes#collecting-metrics-and-logs-for-the-kubernetes-app).
 <br/>
 **FER to normalize the fields in Kubernetes environments**. Labels created in Kubernetes environments automatically are prefixed with `pod_labels`. To normalize these for our app to work, a Field Extraction Rule named **AppObservabilityApacheWebserverFER** is automatically created for Apache Web Server Application Components.
 <br/>
@@ -233,7 +233,7 @@ This section explains the steps to collect Apache logs from a Kubernetes environ
 </TabItem>
 <TabItem value="non-k8s">
 
-We use the Telegraf Operator for Apache metrics collection and the Sumo Logic Installed Collector for collecting Apache logs. The diagram below illustrates the components of the Apache collection in a non-Kubernetes environment for each web server. Telegraf runs on the same host as Apache, and uses the [Apache input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) to obtain Apache metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Apache logs are sent to a Sumo Logic Local File source of an installed collector.
+We use the Telegraf Operator for Apache metrics collection and the Sumo Logic installed collector for collecting Apache logs. The diagram below illustrates the components of the Apache collection in a non-Kubernetes environment for each web server. Telegraf runs on the same host as Apache, and uses the [Apache input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) to obtain Apache metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Apache logs are sent to a Sumo Logic Local File source of an installed collector.
 
 <img src={useBaseUrl('img/integrations/web-servers/apache-non-k8s.png')} alt="Apache non-Kubernetes" />
 
@@ -241,7 +241,7 @@ This section provides instructions for configuring metrics collection for the Su
 
 ### Configure metrics collection from an Apache server
 
-1. **Configure Metrics in Apache**. Before you can configure Sumo Logic to ingest metrics, you must turn on [server-status](https://httpd.apache.org/docs/2.4/mod/mod_status.html) for Apache. For this, edit the Apache conf file (httpd.conf).
+1. **Configure Metrics in Apache**. Before you can configure Sumo Logic to ingest metrics, you need to turn on [server-status](https://httpd.apache.org/docs/2.4/mod/mod_status.html) for Apache. For this, edit the Apache conf file (httpd.conf).
    * Uncomment this line if not already done in the httpd.conf: `LoadModule status_module libexec/apache2/mod_status.so`
    * Add the following lines in the httpd.conf after that
     ```xml
@@ -268,7 +268,7 @@ This section provides instructions for configuring metrics collection for the Su
     * To test, enter the following urls in the web-browser. You should see the standard Apache output.
        * [http://localhost/](http://localhost/)
        * [http://localhost/server-status](http://localhost/server-status)
-2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 3. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 4. **Install Telegraf**. Follow the steps in [this document](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 5. **Configure and start Telegraf**. As part of collecting metrics data from Telegraf, we will use the [Apache input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.
@@ -293,14 +293,14 @@ This section provides instructions for configuring metrics collection for the Su
       ```
    2. Enter values for the following parameters (marked `CHANGEME` above):
       * In the input plugins section:
-         * `urls`: The URL to the Apache server. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) for more information on additional parameters for configuring the Apache input plugin for Telegraf.
-      * Configure metrics to collect by uncommenting the following lines. Please see [this document](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache#configuration) for more information
+         * `urls`: The URL to the Apache server. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache) for more information on additional parameters for configuring the Apache input plugin for Telegraf.
+      * Configure metrics to collect by uncommenting the following lines. See [this document](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/apache#configuration) for more information
         * `response_timeout = "5s"`
       * In the tags section `[inputs.apache.tags]`
         * `webserver_farm`: Enter a name to uniquely identify this Apache web server farm. This web server farm name will be shown in the Sumo Logic dashboards.
-        * `environment`: This is the deployment environment where the Apache web server farm identified by the value of `urls` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`: This is the deployment environment where the Apache web server farm identified by the value of `urls` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * In the output plugins section:
-        * `url`: This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+        * `url`: This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
       * In the `[agent]` section, set `interval` and `flush_interval` to `“60s”` to collect metric every 60 seconds.
 
       :::warning **Do not modify the following values**
@@ -323,7 +323,7 @@ Apache logs (access logs and error logs) are stored in log files.
 
 Sumo Logic supports collecting logs via a local log file. Local log files can be collected via [Sumo Logic Installed collectors,](/docs/send-data/installed-collectors) which requires you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work.
 
-1. **Configure Apache to log to a local file(s)**. Apache logs written to a log file can be collected via the [Local File Source of a](/docs/send-data/installed-collectors/sources/local-file-source) Sumo Logic Installed collector. Before you can configure Sumo Logic to ingest logs, you must configure the logging of access logs and error logs via the instructions described in their [documentation](https://httpd.apache.org/docs/2.4/logs.html).
+1. **Configure Apache to log to a local file(s)**. Apache logs written to a log file can be collected via the [Local File Source of a](/docs/send-data/installed-collectors/sources/local-file-source) Sumo Logic Installed collector. Before you can configure Sumo Logic to ingest logs, you need to configure the logging of access logs and error logs via the instructions described in their [documentation](https://httpd.apache.org/docs/2.4/logs.html).
 
 To configure the Apache log file(s), locate your local **httpd.conf** configuration file in the Apache directory. After determining the location of the conf file, modify the **httpd.conf** configuration file logging parameters if required.
 
@@ -333,7 +333,7 @@ For access logs, the following directive is to be noted:
 For error logs, the following directives are to be noted:
 * ErrorLog: error log file path
 * LogLevel: to control the number of messages logged to the error_log
-2. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector.](/docs/send-data/installed-collectors)
+2. **Configure an Installed Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an installed collector.](/docs/send-data/installed-collectors)
 3. **Configure a Local File Source for Apache access logs**. To add a Local File Source for the Apache access log do the following
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) in the installed collector configured in the previous step.
    2. Configure the Local File Source fields as follows:
@@ -342,7 +342,7 @@ For error logs, the following directives are to be noted:
    * **File Path (Required).** Enter the path to your Apache access logs. The files are typically located in `/var/log/apache2/access_log`. If you're using a customized path, check the httpd.conf file for this information.
    * **Source Host.** Sumo Logic uses the hostname assigned by the OS unless you enter a different hostname.
    * **Source Category.** Enter any string to tag the output collected from this Source, such as **Prod/Apache/Access**. (The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see[ Best Practices](/docs/send-data/best-practices).)
-   * **Fields**. Set the following fields. For more information on fields please see [this document](/docs/manage/fields):
+   * **Fields**. Set the following fields. For more information on fields see [this document](/docs/manage/fields):
     * `component = webserver`
     * `webserver_system = apache`
     * `webserver_farm = <your_apache_webserver_farmname>`
@@ -363,7 +363,7 @@ For error logs, the following directives are to be noted:
     * **File Path (Required).** Enter the path to your error_log. The files are typically located in `/var/log/apache2/error_log`. If you're using a customized path, check the httpd.conf file for this information.
     * **Source Host.** Sumo Logic uses the hostname assigned by the OS unless you enter a different hostname.
     * **Source Category.** Enter any string to tag the output collected from this Source, such as **Prod/Apache/Error**. (The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see[ Best Practices](/docs/send-data/best-practices).)
-    * **Fields**. Set the following fields. For more information on fields please see [this document](/docs/manage/fields):
+    * **Fields**. Set the following fields. For more information on fields see [this document](/docs/manage/fields):
     ```sql
     component = webserver
     webserver_system = apache
@@ -445,7 +445,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Overview.png')} alt="test" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache -  Outlier Analysis** dashboard helps you quickly identify outliers for key Apache metrics such as bytes served, number of visitors, server errors, and client errors.
 
@@ -454,7 +454,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Trends.png')} alt="test" />
 
-### Threat Analysis
+### Threat analysis
 
 The **Apache - Threat Intel** dashboard provides an at-a-glance view of incoming threats to your Apache servers based on known malicious IP addresses.
 
@@ -465,7 +465,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Threat_Analysis.png')} alt="test" />
 
-### Visitor Locations
+### Visitor locations
 
 The **Apache - Visitor Locations** dashboard provides a high-level view of Apache visitor geographic locations both worldwide and in the United States.
 
@@ -474,7 +474,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Panel_filter.png')} alt="test" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **Apache - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, device types, and operating systems.
 
@@ -483,7 +483,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Visitor_Access_Types.png')} alt="test" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache - Visitor Traffic Insight** dashboard provides summarized information on the top URLs, referrers, search terms, and media types served.
 
@@ -492,16 +492,16 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Visitor_Traffic_Insight.png')} alt="test" />
 
-### Web Server Operations
+### Web server operations
 
-The **Apache - Web Server Operations** Dashboard provides an at-a-glance  view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors and URLs.
+The **Apache - Web Server Operations** Dashboard provides an at-a-glance  view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors, and URLs.
 
 Use this dashboard to:
 * Get insights into client locations, bots, and response codes.
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache_Web_Server_Operations.png')} alt="test" />
 
-### Request State Analysis
+### Request state analysis
 
 The **Apache - Request State Analysis** dashboard shows trends around the state of incoming requests to your Apache web servers.
 
@@ -511,7 +511,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Request-State-Analysis.png')} alt="test" />
 
 
-### Server Resource Utilization
+### Server resource utilization
 
 The **Apache - Server Resource Utilization** dashboard shows the CPU resource utilization and load across threads and CPU of your Apache web servers.
 
@@ -522,7 +522,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Server-Resource-Utilization.png')} alt="test" />
 
 
-### Server Status
+### Server status
 
 The **Apache - Server Status** dashboard shows information related to the state of your Apache server and includes information such as requests and bytes served and latency information on the number of requests served, time taken to serve the request, and bytes served.
 
@@ -556,7 +556,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 </details>
 
 
-## Apache Metrics
+## Apache metrics
 
 <details>
 <summary>Here are the metrics available for Apache (click to expand).</summary>

@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/amazon-aws/cloudfront.png')} alt="CloudFront icon" width="50"/>
 
-Amazon CloudFront is a content delivery network (CDN) that provides an easy way for companies to distribute content to end-users with low latency and high data transfer speeds. The Sumo Logic app for Amazon CloudFront provides analytics on visitor information, rates and statistics, content being served, and other metrics. The app uses predefined searches and Dashboards that provide visibility into your environment for real time analysis of overall usage.
+Amazon CloudFront is a content delivery network (CDN) that provides an easy way for companies to distribute content to end-users with low latency and high data transfer speeds. The Sumo Logic app for Amazon CloudFront provides analytics on visitor information, rates, and statistics, content being served, and other metrics. The app uses predefined searches and Dashboards that provide visibility into your environment for real time analysis of overall usage.
 
 ## Log types
 
@@ -44,13 +44,13 @@ Before you install the Amazon CloudFront app, complete the following tasks:
 
 Once you begin uploading data, your daily data usage will increase. It's a good idea to check the **Account** page to make sure that you have enough quota to accommodate additional data in your account. If you need additional quota, you can [upgrade your account](/docs/manage/manage-subscription/upgrade-account/upgrade-cloud-flex-legacy-account) at any time.
 
-### Add an AWS Source
+### Add an AWS source
 
 import Aws3 from '../../reuse/apps/create-aws-s3-source.md';
 
 <Aws3/>
 
-### Multiline Processing Boundary Regex Example
+### Multiline processing boundary regex example
 
 If your CloudFront log message is of this format:
 ```bash
@@ -87,7 +87,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 - **Requests Served by Edge Location.** Displays visitor requests served by edge location sorted by count for the last three hours in a pie chart.
 - **Number of Unique Visitors.** Shows unique visitors to the site based on IP address over the last three hours in a single value chart.
 
-### Latency Monitoring
+### Latency monitoring
 
 <img src={useBaseUrl('img/integrations/amazon-aws/AWS-CloudFront-Latency-Monitoring.png')} style={{border: '1px solid gray'}} alt="Amazon CloudFront" />
 
@@ -99,7 +99,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 - **Average Latency Time in Seconds by Region**. See the average latency time in seconds by region across the world in the last 24 hours on a bar chart.
 - **Global Latency Time in Seconds**. See the global latency times in the last 24 hours on a line chart.
 
-### Visitor Statistics
+### Visitor statistics
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-CloudFront-VisitorStatistics.png')} style={{border: '1px solid gray'}} alt="Amazon CloudFront" />
 
@@ -110,7 +110,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 - **Unique Visitors Over Time.** Shows unique visitors to the site by based on IP address in timeslices of five minutes over the last three hours in a column chart.
 - **Visitor Browsers and Devices.** Displays the devices and browsers, counted by platform, used by visitors to access the site over the last three hours in a stacked column chart.
 
-### Web Operations
+### Web operations
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-CloudFront-WebOperations.png')} style={{border: '1px solid gray'}} alt="Amazon CloudFront" />
 
@@ -121,19 +121,19 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 - **HTTP Status Codes Over Time.** Shows HTTP status codes over time in timeslices of five minutes for the last three hours in a timeline.
 - **Traffic and Megabytes Served.** Provides information on site traffic hits and Megabytes served in timeslices of one hour over the last 24 hours in a combination column and line chart.
 
-## Upgrade/Downgrade the Amazon CloudFront app (Optional)
+## Upgrade/Downgrade the Amazon CloudFront app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon CloudFront app (Optional)
+## Uninstalling the Amazon CloudFront app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 <AppUninstall/>
 
-## Additional logs and metrics collection (Optional)
+## Additional logs and metrics collection (optional)
 
 ### Log and metric types
 

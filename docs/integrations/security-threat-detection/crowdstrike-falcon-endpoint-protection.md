@@ -22,7 +22,7 @@ The CrowdStrike Falcon Endpoint Protection app uses the following log types:
 * Authentication Event
 * Detection Status Update Event
 
-For more information on Events, please refer to the CrowdStrike Falcon Endpoint Protection [Streaming API Event Dictionary](https://falcon.crowdstrike.com/support/documentation/62/streaming-api-event-dictionary).
+For more information on Events, refer to the CrowdStrike Falcon Endpoint Protection [Streaming API Event Dictionary](https://falcon.crowdstrike.com/support/documentation/62/streaming-api-event-dictionary).
 
 ### Sample log messages
 
@@ -248,7 +248,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Security Overview  
+### Security overview  
 
 The **CrowdStrike Falcon - Security Overview** dashboard provides high-level visibility into the state of endpoints that are managed by the CrowdStrike Falcon platform. Panels provide insights into events, detections, authentications, and detection status updates for overall security posture and analysis of user activities.
 
@@ -272,7 +272,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/CSF_Platform_Authentication.png')} alt="CrowdStrike_Falcon_Endpoint_Protection dashboards" />
 
 
-### Threat Detections  
+### Threat detections  
 
 The **CrowdStrike Falcon - Threat Detections** dashboard provides visibility into malicious behavior in your environment, where you can analyze group detections, discover blocked detections, and analyze detection trends by type. Panels also display a detailed analysis of detected malware and help quickly identify hosts with the most detected malware.
 
@@ -289,7 +289,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/CrowdStrike_Falcon_Detections.png')} alt="CrowdStrike_Falcon_Endpoint_Protection dashboards" />
 
 
-### User Activity and Audit
+### User activity and audit
 
 The **CrowdStrike Falcon - User Activity and Audit** dashboard provides high-level and detailed insights into the status of severity event detection in your CrowdStrike environment. Panels display event geographic locations, event classification by operation, details on quarantined files, and updates on policies and groups.
 
@@ -300,7 +300,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CSF_Platform_Detection_Status_Update.png')} alt="CrowdStrike_Falcon_Endpoint_Protection dashboards" />
 
-### Incident Summary Events
+### Incident summary events
 
 The **CrowdStrike Falcon - Incident Summary Events** dashboard provides visibility into Falcon incidents, event trends, and risk.
 
@@ -328,13 +328,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `CrowdStrike Falcon Endpoint Protection - Multiple Failed Authentications from Specific User` | This alert is triggered when client-side protection detects more than three failed authentication from single user in short period of time. | Critical | Count > 0 |
 | `CrowdStrike Falcon Endpoint Protection - Multiple High Severity Detections from Single Host` | This alert is triggered when client-side protection detects more than three high or critical severity from single host in short period of time. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the CrowdStrike Falcon Endpoint Protection app (Optional)
+## Upgrade/Downgrade the CrowdStrike Falcon Endpoint Protection app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CrowdStrike Falcon Endpoint Protection app (Optional)
+## Uninstalling the CrowdStrike Falcon Endpoint Protection app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

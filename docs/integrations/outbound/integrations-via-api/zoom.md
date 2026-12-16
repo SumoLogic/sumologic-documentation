@@ -47,7 +47,7 @@ Follow these steps to [create a Server-to-Server OAuth app](https://developers.z
 	* Update Meeting - meeting:write:admin, meeting:write
 	* Update User - user:write:admin, user:write
 	* Update User Settings - user:write:admin, user:write
-1. Activate your app. If you see errors that prevent activation, please address them. You will not be able to generate an access token to make API calls unless your app is activated. If your app is deactivated, existing tokens will no longer work. You can also choose to Deactivate your app in this section.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/zoom/zoom-6.png')} style={{border:'1px solid gray'}} alt="zoom" width="600" />
+1. Activate your app. If you see errors that prevent activation, address them. You will not be able to generate an access token to make API calls unless your app is activated. If your app is deactivated, existing tokens will no longer work. You can also choose to Deactivate your app in this section.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/zoom/zoom-6.png')} style={{border:'1px solid gray'}} alt="zoom" width="600" />
 1. The optional parameter timezone in the actions Update Meeting and Update User can be chosen form the table Timezones in the following [Abbreviation Lists](https://marketplace.zoom.us/docs/api-reference/other-references/abbreviation-lists/#timezones).
 
 ## Configure Zoom in Automation Service and Cloud SOAR

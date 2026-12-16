@@ -24,7 +24,7 @@ Netskope provides unrivaled visibility and real-time data and threat protection 
 
 ## Neskope RBACv3 token configuration
 
-[Netskope RBACv3 configuration](https://docs.netskope.com/en/netskope-rbac-v3-overview) use an auth token to make authorized calls to the API. Netskope REST APIs provide access to resources via URI paths. The token must be used in every REST API call for the tenant. The token can be created for use with specified APIs in the Netskope UI by going to **Settings &gt; Administration &gt; Administrators & Roles**.
+[Netskope RBACv3 configuration](https://docs.netskope.com/en/netskope-rbac-v3-overview) use an auth token to make authorized calls to the API. Netskope REST APIs provide access to resources via URI paths. The token needs to be used in every REST API call for the tenant. The token can be created for use with specified APIs in the Netskope UI by going to **Settings &gt; Administration &gt; Administrators & Roles**.
 
 ### Netskope role and service account setup
 
@@ -48,7 +48,7 @@ Follow the steps below to create a role with the required function scope and obt
          - URL List(Manage)<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/netskope-v2/Netskope_Role_Configuration.png')} style={{border:'1px solid gray'}} alt="URL list" width="700"/>     
    1. Click **Save**.
 1. Create or access a service account:
-   1. In the same section, click on the **Administrators** tab.  
+   1. In the same section, click the **Administrators** tab.  
    1. Select **Service Account**.
    1. Select the **Role** created in the last step.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/netskope-v2/Netskope_ServiceAccount_Creation.png')} style={{border:'1px solid gray'}} alt="Select the role" width="600"/>     
 1. Copy the generate service account token.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/netskope-v2/Netskope_API_Token.png')} style={{border:'1px solid gray'}} alt="Service account token" width="400"/>     

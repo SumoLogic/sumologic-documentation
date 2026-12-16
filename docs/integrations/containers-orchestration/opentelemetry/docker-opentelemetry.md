@@ -193,7 +193,7 @@ All dashboards have a set of filters that you can apply to the entire dashboard.
 - **Top 5 Containers by Rx Bytes**. Bytes received by the five containers that have received the most bytes.
 - **Top 5 Containers by Memory Usage**. Memory usage by the top five containers that used the most memory.
 
-### CPU Usage
+### CPU usage
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/Docker-CPU-Usage-Otel.png')} alt="Docker CPU Usage"/>
 
@@ -204,7 +204,7 @@ All dashboards have a set of filters that you can apply to the entire dashboard.
 - **Time for Which Container was Throttled**. Duration for which each container's CPU was throttleds.
 - **Count of Periods with Throttling Active**. A chart that shows how many times each container's CPU was throttled.
 
-### Memory Usage
+### Memory usage
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/Docker-Memory-Usage-Otel.png')} alt="Docker Memory Usage"/>
 
@@ -216,7 +216,7 @@ All dashboards have a set of filters that you can apply to the entire dashboard.
 - **Memory that Cannot be Reclaimed**. Amount of memory that cannot be reclaimed for each container.
 - **Number of Bytes Transferred to/from the Disk**. Number of bytes transferred to and from disk by each container
 
-### Network Usage
+### Network usage
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/Docker-Network-Usage-Otel.png')} alt="Docker Network Usage"/>
 

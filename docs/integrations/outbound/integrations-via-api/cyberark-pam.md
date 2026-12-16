@@ -15,9 +15,9 @@ CyberArk Privileged Access Manager (PAM) secures privileged access, centralizes 
 ## Actions
 
 * **Add Account** *(Containment)* - Adds a new privileged account or SSH key to the Vault.
-* **Add Safe** *(Containment)* - Adds a new Safe to the Vault. The user who runs this web service must have Add Safes permissions in the Vault.
+* **Add Safe** *(Containment)* - Adds a new Safe to the Vault. The user who runs this web service needs to have Add Safes permissions in the Vault.
 * **Delete Account** *(Containment)* - Deletes a specific account in the Vault. The user who runs this web service requires Delete Accounts permissions in the Vault.
-* **Delete Safe***(Containment)* - This method deletes a Safe from the Vault. The user who runs this web service must have Manage Safe permissions in the Safe.
+* **Delete Safe***(Containment)* - This method deletes a Safe from the Vault. The user who runs this web service needs to have Manage Safe permissions in the Safe.
 * **Get Account Details** *(Enrichment)* - Returns information about an account identified by its ID. The user who runs this web service requires List Accounts permissions in the Safe where the account is located inside the Vault.
 * **Get Safe Details** *(Enrichment)* - Returns information about a specific Safe in the Vault.
 * **List Accounts** *(Enrichment)* - Returns a list of all the accounts in the Vault. The user who runs this web service requires List Accounts permissions in the Safe.
@@ -67,15 +67,15 @@ It is necessary to encode the certificates in Base64 format. To encode a certifi
 ## Permissions
 
 The integration has different types of actions, and different permissions are required depending on the specific action you want to perform:
-* **Add Safe** - The user who runs this web service must have **Add Safes** permissions in the Vault.
-* **Add Account** - To run this web service, you must have the following permissions in the Vault:
+* **Add Safe** - The user who runs this web service needs to have **Add Safes** permissions in the Vault.
+* **Add Account** - To run this web service, you need to have the following permissions in the Vault:
     * **Add account**
     * **Update password** or **Update password properties**
 * **Delete Account** - The user who runs this web service requires **Delete Accounts** permissions in the Vault
-* **Delete Safe** - The user who runs this web service must have **Manage Safe** permissions in the Safe.
+* **Delete Safe** - The user who runs this web service needs to have **Manage Safe** permissions in the Safe.
 * **List Accounts** - The user who runs this web service requires **List Accounts** permissions in the Safe.
 * **Get Account Details** - The user who runs this web service requires **List Accounts** permissions in the Safe where the account is located inside the Vault.
-* **List Safes** - The user who runs this web service must be a member of the Safes in the Vault that are returned in the list.
+* **List Safes** - The user who runs this web service needs to be a member of the Safes in the Vault that are returned in the list.
 
 ## Change Log
 

@@ -33,7 +33,7 @@ Before configuring the OTEL Collector integration, you need to create an OTLP so
 
 ### For metrics collection
 
-The OpenTelemetry Collector must be configured to export its own metrics using the built-in telemetry capabilities. This requires:
+The OpenTelemetry Collector needs to be configured to export its own metrics using the built-in telemetry capabilities. This requires:
 - OpenTelemetry Collector version 0.130.1-sumo-0 or later
 - Collector configured with telemetry metrics enabled at `detailed` level
 - Access to OTLP endpoint for metrics export
@@ -41,12 +41,12 @@ The OpenTelemetry Collector must be configured to export its own metrics using t
 
 ### For logs collection
 
-The OpenTelemetry Collector must be configured to export its own logs using the built-in telemetry capabilities. This requires:
+The OpenTelemetry Collector needs to be configured to export its own logs using the built-in telemetry capabilities. This requires:
 - Collector configured with telemetry logs enabled at `debug` level (automatically configured in the provided template)
 - JSON encoding for structured log output (automatically configured in the provided template)
 - Access to OTLP endpoint for logs export
 
-### System Requirements
+### System requirements
 
 - OTEL Collector v0.130.1-sumo-0 or later
 - Sufficient system resources (CPU, memory) for data processing
@@ -228,7 +228,7 @@ For the apps listed above, the installation commands now include a `--remotely-m
 
 Configure the source template for the above mentioned apps to ingest logs or metrics, or both. [Learn more](/docs/send-data/opentelemetry-collector/remote-management/source-templates/).<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/configure-app.png')} alt="learn-more-button-warning" style={{border:'1px solid gray'}} width="700"/>
 
-### Step 3: Link Collectors
+### Step 3: Link collectors
 
 1. Link the remotely managed OpenTelemetry collector by name or tags to associate it with the configured source template. If you already provided tags in [Step 1](#step-1-set-up-opentelemetry-collector), they will be automatically populated at this stage.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/link-collectors.png')} alt="learn-more-button-warning" style={{border:'1px solid gray'}} width="700"/>
 2. Once the source template is created, you can [edit](/docs/send-data/opentelemetry-collector/remote-management/source-templates/manage-source-templates/#edit-a-source-template) it anytime as needed.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/st-created-successfully.png')} alt="learn-more-button-warning" style={{border:'1px solid gray'}} width="700"/>
@@ -290,7 +290,7 @@ To download the YAML file, follow the steps below:
 }
 ```
 
-## Key Internal Metrics
+## Key internal metrics
 
 The OpenTelemetry Collector emits comprehensive internal metrics categorized by verbosity levels. For a complete list of internal metrics and their descriptions, see the [OpenTelemetry Collector Internal Telemetry documentation](https://opentelemetry.io/docs/collector/internal-telemetry/#lists-of-internal-metrics).
 
@@ -353,7 +353,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/OpenTelemetry-Collector-Insights/OpenTelemetry-Collector-Logs.png' alt="Logs" />
 
-### Pipeline: Receiver Health
+### Pipeline: Receiver health
 
 The **OpenTelemetry Collector Insights - Pipeline: Receiver Health** dashboard focuses exclusively on the data ingestion stage of the pipeline to monitor data sources and receiver performance.
 
@@ -365,7 +365,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/OpenTelemetry-Collector-Insights/OpenTelemetry-Collector-Pipeline-Receiver-Health.png' alt="Pipeline Receiver Health" />
 
-### Pipeline: Processor Health
+### Pipeline: Processor health
 
 The **OpenTelemetry Collector Insights - Pipeline: Processor Health** dashboard is crucial for understanding if any processors (like batch, memory_limiter, or resourcedetection) are dropping data or causing performance issues.
 
@@ -377,7 +377,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/OpenTelemetry-Collector-Insights/OpenTelemetry-Collector-Pipeline-Processor-Health.png' alt="Pipeline Processor Health" />
 
-### Pipeline: Exporter Health
+### Pipeline: Exporter health
 
 The **OpenTelemetry Collector Insights - Pipeline: Exporter Health** dashboard is the most critical dashboard for diagnosing backpressure and data loss at the egress stage of the pipeline.
 
@@ -389,7 +389,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/OpenTelemetry-Collector-Insights/OpenTelemetry-Collector-Pipeline-Exporter-Health.png' alt="Pipeline Exporter Health" />
 
-### Resource Utilization
+### Resource utilization
 
 The **OpenTelemetry Collector Insights - Resource Utilization** dashboard provides a deep dive into the collector's own resource consumption to diagnose performance issues and plan for capacity.
 
@@ -452,7 +452,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### OpenTelemetry Collector Insights Alerts
+### OpenTelemetry Collector Insights alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|

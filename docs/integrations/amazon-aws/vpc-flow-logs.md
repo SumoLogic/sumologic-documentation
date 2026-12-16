@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Amazon Virtual Private Cloud (VPC) Flow Logs log the IP network traffic of your VPC, allowing you to troubleshoot traffic and security issues. The Amazon VPC Flow Logs App leverages this data to provide real-time visibility and analysis of your environment. It consists of predefined searches and Dashboards.
 
-For more information on Amazon VPC Flow Logs, see [here](https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/flow-logs.html).
+For more information, see [Amazon VPC Flow Logs](https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/flow-logs.html).
 
 ## Collecting Amazon VPC Flow Logs
 
@@ -38,7 +38,7 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 2. Select the VPC.
 3. Click **Actions** > **Create Flow Log**.
 4. On the **Create Flow Log** page, select a **Role** to use Flow logs.
-    1. If you haven't set up IAM permissions, click **Set Up Permissions**.
+    1. If you have not set up IAM permissions, click **Set Up Permissions**.
     2. From the new tab, **VPC Flow Logs is requesting permissions to use resources in your account**:
     3. From the IAM Role, select **Create a new IAM Role.**
     4. Add a Role Name that describes your logs, for example, VPC-Flow-Logs.
@@ -50,7 +50,7 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 
 #### Step 2: Configure hosted collector and HTTP source
 
-1. Configure a [Hosted Collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)in Sumo Logic.
+1. Configure a [hosted collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)in Sumo Logic.
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) in Sumo Logic. When configuring the source:
 3. Under **Advanced Options for Logs**, for **Timestamp Format**, click **Specify a format**.
 4. **Format**. Enter: `epoch`
@@ -66,11 +66,11 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 Follow the steps on [Amazon CloudWatch Logs](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), starting with the [Download the CloudFormation template](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#step-2-download-the-cloudformation-template) step and ending with the [Dealing with alarms](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#dealing-with-alarms) step. As you perform the procedure note the additional instructions below, regarding log format and optional environment variables.
 
 
-#### Configure LogFormat correctly (Required)  
+#### Configure LogFormat correctly (required)  
 
 When you [Create a stack on the AWS CloudFormation console](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#step-4-create-a-stack-on-the-aws-cloudformation-console), in step 5, make sure you select either VPC-JSON or VPC-RAW in the LogFormat field in the Specify Details window.
 
-#### Environment variables for VPC flow log collection (Optional)
+#### Environment variables for VPC flow log collection (optional)
 When you [Configure environment variables for Lambda functions](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template#configure-environment-variables-for-lambda-functions-optional), in addition to the variables listed, you can optionally also define the following environment variables.
 
 If you define the environment variables below, do it for both of the Lambda functions created by the CloudFormation template.
@@ -99,7 +99,7 @@ If you define the environment variables below, do it for both of the Lambda func
 
 
 
-#### Grant Lambda permissions (Optional)
+#### Grant Lambda permissions (optional)
 
 This step is supported only if `INCLUDE_SECURITY_GROUP_INFO` is set to true.
 
@@ -121,7 +121,7 @@ Paste the JSON below, after adding the ARN of the Lambda functions.
 }
 ```
 
-#### Step 4: Subscribe the Lambda function to the VPC Flow Log group
+#### Step 4: Subscribe the Lambda function to the VPC Flow log group
 
 1. Select the VPC Flow Log group in the CloudWatch Logs management panel. This is the Log Group created in the first part (VPCFlowLogs was used).
 2. Click **Actions** and select **Stream to Lambda Function**.
@@ -133,7 +133,7 @@ Paste the JSON below, after adding the ARN of the Lambda functions.
 
 
 
-### Collecting Amazon VPC Flow Logs using an Amazon S3 Source
+### Collecting Amazon VPC Flow Logs using an Amazon S3 source
 
 This section has instructions for collecting Amazon VPC Flow Logs using an Amazon S3 source. If you prefer to collect VPC logs using a CloudFormation template, see [Collect Amazon VPC Flow Logs using a CloudFormation Template](#collecting-amazon-vpc-flow-logs-from-cloudwatch-using-cloudformation).
 
@@ -150,7 +150,7 @@ This section has instructions for collecting Amazon VPC Flow Logs using an Amazo
 
 1. [Grant Access to an Amazon S3 Bucket](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
 2. [Enable logging using the AWS Management Console](https://docs.aws.amazon.com/AmazonS3/latest/dev/enable-logging-console.html).
-3. When you create an AWS Source, you associate it with a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use, or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+3. When you create an AWS Source, you associate it with a hosted collector. Before creating the Source, identify the hosted collector you want to use, or create a new hosted collector. For instructions, see [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 4. Add an [AWS Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) for the S3 Source to Sumo Logic. When you configure the S3 source:
     1. In the **Advanced Options for Logs** section, uncheck the **Detect messages spanning multiple lines** option.
     2. In the **Processing Rules for Logs** section, add an **Exclude messages that match** processing rule to ignore the following file header lines: `version account-id interface-id srcaddr dstaddr srcport dstport protocol packets bytes start end action log-status`.
@@ -161,7 +161,7 @@ This section has instructions for collecting Amazon VPC Flow Logs using an Amazo
      :::
 
 
-## Field Extraction Rule(s) for VPC Flow logs
+## Field extraction rule(s) for VPC Flow logs
 
 Create Field Extraction Rule for VPC Flow Logs.
 ```
@@ -176,7 +176,7 @@ json "message" as _rawvpc nodrop
 | fields interfaceid,src_ip,dest_ip,src_port,dest_port,protocol,packets,bytes,action,status
 ```
 
-## Installing the Amazon VPC Flow Logs App
+## Installing the Amazon VPC Flow Logs app
 
 Now that you have configured Amazon VPC Flow Logs, install the Sumo Logic App for Amazon VPC Flow Logs to take advantage of the preconfigured searches and dashboards to analyze your data.
 
@@ -198,7 +198,7 @@ The **Amazon VPC Flow Logs - Overview** dashboard provides an overview of IP tra
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Overview.png')} alt="Amazon VPC Flow Logs Dashboards" />
 
-#### Filtering the Overview dashboard
+#### Filtering the overview dashboard
 
 You can filter the Overview dashboard by any combination of `DestinationIP`, `SourceIP`, `action`, `dest_port`, `interfaceid`, `protocol`, and `src_port`.
 
@@ -211,7 +211,7 @@ You can filter the Overview dashboard by any combination of `DestinationIP`, `So
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Accepts.png')} alt="AWS API Gateway" />
 
 
-#### Filtering the Accepts dashboard
+#### Filtering the accepts dashboard
 In the filters pane, you can can configure these parameters for the [outlier](/docs/search/search-query-language/search-operators/outlier) analysis performed by the "Accepts by Minute - Outlier" panel:  Consecutive, Threshold, Window, and Timeslice.
 
 You can also filter Accepts dashboard by any combination of `DestinationIP`, `SourceIP`, `dest_port`, `interfaceid`, `protocol`, and `src_port`.
@@ -227,7 +227,7 @@ You can also filter Accepts dashboard by any combination of `DestinationIP`, `So
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Rejects.png')} alt="Amazon VPC flow logs" />
 
 
-#### Filtering the Rejects dashboard
+#### Filtering the rejects dashboard
 
 In the filters pane, you can can configure these parameters for the [outlier](/docs/search/search-query-language/search-operators/outlier) analysis performed by the "Rejects by Minute - Outlier" panel: Consecutive, Threshold, Window, and Timeslice.
 
@@ -243,14 +243,14 @@ You can also filter the Rejects dashboard by any combination of `DestinationIP`,
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Traffic.png')} alt="Amazon VPC flow logs traffic" />
 
-#### Filtering the Traffic dashboard
+#### Filtering the traffic dashboard
 
 In the filters pane, you can can configure these parameters for the [outlier](/docs/search/search-query-language/search-operators/outlier) analysis performed by several panels: Consecutive, Threshold, Window, and Timelice.
 
 You can also filter the Traffic dashboard by any combination of `DestinationIP`, `SourceIP`, `action`, `dest_port`, `interfaceid`, `protocol`, and `src_port`.
 
 
-### Security Groups
+### Security groups
 
 **Amazon VPC Flow Logs - Security Groups** dashboard provides information about security groups, subnet and vpc along with flow direction inbound/outbound including the top vpc,subnet by bytes flow, top 5 security groups by packets, number of unique vpc,subnet and security group and destination port distribution by security group.
 
@@ -266,7 +266,7 @@ Key facts about this dashboard:
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Security-Groups.png')} alt="Amazon VPC flow logs security groups" />
 
-#### Filtering the Security Groups dashboard
+#### Filtering the security groups dashboard
 
 In the filters pane, you can can configure these parameters for the [outlier](/docs/search/search-query-language/search-operators/outlier) analysis performed by several panels:  Consecutive, Threshold, Window, and Timeslice.
 
@@ -278,6 +278,6 @@ You can also filter the Security Groups dashboard by any combination of `Destina
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-VPC-Flow-Logs/Amazon-VPC-Flow-Logs-Outliers.png')} alt="Amazon VPC flow logs outliers" />
 
-#### Filtering the Outlier dashboard
+#### Filtering the outlier dashboard
 
 In the filters panel, you can configure these parameters for the outlier analysis performed by several panels: Consecutive, Threshold, Window, and Timeslice.
