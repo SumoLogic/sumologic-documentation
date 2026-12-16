@@ -41,14 +41,14 @@ _sourceCategory=OS/Windows/Events ( "Audit Policy Change" or "System audit polic
 This section provides instructions for configuring log collection for the PCI Compliance for Windows JSON App.
 
 
-### Configure a Collector and a Source  
+### Configure a collector and a source  
 
 To configure a collector and source, do the following:
 
 1. Configure an [Installed Windows collector](/docs/send-data/installed-collectors/windows) through the user interface or from the command line.
 2. Configure either a local or remote Windows Event Log source. To configure a Windows Event Log source set the following:
     * **Event Format.** Select **Collect using JSON format.** Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
-    * **Event Collection Level.** When JSON format is selected you have to select Complete Message from the dropdown. **Complete Message** will ingest the entire event content along with metadata.
+    * **Event Collection Level.** When JSON format is selected you need to select Complete Message from the dropdown. **Complete Message** will ingest the entire event content along with metadata.
 
 For more information on local or remote Windows Event Log Source configuration, refer to [Local Windows Event Log Source](/docs/send-data/installed-collectors/sources/local-windows-event-log-source) and [Remote Windows Event Log Source](/docs/send-data/installed-collectors/sources/remote-windows-event-log-source).
 
@@ -123,13 +123,13 @@ Track your Windows Update activities.
 * **Windows Update Summary by Host.** Aggregation table of the hosts and a count of that host’s update success or failure for the past 7 days.
 * **Windows Update Summary.** Aggregation table of the latest Windows updates for the last 7 days and a count of their successes and failures
 
-## Upgrade/Downgrade the PCI Compliance for Windows JSON app (Optional)
+## Upgrade/Downgrade the PCI Compliance for Windows JSON app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI Compliance for Windows JSON app (Optional)
+## Uninstalling the PCI Compliance for Windows JSON app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

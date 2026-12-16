@@ -121,17 +121,17 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 The **Tenable - Overview** dashboard gives an overview of Tenable audit events, asset inventory, and vulnerability findings. Use this dashboard to monitor overall security posture across all Tenable data sources. 
 <br/><img src={useBaseUrl('img/integrations/saas-cloud/Tenable-Overview.png')} style={{border: '1px solid gray'}} alt="Tenable Overview" width="800"/>
 
-### Vulnerability Analysis
+### Vulnerability analysis
 
 The **Tenable - Vulnerability Analysis** dashboard provides in-depth vulnerability assessments across your infrastructure. Use this dashboard to identify and prioritize vulnerabilities, track remediation efforts, and monitor trends in vulnerability data to strengthen your organization's security posture.
 <br/><img src={useBaseUrl('img/integrations/saas-cloud/Tenable-Vulnerability-Analysis.png')} style={{border: '1px solid gray'}} alt="Tenable - Vulnerability Analysis" width="800"/>
 
-### Audit Activity
+### Audit activity
 
 The **Tenable - Audit Activity** dashboard leverages the Tenable Audit Events API to monitor and analyze critical audit events within your organization. Use this dashboard to track user activities, system changes, and security events, enabling you to identify potential security incidents and ensure compliance with regulatory requirements.
 <br/><img src={useBaseUrl('img/integrations/saas-cloud/Tenable-Audit-Activity.png')} style={{border: '1px solid gray'}} alt="Tenable Audit Activity" width="800"/>
 
-### Asset Inventory
+### Asset inventory
 
 The **Tenable - Asset Inventory** dashboard provides a view of Tenable asset data, including operating system distribution, network segmentation, scan sources, and geo location. Use this dashboard to track asset coverage and inventory health.
 <br/><img src={useBaseUrl('img/integrations/saas-cloud/Tenable-Asset-Inventory.png')} style={{border: '1px solid gray'}} alt="Tenable - Asset Inventory" width="800"/>
@@ -149,13 +149,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Tenable - High or Critical Severity Alerts` | Monitors and highlights high or critical severity detections for tenable. | Critical | Count > 3 |
 | `Tenable - Multiple High or Critical Severity Detections from Single Host` | Monitors and highlights high or critical severity detections for a single host. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Tenable app (Optional)
+## Upgrade/Downgrade the Tenable app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Tenable app (Optional)
+## Uninstalling the Tenable app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -12,12 +12,12 @@ You can collect Prometheus metrics in Kubernetes or outside of Kubernetes using 
 If you're using the Sumo Logic OpenTelemetry Collector, you can collect Prometheus metrics using the built-in `prometheus` receiver instead of Telegraf. See [Collect Metrics - Prometheus](/docs/send-data/opentelemetry-collector/data-source-configurations/collect-metrics#prometheus-metrics) for configuration details.
 :::
 
-## Collecting Prometheus Metrics in Kubernetes
+## Collecting Prometheus metrics in Kubernetes
 
 Use the [Prometheus Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/prometheus)
 to gather metrics from HTTP servers exposing metrics in Prometheus format.
 
-### Configure and Collect Metrics
+### Configure and collect metrics
 
 Configure the following options for the plugin.
 
@@ -78,7 +78,7 @@ following scopes:
  * node: The local cadvisor API used for scalability. If using this scope, you will need to set a node IP and pod scrape interval. See the following options.
      pod_scrape_scope = "cluster"
 
-**Node IP.** If using the *node* pod scrape scope, set the IP of the node Telegraf runs on. You must configure this setting or add an environment variable of NODE_IP.
+**Node IP.** If using the *node* pod scrape scope, set the IP of the node Telegraf runs on. You need to configure this setting or add an environment variable of NODE_IP.
 
 ```sumo
 node_ip = "10.180.1.1"
@@ -163,7 +163,7 @@ tls_ca = /path/to/cafile tls_cert = /path/to/certfile tls_key = /path/to/keyfile
 insecure_skip_verify = false
 ```
 
-## Collecting Prometheus Metrics Outside of Kubernetes
+## Collecting Prometheus metrics outside of Kubernetes
 
 Use the Prometheus Input Plugin to read data into Telegraf, then use the [Sumo Logic output plugin](https://github.com/influxdata/telegraf/tree/master/plugins/outputs/sumologic) to send data into Sumo Logic.
 
@@ -174,11 +174,11 @@ Install and configure Telegraf to read your data for sending through the Sumo Lo
 1. [Install Telegraf](collect-metrics-telegraf/install-telegraf.md).
 1. [Configure Telegraf Inputs](collect-metrics-telegraf/configure-telegraf-input-plugins.md) to receive data from the [Prometheus Input Plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/prometheus). 
 
-### Configure and Collect Metrics
+### Configure and collect metrics
 
 To send data into Sumo Logic, use the [*Sumo Logic output plugin*](https://github.com/influxdata/telegraf/tree/master/plugins/outputs/sumologic). Configure the following options for the plugin. See [Supported HTTP Headers](../hosted-collectors/http-source/logs-metrics/upload-metrics.md) for additional Sumo Logic supported options.
 
-**URL.** A unique URL generated for your HTTP Metrics Source. Use the following address to send metrics to:
+**URL.** A unique URL generated for your HTTP Metrics source. Use the following address to send metrics to:
 
 ```sumo
 url = "https://events.sumologic.net/receiver/v1/http/<UniqueHTTPCollectorCode>"
@@ -187,7 +187,7 @@ url = "https://events.sumologic.net/receiver/v1/http/<UniqueHTTPCollectorCode>"
 **Data Format.** This plugin sends metrics to the [Sumo Logic HTTP Source](../hosted-collectors/http-source/logs-metrics/upload-metrics.md) in HTTP messages, encoded using one of the following output data formats, set for the header "Content-Type". For more information, see [Content-type header for metrics](../hosted-collectors/http-source/logs-metrics/upload-metrics.md).
 
 :::note
-When unset, Telegraf will use the influx serializer by default which is currently unsupported in HTTP Source.
+When unset, Telegraf will use the influx serializer by default which is currently unsupported in HTTP source.
 :::
 
 | Data Format | Content-Type Header |

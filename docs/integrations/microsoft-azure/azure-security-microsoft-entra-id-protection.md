@@ -13,7 +13,7 @@ The Azure Security – Microsoft Entra ID Protection application strengthens ide
 
 The Sumo Logic app for Azure Security - Microsoft Entra ID Protection provides interactive dashboards and visual tools. The app supports incident identification, user activity tracking, and access monitoring for sensitive data. These features enable faster response times and more agile decision-making, ultimately helping organizations enhance their overall security posture. By delivering a comprehensive view of cloud app security, the app empowers you to manage threats efficiently and ensures robust protection of critical Azure-based assets.
 
-## Log Types
+## Log types
 
 The Azure Security – Microsoft Entra ID Protection uses Sumo Logic’s Microsoft Graph Security source to collect [alerts](https://learn.microsoft.com/en-us/graph/api/security-list-alerts_v2?view=graph-rest-1.0&tabs=http) from the Microsoft Graph Security source.
 
@@ -198,13 +198,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Azure Security - Microsoft Entra ID Protection - High Severity Alerts` | This alert is triggered when a high-severity threat is detected, allowing you to promptly monitor and respond to potentially harmful events that may compromise endpoint security. It ensures critical incidents are prioritised for swift investigation and mitigation. | Critical | Count > 0|
 | `Azure Security - Microsoft Entra ID Protection - Embargoed Device` | This alert is triggered when a single device generates multiple alerts, indicating potentially malicious behaviour. It helps you identify high-risk devices, monitor suspicious activity more effectively, and take swift action to prevent further compromise. | Critical | Count > 5 |
 
-## Upgrade/Downgrade the Azure Security - Microsoft Entra ID Protection app (Optional)
+## Upgrade/Downgrade the Azure Security - Microsoft Entra ID Protection app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Security - Microsoft Entra ID Protection app (Optional)
+## Uninstalling the Azure Security - Microsoft Entra ID Protection app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

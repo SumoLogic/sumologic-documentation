@@ -150,43 +150,43 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Audit Overview
+### Audit overview
 
 The **OpenAI - Audit Overview** dashboard provides a unified view of audit activity across the OpenAI organization. It visualizes event volume, top actors, event categories, and project activity while highlighting geographic threats and access from embargoed locations. Use this dashboard to identify anomalous activity and monitor overall audit health.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Audit-Overview.png' alt="OpenAI Audit Overview" />
 
-### Cost Monitoring
+### Cost monitoring
 
 The **OpenAI - Cost Monitoring** dashboard provides an overview of total spend, cost trends, and budget health across the organization. It tracks cost by model, project, and API key, highlights unusual spending patterns, and shows cumulative spend over time. Use this dashboard to identify cost anomalies and major cost drivers.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Cost-Monitoring.png' alt="OpenAI Cost Monitoring" />
 
-### Failed Login Monitoring
+### Failed login monitoring
 
 The **OpenAI - Failed Login Monitoring** dashboard focuses on failed authentication events to help identify brute-force attempts, suspicious IP addresses, and credential-related issues. It provides insights into failure reasons, error codes, geographic activity, multi-device login patterns, and repeated authentication failures.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Failed-Login-Monitoring.png' alt="OpenAI Failed Login Monitoring" />
 
-### Identity and Access Management
+### Identity and access management
 
 The **OpenAI - Identity and Access Management** dashboard monitors user lifecycle changes, invitations, group management, role assignments, and service account activity across the organization. It tracks IAM activity over time, highlights top actors, and provides detailed audit information for user, role, and group operations.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Identity-and-Access-Management.png' alt="OpenAI Identity and Access Management" />
 
-### Security and Infrastructure Configuration
+### Security and infrastructure configuration
 
 The **OpenAI - Security and Infrastructure Configuration** dashboard monitors security and infrastructure configuration changes, including IP allowlists, rate limits, SCIM configuration, certificates, tunnels, workload identity providers, checkpoint permissions, and organization-level settings. It categorizes security events, highlights the top actors, and provides detailed audit information for each configuration area.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Security-and-Infrastructure-Configuration.png' alt="OpenAI Security and Infrastructure Configuration" />
 
-### Successful Login Monitoring
+### Successful login monitoring
 
 The **OpenAI - Successful Login Monitoring** dashboard provides visibility into successful authentication activity across the OpenAI organization. It shows login trends, geographic distribution, multi-IP login patterns, and access from embargoed locations to help identify unusual activity.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/OpenAI/OpenAI-Successful-Login-Monitoring.png' alt="OpenAI Successful Login Monitoring" />
 
-### User Agent Analysis
+### User agent analysis
 
 The **OpenAI - User Agent Analysis** dashboard analyzes the clients and platforms accessing the OpenAI environment. It provides visibility into browser, operating system, platform, and automated versus human activity, while highlighting user agents associated with failed or potentially suspicious activity.
 
@@ -198,13 +198,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-## Upgrading/Downgrading the OpenAI app (Optional)
+## Upgrading/Downgrading the OpenAI app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the OpenAI app (Optional)
+## Uninstalling the OpenAI app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

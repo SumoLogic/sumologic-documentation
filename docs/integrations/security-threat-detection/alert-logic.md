@@ -67,13 +67,13 @@ The **Alert Logic - Overview** dashboard provides a holistic view of your organi
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Alert-Logic/Alert-Logic-Incident-Overview.png')} style={{border: '1px solid gray'}} alt="Alert Logic-Overview" width="800"/>
 
-## Upgrade/Downgrade the Alert Logic app (Optional)
+## Upgrade/Downgrade the Alert Logic app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Alert Logic app (Optional)
+## Uninstalling the Alert Logic app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

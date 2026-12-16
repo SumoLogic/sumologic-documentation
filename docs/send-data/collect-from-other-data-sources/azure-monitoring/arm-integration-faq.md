@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 This guide provides answers to frequently asked questions (FAQ) about integrating Azure into an enterprise environment using ARM (Azure Resource Manager) architecture.
 
-## Common Error Messages
+## Common error messages
 
 * For Event Hub, see [Event Hub error messages](#event-hub-export-error-messages).
 * For Blob Storage, see [Blob Reader error messages](#blob-reader-error-messages).
@@ -131,9 +131,9 @@ For specific details, see the following Azure pricing pages:
 
 Functions Example:
 
-Function executes 3 million times during the month with  memory consumption of 512 MB, execution duration 1 sec and 64KB is the message size.
+Function executes 3 million times during the month with  memory consumption of 512MB, execution duration 1 sec and 64KB is the message size.
 
-Resource consumption: (512 MB / 1,024(in GB)) * 1sec  * 3 million = 1.5 million GB-sec - 4,00,000 GB-s(free plan) = 1.1 million GB-sec => x 0.000016$/GB-s = 17.6$
+Resource consumption: (512MB / 1,024(in GB)) * 1sec  * 3 million = 1.5 million GB-sec - 4,00,000GB-s(free plan) = 1.1 million GB-sec => x 0.000016$/GB-s = 17.6$
 
 Execution consumption: 3 million - 1 million(free plan) = 2 million => x 0.20$ = 0.40$
 
@@ -141,7 +141,7 @@ Execution consumption: 3 million - 1 million(free plan) = 2 million => x 0.20$ =
 
 **Event Hub Example:**
 
-Ingress events(billed in multiples of 64 KB): 3 million * $0.028 per million events = 0.084$
+Ingress events(billed in multiples of 64KB): 3 million * $0.028 per million events = 0.084$
 
 Throughput units(1TU = 1MB/sec ingress events + 2MB/sec egress events + 84GB event storage aggregated across all eventhubs in a namespace): $0.015/hour * 30*24 = 10.8$
 
@@ -159,7 +159,7 @@ Operation prices write operation $0.05 per 10000 requests => * 3 million = 15$
 
 **Total = 47.5$**
 
-### How do I troubleshoot an Event Hub Integration?
+### How do I troubleshoot an Event Hub integration?
 
 * **Logs Collection Pipeline**: Refer the [Troubleshooting section in Azure Event Hubs Source for Logs](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/#troubleshooting).
 
@@ -199,7 +199,7 @@ If events are not getting into the Event Hub, the event grid subscription publis
    ```
 
 
-## Blob Storage FAQs
+## Blob storage FAQs
 
 This page provides answers for frequently asked integration questions about Azure Blob Storage.
 
@@ -286,7 +286,7 @@ To filter events by container name, do the following:
 
    For more information, see [Create roleAssignment fails with error "Tenant ID, application ID, principal ID, and scope are not allowed to be updated"](https://social.msdn.microsoft.com/Forums/en-US/5267ce3b-8e48-4b1b-8e40-276006ad23e4/create-roleassignment-fails-with-error-quottenant-id-application-id-principal-id-and-scope-are?forum=WindowsAzureAD).
 
-         **Solution**: Create a new resource group for the Sumo Logic collection resources. If that doesn't fix the problem, then change the variables in the ARM template from this:
+         **Solution**: Create a new resource group for the Sumo Logic collection resources. If that does not fix the problem, then change the variables in the ARM template from this:
 
       ```
       "consumer_roleGuid": "[guid(parameters('sites_blobreaderconsumer_name'), uniqueString(deployment().name, resourceGroup().id))]", \
@@ -338,7 +338,7 @@ To filter events by container name, do the following:
    The above error occurs in certain situations the runtime initiates a host shutdown via `HostingEnvironment.InitiateShutdown`, for example, when an unhandled global exception occurs, when a function `TimeoutException` is thrown, or when performance counter thresholds are exceeded
    (`HostHealthMonitor`).
 
-   **Solution**:  If you're using this function for quite some time then we recommend redeploying the solution with new ARM templates.
+   **Solution**:  If you're using this function for some time then we recommend redeploying the solution with new ARM templates.
 
    If the error still persists, then you can migrate from Consumption plan to Premium plan by making changes in the ARM template.
 

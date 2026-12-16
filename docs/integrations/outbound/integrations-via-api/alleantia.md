@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.3  
 Updated: April 13, 2026***
 
-Alleantia software is a reference vendor for factory automation, energy and utilities, transportation.
+Alleantia software is a reference vendor for factory automation, energy, and utilities, transportation.
 
 ## Actions
 

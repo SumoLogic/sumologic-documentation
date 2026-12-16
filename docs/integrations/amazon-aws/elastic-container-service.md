@@ -293,9 +293,9 @@ _sourceCategory=ecs* (DeleteCluster or DeleteService or DeregisterContainerInsta
 ```
 ## Collecting logs and metrics for Amazon ECS
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon ECS CloudWatch metrics
 
@@ -348,7 +348,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub-account. For example, if you used the `“dev”` alias for an AWS account with ID `"528560886094"` and the `“prod”` alias for an AWS account with ID `"567680881046"`, your parse expression would look like this:
 ```sumo
@@ -378,7 +378,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon ECS Service is AWS/ECS.
 - `clustername` The name of the ECS cluster.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityECSCloudTrailLogsFER** to extract fields `region`, `namespace`, `clustername`, and `accountid` will be created as a part of app installation.
 
@@ -405,7 +405,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonECSWithoutContainerInsightsandTraces/Amazon-ECS-Overview.png' alt="Amazon ECS - Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Audit Events
+### Audit events
 
 The **Amazon ECS - Audit Events** dashboard provides insights into changes to your ECS environment including top IAM users, locations of events. The dashboard also shows the created, updated, and deleted events with respect to time, along with the details for the top 10 AWS Identity and Access Management users, and the last 20 Container Registration and Deregistration Events.
 
@@ -418,7 +418,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonECSWithoutContainerInsightsandTraces/Amazon-ECS-Audit-Events.png' alt="Amazon ECS - Audit Events" style={{border: '1px solid gray'}} width="800" />
 
-### Resource Utilization
+### Resource utilization
 
 The **Amazon ECS - Resource Utilization** dashboard provides trends around CPU and Memory utilization for clusters and services.
 
@@ -433,7 +433,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AmazonECSWithoutContainerInsightsandTraces/Amazon-ECS-Resource-Utilization.png' alt="Amazon ECS - Resource Utilization" style={{border: '1px solid gray'}} width="800" />
 
-### Resource Reservation
+### Resource reservation
 
 The **Amazon ECS - Resource Reservation** dashboard provides detailed insights into the average reservation (units utilized) by CPU, Memory, and GPU for a given cluster.
 
@@ -462,13 +462,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon ECS - High CPU Utilization` | This alert fires when the average CPU utilization within a 5 minute interval for a service within a cluster is high (>=85%). | Count > = 85 | Count < 85 |
 | `Amazon ECS - High Memory Utilization` | This alert fires when the average memory utilization within a 5 minute interval for a service within a cluster is high (>=85%). | Count > = 85 | Count < 85 |
 
-## Upgrade/Downgrade the Amazon ECS (Without Container Insights and Traces) app (Optional)
+## Upgrade/Downgrade the Amazon ECS (without Container Insights and Traces) app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon ECS (Without Container Insights and Traces) app (Optional)
+## Uninstalling the Amazon ECS (without Container Insights and Traces) app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

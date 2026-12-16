@@ -15,7 +15,7 @@ The Local File source template generates an OpenTelemetry configuration that can
 
 ## Fields created by the source template
 
-When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they don’t already exist):
+When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they do not already exist):
 
 - **`sumo.datasource`**. Fixed value of **localfile**.
 - **`deployment.environment`**. User configured field at the time of collector installation. This identifies the environment where the host resides. For example: `dev`, `prod`, or `qa`.
@@ -56,7 +56,7 @@ In this step, you will configure the yaml required for Local File collection. Be
 - **Detect messages spanning multiple lines**. You can enable this option when dealing with logs which span over multiple lines. On enabling this option you will need to specify **Boundary regex location** where you can specify if the expression defines end or start of the log line and **Expression to match message boundary** where you will define the expression.
 
 :::note
-Property `fingerprint_size` (the number of bytes with which to identify a file) is set to 2KB. Details about this property can be found [here](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver#configuration).
+Property `fingerprint_size` (the number of bytes with which to identify a file) is set to 2KB. Details about this property can be found in the [filelog receiver documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver#configuration).
 :::
 
 import TimestampParsing from '../../../../../reuse/apps/opentelemetry/timestamp-parsing.md';

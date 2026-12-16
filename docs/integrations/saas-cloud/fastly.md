@@ -40,11 +40,11 @@ This section has instructions for setting up log collection for the Fastly app.
 
 In this step, you configure a collector and source to receive Fastly logs.
 
-1. Add a [Sumo Logic Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) to your Sumo Logic Org.
+1. Add a [Sumo Logic hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) to your Sumo Logic Org.
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) for your Fastly request logs. Make sure to set the Source Category when configuring the HTTP source. For example, `fastly`. Make a note of the Source Category you assign to the source. You will provide this Source Category value when you install the Fastly app.
 
 
-### Step 2. Configure Endpoint in Fastly for CDN Logs
+### Step 2. Configure endpoint in Fastly for CDN logs
 
 In this step you add Sumo Logic as a logging endpoint for Fastly services, and configure it to receive CDN logs. The process is described in [Adding Sumo Logic as a logging endpoint](https://docs.fastly.com/guides/streaming-logs/log-streaming-sumologic#adding-sumo-logic-as-a-logging-endpoint) in Fastly help.
 
@@ -133,7 +133,7 @@ When you configure the Sumo Logic endpoint in Fastly:
 7. Click the **Activate** button to deploy your configuration.
 
 
-### Step 3: Collect WAF Request logs
+### Step 3: Collect WAF request logs
 
 If you have Fastly's Web Application Firewall (WAF), perform these steps to update the configuration of the endpoint you created in [Step 2](#step-2-configure-endpoint-in-fastly-for-cdn-logs) above. You are updating the endpoint to receive WAF Request logs as well as CDN logs.
 
@@ -233,7 +233,7 @@ If you have Fastly's Web Application Firewall (WAF), perform these steps to upda
 1. Create a `request_id` header to track a single request.
 
 
-### Step 4: Collect WAF Debug Logs
+### Step 4: Collect WAF debug logs
 
 If you have Fastly's Web Application Firewall (WAF), perform these steps to add a second logging endpoint in Fastly and configure it to send WAF request logs to Sumo Logic.
 
@@ -286,7 +286,7 @@ If you have Fastly's Web Application Firewall (WAF), perform these steps to add 
   </details>
 
 
-### Field Extraction Rule
+### Field extraction rule
 
 This Field Extraction Rule (FER) is provided as an example to help you reduce your overall parsing time. Note that not all parse operators are supported in FERs. For more information, see [Creating a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -436,13 +436,13 @@ See the overall Open Web Application Security Project (OWASP) anomaly score quar
     * **SQL Injections.**
     * **Session Fixations.**
 
-## Upgrade/Downgrade the Fastly app (Optional)
+## Upgrade/Downgrade the Fastly app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Fastly app (Optional)
+## Uninstalling the Fastly app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

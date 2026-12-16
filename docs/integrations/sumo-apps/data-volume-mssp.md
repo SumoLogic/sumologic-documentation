@@ -49,11 +49,11 @@ Use this dashboard to:
 * Determine the log ingest volume and trends in GB across various tiers.
 * Identify spikes where current hour ingestion is above 50% from the last hour. Identify outliers and forecast your data ingestion.
 * Determine the log data for default index and top non-default indexes.
-* Compare current ingestion to capacity and review any overages. You must configure the `Daily_Log_Ingest_Capacity` variable based on child org Accounts Subscription. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
+* Compare current ingestion to capacity and review any overages. You need to configure the `Daily_Log_Ingest_Capacity` variable based on child org Accounts Subscription. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-MSSP-Logs.png')} alt="Data Volume for MSSP dashboards" style={{border: '1px solid gray'}} width="800" />
 
-### Data Volume for MSSP Logs by Metadata Fields
+### Data Volume for MSSP logs by metadata fields
 
 The **Data Volume for MSSP - Logs by Metadata Fields** dashboard allows you to view log ingest volume by tier, source categories, collectors, and hosts for child orgs.
 
@@ -71,11 +71,11 @@ Use this dashboard to:
 * Determine the ingested DPM by various dimensions.
 * Examine trends over time.
 * Identify the spikes where current hour ingestion is above 50% from the last hour.
-* Identify ingestion outliers and forecast data ingestion, analyze the comparison of your current ingestion to your capacity, and review any overages. You must configure the `Metric_DPM_Ingest_Capacity` variable for the selected child org based on Account Subscription. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
+* Identify ingestion outliers and forecast data ingestion, analyze the comparison of your current ingestion to your capacity, and review any overages. You need to configure the `Metric_DPM_Ingest_Capacity` variable for the selected child org based on Account Subscription. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-MSSP-Metrics.png')} alt="Data Volume for MSSP dashboards" style={{border: '1px solid gray'}} width="800" />
 
-### Log Spikes
+### Log spikes
 
 The **Data Volume for MSSP - Log Spikes** dashboard helps you quickly identify significant increases in data ingested for child orgs. Review details of your data ingested for logs.
 
@@ -85,12 +85,12 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-MSSP-Log-Spikes.png')} alt="Data Volume for MSSP dashboards" style={{border: '1px solid gray'}} width="800" />
 
-### Capacity Utilization
+### Capacity utilization
 
 The **Data Volume for MSSP - Capacity Utilization** dashboard provides views of subscribed, actual, and percentage capacity utilization for logs and metrics.
 
 Use this dashboard to:
-* Identify the log and metrics ingestion capacity of your subscription. You must configure the `Daily_Log_Ingest_Capacity` and `Metric_DPM_Ingest_Capacity` variables for the selected child orgs based on their plans with Sumo Logic. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
+* Identify the log and metrics ingestion capacity of your subscription. You need to configure the `Daily_Log_Ingest_Capacity` and `Metric_DPM_Ingest_Capacity` variables for the selected child orgs based on their plans with Sumo Logic. To get child org capacity values, in the [**New UI**](/docs/get-started/sumo-logic-ui/) go to **Organizations > Manage Accounts**, or in the [**Classic UI**](/docs/get-started/sumo-logic-ui-classic/) go to **Administration > Organizations > Manage Accounts**.
 * Identify the average ingestion and subscribed ingestion capacity by percentage for logs and metrics.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-MSSP-Capacity-Utilization.png')} alt="Data Volume for MSSP dashboards" style={{border: '1px solid gray'}} width="800" />
@@ -107,13 +107,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Data-Volume-MSSP-Tracing.png')} alt="Data Volume for MSSP dashboards" style={{border: '1px solid gray'}} width="800" />
 
-## Upgrade/Downgrade the Data Volume for MSSP app (Optional)
+## Upgrade/Downgrade the Data Volume for MSSP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Data Volume for MSSP app (Optional)
+## Uninstalling the Data Volume for MSSP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

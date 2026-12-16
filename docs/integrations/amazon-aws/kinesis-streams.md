@@ -10,12 +10,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Amazon Kinesis is a platform for streaming data on AWS. It makes it easy to load and analyze streaming data, and it provides the ability for you to build custom streaming data applications for your needs. Amazon Kinesis Streams is used to collect and process large streams of data records in real time. The Sumo Logic app for Amazon Kinesis - Streams is a unified logs and metrics (ULM) app which provides information on the events and metrics. The preconfigured dashboards help you monitor the events, API calls, errors, incoming and outgoing records, latencies, and throughput of Kinesis Streams.
 
-## Log and Metrics types
-For more information on Amazon Kinesis - Streams, see [here](https://aws.amazon.com/kinesis/).
+## Log and metrics types
+For more information, see [Amazon Kinesis Data Streams](https://aws.amazon.com/kinesis/).
 
 The app uses Kinesis logs and metrics for:
-* Kinesis CloudWatch Metrics. For details, see [here](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html).
-* Kinesis operations using AWS CloudTrail. For details, see [here](https://docs.aws.amazon.com/streams/latest/dev/logging-using-cloudtrail.html).
+* Kinesis CloudWatch Metrics. For details, see [Monitoring Amazon Kinesis Data Streams with CloudWatch](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html).
+* Kinesis operations using AWS CloudTrail. For details, see [Logging Amazon Kinesis Data Streams API calls with CloudTrail](https://docs.aws.amazon.com/streams/latest/dev/logging-using-cloudtrail.html).
 
 
 ### Sample log messages
@@ -66,9 +66,9 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
 
 ## Collecting logs and metrics for the Amazon Kinesis - Streams app
 
-### Collecting Metrics
+### Collecting metrics
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [Amazon CloudWatch Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/amazon-cloudwatch-source-metrics).
     * **Name**. Enter a name to display for the new Source.
     * **Description**. Enter an optional description.
@@ -82,7 +82,7 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
 
 ### Collect Amazon Kinesis - Streams Events using CloudTrail
 
-1. To your Hosted Collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
+1. To your hosted collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
     * **Name**. Enter a name to display for the new Source.
     * **Description**. Enter an optional description.
     * **S3 Region**. Select the Amazon Region for your Kinesis S3 bucket.
@@ -91,10 +91,10 @@ _sourceCategory=aws/kinesis* "kinesis.amazonaws.com" errorCode
     * **Source Category**. Enter a source category. For example, kinesis_event.
     * **Access Key ID and Secret Access Key**. Enter your Amazon [Access Key ID and Secret Access Key](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html).
     * **Scan Interval**. Use the default of 5 minutes. Alternately, enter the frequency Sumo Logic will scan your S3 bucket for new data.
-    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
     * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
     * **Timestamp Format.** Select **Automatically detect the format**.
-    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 2. Click **Save**.
 
 
@@ -159,13 +159,13 @@ See the details of the Kinesis metrics including the incoming bytes, incoming re
 
 **Iterator Age (ms) by Stream and Shard**. See the maximum of the metric iterator age in milliseconds by stream and shard for the last 24 hours on a line chart.
 
-## Upgrade/Downgrade the Amazon Kinesis - Streams app (Optional)
+## Upgrade/Downgrade the Amazon Kinesis - Streams app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Kinesis - Streams app (Optional)
+## Uninstalling the Amazon Kinesis - Streams app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

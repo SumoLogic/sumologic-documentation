@@ -16,12 +16,12 @@ The Host Metrics app allows you to monitor the performance and resource utilizat
 
 This procedure explains how to collect metrics from a host machine and ingest them into Sumo Logic for metrics visualization.
 
-### Configure a Collector
+### Configure a collector
 
-Configure an [Installed Collector](/docs/send-data/installed-collectors). Collectors can be installed on Linux, Windows, or Mac OS hosts.
+Configure an [installed collector](/docs/send-data/installed-collectors). Collectors can be installed on Linux, Windows, or Mac OS hosts.
 
 
-### Configure a Source
+### Configure a source
 
 1. Configure a [Host Metrics Source](/docs/send-data/installed-collectors/sources/host-metrics-source). Choose **Add Source** and select **Host Metrics** as the source type.
 2. Configure the Source Fields as follows:
@@ -29,7 +29,7 @@ Configure an [Installed Collector](/docs/send-data/installed-collectors). Collec
     2. **Source Host**. Enter the host name of the machine from which the metrics will be collected.
     3. **Source Category.** Required. The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see [Best Practices](/docs/send-data/best-practices).
     4. **Scan Interval**. Select the frequency for the Source to scan for hostmetrics data. Selecting a short interval will increase the message volume and could cause your deployment to incur additional charges. The default is 1 minute.
-    5. **Metrics**. Select check boxes for the metrics to collect. By default, all CPU and memory metrics are collected. Select the top level check box to select all metrics in that category. A blue checkmark icon indicates that the category is selected. To select individual metrics, click the right-facing arrow to expand the category and select the individual metrics. The icon changes to <img src={useBaseUrl('img/integrations/hosts-operating-systems/icon_blue_minus.png')} alt="icon_blue_minus" />, as shown below.<br/><img src={useBaseUrl('img/integrations/hosts-operating-systems/host_metrics_config_window.png')} alt="host_metrics_config_window" />
+    5. **Metrics**. Select checkboxes for the metrics to collect. By default, all CPU and memory metrics are collected. Select the top level checkbox to select all metrics in that category. A blue checkmark icon indicates that the category is selected. To select individual metrics, click the right-facing arrow to expand the category and select the individual metrics. The icon changes to <img src={useBaseUrl('img/integrations/hosts-operating-systems/icon_blue_minus.png')} alt="icon_blue_minus" />, as shown below.<br/><img src={useBaseUrl('img/integrations/hosts-operating-systems/host_metrics_config_window.png')} alt="host_metrics_config_window" />
 3. Click **Save**.
 
 
@@ -179,7 +179,7 @@ Disk metrics have two additional dimensions:
 `Disk_InodesAvailable` is not available on Windows platform.
 
 
-### Time Intervals
+### Time intervals
 
 The time interval determines how frequently the Source is scanned for metrics data. Sumo Logic supports pre-specified time intervals (10 seconds, 15 seconds, 30 seconds, 1 minute, and 5 minutes).
 
@@ -191,7 +191,7 @@ You can also specify a time interval in JSON by using the interval parameter, as
 The JSON parameter is in milliseconds. We recommend 60 seconds (60000 ms) or longer granularity. Specifying a shorter interval will increase the message volume and could cause your deployment to incur additional charges.
 
 
-### AWS Metadata
+### AWS metadata
 
 Collectors running on AWS EC2 instances can optionally collect AWS Metadata such as EC2 tags to make it easier to search for Host Metrics. For more information, see [AWS Metadata Source for Metrics](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source).
 
@@ -348,13 +348,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Host Metrics - TCP Time_Wait Saturation` | This alert is triggered when there are too many TCP connections in TIME_WAIT state, indicating potential port exhaustion from rapidly cycling connections. | Critical, Warning | Critical: TimeWait connections > 10,000; Warning: TimeWait connections > 5,000 |
 | `Host Metrics - Unusual Connection Count` | This alert is triggered when the number of established TCP connections spikes abnormally, indicating unusual traffic patterns or a potential attack. | Critical, Warning | Critical: Established connections > 5,000; Warning: Established connections > 2,000 |
 
-## Upgrade/Downgrade the Host Metrics app (Optional)
+## Upgrade/Downgrade the Host Metrics app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Host Metrics app (Optional)
+## Uninstalling the Host Metrics app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

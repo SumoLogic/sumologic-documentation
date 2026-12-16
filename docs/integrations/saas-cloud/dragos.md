@@ -687,11 +687,11 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Dragos - Vulnerabilities** dashboard provides a comprehensive view of security risks across your industrial environment. It tracks total vulnerabilities, average risk scores, and high-severity threats while categorizing vulnerabilities by severity, state, and intelligence skill level. The key insights of this dashboard include the top 10 vulnerability types, affected hosts, and trends in risk exposure over time. Analysts can monitor credentials exposure, active exploits, and known attacks, ensuring proactive threat mitigation. With real-time visibility and trend analysis, this dashboard helps security teams prioritize risks and strengthen defenses effectively.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Dragos/Dragos-Vulnerabilities.png' alt="Dragos Vulnerabilities" />
 
-### Assets and Addresses
+### Assets and addresses
 
 The **Dragos - Assets and Addresses** dashboard offers detailed insights into assets and network addresses across your industrial environment. It highlights total assets, OT hosts, and distribution by host type and class, providing a clear view of infrastructure composition. The key metrics of this dashboard include the top 10 host vendors and recently detected assets, enabling teams to track device activity. The dashboard also examines total addresses, classifications, and geolocation data, including restricted regions, to enhance security and compliance. With real-time monitoring, it helps organizations maintain asset oversight and network reliability.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Dragos/Dragos-Assets-and-Addresses.png' alt="Dragos Assets and Addresses" />
 
-### Zones and Notifications
+### Zones and notifications
 
 The **Dragos - Zones and Notifications** dashboard provides insights into network segmentation and security alerts within your industrial environment. It tracks total zones, external communications, and asset distribution, offering a clear view of network structure and potential risks. For threat monitoring, the dashboard displays total notifications, their status (retained, reviewed, and unresolved), and classification by type and severity. It also highlights notifications over time, recent alerts, and threat summaries, enabling proactive security response. This dashboard helps teams enhance visibility, strengthen defenses, and ensure a secure operational environment.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Dragos/Dragos-Assets-and-Addresses.png' alt="Dragos Assets and Addresses" />
 
@@ -712,13 +712,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `High Severity Notification Detected` | This alert is fired when high-severity security alerts are detected, that may indicate active threats. An immediate investigation is recommended to assess and respond accordingly. | Critical | Count > 0 |
 | `OT Network Under Attack` | This alert is fired when more than five vulnerabilities are associated with active threats in a short period, suggesting a coordinated attack. Urgent intervention is needed to secure the network. | Critical | Count > 5 |
 
-## Upgrade/Downgrade the Dragos app (Optional)
+## Upgrade/Downgrade the Dragos app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Dragos app (Optional)
+## Uninstalling the Dragos app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -19,9 +19,9 @@ This section has instructions for collecting logs for the Sumo Logic mParticle w
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive mParticle events:
+Follow the below steps to configure the hosted collector to receive mParticle events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP source - for example, `webhook/mparticle` - for the mParticle integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -40,7 +40,7 @@ Follow the below steps to configure the mParticle webhook.
     - **Configuration Name**. Provide a name for your webhook.
     - **POST URL**. Enter the Sumo Logic HTTP endpoint URL (source address) created above.
 7. Click **Save & Open in Connections**.
-8. Select an available input and click on **Connect Output**.
+8. Select an available input and click **Connect Output**.
 9. Select the webhook created above under **Configuration Name**. The output form appears.
 10. Activate the connection by enabling the **Connection Status**.
 11. Click **Add Connection**. Click **Done**.

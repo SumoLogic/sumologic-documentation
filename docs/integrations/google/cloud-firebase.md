@@ -24,7 +24,7 @@ You can collect the logs and metrics for Sumo Logic's Google Cloud Firebase inte
 
 ### Configure logs collection
 
-* Collect **Audit Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). For details on roles and permission required to access audit logs and for enabling the audit log for respective service, click on the service in the table below and refer section **Permissions and roles** and **Enable audit logging** respectively. You can also get the list of all the audited operations for the service in the section **Audited operations**. Following is a table listing the Firebase service along with the resource type and service to be used in Cloud Logging query to fetch audit logs.
+* Collect **Audit Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). For details on roles and permission required to access audit logs and for enabling the audit log for respective service, click the service in the table below and refer section **Permissions and roles** and **Enable audit logging** respectively. You can also get the list of all the audited operations for the service in the section **Audited operations**. Following is a table listing the Firebase service along with the resource type and service to be used in Cloud Logging query to fetch audit logs.
 
 | Firebase Products | Resource Type |  Service Name |
 | ----------- | ----------- |  ----------- |

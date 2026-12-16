@@ -78,25 +78,25 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Administrator Overview
+### Administrator overview
 
 The **Citrix Cloud - Administrator Overview** dashboard provides detailed information on newly added administrators, pending invitations, and recently deleted administrators in your Citrix Cloud account. Also, it highlights if any roles/permissions are updated for any administrator. The dashboard also visualizes the distribution of event types and actors performing records. Moreover, it gives a summary of all the Administrator events.
 
 In addition to the above, the Dashboard provides a summary of all the Administrator events, allowing you to quickly assess the overall state of your Citrix Cloud account. With this Dashboard, you can easily monitor and analyze administrator activity, ensuring that your Citrix Cloud account remains secure and compliant with your organization's policies and regulations.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Citrix-Cloud-Administrator-Overview.png')} alt="citrix-admin-overview" width="750"/>
 
-### Client and Group Administrator Overview
+### Client and group administrator overview
 
 The ** Citrix Cloud - Client, Group Administrator Overview** dashboard provides detailed information about newly added and recently deleted clients and group administrators in your Citrix Cloud account. Also, it highlights whether any roles/permissions have been updated for any group administrators. Furthermore, it gives a summary of all the Administrator events.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Citrix-Cloud-Client-Group-Administrator-Overview.png')} alt="client-group-admin-overview" width="750"/>
 
-### Network and Client Overview
+### Network and client overview
 
 The **Citrix Cloud - Network and Client Overview** dashboard provides visibility into network performance (ICA RTT latency), client endpoint inventory, client version compliance, connection state distribution, and external vs internal access patterns. It helps identify high-latency sessions, outdated Workspace app clients, and unusual access patterns.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Citrix-Cloud-Network-Client-Overview.png')} alt="Network and Client Overview" width="750"/>
 
-### Session Logon Performance
+### Session logon performance
 
 The **Citrix Cloud - Session Logon Performance** dashboard provides detailed analysis of Citrix session logon performance, including logon duration trends, authentication duration, brokering duration, and a phase-wise breakdown of the logon process. It helps identify slow logons, bottlenecks in authentication or profile loading, and performance trends by user and machine.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Citrix-Cloud-Session-Logon-Performance.png')} alt="Session Logon Performance" width="750"/>
 
-### User Experience and Session Health
+### User experience and session health
 
 The **Citrix Cloud - User Experience and Session Health** dashboard provides a holistic view of Citrix user experience and session health. It tracks total active users, unique sessions, session reconnections, exit code distribution, delivery-type breakdown, top users and machines by session load, and a comprehensive user-session summary. It helps administrators identify heavy users, overloaded machines, abnormal session terminations, and reconnection patterns that indicate poor user experience.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Citrix-Cloud-User-Experience-Session-Health.png')} alt="User Experience and Session Health" width="750"/>
 
@@ -106,7 +106,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Citrix Cloud Security Alerts
+### Citrix Cloud security alerts
 
 | Name | Description | Trigger Type (Critical / Warning / MissingData) | Alert Condition | 
 |:--|:--|:--|:--|
@@ -115,13 +115,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Citrix Cloud - High ICA RTT Latency` | This alert is triggered when the P95 ICA round-trip time exceeds 200ms, indicating network latency issues between Citrix clients and virtual desktops. | Critical | p95_rtt_ms > 200|
 | `Citrix Cloud - High Session Logon Duration` | This alert is triggered when the average session logon duration exceeds 120 seconds, indicating slow logon performance that impacts the user experience. | Critical | avg_logon_sec > 120|
 
-## Upgrade/Downgrade the Citrix Cloud app (Optional)
+## Upgrade/Downgrade the Citrix Cloud app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Citrix Cloud app (Optional)
+## Uninstalling the Citrix Cloud app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -327,7 +327,7 @@ Specific past incidents, and the recurring patterns your team has learned to rec
 #### Limitations
 
 * **Plain text entry limit**. For the **Add text** source option, only plain text is supported. Up to 10,000 characters per entry. Each knowledge source item works best when it covers one concept and references specific names, IPs, patterns, or procedures your team actually uses.
-* **File types and limits**. For the **Upload file** source option, only TXT, MD, PDF, and CSV files are supported. Up to 5 MB per file and up to 50 files in total.
+* **File types and limits**. For the **Upload file** source option, only TXT, MD, PDF, and CSV files are supported. Up to 10 MB per file. Each agent can have up to 50 knowledge sources in total.
 * **Security guardrails**. Security guardrails on knowledge content are planned for upcoming phases.
 * **No containment actions**. The agent does not take or execute containment or remediation actions based on knowledge. See [Can the agent take containment actions on its own?](/docs/dojo-ai/agents/soc-analyst-agent/#can-the-agent-take-containment-actions-on-its-own) in the SOC Analyst Agent documentation.
 * **Scoped to the agent**. Knowledge belongs to the agent you add it to, and only that agent can use it. For example, if your organization has a custom Root Cause Agent for the payments service and another for the platform service, knowledge added to one is not available to the other. To use the same information in more than one agent, add it to each agent.
@@ -523,7 +523,37 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 * **Enable or disable the agent**. The separate **SOC Analyst Agent** toggle in **Feature Management** is gone. Turn the agent on or off with the **Enabled** setting in [General settings](#general-settings). The agent is available only while **AI features** is on. If you had turned off the SOC Analyst Agent before, it stays off.
 * **Permissions**. Users with the Administrator role or the Manage SOC Analyst Settings capability get Manage access to the SOC Analyst Agent in Dojo Studio. By default, all users with the View CSE capability get Use access.
 
+## Free tier and limits
+
+Dojo Studio is free. You can create, configure, and share agents at no charge. Agent usage is governed by limits based on the task type, and each agent has configuration limits.
+
+### Agent usage by task type
+
+| Task type | What counts as usage | How it is governed |
+|:--|:--|:--|
+| Investigations | Alerts and Cloud SIEM Insights that an agent investigates, whether automatically or manually. | A daily allowance, with overage drawing from your credit pool. See [Volume and overage](#volume-and-overage). |
+| Prompts | Prompts you send to agents in Mobot. | Daily free prompts, or the shared DojoAI Credits pool. See [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits). |
+
+### Agent configuration limits
+
+| Item | Limit |
+|:--|:--|
+| Custom agents per org | 1,000 |
+| Knowledge sources per agent | 50 |
+| Skills per agent | 50 |
+| Tasks per agent | 10 |
+| Integrations per agent | No limit |
+| Size of one knowledge file | 10 MB |
+
 ## FAQ
+
+### Is Dojo Studio free?
+
+Yes. Creating and configuring agents in Dojo Studio is free. Agent usage, such as investigations and prompts, is governed by limits. See [Free tier and limits](#free-tier-and-limits).
+
+### How many custom agents can I create?
+
+Your org can have up to 1,000 custom agents. Each agent can have up to 50 knowledge sources, 50 skills, and 10 tasks, and there is no limit on integrations. See [Agent configuration limits](#agent-configuration-limits).
 
 ### What is the difference between a Sumo Logic-provided agent and a custom agent?
 

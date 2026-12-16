@@ -24,7 +24,7 @@ The Windows app, which is based on the Windows event log format, consists of pre
 This app includes [built-in monitors](#windows-alerts). For details on creating custom monitors, refer to [Create monitors for Windows app](#create-monitors-for-windows-app).
 :::
 
-## Fields Created in Sumo Logic for Windows
+## Fields created in Sumo Logic for Windows
 
 Following are the [fields](/docs/manage/fields/) which will be created as part of Windows app install if not already present. 
 
