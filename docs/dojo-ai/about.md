@@ -182,7 +182,7 @@ If either toggle was on, **AI features** is on. If you had turned off the **SOC 
 
 DojoAI is enabled at the organization level. You cannot turn it on or off for individual users. All AI interactions enforce user-level permissions, so no one can access data or run platform actions they aren't authorized to perform manually.
 
-To limit who can use DojoAI by role, turn on **Dojo AI role-based access**. Roles then need the **View Dojo AI** capability to use DojoAI and the **Create Dojo AI Agents** capability to create a custom agent. The Administrator role always keeps every DojoAI capability. When the setting is off, every user can use DojoAI and create agents. See [Dojo Studio](/docs/dojo-ai/dojo-studio#custom-agents).
+To limit who can use DojoAI by role, turn on **Dojo AI role-based access**. Roles then need the **View Dojo AI** capability to use DojoAI and the **Administer Dojo AI** capability to create a custom agent. The Administrator role always keeps every DojoAI capability. When the setting is off, every user can use DojoAI and create agents. See [Dojo Studio](/docs/dojo-ai/dojo-studio#custom-agents).
 
 #### Audit DojoAI usage
 
