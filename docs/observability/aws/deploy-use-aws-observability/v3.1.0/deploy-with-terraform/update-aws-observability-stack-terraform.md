@@ -96,6 +96,7 @@ Replay is on by default. To keep your existing source, its ID, and its URL, move
     ```
 
 1. Run `terraform plan`. The only change to the source should be added `path` and `authentication` settings, applied in place.
+1. Run `terraform apply`.
 
 The addresses above are for the registry module installed as `module "aws_observability"` (see [Option A](#option-a-update-as-a-terraform-module-from-registry)). If you cloned the repository (Option B), remove the leading `module.aws_observability.` from each address. If your module name is different, or you collect from more than one region, use `terraform state list | grep kinesis_firehose_for_logs_module` to find the exact addresses.
 
