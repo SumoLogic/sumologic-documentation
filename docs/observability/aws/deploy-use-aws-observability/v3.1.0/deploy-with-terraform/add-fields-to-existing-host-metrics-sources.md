@@ -69,7 +69,7 @@ The module looks up instances in the region of the `aws` provider configured for
 
 ### Use the option on its own
 
-By default, the collection module also creates the CloudTrail, ALB, Classic Load Balancer, CloudWatch metrics, and CloudWatch logs sources. If you only want to add fields to existing Host Metrics Sources, turn those sources off in the same module block:
+By default, the collection module also creates the CloudTrail, ALB, Classic Load Balancer, CloudWatch metrics, and CloudWatch logs sources. If you only want to add fields to existing Host Metrics sources, turn those sources off in the same module block:
 
 ```hcl
 module "collection-module" {
