@@ -101,17 +101,17 @@ Both roles have the same trust relationship (`ecs-tasks.amazonaws.com`), which t
 
 To create the task execution role:
 
-1. Open the [IAM console](https://console.aws.amazon.com/iam/), choose **Roles**, then choose **Create role**.
-1. For **Trusted entity type**, choose **AWS service**.
-1. For **Use case**, choose **Elastic Container Service**, then **Elastic Container Service Task**. Choose **Next**.
-1. Search for and select the managed policy **AmazonECSTaskExecutionRolePolicy**. Choose **Next**.
-1. Enter the role name `ecsTaskExecutionRole` and choose **Create role**.
+1. Open the [IAM console](https://console.aws.amazon.com/iam/) and click **Roles** > **Create role**.
+1. For **Trusted entity type**, select **AWS service**.
+1. For **Use case**, select **Elastic Container Service** > **Elastic Container Service Task**. Click **Next**.
+1. Search for and select the managed policy **AmazonECSTaskExecutionRolePolicy**. Click **Next**.
+1. Enter the role name `ecsTaskExecutionRole` and click **Create role**.
 
 To create the task role:
 
-1. Choose **Create role** again, then choose **AWS service**, **Elastic Container Service**, **Elastic Container Service Task**.
-1. Don't select any permission policies. Choose **Next**.
-1. Enter the role name `ecs_task_iam_role` and choose **Create role**.
+1. Click **Create role** again, then select **AWS service** > **Elastic Container Service** > **Elastic Container Service Task**.
+1. Do not select any permission policies. Click **Next**.
+1. Enter the role name `ecs_task_iam_role` and click **Create role**.
 
 ##### Source category 
 
@@ -140,9 +140,9 @@ The sample JSON creates an [*httpd*](https://httpd.apache.org/) application cont
 
 ##### CloudWatch group (optional)
 
-By default, the sample JSON sends the [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) log router's own logs to the CloudWatch log group **awslogs-ecs-fargate-sumo**. This is only for debugging Fluent Bit. Your application logs go directly from FireLens to Sumo Logic and don't use CloudWatch. Sending the log router's logs to CloudWatch is recommended for troubleshooting, but it is not required.
+By default, the sample JSON sends the [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) log router's own logs to the CloudWatch log group **awslogs-ecs-fargate-sumo**. Your application logs go directly from FireLens to Sumo Logic and do not use CloudWatch. Sending the log router's logs to CloudWatch is recommended for debugging Fluent Bit, but it is not required.
 
-To keep this configuration, create a [log group](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) named **awslogs-ecs-fargate-sumo** in the same Region as your task, and keep the `executionRoleArn`. Replace `<account_id>` with your AWS account ID in the following example. If your task execution role has a different name, update it as well.
+To keep this configuration, create a [log group](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) named **awslogs-ecs-fargate-sumo** in the same Region as your task, and keep the `executionRoleArn`. See [IAM roles](#iam-roles) to create the role. Replace `<account_id>` with your AWS account ID in the following example. If your task execution role has a different name, update it as well.
 
 ```
 "executionRoleArn":
@@ -185,21 +185,21 @@ aws ecs register-task-definition --region us-west-1 --cli-input-json  file://htt
 Run the following command on a single line. Replace the values in angle brackets with your own.
 
 ```bash
-aws ecs create-service --cluster <cluster-name> --service-name firelens-sumologic-fargate --task-definition firelens-sumologic-fargate:<revision> --desired-count 1 --region <region> --launch-type FARGATE --network-configuration "awsvpcConfiguration={subnets=[<subnet-id-1>,<subnet-id-2>],securityGroups=[<security-group-id>],assignPublicIp=ENABLED}"
+aws ecs create-service --cluster <cluster-name> --service-name <service-name> --task-definition firelens-sumologic-fargate:<revision> --desired-count 1 --region <region> --launch-type FARGATE --network-configuration "awsvpcConfiguration={subnets=[<subnet-id-1>,<subnet-id-2>],securityGroups=[<security-group-id>],assignPublicIp=ENABLED}"
 ```
 
 | Field | Replace with | Where to find it |
 |:--|:--|:--|
 | `<cluster-name>` | The ECS cluster that runs the service. It must already exist. | ECS console, **Clusters** |
-| `--service-name` | A name for the service, for example `firelens-sumologic-fargate`. | You choose it |
+| `<service-name>` | A name for the service, for example `firelens-sumologic-fargate`. | You choose it |
 | `<revision>` | The revision number returned by `register-task-definition`. | ECS console, **Task definitions** |
 | `<region>` | The Region where you registered the task definition. | Must match the task definition |
-| `<subnet-id-1>,<subnet-id-2>` | One or more subnet IDs from the cluster's VPC. Don't add spaces between them. | VPC console, **Subnets** |
+| `<subnet-id-1>,<subnet-id-2>` | One or more subnet IDs from the cluster's VPC. Do not add spaces between them. | VPC console, **Subnets** |
 | `<security-group-id>` | A security group in the same VPC. It must allow outbound TCP 443. | VPC console, **Security groups** |
 | `assignPublicIp` | `ENABLED` for a public subnet. Use `DISABLED` in a private subnet with a NAT gateway. | Depends on your network |
 
 :::note
-The subnet needs a route to the internet (an internet gateway or a NAT gateway). Otherwise the log router can't reach Sumo Logic.
+The subnet needs a route to the internet (an internet gateway or a NAT gateway). Otherwise the log router cannot reach Sumo Logic.
 :::
 
 You can use the following command to determine the security group for the VPC ID:
