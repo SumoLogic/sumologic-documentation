@@ -14,24 +14,22 @@ Data masking dynamically redacts sensitive values from your log data at query ti
 
 ## Turn on data masking
 
-Data masking is available to all organizations. An administrator needs to turn it on before the **Data Masking** page and rules take effect. How you reach the setting depends on whether you are a Non-MSSP or MSSP customer.
+Data masking is available to all organizations. An administrator needs to turn it on before the **Data Masking** page and rules take effect. You turn it on for your own org, and if your org is a parent org, you can also turn it on for each child org.
 
-**Non-MSSP customers**
+**For your own org**
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Feature Management**.
-1. Turn on the **Data Masking** toggle.<br/><img src={useBaseUrl('img/manage/data-masking-rule/feature-management-data-masking.png')} alt="Feature Management page with the Data Masking toggle" style={{border: '1px solid gray'}} width="800"/>
+1. Turn on the **Data Masking** toggle.
 
-**MSSP customers**
+**For a child org (parent orgs only)**
 
-An MSSP parent organization does not see these toggles on its own **Feature Management** page. Turn on data masking for each child organization instead.
+Only parent orgs have the **Organizations** tab.
 
 1. In the main Sumo Logic menu, select **Organizations**, and then click the **Manage Accounts** tab.
-1. Select the child organization from the list.
-1. In the right pane, click **More Actions** and select **Manage Features**.
-1. In the **Manage Features for** panel, turn on the **Data Masking** toggle.
-1. Click **Save**.
-
-Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management) and [managing features for child organizations](/docs/manage/manage-subscription/create-and-manage-orgs/manage-orgs-for-mssps/#manage-features).
+1. Select the child org from the list.
+1. In the details pane, click **More Actions** and select **Manage Features**.
+1. In the **Manage Features** panel, turn on the **Data Masking** toggle.
+1. Click **Save Changes**.
 
 ## How does data masking work?
 
@@ -172,7 +170,7 @@ Data masking rules are applied as the final step during query processing. Logs a
 
 ### How do I turn on data masking?
 
-An administrator turns on the **Data Masking** toggle in **Administration** > **Feature Management**. MSSP customers turn it on for each child organization from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**. See [Turn on data masking](#turn-on-data-masking).
+An administrator turns on the **Data Masking** toggle in **Administration** > **Account** > **Feature Management**. Parent orgs can also turn it on for each child org from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**. See [Turn on data masking](#turn-on-data-masking).
 
 ### Can I manage data masking rules programmatically?
 
