@@ -145,7 +145,7 @@ Not yet. During Extended Preview, you can only view and act on recommendations f
 
 ### Can I turn off DojoAI Recommendations?
 
-Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Opt out of DojoAI features](/docs/dojo-ai/about#opt-out-of-dojoai-features)
+Yes. Contact your Sumo Logic account team or open a support ticket to opt out, the same way you can for other DojoAI capabilities. See [Turn AI features on or off](/docs/dojo-ai/about#turn-ai-features-on-or-off)
 
 ## Additional resources
 
