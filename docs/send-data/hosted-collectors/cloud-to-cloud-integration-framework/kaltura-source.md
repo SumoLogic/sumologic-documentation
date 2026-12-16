@@ -39,7 +39,7 @@ A Kaltura App Token with specific permissions is required for Sumo Logic to acce
     - **privileges**. disableentitlement - Session privileges that allows you to limit the applications to perform only specific actions.
     - **type**. ADMIN [2] - The type of Kaltura session (admin or user).
     - **userId**. The Unique ID of the user who is performing the API call. This ID is the end-user’s ID on the publisher’s system.
-1. Click on the **Send Request**.
+1. Click the **Send Request**.
 1. Copy and save the Kaltura Session.
 1. Add a new [App Token](https://developer.kaltura.com/api-docs/service/appToken/action/add).
 1. Enter the following global parameters:
@@ -49,22 +49,22 @@ A Kaltura App Token with specific permissions is required for Sumo Logic to acce
     - **description**. Provide a description to identify what the Token will be used for.   
     - **hashType**. SHA1[SHA1] - Kaltura App Token Hash Type.
     - **sessionType**. ADMIN[2] - Type of Kaltura Session that will be created using the current token.
-1. Click on the **Send Request**.
+1. Click the **Send Request**.
 1. Copy and save the **App Token**, **App Token ID**, and **Partner Id** from the response.
 
 ### Source configuration
 
-When you create an Kaltura source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an Kaltura source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Kaltura source:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Kaltura**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
 1. **Base URL**. Enter the API **Base URL**.
 1. **Partner ID**. Enter the **Partner ID** collected from the [Vendor configuration](#create-a-new-app-token).
 1. **App Token ID**. Enter the **App Token ID** collected from the [Vendor configuration](#create-a-new-app-token).
@@ -72,7 +72,7 @@ To configure a Kaltura source:
 1. **Select Base Entry Types for Base Entry Logs**. You have the option to **Collect all types** or **Select types**, where you can specify the exact event categories you would like to collect from the base entry logs. Must select from the pre-defined list.
 1. **Polling Interval**. You have the option to select how often to poll for base entry events. Default is 24 hours.
 1. **Base Entry Init Lookback**. You have option to configure from when the integration should collect Kaltura **Base Entry** events. Default is 1 day.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the Kaltura source, consider installing the Sumo Logic app for [Kaltura](/docs/integrations/saas-cloud/kaltura/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -98,7 +98,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Mana
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -132,5 +132,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

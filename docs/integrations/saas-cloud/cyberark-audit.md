@@ -125,7 +125,7 @@ The **CyberArk Audit - Overview** dashboard provides a comprehensive view of aud
 
 <img src={useBaseUrl('img/integrations/saas-cloud/CyberArk-Audit-Overview.png')} alt="CyberArk Audit - Overview" />
 
-### Security Overview
+### Security overview
 
 The **CyberArk Audit - Security Overview** dashboard focuses on security metrics related to audit events for network administrators and cybersecurity teams. It highlights high-risk activities such as password resets, suspicious threats, and multi-factor authentication (MFA) events. The dashboard displays administrative events by location, noting activities from embargoed areas, and visualizes OAuth token generation trends to identify anomalies and secure access points. Summaries of password resets, administrative events, and login attempts help detect vulnerabilities and unauthorized access.
 
@@ -137,13 +137,13 @@ The **CyberArk Audit - Logins** dashboard provides an overview of user authentic
 
 <img src={useBaseUrl('img/integrations/saas-cloud/CyberArk-Audit-Logins.png')} alt="CyberArk Audit - Logins" />
 
-### Identity Threat Detection
+### Identity threat detection
 
 The **CyberArk Audit - Identity Threat Detection** dashboard provides visibility into identity-related security threats including suspicious authentication events without MFA, after-hours login activity, directory sync failures, disabled account provisioning anomalies, authentication method distribution, device and browser-based anomalies, and identity activity outlier detection to help detect compromised credentials and insider threats.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/CyberArk-Audit-Identity-Threat-Detection.png')} alt="CyberArk Audit - Identity Threat Detection" />
 
-### Privileged Access & Secrets
+### Privileged access & secrets
 
 The **CyberArk Audit - Privileged Access & Secrets** dashboard provides deep visibility into privileged access management (PAM) operations and secrets management (Conjur) activities including safe access events, credential retrievals, policy changes, vault operations, secret rotations, privileged session monitoring, and non-human identity actions across the CyberArk ecosystem.
 
@@ -167,13 +167,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `CyberArk Audit - OAuth Token Generation Events from Embargoed Locations` | This alert is triggered when OAuth tokens are generated from embargoed locations, which may indicate a potential security breach or misuse of privileged access. | Count > 0 | Count < = 0 |
 | `CyberArk Audit - Threats Detected` | This alert is triggered when threats within CyberArk, such as unauthorized access, suspicious activity, or potential compromise of privileged credentials are detected. | Count > 0 | Count < = 0 | 
 
-## Upgrade/Downgrade the CyberArk Audit app (Optional)
+## Upgrade/Downgrade the CyberArk Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CyberArk Audit app (Optional)
+## Uninstalling the CyberArk Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

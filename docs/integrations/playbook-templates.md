@@ -18,7 +18,7 @@ The out-of-the-box playbooks are templates that you need to configure before the
 1. [Install the playbook](#install-an-out-of-the-box-playbook-from-app-catalog).
 1. [Configure the installed out-of-the-box playbook](#configure-an-out-of-the-box-playbook) to run actions in the integrations you have in your environment. 
     :::note IMPORTANT
-    You must first [install integrations](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/#install-an-integration-from-app-catalog) and [configure authentication for them](/docs/integrations/outbound/integrations-via-api/configure-authentication/) before you can configure playbooks to use the actions from those integrations. 
+    You need to first [install integrations](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/#install-an-integration-from-app-catalog) and [configure authentication for them](/docs/integrations/outbound/integrations-via-api/configure-authentication/) before you can configure playbooks to use the actions from those integrations. 
     :::
 
 ## Install an out-of-the-box playbook from App Catalog
@@ -41,7 +41,7 @@ After you install an out-of-the-box playbook from App Catalog, it appears on the
 1. Note the **Node name**. It should tell you what action you need to connect to. In the following example, the node name is *IP reputation destination address with VirusTotal*. That tells us we need to connect to the *IP Reputation* action in the [VirusTotal integration](/docs/integrations/outbound/integrations-via-api/virustotal/) and use the *destination address*.<br/><img src={useBaseUrl('img/platform-services/automation-service/example-out-of-the-box-playbook-2.png')} alt="Example out-of-the-box playbook node" style={{border: '1px solid gray'}} width="300" />
 1. In the **Integration** field, select the integration. (In our example, select  **VirusTotal**.)
     :::note IMPORTANT
-    You must have [already installed the integration](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/#install-an-integration-from-app-catalog) and [configured its authentication](/docs/integrations/outbound/integrations-via-api/configure-authentication/) before you can use actions in the integration.
+    You need to have [already installed the integration](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/#install-an-integration-from-app-catalog) and [configured its authentication](/docs/integrations/outbound/integrations-via-api/configure-authentication/) before you can use actions in the integration.
     :::
 1. In the **Action** field, select the action. (In our example, select **IP Reputation**.)
 1. Fill out other fields as needed. Fields with asterisks are required. (In our example, in the **IP** field select **destinationAddress**).<br/><img src={useBaseUrl('img/platform-services/automation-service/example-out-of-the-box-playbook-3.png')} alt="Example out-of-the-box playbook node with integration and action selected" style={{border: '1px solid gray'}} width="300" />
@@ -71,7 +71,7 @@ The purpose of this playbook is the automated detection of a large number of mal
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag, etc.)
+- Flag Checkings and System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control.
 
@@ -82,7 +82,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 *Malware*
 
 This playbook's main purpose is to analyze a malware by automating the discovery of anti-debug tricks in files, using Python scripts, such as:
-- Flag Checkings & System calls (IsDebuggerPresent, PEB debugger flag, etc.)
+- Flag Checkings and System calls (IsDebuggerPresent, PEB debugger flag and so on)
 - Structured/Vectored Exception Handling anti-debug tricks.
 - Threat Control;
 
@@ -92,7 +92,7 @@ This playbook's main purpose is to analyze a malware by automating the discovery
 
 *Worm Infection*
 
-The purpose of this playbook is to recognize worms from several indicators such as very high frequency of local area network communication, automated outgoing emails, etc.
+The purpose of this playbook is to recognize worms from several indicators such as very high frequency of local area network communication, automated outgoing emails and so on.
 
 ### 5 - AntiVirus Infection
 
@@ -122,7 +122,7 @@ Playbook can be activated after receiving alarms from different sources, such as
 
 *Data Breach*
 
-A use case for blacklisting the sender with actions composed to perform blacklisting by domain/IP address/URL. 
+A use case for denylisting the sender with actions composed to perform denylisting by domain/IP address/URL. 
 
 <SamplePlaybooks/>
 
@@ -140,7 +140,7 @@ Playbook to block a user that is navigating on a suspicious domain.
 
 A brute force attack is a trial-and-error method used to obtain information such as a user password or personal identification number (PIN) or any other personal data. In a brute force attack, automated software is used to generate a large number of consecutive guesses as to the value of the desired data. In general, it is a systematical check of all possible passwords and passphrases combinations until the correct one is found. Scripts are usually used in these attacks to automate the process of arriving at the correct username/password combination.
 
-Brute force attacks are usually mitigated by WAF technologies provided by popular market vendors such as Cloudflare, Akamay, Arbor Networks, Amazon Cloud Front, etc. In this case, the attack is not even perceived but mitigated automatically. With reference to the current tools on the market, among the mostly used brute force tools are THC Hydra and Patator. This playbook implies that these preventive systems are not in place or have been evaded.
+Brute force attacks are usually mitigated by WAF technologies provided by popular market vendors such as Cloudflare, Akamay, Arbor Networks, Amazon Cloud Front and so on. In this case, the attack is not even perceived but mitigated automatically. With reference to the current tools on the market, among the mostly used brute force tools are THC Hydra and Patator. This playbook implies that these preventive systems are not in place or have been evaded.
 
 :::note
 Attackers can derive the pattern to define user accounts or corporate email addresses just analyzing the syntax of a valid target email address and demographic details of employees (for example, gathered on social networks such as LinkedIn, Facebook, etc). At that stage, it is easy to derive the list of potential accounts, and the password is the last piece of info that needs to be guessed.
@@ -402,7 +402,7 @@ Playbook created for lateral movement workflow. Starting from a suspicious alert
 
 *Threat Intel*
 
-Playbook defined can be used in leveraging threat intelligence from various sources, for example, FireEye, Securonix, VirusTotal, etc. 
+Playbook defined can be used in leveraging threat intelligence from various sources, for example, FireEye, Securonix, VirusTotal and so on. 
 
 <SamplePlaybooks/>
 
@@ -660,7 +660,7 @@ Exchange recon and malicious attachment remediation playbook.
 
 *Exfiltration*
 
-Scheduled transfer or data exfiltration may be performed only at certain times of the day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as Exfiltration Over Command and Control Channel and Exfiltration Over Alternative Protocol. This playbook can be used in case exfiltration tactic is applied, on different platforms such as Linux, macOS, Windows OS with network access. Particular data sources can be net-flow/enclave net-flow, process use of the network, process monitoring, etc.
+Scheduled transfer or data exfiltration may be performed only at certain times of the day or at certain intervals. This could be done to blend traffic patterns with normal activity or availability. When scheduled exfiltration is used, other exfiltration techniques likely apply as well to transfer the information out of the network, such as Exfiltration Over Command and Control Channel and Exfiltration Over Alternative Protocol. This playbook can be used in case exfiltration tactic is applied, on different platforms such as Linux, macOS, Windows OS with network access. Particular data sources can be net-flow/enclave net-flow, process use of the network, process monitoring and so on.
 
 ### 76 - Security Incident
 
@@ -677,7 +677,7 @@ Presentation of a working model in case of security incident situation. This pla
 The purpose of this playbook is to detect anomalies in websites to conclude whether they are phishing sites or of reputable origin. This can be detected in a number of ways, such as:
 - Authentication token check
 - Site reputation lookup
-- Login form information destination domain lookup, etc.
+- Login form information destination domain lookup and so on.
 
 <SamplePlaybooks/>
 
@@ -751,7 +751,7 @@ Playbook to triage a network activity.
 
 *Privilege Escalation*
 
-This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins, etc.). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
+This playbook enriches suspicious events of possible unauthorized accesses detected from an external IP with the addition of a user to a privileged group (domain admins and so on). After an initial enrichment phase, the playbook will define if the user belongs to an administrative group and prompt a user choice, allowing the user to decide which flow to execute (automatic or manual containment).
 
 ### 88 - User Account Investigation Active Directory
 
@@ -1222,7 +1222,7 @@ This playbook will block email address at your email gateway.
 
 *Intrusion*
 
-This playbook parses MD5 hashes that refer to a specific file. If certain suspicious hashes are not on the company's blacklist, the playbook will add them. 
+This playbook parses MD5 hashes that refer to a specific file. If certain suspicious hashes are not on the company's denylist, the playbook will add them. 
 
 <SamplePlaybooks/>
 
@@ -1370,7 +1370,7 @@ The playbook performs host enrichment for the source host with Palo Alto Network
 
 *Threat Intelligence*
 
-This playbook was created to organize and plan an endpoint investigation. The playbook will run and the analyst will have to choose to analyze and hunt by indicators (attackers IP, attacked host, hash file) or by MITRE tactics. When choosing the right tactic, the related playbook will run. We can also play all tactics' playbooks. At the end in both cases notes will be added with results and an email will be sent to a specific email address. 
+This playbook was created to organize and plan an endpoint investigation. The playbook will run and the analyst will need to choose to analyze and hunt by indicators (attackers IP, attacked host, hash file) or by MITRE tactics. When choosing the right tactic, the related playbook will run. We can also play all tactics' playbooks. At the end in both cases notes will be added with results and an email will be sent to a specific email address. 
 
 <SamplePlaybooks/>
 
@@ -2151,9 +2151,9 @@ Once it receives a brute force alert from GuardDuty, this playbook will create a
 
 This playbook allows you to integrate the ZScaler technology and automate containment processes using Cloud SOAR.
 
-When a user tries to view a particular website and Cloud SOAR receives input that generates an incident, the playbook proceeds to collect categories present on ZScaler. Once the playbook obtains the necessary information, if a category is allowed, it checks the whitelist from ZScaler and creates a user choice. The user choice invites the SOC analyst to perform the action they consider to be the most appropriate.
+When a user tries to view a particular website and Cloud SOAR receives input that generates an incident, the playbook proceeds to collect categories present on ZScaler. Once the playbook obtains the necessary information, if a category is allowed, it checks the allowlist from ZScaler and creates a user choice. The user choice invites the SOC analyst to perform the action they consider to be the most appropriate.
 
-If the category is not allowed, the playbook gets the ZScaler blacklist. As in the previous case, it creates a user choice that presents the SOC analyst with four different options depending on the incident. Once the analyst makes a choice, the playbook sends an email to the SOC Manager notifying him of what happened. In the end, it creates a task to review the created incident.
+If the category is not allowed, the playbook gets the ZScaler denylist. As in the previous case, it creates a user choice that presents the SOC analyst with four different options depending on the incident. Once the analyst makes a choice, the playbook sends an email to the SOC Manager notifying him of what happened. In the end, it creates a task to review the created incident.
 
 ### 289 - ZeroFOX Essential
 
@@ -2281,7 +2281,7 @@ This playbook allows you to monitor a set of docks and cranes for unloading ship
 
 *Incident Management*
 
-This playbook contacts the on-call staff member if there is a need for intervention on their part during non-working hours. Thanks to Twilio, the playbook makes the first call. If the on-call answers, they will have to answer the user choice prompt too and confirm that they are present at their station. Otherwise, the playbook makes two more call attempts, after which an email will notify the on-call staff member's manager about the incident. 
+This playbook contacts the on-call staff member if there is a need for intervention on their part during non-working hours. Thanks to Twilio, the playbook makes the first call. If the on-call answers, they will need to answer the user choice prompt too and confirm that they are present at their station. Otherwise, the playbook makes two more call attempts, after which an email will notify the on-call staff member's manager about the incident. 
 
 <SamplePlaybooks/>
 
@@ -2577,7 +2577,7 @@ This playbook is suitable for a brute force attack on an account use case.
 
 *Data Breach*
 
-This is an advanced playbook that allows you to blacklist a malicious sender. It performs blacklisting by domain, IP address, and URL. 
+This is an advanced playbook that allows you to denylist a malicious sender. It performs denylisting by domain, IP address, and URL. 
 
 <SamplePlaybooks/>
 
@@ -2637,7 +2637,7 @@ This playbook performs information gathering in the context of a ransomware even
 
 *Worm Infection*
 
-This playbook's purpose is to recognize worms from several indicators, such as very high frequency of local area network communication, automated outgoing emails, etc. It's an advanced version that offers a more efficient flow and process.
+This playbook's purpose is to recognize worms from several indicators, such as very high frequency of local area network communication, automated outgoing emails and so on. It's an advanced version that offers a more efficient flow and process.
 
 ### 353 - Bruteforce on Service Advanced
 
@@ -2708,7 +2708,7 @@ This playbook's primary purpose is to enable malware analysis by automating the 
 * Structured/vectored exception handling.
 * Threat control.
 
-If debug information isn't present, the playbook requires manual action to get the necessary info and proceed with the analysis. 
+If debug information is not present, the playbook requires manual action to get the necessary info and proceed with the analysis. 
 
 <SamplePlaybooks/>
 
@@ -2781,7 +2781,7 @@ This playbook works best when there's a discovery of an advanced or critical vul
 
 After receiving values from the endpoints, if there's a critical IoC, the playbook will target and analyze all the endpoints on the network. If it identifies this vulnerability, it will search for related events in the SIEM. It will check all the possible correlations between this vulnerability and possible exploit attempts, creating a risk-scoring activity.
 
-If the playbook doesn't identify the vulnerability, it will allow analysts to conduct a VA through Qualys to confirm whether there are any potential risks associated with it. The playbook notifies the service engineers by email if the vulnerability is present. If it's not present, they will receive an email informing them that it has already been patched.
+If the playbook does not identify the vulnerability, it will allow analysts to conduct a VA through Qualys to confirm whether there are any potential risks associated with it. The playbook notifies the service engineers by email if the vulnerability is present. If it's not present, they will receive an email informing them that it has already been patched.
 
 <SamplePlaybooks/>
 
@@ -2931,7 +2931,7 @@ Failing to report a breach to the supervisory authority can imply a penalty of u
 * Loss of digital supports or paper documents
 * System failure with loss of data (for example, database crash)
 
-This playbook contains general information and is purely for guidance. It does not constitute legal advice or legal analysis. All organizations that process data must be aware that the GDPR applies directly to them.
+This playbook contains general information and is purely for guidance. It does not constitute legal advice or legal analysis. All organizations that process data need to be aware that the GDPR applies directly to them.
 
 <SamplePlaybooks/>
 
@@ -2951,7 +2951,7 @@ This playbook is best suited for cases of lateral movement. Starting from a susp
 
 *Threat Intel*
 
-This playbook can be used to leverage threat intelligence from various sources, such as FireEye, Securonix, VirusTotal, etc. 
+This playbook can be used to leverage threat intelligence from various sources, such as FireEye, Securonix, VirusTotal and so on. 
 
 <SamplePlaybooks/>
 
@@ -3091,7 +3091,7 @@ The purpose of this playbook is to detect the transfer of confidential files thr
 
 *General*
 
-This playbook starts with a file analysts may receive from different sources (SIEM, email, etc.). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
+This playbook starts with a file analysts may receive from different sources (SIEM, email and so on). It performs an enrichment and evaluates whether it is malicious or not. If it is, it deletes it, isolates the host, and looks for other infected hosts. Ultimately, it stores relevant information about the file and the actions taken in a note. 
 
 <SamplePlaybooks/>
 
@@ -3151,7 +3151,7 @@ This playbook works best for phishing scenarios. The playbook analyzes the origi
 
 *General*
 
-This playbook checks the source and destination IP addresses and determines which address is internal to the organization. It gathers asset information and searches internal and external threat intelligence sources before sending out a notification email/opening a ticket in the organization's ticketing system. The playbook includes an additional check, that is, a manual validation if the automatic investigation can't identify IP details. Users can easily modify this playbook to add more processes based on their organization's procedures. 
+This playbook checks the source and destination IP addresses and determines which address is internal to the organization. It gathers asset information and searches internal and external threat intelligence sources before sending out a notification email/opening a ticket in the organization's ticketing system. The playbook includes an additional check, that is, a manual validation if the automatic investigation cannot identify IP details. Users can easily modify this playbook to add more processes based on their organization's procedures. 
 
 <SamplePlaybooks/>
 
@@ -3247,7 +3247,7 @@ This playbook deals with incoming alerts declaring a found malware on an endpoin
 
 *Malware*
 
-This playbook ingests CTI alerts referring to malicious IOCs that need to be enriched and blocked in the firewall, DNS, and blacklist. The input is presented in individual files. The workflow continues if the enrichment is successful. Otherwise, the playbook informs the team that something is missing, and a new task asks the analyst to verify the input file passed to the playbook. 
+This playbook ingests CTI alerts referring to malicious IOCs that need to be enriched and blocked in the firewall, DNS, and denylist. The input is presented in individual files. The workflow continues if the enrichment is successful. Otherwise, the playbook informs the team that something is missing, and a new task asks the analyst to verify the input file passed to the playbook. 
 
 <SamplePlaybooks/>
 
@@ -3358,7 +3358,7 @@ This playbook enriches incidents and alerts with Arcanna.ai. Starting from the s
 
 *Phishing*
 
-This playbook performs phishing analysis with VirusTotal. The first condition checks if there are attachments in the email; if there aren't, the execution will be ended. If there are, the playbook will analyze the present IOCs to determine whether they are malicious. 
+This playbook performs phishing analysis with VirusTotal. The first condition checks if there are attachments in the email; if there are not, the execution will be ended. If there are, the playbook will analyze the present IOCs to determine whether they are malicious. 
 
 <SamplePlaybooks/>
 
@@ -3366,7 +3366,7 @@ This playbook performs phishing analysis with VirusTotal. The first condition ch
 
 *Malicious Activity*
 
-This playbook helps investigate a malicious file with Sumo Logic Cloud SIEM. The playbook collects multiple pieces of information about the file. If the severity score exceeds a specified value, it proceeds with an incident review or escalates the incident to L2. If the conditions for generating insight are absent, the playbook won't execute.
+This playbook helps investigate a malicious file with Sumo Logic Cloud SIEM. The playbook collects multiple pieces of information about the file. If the severity score exceeds a specified value, it proceeds with an incident review or escalates the incident to L2. If the conditions for generating insight are absent, the playbook will not execute.
 
 <SamplePlaybooks/>
 
@@ -3406,7 +3406,7 @@ This playbook was built to prevent lateral movement attacks. When it receives in
 
 *Malware*
 
-This playbook allows users to submit a website's URL, or a URL with a file, for analysis to the CrowdStrike Falcon Sandbox integration. They can download a relevant report or get a summary of information about the submitted URL/file. If the database doesn't return any results, the playbook's execution will be skipped.
+This playbook allows users to submit a website's URL, or a URL with a file, for analysis to the CrowdStrike Falcon Sandbox integration. They can download a relevant report or get a summary of information about the submitted URL/file. If the database does not return any results, the playbook's execution will be skipped.
 
 <SamplePlaybooks/>
 
@@ -3473,7 +3473,7 @@ This playbook uses, for the most part, Bitdefender GravityZone actions. It start
 
 *Malware*
 
-This playbook revolves around checking a hash reputation with SentinelOne. After listing the endpoints, the playbook creates a scan task with Bitdefender to check the endpoint status. If the results are present, it creates a report of the endpoint protection status and a list containing the blocking items. Further, based on the gathered information, the analysts decide whether a hash has to be blocked. If it doesn't, the incident will be reviewed and closed. In any case, a report on the endpoint module status will be available.
+This playbook revolves around checking a hash reputation with SentinelOne. After listing the endpoints, the playbook creates a scan task with Bitdefender to check the endpoint status. If the results are present, it creates a report of the endpoint protection status and a list containing the blocking items. Further, based on the gathered information, the analysts decide whether a hash needs to be blocked. If it does not, the incident will be reviewed and closed. In any case, a report on the endpoint module status will be available.
 
 <SamplePlaybooks/>
 
@@ -3493,7 +3493,7 @@ Analysts can choose between disabling the user, closing the incident (if it is a
 
 *Log4J*
 
-This playbook uses Tenable.io with the Log4j shell Vulnerability Ecosystem template to scan your targets for a Log4j vulnerability. If it is a true positive and a target has a Log4j vulnerability, the playbook emails a scan report, sends a notification, sets the severity to high, and opens a task to review the resolution process. If there isn't any real threat or risk, the incident will be closed, and the playbook will send a notification informing of a false positive.
+This playbook uses Tenable.io with the Log4j shell Vulnerability Ecosystem template to scan your targets for a Log4j vulnerability. If it is a true positive and a target has a Log4j vulnerability, the playbook emails a scan report, sends a notification, sets the severity to high, and opens a task to review the resolution process. If there is not any real threat or risk, the incident will be closed, and the playbook will send a notification informing of a false positive.
 
 <SamplePlaybooks/>
 
@@ -3509,7 +3509,7 @@ This advanced playbook is suitable for ingesting alerts from industrial controll
 
 *Brute Force*
 
-This playbook helps you stop advanced brute force attack attempts. First, the playbook tries to ensure that the targeted Slack account is enabled by attempting to send a message to confirm it is active. By relying on user choices, the SOC analyst determines whether a user really attempted to log in with an incorrect password (false positive) or whether a brute force attack is in progress. Finally, the playbook alerts the user under attack and allows the SOC analyst to reset the user's password or deactivate the account if they haven't changed it.
+This playbook helps you stop advanced brute force attack attempts. First, the playbook tries to ensure that the targeted Slack account is enabled by attempting to send a message to confirm it is active. By relying on user choices, the SOC analyst determines whether a user really attempted to log in with an incorrect password (false positive) or whether a brute force attack is in progress. Finally, the playbook alerts the user under attack and allows the SOC analyst to reset the user's password or deactivate the account if they have not changed it.
 
 <SamplePlaybooks/>
 
@@ -3593,7 +3593,7 @@ Afterward, the playbook prompts the analyst to contact and inform the ISO. The o
 * Send a notification to ISO manually and create a note that ISO was notified.
 * Create a note that ISO was not notified.
 
-In the end, the playbook sends a notification to escalate the triage event, and the analyst has to choose between converting it to an incident or discarding the triage event.
+In the end, the playbook sends a notification to escalate the triage event, and the analyst needs to choose between converting it to an incident or discarding the triage event.
 
 <SamplePlaybooks/>
 
@@ -3607,7 +3607,7 @@ This playbook retrieves data from an Active Directory server and, performing add
 
 *Intrusion*
 
-This playbook searches for a suspicious user inside the Active Directory server. If it finds it, it blocks the user and emails the engineer on duty. If it doesn't find it, the playbook assigns the on-duty engineer a manual review and investigation.
+This playbook searches for a suspicious user inside the Active Directory server. If it finds it, it blocks the user and emails the engineer on duty. If it does not find it, the playbook assigns the on-duty engineer a manual review and investigation.
 
 <SamplePlaybooks/>
 
@@ -3718,7 +3718,7 @@ Create a ServiceNow Ticket when an insight is created.
 
 *Cloud SIEM*
 
-When an insight is updated, please make sure to update the assignee of the ServiceNow Ticket.
+When an insight is updated, make sure to update the assignee of the ServiceNow Ticket.
 
 ### 519 - Send Insight Slack Notification
 

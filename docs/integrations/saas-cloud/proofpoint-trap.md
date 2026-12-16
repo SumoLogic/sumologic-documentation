@@ -135,19 +135,19 @@ The **Proofpoint TRAP - Overview** dashboard provides a high-level summary of em
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Proofpoint-TRAP-Overview.png')} alt="Proofpoint TRAP dashboards" />
 
-### Remediation and Response
+### Remediation and response
 
 The **Proofpoint TRAP - Remediation and Response** dashboard monitors the effectiveness of email threat remediation, including quarantine counts, pending and failed remediation, abuse mailbox reports, remediation status trends over time, quarantine strategy distribution, messages with permitted clicks, and detailed failure investigation data.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Proofpoint-TRAP-Remediation-and-Response.png')} alt="Proofpoint TRAP dashboards" />
 
-### Security and Threat Analysis
+### Security and threat analysis
 
 The **Proofpoint TRAP - Security and Threat Analysis** dashboard combines actionable security insights with serious threat analysis. It provides delivered high-risk threat monitoring, user-click exposure, remediation tracking, and detailed analysis of phishing, malware, impostor/BEC, and suspicious email threats, including threat disposition trends, URL and attachment details, and investigative data.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Proofpoint-TRAP-Security-and-Threat-Analysis.png')} alt="Proofpoint TRAP dashboards" />
 
-### User Risk and Exposure
+### User risk and exposure
 
 The **Proofpoint TRAP - User Risk and Exposure** dashboard highlights user-level risk indicators, including very attacked person (VAP) targeting, threat messages read before quarantine, permitted link clicks on threat messages, delivered threats, risk event trends over time, and comprehensive high-risk user exposure details for incident prioritization.
 
@@ -167,13 +167,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Proofpoint TRAP - Remediation Failures` | This alert is triggered when Proofpoint TRAP cannot remediate a threat message because the mailbox or message cannot be found. Remediation failures may indicate stale mailbox data, integration issues, or threat content that remains accessible to end users. | Count > 0 | Count < = 0 |
 | `Proofpoint TRAP - Quarantine Pending` | This alert is triggered when Proofpoint TRAP messages remain in a `quarantine_pending` state. Pending quarantine actions may indicate processing delays or integration problems that leave threat messages partially remediated. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Proofpoint TRAP app (Optional)
+## Upgrade/Downgrade the Proofpoint TRAP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Proofpoint TRAP app (Optional)
+## Uninstalling the Proofpoint TRAP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

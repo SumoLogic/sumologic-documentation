@@ -9,9 +9,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/amazon-aws/elb.png')} alt="Elastic Load Balancing icon" width="45"/>
 
-AWS Elastic Load Balancing (ELB) distributes incoming application traffic across multiple Amazon EC2 instances in the AWS cloud. The access logs for AWS ELB capture detailed information for all requests made to your load balancer and stores them as log files in an Amazon S3 bucket. Add an AWS ELB Source to upload these messages to Sumo Logic.
+AWS Elastic Load Balancing (ELB) distributes incoming application traffic across multiple Amazon EC2 instances in the AWS cloud. The access logs for AWS ELB capture detailed information for all requests made to your load balancer and stores them as log files in an Amazon S3 bucket. Add an AWS ELB source to upload these messages to Sumo Logic.
 
-To configure an AWS ELB Source:
+To configure an AWS ELB source:
 
 1. [Grant Sumo Logic access](grant-access-aws-product.md) to an Amazon S3 bucket.
 1. Enable ELB logging in AWS as described in this topic.

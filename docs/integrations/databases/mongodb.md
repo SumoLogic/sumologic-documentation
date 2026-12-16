@@ -71,7 +71,7 @@ environment=* db_cluster=* db_system=mongodb  | json "log" as _rawlog nodrop
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for MongoDB.
 
-### Configure Collection for MongoDB
+### Configure collection for MongoDB
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -83,7 +83,7 @@ This section provides instructions for configuring log and metric collection for
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).The diagram below illustrates how data is collected from MongoDB in a Kubernetes environment. In the architecture shown below, there are four services that make up the metric collection pipeline:  Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).The diagram below illustrates how data is collected from MongoDB in a Kubernetes environment. In the architecture shown below, there are four services that make up the metric collection pipeline:  Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <br/><img src={useBaseUrl('img/integrations/databases/mongodb-k8s.png')} alt="mongodb_on_k8s" />
 
@@ -93,10 +93,10 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains the steps to collect MongoDB metrics from a Kubernetes environment.
 
@@ -120,12 +120,12 @@ annotations:
     db_cluster_address = "ENV_TO_BE_CHANGED"
     db_cluster_port = "ENV_TO_BE_CHANGED"
 ```
-3. Please enter values for the following parameters (marked `ENV_TO_BE_CHANGED` above):
-   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf MongoDB Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the MongoDB input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+3. Enter values for the following parameters (marked `ENV_TO_BE_CHANGED` above):
+   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf MongoDB Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the MongoDB input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
      * In the input plugins section (`[inputs.MongoDB]`):
-        * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
+        * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
      * In the tags section (`[inputs.MongoDB.tags])`:
-        * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 				* `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 				* `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -150,7 +150,7 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB a
 4. Sumo Logic Kubernetes collection will automatically start collecting metrics from the pods having the labels and annotations defined in the previous step.
 5. Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect MongoDB logs from a Kubernetes environment.
 
@@ -164,7 +164,7 @@ This section explains the steps to collect MongoDB logs from a Kubernetes enviro
        db_cluster: "mongodb_prod_cluster01"
    ```
    2. Enter in values for the following parameters:
-     * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+     * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
      * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 		 * `db_cluster_address` - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 		 * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -206,13 +206,13 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB a
 </TabItem>
 <TabItem value="non-k8s">
 
-In non-Kubernetes environments, we use the Telegraf operator for MongoDB metric collection and Sumo Logic Installed Collector for collecting MongoDB logs. The diagram below illustrates the components of the MongoDB collection in a non-Kubernetes environment. Telegraf runs on the same system as MongoDB, and uses the [MongoDB input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) to obtain MongoDB metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from MongoDB on the other hand are sent to either a Sumo Logic Local File source or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/mongodb_nonk8.png')} alt="mongodb" />
+In non-Kubernetes environments, we use the Telegraf operator for MongoDB metric collection and Sumo Logic installed collector for collecting MongoDB logs. The diagram below illustrates the components of the MongoDB collection in a non-Kubernetes environment. Telegraf runs on the same system as MongoDB, and uses the [MongoDB input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) to obtain MongoDB metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from MongoDB on the other hand are sent to either a Sumo Logic Local File source or Syslog source.<br/><img src={useBaseUrl('img/integrations/databases/mongodb_nonk8.png')} alt="mongodb" />
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for MongoDB.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make note of the **HTTP Source URL**.
 3. **Install Telegraf**. Use the following steps [install Telegraf](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md).
    1. Configure and start Telegraf. As part of collecting metrics data from Telegraf, we will use the [MongoDB input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic. Create or modify telegraf.conf and copy and paste the text below:
@@ -234,9 +234,9 @@ This section provides instructions for configuring metrics collection for the Su
     ```
    2. Enter values for the following parameters (marked ENV_TO_BE_CHANGED above):
      * In the input plugins section, `[inputs.mongodb]`:
-       * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
+       * `servers` - The URL to the MongoDB server. This can be a comma-separated list to connect to multiple MongoDB servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/mongodb) for more information on additional parameters for configuring the MongoDB input plugin for Telegraf.
      * In the tags section, `[inputs.mongodb.tags]`
-       * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+       * `environment`. This is the deployment environment where the MongoDB cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
        * `db_cluster`. Enter a name to identify this MongoDB cluster. This cluster name will be shown in the Sumo Logic dashboards.
 			 * db_cluster_address - Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
 			 * `db_cluster_port` - Enter the database port. If not provided, a default port will be used.
@@ -250,7 +250,7 @@ If your application connects directly to a given MongoDB node, rather than the w
 Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB address” Entities.
 :::
      * In the output plugins section, `[outputs.sumologic]`:
-       * `url` - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+       * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
      * **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
        * `data_format - “prometheus”` In the output plugins section, `[outputs.sumologic]`, metrics are sent in the Prometheus format to Sumo Logic
        * `component: “database”` - In the input plugins section, `[inputs.MongoDB]`, this value is used by Sumo Logic apps to identify application components.
@@ -262,11 +262,11 @@ Pivoting to Tracing data from Entity Inspector is possible only for “MongoDB a
 At this point, MongoDB metrics should start flowing into Sumo Logic.
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for MongoDB running on a non-Kubernetes environment for the Sumo Logic app for MongoDB. By default, MongoDB logs are stored in a log file. MongoDB also supports forwarding logs via Syslog.
 
-Sumo Logic supports collecting logs both via Syslog and a local log file. Utilizing Sumo Logic [Cloud Syslog](/docs/send-data/hosted-collectors/cloud-syslog-source) will require TCP TLS Port 6514 to be open in your network. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors). Installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. For more information, see [Installed Collector Requirements](/docs/get-started/system-requirements#installed-collector-requirements).
+Sumo Logic supports collecting logs both via Syslog and a local log file. Utilizing Sumo Logic [Cloud Syslog](/docs/send-data/hosted-collectors/cloud-syslog-source) will require TCP TLS Port 6514 to be open in your network. Local log files can be collected via [Installed collectors](/docs/send-data/installed-collectors). Installed collector will require you to allow outbound traffic to [Sumo Logic endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for collection to work. For more information, see [installed collector Requirements](/docs/get-started/system-requirements#installed-collector-requirements).
 
 Based on your infrastructure and networking setup choose one of these methods to collect MongoDB logs and follow the instructions below to set up log collection:
 
@@ -287,8 +287,8 @@ Based on your infrastructure and networking setup choose one of these methods to
        * the [`--syslog`](https://docs.mongodb.com/manual/reference/program/mongos/#std-option-mongos.--syslog) option for[ mongos](https://docs.mongodb.com/manual/reference/program/mongos/#mongodb-binary-bin.mongos) for _syslog_.
 
     To capture MongoDB logs using syslog, configure a [syslog source](/docs/send-data/installed-collectors/sources/syslog-source) on an [Installed collector](/docs/send-data/installed-collectors) as explained in the next section.
-3. **Configuring a Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector](/docs/send-data/installed-collectors).
-4. **Configuring a Source**. To collect logs directly from your MongoDB machine, use a Local File Source and an Installed Collector.
+3. **Configuring a Collector**. To add an Installed collector, perform the steps as defined on the page [Configure an installed collector](/docs/send-data/installed-collectors).
+4. **Configuring a Source**. To collect logs directly from your MongoDB machine, use a Local File Source and an installed collector.
    1. To add a Local File Source source for MongoDB, do the following:
       1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
       2. Configure the Local File Source fields as follows:
@@ -381,7 +381,7 @@ Additionally, if you're using MongoDB in the Kubernetes environment, the followi
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing MongoDB Dashboards
+## Viewing MongoDB dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -408,7 +408,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Resource.png')} alt="MongoDB dashboards" />
 
-### Errors and Warnings
+### Errors and warnings
 
 The **MongoDB - Errors and Warnings** dashboard shows errors and warnings by the MongoDB component.
 
@@ -417,7 +417,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Errors-and-Warnings.png')} alt="MongoDB dashboards" />
 
-### Logins and Connections
+### Logins and connections
 
 The **MongoDB - Logins and Connections** dashboard shows geo location of client connection requests, failed connection logins by geo location, and count of failed login attempts.
 
@@ -427,7 +427,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Logins-and-Connections.png')} alt="MongoDB dashboards" />
 
-### Query Logs
+### Query logs
 
 
 The **MongoDB - Query Logs** dashboard shows read and write query trends.
@@ -439,7 +439,7 @@ ing or adjusting indexes to improve query performance.
 
 <img src={useBaseUrl('img/integrations/databases/MongoDB-Queries.png')} alt="MongoDB dashboards" />
 
-### Replication Logs
+### Replication logs
 
 The **MongoDB - Replication Logs** dashboard shows replica deletes/updates/inserts trend and replica state.
 
@@ -473,7 +473,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | MongoDB - Too Many Cursors Open              | This alert fires when we detect that there are too many cursors (>10K) opened by MongoDB.                                                                 | Warning      | >= 10000         | < 10000            |
 | MongoDB - Missing Primary                    | This alert fires when we detect that a MongoDB cluster has no node marked as primary.    | Critical     | `<=` 0      | > 0                |
 | MongoDB - Instance Down                      | This alert fires when we detect that the MongoDB instance is down.                                                                                        | Missing Data | :--               | :--                 |
-| MongoDB - Replication Lag                    | This alert fires when we detect that the replica lag for a given MongoDB cluster is greater than 60 seconds. Please review the replication configuration. | Warning      | > 60             | `<=` 60              |
+| MongoDB - Replication Lag                    | This alert fires when we detect that the replica lag for a given MongoDB cluster is greater than 60 seconds. Review the replication configuration. | Warning      | > 60             | `<=` 60              |
 | MongoDB - Replication Heartbeat Error        | This alert fires when we detect that the MongoDB Replication Heartbeat request has errors, which indicates replication is not working as expected.        | Warning      | > 0              | `<=` 0               |
 | MongoDB - Too Many Connections               | This alert fires when we detect a given MongoDB server has too many connections (over 80% of capacity).                                                   | Warning      | >= 80            | < 80               |
 | MongoDB - Secondary Node Replication Failure | This alert fires when we detect that a MongoDB secondary node is out of sync for replication.                                                             | Warning      | > 0              | `<=` 0               |

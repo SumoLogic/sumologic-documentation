@@ -27,8 +27,8 @@ Vectra AI detects and prioritises high-fidelity alerts in real time and responds
 ## Vectra configuration
 
 1. Sign in to [Vectra](https://apitest.vectracloudlab.com). 
-1. In the main page, click on the section **My Profile**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/vectra/vectra-1.png')} style={{border:'1px solid gray'}} alt="vectra" width="200"/>
-1. Click on the copy button in [API Token](https://support.vectra.ai/vectra/article/KB-VS-1711) (or click generate a new token and then copy button).   
+1. In the main page, click the section **My Profile**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/vectra/vectra-1.png')} style={{border:'1px solid gray'}} alt="vectra" width="200"/>
+1. Click the copy button in [API Token](https://support.vectra.ai/vectra/article/KB-VS-1711) (or click generate a new token and then copy button).   
 
 ## Configure Vectra in Automation Service and Cloud SOAR
 

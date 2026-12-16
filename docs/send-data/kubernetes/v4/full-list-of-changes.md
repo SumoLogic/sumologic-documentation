@@ -73,7 +73,7 @@ description: This page describes full list of changes in Kubernetes Collection v
 
 - Moving extra processors in metrics pipeline after sumologic_schema processor
 
-  This has been changed in order to make the behaviour consistent with the logs pipeline. Now, the extra processors should use [translated versions of some attributes][attribute_translation].
+  This has been changed to make the behaviour consistent with the logs pipeline. Now, the extra processors should use [translated versions of some attributes][attribute_translation].
 
 - Enabling autoscaling for logs metadata, metrics metadata, metrics collector, otelcol instrumentation,and traces gateway by default. It is done by adding the `sumologic.autoscaling.enabled` parameter.
 

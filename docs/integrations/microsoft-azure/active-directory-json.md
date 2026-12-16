@@ -86,7 +86,7 @@ _sourceCategory=Labs/windows-jsonformat
 
 This section provides instructions on configuring log collection for the Active Directory JSON App so that logs are collected from the Microsoft Windows Event Log and ingested into Sumo Logic.
 
-### Configure a Collector and a Source
+### Configure a collector and a source
 
 To configure a collector and source, do the following:
 
@@ -94,7 +94,7 @@ To configure a collector and source, do the following:
 2. Configure either a local or remote Windows Event Log source. To configure a Windows Event Log source set the following:
   * **Event Format.** Select Collect using JSON format.
 	* **Collect using JSON format.** Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
-  * **Event Collection Level.** When JSON format is selected you have to select Complete Message from the dropdown.
+  * **Event Collection Level.** When JSON format is selected you need to select Complete Message from the dropdown.
 **Complete Message** will ingest the entire event content along with metadata.
 
 For more information on local or remote Windows Event Log Source configuration, refer to [Local Windows Event Log Source](/docs/send-data/installed-collectors/sources/local-windows-event-log-source) and [Remote Windows Event Log Source](/docs/send-data/installed-collectors/sources/remote-windows-event-log-source).
@@ -111,7 +111,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Service Activity
+### Service activity
 
 The **Active Directory Service Activity** dashboard provides insights into overall active directory services like messages overtime, logon/off activity, object creation, and deletion.
 
@@ -124,7 +124,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/microsoft-azure/Active-Directory-Activity.png')} alt="Active Directory JSON dashboards" />
 
 
-### Service Failures
+### Service failures
 
 The **Active Directory Service Failures** dashboard provides an at-a-glance view of success, failures, and audit failures overtime.
 
@@ -152,13 +152,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Active Directory JSON - Mass User Account Deletions` | This alert is triggered when more than 5 user accounts are deleted in a 30-minute window. This may indicate insider sabotage, a compromised admin account, or ransomware pre-staging. | Count > 5 | Count < = 5 |
 | `Active Directory JSON - Password Policy Change` | This alert is triggered when the domain password policy is modified (EventID 4739). Unauthorized weakening of password requirements indicates a potentially compromised administrator. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Active Directory JSON app (Optional)
+## Upgrade/Downgrade the Active Directory JSON app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Active Directory JSON app (Optional)
+## Uninstalling the Active Directory JSON app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

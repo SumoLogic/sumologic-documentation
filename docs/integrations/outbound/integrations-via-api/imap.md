@@ -25,7 +25,7 @@ Allows you to connect your mailbox with Cloud SOAR and receive mail via IMAP pro
 [Create a Sumo Logic access key](/docs/manage/security/access-keys/#create-an-access-key) and copy the resulting **Access ID** and **Access Key**. Store the ID and access key (temporally) into a text editor.
 
 :::note
-The ID and key won't be available again once you close the confirmation screen.
+The ID and key will not be available again once you close the confirmation screen.
 :::
 
 ## Configure IMAP in Cloud SOAR
@@ -54,7 +54,7 @@ import AccessKey from '../../../reuse/automation-service/access-key.md';
 * <IntegrationTimeout/>
 * **Do not allow trusted certificates**. Select to allow untrusted certificates.
 
-* **Mailbox Account**. Enter the mailbox account. Only required if the username isn't already an email address (for example, when for username `admin` the mailbox account is `admin@test.com`).
+* **Mailbox Account**. Enter the mailbox account. Only required if the username is not already an email address (for example, when for username `admin` the mailbox account is `admin@test.com`).
 * <CloudSOARAPIURL/>
 * <AccessID/>
 * <AccessKey/>
@@ -111,15 +111,15 @@ You can use the List Cloud SOAR Emails action directly from the Mail Tools integ
 
 ### Create custom fields
 
-Now you have to create two Custom Fields, one for Incident and the other for Triage. We will need this custom Field in playbook and incoming events automation rule mapping.
+Now you need to create two Custom Fields, one for Incident and the other for Triage. We will need this custom Field in playbook and incoming events automation rule mapping.
 
 Follow these steps:
 
 1. Expand the configuration menu in the top right corner by hovering over the gear icon and click **Settings**.
 2. On the left menu expand **Customization** options.
-3. Then click on **Fields**.
+3. Then click **Fields**.
 4. Make sure the **Triage** section is selected.
-5. Click on the button to add a new field.
+5. Click the button to add a new field.
 6. Enter the name (for example: `CSOAR Email ID`).
 7. Make sure the Visible option is selected.
 8. Click **CREATE**.
@@ -148,7 +148,7 @@ Once IMAP is configured you have the possibility to create an Incident associate
 
 Once the playbook is ready, then you can create an Incident Template.
 
-1. In the Automation section click on Incident templates.
+1. In the Automation section click Incident templates.
 2. Click the button to create a new Template or jump to step 3 if you already have one.
 3. Select the template.
 4. Click the button to add a new playbook (more than one playbook can added).
@@ -159,9 +159,9 @@ Once the playbook is ready, then you can create an Incident Template.
 
 ### Create a new Rule
 
-At this point you have to create a Daemon Rule.
+At this point you need to create a Daemon Rule.
 
-1. In the Automation section click on Rules.
+1. In the Automation section click Rules.
 2. Click the button to create a new rule.
 3. Fill in all the required fields and click SAVE.
 4. Next we will create a filter.
@@ -169,7 +169,7 @@ At this point you have to create a Daemon Rule.
 6. After you created the filter click SAVE.
 7. Click the button to add a new action.
 8. Fill in all the required fields and click SAVE.
-9. Click the button and create a new mapping. Daemon Field must be cloud\_soar\_mail\_id and Cloud SOAR Field must be set to a custom field.
+9. Click the button and create a new mapping. Daemon Field needs to be cloud\_soar\_mail\_id and Cloud SOAR Field needs to be set to a custom field.
 10. Finally enable the Rule.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-31.png')} style={{border:'1px solid gray'}} alt="imap" width="600"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-32.png')} style={{border:'1px solid gray'}} alt="imap" width="600"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-33.png')} style={{border:'1px solid gray'}} alt="imap" width="700"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-34.png')} style={{border:'1px solid gray'}} alt="imap" width="700"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-35.png')} style={{border:'1px solid gray'}} alt="imap" width="700"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-36.png')} style={{border:'1px solid gray'}} alt="imap" width="500"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-37.png')} style={{border:'1px solid gray'}} alt="imap" width="700"/><br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/imap/imap-38.png')} style={{border:'1px solid gray'}} alt="imap" width="700"/>
 
 ### Email Body Regex

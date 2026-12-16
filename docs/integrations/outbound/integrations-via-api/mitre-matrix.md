@@ -32,7 +32,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 <IntegrationsAuth/>
 * <IntegrationLabel/>
-* **Update MITRE ATT&CK**. Select to get the latest MITRE techniques, tactics, etc.
+* **Update MITRE ATT&CK**. Select to get the latest MITRE techniques, tactics and so on.
 * <IntegrationTimeout/>
 * <IntegrationCertificate/>
 * **Automation Engine**. Select a bridge. (Cloud execution is not supported for this integration. For more information about cloud and bridge execution, see [Cloud or Bridge execution](/docs/platform-services/automation-service/automation-service-integrations/#cloud-or-bridge-execution).)

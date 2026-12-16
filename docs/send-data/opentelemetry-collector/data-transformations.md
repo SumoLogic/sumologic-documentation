@@ -26,7 +26,7 @@ processors:
           - replace_pattern(body, "password=([0-9A-Za-z]+_)", "$$1", SHA256, "passwd=%s")
 ```
 
-The `replace_pattern` function is applied to the log body. If the value matches the pattern `"password=([0-9A-Za-z]+_)"`, the matched section is replaced with the hashed capture group representing the password, while also keeping its `passwd` prefix. Please refer to [replace_pattern documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md#replace_pattern) for more details
+The `replace_pattern` function is applied to the log body. If the value matches the pattern `"password=([0-9A-Za-z]+_)"`, the matched section is replaced with the hashed capture group representing the password, while also keeping its `passwd` prefix. Refer to [replace_pattern documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md#replace_pattern) for more details
 
 ### Example 2: Hashing an attribute
 
@@ -49,7 +49,7 @@ The Transform Processor in OpenTelemetry supports various hashing digests such a
 
 ## Masking examples
 
-### Example: Mask Card Numbers
+### Example: Mask card numbers
 
 ```yaml
 sumologic:

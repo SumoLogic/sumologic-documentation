@@ -17,7 +17,7 @@ FluentD, with its ability to integrate metadata from the Kubernetes master, is t
 
 This page describes the Sumo Logic Kubernetes Fluentd plugin, available at https://github.com/SumoLogic/fluentd-kubernetes-sumologic.
 
-The plugin runs as a Kubernetes DaemonSet; it runs an instance of the plugin on each host in a cluster. Each plugin instance pulls system, kubelet, docker daemon, and container logs from the host and sends them, in JSON or text format, to an HTTP endpoint on a hosted collector in the Sumo Logic service.
+The plugin runs as a Kubernetes DaemonSet; it runs an instance of the plugin on each host in a cluster. Each plugin instance pulls system, kubelet, docker daemon, and container logs from the host and sends them, in JSON or text format, to an HTTP endpoint on a Sumo Logic hosted collector in the Sumo Logic service.
 
 :::sumo
 This integration is supported by Sumo Logic, with the help of a community of open source developers. For support, add a request at https://github.com/SumoLogic/fluentd-kubernetes-sumologic/issues. This will allow the community to participate in support and further improvement of the integration. 
@@ -29,14 +29,14 @@ This integration is supported by Sumo Logic, with the help of a community of ope
 
 In this step you create, on the Sumo Logic service, an HTTP endpoint to receive your logs. This process involves creating an HTTP source on a hosted collector in Sumo Logic. In Sumo Logic, collectors use sources to receive data.
 
-1. If you don’t already have a Sumo Logic account, you can create one by clicking the Free Trial button on https://www.sumologic.com/.
+1. If you do not already have a Sumo Logic account, you can create one by clicking the Free Trial button on https://www.sumologic.com/.
 1. Create a hosted collector, following the instructions on [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) in Sumo Logic help. (If you already have a Sumo Logic hosted collector that you want to use, skip this step.)
 1. Create an HTTP source on the collector you created in the previous step. For instructions, see [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) in Sumo Logic help.
 1. When you have configured the HTTP source, Sumo Logic will display the URL of the HTTP endpoint. Make a note of the URL. You will use it when you configure the Kubernetes service to send data to Sumo Logic.
 
 ## Step 2: Create a Kubernetes secret
 
-Create a secret in Kubernetes with the HTTP source URL. If you want to change the secret name, you must modify the Kubernetes manifest accordingly.
+Create a secret in Kubernetes with the HTTP source URL. If you want to change the secret name, you need to modify the Kubernetes manifest accordingly.
 
 ```
 kubectl create secret generic sumologic --from-literal=collector-url=INSERT_HTTP_URL
@@ -207,7 +207,7 @@ The recommended way to collect metrics from Kubernetes clusters is to use Heapst
 
 Heapster aggregates metrics across a Kubernetes cluster. Heapster runs as a pod in the cluster, and discovers all nodes in the cluster and queries usage information from each node's kubelet—the on-machine Kubernetes agent.
 
-Heapster provides metrics at the cluster, node and pod level.
+Heapster provides metrics at the cluster, node, and pod level.
 
 Install Heapster in your Kubernetes cluster and configure a Graphite Sink to send the data in Graphite format to Sumo Logic. For instructions, see https://github.com/kubernetes/heapster/blob/master/docs/sink-configuration.md#graphitecarbon.
 
@@ -322,7 +322,7 @@ Kubelet logs are only collected If you're using systemd. Kubernetes no longer ou
 
 <img src={useBaseUrl('img/send-data/container.png')} alt="Containers example" style={{border: '1px solid gray'}} width="800" />
 
-## Taints and Tolerations
+## Taints and tolerations
 
 By default, the Fluentd pods will schedule on, and therefore collect logs from, any worker nodes that do not have a taint and any master node that does not have a taint beyond the default master taint. If you would like to schedule pods on all nodes, regardless of taints, uncomment the following line from fluentd.yaml before applying it.
 
@@ -331,7 +331,7 @@ tolerations:
            #- operator: "Exists"
 ```
 
-## Running On OpenShift
+## Running on OpenShift
 
 This daemonset setting mounts /var/log as service account FluentD so you need to run containers as privileged container. Here is command example:
 

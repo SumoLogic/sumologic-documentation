@@ -20,7 +20,7 @@ The Audit Event Index is only available for Trial and Enterprise accounts.
 | Cloud Flex    | Trial, Enterprise    |
 | Credits | Trial, Enterprise Operations, Enterprise Suite, Enterprise Security |
 
-## Enterprise Audit Apps
+## Enterprise Audit apps
 
 Enterprise Audit Apps utilize predefined searches and Dashboards that provide visibility into your environment. The following Enterprise Audit Apps present information on account management activities, user activities, as well as management of library content (searches, dashboards/reports, and folders) for your Sumo Logic account:
 
@@ -44,7 +44,7 @@ import AppInstallNoDataSourceV2 from '../../reuse/apps/app-install-index-apps-v2
 
 <AppInstallNoDataSourceV2/>
 
-## Viewing Enterprise Audit App Dashboards
+## Viewing Enterprise Audit app dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -59,7 +59,7 @@ The **Enterprise Audit - Collector and Data Forwarding Management App** dashboar
 * Data Forwarding Management
 
 
-#### Collector Management Overview
+#### Collector management overview
 
 The **Enterprise Audit - Collector Management Overview** dashboard provides a high-level view of trends related to collector and source activities, collector upgrade requests, upgrade successes and failures, the number of ephemeral collectors created and deleted, and the number of clobber collectors that were deleted.
 
@@ -73,7 +73,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Collector_Management_Overview.png')} alt="EA_Collector_Management_Overview" />
 
 
-#### Collector Activities
+#### Collector activities
 
 The **Enterprise Audit - Collector Activities** dashboard provides detailed information on collector activities, such as top users by activity and a one-day time comparison. You can also review data on recent collector activities and upgrades, and use pre-populated filters for a granular view of selected data.
 
@@ -85,7 +85,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Collector_Activities.png')} alt="EA_Collector_Activities" />
 
 
-#### Collector Sources Activities
+#### Collector sources activities
 
 The **Enterprise Audit - Collector Sources Activities** dashboard provides detailed information on created, updated and deleted sources, the top collectors where sources were added, active users, and one-day time comparisons. You can use pre-populated filters for a more granular view of selected data.
 
@@ -96,7 +96,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Collector_Sources_Activities.png')} alt="EA_Collector_Sources_Activities" />
 
-#### Installed Collector Upgrade
+#### Installed collector upgrade
 
 The **Enterprise Audit - Installed Collector Upgrade** dashboard provides detailed information on upgrade requests, upgrade successes, and upgrade failures. You can also use pre-populated filters for a more granular view of selected data.
 
@@ -106,7 +106,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Installed_Collector_Upgrade.png')} alt="EA_Installed_Collector_Upgrade" />
 
-#### Data Forwarding Management Overview
+#### Data forwarding management overview
 
 The **Enterprise Audit - Data Forwarding Management Overview** dashboard provides an at-a-glance view of trends for destination types and the distribution of destination types, such as  Amazon S3, hitachi, Syslog, and Generic REST. Visual representations for the distribution of data forwarding destinations and data forwarding indexes are also shown.
 
@@ -119,7 +119,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Data_Forwarding_Management_Overview.png')} alt="EA_Data_Forwarding_Management_Overview" />
 
 
-#### Data Forwarding Destination Activities
+#### Data forwarding destination activities
 
 The **Enterprise Audit - Data Forwarding Destination Activities** dashboard provides detailed information on data forwarding destination activities. You can review trends for activities, their geographical locations, one-day times shift comparisons, user activity, and recent destination activities. For a more granular view of the data, you can use the pre populated filters.
 
@@ -132,7 +132,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Data_Forwarding_Destination_Activities.png')} alt="EA_Data_Forwarding_Destination_Activities" />
 
 
-#### Data Forwarding Index Activities
+#### Data forwarding index activities
 
 The **Enterprise Audit - Data Forwarding Index Activities** dashboard provides detailed information about data forwarding indexes that were created using partitions and scheduled views. You can review trends, geographical locations for data forwarding index activities, one-day time shift comparisons, user activities, as well as data on disabled indexes and recent index activities. For a more granular analysis of the data, you can use the pre-populated filters.
 
@@ -152,7 +152,7 @@ Use this dashboard to:
 The **Enterprise Audit - Content Management App** dashboards provide information on content activities, such as content that is created, updated, deleted, imported, exported, copied, moved, publicly accessed, made visible to the public, and application installed.
 
 
-#### Content Management Overview
+#### Content management overview
 
 The **Enterprise Audit - Content Management Overview** dashboard provides a high-level view of system activities with data on content activities over time, top applications, top content, publicly accessed content, and exported content. You can also view data on user activity and top content on which permission are added and deleted.
 
@@ -167,7 +167,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Content_Management_Overview.png')} alt="EA_Content_Management_Overview" />
 
 
-#### Created, Deleted, Exported, Imported Content
+#### Created, deleted, exported, imported content
 
 The **Enterprise Audit - Created, Deleted, Exported, Imported Content** dashboard provides detailed information on content that is created, deleted, exported, and imported. The dashboard is organized according to activities performed by users in User Mode and Content Administrator Mode. You can view more granular data using pre-populated filters for Event Type, Content Type and Admin Mode.
 
@@ -182,9 +182,9 @@ Use the dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Created_Deleted_Exported_Imported_Content.png')} alt="EA_Created_Deleted_Exported_Imported_Content" />
 
 
-#### Updated, Moved, Copied Content
+#### Updated, moved, copied content
 
-The **Enterprise Audit- Updated, Moved, Copied Content** dashboard provides detailed information about content that is updated, moved and copied. The dashboard is organized according to activities performed by users in User Mode and Content Administrator Mode. You can view more granular data using pre-populated filters for Event Type, Content Type and Admin Mode.
+The **Enterprise Audit- Updated, Moved, Copied Content** dashboard provides detailed information about content that is updated, moved, and copied. The dashboard is organized according to activities performed by users in User Mode and Content Administrator Mode. You can view more granular data using pre-populated filters for Event Type, Content Type and Admin Mode.
 
 Use the dashboard to:
 
@@ -197,7 +197,7 @@ Use the dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Updated_Moved_Copied_Content.png')} alt="EA_Updated_Moved_Copied_Content" />
 
 
-#### Permission Updated, Synchronized Content
+#### Permission updated, synchronized content
 
 The **Enterprise Audit- Permission Updated, Synchronized Content** dashboard provides detailed information on content permissions that have been added or deleted, as well as content that has been synchronized. The dashboard is organized according to Content Synchronization and Content Permissions.
 
@@ -210,7 +210,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Permission_Updated_Synchronized.png')} alt="EA_Permission_Updated_Synchronized" />
 
 
-#### Publicly Accessed, Application Installed
+#### Publicly accessed, application installed
 
 The **Enterprise Audit- Publicly Accessed, Application Installed** dashboard provides detailed information on installed applications, shared and publicly accessed content. The dashboard is organized according to installed applications and publicly accessed content. For a more granular view of the data, you can filter on Event Type, Content Type, Admin Mode, Visibility using the pre-populated filters.
 
@@ -224,7 +224,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Publicly_Accessed_Application_Installed.png')} alt="EA_Publicly_Accessed_Application_Installed" />
 
 
-#### Field Extraction Rule Activities
+#### Field extraction rule activities
 
 The **Enterprise Audit - Field Extraction Rule Activities** dashboard provides detailed information on the geographic location, active users, recent activities, trends, and one day time shift comparison for Field Extraction Rules. You can analyze more granular data using the pre-populated filters.
 
@@ -237,7 +237,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Field_Extraction_Rule_Activities.png')} alt="EA_Field_Extraction_Rule_Activities" />
 
-#### Monitor Activities
+#### Monitor activities
 
 The **Enterprise Audit - Monitor Activities** dashboard provides detailed information on configured notification and monitor lifecycle activities. The dashboard includes Monitors with Configured Notifications, Monitor Activities Over Time, Monitor Notifications by Connection Type, Geo Locations of Events, Recent Update Activities, Recent Monitor Creation Activities, Recent Monitor Deletion Activities, and Monitor Enable/Disable Activities. You can view more granular data using pre-populated filters for Event Type, Admin Mode, Connection Type, and Monitor Status.
 
@@ -251,9 +251,9 @@ The **Enterprise Audit - Monitor Activities** dashboard provides detailed inform
 Enterprise Audit - User and Role Management App dashboards provide visibility on user activities such as creating, deleting, and modifying user roles, email account, and password changes. You can also review various user session data.
 
 
-#### User & Role Management Overview
+#### User & role management overview
 
-User & Role Management Overview dashBoard provides an at-a-glance view of user activities and sessions, email account requests, and trends over time. You can also review user role data, such as user activities by role.
+User and Role Management Overview dashBoard provides an at-a-glance view of user activities and sessions, email account requests, and trends over time. You can also review user role data, such as user activities by role.
 
 Use this dashboard to:
 * Get an at-a-glance view of user activities, and activities over time.
@@ -264,7 +264,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_User_Role_Management_Overview.png')} alt="EA_User_Role_Management_Overview" />
 
 
-#### User Activities
+#### User activities
 
 The **Enterprise Audit- User Activities** dashboard provides detailed information about user activities, including top admins, one-day time comparison, and recent events. For a granular view of data, you can filter by event name and user active status using pre-populated filters.
 
@@ -275,7 +275,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_User_Activities.png')} alt="EA_User_Activities" />
 
 
-#### Role Activities
+#### Role activities
 
 The **Enterprise Audit- Role Activities** dashboard provides detailed information on activities by user role, such as top capabilities, admin role activities, and recent events. For a granular view of data, you can filter by event name and system using pre-populated filters.
 
@@ -287,7 +287,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Role_Activities.png')} alt="EA_Role_Activities" />
 
 
-#### User Session Activities
+#### User session activities
 
 The **Enterprise Audit - User Session Activities** dashboard provides detailed information on user session activities, such as locked and unlocked account activities, top admins, current logged in and logged out users, and timed out users. For a more granular view of the data, you can filter by event name using the pre-populated filters.
 
@@ -299,7 +299,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_User_Session_Activities.png')} alt="EA_User_Session_Activities" />
 
 
-#### User (Email, Password) Activities
+#### User (email, password) activities
 
 **User(Email, Password) Activities** dashboard provides detailed information on user password and email activities, such as password changes, password resets by admins, and user email change requests and changes. For a more granular view of the data, you can filter by event name using the pre-populated filters.
 
@@ -311,7 +311,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_User_Email_Password_Activities.png')} alt="EA_User_Email_Password_Activities" />
 
 
-#### User Role Relationship Activities
+#### User role relationship activities
 
 The **Enterprise Audit - User Role Relationship Activities** dashboard provides detailed information on activities for user and role modification. You can review the top users that were added to and removed from roles, the top roles from which users were added and removed, and the top admins.
 
@@ -330,7 +330,7 @@ Use this dashboard to:
 The **Enterprise Audit - Security Management App** dashboard provide visibility into security posture, such as Access Key Activities, SAML Activities, Password Policy, Multi-Factor Authorization (MFA), and Service AllowList activities within your Sumo Logic Environment.
 
 
-#### Security Management Overview
+#### Security management overview
 
 The **Enterprise Audit - Security Management Overview** dashboard provides an at-a-glance view of security activities over time, user activity, the number of users who have been enabled and disabled MFA, and the geographic locations of security activities.
 
@@ -344,7 +344,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Security_Management_Overview.png')} alt="EA_Security_Management_Overview" />
 
 
-#### Password Policy, MFA, Service AllowList Activities
+#### Password Policy, MFA, service AllowList activities
 
 **Enterprise Audit - Password Policy, MFA, Service AllowList Activities** dashboard provides detailed information about password policy creation, deletion, and updates. It also provides a high-level view of users that enable and disable multi factor authorization (MFA), service allowlist updates, as well as user and admin activities.
 
@@ -357,7 +357,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Password_Policy_MFA_Service_AllowList.png')} alt="EA_Password_Policy_MFA_Service_AllowList" />
 
 
-#### Access Key Activities
+#### Access key activities
 
 The **Enterprise Audit - Access Key Activities** dashboard provides detailed information about access key activities, such as creation, deletion, and updates. You can also review trends, user activity, the number of active access keys, and one-day time comparisons. For more granular data, such as type of event or access key status, you can use the predefined filters.
 
@@ -369,7 +369,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/sumo-apps/EA_Access_Key_Activities.png')} alt="EA_Access_Key_Activities" />
 
 
-#### SAML Activities
+#### SAML activities
 
 The **Enterprise Audit - SAML Activities** dashboard provides detailed information about SAML activities, such as SAML lockdown and SAML configuration. You can also review AllowList user activities such as creating, deleting, and updating allowlists. You can view more granular data for an activity using the predefined filters.
 
@@ -416,13 +416,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 |:--|:--|:--|:--|
 | `Enterprise Audit - User and Role Management - Activities from Embargoed Geo Location` | This alert triggers when an activity is detected from a location identified as high-risk. This helps you to monitor activity from unusual or restricted geographic locations, enhancing your ability to identify suspicious activity. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Enterprise Audit apps (Optional)
+## Upgrade/Downgrade the Enterprise Audit apps (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Audit apps (Optional)
+## Uninstalling the Enterprise Audit apps (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

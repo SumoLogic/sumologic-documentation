@@ -34,7 +34,7 @@ For more information about how to use Terraform in your Sumo Logic environment, 
 
 ## Terraform configuration
 
-1. Log in to Terraform. Click on your profile picture on the top right corner.
+1. Log in to Terraform. Click your profile picture on the top right corner.
 1. Click **User settings**.
 1. In the left menu, under Tokens, click [Create an API token](https://developer.hashicorp.com/terraform/enterprise/users-teams-organizations/users#creating-a-token) button. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/terraform/terraform-1.png')} style={{border:'1px solid gray'}} alt="terraform" width="400"/>
 1. Then add a description and create your API token.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/terraform/terraform-2.png')} style={{border:'1px solid gray'}} alt="terraform" width="600"/>

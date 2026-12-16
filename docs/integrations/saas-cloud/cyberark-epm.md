@@ -92,37 +92,37 @@ The **CyberArk EPM - Overview** dashboard provides a high-level security posture
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Overview.png' alt="CyberArk EPM - Overview" />
 
-### Administrative Audit
+### Administrative audit
 
 The **CyberArk EPM - Administrative Audit** dashboard monitors administrative actions in the CyberArk EPM console, tracks policy set changes and role-based access modifications, and provides visibility into who makes configuration changes and from where.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Administrative-Audit.png' alt="CyberArk EPM - Administrative Audit" />
 
-### Application Control & Trust
+### Application control & Trust
 
 The **CyberArk EPM - Application Control & Trust** dashboard monitors application trust decisions, tracks software from untrusted sources, identifies unsigned or unknown applications being executed, and detects newly introduced software across endpoints.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Application-Control-%26-Trust.png' alt="CyberArk EPM - Application Control and Trust" />
 
-### Privilege Elevation Activity
+### Privilege elevation activity
 
 The **CyberArk EPM - Privilege Elevation Activity** dashboard provides deep visibility into privilege elevation activity, including who is elevating, which applications are elevated, source and publisher context, non-admin escalation patterns, and unusual elevation spikes.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Privilege-Elevation-Activity.png' alt="CyberArk EPM - Privilege Elevation Activity" />
 
-### Policy Enforcement & Compliance
+### Policy enforcement & compliance
 
 The **CyberArk EPM - Policy Enforcement & Compliance** dashboard monitors policy effectiveness, identifies enforcement gaps, tracks policy action behavior, and surfaces high-impact aggregated events that affect many users or endpoints.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Policy-Enforcement-%26-Compliance.png' alt="CyberArk EPM - Policy Enforcement and Compliance" />
 
-### Endpoint and User Risk Analysis
+### Endpoint and user risk analysis
 
 The **CyberArk EPM - Endpoint & User Risk Analysis** dashboard identifies high-risk endpoints and users based on event volume, diversity of applications elevated, lateral movement indicators, and anomalous behavior to support investigation and threat hunting.
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/CyberArk-EPM/CyberArk-EPM-Endpoint-%26-User-Risk-Analysis.png' alt="CyberArk EPM - Endpoint and User Risk Analysis" />
 
-### Script and PowerShell Monitoring
+### Script and PowerShell monitoring
 
 The **CyberArk EPM - Script & PowerShell Monitoring** dashboard focuses on script execution activity, especially PowerShell, and helps detect execution policy bypass attempts, suspicious arguments, unusual script locations, hidden-window evasion, and unsigned script execution.
 
@@ -146,13 +146,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `CyberArk EPM - Execution Policy Bypass Events` | This alert is triggered when script execution arguments include Execution Policy bypass patterns. This may indicate an attempt to circumvent script controls and should be investigated for malicious intent. | Count > 0 | Count < = 0 |
 | `CyberArk EPM - Elevation Run-As User Impersonation` | This alert is triggered when elevated processes run under a different account than the initiating user. This may indicate impersonation behavior, privilege misuse, or unauthorized account context switching. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the CyberArk EPM app (Optional)
+## Upgrade/Downgrade the CyberArk EPM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CyberArk EPM app (Optional)
+## Uninstalling the CyberArk EPM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

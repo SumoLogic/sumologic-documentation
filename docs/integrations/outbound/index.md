@@ -20,7 +20,7 @@ By default, the **Outbound Integrations** tab lists every integration, both thos
 Ensure you have the following permissions enabled:
 - The **Manage Integrations** permission to add a server or connection, make a connection the default, disconnect, delete, set up an integration resource, and control who can use a connection. It also lets you view and install integrations.
 - The **View Integrations** permission lets you view integrations and connect your own account (per-user OAuth).<br/><img src={useBaseUrl('img/integrations/integrations-permissions.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
-- MCP servers must be enabled for your organization.
+- MCP servers need to be enabled for your organization.
 - An account at the vendor that can create the credentials you need, such as a token, an API key, or an OAuth app.
 
 ## Anatomy of an outbound integration card

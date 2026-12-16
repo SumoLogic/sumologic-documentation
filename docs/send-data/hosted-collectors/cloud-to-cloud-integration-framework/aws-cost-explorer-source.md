@@ -15,11 +15,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Sumo Logic source for AWS Cost Explorer collects daily cost and usage data from [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/). You choose how the cost is broken down (for example by service and account, or by service and region), which [cost metrics](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-exploring-data.html) to collect, and how often the source polls.
 
 :::important
-AWS charges **$0.01 for each Cost Explorer API request**, and most settings on this Source change the number of requests. Review [AWS API cost](#aws-api-cost) before you enable more than the default cost groupings or load a long history.
+AWS charges **$0.01 for each Cost Explorer API request**, and most settings on this source change the number of requests. Review [AWS API cost](#aws-api-cost) before you enable more than the default cost groupings or load a long history.
 :::
 
 :::warning
-This version of the Source uses a new configuration schema. The `accessID`, `accessKey`, `granularity`, and `costMetrics` fields are replaced by `authentication`, `groupings`, `metrics`, and `pollingIntervalHour`. Existing sources and Terraform configurations that use the old fields are not migrated. You need to create a new AWS Cost Explorer source, and update any Terraform or JSON configurations to the new schema described in [JSON Configuration](#json-configuration).
+This version of the source uses a new configuration schema. The `accessID`, `accessKey`, `granularity`, and `costMetrics` fields are replaced by `authentication`, `groupings`, `metrics`, and `pollingIntervalHour`. Existing sources and Terraform configurations that use the old fields are not migrated. You need to create a new AWS Cost Explorer source, and update any Terraform or JSON configurations to the new schema described in [JSON Configuration](#json-configuration).
 :::
 
 ## Data collected
@@ -28,13 +28,13 @@ This version of the Source uses a new configuration schema. The `accessID`, `acc
 | :--- | :--- |
 | 12 hours (default) or 24 hours | [GetCostAndUsage (AWS Cost Explorer)](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html) |
 
-The Source collects daily cost. It does not collect forecasts, anomalies, budgets, or Reserved Instance and Savings Plans data.
+The source collects daily cost. It does not collect forecasts, anomalies, budgets, or Reserved Instance and Savings Plans data.
 
 ## Setup
 
 ### Vendor configuration
 
-Before you create the Source, complete the following in AWS.
+Before you create the source, complete the following in AWS.
 
 #### Enable Cost Explorer
 
@@ -47,7 +47,7 @@ You need to turn on Cost Explorer in the AWS account. In the AWS console, go to 
 
 #### Permissions
 
-The Source needs one read-only permission, `ce:GetCostAndUsage`. Attach the following policy to the IAM role or IAM user that the Source uses:
+The source needs one read-only permission, `ce:GetCostAndUsage`. Attach the following policy to the IAM role or IAM user that the source uses:
 
 ```json
 {
@@ -72,7 +72,7 @@ To group cost by a tag, activate the tag first in **Billing and Cost Management 
 
 #### Authentication
 
-You can use one of the following methods to give the Source access to AWS:
+You can use one of the following methods to give the source access to AWS:
 - **[Method 1: Role-based access (recommended)](#method-1-role-based-access-recommended)**
 - **[Method 2: Key access](#method-2-key-access)**
 
@@ -80,7 +80,7 @@ You can use one of the following methods to give the Source access to AWS:
 
 Role-based access uses temporary credentials, so there is no long-term secret to store or rotate. You can either create the role automatically with a CloudFormation template that Sumo Logic generates, or create it manually. For both procedures, see [Grant Access to an AWS Product](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
 
-In the **AWS Access** section of the Source, select **Role-based access**, then choose one of the following:
+In the **AWS Access** section of the source, select **Role-based access**, then choose one of the following:
 * **Generate role-based access template**. Download the CloudFormation template, create a stack from it in your AWS account, and copy the role ARN from the stack **Outputs**.
 * **Manually create an IAM Role**. Create a role that has the policy above and the following trust relationship:
 
@@ -102,27 +102,27 @@ In the **AWS Access** section of the Source, select **Role-based access**, then 
 
   Replace `<DEPLOYMENT>:<ORG_ID>` with your Sumo Logic deployment and organization ID, for example `us1:000000905A`. See [Grant Access to an AWS Product](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product) for how to find them.
 
-If you use a generated template, check that the External ID in it is the one shown for your organization. A wrong External ID causes a credentials error in the Source status.
+If you use a generated template, check that the External ID in it is the one shown for your organization. A wrong External ID causes a credentials error in the source status.
 
 ##### Method 2: Key access
 
 1. In AWS, create a dedicated IAM user and attach only the policy above. Do not reuse a personal user.
 1. Create an access key for that user and store the secret safely. AWS shows it only once. See [Create access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html).
-1. Enter the **Access Key ID** and **Secret Access Key** in the Source.
+1. Enter the **Access Key ID** and **Secret Access Key** in the source.
 
 Only long-term access keys (starting with `AKIA`) are supported. Temporary credentials (starting with `ASIA`) are not supported. Rotate the key regularly.
 
 ### Source configuration
 
-When you create an AWS Cost Explorer Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Cost Explorer source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure an AWS Cost Explorer Source:
+To configure an AWS Cost Explorer source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **AWS Cost Explorer**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you will see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it is ignored and marked as **Dropped**.
@@ -149,14 +149,14 @@ To configure an AWS Cost Explorer Source:
 
    The filters apply to every cost grouping. Filtered totals do not match the AWS console. There is no filter by service, because the list of AWS services is not fixed. To narrow by service, use the `service` field in your queries.
 1. **History and Polling**.
-   * **History (days)**. How many days of history to collect when the Source starts, from 0 to 395 (about 13 months, the Cost Explorer limit). The default of 0 collects only the most recent 7 days. See [Backfill](#backfill).
+   * **History (days)**. How many days of history to collect when the source starts, from 0 to 395 (about 13 months, the Cost Explorer limit). The default of 0 collects only the most recent 7 days. See [Backfill](#backfill).
    * **Polling Interval**. Select **Every 12 hours** (default) or **Every 24 hours**. A 24-hour interval halves the number of AWS requests.
 1. (Optional) **Processing Rules for Logs**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 ## AWS API cost
 
-AWS charges **$0.01 per Cost Explorer API request**, and each page of results is one request. The Source makes at least one series of requests for every cost grouping and tag key, on every poll. To estimate your monthly AWS cost:
+AWS charges **$0.01 per Cost Explorer API request**, and each page of results is one request. The source makes at least one series of requests for every cost grouping and tag key, on every poll. To estimate your monthly AWS cost:
 
 (number of groupings × pages per grouping) × polls per day × 30 × $0.01
 
@@ -171,31 +171,31 @@ For example, with the two default groupings, three pages each and a 12-hour inte
 | History (days) | A one-time cost when the Source starts, and again when a grouping or tag key is added. |
 | Cost Metrics | No effect. All metrics share one request. |
 
-The Source also fetches the whole previous month once a month, which adds about one series of requests per grouping per month.
+The source also fetches the whole previous month once a month, which adds about one series of requests per grouping per month.
 
 ## How the data is collected
 
 ### Rolling window
 
-Cost Explorer restates recent days: it marks them as estimated and applies credits, refunds and adjustments later. To pick up these changes, every poll fetches from 7 days before the last day it collected, up to yesterday (UTC). The current UTC day is never requested, because its data is incomplete. The newest cost you see is therefore always from the previous UTC day or earlier.
+Cost Explorer restates recent days: it marks them as estimated and applies credits, refunds, and adjustments later. To pick up these changes, every poll fetches from 7 days before the last day it collected, up to yesterday (UTC). The current UTC day is never requested, because its data is incomplete. The newest cost you see is therefore always from the previous UTC day or earlier.
 
-The Source drops records that did not change since it last sent them, so only new and changed values are sent. The record of what was sent is kept in memory only. After a restart, upgrade or crash, the 7-day window is sent once more.
+The source drops records that did not change since it last sent them, so only new and changed values are sent. The record of what was sent is kept in memory only. After a restart, upgrade or crash, the 7-day window is sent once more.
 
 ### Monthly reconciliation
 
-On the 5th of each month (UTC), or on the first poll after it, the Source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
+On day 5 of each month (UTC), or on the first poll after it, the source fetches the whole previous month again and sends it without dropping unchanged records. This delivers the final numbers after invoices, credits, refunds, and tax settle. Those records appear twice in Sumo Logic, so use the latest `collected_at` per `record_key` in your queries.
 
 Adjustments that AWS applies to a month after it closes, for a day older than 7 days, are not collected. A month total in Sumo Logic can differ slightly from the AWS console.
 
 ### Backfill
 
 Backfill collects history and runs only in these cases. It does not run again on a normal restart.
-* When the Source is first created, or when a cost grouping or tag key is added or switched on again. A grouping that was switched off loses its saved progress.
+* When the source is first created, or when a cost grouping or tag key is added or switched on again. A grouping that was switched off loses its saved progress.
 * When you raise **History (days)**. Only the missing older days are collected.
 
 Lowering **History (days)**, or changing any other setting such as filters or the polling interval, does not start a backfill. History is collected in chunks of 30 days and its progress is saved, so a restart continues where it stopped.
 
-If you widen a filter, for example by adding an account or region, only the last 7 days are collected for what was added. Older history for it is not collected. To get it, create a new Source with **History (days)** set.
+If you widen a filter, for example by adding an account or region, only the last 7 days are collected for what was added. Older history for it is not collected. To get it, create a new source with **History (days)** set.
 
 ## Data format
 
@@ -254,14 +254,14 @@ Each message is one JSON record for one group, one metric and one day. Credits a
 * A maximum of 13 months of history is available, and only daily granularity is supported.
 * Only the seven built-in groupings and up to 10 tag keys are available. Custom combinations are not.
 * The linked-account groupings return all accounts only when the credentials belong to the management account.
-* Filter values are not checked against AWS when you save the Source. An account ID or region with no cost returns nothing.
-* If the saved state of the Source is lost, the Source collects the history again and sends that range once more.
+* Filter values are not checked against AWS when you save the source. An account ID or region with no cost returns nothing.
+* If the saved state of the source is lost, the source collects the history again and sends that range once more.
 
 :::note
-Problems with credentials, permissions, or Cost Explorer not being enabled are not detected when you save the Source. They appear in the Source status after the first poll.
+Problems with credentials, permissions, or Cost Explorer not being enabled are not detected when you save the source. They appear in the source status after the first poll.
 :::
 
-## JSON Configuration
+## JSON configuration
 
 Sources can be configured using UTF-8 encoded JSON files with the [Collector Management API](/docs/api/collector-management). See [how to use JSON to configure Sources](/docs/send-data/use-json-configure-sources) for details.
 
@@ -271,7 +271,7 @@ Sources can be configured using UTF-8 encoded JSON files with the [Collector Man
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#config-parameters) | Yes | Source type specific values. |
 
-### Config Parameters
+### Config parameters
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|
@@ -313,5 +313,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
