@@ -21,7 +21,7 @@ Tomcat logs are sent to Sumo Logic through the OpenTelemetry [filelog receiver](
 This app includes [built-in monitors](#apache-tomcat-alerts). For details on creating custom monitors, refer to [Create monitors for Apache Tomcat app](#create-monitors-for-apache-tomcat-app).
 :::
 
-## Fields Created in Sumo Logic for Tomcat
+## Fields created in Sumo Logic for Tomcat
 
 The following are the [Fields](/docs/manage/fields) that will be created as part of the Tomcat App install, if not already present.
 
@@ -262,7 +262,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Overview.png' alt="Overview" />
 
-#### Visitor Locations
+#### Visitor locations
 
 The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view of Tomcat visitor geographic locations both worldwide and in the U.S. Dashboard panels also show graphic trends for visits by country over time and visits by U.S. region over time.
 
@@ -273,7 +273,7 @@ The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view o
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Visitor-Locations.png' alt="Locations" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache Tomcat - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -291,7 +291,7 @@ Top 10 Search Terms from Popular Search Engines. Displays a list of the top 10 s
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Visitor-Traffic-Insight.png' alt="Traffic Insight" />
 
-### Web Server Operations
+### Web server operations
 
 The **Apache Tomcat - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations and data for clients with high error rates, server errors over time, and non 200-response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by server, and the top URIs responsible for 404 responses.
 
@@ -309,7 +309,7 @@ Top 5 URIs Causing 404 Responses. Provides a list of the top 5 URIs with 404 res
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Web-Server-Operations.png' alt="Web Server Operations" />
 
-### Logs Timeline Analysis
+### Logs timeline analysis
 
 The **Apache Tomcat - Logs Timeline Analysis** dashboard provides a high-level view of the activity and health of Apache Tomcat servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -320,7 +320,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Logs-Timeline-Analysis.png' alt="Logs Timeline Analysis" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache Tomcat - Outlier Analysis** dashboard provides a high-level view of Apache Tomcat server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -331,7 +331,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Outlier-Analysis.png' alt="Outlier Analysis" />
 
-### Catalina Overview
+### Catalina overview
 
 The **Apache Tomcat - Catalina** dashboard provides information about events such as the startup and shutdown of the Apache Tomcat application server, the deployment of new applications, or the failure of one or more subsystems.
 
@@ -353,7 +353,7 @@ Server State Events Over Time. Shows server state events (shutdown or startup) i
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Tomcat-OpenTelemetry/Apache-Tomcat-Catalina-Overview.png' alt="Catalina Overview" />
 
-### Garbage Collection
+### Garbage collection
 
 The **Apache Tomcat - Garbage Collector** dashboard provides information on the garbage collection of the Java Virtual Machine.
 

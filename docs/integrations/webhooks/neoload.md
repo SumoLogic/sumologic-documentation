@@ -57,9 +57,9 @@ This section has instructions for collecting logs for the Sumo Logic NeoLoad web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive NeoLoad events:
+Follow the below steps to configure the hosted collector to receive NeoLoad events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Then add a [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source - for example, `webhook/neoload` - for the NeoLoad integration.
 4. Expand **Advanced Options for Logs (Optional)** section in the HTTP Source, then uncheck the **Multiline Processing** option and check **One Message Per Request**.
@@ -68,7 +68,7 @@ Follow the below steps to configure the Hosted Collector to receive NeoLoad even
 ### Vendor configuration
 
 :::note
-Users must be workspace administrators to access the webhooks.
+Users need to be workspace administrators to access the webhooks.
 :::
 
 Configure the webhook integration in NeoLoad to send events to the Sumo Logic HTTP source. Once configured, it will be triggered each time the events occur within your NeoLoad account.
@@ -136,19 +136,19 @@ The **NeoLoad - Overview** dashboard offers a comprehensive view of your perform
 
 <img src={useBaseUrl('img/integrations/webhooks/neoload_overview.png')} style={{border: '1px solid black'}} alt="NeoLoad - Overview"/>
 
-### Test Run Details
+### Test run details
 
 The **Neoload - Test Run Details** dashboard offers a comprehensive overview of performance testing initiatives, providing insights through multiple panels. It allows tracking Test Frequency, categorizing tests by Workspace and Projects, and monitoring trends in Status, Project-wise test trends, Quality status trends, and Test Scenario trends. Additionally, it provides visibility into tests correlated with Execution Time and Max#VUs, enabling in-depth analysis of test performance and informed decision-making for optimizing the testing strategy.
 
 <img src={useBaseUrl('img/integrations/webhooks/neoload_testRunDetails.png')} style={{border: '1px solid black'}} alt="Neoload - Test Run Details"/>
 
-## Upgrade/Downgrade the NeoLoad app (Optional)
+## Upgrade/Downgrade the NeoLoad app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the NeoLoad app (Optional)
+## Uninstalling the NeoLoad app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

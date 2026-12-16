@@ -44,7 +44,7 @@ By default no child orgs will be selected in the dashboard and data will be popu
 
 <ViewDashboards/>
 
-### Collector Management Overview
+### Collector Management overview
 
 The **Enterprise Audit for MSSP - Collector Management Overview** dashboard provides a high-level view of trends related to collector and source activities, collector upgrade requests, upgrade successes and failures, the number of ephemeral collectors created and deleted, and the number of clobber collectors that were deleted for child orgs.
 
@@ -57,7 +57,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Collector-Management-Overview-MSSP.png')} alt="Enterprise Audit for MSSP - Collector Management Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Collector Activities
+### Collector activities
 
 The **Enterprise Audit for MSSP - Collector Activities** dashboard provides detailed information on collector activities for child orgs, such as top users by activity and a one-day time comparison. You can also review data on recent collector activities and upgrades, and use pre-populated filters for a granular view of selected data.
 
@@ -68,7 +68,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Collector-Activities-MSSP.png')} alt="Enterprise Audit for MSSP - Collector Activities" style={{border: '1px solid gray'}} width="800" />
 
-### Collector Sources Activities
+### Collector sources activities
 
 The **Enterprise Audit for MSSP - Collector Sources Activities** dashboard provides detailed information on created, updated and deleted sources, the top collectors where sources were added, active users, and one-day time comparisons for child orgs. You can use pre-populated filters for a more granular view of selected data.
 
@@ -79,7 +79,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Collector-Sources-Activities-MSSP.png')} alt="Enterprise Audit for MSSP - Collector Sources Activities" style={{border: '1px solid gray'}} width="800" />
 
-### Data Forwarding Management Overview
+### Data Forwarding Management overview
 
 The **Enterprise Audit for MSSP - Data Forwarding Management Overview** dashboard provides an at-a-glance view of trends for destination types and the distribution of destination types, such as Amazon S3, hitachi, Syslog, and Generic REST for child orgs. Visual representations for the distribution of data forwarding destinations and data forwarding indexes are also shown.
 
@@ -91,7 +91,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Data-Forwarding-Management-Overview-MSSP.png')} alt="Enterprise Audit for MSSP - Data Forwarding Management Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Data Forwarding Destination Activities
+### Data Forwarding destination activities
 
 The **Enterprise Audit for MSSP - Data Forwarding Destination Activities** dashboard provides detailed information on data forwarding destination activities for child orgs. You can review trends for activities, their geographical locations, one-day times shift comparisons, user activity, and recent destination activities. For a more granular view of the data, you can use the pre populated filters.
 
@@ -102,7 +102,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Data-Forwarding-Destination-Activities-MSSP.png')} alt="Enterprise Audit for MSSP - Data Forwarding Destination Activities" style={{border: '1px solid gray'}} width="800" />
 
-### Data Forwarding Index Activities
+### Data Forwarding index activities
 
 The **Enterprise Audit for MSSP - Data Forwarding Index Activities** dashboard provides detailed information about data forwarding indexes that were created using partitions and scheduled views for child orgs. You can review trends, geographical locations for data forwarding index activities, one-day time shift comparisons, user activities, as well as data on disabled indexes and recent index activities. For a more granular analysis of the data, you can use the pre-populated filters.
 
@@ -113,13 +113,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/sumo-apps/Enterprise-Audit-Data-Forwarding-Index-Activities-MSSP.png')} alt="Enterprise Audit for MSSP - Data Forwarding Index Activities" style={{border: '1px solid gray'}} width="800" />
 
-## Upgrade/Downgrade the Enterprise Audit - Collector and Data Forwarding Management for MSSP app (Optional)
+## Upgrade/Downgrade the Enterprise Audit - Collector and Data Forwarding Management for MSSP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Audit - Collector and Data Forwarding Management for MSSP app (Optional)
+## Uninstalling the Enterprise Audit - Collector and Data Forwarding Management for MSSP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

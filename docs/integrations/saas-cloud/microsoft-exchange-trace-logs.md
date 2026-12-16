@@ -96,7 +96,7 @@ If you are using version 1.0.x of the [Microsoft Exchange Trace Logs C2C source]
 
 The **Microsoft Exchange Trace Logs Overview** dashboard provides a comprehensive view of email flow and performance across your Exchange environment. It highlights key metrics such as message volumes, delivery success and failure rates, and total data transmitted. The dashboard also offers insights into top senders and recipients, geo-location patterns, and inbound or outbound domain activity. Additionally, it includes trend analyses and detailed message-level information to help identify anomalies, monitor high-volume transmissions, and ensure smooth mail operations.<br/><img src={useBaseUrl('img/integrations/saas-cloud/microsoft-exchange-trace-logs-overview.png')} alt="Microsoft Exchange Trace Logs - Overview" width="900"/>
 
-### Security Overview
+### Security overview
 
 The **Microsoft Exchange Trace Logs - Security Overview** dashboard offers a focused view of email security metrics within your Exchange environment. It monitors quarantined and spam messages, delivery failure trends, and the geographic origins of emails from embargoed regions. The dashboard integrates threat intelligence to analyze sender and recipient addresses, highlighting potential risks. It also showcases top senders, recipients, domains, and subjects associated with specific entities, helping security teams quickly identify suspicious patterns, assess threats, and strengthen overall email protection.<br/><img src={useBaseUrl('img/integrations/saas-cloud/Microsoft-Exchange-Trace-Logs-Security-Overview.png')} alt="Microsoft Exchange Trace Logs - Security Overview" width="900"/>
 
@@ -120,7 +120,7 @@ import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Exchange Trace Logs app (Optional)
+## Uninstalling the Microsoft Exchange Trace Logs app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

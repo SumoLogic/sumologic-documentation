@@ -5,9 +5,9 @@ sidebar_label: Hash and Mask Rules
 description: Use hash and mask processing rules to replace an expression with the respective hash and mask strings.
 ---
 
-## OpenTelemetry Remote Management Hash Rules
+## OpenTelemetry remote management hash rules
 
-A hash rule is a processing rule that allows you to replace an expression with a hash code generated for that value. Hashed data is completely hidden (obfuscated) before being sent to Sumo Logic. This can be very useful in situations where certain types of data must not leave your premises, such as credit card numbers and Social Security numbers. Each unique value will have a unique hash code.
+A hash rule is a processing rule that allows you to replace an expression with a hash code generated for that value. Hashed data is completely hidden (obfuscated) before being sent to Sumo Logic. This can be useful in situations where certain types of data must not leave your premises, such as credit card numbers and Social Security numbers. Each unique value will have a unique hash code.
 
 The hash algorithm used is **SHA-256**.
 
@@ -86,7 +86,7 @@ Any hashing expression should be tested and verified on a sample source file bef
 
 ### Rules and limitations
 
-* The regular expression must contain exactly **one capture group** enclosed in `( )`. Values inside this capture group will be hashed. If multiple parts of the string need to be hashed, add additional hashing rules for them.
+* The regular expression needs to contain exactly **one capture group** enclosed in `( )`. Values inside this capture group will be hashed. If multiple parts of the string need to be hashed, add additional hashing rules for them.
 
 * You can use an anchor to detect specific values in your logs. Only the value within the capture group will be hashed.
 
@@ -94,13 +94,13 @@ Any hashing expression should be tested and verified on a sample source file bef
 
 * Make sure you do not specify a regular expression that matches a full log line. Doing so will hash the entire log line.
 
-* The replacement format must include `%s` exactly once to reference the hashed value.
+* The replacement format needs to include `%s` exactly once to reference the hashed value.
 
 * Do not unnecessarily match on more of the log than needed. Use precise regular expressions to ensure that only the intended sensitive information is hashed, not the surrounding context.
 
 * Each unique value will produce a unique hash code. The same input value will always produce the same hash output, allowing you to correlate occurrences while keeping the actual value hidden.
 
-## OpenTelemetry Remote Management Mask Rules
+## OpenTelemetry remote management mask rules
 
 :::note
 This document does not cover masking logs for Windows source templates. For details on masking logs for Windows, refer to [OpenTelemetry Remote Management Windows Source Template Mask Rules](/docs/send-data/opentelemetry-collector/remote-management/processing-rules/mask-rules-windows/).
@@ -196,7 +196,7 @@ Samples include:
     ```
 
 :::note
-- Masking utilizes the [replace_pattern](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md#replace_pattern) OTTL function. In this function:
+- Masking uses the [replace_pattern](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/pkg/ottl/ottlfuncs/README.md#replace_pattern) OTTL function. In this function:
    - Escape `$` as `$$` to bypass environment variable substitution logic.
    - Use `$$$` to include a literal `$`.
 - When masking strings containing special characters like double quotes (`"`) and backslashes (`\`), these characters will be escaped by a backslash when masking the logs.

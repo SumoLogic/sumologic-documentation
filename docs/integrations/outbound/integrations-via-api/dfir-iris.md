@@ -14,7 +14,7 @@ DFIR-IRIS is an open-source collaborative incident response platform that enable
 ## Actions
 
 * **Add Asset to Case** *(Notification)* - Adds an asset to an existing case for tracking and analysis.
-* **Add IOC to Case** *(Notification)* - Adds an indicator of compromise (IP address, domain, hash, etc.) to an existing case.
+* **Add IOC to Case** *(Notification)* - Adds an indicator of compromise (IP address, domain, hash and so on) to an existing case.
 * **Add Note to Case** *(Notification)* - Adds a note or comment to an existing case.
 * **Add Timeline Event** *(Notification)* - Adds a timeline event to document the chronology of an incident.
 * **Close Case** *(Notification)* - Closes an existing incident response case.
@@ -44,7 +44,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 <IntegrationsAuth/>
 
 * <IntegrationLabel/>
-* **IRIS URL**. Enter the base URL of your DFIR-IRIS instance (e.g., `https://iris.example.com`).
+* **IRIS URL**. Enter the base URL of your DFIR-IRIS instance (for example, `https://iris.example.com`).
 * **API Key**. Enter the DFIR-IRIS API key you [copied earlier](#dfir-iris-configuration).
 * <IntegrationCertificate/>
 * <IntegrationTimeout/>

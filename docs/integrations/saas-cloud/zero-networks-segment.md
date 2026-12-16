@@ -146,15 +146,15 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Network Activities
+### Network activities
 
 The **Zero Networks Segment - Network Activities** view offers a comprehensive snapshot of how users, devices, and applications communicate across the network. It tracks total source and destination devices, unique active users, connection volumes, and top domains, ports, and processes to reveal usage trends and dependencies. By correlating state, protocol, and traffic‑type distributions with geographic source and destination mapping, it highlights how data flows through internal, external, and Internet segments and helps uncover anomalies or unexpected communication paths. Consolidating these insights provides real‑time awareness of network behavior, enabling teams to validate segmentation effectiveness, identify misconfigurations, and maintain a secure, efficient, and well‑monitored network environment. <br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Zero-Networks-Segment/Zero-Networks-Segment-Network-Activities.png' alt="Zero Networks Segment Network Activities" />
 
-###  Security
+###  security
 
 The **Zero Networks Segment - Security** view provides a comprehensive picture of the organization’s threat posture and enforcement activity, unifying every indicator of risk into a single operational perspective. It tracks high‑risk connections, threat‑score distributions, and connection reasons to reveal which endpoints, users, or processes are engaging in potentially unsafe communications. Visual metrics categorize network events by threat severity, connection outcome, and justification reason, exposing patterns that signal policy violations, misconfigurations, or emerging threats. Detailed tables connect threat levels to specific destinations, processes, and users, allowing analysts to pinpoint the sources of elevated risk. Global mapping identifies traffic to and from embargoed or untrusted regions, while information on multi‑factor authentication usage and unmonitored rule creation highlights compliance gaps or policy bypasses. Together, these insights give security and operations teams real‑time awareness of exposure, enabling proactive mitigation, enforcement validation, and continuous assurance of Zero Trust segmentation controls.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Zero-Networks-Segment/Zero-Networks-Segment-Security.png' alt="Zero Networks Segment Security" />
 
-### Audits Events
+### Audits events
 
 The **Zero Networks Segment - Audits Events** view provides unified visibility into all policy, configuration, and access-control changes occurring across the Zero Networks environment. It captures every audit event from rule creation, update, and approval to enforcement source actions, linking each to the responsible actor, affected assets, and time of change. Metrics track total audits, top users, and most modified assets, while visual distributions by audit type, user role, enforcement source, and rule state reveal who is making changes and through which system components. Temporal views highlight spikes in activity, exposing patterns that may signal configuration drift or unauthorized updates. Detailed tables correlate users, assets, and actions to support fast investigation and compliance verification. By bringing policy-level governance together in one place, this view enables teams to maintain accountability, trace decision history, and ensure that every modification to Zero Trust segmentation rules aligns with organizational security and compliance standards. <br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Zero-Networks-Segment/Zero-Networks-Segment-Audit-Events.png' alt="Zero Networks Segment Audit Events" />
 
@@ -172,13 +172,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Zero Networks Segment - Destinations from Embargoed Locations` | Triggers when outbound connections are detected to destinations associated with embargoed countries or sanctioned regions. Such connections may represent policy violations or potential data exfiltration attempts. | Critical | Count > 0 |
 | `Zero Networks Segment - High Risk Connections` | Alerts when network sessions involve destinations with a threat score greater than 50 indicating known malicious infrastructure or suspicious domains that require immediate investigation. | Critical | Count > 0 |
 
-## Upgrading/Downgrading the Zero Networks Segment app (Optional)
+## Upgrading/Downgrading the Zero Networks Segment app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Zero Networks Segment app (Optional)
+## Uninstalling the Zero Networks Segment app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

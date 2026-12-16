@@ -103,14 +103,14 @@ Watch this micro lesson to learn how to connect an MCP-compatible AI client, suc
 
 MCP server access is enabled by default. An administrator can turn it on or off for your entire organization.
 
-1. In the main Sumo Logic menu, select **Administration** > **Feature Management**.
-1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/api/mcp/mcp-feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, and SOC Analyst Agent toggles" style={{border: '1px solid gray'}} width="800" />
+1. In the main Sumo Logic menu, select **Administration** > **Account** > **Feature Management**.
+1. In the **MCP Server access** row, use the **Enabled** toggle to turn the MCP server on or off.<br/><img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, Dojo AI role-based access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800" />
 
 <MSSPfeatureMgmt/>
 
 Enabling MCP Server access makes the server available for connection. Clients still authenticate with OAuth 2.0, and CIMD is enabled separately on the Policies page. See the prerequisites in [At a glance](#at-a-glance) and [How to enable CIMD for MCP clients](#how-to-enable-cimd-for-mcp-clients).
 
-Disabling the MCP server prevents MCP clients from connecting, but does not delete any data. MCP Server access is a separate setting from the **AI features** toggle, which governs Mobot and Parse Assist, and from the **SOC Analyst Agent** toggle, so you can enable or disable the MCP server independently of those capabilities.
+Disabling the MCP server prevents MCP clients from connecting, but does not delete any data. MCP Server access is a separate setting from the **AI features** toggle, which governs Mobot, Parse Assist, Dojo Studio, and all agents, so you can enable or disable the MCP server independently of those capabilities.
 
 ## How to enable CIMD for MCP clients
 
@@ -122,6 +122,31 @@ CIMD is the recommended authentication mechanism for MCP clients and is disabled
 To allow only specific MCP clients, select **Restrict to pre-registered clients only** under **OAuth Clients**, and then manually create a CIMD client for each MCP client you want to allow. For steps and CIMD URLs for common clients, see [Manually create a CIMD client](/docs/manage/security/oauth#manually-create-a-cimd-client).
 
 For how Sumo Logic implements OAuth 2.0 and CIMD in more detail, see [OAuth Client Setup](/docs/manage/security/oauth#enable-cimd).
+
+## How to securely set up MCP OAuth clients
+
+By default, Sumo Logic creates a CIMD client the first time a user connects with a new client metadata URL, and that client has all scopes. To control which MCP clients can connect and what they can do, an administrator can create each client in advance with only the scopes it needs.
+
+1. In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. Confirm that the **MCP Server access** toggle is set to **Enabled**.
+1. Go to **Administration** > **Account Security Settings** > **Policies**.
+1. Under **OAuth Clients**, select the **Enable CIMD Clients** and **Restrict to pre-registered clients only** check boxes, and then click **Save**.
+1. Go to **Administration** > **Account Security Settings** > **OAuth Clients**, and click **+ Add OAuth Client**.
+1. For **Client Type**, select **CIMD Authorization Code**.
+1. For **Client ID URL**, enter the URL of the client's metadata document. See [CIMD URLs for common clients](/docs/manage/security/oauth#manually-create-a-cimd-client).
+1. Under **Scopes**, click **Apply MCP Scopes**.
+1. Review the selected scopes, clear any that the client does not need, and then click **Save**.
+
+If your organization already has CIMD clients, [review and edit their scopes](/docs/manage/security/oauth#edit-cimd-scopes).
+
+### What permissions does an MCP access token have?
+
+The effective permissions of a token are the intersection of:
+
+* The scopes configured on the OAuth client.
+* The roles of the user who authorizes the client (role-based access control).
+* The scopes requested during authorization.
+
+A few scopes are granted whenever they are configured on the client, regardless of the user's role. See [How permissions work](/docs/manage/security/oauth#how-permissions-work).
 
 ## How to switch Sumo Logic organizations
 
@@ -538,7 +563,7 @@ Agents connected via MCP run in your own environment, not within Sumo Logic infr
 
 ### What happens if you disable the MCP server?
 
-MCP clients can no longer connect, but no data is deleted. Disabling MCP Server access does not affect Mobot, Parse Assist, or the SOC Analyst Agent, since each has its own toggle.
+MCP clients can no longer connect, but no data is deleted. Disabling MCP Server access does not affect Mobot, Parse Assist, or the agents, since they are controlled by the **AI features** toggle.
 
 ### Is customer data used to train AI models?
 
@@ -570,7 +595,7 @@ The agent needs an MCP client that supports HTTP/SSE transport and OAuth 2.0. Cl
 
 ### How do I secure access to the Sumo Logic MCP server?
 
-Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [OAuth clients](/docs/manage/security/oauth/) and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
+Access uses OAuth 2.0, and tools are scoped to the connecting user's role permissions. Administrators control whether CIMD clients are allowed and can restrict access to pre-registered clients only, and an IP allowlist policy applies to MCP requests. See [How to securely set up MCP OAuth clients](#how-to-securely-set-up-mcp-oauth-clients), [OAuth clients](/docs/manage/security/oauth/), and [How does Sumo Logic secure MCP access?](#how-does-sumo-logic-secure-mcp-access).
 
 ### How do I build guardrails for agents using MCP?
 

@@ -25,7 +25,7 @@ The OpenTelemetry collector runs on the macOS machine, and uses the [Host Metric
 This app includes [built-in monitors](#macos-alerts). For details on creating custom monitors, refer to [Create monitors for macOS app](#create-monitors-for-macos-app).
 :::
 
-## Fields Created in Sumo Logic for macOS
+## Fields created in Sumo Logic for macOS
 
 Following are the [fields](/docs/manage/fields/) which will be created as part of the macOS app install, if not already present. 
 

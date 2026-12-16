@@ -71,7 +71,7 @@ This section provides instructions for configuring log and metric collection for
 
 Sumo Logic supports collection of logs and metrics data from Kafka in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate link below based on the environment where your Kafka clusters are hosted.
+Click the appropriate link below based on the environment where your Kafka clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -83,7 +83,7 @@ Click on the appropriate link below based on the environment where your Kafka cl
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The following diagram illustrates how data is collected from Kafka in Kubernetes environments. In the following architecture, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The following diagram illustrates how data is collected from Kafka in Kubernetes environments. In the following architecture, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/kafka-k8s.png')} alt="Kafka Kubernetes" />
 
@@ -91,7 +91,7 @@ The first service in the pipeline is Telegraf. Telegraf collects metrics from Ka
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 Follow these steps to collect metrics from a Kubernetes environment:
 
@@ -103,7 +103,7 @@ Follow these steps to collect metrics from a Kubernetes environment:
      * In the input plugins section:
         * `urls` - The URL to the Kafka server. As telegraf will be run as a sidecar the `urls` should always be localhost. This can be a comma-separated list to connect to multiple Kafka servers.
      * In the tags sections, (`[inputs.jolokia2_agent.tags]` and `[inputs.disk.tags]`):
-        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of servers resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of servers resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
 **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
@@ -162,7 +162,7 @@ It should give you the following result:
  component="messaging" and messaging_system="kafka"
  ```
 
-#### Configure Logs Collection
+#### Configure logs collection
 This section explains the steps to collect Kafka logs from a Kubernetes environment.
 
 1. **Collect Kafka logs written to standard output**. If your Kafka helm chart/pod is writing the logs to standard output then follow the steps listed below to collect the logs:
@@ -172,7 +172,7 @@ This section explains the steps to collect Kafka logs from a Kubernetes environm
     `messaging_system: "kafka"` \
     `messaging_cluster: "kafka_prod_cluster01-CHANGE_ME”`
    2. Enter in values for the following parameters (marked in bold and `CHANGE_ME` above):
-      * `environment`. This is the deployment environment where the Kafka cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Kafka cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
       * **Do not modify the following values** as it will cause the Sumo Logic app to not function correctly.
       * `component: “messaging”` - This value is used by Sumo Logic apps to identify application components.
@@ -224,26 +224,26 @@ export KAFKA_JMX_OPTS="-javaagent:/opt/kafka/libs/jolokia.jar=port=8778,host=$RM
   curl http://KAFKA_SERVER_IP_ADDRESS:8778/jolokia/
   ```
 
-#### Using Telegraf and Installed Collector
+#### Using Telegraf and installed Collector
 
-We use the Telegraf Operator for Kafka metric collection and the Sumo Logic Installed Collector for collecting Kafka logs. The diagram below illustrates the components of the Kafka collection in a non-Kubernetes environment. Telegraf runs on the same system as Kafka, and uses the Kafka Jolokia input plugin to obtain Kafka metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Kafka Logs are sent to Sumo Logic Local File Source on Installed Collector.
+We use the Telegraf Operator for Kafka metric collection and the Sumo Logic installed collector for collecting Kafka logs. The diagram below illustrates the components of the Kafka collection in a non-Kubernetes environment. Telegraf runs on the same system as Kafka, and uses the Kafka Jolokia input plugin to obtain Kafka metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Kafka Logs are sent to Sumo Logic Local File Source on installed collector.
 
 This section provides instructions for configuring metrics collection for the Sumo Logic App for Kafka. Follow the instructions documented below to set up metrics collection for a given Broker in your Kafka Cluster:
 
-#### Configure Collection of Kafka Metrics
+#### Configure collection of Kafka metrics
 
-1. Configure a Hosted Collector. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. Configure a hosted collector. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source). Make a note of the **HTTP Source URL**.
 3. Install Telegraf. Follow the steps in [this document](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to install Telegraf on each Kafka Broker node.
 4. Configure and start telegraf. Create or modify the telegraf.conf file in /etc/telegraf/telegraf.d and copy and paste the text [from this file](https://sumologic-app-data.s3.amazonaws.com/Kafka/config_telegraf.conf).  
-5. Please enter values for the following parameters (marked with `CHANGE_ME`) in the downloaded file:
+5. Enter values for the following parameters (marked with `CHANGE_ME`) in the downloaded file:
 * In the input plugins section, which is `[[inputs.jolokia2_agent]]`:
-    * `urls` - In the `[[inputs.jolokia2_agent]]` section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
+    * `urls` - In the `[[inputs.jolokia2_agent]]` section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
     * In the tags sections (total 3) which is section[inputs.jolokia2_agent.tags], and [inputs.disk.tags]
-        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section:
-    * `url` - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * `url` - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
 **Do not modify these values** as they will cause the Sumo Logic apps to not function correctly:
 * `data_format` - “prometheus” In the output plugins section. In other words, this indicates that metrics should be sent in the Prometheus format to Sumo Logic.
@@ -253,16 +253,16 @@ This section provides instructions for configuring metrics collection for the Su
 
 Here is an example [telegraf.conf](https://sumologic-app-data.s3.amazonaws.com/Kafka/telegraf.conf+) file.
 
-For all other parameters please see [this doc](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md) for more properties that can be configured in the Telegraf agent globally.
+For all other parameters see [this doc](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md) for more properties that can be configured in the Telegraf agent globally.
 6. Restart Telegraf. Once you have finalized your telegraf.conf file, you can start or reload the telegraf service using instructions from their [doc](https://docs.influxdata.com/telegraf/v1.17/introduction/getting-started/#start-telegraf-service).
 
 At this point, Kafka metrics should start flowing into Sumo Logic.
 
-#### Configure Collection of Kafka Logs on each Kafka Broker node
+#### Configure collection of Kafka logs on each Kafka broker node
 
 This section provides instructions for configuring log collection for Kafka running on a non-Kubernetes environment for the Sumo Logic App for Kafka. By default, Kafka logs are stored in a log file. Perform the steps outlined below for each Kafka Broker node.
 1. Configure logging in Kafka. By default Kafka logs (server.log and controller.log) are stored in the directory: `/opt/Kafka/kafka_<VERSION>/logs`. Make a note of the above logs directory.
-2. Configure an Installed Collector. To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector.](/docs/send-data/installed-collectors)
+2. Configure an installed collector. To add an Installed collector, perform the steps as defined on the page [Configure an installed collector.](/docs/send-data/installed-collectors)
 3. Configuring a Source. To add a Local File Source source for Kafka do the following:
    1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) in the installed collector configured in the previous step.
    2. Configure the Local File Source fields as follows:
@@ -271,7 +271,7 @@ This section provides instructions for configuring log collection for Kafka runn
      * **File Path (Required).** Enter the path to your server.log and controller.log. The files are typically located in `/opt/Kafka/kafka_<VERSION>/logs/*.log`.
      * **Source Host.** Sumo Logic uses the hostname assigned by the OS unless you enter a different host name
      * **Source Category.** Enter any string to tag the output collected from this Source, such as **Kafka/Logs**. The Source Category metadata field is a fundamental building block to organize and label Sources. For details, see [Best Practices](/docs/send-data/best-practices/#good-and-bad-source-categories).
-     * **Fields.**Set the following fields. For more information on fields please see [this document](/docs/manage/fields):
+     * **Fields.**Set the following fields. For more information on fields see [this document](/docs/manage/fields):
        ```    
        component = messaging
        messaging_system = kafka
@@ -294,7 +294,7 @@ At this point, Kafka logs should start flowing into Sumo Logic.
 
 We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](https://github.com/SumoLogic/sumologic-otel-collector) for Kafka metric collection and the Filelog receiver for collecting Kafka logs. Sumo Logic OT distro runs on the same system as Kafka, and uses the Kafka Jolokia input plugin for Telegraf to obtain Kafka metrics, and the Sumo Logic exporter to send the metrics to Sumo Logic. Kafka Logs are sent to Sumo Logic using the Filelog receiver.
 
-##### Configure Collection of Kafka Metrics and Logs  
+##### Configure collection of Kafka metrics and logs  
 
 * Install sumologic-otel-collector by following the instructions for your operating system:
   * [Linux](/docs/send-data/opentelemetry-collector/install-collector/linux)
@@ -304,16 +304,16 @@ We use the Telegraf receiver of Sumo Logic OpenTelemetry Distro [Collector](http
 
 As part of collecting metrics data from Kafka, we will use the [jolokia2 input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for Telegraf to get data from otel and then send data to Sumo Logic.
 
-Create or modify config.yaml. Refer sample config [here](https://ot-distro.s3.amazonaws.com/config_kafka.yaml).
+Create or modify config.yaml. Refer to the [sample config](https://ot-distro.s3.amazonaws.com/config_kafka.yaml).
 
-* Enter Sumo Logic collection details in the section; extensions > sumologic by referring to [these](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/extension/sumologicextension) instructions. Configure details like collector name, category, install token etc.
-* Please enter values for the following parameters (marked with CHANGE_ME) in the downloaded file, reference [here](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/receiver/telegrafreceiver):
+* Enter Sumo Logic collection details in the section; extensions > sumologic by referring to [these](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/extension/sumologicextension) instructions. Configure details like collector name, category, install token and so on.
+* Enter values for the following parameters (marked with CHANGE_ME) in the downloaded file, see the [Telegraf receiver documentation](https://github.com/SumoLogic/sumologic-otel-collector/tree/main/pkg/receiver/telegrafreceiver):
     * In the receivers > telegraf > agent_config > input plugins section which is :
-        * `urls` - In the section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
+        * `urls` - In the section. The URL to the Kafka server. This can be a comma-separated list to connect to multiple Kafka servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on additional parameters for configuring the Jolokia input plugin for Telegraf.
         * In the tags sections (total 3) which is section`[inputs.jolokia2_agent.tags]`, and [inputs.disk.tags]
-            * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+            * `environment`. This is the deployment environment where the Kafka cluster identified by the value of `urls` parameter resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
             * `messaging_cluster`. Enter a name to identify this Kafka cluster. This cluster name will be shown in the Sumo Logic dashboards.
-    * In the receivers > filelog section, refer instructions [here](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.54.0/receiver/filelogreceiver):
+    * In the receivers > filelog section, refer to the [filelog receiver instructions](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.54.0/receiver/filelogreceiver):
         * include: list of kafka log files with full directory path.
     * Configure sumologic exporter and service as defined here.
 
@@ -354,7 +354,7 @@ If you're using Kafka in a Kubernetes environment, the following additional fiel
 * `pod_labels_messaging_system`
 * `pod_labels_messaging_cluster`
 
-## Viewing the Kafka Dashboards
+## Viewing the Kafka dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -363,7 +363,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 ### Kafka - Cluster Overview
 
-The **Kafka - Cluster Overview** dashboard gives you an at-a-glance view of your Kafka deployment across brokers, controllers, topics, partitions and zookeepers.
+The **Kafka - Cluster Overview** dashboard gives you an at-a-glance view of your Kafka deployment across brokers, controllers, topics, partitions, and zookeepers.
 
 Use this dashboard to:
 * Identify when brokers don’t have active controllers
@@ -548,7 +548,7 @@ Use this dashboard to:
 
 ### Kafka - Topic Overview
 
-The Kafka - Topic Overview dashboard helps you quickly identify under-replicated partitions, and incoming bytes by Kafka topic, server and cluster.
+The Kafka - Topic Overview dashboard helps you quickly identify under-replicated partitions, and incoming bytes by Kafka topic, server, and cluster.
 
 Use this dashboard to:
 
@@ -565,7 +565,7 @@ Use this dashboard to:
 
 ### Kafka - Topic Details
 
-The Kafka - Topic Details dashboard gives you insight into throughput, partition sizes and offsets  across Kafka brokers, topics and clusters.
+The Kafka - Topic Details dashboard gives you insight into throughput, partition sizes and offsets  across Kafka brokers, topics, and clusters.
 
 Use this dashboard to:
 * Monitor metrics like Log partition size, log start offset, and log segment count metrics.
@@ -600,7 +600,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 
 
-## Kafka Metrics
+## Kafka metrics
 
 Here's a list of available Kafka metrics.
 

@@ -22,7 +22,7 @@ Integration with Sumo Logic platform for monitors and Gmail notification.
 
 1. [Create an access key](/docs/manage/security/access-keys/#create-an-access-key) and copy the resulting **Access ID** and **Access Key**. Store the ID and access key (temporally) into a text editor.
    :::note
-   The ID and key won't be available again once you close the confirmation screen.
+   The ID and key will not be available again once you close the confirmation screen.
    :::
 6. Create a new Project in the [Developer Console](https://console.developers.google.com/). 
 7. In the **APIs & Services** section, navigate to **Credentials** and select **Create Credentials**: [https://console.cloud.google.com/apis/api](https://console.cloud.google.com/apis/api). 

@@ -19,18 +19,18 @@ The Sumo Logic for CIS AWS Foundations Benchmark App maps to Section 3 (Monitori
 The Sumo Logic App for CIS AWS Foundations Benchmark uses [CloudTrail](/docs/integrations/amazon-aws/cloudtrail.md) logs. For details on the specifics of which attributes are used, refer to Section 3 (Monitoring) of the [CIS AWS Benchmarks Foundation](https://d0.awsstatic.com/whitepapers/compliance/AWS_CIS_Foundations_Benchmark.pdf).
 
 
-## Collecting logs for the CIS AWS Foundation Benchmark App
+## Collecting logs for the CIS AWS foundation Benchmark app
 
-### Configure Collector and Source
+### Configure collector and source
 
 The CIS AWS Foundation Benchmark App ingests [AWS CloudTrail](/docs/integrations/amazon-aws/cloudtrail.md) data. To collect logs for the CIS AWS Foundation Benchmark App, perform the following steps:
 
-1. Add a Sumo Logic [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) to your Sumo Logic Org.
+1. Add a Sumo Logic [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) to your Sumo Logic Org.
 2. Configure an [AWS CloudTrail Source](/docs/integrations/amazon-aws/cloudtrail#collecting-logs-for-the-aws-cloudtrail-app).
 3. Set your `_sourceCategory` (example: `aws/cloudtrail`).
 
 
-## Installing the CIS AWS Foundations Benchmark App
+## Installing the CIS AWS Foundations Benchmark app
 
 Now that you have configured CIS AWS Foundation Benchmark, install the Sumo Logic App for CIS AWS Foundation Benchmark to take advantage of the preconfigured searches and dashboards to analyze your data.
 
@@ -41,7 +41,7 @@ import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 For context regarding the CIS AWS Foundation Benchmark App, check out this [blog](https://www.sumologic.com/blog/cis-aws-foundations-benchmark-monitoring/) where we describe the monitoring controls.
 
 
-## Viewing the CIS AWS Foundations Benchmark Dashboards
+## Viewing the CIS AWS Foundations Benchmark dashboards
 
 
 ### CIS AWS Foundations Benchmark App - Change Control

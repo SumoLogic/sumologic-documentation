@@ -18,7 +18,7 @@ If you received the following error while deploying the ARM template: **The Reso
 To redeploy, do the following steps:
 
 1. Go to the resource group where the deployment failed.
-1. Click on **Deployments** under **Settings**, and then click on **Microsoft.Template**(last deployment) in the next window.
+1. Click **Deployments** under **Settings**, and then click **Microsoft.Template**(last deployment) in the next window.
 1. Click **Redeploy**, provide the required fields, and click **Purchase**. You should see the successful deployment notification.<br/><img src={useBaseUrl('img/send-data/Azure_ARM-template-troubleshoot.png')} alt="Deployment notification" style={{border: '1px solid gray'}} width="800" />
 
 If you get namespace invalid error make sure it follows the naming convention specified in this [doc](https://docs.microsoft.com/en-us/rest/api/servicebus/create-namespace).
@@ -67,7 +67,7 @@ Make sure that the resources you created in the Collect Logs from Azure Blob Sto
 1. In the left pane of the Azure Portal, click **AppServices**, and search for “SUMOBRTaskConsumer”. You should find the `“SUMOBRTaskConsumer\<random-string\>”` Function App and click it.
 1. Click the **Application settings** link. Check that the value of the **SumoLogEndpoint** field matches the HTTP source URL.
 
-## Verify Blob Create Events are getting published
+## Verify blob create events are getting published
 
 1. Click **All Services**. Go to Event Grid Subscription services.
 1. Select Storage Account and region from the dropdown.
@@ -84,24 +84,24 @@ To verify that events are appearing in your event hub:
 1. Click the **Messages** link.
 1. Message summary information appears below the chart. Check that the **Incoming Messages** count is greater than zero.<br/><img src={useBaseUrl('img/send-data/eventhub-messages-metrics.png')} alt="Event Hub messages metrics" style={{border: '1px solid gray'}} width="800" />
 
-## Verify Service Bus Queue is receiving tasks
+## Verify Service Bus queue is receiving tasks
 
-Go to Service Bus Service from the Azure portal and click on `SUMOBRTaskQueueNamespace\<unique string>` Service Bus Namespace. Check that the incoming messages count is greater than zero.
+Go to Service Bus Service from the Azure portal and click `SUMOBRTaskQueueNamespace\<unique string>` Service Bus Namespace. Check that the incoming messages count is greater than zero.
 
 <img src={useBaseUrl('img/send-data/service-bus-metrics.png')} alt="Service bus metrics" style={{border: '1px solid gray'}} width="800" />
 
-## Verify Azure Function is not getting Failed
+## Verify Azure Function is not getting failed
 
 1. Go to Function App.
 1. Go to Application Insights.<br/><img src={useBaseUrl('img/send-data/app-insights.png')} alt="App insights" style={{border: '1px solid gray'}} width="800" />
 1. Go to Failures section.<br/><img src={useBaseUrl('img/send-data/failures.png')} alt="Failures" style={{border: '1px solid gray'}} width="800" />
-1. Click on the Function Name under Operation Name
-1. In the top 3 exception types, click on the count it will open a sample exception.
-1. Click on any exception it will open an end to end transaction details page where you can click on View all telemetry to view all the logs for that execution.<br/><img src={useBaseUrl('img/send-data/end-transaction.png')} alt="End transaction" style={{border: '1px solid gray'}} width="800" />
+1. Click the Function Name under Operation Name
+1. In the top 3 exception types, click the count it will open a sample exception.
+1. Click any exception it will open an end to end transaction details page where you can click View all telemetry to view all the logs for that execution.<br/><img src={useBaseUrl('img/send-data/end-transaction.png')} alt="End transaction" style={{border: '1px solid gray'}} width="800" />
 
 ## Verify with Live Tail
 
-In Sumo Logic, open a Live Tail tab and run a search to verify Sumo Logic is receiving events. Search by the source category you assigned to the HTTP Source that receives the log data, for example: `_sourceCategory="azure/ad"`
+In Sumo Logic, open a Live Tail tab and run a search to verify Sumo Logic is receiving events. Search by the source category you assigned to the HTTP source that receives the log data, for example: `_sourceCategory="azure/ad"`
 
 For more information about using Live Tail, see [Sumo Logic Live Tail](/docs/search/live-tail).
 

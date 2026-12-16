@@ -14,7 +14,7 @@ MCP servers are published by the vendor and offer their tools using MCP. You con
 Ensure you have the following permissions enabled:
 - The **Manage Integrations** permission to add a server or connection, make a connection the default, disconnect, delete, set up an integration resource, and control who can use a connection. It also lets you view and install integrations.
 - The **View Integrations** permission lets you view integrations and connect your own account (per-user OAuth).<br/><img src={useBaseUrl('img/integrations/integrations-permissions.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="300" />
-- MCP servers must be enabled for your organization.
+- MCP servers need to be enabled for your organization.
 - An account at the vendor that can create the credentials you need, such as a token, an API key, or an OAuth app.
 
 ## Open the Integrations tab
@@ -90,13 +90,13 @@ Click any connection row to open its panel for a detailed view and a list of too
 
 ## Add a custom MCP server
 
-You can add a custom MCP server of your own. A custom server's URL must be a public HTTPS address.
+You can add a custom MCP server of your own. A custom server's URL needs to be a public HTTPS address.
 
 Use this for a server that is not in the catalog, such as one your own team runs.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu, select **App Catalog > Integrations > Outbound Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="integrations-tab" style={{border: '1px solid gray'}} width="700" />
 1. Click the **+ Add Custom** dropdown and then select **MCP Server**. The **Add Custom MCP Server** form opens.
-1. **Name**. Enter a name for the server. Each server name must be unique in your organization.
-1. **MCP Server URL**. Enter the MCP Server URL, for example `https://mcp.example.com/mcp`. The URL must be an HTTPS address that Sumo Logic can reach over the internet. Addresses on private networks are rejected.
+1. **Name**. Enter a name for the server. Each server name needs to be unique in your organization.
+1. **MCP Server URL**. Enter the MCP Server URL, for example `https://mcp.example.com/mcp`. The URL needs to be an HTTPS address that Sumo Logic can reach over the internet. Addresses on private networks are rejected.
 1. **Connection Name**. Enter a name for this connection, for example `Production`. A server can have several connections.
 1. Under **Authentication configuration**, choose an **Authentication method** and complete the fields that appear. See [Authentication methods](#authentication-methods).
 1. Click **Connect**.
@@ -145,7 +145,7 @@ Enter the OAuth endpoints yourself. Use this method if discovery fails or finds 
 1. Enter the **Authorization URL**, **Token URL**, and (optional) **Revocation URL** from the vendor's platform.
 1. Under **Grant Type**, select one of the following options:
     - **Client Credentials**. Use server-to-server authentication for AI agents and background automation that access MCP servers without user context. All users who access the connection share the application's identity.
-    - **Authorization code**. Use per-user authentication when actions need to run with each user's own permissions. Each user must authorize access using their vendor account after the connection is saved. For more information, see [Connect your account](#connect-your-account-per-user-oauth).
+    - **Authorization code**. Use per-user authentication when actions need to run with each user's own permissions. Each user needs to authorize access using their vendor account after the connection is saved. For more information, see [Connect your account](#connect-your-account-per-user-oauth).
         :::info
         Only one OAuth 2.0 (Authorization Code) connection is allowed per MCP server. To use a different connection, delete the existing one and configure a new connection.
         :::
@@ -159,7 +159,7 @@ Enter the OAuth endpoints yourself. Use this method if discovery fails or finds 
 
 A **Grant Type** is the OAuth 2.0 (Authorization code) flow your app uses to get an access token from the service. It decides who the token represents, either the app itself or each individual user.
 
-With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 2.0](#oauth-20) method, saving the server is not enough. Each person must connect their own account before they can use its tools.
+With the grant type as [**Authorization Code**](#method-2-manual) in the [OAuth 2.0](#oauth-20) method, saving the server is not enough. Each person needs to connect their own account before they can use its tools.
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the integrations, in the main Sumo Logic menu select **App Catalog > Integrations > Outbound Integrations**.
 1. Open the server and click **Connect**.
@@ -205,7 +205,7 @@ Register the URL for your deployment at the vendor before you click **Connect** 
 |:--|:--|
 | Saving a server fails with a connection error | The URL is correct, uses HTTPS, and is reachable from the internet. The credential has the right permissions. |
 | The connection stays **Not Connected** | Per-user OAuth connections stay not connected until someone clicks **Connect** and approves access. |
-| The OAuth app rejects the redirect URL | The URL registered at the vendor must match your deployment's URL exactly. Some vendors accept only URLs they have approved. |
+| The OAuth app rejects the redirect URL | The URL registered at the vendor needs to match your deployment's URL exactly. Some vendors accept only URLs they have approved. |
 | Tools fail, or you are asked to connect again right after connecting | Connect again. If it persists, check the granted scopes and that the vendor issued a refresh token. |
 | A tool says access to a site or workspace was not granted | The grant is limited to what you approved. Connect again and select the right site or workspace. |
 | A shared credential stopped working | It may have expired or been revoked. Add a connection with a new credential and delete the old one. |

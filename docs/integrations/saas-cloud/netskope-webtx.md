@@ -144,7 +144,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Netskope WebTx - Overview** dashboard provides insights into web transaction data, helping you monitor, analyze, and secure your web traffic. It includes key metrics like total web transactions, average transaction time, and network performance. The dashboard highlights the most active users, breaks down transactions by operating system, and shows regional patterns through geographic distributions. It also categorizes transactions by log type and status, monitors top domains and hosts, and tracks popular transaction methods. With recent transaction data, the dashboard is a valuable tool for both operational management and strategic planning.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Netskope+WebTx/Netskope+WebTx+-+Overview.png' alt="Netskope WebTx Overview" />
 
-### Security Overview
+### Security overview
 
 The **Netskope WebTx - Security Overview** dashboard provides a strategic view of web transaction security for network administrators and security teams. It aggregates key security metrics to identify high-risk activities, such as transactions with embargoed locations, unauthorized access attempts, and unusual request latency. The dashboard also monitors access patterns to cloud storage from risky countries, potential data exfiltration, and trends in data uploads and downloads, helping safeguard against data breaches and improve compliance and security strategies.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Netskope+WebTx/Netskope+WebTx+-+Security+Overview.png' alt="Netskope WebTx Security Overview" />
 
@@ -165,13 +165,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Netskope WebTx - Suspicious Login from Unusual Location` | This alert is triggered when unauthorized user access or account compromise are detected. Logins from geographic locations that deviate from the usual user patterns are flagged. | Critical | Count > 1|
 | `Netskope WebTx - Unauthorized Access Attempts` | This alert is triggered when failed login attempts or resource access are detected. This highlights potential breaches using status codes like "401 Unauthorized" and unusual frequent attempts from a single IP. | Critical | Count > 2|
 
-## Upgrading/Downgrading the Netskope WebTx app (Optional)
+## Upgrading/Downgrading the Netskope WebTx app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Netskope WebTx app (Optional)
+## Uninstalling the Netskope WebTx app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

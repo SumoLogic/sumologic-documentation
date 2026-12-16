@@ -26,18 +26,18 @@ When you upload the template to AWS, it creates the AWS resources described in t
 
 To collect Amazon CloudWatch Logs using a CloudFormation template, follow the below instructions.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 :::important
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
 :::
 
 ## Step 2: Download the CloudFormation template
 
-Download the `dlq_lambda_cloudformation.template.yaml` CloudFormation template [here](https://raw.githubusercontent.com/SumoLogic/sumologic-aws-lambda/refs/heads/main-v3x/cloudwatchlogs-with-dlq/dlq_lambda_cloudformation.template.yaml).
+Download the [`dlq_lambda_cloudformation.template.yaml` CloudFormation template](https://raw.githubusercontent.com/SumoLogic/sumologic-aws-lambda/refs/heads/main-v3x/cloudwatchlogs-with-dlq/dlq_lambda_cloudformation.template.yaml).
 
 ## Step 3: Tailor the CloudFormation template
 
@@ -45,7 +45,7 @@ Before you upload the CloudFormation template, there are some optional configur
 
 If you want to use the CloudFormation Template as is, proceed to [Create a stack on the AWS CloudFormation console](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#step-4-create-a-stack-on-the-aws-cloudformation-console).
 
-### Configure environment variables for Lambda functions (Optional)
+### Configure environment variables for Lambda functions (optional)
 
 To customize `_sourceCategory`, `_sourceHost`, `_sourceName` or add additional fields you need to configure environment variables for Lambda functions​.
 
@@ -74,7 +74,7 @@ Environment:
 ### Configure threshold for DeadLetterQueue
 
 :::note
-If you don’t want to use the `SumoCWSpilloverAlarm`, as described below in [Remove alarm resources](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), you can skip this step.
+If you do not want to use the `SumoCWSpilloverAlarm`, as described below in [Remove alarm resources](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), you can skip this step.
 :::
 
 In the CloudFormation template, define the number of messages in the Dead Letter Queue that will trigger the SumoCWSpilloverAlarm, using the `Threshold` attribute in the alarm definition.  
@@ -100,7 +100,7 @@ SumoCWSpilloverAlarm:
         - SumoCWEmailSNSTopic
 ```
 
-### Remove alarm resources (Optional)
+### Remove alarm resources (optional)
 
 If you do not want the `SumoCWSpilloverAlarm` alarm to be created, remove the definitions of the `SumoCWEmailSNSTopic` and `SumoCWSpilloverAlarm` resources from the CloudFormation template. Delete the sections shown below.
 
@@ -142,7 +142,7 @@ SumoCWSpilloverAlarm:
    * **EmailID** (Optional) Used for alerts.
    * **IncludeLogGroupInfo.**  Set to true to include loggroup/logstream values in logs. The default value is False. For AWS Lambda Logs **IncludeLogGroupInfo** must be set to **True**; for VPC Flow Logs it's optional. 
    * **LogFormat.** For VPC logs, choose either VPC-JSON (JSON format) or VPC-RAW (raw messages). The default value is Others. 
-   * **LogStreamPrefix** (Optional) Enter comma separated list of logStream name prefixes to filter by logStream. Please note this is separate from a logGroup. This is used to only send certain logStreams within a CloudWatch logGroup(s).  LogGroup(s) still need to be subscribed to the created Lambda function (`SumoCWLogsLambda-<Auto-Genereted-Suffix>`), regardless of what is input for this value.
+   * **LogStreamPrefix** (Optional) Enter comma separated list of logStream name prefixes to filter by logStream. Note this is separate from a logGroup. This is used to only send certain logStreams within a CloudWatch logGroup(s).  LogGroup(s) still need to be subscribed to the created Lambda function (`SumoCWLogsLambda-<Auto-Genereted-Suffix>`), regardless of what is input for this value.
 
     :::note
     LogStreamPrefix field does not accept special characters (`[|\\{}()[\]^$+*?.-]`). For example, you can use the comma-separated list like test-name, test-logs as the LogStream name prefixes.
@@ -155,12 +155,12 @@ SumoCWSpilloverAlarm:
 After few minutes you will see `CREATE_COMPLETE` in the Status column.
 
 :::note
-This solution only ingests log messages to Sumo Logic. If you want to include log levels (such as INFO, DEBUG, etc.) to Sumo Logic, find and update the regex in [Lambda code](https://github.com/SumoLogic/sumologic-aws-lambda/blob/main/cloudwatchlogs-with-dlq/cloudwatchlogs_lambda.js#L14) deployed in your AWS account with
+This solution only ingests log messages to Sumo Logic. If you want to include log levels (such as INFO, DEBUG, and so on) to Sumo Logic, find and update the regex in [Lambda code](https://github.com/SumoLogic/sumologic-aws-lambda/blob/main/cloudwatchlogs-with-dlq/cloudwatchlogs_lambda.js#L14) deployed in your AWS account with
 <br/>`var consoleFormatRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z\s(\w+?-\w+?-\w+?-\w+?-\w+)\s/;`
 :::
 
 :::important
-If you're using an existing log group or if you don’t want to send logs to the default group **SumoCWLogGroup** then you must do one of the following:
+If you're using an existing log group or if you do not want to send logs to the default group **SumoCWLogGroup** then you need to do one of the following:
 * [Manually subscribe the **SumoCWLogsLambda** to an existing CloudWatch Log Group](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs)
 * [Manually create a subscription filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html)
 * [Auto-Subscribe AWS Log Groups to a Lambda Function](../autosubscribe-arn-destination.md).

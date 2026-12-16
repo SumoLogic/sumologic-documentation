@@ -42,7 +42,7 @@ The Sumo Logic app for MySQL assumes the default MySQL Error log file format for
 - MySQL Replication is based on logs from the MySQL Error log format.
 - MySQL Slow Queries is based on logs from the MySQL Slow Queries log format.
 
-The MySQL app dashboards dependent on error logs are based on the message types ERROR, NOTE, Warning, and Info. For more details on the MySQL log file format, see [here](http://dev.mysql.com/doc/refman/5.5/en/server-logs.html).
+The MySQL app dashboards dependent on error logs are based on the message types ERROR, NOTE, Warning, and Info. For more details on the MySQL log file format, see [MySQL server logs](http://dev.mysql.com/doc/refman/5.5/en/server-logs.html).
 
 ## Fields creation in Sumo Logic for MySQL
 
@@ -57,11 +57,11 @@ Following are the [fields](/docs/manage/fields/) which will be created as part o
 
 ### For metric collection
 
-For metrics collection, you can find the prerequisites [here](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/mysqlreceiver#prerequisites).
+For metrics collection, you can find the prerequisites in [MySQL receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/mysqlreceiver#prerequisites).
 
 ### For log collection
 
-Configure MySQL to log to a local file(s). MySQL logs written to a log file can be collected via the Local File Source of a Sumo Logic Installed Collector. To configure the MySQL log file(s), locate your local my.cnf configuration file in the database directory.
+Configure MySQL to log to a local file(s). MySQL logs written to a log file can be collected via the Local File Source of a Sumo Logic installed collector. To configure the MySQL log file(s), locate your local my.cnf configuration file in the database directory.
 
 1. Open `my.cnf` in a text editor.
 2. Set the following parameters in the `[mysqld]` section:
@@ -187,7 +187,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MySql-OpenTelemetry/MySQL-Overview.png' alt="Overview" />
 
-### Error Logs
+### Error logs
 
 The **MySQL - Error Logs** dashboard provides insight into database error logs by specifically monitoring database shutdown/start events, errors over time, errors, warnings, and crash recovery attempts.
 
@@ -200,9 +200,9 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MySql-OpenTelemetry/MySQL-Error-Logs.png' alt="Error Logs" />
 
-### Failed Logins
+### Failed logins
 
-The **MySQL - Failed Logins** dashboard provides insights into all failed login attempts by location, users and hosts.
+The **MySQL - Failed Logins** dashboard provides insights into all failed login attempts by location, users, and hosts.
 
 Use this dashboard to:
 
@@ -221,7 +221,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MySql-OpenTelemetry/MySQL-Replication.png' alt="Replication" />
 
-### Slow Queries
+### Slow queries
 
 The **MySQL - Slow Queries** dashboard provides insights into all slow queries executed on the database.
 
@@ -237,7 +237,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/MySql-OpenTelemetry/MySQL-Slow-Queries.png' alt="Slow Queries" />
 
-### Performance and Resource Metrics
+### Performance and resource metrics
 
 The **MySQL - Performance and Resource Metrics** dashboard allows you to monitor the performance and resource usage of your database clusters.
 

@@ -44,7 +44,7 @@ _sourceCategory = Labs/PaloAltoNetworksv10 TRAFFIC
 
 ## Prerequisites
 
-You must have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
+You need to have Palo Alto Networks Web administrative user permissions to successfully complete these tasks.
 
 ## Collecting logs for Palo Alto Firewall 9
 
@@ -62,7 +62,7 @@ In this step, you configure a hosted collector with a Cloud Syslog source that w
 
 To configure a hosted collector with a Cloud Syslog source, do the following:
 
-1. Sign in to Sumo Logic and [create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Sign in to Sumo Logic and [create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Create a [Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source) on the hosted collector, specifying the following:
    * Enter a Source Name.
    * Provide a Source Category: **NW/PAN/V9**
@@ -189,13 +189,13 @@ The **Palo Alto 9 - Security Monitoring - TRAFFIC Log Overview** dashboard provi
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Palo-Alto-Security-Monitoring-TRAFFIC-Log-Overview.png')} alt="Palo Alto 9 Security Dashboards" />
 
-## Upgrade/Downgrade the PAN Firewall 9 Security app (Optional)
+## Upgrade/Downgrade the PAN Firewall 9 Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PAN Firewall 9 Security app (Optional)
+## Uninstalling the PAN Firewall 9 Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

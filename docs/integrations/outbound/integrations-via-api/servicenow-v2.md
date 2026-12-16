@@ -6,8 +6,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/servicenow-v2.png')} alt="servicenow" width="100"/>
 
-***Version: 2.7  
-Updated: April 30, 2026***
+***Version: 2.7.2  
+Updated: December 16, 2026***
 
 ServiceNow V2 SaaS is for technical management support - create, update, and gather ServiceNow ticket information.
 
@@ -102,6 +102,7 @@ Ticketing System
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v2.7.2 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v2.7 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v2.6 | Jan 13, 2025 | Modified the hint for the **query** field because it was misleading. |
 | v2.5 | May 31, 2024 | Fixed an issue in the **Create Ticket** and **Update Ticket** actions in which the JSON Query field was not visible. |

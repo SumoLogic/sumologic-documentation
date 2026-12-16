@@ -76,10 +76,10 @@ For information about our newer app for Amazon Inspector, which leverages findin
 This section provides instructions for configuring data collection for the Amazon Inspector App.
 
 
-### Step 1: Configure Collection in Sumo Logic
+### Step 1: Configure collection in Sumo Logic
 
 To collect data for the Amazon Inspector App, do the following:
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 
@@ -95,7 +95,7 @@ On Amazon Inspector, perform these tasks under the same AWS region:
 Details are provided in the following sections.
 
 
-### Step 3: Create an Amazon SNS Topic
+### Step 3: Create an Amazon SNS topic
 
 1. Log in to the Amazon Console.
 2. Click Services. In the dropdown go to **Application Integration > Simple Notification Service** (SNS).
@@ -137,7 +137,7 @@ Details are provided in the following sections.
 6. Click **Save**.
 
 
-#### Step 5: Create a Role
+#### Step 5: Create a role
 
 1. In the Amazon Console, click Services. In the opened dropdown, go to **Security, Identity & Compliance > IAM**.
 2. Select **Roles** on the left side. A new window open, click the **Create role** button.
@@ -147,7 +147,7 @@ Details are provided in the following sections.
 6. Select **Next: Review** button.
 7. In the **Review** section, Enter the role name **Lambda-Inspector** and click the **Create role** button.
 
-#### Step 6: Create a Lambda Function
+#### Step 6: Create a Lambda function
 
 1. In the Amazon Console, click Services. In the opened dropdown, go to **Compute > Lambda**.
 2. Click **Create function** button.
@@ -222,13 +222,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Persistent Findings.** Displays persistent findings in a table chart, including details on the finding title, template, finding severity, and number of runs for the last seven days.
 
-## Upgrade/Downgrade the Amazon Inspector Classic app (Optional)
+## Upgrade/Downgrade the Amazon Inspector Classic app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Inspector Classic app (Optional)
+## Uninstalling the Amazon Inspector Classic app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

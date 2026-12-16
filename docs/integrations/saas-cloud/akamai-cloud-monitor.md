@@ -115,7 +115,7 @@ _sourceCategory=akamai waf denyRules reqHost
 | transpose row _timeslice column host
 ```
 
-## Collect Logs for Akamai Cloud Monitor
+## Collect logs for Akamai Cloud Monitor
 
 This procedure explains how to collect logs from Akamai Cloud Monitor and ingest them into Sumo Logic.
 
@@ -125,12 +125,12 @@ This procedure explains how to collect logs from Akamai Cloud Monitor and ingest
 Akamai Cloud Monitor is the service that generates transactional information for your Akamai CDN. To enable Cloud Monitor in your Akamai environment, use the instructions at: [https://techdocs.akamai.com/property-mgr/docs/cloud-monitor-instrumentation](https://techdocs.akamai.com/property-mgr/docs/cloud-monitor-instrumentation)
 
 
-### Configure a Collector
+### Configure a collector
 
-In Sumo Logic, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+In Sumo Logic, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 
-### Configure a Source
+### Configure a source
 
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 2. Configure the Source Fields as follows:
@@ -163,7 +163,7 @@ Save the URL endpoint that is generated for your HTTP Source. You will use it to
 10. Set the HTTPS port to `443`.
 
 
-### Field Extraction Rules
+### Field extraction rules
 
 Field Extraction Rules (FERs) tell Sumo Logic which fields to parse out automatically. For instructions, see [Create a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -209,7 +209,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Top Error-Causing URLs.** Displays the URLs that have produced the most errors in the last 15 minutes and counts the errors in a bar chart.
 
 
-### Origin Performance
+### Origin performance
 
 <img src={useBaseUrl('img/integrations/saas-cloud/akamai_app_origin.png')} alt="akamai_cloud_monitor dashboard" />
 
@@ -232,7 +232,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Top Error-Causing URLs.** Displays the URLs that have produced the most errors in the last 15 minutes and counts the errors in a bar chart.
 
 
-### Quality of Service
+### Quality of service
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Akamai-QOS.png')} alt="akamai_cloud_monitor dashboard" />
 
@@ -289,13 +289,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Attacks (Individual Warn/Deny Events).** Uses a geo lookup operator to provide information on individual warn and deny events by IP address for the last hour and displays them on a map of the world.
 
-## Upgrade/Downgrade the Akamai Cloud Monitor app (Optional)
+## Upgrade/Downgrade the Akamai Cloud Monitor app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Akamai Cloud Monitor app (Optional)
+## Uninstalling the Akamai Cloud Monitor app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

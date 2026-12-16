@@ -80,14 +80,14 @@ _sourceCategory=Labs/windows-jsonformat ( "Audit Policy Change" or "System audit
 
 This section provides instructions on configuring log collection for the Windows JSON App so that logs are collected from the Microsoft Windows Event Log and ingested into Sumo Logic.
 
-### Configure a Collector and Source
+### Configure a collector and source
 
 To configure a collector and source, do the following:
 
 1. Configure an [Installed Windows collector](/docs/send-data/installed-collectors/windows) through the user interface or from the command line.
 2. Configure either a local or remote Windows Event Log source. To configure a Windows Event Log source set the following:
   * **Event Format.** Select **Collect using JSON format**. Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.<br/><img src={useBaseUrl('img/integrations/microsoft-azure/Event_Format.png')} alt="Windows JSON" />
-  * **Event Collection Level.** When JSON format is selected you have to select Complete Message from the dropdown. **Complete Message** will ingest the entire event content, along with metadata.<br/><img src={useBaseUrl('img/integrations/microsoft-azure/Event_collection_Level.png')} alt="Windows JSON" />
+  * **Event Collection Level.** When JSON format is selected you need to select Complete Message from the dropdown. **Complete Message** will ingest the entire event content, along with metadata.<br/><img src={useBaseUrl('img/integrations/microsoft-azure/Event_collection_Level.png')} alt="Windows JSON" />
 
 For more information on local or remote Windows Event Log Source configuration, refer to [Local Windows Event Log Source](/docs/send-data/installed-collectors/sources/local-windows-event-log-source) and [Remote Windows Event Log Source](/docs/send-data/installed-collectors/sources/remote-windows-event-log-source).
 
@@ -127,7 +127,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Windows_Default.png')} alt="Windows JSON dashboards" />
 
-### Login Status
+### Login status
 
 The **Windows - Login Status** dashboard provides information about successful and failed logins, successful Remote Desktop Protocol (RDP) reconnects, and failed login outliers.
 
@@ -138,7 +138,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/microsoft-azure/Windows_LoginStatus.png')} alt="Windows JSON dashboards" />
 
-### Event Errors
+### Event errors
 
 The **Windows - Event Errors** dashboards provide insights into error keyword trends and outliers.
 
@@ -177,13 +177,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Windows 2012+ (Classic) - Firewall Rule Modified` | This alert is triggered when a Windows Firewall rule is added, modified, or deleted. Unauthorized firewall changes may indicate an attacker attempting to open access to the system or exfiltrate data. | Count > 0 | Count &lt;= 0 |
 | `Windows 2012+ (Classic) - User Account Deleted` | This alert is triggered when a user account is deleted. This could indicate unauthorized administrative activity or an insider threat attempting to disrupt operations. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Windows JSON app (Optional)
+## Upgrade/Downgrade the Windows JSON app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Windows JSON app (Optional)
+## Uninstalling the Windows JSON app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
