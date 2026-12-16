@@ -7,8 +7,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/zscaler.png')} alt="Zscaler icon" width="80"/>
 
-**Version: 1.8.1  
-Updated: December 15, 2026**
+**Version: 1.8.2  
+Updated: December 16, 2026**
 
 Zscaler Internet Access is a cloud native [security service edge (SSE)](https://www.zscaler.com/solutions/zscaler-security-service-edge) solution that builds on a [decade of secure web gateway leadership](https://www.zscaler.com/gartner-magic-quadrant-secure-web-gateways-2020). Offered as a scalable SaaS platform from the world’s largest security cloud, it replaces legacy network security solutions to stop advanced attacks and prevent data loss with a comprehensive zero trust approach.
 
@@ -65,7 +65,7 @@ For information about Zscaler, see [Zscaler documentation](https://help.zscaler.
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.8.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
+| v1.8.2 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.8 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.7 | August 29, 2025 | Updated exception handling for better error messages across all the actions and the integration file. |
 | v1.6 | March 20, 2024 | Added a new field to the **Add URL To Category** and **Remove URL From Category** actions for use with custom URL categories. |

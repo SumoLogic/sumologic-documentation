@@ -6,8 +6,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/proofpoint-tap.png')} alt="Proofpoint TAP icon" width="100"/>
 
-***Version: 1.3.1  
-Updated: December 15, 2026***
+***Version: 1.3.2  
+Updated: December 16, 2026***
 
 Proofpoint Targeted Attack Protection (TAP) integration which protects against and provides additional visibility into phishing and other malicious attacks.
 
@@ -52,7 +52,7 @@ For information about Proofpoint, see the [Proofpoint website](https://www.proof
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.3.1 | December 15, 2026 | Improved field hints for the integration and its actions. |
+| v1.3.2 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.3 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.1, v1.2 | March 31, 2023 | Refined the integration. |
 | | February 4, 2022 | Initial release of the Proofpoint TAP integration. |
