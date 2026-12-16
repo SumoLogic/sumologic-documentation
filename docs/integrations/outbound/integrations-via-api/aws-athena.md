@@ -6,19 +6,19 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/aws.png')} alt="AWS Athena icon" width="50"/>
 
-***Version: 1.3  
-Updated: July 23, 2026***
+***Version: 1.4.0  
+Updated: December 18, 2026***
 
 Amazon Athena is a cloud-based service that enables you to run SQL queries on data stored in Amazon S3 without the need to set up any infrastructure. It is a serverless, pay-per-query service that makes it easy to analyze large amounts of data.
   
-* **Run Query** *(Enrichment)* - The action runs the SQL query statements contained in the Query and retrieve the results from the query.
+* **Run Query** *(Enrichment)* - Runs the SQL query statements contained in the query, waits for the query to finish (up to 30 minutes), and returns the results.
 * **Start Query** *(Enrichment)* - Start a query execution.
 * **Get Query Execution** (*Enrichment*) - Returns the details of a single query execution or a list of up to 50 query executions.
-* **Get Query Results** *(Enrichment)* - Streams the results of a single query execution specified by the Query Execution ID.
+* **Get Query Results** *(Enrichment)* - Streams the results of a single query execution specified by the Query Execution ID. Supports pagination with the optional **Limit** field (up to 1,000) and the `NextToken` output.
 * **Cancel Query** (*Enrichment*) - Stops a query execution.
-* **List Databases** (*Enrichment*) - Lists the databases in the specified data catalog.
-* **List Workgroups** *(Enrichment)* - Lists available workgroups for the account.
-* **List Table Metadata** (*Enrichment*) - Lists the metadata for the tables in the specified data catalog database.
+* **List Databases** (*Enrichment*) - Lists the databases in the specified data catalog. Supports pagination with the optional **Limit** field (up to 50) and the `NextToken` output.
+* **List Workgroups** *(Enrichment)* - Lists available workgroups for the account. Supports pagination with the optional **Limit** field (up to 50) and the `NextToken` output.
+* **List Table Metadata** (*Enrichment*) - Lists the metadata for the tables in the specified data catalog database. Supports pagination with the optional **Limit** field (up to 50) and the `NextToken` output.
 
 ## Amazon Athena configuration
 
@@ -87,6 +87,10 @@ For information about Amazon Athena, see [Athena documentation](https://docs.aws
   s3:ListBucket
 ```
 
+## Pagination
+
+The **List Databases**, **List Workgroups**, **List Table Metadata**, and **Get Query Results** actions return one page of results per call. Use the optional **Limit** field to set the page size. The maximum is 50 for **List Databases**, **List Workgroups**, and **List Table Metadata**, and 1,000 for **Get Query Results**. If more results exist, the response includes a `NextToken` output field. To get the next page, enter that value in **Next Token** on the next call.
+
 ## Limitations
 
 Local [Automation Bridge](/docs/platform-services/automation-service/automation-service-bridge/) is not supported in this version.
@@ -95,10 +99,17 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 * [AWS Athena](https://github.com/boto/boto3/blob/develop/LICENSE)
 
+## Troubleshooting
+
+* `Query is required`. Provide a value in the **Query** field of **Run Query** or **Start Query**.
+* `Query Execution ID is required` or `Query Execution IDs are required`. Provide a value in the **Query Execution ID** field. Use **Start Query** to get a query execution ID.
+* `Catalog Name is required` or `Database is required`. Provide the missing value in **List Databases** or **List Table Metadata**. Use **List Databases** to find a valid database name.
+
 ## Change Log
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.4.0 | December 18, 2026 | <ul><li>Added the optional **Limit** field and a `NextToken` output for pagination to the **List Databases**, **List Workgroups**, **List Table Metadata**, and **Get Query Results** actions.</li><li>Added input validation, clearer error messages, and field hints to all actions.</li></ul> |
 | v1.3 | July 23, 2026 | Resolved an issue where the integration fails due to deprecated dependency warnings. |
 | v1.2 | July 29, 2025 | Added support for IAM role authentication. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
 | v1.1 | June 15, 2023 | Updated the integration with Environmental Variables. |
