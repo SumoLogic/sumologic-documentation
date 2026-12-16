@@ -56,7 +56,7 @@ git pull
 :::note
 Starting with v3.0.0, the AWS Observability Terraform module has moved to a new repository:
 - **Old (v2.x):** `github.com/SumoLogic/sumologic-solution-templates` (path: `aws-observability-terraform/`)
-- **New (After v3.0.0):** `github.com/SumoLogic/terraform-sumologic-aws-observability`
+- **New (v3.0.0):** `github.com/SumoLogic/terraform-sumologic-aws-observability`
 :::
 
 Review the changelog and configure any new parameters as needed. See [Deploy with Terraform](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-terraform/) for how to configure parameters and override default values.
