@@ -19,7 +19,7 @@ Data masking is available to all organizations. An administrator needs to turn i
 **For your own org**
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Feature Management**.
-1. Turn on the **Data Masking** toggle.
+1. Turn on the **Data Masking** toggle.<br/><img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, Dojo AI role-based access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800"/>
 
 **For a child org (parent orgs only)**
 

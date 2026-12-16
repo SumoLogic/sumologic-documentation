@@ -13,7 +13,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/vmcarecb.png')} alt="VMware Carbon Black Cloud icon" width="55"/>
 
-The Carbon Black Inventory Source provides a secure endpoint to receive data from the [CB Devices API](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/devices-api/). It securely stores the required authentication, scheduling, and state tracking information.
+The Carbon Black Inventory source provides a secure endpoint to receive data from the [CB Devices API](https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/devices-api/). It securely stores the required authentication, scheduling, and state tracking information.
 
 [See how inventory data is used in Cloud SIEM](/docs/cse/records-signals-entities-insights/view-manage-entities.md).
 
@@ -27,29 +27,29 @@ The Carbon Black Inventory Source provides a secure endpoint to receive data f
 
 ### Vendor configuration
 
-To grant access to your data you'll need to provide credentials from Carbon Black. The Carbon Black Inventory Source requires an API key with `Custom` access that has `read` rights to the Devices API, specifically the `General Information` permission.
+To grant access to your data you'll need to provide credentials from Carbon Black. The Carbon Black Inventory source requires an API key with `Custom` access that has `read` rights to the Devices API, specifically the `General Information` permission.
 
 ### Source configuration
 
-When you create a Carbon Black Inventory Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Carbon Black Inventory source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Carbon Black Inventory Source:
+To configure a Carbon Black Inventory source:
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Carbon Black Inventory**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata.md) is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata.md) is stored in a searchable field called `_sourceCategory`.
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Fields**. Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **CB Cloud Domain**. Enter your Carbon Black domain, such as `dev-prod05.conferdeploy.net`. See [this knowledge base article](https://community.carbonblack.com/t5/Knowledge-Base/Carbon-Black-Cloud-What-URLs-are-used-to-access-the-api/ta-p/67346) to determine which domain to use.
 1. **API Key**. Enter the Carbon Black API Key you want to use to authenticate requests. Ensure the key is granted the required permissions for all the APIs listed in the [Vendor configuration](#vendor-configuration) section.
 1. **API ID**. Enter your Carbon Black API ID correlated to your API key.
 1. **Org Key**. Enter your Carbon Black Org key, found in your Carbon Black product console under **Settings > API Access > API Keys.**
 1. The **Polling Interval** is set to 300 seconds by default, you can adjust it based on your needs.
-1. When you are finished configuring the Source, click **Submit**.
+1. When you are finished configuring the source, click **Submit**.
 
 :::info
 After configuring the Carbon Black Inventory source, consider installing the Sumo Logic app for [Carbon Black Inventory](/docs/integrations/saas-cloud/carbon-black-inventory/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -74,7 +74,7 @@ Sources can be configured using UTF-8 encoded JSON files with the [Collector M
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 The following table shows the **config** parameters for a Carbon Black Inventory Source.
 
@@ -106,5 +106,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

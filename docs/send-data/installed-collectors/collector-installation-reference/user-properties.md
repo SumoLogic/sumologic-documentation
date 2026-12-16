@@ -4,9 +4,9 @@ title: user.properties
 description: The user.properties file is used to pass Collector parameters for some installation methods.
 ---
 
-For collector versions 19.137 and later, the `user.properties` file lets you pass configuration parameters during the installation of a new unregistered Collector. Once the collector is registered, to see if a parameter can be changed with a collector restart, check the **Can be changed after installation?** column of the table in [user.properties parameters](#userproperties-parameters) below.
+For collector versions 19.137 and later, the `user.properties` file lets you pass configuration parameters during the installation of a new unregistered collector. Once the collector is registered, to see if a parameter can be changed with a collector restart, check the **Can be changed after installation?** column of the table in [user.properties parameters](#userproperties-parameters) below.
 
-When using the shell script (command line) installer, you must pass configuration parameters via command-line arguments or a varfile, and the installer will create a `user.properties` file during installation. See [Parameters for the Command Line Installer](parameters-command-line-installer.md) for more information.
+When using the shell script (command line) installer, you need to pass configuration parameters via command-line arguments or a varfile, and the installer will create a `user.properties` file during installation. See [Parameters for the Command Line Installer](parameters-command-line-installer.md) for more information.
 
 :::note
 Starting with collector 19.170+, the installation directory is secured to users belonging to the `sumologic_collector` group. Modifying `user.properties` may require sudo privileges. For more information, see [Enhanced File System Security for Installed Collectors](enhanced-file-system-security-installed-collectors.md).
@@ -14,7 +14,7 @@ Starting with collector 19.170+, the installation directory is secured to users 
 
 ## Creating user.properties
 
-After downloading the collector binary package (e.g., tarball), create the `user.properties` file in a specific directory.
+After downloading the collector binary package (for example, tarball), create the `user.properties` file in a specific directory.
 
 To create `user.properties` manually:
 
@@ -26,7 +26,7 @@ To create `user.properties` manually:
 Be sure to save the `user.properties` file in UTF-8 format. If you use a script to create a `user.properties` file, note that some scripting utilities, such as PowerShell, default to ANSI—if you use such a tool, make sure that the file is saved in UTF-8 format.
 :::
 
-### Default Collector installation location
+### Default collector installation location
 
 The default collector installation locations are:
 
@@ -40,7 +40,7 @@ Windows:
 
 ## user.properties examples
 
-The example below sets the Access ID and Access Key. When installing a binary package, you must specify the command to run the JRE, or the JRE path if it does not exist on your `$PATH`:
+The example below sets the Access ID and Access Key. When installing a binary package, you need to specify the command to run the JRE, or the JRE path if it does not exist on your `$PATH`:
 
 ```
 name = My Collector
@@ -106,7 +106,7 @@ Key-value parameters (**key=value**). Add as needed.
 | `token=token` | An [Installation Token](/docs/manage/security/installation-tokens.md).<br/>This is not the encoded Token+URL. It is the decoded token only. [See how to decode the token](/docs/manage/security/installation-tokens/#userproperties). | No |
 | `url=collection endpoint` | Sets the [collection endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) URL used to register the Collector. For example, if your account is in the US2 deployment:<br/>`url=https://collectors.us2.sumologic.com` | Yes, with Collector restart. |
 
-##  (Optional) JVM or wrapper configuration parameters
+##  (optional) JVM or wrapper configuration parameters
 
 To set JVM or wrapper configuration parameters, collectors installed prior to version 19.137 must add the following line to `wrapper.conf`, located in the collector's `config` folder.
 

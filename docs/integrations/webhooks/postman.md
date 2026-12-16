@@ -82,9 +82,9 @@ This section has instructions for collecting logs for the Sumo Logic Postman web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Postman events.
+Follow the below steps to configure the hosted collector to receive Postman events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one.
 2. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 3. Configure **Source Category** in the HTTP Source - for example, `webhook/postman` - for the Postman integration.
 4. Expand **Advanced Options for Logs (Optional)** section in the HTTP Source, then uncheck **Multiline Processing** option and check **One Message Per Request**.
@@ -97,7 +97,7 @@ Configure the webhook integration in Postman to send events to the Sumo Logic HT
 Follow the below steps to configure the Postman webhook.
 
 1. Sign in to your [Postman account](https://www.postman.com/).
-2. On the home page, click on the **Integrations** tab from the left sidebar.
+2. On the home page, click the **Integrations** tab from the left sidebar.
 3. Search and select **Webhooks** from the list of integrations.
 4. The integration page has choices for each type of custom webhook. Select **Add Integration** next to a webhook type to configure your integration. The webhook form will appear.
 5. Enter webhook form data as follows:
@@ -138,7 +138,7 @@ The **Postman - Overview** provides an overview of valuable insights and statist
 
 <img src={useBaseUrl('img/integrations/webhooks/Postman-Overview.png')} style={{border: '1px solid black'}} alt="Postman Overview"/>
 
-### Collections, Requests & Team Activity
+### Collections, requests & team activity
 
 The **Postman - Collections, Requests & Team Activity** provides valuable insights and statistical data concerning collections, including their requests, updates, and team activity feed events.
 
@@ -150,13 +150,13 @@ The **Postman - Monitors** provides immediate notifications and real-time data r
 
 <img src={useBaseUrl('img/integrations/webhooks/Postman-Monitors.png')} style={{border: '1px solid black'}} alt="Postman Monitors"/>
 
-## Upgrade/Downgrade the Postman app (Optional)
+## Upgrade/Downgrade the Postman app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Postman app (Optional)
+## Uninstalling the Postman app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

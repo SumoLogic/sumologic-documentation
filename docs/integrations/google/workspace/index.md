@@ -14,7 +14,7 @@ The Google Workspace App allows you to monitor and analyze activities across all
 Dashboards also provide full visibility into alerts from Google Workspace Alert Center, allowing you to investigate and correlate alerts and monitor potential threats across all Google Workspace apps.
 
 
-## Log and Alert Types
+## Log and alert types
 
 This app uses the following log types:
 
@@ -35,7 +35,7 @@ The events sections of logs are:
 
 ## Apps
 
-### Google Workspace Login App
+### Google Workspace login app
 
 | Event            | Description                |
 |:-----------------|:------------------------------------------------|
@@ -43,7 +43,7 @@ The events sections of logs are:
 | login_challenge  | Records action related to a Login Challenge for suspicious sign-ins. Specific results are logged in the `login_challenge_status`, where the possible values are **Challenge Failed** or **Challenge Passed**. For more information on `login_challenge`, refer to [Google documentation](https://support.google.com/a/answer/6002699?hl=en). |
 
 
-### Google Workspace Admin and Token Apps
+### Google Workspace admin and token apps
 
 These are actions performed by Google site administrators.
 
@@ -54,7 +54,7 @@ These are actions performed by Google site administrators.
 | Other          | Other types of actions take place, but they are less common (for example, `CHROME_OS_SETTINGS`, `DEVICE_SETTINGS`).                                                                                                            |
 
 
-### Google Workspace Drive App
+### Google Workspace Drive app
 
 The Google Drive app logs come in two types: Access and acl_change. A single user action in Drive may generate several events. Of these, one is the primary event and the rest are side effects of that event. We look for the primary event.
 
@@ -69,4 +69,4 @@ For document type (doc_type), Google only recognizes its own documents (for exam
 
 ### Google Workspace Alert Center
 
-Google Workspace Alert Center, allowing you to investigate and correlate alerts and monitor potential threats across all Google Workspace apps. All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).
+Google Workspace Alert Center, allowing you to investigate and correlate alerts and monitor potential threats across all Google Workspace apps. All the alerts are in JSON format. Most of the alerts have few common fields like alertId, customerId, createTime, source, type, and data. The differences are in the data section of the JSON where the alert type specific details are recorded. For more information about different alert types refer this Google Workspace [Alert document](https://developers.google.com/admin-sdk/alertcenter/reference/alert-types).

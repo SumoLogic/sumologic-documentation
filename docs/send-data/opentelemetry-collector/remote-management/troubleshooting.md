@@ -37,7 +37,7 @@ Failed to start service: invalid configuration: no receiver configuration specif
 1. Update the invalid inputs, delete invalid configuration source templates, or unlink the agent from UI.
 1. Restart the agent.
 
-### Apache: Missing hostname / Invalid hostname
+### Apache: Missing hostname / invalid hostname
 
 #### Error message
 

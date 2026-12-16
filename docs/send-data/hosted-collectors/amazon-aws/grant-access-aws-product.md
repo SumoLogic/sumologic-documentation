@@ -6,7 +6,7 @@ description: Before configuring an AWS Source, give Sumo Logic access to your AW
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic requires access to the services in your AWS account(s) in order to collect data. This section provides instructions for granting Sumo Logic source access to AWS services. 
+Sumo Logic requires access to the services in your AWS account(s) to collect data. This section provides instructions for granting Sumo Logic source access to AWS services. 
 
 You can follow the instructions on this page to grant Sumo Logic access to the following AWS services:
 
@@ -36,7 +36,7 @@ You can either create a new IAM role for the purpose of granting a Sumo Logic so
 * [Create a role automatically using a CloudFormation template](#create-a-role-automatically-using-a-cloudformation-template) 
 * [Create a role manually using the AWS console](#create-a-role-manually-using-the-aws-console)
 
-If you want to use an existing role, you can simply update the role with the appropriate policy from [Policies](#policies) below.
+If you want to use an existing role, you can update the role with the appropriate policy from [Policies](#policies) below.
 
 To grant an IAM role access to an AWS service, you’ll need to create the role in AWS and copy the ARN. You’ll need the ARN to complete the configuration of your Sumo Logic source.
 
@@ -58,7 +58,7 @@ This section provides instructions for creating an S3 source and using the Gener
 
 To create a role automatically using a CloudFormation template:
 
-This procedure applies to the **AWS Access** method part of the source configuration process when adding a new [S3 Source](aws-s3-source.md) to an existing Hosted Collector. 
+This procedure applies to the **AWS Access** method part of the source configuration process when adding a new [S3 Source](aws-s3-source.md) to an existing Sumo Logic hosted collector. 
 
 Before generating the template, the source’s configuration must have the AWS-specific fields filled out (for example, Bucket Name, Path Expression, and so on). 
 
@@ -90,14 +90,14 @@ Before generating the template, the source’s configuration must have the AWS-s
    1. **External ID**. The External ID is formed from your Sumo Logic region identifier and your Sumo Logic account identifier in this format: *SumoDeployment:SumoAccountId*, where:
       * *SumoDeployment* is your Sumo Logic deployment entered in lowercase, such as au, ca, ch, de, esc, eu, fed, jp, kr, us1, or us2. To find your deployment, see [Sumo Logic Endpoints by Deployment and Firewall Security](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security).
       * *SumoAccountId* is the Organization ID shown on your **Account Overview** in the Sumo Logic UI. You can access it by going to the [**Account Overview**](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#account-overview) page.
-   1. **Require MFA**. Don’t select this option; it is not supported.
+   1. **Require MFA**. Do not select this option; it is not supported.
    1. Click **Next: Permissions**.<br/><img src={useBaseUrl('img/send-data/create-role.png')} alt="AWS IAM 'Create role' interface specifying trusted entities and accounts, highlighting fields for Account ID and External ID" style={{border: '1px solid gray'}} width="800" />
 1. Click **Create policy**. The **Create policy** page opens in a separate window.
 1. On the **Create policy** page, choose the **JSON** tab.<br/><img src={useBaseUrl('img/send-data/create-policy-page.png')} alt="AWS IAM 'Create policy' interface using JSON editor to define policy with fields for version and statement" style={{border: '1px solid gray'}} width="800" />
 1. Paste in the JSON policy for your source type.
 1. Click **Next: Tags**.
 1. Enter tags, as desired. Click **Next: Review**.
-1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive, and can’t be changed once created.
+1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive, and cannot be changed once created.
 1. **Description**. (Optional)<br/><img src={useBaseUrl('img/send-data/create-policy-2.png')} alt="AWS IAM 'Create policy' interface showing a summary of the policy named 's3-doc-access', with allowed actions on S3 service" style={{border: '1px solid gray'}} width="800" />
 1. Click **Create policy**. 
 1. Return to the previous tab for the **Create role** page, and click the refresh button in the console.
@@ -122,7 +122,7 @@ Although not recommended, you can configure your source to authenticate with AWS
 Sumo Logic supports IAM user-level access to support GovCloud and China users who cannot provide Sumo Logic access using a cross-account role. For other environments Sumo Logic recommends role-level access.
 :::
 
-If you're creating a new user for this purpose, see the instructions below. If you want to use an existing IAM user, you can simply update the role with the appropriate policy from [Policies](#policies) below.
+If you're creating a new user for this purpose, see the instructions below. If you want to use an existing IAM user, you can update the role with the appropriate policy from [Policies](#policies) below.
 
 To grant an IAM user access to an AWS service, you’ll need to create the user in AWS with programmatic access. The AWS Access Key ID and AWS Secret Access Key generated will be used to configure access to the S3 bucket by the Sumo Logic source.
 
@@ -141,7 +141,7 @@ The instructions in this section are for creating a user using the AWS console. 
    1. Click **Next: Tags**.<br/><img src={useBaseUrl('img/send-data/create-policy-page.png')} alt="AWS IAM 'Create policy' interface using JSON editor to define policy with fields for version and statement" style={{border: '1px solid gray'}} width="800" />
 1. Enter tags as desired and click **Next: Review**.
 1. On the **Create policy** page.
-   1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive and can’t be changed after creation.
+   1. **Name**. Enter a name for your policy. Policy names must be unique within your AWS account. Policy names are case-insensitive and cannot be changed after creation.
    1. **Description**. (Optional)
    1. Click **Create policy**.<br/><img src={useBaseUrl('img/send-data/create-policy-2.png')} alt="AWS IAM 'Create policy' interface showing a summary of the policy named 's3-doc-access', with allowed actions on S3 service" style={{border: '1px solid gray'}} width="800" />
 1. Return to the previous tab for the **Add user** page, and click the refresh button in the policy list.
@@ -151,7 +151,7 @@ The instructions in this section are for creating a user using the AWS console. 
 1. You will be provided with the User, Access key ID, and Secret access key. Securely store these credentials.
 
 :::note
-To use services in the China (Beijing) Region (cn-north-1), you must have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions won't work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region won't work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
+To use services in the China (Beijing) Region (cn-north-1), you need to have an account and credentials that are specific to the China (Beijing) Region. Accounts and credentials for other AWS regions will not work for the China (Beijing) Region. Likewise, accounts and credentials for the China (Beijing) Region will not work for other AWS regions. For information about the region, see http://www.amazonaws.cn/en/.
 :::
 
 ### Policies
@@ -162,7 +162,7 @@ This section also provides a policy that enables collection of data from encrypt
 
 You can add any of these policies to an existing IAM Role or User. For more information and instructions, see [Creating IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) and [Adding and removing IAM identity permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html) in AWS help.
 
-#### Amazon S3 Policy 
+#### Amazon S3 policy 
 
 This policy supports the following Sumo Logic source types: [Amazon S3 Source](aws-s3-source.md), [Amazon S3 Audit Source](amazon-s3-audit-source.md), [AWS CloudFront Source](amazon-cloudfront-source.md), and [AWS ELB Source](aws-elastic-load-balancing-source.md).
 
@@ -198,11 +198,11 @@ Replace the `your_bucketname` placeholders in the `Resource` section of the JSON
 * If your S3 bucket is versioned, configure the S3 source to use the versioned APIs as well, and make sure your policy has `GetObjectVersion` and `ListBucketVersions` permissions. If the S3 bucket is not versioned, you do not need these permissions, and you should configure the S3 source to not use versioned APIs.  
 :::
 
-#### AWS CloudWatch Source Policy 
+#### AWS CloudWatch source policy 
 
 This policy is for an [Amazon CloudWatch Source for Metrics](amazon-cloudwatch-source-metrics.md).
 
-The `tag:GetResources` parameter is needed only if you are creating a CloudWatch Source to collect tags from AWS namespaces that support tags. 
+The `tag:GetResources` parameter is needed only if you are creating a CloudWatch source to collect tags from AWS namespaces that support tags. 
 
 ```json
 {
@@ -240,7 +240,7 @@ This policy is for an [AWS Metadata (Tag) Source](aws-metadata-tag-source.md).
 }
 ```
 
-#### AWS Kinesis Firehose for Metrics
+#### AWS Kinesis Firehose for metrics
 
 This policy is for an [AWS Kinesis Firehose for Metrics Source](aws-kinesis-firehose-metrics-source.md).
 
@@ -248,7 +248,7 @@ This policy is for an [AWS Kinesis Firehose for Metrics Source](aws-kinesis-fire
 tag:GetResources
 ```
 
-#### Data Forwarding Policy 
+#### Data forwarding policy 
 
 This policy is for Forwarding Data from Sumo Logic to S3.
 
@@ -271,7 +271,7 @@ Replace the `your_bucketname` placeholder in the `Resource` section of the JSON 
 }
 ```
 
-#### KMS Key Policy for server-side encrypted data 
+#### KMS Key policy for server-side encrypted data 
 
 To collect data from encrypted sources, for example, encrypted CloudTrail logs, you'll also need to add access to the KMS resources in your KMS Key Policy. Add the IAM User or Role to the Principal section of your Key Policy and provide the kms:Decrypt action. See [Amazon's documentation on Key Policies](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) for more information, including how to [view](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-viewing.html) and [change](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html) your policy.
 

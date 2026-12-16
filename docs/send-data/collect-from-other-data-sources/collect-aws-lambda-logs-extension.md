@@ -7,18 +7,18 @@ description: Learn to collect the AWS Lambda logs through an extension.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-[AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/introducing-aws-lambda-extensions-in-preview/) enable us to more easily integrate into the AWS Lambda execution environment to control and participate in the AWS Lambda lifecycle and the AWS Lambda Telemetry API enables us to collect AWS Lambda logs, metrics, and spans. Sumo Logic, therefore, has developed a new open-source AWS Lambda extension that is a lightweight process that runs within the same execution environment as your Lambda functions and uses the Lambda Telemetry API to send platform, function, and extension logs along with metrics and spans to Sumo Logic. Sumo Logic's Lambda Extension works with AWS Lambda functions that are built for both x86_64 and ARM 64 (Graviton2) architectures.
+[AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/introducing-aws-lambda-extensions-in-preview/) enable us to more integrate into the AWS Lambda execution environment to control and participate in the AWS Lambda lifecycle and the AWS Lambda Telemetry API enables us to collect AWS Lambda logs, metrics, and spans. Sumo Logic, therefore, has developed a new open-source AWS Lambda extension that is a lightweight process that runs within the same execution environment as your Lambda functions and uses the Lambda Telemetry API to send platform, function, and extension logs along with metrics and spans to Sumo Logic. Sumo Logic's Lambda Extension works with AWS Lambda functions that are built for both x86_64 and ARM 64 (Graviton2) architectures.
 
 <img src={useBaseUrl('img/send-data/LambdaExtension.png')} alt="Lambda extension" style={{border: '1px solid gray'}} width="800" />
 
-To learn more please see the following links:
+To learn more see the following links:
 
 * [Performance Impact of the Sumo Logic AWS Lambda extension and Failover Capabilities](performance-impact-failover-handling.md)
 * [About AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/introducing-aws-lambda-extensions-in-preview/)
 * [How to build AWS Lambda Extensions](https://aws.amazon.com/blogs/compute/building-extensions-for-aws-lambda-in-preview/)
 * [Sending logs to custom destinations](https://aws.amazon.com/blogs/compute/using-aws-lambda-extensions-to-send-logs-to-custom-destinations/)
 
-To review and submit enhancements for this extension, please visit the [Sumo Logic GitHub repository](https://github.com/SumoLogic/sumologic-lambda-extensions).
+To review and submit enhancements for this extension, visit the [Sumo Logic GitHub repository](https://github.com/SumoLogic/sumologic-lambda-extensions).
 
 ## SumoLogic Lambda Extension AWS region availability
 
@@ -55,31 +55,31 @@ Follow the steps below, to use the new extension to collect your Lambda logs.
 ## AWS Lambda Managed Instance Support
 Sumologic Lambda Extension from arn version 12 (release v1.4.0) has started supporting [Lambda Managed instances](https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances.html). No additional steps are required. The same extension can be used with the same steps as below to work with managed instance.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 Identify an existing Sumo Logic Hosted Collector you want to use, or create a new Hosted Collector as described in the following task.
 
 :::note
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this while configuring the AWS Environment variables.
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this while configuring the AWS Environment variables.
 :::
 
-To add a hosted collector and HTTP source, do the following:
+To add a Sumo Logic hosted collector and HTTP source, do the following:
 
 1. Create a new Sumo Logic Hosted Collector by performing the steps in [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
-1. Create a new HTTP Log Source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics)
+1. Create a new HTTP Log source in the hosted collector created above by following [these instructions.](/docs/send-data/hosted-collectors/http-source/logs-metrics)
 
 ## Step 2: Adding the Sumo Logic Lambda Extension to your AWS Lambda function
 
 The Sumo Logic Lambda Extension can be added to your AWS Lambda function that is created through all supported methods.
 
- * [AWS Lambda functions created using Zip files, blueprint or serverless applications](#aws-lambda-functions-created-using-zip-files-blueprint-serverless-applications)
+ * [AWS Lambda functions created using Zip files, blueprint, or serverless applications](#aws-lambda-functions-created-using-zip-files-blueprint-serverless-applications)
  * [AWS Lambda functions created using Container Images](#aws-lambda-functions-created-container-images)
 
 ### AWS Lambda functions created using zip files, blueprint, serverless applications
 
-For AWS Lambda functions created using Zip files, blueprint or serverless applications:
+For AWS Lambda functions created using Zip files, blueprint, or serverless applications:
 
-To add the Sumo Logic Lambda Extension to your AWS Lambda function, please follow the steps below:
+To add the Sumo Logic Lambda Extension to your AWS Lambda function, follow the steps below:
 
 1. In the AWS Management Console, navigate to the definition of your Lambda function, Select **Layers** and click **Add a Layer**. <br/><img src={useBaseUrl('img/send-data/Add_Layer.png')} alt="Add layer" style={{border: '1px solid gray'}} width="800" />
 
@@ -114,9 +114,9 @@ For the **eusc-de-east-1** region, the Lambda layer ARNs use the `aws-eusc` part
 - **arm64**: `arn:aws-eusc:lambda:eusc-de-east-1:052162193518:layer:sumologic-extension-arm64:<VERSION>`
 :::
 
-### AWS Lambda Functions Created Container Images
+### AWS Lambda functions created container images
 
-To package the Sumo Logic Lambda Extension with the AWS Lambda function created using [container images](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/), please follow the steps below:
+To package the Sumo Logic Lambda Extension with the AWS Lambda function created using [container images](https://aws.amazon.com/blogs/aws/new-for-aws-lambda-container-image-support/), follow the steps below:
 
 1. Download the latest binary tar file from the [GitHub Release page](https://github.com/SumoLogic/sumologic-lambda-extensions).
 
@@ -164,7 +164,7 @@ To package the Sumo Logic Lambda Extension with the AWS Lambda function created 
    The command will extract the Sumo Logic Lambda extension binary file into the folder structure as `/opt/extensions`. **Do not change the directory structure** as it is required by AWS Lambda to identify all the external extensions.
    :::
 
-## Step 3: Adding the Environment variables
+## Step 3: Adding the environment variables
 
 Add the following environment variables to your Lambda function:
 
@@ -212,7 +212,7 @@ Add the following environment variables to your Lambda function:
        }
        ```
 
-   * Configure a [Sumo Logic Amazon S3](../hosted-collectors/amazon-aws/aws-s3-source.md) source with the same source category as that of the HTTP Source created in Step 1 to read from this bucket.
+   * Configure a [Sumo Logic Amazon S3](../hosted-collectors/amazon-aws/aws-s3-source.md) source with the same source category as that of the HTTP source created in Step 1 to read from this bucket.
 
        :::note
        Logs from the Sumo Logic Lambda extension are stored and compressed in the following prefix path     `sumologic-extension/<aws-region>/<Function>/<Version>/<Year>/<Month>/<Day>/<Hour>/<Min>/<UUID>.gz`
@@ -220,14 +220,14 @@ Add the following environment variables to your Lambda function:
 
         <img src={useBaseUrl('img/send-data/Sumo_AWS_source.png')} alt="Sumo Logic AWS source" style={{border: '1px solid gray'}} width="800" />
 
-## Step 4 (Optional): Disable logging to CloudWatch logs
+## Step 4 (optional): Disable logging to CloudWatch logs
 
 Since AWS Lambda continues to send logs to CloudWatch Logs even if extensions subscribe to the logs stream, you can disable logging to CloudWatch Logs for your function as described in the [documentation](https://aws.amazon.com/blogs/compute/using-aws-lambda-extensions-to-send-logs-to-custom-destinations/).
 
-## Step 5 (Optional): Receive logs during AWS Lambda execution time
+## Step 5 (optional): Receive logs during AWS Lambda execution time
 
 All the logs that are not sent to Sumo Logic during the Execution phase of the AWS Lambda, are sent during the shutdown phase instead. The **platform.report** and **platform.end** events are sent in next execution. If the time period is longer, AWS calls the shutdown event. In that case, Sumo Logic flushes out all of the logs.
 
 If you would like to always send logs during the execution phase however, you can add extra execution time via a sleep function at the end of lambda code, which will give your extension time to run and send logs to Sumo Logic. We recommend setting this to two seconds.
 
-For more details on phases on the lifecycle and AWS Lambda phases please see the [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).
+For more details on phases on the lifecycle and AWS Lambda phases see the [AWS documentation](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html).

@@ -15,11 +15,11 @@ The Apache Tomcat app is a unified logs and metrics app that helps you monitor t
 
 ## Collecting logs and metrics for Apache Tomcat
 
-Before installing the Sumo Logic app, Apache Tomcat must be set up and configured to log events.
+Before installing the Sumo Logic app, Apache Tomcat needs to be set up and configured to log events.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Apache Tomcat. Configuring log and metric collection for the Apache Tomcat app includes the following tasks.
 
-### Configure Collection for Apache Tomcat
+### Configure collection for Apache Tomcat
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -31,7 +31,7 @@ This section provides instructions for configuring log and metric collection for
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Apache Tomcat in the Kubernetes environment. Four services in the architecture shown below make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Apache Tomcat in the Kubernetes environment. Four services in the architecture shown below make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/web-servers/apachetomcat-k8s.png')} alt="Apache Kubernetes" />
 
@@ -52,7 +52,7 @@ Follow the below instructions to set up metrics collection:
 
 **Prerequisites**
 
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 
 
 ### Step 1: Configure metrics collection
@@ -61,7 +61,7 @@ This section explains the steps to collect Apache Tomcat metrics from a Kubernet
 
 In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more on this[ here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). Follow the steps listed below to collect metrics from a Kubernetes environment:
 
-1. [Set up Kubernetes Collection with the Telegraf Operator](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf). Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator **enabled**. If you are not, then please follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to do so.
+1. [Set up Kubernetes Collection with the Telegraf Operator](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf). Ensure that you are monitoring your Kubernetes clusters with the Telegraf operator **enabled**. If you are not, then follow [these instructions](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to do so.
 2. Install Jolokia on your Tomcat Pod to use the Jolokia Telegraf Input Plugin:
    * Download the latest version of the Jolokia war file from: [https://jolokia.org/download.html](https://jolokia.org/download.html).
    * Rename the file from jolokia-war-X.X.X.war to jolokia.war.
@@ -172,7 +172,7 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
    ```
    * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Tomcat Input plugin. Refer [to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Tomcat input plugin for Telegraf. Note: As Telegraf will be run as a sidecar, the host should always be localhost.
    * In the input plugins section, which is `[[inputs.Tomcat]]`:
-        * `servers` - The URL to the Tomcat server. This can be a comma-separated list to connect to multiple Tomcat servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/tomcat) for more information on additional parameters for configuring the Tomcat input plugin for Telegraf.
+        * `servers` - The URL to the Tomcat server. This can be a comma-separated list to connect to multiple Tomcat servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/tomcat) for more information on additional parameters for configuring the Tomcat input plugin for Telegraf.
    * In the tags section, which is `[inputs.Tomcat.tags]`:
         * `environment`. This is the deployment environment where the Tomcat farm identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `webserver_farm` - Enter a name to identify this Tomcat farm. This farm name will be shown in the Sumo Logic dashboards.
@@ -245,7 +245,7 @@ This section explains the steps to collect Apache Tomcat logs from a Kubernetes 
 </TabItem>
 <TabItem value="non-k8s">
 
-We use the Telegraf operator for Apache Tomcat metric collection and Sumo Logic Installed Collector for collecting Apache Tomcat logs. The diagram below illustrates the components of the Apache Tomcat collection in a non-Kubernetes environment.
+We use the Telegraf operator for Apache Tomcat metric collection and Sumo Logic installed collector for collecting Apache Tomcat logs. The diagram below illustrates the components of the Apache Tomcat collection in a non-Kubernetes environment.
 
 <img src={useBaseUrl('img/integrations/web-servers/apache-nonk8s.png')} alt="Apache non-Kubernetes" />
 
@@ -254,18 +254,18 @@ Telegraf runs on the same system as Apache Tomcat and uses the [Apache Tomcat](h
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Apache Tomcat. Follow the below instructions to set up the metric collection:
 
 1. Configure Metrics Collection
-    1. Configure a Hosted Collector
+    1. Configure a hosted collector
     2. Configure HTTP Logs and Metrics Source
     3. Install Telegraf
     4. Download and setup Jolokia on each Apache Tomcat node
     5. Configure and start Telegraf
 2. Configure Logs Collection
     1. Configure logging in Apache Tomcat
-    2. Configure Sumo Logic Installed Collector
+    2. Configure Sumo Logic installed collector
 
 ### Step 1: Configure metrics collection
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 1. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics)Make a note of the **HTTP Source URL**.
 1. **Install Telegraf**. Follow [these steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf) to install Telegraf.
 1. **Download and setup Jolokia on each Apache Tomcat node**. As part of collecting metrics data from Telegraf, we will use the [Jolokia input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/SumoLogic/fluentd-output-sumologic) to send data to Sumo Logic.
@@ -484,7 +484,7 @@ Once you have finalized your telegraf.conf file, you can start or reload the tel
 
 At this point, Tomcat metrics should start flowing into Sumo Logic.
 
-### Step 2 Configure logs collection
+### Step 2 configure logs collection
 
 This section provides instructions for configuring log collection for Apache Tomcat running on a non-kubernetes environment for the Sumo Logic App for Apache Tomcat.
 
@@ -508,8 +508,8 @@ Log format description: [https://docs.oracle.com/javase/8/docs/api/java/util/log
 Log format description: [https://stackoverflow.com/questions/4468546/explanation-of-tomcat-gc-log-statements](https://stackoverflow.com/questions/4468546/explanation-of-tomcat-gc-log-statements)
 1. **Configure Tomcat to log to a Local file**. By default, Tomcat logs are stored in /usr/share/tomcat/logs/ The default directory for log files is listed in the /usr/share/tomcat/conf/logging.properties file. Logs from the Tomcat log file can be collected via a Sumo Logic [Installed collector](/docs/send-data/installed-collectors) and a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source) as explained in the next section.
 
-1. **Configuring a Collector**. To collect logs directly from the Tomcat machine, configure an[ Installed Collector](/docs/send-data/installed-collectors).
-1. **Configuring a Source**. To add a Local File Source source for Apache Tomcat, do the following. To collect logs directly from your Tomcat machine, use an Installed Collector and a Local File Source.
+1. **Configuring a Collector**. To collect logs directly from the Tomcat machine, configure an[ installed collector](/docs/send-data/installed-collectors).
+1. **Configuring a Source**. To add a Local File Source source for Apache Tomcat, do the following. To collect logs directly from your Tomcat machine, use an installed collector and a Local File Source.
 1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 1. Configure the Local File Source fields as follows:
    * **Name.** (Required)
@@ -578,7 +578,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Overview.png')} alt="test" />
 
 
-### Visitor Locations
+### Visitor locations
 
 The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view of Tomcat visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -589,7 +589,7 @@ The **Apache Tomcat - Visitor Locations** dashboard provides a high-level view o
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Visitor-Locations.png')} alt="test" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache Tomcat - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -602,7 +602,7 @@ The **Apache Tomcat - Visitor Traffic Insight** dashboard provides detailed info
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Visitor-Traffic-Insight.png')} alt="test" />
 
-### Web Server Operations
+### Web server operations
 
 The **Apache Tomcat - Web Server Operations** Dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by the server, and the top URIs responsible for 404 responses.
 
@@ -615,7 +615,7 @@ The **Apache Tomcat - Web Server Operations** Dashboard provides a high-level vi
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Web-Server-Operations.png')} alt="test" />
 
-### Logs Timeline Analysis
+### Logs timeline analysis
 
 The **Apache Tomcat - Logs Timeline Analysis** dashboard provides a high-level view of the activity and health of Apache Tomcat servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -625,7 +625,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Logs-Timeline-Analysis.png')} alt="test" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache Tomcat - Outlier Analysis** dashboard provides a high-level view of Apache Tomcat server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -636,7 +636,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Outlier-Analysis.png')} alt="test" />
 
-### Catalina Overview
+### Catalina overview
 
 The **Apache Tomcat - Catalina** dashboard provides information about events such as the startup and shutdown of the Apache Tomcat application server, the deployment of new applications, or the failure of one or more subsystems.
 
@@ -651,7 +651,7 @@ The **Apache Tomcat - Catalina** dashboard provides information about events suc
 
 <img src={useBaseUrl('img/integrations/web-servers/Apache-Tomcat-Catalina-Overview.png')} alt="test" />
 
-### Garbage Collection
+### Garbage collection
 
 The **Apache Tomcat - Garbage Collector** dashboard provides information on the garbage collection of the Java Virtual Machine.
 
@@ -705,7 +705,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-## Apache Tomcat Alerts
+## Apache Tomcat alerts
 <details>
 <summary>Here are the alerts available for Apache Tomcat (click to expand).</summary>
 <table>

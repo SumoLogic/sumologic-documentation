@@ -104,6 +104,8 @@ Check for required fields and proper formatting:
 * [ ] Image width specified (recommended: 800px for screenshots)
 * [ ] useBaseUrl used for local images
 * [ ] Proper import statement if using useBaseUrl
+* [ ] Each new or revised screenshot follows the [Screenshots](https://www.sumologic.com/help/docs/contributing/style-guide/#screenshots) guidance: it clarifies a complex step, expected result, or hard-to-find UI element; it is not decorative, not for a simple instruction, and not the sole source of the information; cropped tightly to the relevant UI, with empty or irrelevant middle space cropped out; width is 800px or less; sensitive information is masked
+* [ ] Outdated or redundant screenshots on the page are removed or replaced
 
 ### Step 6: Check style guide adherence
 

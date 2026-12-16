@@ -11,9 +11,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 After you complete source configuration on the Sumo Logic OpenTelemetry (OTel) Collector, you can start sending data to the Sumo Logic service. The Collector compresses (by a factor of 10x) and encrypts the data, then sends it to the Sumo Logic service over HTTPS using the SumoLogic Exporter.
 
 
-## Data Sources
+## Data sources
 
-_Data sources_ (or _Source_ in Sumo Logic) refers to a specific application/infrastructure component from which the collector can collect telemetry (i.e., logs, metrics, and traces). The sources include all configuration components, including protocols, receivers, processors, and exporters required to collect telemetry data from a given source. MySQL, Nginx, Kafka, Cassandra, and JMX are all examples of sources from where Sumo Logic collector can collect and send data.
+_Data sources_ (or _Source_ in Sumo Logic) refers to a specific application/infrastructure component from which the collector can collect telemetry (that is, logs, metrics, and traces). The sources include all configuration components, including protocols, receivers, processors, and exporters required to collect telemetry data from a given source. MySQL, Nginx, Kafka, Cassandra, and JMX are all examples of sources from where Sumo Logic collector can collect and send data.
 
 Sources are components that generate data that is then collected by receivers. A source can be thought of as the originating point for data that is being ingested into the Sumo Logic OTel collector. Sources are responsible for collecting and formatting data, and then passing it along to the appropriate receiver.
 
@@ -61,7 +61,7 @@ Sumo Logic Otel collectors support a variety of receivers, including:
 
 The Sumo Logic Distribution for OpenTelemetry Collector configuration directory has three main components:
 
-* The `sumologic.yaml` is provided by Sumo Logic and shouldn't be changed, as it can be overridden during installation or upgrades.
+* The `sumologic.yaml` is provided by Sumo Logic and should not be changed, as it can be overridden during installation or upgrades.
   * `common.yaml` file contains configuration settings that are common to all collectors.
   * `hostmetrics.yaml` file contains configuration settings that are specific to host metrics collectors.
 * The `conf.d` directory is where customers can customize the behavior of the OpenTelemetry Collector. It contains configuration files that can be changed according to specific needs.

@@ -177,13 +177,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cisco AMP - High Severity Events` | This alert highlights security incidents with critical severity levels within the Cisco AMP ecosystem. By prioritizing these high-risk events, security personnel can quickly respond, investigate, and implement necessary actions to effectively mitigate risks before they escalate. | Critical | Count > 0|
 | `Cisco AMP - Events with Malicious File` | This alert tracks events related to malicious files within the Cisco AMP system. By promptly alerting analysts to activities involving malicious files, it enables quick identification, isolation, and remediation of threats, helping safeguard the organization's networks and endpoints from potential cybersecurity breaches. | Critical | Count > 0|
 
-## Upgrade/Downgrade the Cisco AMP app (Optional)
+## Upgrade/Downgrade the Cisco AMP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cisco AMP app (Optional)
+## Uninstalling the Cisco AMP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

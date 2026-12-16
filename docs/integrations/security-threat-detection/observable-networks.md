@@ -18,14 +18,14 @@ Observable Networks is a provider of network security technology and advanced th
 For more information, visit [Observable Networks (via Cisco)](https://www.cisco.com/c/en/us/services/acquisitions/observable-networks.html).
 
 :::warning
-Before you begin, your Observable Networks portal must be properly configured. Contact [support@obsrvbl.com](/docs/integrations/security-threat-detection/observable-networks) if you have any questions.
+Before you begin, your Observable Networks portal needs to be properly configured. Contact [support@obsrvbl.com](/docs/integrations/security-threat-detection/observable-networks) if you have any questions.
 :::
 
 ## Log types
 
 The Sumo Logic app for Observable Networks assumes Observable Networks formatted logs, which provide one JSON message per request.
 
-## Collect logs for the Observable Network app
+## Collect logs for the Observable network app
 
 This section provides instructions for configuring log collection for the Observable Network App, as well as relevant log and query samples.
 
@@ -37,11 +37,11 @@ For more information, visit [Observable Networks (via Cisco)](https://www.cisco.
 
 ### Prerequisites
 
-From your Observable Networks portal, click **Settings** (gear icon) > **Integrations** > **Sumo Logic** > **Settings** and enter the Access ID, Access Key, and Source URL on the Sumo Logic Settings page. Before you begin, your Observable Networks portal must be properly configured. If you have any questions, contact [support@obsrvbl.com](mailto:support@obsrvbl.com).
+From your Observable Networks portal, click **Settings** (gear icon) > **Integrations** > **Sumo Logic** > **Settings** and enter the Access ID, Access Key, and Source URL on the Sumo Logic Settings page. Before you begin, your Observable Networks portal needs to be properly configured. If you have any questions, contact [support@obsrvbl.com](mailto:support@obsrvbl.com).
 
-### Configure a Collector
+### Configure a collector
 
-Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Name the collector "observable" (case-sensitive).
+Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Name the collector "observable" (case-sensitive).
 
 Create an access key:
 
@@ -49,13 +49,13 @@ Create an access key:
 2. Click **Access Keys**.
 3. Add a new access key called Observable Networks, then save the new **Access ID** and **Access Key** values.
 
-### Configure a Source
+### Configure a source
 
-Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Name the new source "observable" (case-sensitive). Deselect the check box **Enable Timestamp Parsing**.
+Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Name the new source "observable" (case-sensitive). Deselect the checkbox **Enable Timestamp Parsing**.
 
 When the URL associated with the Source is displayed, copy the URL so you can use it to send files.
 
-### Configure the Observable Portal
+### Configure the Observable portal
 
 1. From your Observable Networks portal, click **Settings (gear icon) > Integrations > Sumo Logic > Settings**.
 2. On the **Sumo Logic Settings** page, enter the **Access ID**, **Access Key**, and **Source URL** from the previous sections.
@@ -63,11 +63,11 @@ When the URL associated with the Source is displayed, copy the URL so you can us
 
 Your Observable Networks deployment will now publish alert and endpoint information to Sumo Logic.
 
-#### Configure Log Monitoring (optional)
+#### Configure log monitoring (optional)
 
-If you have Sumo Logic API access, you can integrate Observable Networks and Sumo Logic even further. You can configure Observable Networks to identify devices on your network that do not have Collectors installed. Additionally, Observable Networks can parse authentication log ("auth.log") data from certain Linux distributions (e.g., Ubuntu) to monitor user access.
+If you have Sumo Logic API access, you can integrate Observable Networks and Sumo Logic even further. You can configure Observable Networks to identify devices on your network that do not have Collectors installed. Additionally, Observable Networks can parse authentication log ("auth.log") data from certain Linux distributions (for example, Ubuntu) to monitor user access.
 
-#### Identify Missing Collectors
+#### Identify missing collectors
 
 You can configure the Observable Networks portal to expect certain roles in the network to have corresponding log files. For example, you might expect a Terminal Server to capture an auth.log. When you configure this expectation, Observable will alert when a role is missing an expected log file, notifying you that there is a gap in your log coverage.
 
@@ -81,7 +81,7 @@ To configure an expectation in Observable Networks:
 
 You can also add a log without associating any roles. In this case, simply leave all roles deselected in Step 4.
 
-#### Parse Authentication Logs
+#### Parse authentication logs
 
 If you are collecting auth.log data in Sumo Logic from a compatible Linux distribution, you can configure Observable Networks to parse this data and monitor session activity.
 
@@ -173,11 +173,11 @@ The Observable Networks Overview dashboard is intended to provide a high level a
 
 **Effective Session Count.** Displays the number of effective "flows" ("sessions") as a single value chart for the last hour.
 
-**Roles.** Provides a breakdown of the types of endpoints currently on the network in a pie chart for the last hour. Endpoint types could be WebServer, iOS, Printer, etc. Roles are published every hour, so this Panels displays the latest role distribution on your network.
+**Roles.** Provides a breakdown of the types of endpoints currently on the network in a pie chart for the last hour. Endpoint types could be WebServer, iOS, Printer and so on. Roles are published every hour, so this Panels displays the latest role distribution on your network.
 
 **Recent Alert Updates.** Shows a list of recently updated alerts in a table with a URL link to their alert detail page on the Observable Networks portal for the last six hours. Click the links for more details about an alert. If this Panel is empty, that means there have been no alerts for the last six hours.
 
-**Observation Origins.** Displays observations that relate to activity with external endpoints (e.g., "New External Server") on a map of the world for the last six hours.
+**Observation Origins.** Displays observations that relate to activity with external endpoints (for example, "New External Server") on a map of the world for the last six hours.
 
 **Recent Observations.** Lists the latest observations on the system and their counts in a table for the last six hours. Observations are notable events about your network, which are the building blocks for alerts.
 
@@ -187,19 +187,19 @@ The Observable Networks Overview dashboard is intended to provide a high level a
 
 ### Searches
 
-**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP, etc.). Flows are the main input to the Observable Networks platform.
+**Recent Flow Count.** This query shows the history of flow counts for your network. A network flow describes a single piece of communication on your network, including source and destination IPs, ports, and protocol (TCP, UDP and so on). Flows are the main input to the Observable Networks platform.
 
 **Role History.** This multi-line graph shows the population of each role type on the network. Here you can track how the population of your network has changed over time. For example, the number of iOS devices and printers.
 
 **Top Observation Hosts.** This is simple query shows the hosts (sources) with the most observation counts.
 
-## Upgrade/Downgrade the Observable Networks app (Optional)
+## Upgrade/Downgrade the Observable Networks app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Observable Networks app (Optional)
+## Uninstalling the Observable Networks app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

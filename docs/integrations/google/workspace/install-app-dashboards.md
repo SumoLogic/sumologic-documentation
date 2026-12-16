@@ -180,13 +180,13 @@ import CreateMonitors from '../../../reuse/apps/create-monitors.md';
 | `Google Workspace - Alert: Suspicious Message Reported` | This alert is triggered when a user reports a suspicious or phishing email in Gmail. This provides visibility into potential phishing campaigns targeting your organization and helps identify attackers and affected recipients. | Count > 0 | Count < = 0 |
 | `Google Workspace - Alert: User Suspended (Suspicious Activity)` | This alert is triggered when Google suspends a user account due to detected suspicious activity. This typically indicates that the account may have been compromised, and immediate review is required to restore access and secure the account. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Google Workspace app (Optional)
+## Upgrade/Downgrade the Google Workspace app (optional)
 
 import AppUpdate from '../../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Workspace app (Optional)
+## Uninstalling the Google Workspace app (optional)
 
 import AppUninstall from '../../../reuse/apps/app-uninstall.md';
 

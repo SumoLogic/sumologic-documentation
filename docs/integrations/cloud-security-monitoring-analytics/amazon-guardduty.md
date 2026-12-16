@@ -15,7 +15,7 @@ The focus of GuardDuty is on protecting AWS accounts, workloads, and data with i
 
 See [Collecting Logs for the Amazon GuardDuty App](/docs/integrations/amazon-aws/guardduty#collecting-logs-for-the-amazon-guardduty-app).
 
-## Installing the Amazon GuardDuty Cloud Security Monitoring and Analytics App
+## Installing the Amazon GuardDuty Cloud Security Monitoring and analytics app
 
 Now that you have set up the collection for Amazon GuardDuty, install the Sumo Logic App to use the pre-configured searches and dashboards that provide visibility into your environment for real-time analysis of overall usage.
 
@@ -36,7 +36,7 @@ See the overview of GuardDuty threats broken down by severity. Filters are avail
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Amazon-GuardDuty-Overview-Security-Monitoring.png')} alt="Amazon GuardDuty dashboards" />
 
 
-### Findings Summary
+### Findings summary
 
 **Total Findings**. See the count of total findings in the past hour with a sparkline showing the trending of the last 24 hours by default or the dashboard time window setting.                                                 
 
@@ -45,7 +45,7 @@ See the overview of GuardDuty threats broken down by severity. Filters are avail
 **Last 20 Findings**. Provides a table detailing the most recent findings.
 
 
-#### High, Medium, Low Severity Findings
+#### High, medium, low severity findings
 
 Note all panels for High, Medium, and Low Severity findings are the same. The only difference is filtering based on the listed severity level.
 

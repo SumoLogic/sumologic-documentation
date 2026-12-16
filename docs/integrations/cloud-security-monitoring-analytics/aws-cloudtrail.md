@@ -27,7 +27,7 @@ To configure an AWS CloudTrail Source, perform these steps:
    * Generate the Role-Based Access CloudFormation template in Sumo Logic and download the template.
    * Create the CloudFormation stack in AWS Management Console using the template.
    * Copy the Role ARN from the Outputs tab and paste it in the Role ARN field in Sumo Logic CloudTrail Source created in step 3. For more information, see [Configuring your AWS source with CloudFormation](/docs/send-data/hosted-collectors/amazon-aws/configure-your-aws-source-cloudformation).
-5. [Enable Sumo Logic to track AWS Admin activity](/docs/integrations/amazon-aws/cloudtrail/#enable-sumo-logic-to-track-aws-admin-activity). This step is optional, but if you do not do it, the administrator activity panels in the **AWS CloudTrail - User Monitoring** dashboard won't be populated.
+5. [Enable Sumo Logic to track AWS Admin activity](/docs/integrations/amazon-aws/cloudtrail/#enable-sumo-logic-to-track-aws-admin-activity). This step is optional, but if you do not do it, the administrator activity panels in the **AWS CloudTrail - User Monitoring** dashboard will not be populated.
 6. Install the Sumo Logic App for AWS CloudTrail.
 
 Once you begin uploading data, your daily data usage will increase. It's a good idea to check the **Account** page to make sure that you have enough quota to accommodate additional data in your account. If you need additional quota, you can upgrade your account at any time.
@@ -182,13 +182,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `GuardDuty Disabled` | This alert is triggered when GuardDuty is disabled or a member account is disassociated from its master account. `Note: Please change the _sourceCategory to match your collector's source category instead of using the default value.` | Count > 0 | Count < = 0 |
 | `Root Account Used` | This alert is triggered when the AWS root account is used to perform an action. `Note: Please change the _sourceCategory to match your collector's source category instead of using the default value.` | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the AWS CloudTrail app (Optional)
+## Upgrade/Downgrade the AWS CloudTrail app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS CloudTrail app (Optional)
+## Uninstalling the AWS CloudTrail app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

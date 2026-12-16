@@ -15,7 +15,7 @@ The Sumo Logic app for Imperva Incapsula - Web Application Firewall (WAF) helps 
 
 ## Log types
 
-The Imperva Incapsula - Web Application Firewall app uses security and access logs. For more details, see [here](https://docs.incapsula.com/Content/management-console-and-settings/log-integration.htm?Highlight=siem#Overview).
+The Imperva Incapsula - Web Application Firewall app uses security and access logs. For more details, see [Log integration](https://docs.incapsula.com/Content/management-console-and-settings/log-integration.htm?Highlight=siem#Overview).
 
 ### Sample queries
 
@@ -86,13 +86,13 @@ To configure log integration, do the following:
     * **Format**. Select the format for the log files: **CEF**
     * **Compress logs**. By default, log files are compressed. Clear this option to keep the logs uncompressed.
 
-For detailed instructions, see [here](https://docs.incapsula.com/Content/management-console-and-settings/log-integration.htm?Highlight=siem#Enable).
+For detailed instructions, see [Log integration](https://docs.incapsula.com/Content/management-console-and-settings/log-integration.htm?Highlight=siem#Enable).
 
 #### Set up in Sumo Logic
 
 To configure log collection for Sumo Logic, do the following:
 
-1. Add a [Sumo Logic Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
+1. Add a [Sumo Logic hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector)
 2. Configure [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
 
 ## Installing the Imperva-Incapsula WAF app
@@ -129,7 +129,7 @@ See the overview of your WAF service including the source IP address, client app
 
 **Top Applied ADR Rules**. See the top 10 applied ADR rules by count in the last 14 days displayed in a table.
 
-### Blocked Countries
+### Blocked countries
 
 See the details of blocked countries in your WAF service including the source IP address, browser type, top countries, and user agent.
 
@@ -163,13 +163,13 @@ See the details of BOT access control in your WAF service including the city, co
 
 **Source IP Top Values**. See the top 10 source IP addresses by count in the last 14 days on a bar chart.
 
-## Upgrade/Downgrade the Imperva-Incapsula WAF app (Optional)
+## Upgrade/Downgrade the Imperva-Incapsula WAF app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Imperva-Incapsula WAF app (Optional)
+## Uninstalling the Imperva-Incapsula WAF app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -13,14 +13,14 @@ The Threat Intel for AWS App correlates Sumo Logic [threat intelligence](/docs/s
 The Sumo Logic Threat Intel lookup database is only available with Sumo Logic Enterprise and Professional accounts, or during a 30-day trial period. The Threat Intel lookup database is not available for Sumo Logic Free accounts.
 
 
-## Collect Logs for the Threat Intel for AWS App
+## Collect logs for the Threat Intel for AWS app
 
 The Threat Intel for AWS App utilizes AWS logs and VPC Flow Logs.
 
 The Sumo Logic Threat Intel lookup database is only available with Sumo Logic Enterprise and Professional accounts, or during a 30-day trial period. The Threat Intel lookup database is not available for Sumo Logic Free accounts.
 
 
-### Configure Collectors and Sources
+### Configure collectors and sources
 
 If you are not already collecting your AWS logs, follow the instructions below to collect data from one or more of these data sources:
 * [Collect AWS CloudTrail Logs](/docs/integrations/amazon-aws/cloudtrail#collecting-logs-for-the-aws-cloudtrail-app)
@@ -31,7 +31,7 @@ VPC Flow Logs can be published to Amazon CloudWatch Logs and Amazon S3. Each met
 * [Using a CloudFormation template](/docs/integrations/amazon-aws/vpc-flow-logs#collecting-amazon-vpc-flow-logs-from-cloudwatch-using-cloudformation)
 
 
-## Installing the Threat Intel for AWS App
+## Installing the Threat Intel for AWS app
 
 The Sumo Logic Threat Intel lookup database is only available with Sumo Logic Enterprise and Professional accounts, or during a 30-day trial period. The Threat Intel lookup database is not available for Sumo Logic Free accounts.
 

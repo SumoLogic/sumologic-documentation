@@ -128,19 +128,19 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Organization Overview
+### Organization overview
 
 The **Cisco Meraki - Organization Overview** dashboard provides valuable insights and essential metrics concerning your organizational configuration and operations. It provides a comprehensive understanding of your network through various panels, including Total Organizations, API Enabled Organizations, Organizations by Product Type, and Organizations by Cloud Region, allowing you to stay updated on the overall organization landscape, monitor API adoption, track configuration template usage, and analyze product distribution within the network. Additionally, the dashboard provides insights on Active Admins, Configuration Change Summary, Geo Locations of Top Threats, and Configuration Change Frequency. By leveraging this dashboard, you can efficiently manage and optimize your organization's performance and enhance its security. <br/><img src={useBaseUrl('img/integrations/saas-cloud/Cisco-Meraki-Organization-Overview.png')} alt="Cisco Meraki Organization Overview" />
 
-### Appliance Security Events
+### Appliance security events
 
 The **Cisco Meraki - Appliance Security Events** dashboard provides real-time insights and important metrics for monitoring network security. It provides a comprehensive view of the security environment through various panels, including Total Events, Blocked Events, Threat Severity, Events by Type, Infected Hosts, Geo Locations of Attack Origins, Geo Locations of Attack Targets, Trend Analysis, Top Clients by Events, Top Destinations by Events, File Scanned, Blocked Connections, and Malicious Files. Analyze events based on the types, track infected hosts, and visualize the geographical locations of attack origins and targets. Utilize trend analysis to identify patterns and potential threats, prioritize security efforts by identifying top clients and destinations based on events, monitor file scans, blocked connections, and malicious files to enhance security. This dashboard enables proactive management of network security and protection against potential threats. <br/><img src={useBaseUrl('img/integrations/saas-cloud/Cisco-Meraki-Appliance-Security-Events.png')} alt="Cisco Meraki Appliance Security Events" />
 
-### Network Events and Air Marshal
+### Network events and Air Marshal
 
 The **Cisco Meraki - Network Events and Air Marshal** dashboard provides you with a comprehensive overview of network activity, event timelines, and event type breakdown. It offers insights into associated clients and their respective SSIDs, highlighting recent association events. The geo locations of clients are displayed, allowing for easy identification of their geographical distribution. Additionally, this dashboard presents information on the SSID associated with clients and an Air Marshal overview to monitor security. Risky geo locations are highlighted to help you to identify potential threats and vulnerabilities. With these panels, the dashboard offers a holistic view of network performance, event analysis, client activity, and security monitoring. <br/><img src={useBaseUrl('img/integrations/saas-cloud/Cisco-Meraki-Network-Events-and-Air-Marshal.png')} alt="Cisco Meraki Network Events and Air Marshal" />
 
-### Network Traffic Overview
+### Network traffic overview
 
 The **Cisco Meraki - Network Traffic Overview** dashboard provides a detailed overview of Cisco Meraki network traffic, highlighting application usage, protocol distribution, and port activity. It tracks bandwidth trends and compares sent versus received data to reveal communication patterns. Geographic panels map destination locations and identify high-risk or embargoed regions for compliance awareness. The dashboard also monitors traffic on insecure ports to detect legacy or unencrypted services. Overall, it offers clear visibility into network utilization and security posture. <br/><img src={useBaseUrl('img/integrations/saas-cloud/Cisco-Meraki-Network-Traffic-Overview.png')} alt="Cisco Meraki Network Traffic Overview" />
 
@@ -150,7 +150,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Cisco Meraki C2C Alerts
+### Cisco Meraki C2C alerts
 
 | Name  | Description | Alert Condition |
 |:--|:--|:--|
@@ -160,13 +160,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cisco Meraki - Large Size File Scanned Activity Detected` | This alert is triggered when a large volume of file-scanning activity is detected(>500MB) over the network by the client. You can also adjust the threshold as per your requirement. | Count > 0 |
 | `Cisco Meraki - Malicious File Detected` | This alert is triggered when a malicious file activity is detected over the network by Cisco Meraki AMP. Investigate immediately to isolate affected endpoints, verify blocking action, and correlate file hash with threat intelligence. | Count > 0 |
 
-## Upgrade/Downgrade the Cisco Meraki - C2C app (Optional)
+## Upgrade/Downgrade the Cisco Meraki - C2C app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cisco Meraki - C2C app (Optional)
+## Uninstalling the Cisco Meraki - C2C app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

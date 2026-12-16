@@ -64,7 +64,7 @@ kubectl -n <namespace> rollout restart statefulset <prometheus_statefulset_name>
 
 :::
 
-## OpenTelemetry Collector Autoscaling
+## OpenTelemetry Collector autoscaling
 
 Autoscaling for logs metadata, metrics metadata, metrics collector, otelcol instrumentation, and traces gateway is enabled by default.
 
@@ -127,7 +127,7 @@ metrics-server:
 
 ### Cleaning unused PVCs
 
-When autoscaling is enabled, new Persistent Volume Claims (PVCs) will be created for new pods. However, Kubernetes doesn't support removing unused PVCs after downscaling a StatefulSet yet, which means that they will be reused when the StatefulSet gets upscaled again. This creates problems in EKS when new instance of the pod is created in a different availability zone than the initial one, as PVCs cannot be mounted across different AZs.
+When autoscaling is enabled, new Persistent Volume Claims (PVCs) will be created for new pods. However, Kubernetes does not support removing unused PVCs after downscaling a StatefulSet yet, which means that they will be reused when the StatefulSet gets upscaled again. This creates problems in EKS when new instance of the pod is created in a different availability zone than the initial one, as PVCs cannot be mounted across different AZs.
 
 To solve this problem, `pvcCleaner` can be used to remove unused PVCs:
 
@@ -158,7 +158,7 @@ It is recommended to enable `pvcCleaner` only for the types of telemetry which a
 [pvcCleaner-script]: https://github.com/SumoLogic/sumologic-kubernetes-tools/blob/v2.15.0/src/commands/pvc-cleaner
 [Cron]: https://en.wikipedia.org/wiki/Cron
 
-## OpenTelemetry Collector Persistent Buffer
+## OpenTelemetry Collector persistent buffer
 
 The logs and metrics metadata enrichment pods store data in a persistent file-based buffer to prevent data loss during restarts. This feature is enabled by default and can be disabled using the `metadata.persistence.enabled: false` property.
 
@@ -180,7 +180,7 @@ For events, use the following properties:
 - `sumologic.events.persistence.persistentVolume.storageClass: null`
 - `sumologic.events.persistence.size: 10Gi`
 
-## Collect logs from additional files on the Node
+## Collect logs from additional files on the node
 
 To collect logs from additional files on Node, it is necessary to:
 
@@ -441,8 +441,8 @@ The following Kubernetes metadata is available for string templating:
 | String template  | Description                                             |
 | :--------------- | :------------------------------------------------------ |
 | `%{namespace}`   | Namespace name                                          |
-| `%{pod}`         | Full pod name (e.g., `travel-products-4136654265-zpovl`) |
-| `%{pod_name}`    | Friendly pod name (e.g., `travel-products`)              |
+| `%{pod}`         | Full pod name (for example, `travel-products-4136654265-zpovl`) |
+| `%{pod_name}`    | Friendly pod name (for example, `travel-products`)              |
 | `%{pod_id}`      | The pod's uid (a UUID)                                  |
 | `%{container}`   | Container name                                          |
 | `%{source_host}` | Host                                                    |
@@ -516,7 +516,7 @@ Example of using Tailing Sidecar Operator is described in the [blog post](https:
 
 ## Using custom Kubernetes API server address
 
-In order to change API server address, the following configurations can be used.
+To change API server address, the following configurations can be used.
 
 ```yaml
 metadata:
@@ -549,9 +549,9 @@ For [sumologic exporter][sumologic_exporter]:
 - `sending_queue.queue_size` is capacity of the queue in terms of batches (batches can vary between `1` and `send_batch_max_size`)
 
 :::note
-As the effective value of `sending_queue.queue_size` depends on current traffic, there is no way to figure out optimal PVC size in relation to `sending_queue.queue_size`. Due to this, we recommend setting `sending_queue.queue_size` to high value in order to use maximum resources of PVC.
+As the effective value of `sending_queue.queue_size` depends on current traffic, there is no way to figure out optimal PVC size in relation to `sending_queue.queue_size`. Due to this, we recommend setting `sending_queue.queue_size` to high value to use maximum resources of PVC.
 
-The above, in connection with PVC monitoring, can lead to constant alerts (e.g., [KubePersistentVolumeFillingUp][filling_up_alert]), because once filled in PVC never reduces its fill.
+The above, in connection with PVC monitoring, can lead to constant alerts (for example, [KubePersistentVolumeFillingUp][filling_up_alert]), because once filled in PVC never reduces its fill.
 :::
 
 [sumologic_exporter]: https://github.com/SumoLogic/sumologic-otel-collector/tree/v0.50.0-sumo-0/pkg/exporter/sumologicexporter#sumo-logic-exporter
@@ -560,7 +560,7 @@ The above, in connection with PVC monitoring, can lead to constant alerts (e.g.,
 ### Configuring Exporter-Side Batching
 Sumo Logic uses exporter-side batching instead of the batch processor. If you previously configured the batch processor, update your settings as follows. For more details, see [OpenTelemetry Collector issue #8122](https://github.com/open-telemetry/opentelemetry-collector/issues/8122).
 
-#### Queue Size
+#### Queue size
 When an exporter is preceded by a batch processor, `sending_queue.queue_size` represents the number of batches produced by the batch processor. With exporter-side batching, the batch processor is removed, so `sending_queue.queue_size` instead represents the number of individual records. As a result, if the queue size is not adjusted accordingly, the queue may fill up more quickly and potentially lead to data loss.
 
 To avoid this, we recommend increasing `sending_queue.queue_size` by a factor equal to the batch processor’s `send_batch_size`.
@@ -597,7 +597,7 @@ metadata:
             sending_queue:
               queue_size: 1024000 ## = 1000 * 1024
 ```
-#### Batch Size
+#### Batch size
 If your batch processor has custom batch size settings like the example below:
 ```yaml
 metadata:
@@ -640,13 +640,13 @@ sumologic:
 
 ### Compaction
 
-The OpenTelemetry Collector doesn't have a compaction mechanism. Local storage can only grow - it can reuse disk space that has already been allocated, but not free it. This leads to a situation where the database file can grow a lot (due to a spike in data traffic) but after some time only small piece of the file will be used for data storage (until next spike).
+The OpenTelemetry Collector does not have a compaction mechanism. Local storage can only grow - it can reuse disk space that has already been allocated, but not free it. This leads to a situation where the database file can grow a lot (due to a spike in data traffic) but after some time only small piece of the file will be used for data storage (until next spike).
 
 ### Examples
 
 Here are some useful examples and calculations for queue and batch parameters.
 
-For the calculations below we made an assumption that a single metric data point is around 1 kilobyte in size, including metadata. This assumption is based on the average data we ingest. Persistent storage doesn't compress data so we assume that single metric data point takes 1 kilobyte on disk as well.
+For the calculations below we made an assumption that a single metric data point is around 1 kilobyte in size, including metadata. This assumption is based on the average data we ingest. Persistent storage does not compress data so we assume that single metric data point takes 1 kilobyte on disk as well.
 
 `number_of_instances` represents number of `sumologic-otelcol-metrics` instances.
 
@@ -750,7 +750,7 @@ otellogs:
             queue_size: 20
 ```
 
-## Assigning Pod to particular Node
+## Assigning pod to particular node
 
 ### Using NodeSelectors
 
@@ -758,7 +758,7 @@ Kubernetes offers a feature of assigning specific pod to node. Such kind of cont
 
 #### Binding pods to linux nodes
 
-Using this feature we can bind them to linux nodes. In order to do that `nodeSelector` has to be used. Node selector can be changed via additional parameter in `user-values.yaml`, see an example for PVC Cleaner below:
+Using this feature we can bind them to linux nodes. To do that `nodeSelector` has to be used. Node selector can be changed via additional parameter in `user-values.yaml`, see an example for PVC Cleaner below:
 
 ```yaml
 pvcCleaner:
@@ -834,7 +834,7 @@ otellogs:
 
 ## Keeping Source Category for metrics
 
-In order to keep Source Category for metrics, the following configuration can be applied:
+To keep Source Category for metrics, the following configuration can be applied:
 
 ```yaml
 metadata:
@@ -858,8 +858,8 @@ metadata:
 Due to breaking changes, we do not support the latest [Kube Prometheus Stack][kube-prometheus-stack]. We are aware that it can be a major issue, so this section describes how to install newer Kube Prometheus Stack to work with our collection.
 
 1. Prepare `values.yaml` for Kube Prometheus Stack.
-   - copy content of `kube-prometheus-stack` from [values.yaml][values.yaml], e.g., for Sumologic Kubernetes Collection v3.9 you need to copy [these][kube-prometheus-stack-3.9] lines
-   - remove configuration for images for Kube Prometheus Stack to use newer versions, e.g., for Sumologic Kubernetes Collection v3.9 you need to remove [tag][kube-state-metrics-tag] for kube-state-metrics
+   - copy content of `kube-prometheus-stack` from [values.yaml][values.yaml], for example, for Sumo Logic Kubernetes Collection v3.9 you need to copy [these][kube-prometheus-stack-3.9] lines
+   - remove configuration for images for Kube Prometheus Stack to use newer versions, for example, for Sumo Logic Kubernetes Collection v3.9 you need to remove [tag][kube-state-metrics-tag] for kube-state-metrics
    - add your custom configuration
 1. Upgrade sumologic chart without Kube Prometheus Stack by adding the following configuration to your `values.yaml`:
    ```yaml
@@ -867,7 +867,7 @@ Due to breaking changes, we do not support the latest [Kube Prometheus Stack][ku
      enabled: false
    ```
 1. Verify changes in newer Kube Prometheus Stack which you want to install, you can find information about changes [here][kube-prometheus-stack-upgrade].
-1. Install CRD for Kube Prometheus Stack to do this please see [upgrade instruction][kube-prometheus-stack-upgrade] for Kube Prometheus Stack, for example to upgrade from 40.x to 41.x:
+1. Install CRD for Kube Prometheus Stack to do this, see [upgrade instruction][kube-prometheus-stack-upgrade] for Kube Prometheus Stack, for example to upgrade from 40.x to 41.x:
    ```bash
    kubectl apply --server-side -f
    https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.60.1/example/prometheus-operator-crd/monitoring.coreos.com_alertmanagerconfigs.yaml
@@ -904,9 +904,9 @@ Due to breaking changes, we do not support the latest [Kube Prometheus Stack][ku
 
 ## Lowering default ingest
 
-By default, the Helm Chart collects some data necessary for Sumo Logic dashboards to work. If these dashboards are not used, we suggest to disable collection of this data in order to lower the ingest.
+By default, the Helm Chart collects some data necessary for Sumo Logic dashboards to work. If these dashboards are not used, we suggest to disable collection of this data to lower the ingest.
 
-In order to learn more about filtering out data please see [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/filtering.md).
+To learn more about filtering out data, see [the doc about filtering data](https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/main/docs/filtering.md).
 
 ## Global customizations
 
@@ -920,7 +920,7 @@ Each subchart can be independently configured. To make sure you do not miss anyt
 
 ### Node selectors
 
-These options allow you to set node selectors for whole subcharts. The values under these keys must be a map of node selectors. [More information about node selectors can be found here][k8s-node-selector].
+These options allow you to set node selectors for whole subcharts. The values under these keys need to be a map of node selectors. [More information about node selectors can be found here][k8s-node-selector].
 
 | subchart                 | key                                                            |
 | :------------------------ | :-------------------------------------------------------------- |
@@ -951,7 +951,7 @@ In the main `sumologic` chart, value specified in `sumologic.nodeSelector` can b
 
 ### Tolerations
 
-These options allow you to set tolerations for whole subcharts. The values under these keys must be a list of tolerations. [More information about node selectors can be found here][k8s-tolerations].
+These options allow you to set tolerations for whole subcharts. The values under these keys need to be a list of tolerations. [More information about node selectors can be found here][k8s-tolerations].
 
 | subchart                 | key                                                           |
 | :------------------------ | :------------------------------------------------------------- |
@@ -982,7 +982,7 @@ In the main `sumologic` chart, value specified in `sumologic.tolerations` can be
 
 ### Affinity
 
-These options allow you to set affinity for whole subcharts. The values under these keys must be a map of affinities and anti-affinities. [More information about affinity and anti-affinity can be found here][k8s-affinity].
+These options allow you to set affinity for whole subcharts. The values under these keys need to be a map of affinities and anti-affinities. [More information about affinity and anti-affinity can be found here][k8s-affinity].
 
 | subchart                 | key                                                        |
 | :------------------------ | :---------------------------------------------------------- |
@@ -1013,7 +1013,7 @@ In the main `sumologic` chart, value specified in `sumologic.affinity` can be ov
 
 ### Pod labels
 
-These options allow you to set pod labels for whole subcharts. The values under these keys must be a map of pod labels. [More information about labels can be found here][k8s-labels].
+These options allow you to set pod labels for whole subcharts. The values under these keys need to be a map of pod labels. [More information about labels can be found here][k8s-labels].
 
 | subchart     | key                           |
 | :------------- | :--------------------------------- |
@@ -1044,7 +1044,7 @@ In the main `sumologic` chart, you can specify additional pod labels for these p
 
 ### Pod annotations
 
-These options allow you to set pod annotations for whole subcharts. The values under these keys must be a map of pod annotations. [More information about annotations can be found here][k8s-annotations].
+These options allow you to set pod annotations for whole subcharts. The values under these keys need to be a map of pod annotations. [More information about annotations can be found here][k8s-annotations].
 
 | subchart                 | key                                                                       |
 | :------------------------ | :------------------------------------------------------------------------- |

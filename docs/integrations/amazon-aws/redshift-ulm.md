@@ -187,22 +187,22 @@ Before you configure the log and metric sources for the Amazon Redshift app, dec
 * For the AWS CloudWatch source for Redshift metrics, you could specify a source category of `AWS/Metric/Redshift`.
 
 
-### Step 2. Enable Amazon Redshift Audit logging
+### Step 2. Enable Amazon Redshift audit logging
 
 In this step, you enable audit logging for Amazon Redshift.
 
 1. Enable database audit logging. For background information, see [Database Audit Logging](https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html). For instructions on enabling audit logging, see [Configuring Auditing Using the Console](https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing-console.html).
-2. Enable user activity logging. For the user activity log, you must also enable the `enable_user_activity_logging` database parameter. If you enable only the audit logging feature, but not the associated parameter, the database audit logs will log information for only the connection log and user log, but not for the user activity log. The `enable_user_activity_logging` parameter is disabled (false) by default, but you can set it to true to enable the user activity log. For more information, see [Amazon Redshift Parameter Groups](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html).
+2. Enable user activity logging. For the user activity log, you need to also enable the `enable_user_activity_logging` database parameter. If you enable only the audit logging feature, but not the associated parameter, the database audit logs will log information for only the connection log and user log, but not for the user activity log. The `enable_user_activity_logging` parameter is disabled (false) by default, but you can set it to true to enable the user activity log. For more information, see [Amazon Redshift Parameter Groups](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html).
 
    Create a new parameter group with required parameter values and then modify cluster to use the new parameter group. If you want to use an existing parameter group, you can modify it with AWS CLI. For more information, see [Amazon Redshift Parameter Groups](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html).
 
 For information about connection logs and user logs, see [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html) and [STL_USERLOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_USERLOG.html) in AWS help.
 
 
-### Step 3: Configure Amazon S3 source for Amazon Redshift Audit logs collection
+### Step 3: Configure Amazon S3 source for Amazon Redshift audit logs collection
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
-2. To your Hosted Collector, add an [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+2. To your hosted collector, add an [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
    * **Name**. Enter a name to display for the new Source.
    * **Description**. Enter an optional description.
    * **S3 Region**. Select the Amazon Region for your Redshift Audit Log S3 bucket.
@@ -211,17 +211,17 @@ For information about connection logs and user logs, see [STL_CONNECTION_LOG](ht
    * **Source Category**. AWS/Redshift/Audit
    * **Access Key ID and Secret Access Key**. Enter your Amazon [Access Key ID and Secret Access Key](https://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html).
    * **Scan Interval**. Use the default of 5 minutes. Alternately, enter the frequency Sumo Logic will scan your S3 bucket for new data.
-   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
    * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
    * **Timestamp Format.** Select **Automatically detect the format**.
-   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 2. Click **Save**.
 
 
-### Step 4. Configure AWS CloudTrail source for Redshift CloudTrail Events  
+### Step 4. Configure AWS CloudTrail source for Redshift CloudTrail events  
 
-1. Configure a [Hosted Collector.](/docs/send-data/hosted-collectors/configure-hosted-collector.md)
-2. To your Hosted Collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
+1. Configure a [hosted collector.](/docs/send-data/hosted-collectors/configure-hosted-collector.md)
+2. To your hosted collector, add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
    * **Name**. Enter a name to display for the new Source.
    * **Description**. Enter an optional description.
    * **S3 Region**. Select the Amazon Region for your CloudTrail Redshift S3 bucket.
@@ -239,7 +239,7 @@ For information about connection logs and user logs, see [STL_CONNECTION_LOG](ht
 
 ### Step 5: Configure AWS CloudWatch source for Redshift metrics  
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md).
     1. **Name**. Enter a name to display for the new Source.
     2. **Description**. Enter an optional description.
@@ -406,7 +406,7 @@ See information about database user account events, including database user data
 **Recent User Related Events**. Shows an aggregation table with all user related events in the last 24 hours, along with time, command, database name, username, port id, x id, sql statement, and a count of events.
 
 
-### CloudTrail Events Overview
+### CloudTrail events overview
 
 See information about CloudTrail events for Amazon Redshift, including event locations and  event status and trend; event counts by event name, cluster, account ID, region, and user agent; and failed event locations, error codes, and details.
 
@@ -447,7 +447,7 @@ See information about CloudTrail events for Amazon Redshift, including event loc
 **Recent Failed Event Details**. Shows a detailed list of failed events for the last 24 hours.
 
 
-### Resource Utilization by ClusterIdentifier
+### Resource utilization by ClusterIdentifier
 
 See cluster-level resource utilization metrics, including CPU, network receive and transmit throughput, database connections, and disk.  
 
@@ -468,7 +468,7 @@ See cluster-level resource utilization metrics, including CPU, network receive a
 **Maintenance Mode**. Shows trends in maintenance mode by cluster identifier on a line chart for the last 24 hours.
 
 
-### Resource Utilization by NodeID
+### Resource utilization by NodeID
 
 See node-level resource utilization metrics, including CPU; disk; network; and read/write latency, throughput and I/O operations per second.
 
@@ -498,13 +498,13 @@ See node-level resource utilization metrics, including CPU; disk; network; and r
 
 **WLM Queue Length**. Shows trends in WLM queue length by NodeID on a line chart for the last three hours.
 
-## Upgrade/Downgrade the Amazon Redshift ULM app (Optional)
+## Upgrade/Downgrade the Amazon Redshift ULM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Redshift ULM app (Optional)
+## Uninstalling the Amazon Redshift ULM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

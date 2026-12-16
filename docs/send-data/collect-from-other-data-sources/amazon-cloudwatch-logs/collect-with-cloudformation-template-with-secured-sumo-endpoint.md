@@ -15,16 +15,16 @@ This method is similar to [Collect CloudWatch Logs using a CloudFormation Templa
 
 To collect Amazon CloudWatch Logs using a CloudFormation template with secured Sumo Logic endpoint, follow the below instructions.
 
-## Step 1: Add a Hosted Collector and HTTP Source
+## Step 1: Add a hosted collector and HTTP source
 
 1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 
 :::important
-When you configure the HTTP Source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
+When you configure the HTTP source, make sure to save the HTTP Source Address URL. You will need this to configure the Lambda Function.  
 :::
 
-## Step 2: Create a SecureString Parameter
+## Step 2: Create a SecureString parameter
 
 You can create the parameter via AWS CLI or via Console.
 
@@ -81,7 +81,7 @@ For instructions, follow [Step 3](/docs/send-data/collect-from-other-data-source
    * **EmailID** (Optional). Used for alerts.
    * **IncludeLogGroupInfo.**  Set to true to include loggroup/logstream values in logs. The default value is False. For AWS Lambda Logs **IncludeLogGroupInfo** must be set to **True**; for VPC Flow Logs it's optional. 
    * **LogFormat.** For VPC logs, choose either VPC-JSON (JSON format) or VPC-RAW (raw messages). The default value is Others. 
-   * **LogStreamPrefix** (Optional). Enter a comma-separated list of logStream name prefixes to filter by logStream. Please note this is separate from a logGroup. This is used to only send certain logStreams within a CloudWatch logGroup(s). LogGroup(s) still need to be subscribed to the created Lambda function (`SumoCWLogsLambda-<Auto-Genereted-Suffix>`), regardless of what is input for this value.
+   * **LogStreamPrefix** (Optional). Enter a comma-separated list of logStream name prefixes to filter by logStream. Note this is separate from a logGroup. This is used to only send certain logStreams within a CloudWatch logGroup(s). LogGroup(s) still need to be subscribed to the created Lambda function (`SumoCWLogsLambda-<Auto-Genereted-Suffix>`), regardless of what is input for this value.
 
     :::note
     LogStreamPrefix field does not accept special characters (`[|\{}()[\]^$+*?.-]`). For example, you can use the comma-separated list like test-name, test-logs as the LogStream name prefixes.
@@ -97,7 +97,7 @@ For instructions, follow [Step 3](/docs/send-data/collect-from-other-data-source
 After a few minutes, you will see CREATE_COMPLETE in the Status column.
 
 :::important
-If you're using an existing log group or if you don’t want to send logs to the default group **SumoCWLogGroup**, you must do one of the following: [Manually subscribe the **SumoCWLogsLambda** to an existing CloudWatch Log Group](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), create a [subscription filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html) manually, or [Auto-Subscribe AWS Log Groups to a Lambda Function](../autosubscribe-arn-destination.md).
+If you're using an existing log group or if you do not want to send logs to the default group **SumoCWLogGroup**, you need to do one of the following: [Manually subscribe the **SumoCWLogsLambda** to an existing CloudWatch Log Group](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), create a [subscription filter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html) manually, or [Auto-Subscribe AWS Log Groups to a Lambda Function](../autosubscribe-arn-destination.md).
 :::
 
 ## Step 6: Validate email address for alarms

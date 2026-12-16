@@ -23,13 +23,13 @@ Updated: Aug 28, 2026***
    **Inputs**:
    | Field | Required | Description |
    |---|---|---|
-   | Service Name | Yes | Cloud Run service name backing the function (e.g., `my-function`) |
-   | Location | Yes | GCP region where the function is deployed (e.g., `us-central1`) |
+   | Service Name | Yes | Cloud Run service name backing the function (for example, `my-function`) |
+   | Location | Yes | GCP region where the function is deployed (for example, `us-central1`) |
    | Payload | No | JSON body to send to the function. Defaults to `{}` if not provided. |
 
    **Outputs**: `function_name`, `function_url` (resolved Cloud Run URL), `status` (HTTP status), `received` (response body).
 
-   The caller principal must have `roles/run.invoker` on the underlying Cloud Run service.
+   The caller principal needs to have `roles/run.invoker` on the underlying Cloud Run service.
 * **Monitor Function Logs** (*Daemon*) - Continuously monitor execution logs for a Cloud Function to detect anomalies.
 * **Update Function IAM Policy** (*Containment*) - Modify the IAM policy on a Cloud Function to restrict or expand invoker access.
 
@@ -40,7 +40,7 @@ Our Google Cloud Functions integration supports two types of authentication: Ser
 ## Required Sumo Logic details for WIF authentication
 
 To configure the Google Cloud Functions integration using WIF authentication, you need the following AWS details from Sumo Logic. These details are essential for setting up the Workload Identity Federation (WIF) credentials in Google Cloud:
-* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra`, etc.
+* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra` and so on.
 * Sumo Logic AWS account ID: `926226587429`
 * Sumo Logic AWS role: `<deployment_name>-csoar-automation-gcpiam`
 * Sumo Logic AWS Lambda function: `<deployment_name>-csoar-automation-gcpiam`
@@ -81,9 +81,9 @@ To [create service account credentials](https://developers.google.com/workspace/
 6. Enter a service account name to display in the Google Cloud console. The Google Cloud console generates a service account ID based on this name.
 7. (Optional) Enter a description of the service account.
 8. In the **Grant this service account access to project** step, add the role **Cloud Functions Admin**, then click **DONE** to complete the service account creation. If your organization prefers least-privilege access, you can create a custom role with only the following permissions instead of Cloud Functions Admin: `cloudfunctions.functions.list`, `cloudfunctions.functions.get`, `cloudfunctions.functions.invoke`, `cloudfunctions.functions.update`, `run.services.getIamPolicy`, `run.services.setIamPolicy`, and `logging.logEntries.list`.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-2.png')} style={{border:'1px solid gray'}} alt="Complete service account creation" width="800"/>
-9. Click on the generated service account to open the details.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-3.png')} style={{border:'1px solid gray'}} alt="Generated service account details" width="800"/>
+9. Click the generated service account to open the details.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-3.png')} style={{border:'1px solid gray'}} alt="Generated service account details" width="800"/>
 10. Under the **KEYS** tab, click **ADD KEY** and choose **Create new key**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-4.png')} style={{border:'1px solid gray'}} alt="Create a new key" width="800"/>
-11. Click **CREATE** (make sure **JSON** is selected).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-5.png')} style={{border:'1px solid gray'}} alt="Click on Create" width="400"/>
+11. Click **CREATE** (make sure **JSON** is selected).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/google-drive/google-drive-5.png')} style={{border:'1px solid gray'}} alt="Click Create" width="400"/>
 12. The JSON file is downloaded. Make sure you save it in a safe place.
 
 ## Configure Google Cloud Functions in Automation Service and Cloud SOAR

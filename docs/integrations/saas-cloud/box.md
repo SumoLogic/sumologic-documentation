@@ -13,7 +13,7 @@ The Sumo Logic app for Box provides insight into user behavior patterns, monitor
 
 ## Log types
 
-The Sumo Logic app for Box collects Box events, which are described in detail [here](https://developer.box.com/guides/events/).
+The Sumo Logic app for Box collects Box events, which are described in the [Box events documentation](https://developer.box.com/guides/events/).
 
 ### Sample log messages
 
@@ -162,13 +162,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Box - Malicious Files Detected` | This alert is triggered when Box marks a file as malicious. This may indicate malware distribution, an insider threat uploading harmful content, or an attacker attempting to compromise other users who access the file. | Count > 0 | Count < = 0 |
 | `Box - Policy Violations` | This alert is triggered when a Box sharing or upload policy violation is detected. This may indicate an attempt to bypass data governance controls, expose sensitive content externally, or violate organizational compliance policies. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Box app (Optional)
+## Upgrade/Downgrade the Box app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Box app (Optional)
+## Uninstalling the Box app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

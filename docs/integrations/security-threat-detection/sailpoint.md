@@ -224,13 +224,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `SailPoint - Personal Access Token Usage Spike` | This alert is triggered when an unusual spike in personal access token usage is detected. This may indicate compromised API tokens, automated attacks using stolen credentials, or insider misuse of programmatic access. | Count > 2 | Count < = 2 |
 | `SailPoint - Source Deletion Events` | This alert is triggered when an identity source is deleted from SailPoint. This may indicate data sabotage, insider threat activity, or unauthorized administrative changes that could disrupt identity governance. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the SailPoint app (Optional)
+## Upgrade/Downgrade the SailPoint app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the SailPoint app (Optional)
+## Uninstalling the SailPoint app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

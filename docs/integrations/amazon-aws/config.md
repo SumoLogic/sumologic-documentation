@@ -71,19 +71,19 @@ _sourceCategory=AWS_Config Notification ConfigurationItemChangeNotification
 | sort _count
 ```
 
-## Collecting logs for the AWS Config App
+## Collecting logs for the AWS Config app
 
 ### Prerequisites
 
 Before you can begin to use the AWS Config App, perform these steps.
 
 1. Enable SNS Notifications in AWS Config.
-2. Add a Sumo Logic Hosted Collector and HTTP Source.
+2. Add a Sumo Logic hosted collector and HTTP Source.
 3. Subscribe to SNS Notifications in AWS Config.
 4. **Optional:** Create a Partition for AWS Config Logs
 
 
-#### Enable SNS Notification in AWS Config
+#### Enable SNS notification in AWS Config
 
 To enable AWS Config SNS Notifications:
 1. Sign in to the AWS Management Console.
@@ -97,12 +97,12 @@ Creating a new topic also creates a new S3 bucket.
 For more information on SNS, see [http://docs.aws.amazon.com/sns/latest/dg/GettingStarted.html](https://docs.aws.amazon.com/sns/latest/dg/GettingStarted.html).
 
 
-### Configure a Collector
+### Configure a collector
 
-In Sumo Logic, create a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Be sure to name the Source Category **aws_config**.
+In Sumo Logic, create a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector). Be sure to name the Source Category **aws_config**.
 
 
-### Configure a Source
+### Configure a source
 
 Next, configure an [HTTP Source](#collecting-logs-for-the-aws-config-app).
 
@@ -121,12 +121,12 @@ Next, configure an [HTTP Source](#collecting-logs-for-the-aws-config-app).
 Copy the **HTTP Source Address URL** and use it in the following section.
 
 
-### Subscribe to SNS Notifications
+### Subscribe to SNS notifications
 
-Once the Hosted Collector and HTTP Source are configured, you can subscribe to AWS Config’s SNS Notifications.
+Once the hosted collector and HTTP Source are configured, you can subscribe to AWS Config’s SNS Notifications.
 
 1. In the **AWS Management Console**, go to **SNS > Topics**.
-2. Select the check box for the topic you created when you enabled SNS notifications.
+2. Select the checkbox for the topic you created when you enabled SNS notifications.
 3. Under **Amazon SNS**, in the **Actions** menu, select **Subscribe to Topic**.
 4. Under **Protocol**, select **HTTPS**, and paste the Sumo Logic HTTP Source URL into the **Endpoint** field.
 5. Click **Create Subscription**.
@@ -142,7 +142,7 @@ Parse the message for the JSON field **SubscribeURL** and copy it to your clipbo
 For more information about SNS notifications, see the [Amazon documentation](https://docs.aws.amazon.com/sns/latest/dg/SubscribeTopic.html).
 
 
-#### Optional: Create a Partition for AWS Config Logs
+#### Optional: Create a partition for AWS Config logs
 
 This section is optional, but recommended for better search performance.
 
@@ -150,7 +150,7 @@ Due to the infrequent nature of AWS Config changes, Sumo Logic recommends creati
 
 To create a partition, follow the instructions to [Create a Partition](/docs/manage/partitions/data-tiers/create-edit-partition.md). Name the index **aws_config**. For the Routing Expression, enter a query that isolates messages from AWS Config, such as `_sourceCategory=aws_config`.
 
-## Installing the AWS Config App
+## Installing the AWS Config app
 
 Now that you have configured AWS Config, install the Sumo Logic App for AWS Config to take advantage of the pre-configured searches and dashboards to analyze your AWS Config data.
 
@@ -158,7 +158,7 @@ import AppInstallV2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstallV2/>
 
-## Viewing AWS Config Dashboards
+## Viewing AWS Config dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -168,7 +168,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 The AWS Config app is an older application, implemented when Sumo Logic dashboards could not be toggled back and forth between Live and Interactive mode. For this reason, the app provides two versions of the AWS Config Overview dashboard, one that runs in Live mode, and one that runs in Interactive mode.
 :::
 
-### AWS Config Overview
+### AWS Config overview
 
 The AWS Config Overview dashboard runs in Live mode. Live mode dashboards automatically refresh; they do not backfill with historical data.  An interactive version of this dashboard, described in the following section, is also provided.
 

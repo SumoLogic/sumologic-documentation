@@ -58,7 +58,7 @@ Create API clients to grant various levels of API access for Falcon Intelligence
     * [API Scopes](https://falcon.crowdstrike.com/documentation/46/crowdstrike-oauth2-based-apis#api-scopes) (required):
         + Select the **Read** and/or **Write** boxes next to a scope to enable access to its endpoints.
         + A "–" displays in place of a checkbox when a **Read/Write**.
-        + The scope already checked must be assigned. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/crowdstrike-falcon-intelligence/crowdstrike-falcon-intelligence-2.png')} style={{border:'1px solid gray'}} alt="Crowdstrike falcon intelligence" width="600"/>
+        + The scope already checked needs to be assigned. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/crowdstrike-falcon-intelligence/crowdstrike-falcon-intelligence-2.png')} style={{border:'1px solid gray'}} alt="Crowdstrike falcon intelligence" width="600"/>
 3. Click **Add** to save the API client and generate the client ID and secret.
 
 :::tip
