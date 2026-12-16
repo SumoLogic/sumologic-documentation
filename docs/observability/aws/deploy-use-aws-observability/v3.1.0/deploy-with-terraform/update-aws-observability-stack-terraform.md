@@ -35,6 +35,10 @@ module "aws_observability" {
 Set the `version` field to the latest release version of the `aws_observability` module. Check the [SumoLogic/terraform-sumologic-aws-observability releases](https://github.com/SumoLogic/terraform-sumologic-aws-observability/releases) for the current latest version.
 :::
 
+:::warning
+If you collect CloudWatch logs with the Kinesis Firehose Log Source, read [Updating the Kinesis Firehose Log Source (S3 auto replay)](#updating-the-kinesis-firehose-log-source-s3-auto-replay) before you run `terraform apply`. By default, the update recreates the source with a new ID and URL.
+:::
+
 Run the Terraform commands to update:
 
 ```bash
@@ -60,6 +64,10 @@ Starting with v3.0.0, the AWS Observability Terraform module has moved to a new 
 :::
 
 Review the changelog and configure any new parameters as needed. See [Deploy with Terraform](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/deploy-with-terraform/) for how to configure parameters and override default values.
+
+:::warning
+If you collect CloudWatch logs with the Kinesis Firehose Log Source, read [Updating the Kinesis Firehose Log Source (S3 auto replay)](#updating-the-kinesis-firehose-log-source-s3-auto-replay) before you run `terraform apply`. By default, the update recreates the source with a new ID and URL.
+:::
 
 Run the Terraform commands to update the solution:
 
