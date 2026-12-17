@@ -301,7 +301,7 @@ The **AI Observability - Cost Analytics** dashboard provides estimated LLM spend
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Cost-Analytics.png' alt="AI Observability - Cost Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Developer and service Observability
+### Developer and service observability
 
 The **AI Observability - Developer and Service Observability** dashboard provides visibility into instrumentation health and service topology across LLM applications. Use this dashboard to monitor active services and environments, and SDK language and version distribution, to ensure consistent instrumentation. Identify service activity across your LLM applications. Analyze requests and error rate by environment and the service by environment matrix for coverage validation and telemetry quality assessment.
 
@@ -351,7 +351,7 @@ The **AI Observability - Prompt and Response Analytics** dashboard provides visi
 
 The **AI Observability - Quality and Safety** dashboard provides visibility into the quality and safety signals that your LLM applications and providers report. Use this dashboard to monitor the average evaluation score, evaluations recorded, evaluation score and request count by evaluator, evaluation score by workflow, and the lowest-scoring evaluations. Check evaluation coverage and prompt capture coverage, and review content-filtered requests (by provider), requests with an AWS Bedrock guardrail attached, and counts of secrets and structured personal data found in captured prompts.
 
-<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Quality-and-Safety.png' alt="Quality and safety dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Quality-and-Safety.png' alt="AI Observability - Quality and Safety dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Token usage
 
