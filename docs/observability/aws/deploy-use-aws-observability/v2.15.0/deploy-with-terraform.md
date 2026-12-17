@@ -39,7 +39,13 @@ For this setup, complete the following:
 1. [Configure AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) to use AWS profiles.
 1. To use multiple AWS accounts, [configure AWS account profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for each AWS account you want to deploy the AWS Observability solution. The [AWS account profile names](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html) you create will be used in [Step 3: Determine which AWS Account/Regions to Deploy](#step-3-determine-which-aws-accountregions-to-deploy).
 1. Install [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-1. Ensure the AWS user or role you use to run Terraform has the permissions described by this <a href={useBaseUrl('files/AWSObservabilityTerraformPermissions.json')} target="_blank">JSON file</a>. As necessary, you can add the JSON text to an existing or a new policy associated with the AWS IAM user or role, as described in the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-create-and-attach-iam-policy.html).
+1. Ensure the AWS user or role you use to run Terraform has the permissions described by the JSON file given below.
+
+  ```json reference
+  https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/AWSObservabilityTerraformPermissions.json
+  ```
+
+  As necessary, you can add the JSON text to an existing or a new policy associated with the AWS IAM user or role, as described in the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-create-and-attach-iam-policy.html).
 
 ## AWS Observability Solution script
 
