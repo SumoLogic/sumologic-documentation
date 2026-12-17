@@ -137,6 +137,7 @@ Data masking runs as the final step of query processing (see [How does data mask
 | **Lookup UI page** | Results displayed on the Lookup UI page are always shown unmasked. |
 | **Cloud SIEM (CSE) pages** | Data masking is not applied to any Cloud SIEM pages. |
 | **Search autocomplete suggestions** | Masking is not applied to search autocomplete suggestions, regardless of the user's role or data access level. |
+| **Caller modules** | Data masking is applied by default to the `api`, `service`, and `mcp` caller modules only. To apply masking to additional caller modules, contact [Sumo Logic Support](https://support.sumologic.com). |
 
 ## FAQ
 

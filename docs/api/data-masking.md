@@ -11,7 +11,7 @@ import ApiRoles from '../reuse/api-roles.md';
 
 <img src={useBaseUrl('img/icons/security/security.png')} alt="Security icon" width="40"/>
 
-Use Data Masking Management APIs to automatically redact or replace sensitive information in your logs at query time while enforcing data protection standards consistently across your organization.
+Use Data Masking Management APIs to automatically redact or replace sensitive information in your logs at query time while enforcing data protection standards consistently across your organization. You can use them to protect PII such as PAN, passport, SSN, email address, phone number, and biometrics.
 
 For more information, see [Data Masking](/docs/manage/data-masking).
 
