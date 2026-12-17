@@ -95,7 +95,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 * <IntegrationEngine/>
 * <IntegrationProxy/>
 
-<img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/aws-waf/aws-waf-configuration.png')} style={{border:'1px solid gray'}} alt="Edit Resource for AWS WAF" width="400"/>
+<img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/aws-waf/aws-waf-configuration.png')} style={{border:'1px solid gray'}} alt="AWS WAF configuration" width="400"/>
 
 <IntegrationsAuthAWS/>
 
@@ -196,7 +196,7 @@ client.create_ip_set(
 
 #### Get IP Set / Rule Group / Web ACL / Managed Rule Set
 * Method: GET
-* Action: Get (Type) ex: Get IP Set/Get Rule Group
+* Action: Get (Type), for example Get IP Set or Get Rule Group
 * Required Parameters:
   * Id, Name, Scope
 
@@ -241,7 +241,7 @@ Limits may vary by region and can be increased via AWS Support.
 | Invalid tag | Tags are rejected when they are not in `key:value` format. | Use a comma-separated list such as `customer:royal,environment:prod`. |
 | IAM role authentication fails | The role cannot be assumed. | Confirm the trust policy lists the Sumo Logic role for your deployment, the role has the permissions listed in Prerequisites, and you left **Access Key ID** and **Secret Access Key** empty. |
 | CloudFront resources not found | Web ACLs with the **CloudFront** scope are not returned. | AWS WAF manages CloudFront resources in `us-east-1`. The integration uses this region automatically for the **CloudFront** scope. |
-| Resource still appears after deletion. | A deleted IPSet, RuleGroup and so on. still seems accessible in the UI or APIs.  | Allow a few seconds for propagation. Use Get `<action-type>` or List `<action-type>` to confirm removal. |
+| Resource still appears after deletion. | A deleted IPSet, RuleGroup, and so on still seems accessible in the UI or APIs.  | Allow a few seconds for propagation. Use Get `<action-type>` or List `<action-type>` to confirm removal. |
 | IP addresses not being blocked.  | Traffic from listed IPs still reaches the application. | Ensure the IPSet is attached to a WebACL and the WebACL is associated with the resource (for example, CloudFront or ALB). |
 
 
@@ -249,7 +249,7 @@ Limits may vary by region and can be increased via AWS Support.
 
 #### Can I reuse an IPSet in different rule groups?
 
-Yes, an IPSet can be used in several rule groups or WebACLs. You don’t need to create a new one for each use.
+Yes, an IPSet can be used in several rule groups or WebACLs. You do not need to create a new one for each use.
 
 #### What’s the difference between REGIONAL and CLOUDFRONT scopes?
 
@@ -257,13 +257,13 @@ REGIONAL is used for AWS services like Application Load Balancers, API Gateway, 
 
 CLOUDFRONT is specifically for CloudFront distributions and needs to be managed in the US East (N. Virginia) region.
 
-#### Why aren’t my changes showing up right away?
+#### Why are my changes not showing up right away?
 
 Updates can take a few moments to fully apply within AWS. Try retrieving the latest configuration using the appropriate Get API call to confirm.
 
-#### What if the IP address I provide isn’t in CIDR format?
+#### What if the IP address I provide is not in CIDR format?
 
-If the IP isn’t formatted correctly (for example, missing the CIDR suffix), AWS WAF will return a WAFInvalidParameterException. Make sure IPs follow the CIDR notation like 192.0.2.0/24.
+If the IP is not formatted correctly (for example, missing the CIDR suffix), AWS WAF will return a WAFInvalidParameterException. Make sure IPs follow the CIDR notation like 192.0.2.0/24.
 
 ### Support
 
