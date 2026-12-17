@@ -5,7 +5,6 @@ sidebar_label: Deploy with Terraform
 description: The Sumo Logic AWS Observability Solution can be deployed using Terraform for single or multi-account and multi-region AWS environments.
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 These instructions help you deploy the AWS Observability Solution using Terraform. For more information about how to use Terraform in your Sumo Logic environment, see [Use Terraform with Sumo Logic](/docs/api/about-apis/terraform-with-sumo-logic).
 
