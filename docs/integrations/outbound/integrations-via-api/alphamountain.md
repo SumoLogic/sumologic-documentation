@@ -21,7 +21,7 @@ alphaMountain provides up-to-date domain and IP intelligence for cybersecurity i
 
 ## alphaMountain Configuration
 
-In order to get a free trial please visit [https://www.alphamountain.ai/contact/](https://www.alphamountain.ai/contact/) to get your license key.
+In order to get a free trial visit [https://www.alphamountain.ai/contact/](https://www.alphamountain.ai/contact/) to get your license key.
 
 ## Configure alphaMountain in Automation Service and Cloud SOAR
 

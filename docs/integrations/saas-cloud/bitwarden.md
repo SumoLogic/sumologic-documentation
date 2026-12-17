@@ -113,13 +113,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Exported Organization Vault` | This alert is triggered when a user exports the entire organization's vault data. This is a high-risk activity that could indicate potential data exfiltration or insider threat behavior and should be reviewed immediately by security personnel. | Critical | Count > 0 |
 | `Organization Disabled SSO` | This alert is triggered when the Single Sign-On (SSO) is disabled for the organization, which could reduce the security posture and increase the risk of unauthorized access. This alert ensures that administrators are immediately aware of any change that affects the organization’s authentication method. | Critical | Count > 0 |
 
-## Upgrading the Bitwarden app (Optional)
+## Upgrading the Bitwarden app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Bitwarden app (Optional)
+## Uninstalling the Bitwarden app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

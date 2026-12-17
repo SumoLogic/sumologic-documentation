@@ -286,13 +286,13 @@ The Trend Micro Vision One monitors serve as a security tool, concentrating on o
 | `Trend Micro Vision One - Hacking Tools Detected and Blocked` | This alert is triggered if any unauthorized tools such as Mimikatz used for reconnaissance or attacks is identified. | Critical | Count > 0|
 | `Trend Micro Vision One -  Unresolved Alerts Aging Beyond SLA` | This alert is triggered if any overdue alerts that require escalation or follow-up is identified. | Critical | Count > 0|
 
-## Upgrading/Downgrading the Trend Micro Vision One app (Optional)
+## Upgrading/Downgrading the Trend Micro Vision One app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Trend Micro Vision One app (Optional)
+## Uninstalling the Trend Micro Vision One app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

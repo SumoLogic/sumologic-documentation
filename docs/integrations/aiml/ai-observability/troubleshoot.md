@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 #### OpenTelemetry
 
-Check that `OTEL_EXPORTER_OTLP_ENDPOINT` is set to your source URL. Short-lived scripts must call `provider.shutdown()` before they exit.
+Check that `OTEL_EXPORTER_OTLP_ENDPOINT` is set to your source URL. Short-lived scripts need to call `provider.shutdown()` before they exit.
 
 #### OpenLLMetry
 
@@ -41,9 +41,9 @@ Expected when you use the OpenAI SDK. For Groq, use OpenLLMetry with the native 
 
 OpenTelemetry and OpenLLMetry can name a provider differently, for example `gemini` and `gcp.gen_ai`. Use one method across your services.
 
-### Conversation Analytics is empty
+### Conversation analytics is empty
 
-`gen_ai.conversation.id` isn't set. See Track conversations for [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry/#track-conversations-in-python-optional) and [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry#track-conversations-in-python-optional).
+`gen_ai.conversation.id` is not set. See Track conversations for [OpenLLMetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-openllmetry/#track-conversations-in-python-optional) and [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry#track-conversations-in-python-optional).
 
 ### Prompts and responses are blank
 

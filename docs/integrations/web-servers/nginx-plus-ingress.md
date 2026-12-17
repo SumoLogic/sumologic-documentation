@@ -19,9 +19,9 @@ The Nginx Plus Ingress app is a unified logs and metrics app that helps you moni
 
 The Sumo Logic app for Nginx Plus Ingress assumes the NCSA extended/combined log file format for Access logs and the default Nginx error log file format for error logs.
 
-All Dashboards (except the Error Logs Analysis dashboard) assume the Access log format. The Error Logs Analysis Dashboard assumes both Access and Error log formats, to correlate information between the two. For more details on Nginx logs, see [here](http://nginx.org/en/docs/http/ngx_http_log_module.html).
+All Dashboards (except the Error Logs Analysis dashboard) assume the Access log format. The Error Logs Analysis Dashboard assumes both Access and Error log formats, to correlate information between the two. For more details on Nginx logs, see [Module ngx_http_log_module](http://nginx.org/en/docs/http/ngx_http_log_module.html).
 
-The Sumo Logic app for Nginx Plus Ingress assumes Prometheus format Metrics for Requests, Connections, and Ingress controller. For more details on Nginx Plus Ingress Metrics, see [here](https://docs.nginx.com/nginx-ingress-controller/logging-and-monitoring/prometheus/)
+The Sumo Logic app for Nginx Plus Ingress assumes Prometheus format Metrics for Requests, Connections, and Ingress controller. For more details on Nginx Plus Ingress Metrics, see [Prometheus metrics](https://docs.nginx.com/nginx-ingress-controller/logging-and-monitoring/prometheus/)
 
 
 ### Sample log messages
@@ -65,14 +65,14 @@ Cluster={{Cluster}} Namespace={{Namespace}} Deployment={{Deployment}} Pod={{Pod}
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Nginx Plus Ingress. This includes the following tasks:
 
-In the Kubernetes environment, we use our Sumo Logic Kubernetes collection. You can learn more about this [here](/docs/observability/kubernetes/collection-setup).
+In the Kubernetes environment, we use our Sumo Logic Kubernetes collection. You can learn more in [Kubernetes collection setup](/docs/observability/kubernetes/collection-setup).
 
-1. **Enable Logging in Nginx Plus Ingress**: Logging is enabled by default to standard output “**stdout**” and standard error “**stderr**”. If you need additional logging, all nginx logs must be redirected to **stdout** and **stderr**.
-2. **Enable Metrics in Nginx Plus Ingress**: Before you configure Sumo Logic to ingest metrics, you must enable the Prometheus metrics in the Nginx Ingress controller and annotate the Nginx pods, so Prometheus can find the Nginx metrics.
+1. **Enable Logging in Nginx Plus Ingress**: Logging is enabled by default to standard output “**stdout**” and standard error “**stderr**”. If you need additional logging, all nginx logs need to be redirected to **stdout** and **stderr**.
+2. **Enable Metrics in Nginx Plus Ingress**: Before you configure Sumo Logic to ingest metrics, you need to enable the Prometheus metrics in the Nginx Ingress controller and annotate the Nginx pods, so Prometheus can find the Nginx metrics.
    * For instructions on Nginx, refer to [this Nginx documentation](https://docs.nginx.com/nginx-ingress-controller/logging-and-monitoring/prometheus/)
 3. **Deployment of Sumologic Kubernetes Collection**: Ensure you have deployed the [Sumologic-Kubernetes-Collection](https://github.com/SumoLogic/sumologic-kubernetes-collection), to send the logs and metrics to Sumologic. For more information on deploying Sumologic-Kubernetes-Collection, [visit here](/docs/send-data/kubernetes/install-helm-chart). Once deployed, logs will automatically be picked up and sent by default. Prometheus will scrape the Nginx pods, based on the annotations set in Step 2, for the metrics. Logs and Metrics will automatically be sent to the respective [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector) instances, which consistently tag your logs and metrics, then forward them to your Sumo Logic org.
 
-### Field Extraction Rules
+### Field extraction rules
 
 Field Extraction Rules (FERs) tell Sumo Logic which fields to parse out automatically. For instructions, see [Create a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
@@ -120,7 +120,7 @@ import AppInstall2 from '../../reuse/apps/app-install-sc-k8s.md';
 
 <AppInstall2/>
 
-## Viewing Nginx Plus Ingress Dashboards
+## Viewing Nginx Plus Ingress dashboards
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
@@ -137,7 +137,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Overview.png')} alt="Nginx Plus Ingress" />
 
 
-### Error Logs Analysis
+### Error logs analysis
 
 The **Nginx Plus Ingress - Error Logs Analysis** dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, outliers, client requests, request trends, and request outliers.
 
@@ -148,7 +148,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Error-Logs-Analysis.png')} alt="Nginx Plus Ingress" />
 
-### Logs Timeline Analysis
+### Logs timeline analysis
 
 The **Nginx Plus Ingress - Logs Timeline Analysis** dashboard provides a high-level view of the activity and health of Nginx servers on your network. Dashboard panels display visual graphs and detailed information on traffic volume and distribution, responses over time, as well as time comparisons for visitor locations and server hits.
 
@@ -158,7 +158,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Logs-Timeline-Analysis.png')} alt="Nginx Plus Ingress" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Nginx Plus Ingress - Outlier Analysis** dashboard provides a high-level view of Nginx server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -170,7 +170,7 @@ You can use schedule searches to send alerts to yourself whenever there is an ou
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Outlier-Analysis.png')} alt="Nginx Plus Ingress" />
 
-### Threat Intel
+### Threat intel
 
 The **Nginx Plus Ingress - Threat Inte**l dashboard provides an at-a-glance view of threats to Nginx servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -179,7 +179,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Threat-Intel.png')} alt="Nginx Plus Ingress" />
 
-### Web Server Operations
+### Web server operations
 
 The **Nginx Plus Ingress - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 
@@ -189,7 +189,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Web-Server-Operations.png')} alt="Nginx Plus Ingress" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **Nginx Plus Ingress - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC, and Mac versions used.
 
@@ -200,7 +200,7 @@ These insights can be useful for planning in which browsers, platforms, and oper
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Visitor-Access-Types.png')} alt="Nginx Plus Ingress" />
 
 
-### Visitor Locations
+### Visitor locations
 
 The **Nginx Plus Ingress - Visitor Locations** dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by US region over time.
 
@@ -210,7 +210,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Visitor-Locations.png')} alt="Nginx Plus Ingress" />
 
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Nginx Plus Ingress - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -220,7 +220,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Visitor-Traffic-Insight.png')} alt="Nginx Plus Ingress" />
 
-### Ingress Controller Metrics
+### Ingress Controller metrics
 
 The **Nginx Plus Ingress - Ingress Controller Metrics** dashboard provides you insight into the status, reloads, and failure of the Kubernetes Nginx Plus ingress controller.
 
@@ -231,7 +231,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Ingress-Controller-Metrics.png')} alt="Nginx Plus Ingress" />
 
 
-### HTTP Location Zones
+### HTTP location zones
 
 The **Nginx Plus Ingress - HTTP Location Zones** metrics dashboard provides detailed statistics on the frontend performance, showing traffic speed, responses/requests count, and various error responses.
 
@@ -241,7 +241,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-HTTP-Location-Zones.png')} alt="Nginx Plus Ingress" />
 
-### HTTP Server Zones
+### HTTP server zones
 
 The **Nginx Plus Ingress - HTTP Server Zones** metrics dashboard provides detailed statistics on the frontend performance, showing traffic speed, responses/requests count, and various error responses.
 
@@ -251,7 +251,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-HTTP-Server-Zones.png')} alt="Nginx Plus Ingress" />
 
-### HTTP Upstreams
+### HTTP upstreams
 
 The **Nginx Plus Ingress - HTTP Upstreams** metrics dashboard provides information about each upstream group for HTTP and HTTPS traffic, showing the number of HTTP upstreams, servers, backup servers, error responses, and health monitoring.
 
@@ -274,7 +274,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-Resolvers.png')} alt="Nginx Plus Ingress" />
 
 
-### Nginx Plus Ingress- TCP/UDP Upstreams
+### Nginx Plus Ingress- TCP/UDP upstreams
 
 The **Nginx Plus Ingress - TCP/UDP Upstreams** metrics dashboard provides information about each upstream group for TCP and UDP traffic, showing the number of TCP and UDP upstreams, servers, backup servers, error responses, and health monitoring.
 
@@ -286,7 +286,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Plus-Ingress-TCP-UDP-Upstreams.png')} alt="Nginx Plus Ingress" />
 
-### TCP/UDP Zones
+### TCP/UDP zones
 
 The **Nginx Plus Ingress - TCP/UDP Zones** metrics dashboard provides TCP and UDP status zones with charts for connection limiting.
 

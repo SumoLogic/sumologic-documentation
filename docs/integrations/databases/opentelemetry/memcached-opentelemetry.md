@@ -91,7 +91,7 @@ The files are typically located in `/var/log/memcached/memcached.log`. If you're
 
 For metrics, you're required to provide the Memcached endpoint (default is localhost:11211) along with the `collection_interval` (default is 1 minute).
 
-You can add any custom fields which you want to tag along with the data ingested in Sumo Logic. Click on the **Download YAML File** button to get the yaml file.
+You can add any custom fields which you want to tag along with the data ingested in Sumo Logic. Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -247,13 +247,13 @@ The **Memcached - Operations** Dashboard provides detailed analysis on connectio
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Memcached-OpenTelemetry/Memcached-Operations.png' alt="Memcached dashboards" />
 
-### Command Stats
+### Command stats
 
 The **Memcached - Command Stats** dashboard provides detailed insights into the number of commands being performed.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Memcached-OpenTelemetry/Memcached-Command-Stats.png' alt="Memcached dashboards" />
 
-### Cache Information
+### Cache information
 
 The **Memcached - Cache Information** dashboard provides insight into cache states, cache hit, and miss rate over time.
 

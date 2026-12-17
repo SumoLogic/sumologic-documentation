@@ -20,9 +20,9 @@ Follow the steps in this topic to install or uninstall a collector on Linux. See
 * 8GB disk space
 * Package installers require TLS 1.2 or higher.
 
-## Collecting Data for the Linux Integration
+## Collecting data for the Linux integration
 
-### Download the Collector
+### Download the collector
 
 Download the collector in either of the following ways:
 
@@ -35,7 +35,7 @@ Download the collector in either of the following ways:
     1. Open a browser.
     1. Enter the static URL for your pod. See [Download a Collector from a Static URL](/docs/send-data/installed-collectors/collector-installation-reference/download-collector-from-static-url/) for a list of URLs for your deployment pod. The download begins immediately.
 
-### Install the Collector on Linux
+### Install the collector on Linux
 
 Choose one of these methods to install the Collector:
 
@@ -123,7 +123,7 @@ You can use the RPM or Debian package to install a Collector on a Linux 64-bit s
 * Modifying user.properties may require sudo privileges. For more information, see [Enhanced File System Security for Installed Collectors](/docs/send-data/installed-collectors/collector-installation-reference/enhanced-file-system-security-installed-collectors).
 :::
 
-3. (Optional) Provide a JSON Source information. You can pass all Source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you must provide the file before starting the Collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure Sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
+3. (Optional) Provide a JSON Source information. You can pass all Source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you need to provide the file before starting the Collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources). Alternatively, you can configure Sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
 4. (Optional) Set the run a user for the Collector if you want the Collector to run as a user other than root. See [run as for a Collector](/docs/send-data/installed-collectors/collector-installation-reference/set-run-as-user-for-collector).
 5. (Optional on Collector version 19.253-3+ in the Fed deployment) Enable FIPS 140-2 compliant Java Cryptography Extension (JCE) to encrypt your data to Sumo Logic's Fed deployment in US1 only. FIPS mode is not supported for any other deployment. If you are unsure whether you are on the Fed deployment, check our deployments. To enable, locate and run the script `configureFipsMode.sh` contained in Collector's installation directory under `/script`:
  ```bash
@@ -182,7 +182,7 @@ would be used as:
 sudo script/secureFiles.sh
 ```
 8. (Optional) Provide JSON Source information.
-You can pass all Source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you must provide the file before starting the Collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources).
+You can pass all Source settings in a UTF-8 encoded JSON file. If you're using a JSON file, you need to provide the file before starting the Collector. See [Using JSON to configure Sources](/docs/send-data/use-json-configure-sources).
 Alternatively, you can configure sources at any time by using the Sumo Logic web app. See [Sources](/docs/send-data/choose-collector-source).
 9. (Optional) Set the run as user for the Collector if you want the Collector to run as a user other than root. See [run as for a Collector](/docs/send-data/installed-collectors/collector-installation-reference/set-run-as-user-for-collector).
 10. (Optional on Collector version 19.253-3+) Enable FIPS 140-2 compliant Java Cryptography Extension (JCE) to encrypt your data. Once enabled, the Collector version cannot be downgraded below version 19.253-3. To enable, locate and run the script **configureFipsMode.sh** contained in Collector's installation directory under **/script**:
@@ -205,9 +205,9 @@ Use the following command to start the collector service.
 
 You can build a Collector into a Linux machine image such as an Amazon AMI or VMware image.
 
-After installing Collectors, you can configure Sources from Sumo Logic or by providing the Source settings in a JSON file. If you're using a UTF-8 encoded JSON file, you must provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
+After installing Collectors, you can configure Sources from Sumo Logic or by providing the Source settings in a JSON file. If you're using a UTF-8 encoded JSON file, you need to provide the file before starting the collector. The JSON file needs to be UTF-8 encoded.
 
-### Uninstalling the Collector
+### Uninstalling the collector
 
 Uninstalling a collector requires the following two steps:
 
@@ -326,13 +326,13 @@ The **Security Monitoring - User, Service, and System Monitoring** dashboard pro
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Linux-Security-Analytics-User-Service-and-System-Monitoring.png')} alt="Linux Security dashboards" />
 
-## Upgrade/Downgrade the Linux app (Optional)
+## Upgrade/Downgrade the Linux app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Linux app (Optional)
+## Uninstalling the Linux app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

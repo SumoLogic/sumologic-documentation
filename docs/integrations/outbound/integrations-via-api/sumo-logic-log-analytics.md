@@ -7,8 +7,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/sumo-logic.png')} alt="Sumo Logic icon" width="100"/>
 
-***Version: 1.25  
-Updated: April 30, 2026***
+***Version: 1.25.1  
+Updated: December 16, 2026***
 
 Integration with Sumo Logic platform for logs, metrics, and monitors.
 
@@ -26,7 +26,7 @@ Integration with Sumo Logic platform for logs, metrics, and monitors.
 [Create an access key](/docs/manage/security/access-keys/#create-an-access-key) and copy the resulting **Access ID** and **Access Key**. Store the ID and access key (temporally) into a text editor.
 
 :::note
-The ID and key won't be available again once you close the confirmation screen.
+The ID and key will not be available again once you close the confirmation screen.
 :::
 
 ## Configure Sumo Logic Log Analytics in Automation Service and Cloud SOAR
@@ -62,6 +62,7 @@ import AccessKey from '../../../reuse/automation-service/access-key.md';
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.25.1 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.25 | April 30, 2026 | Upgraded the `python3_generic` Docker image (Python 3.8) to `python3_12_generic` (Python 3.12) to address Python 3.8 end-of-life and improve security and performance. |
 | v1.24 | December 12, 2024 | Fixed an authentication issue in the **Search Sumo Logic**, **Search Sumo Logic Daemon**, and **Aggregates Sumo Logic Daemon** actions. |
 | v1.23 | April 5, 2024 | <ul><li>Renamed the integration from "Sumo Logic" to "Sumo Logic Log Analytics."</li><li>Added a new field, API Rate Limit Sleep, to the Integration resource (if the API rate limit is exceeded, the integration waits for 1 second and then retries, with a maximum wait time of 10).</li><li>Updated the **Search Sumo Logic** action: if the Aggregates field is selected, the action fetches only aggregates; if not selected, it fetches only messages. Added a new field, Escape Backslashes, which when selected escapes all backslashes in the query.</li></ul> |

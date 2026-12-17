@@ -65,31 +65,31 @@ The following image provides a high-level view of the F5 - BIG-IP LTM collection
 
 Telemetry Streaming (TS) is a software RPM file. Installing it on BIG-IP enables you to declaratively aggregate, normalize, and forward statistics and events from the BIG-IP to a consumer application by posting a single TS JSON declaration to TS’s declarative REST API endpoint.
 
-Telemetry Streaming uses a declarative model, meaning you provide a JSON declaration rather than a set of imperative commands. For more information on Telemetry Streaming, see [here](https://clouddocs.f5.com/products/extensions/f5-telemetry-streaming/latest/).
+Telemetry Streaming uses a declarative model, meaning you provide a JSON declaration rather than a set of imperative commands. For more information, see [Telemetry Streaming](https://clouddocs.f5.com/products/extensions/f5-telemetry-streaming/latest/).
 
 ### Configure log collection for the F5 - BIG-IP LTM app
 
 #### Prerequisite
 
 1. Install [AS3 RPM](https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/userguide/installation.html). The [Application Services 3 (AS3)](https://clouddocs.f5.com/products/extensions/f5-appsvcs-extension/latest/) extension is a mechanism for declaratively configuring application-specific resources on a BIG-IP system. This involves posting a JSON declaration to the system’s API endpoint, `https://< BIG-IP>/mgmt/shared/appsvcs/declare`.
-2. Install Telemetry Streaming RPM (download from [here](https://github.com/F5Networks/f5-telemetry-streaming/releases)).
+2. Install Telemetry Streaming RPM (download from [Telemetry Streaming releases](https://github.com/F5Networks/f5-telemetry-streaming/releases)).
   * Login to F5 (user admin, password from the above output), navigate to the Main tab, **iApps > Package Management LX > Import**.
-  * Select the downloaded file and click **Upload** to upload Telemetry Streaming RPM. For more information on installing TS RPM, see [here](https://clouddocs.f5.com/products/extensions/f5-telemetry-streaming/latest/installation.html).
+  * Select the downloaded file and click **Upload** to upload Telemetry Streaming RPM. For more information on installing TS RPM, see [Installation](https://clouddocs.f5.com/products/extensions/f5-telemetry-streaming/latest/installation.html).
 3. Enable AVR. To enable the AVR, follow the steps below:
    * Go to **System > Resource Provisioning.**
    * Enable Application Visibility and Reporting (AVR)
    * Click **Submit.**
 
-### Collection Setup
+### Collection setup
 
 Perform the following tasks to configure log collection for the F5 - BIG-IP LTM App.
 
-#### Step 1: Create a Sumo Logic Hosted Collector
+#### Step 1: Create a Sumo Logic hosted collector
 
-1. Configure a Hosted Collector in Sumo Logic using [these instructions](/docs/send-data/hosted-collectors/configure-hosted-collector).
-2. Add an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics), configuring the Source Category with the string f5 in it (e.g., “f5/ltm”). Make a note of the URL for the HTTP source, as you will need it in the following steps. The URL for our example is: `https://collectors.us2.sumologic.com/receiver/v1/http/test-endpoint`.
+1. Configure a hosted collector in Sumo Logic using [these instructions](/docs/send-data/hosted-collectors/configure-hosted-collector).
+2. Add an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics), configuring the Source Category with the string f5 in it (for example, “f5/ltm”). Make a note of the URL for the HTTP source, as you will need it in the following steps. The URL for our example is: `https://collectors.us2.sumologic.com/receiver/v1/http/test-endpoint`.
 
-#### Step 2: Use AS3 Declarative language to define a logging profile on BIG-IP
+#### Step 2: Use AS3 declarative language to define a logging profile on BIG-IP
 
 Download [AS3Listener.json from here](https://sumologic-app-data.s3.us-east-1.amazonaws.com/F5LTM/V1/AS3Listener.json), and we will use it to define the logging profile on BIG IP.
 
@@ -99,9 +99,9 @@ Use the following curl command to set logging profile at BIG-IP. Replace `BIG-IP
 curl -k --user admin:<BIG-IP PWD> -H "Accept: application/json" -H "Content-Type:application/json" -X POST -d@AS3Listener.json https://<BIG-IP IP>:<PORT>/mgmt/shared/appsvcs/declare | python -m json.tool
 ```
 
-#### Step 3: Sumo Logic Consumer Set up using Telemetry  
+#### Step 3: Sumo Logic consumer set up using telemetry  
 
-Download the Sumo Logic `sumo.json` [here](https://sumologic-app-data.s3.us-east-1.amazonaws.com/F5LTM/V1/sumo..json), and replace `SUMOLOGIC_HOST` and `SUMOLOGIC_SECRET_KEY` with values from Sumo Logic HTTP URL created in step 1.
+Download the [Sumo Logic `sumo.json`](https://sumologic-app-data.s3.us-east-1.amazonaws.com/F5LTM/V1/sumo..json), and replace `SUMOLOGIC_HOST` and `SUMOLOGIC_SECRET_KEY` with values from Sumo Logic HTTP URL created in step 1.
 
 Example: For the Sumo Logic HTTP URL `https://collectors.us2.sumologic.com/receiver/v1/http/test-endpoint`, the above values are as follows:
 * `SUMOLOGIC_HOST`. `collectors.us2.sumologic.com`
@@ -156,7 +156,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-Overview.png')} alt="F5 dashboards" />
 
-### Threat Analysis
+### Threat analysis
 
 the **F5 - BIG-IP LTM - Threat Analysis** dashboard provides an overview of the number of threats, their geographic location, and a breakdown by source using the Threat Intel app. This dashboard also provides details on the severity of threats, as well as the network, user name, and country of origin.
 
@@ -167,7 +167,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-ThreatAnalysis.png')} alt="F5 dashboards" />
 
-### Metrics and Connections
+### Metrics and connections
 
 The **F5 - BIG-IP LTM - Metrics and Connections** dashboard provides an at-a-glance view of TCP connections, network traffic by host, and Traffic Manager resource usage.
 
@@ -179,7 +179,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-Metrics-and-Connections.png')} alt="F5 dashboards" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **F5 - BIG-IP LTM - Outlier Analysis** dashboard provides an at-a-glance view of TCP connection and login request outliers, along with network traffic and Traffic Manager resource usage.
 
@@ -187,7 +187,7 @@ The **F5 - BIG-IP LTM - Outlier Analysis** dashboard provides an at-a-glance vie
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-OutlierAnalysis.png')} alt="F5 dashboards" />
 
-### User Session Events
+### User session events
 
 The **F5 - BIG-IP LTM - User Session Events** dashboard provides an at-a-glance view of user activity and their geographic location. This dashboard also provides information on login trends, operating systems used, user session IDs, and users by their application profile.
 
@@ -198,13 +198,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/F5-BIGIPLTM-UserSessionEvents.png')} alt="F5 dashboards" />
 
-## Upgrade/Downgrade the F5 - BIG-IP LTM app (Optional)
+## Upgrade/Downgrade the F5 - BIG-IP LTM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the F5 - BIG-IP LTM app (Optional)
+## Uninstalling the F5 - BIG-IP LTM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

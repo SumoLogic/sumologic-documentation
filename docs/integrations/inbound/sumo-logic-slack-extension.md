@@ -42,4 +42,4 @@ Follow the steps below to remove your workspace:
 1. Under **Workspaces** tab, click the vertical ellipses and select **Disconnect**.<br/><img src={useBaseUrl('img/integrations/disconnect-integration.png')} alt="Disconnect Integration" style={{border: '1px solid gray'}} width="800" />
 1. Review the confirmation message and click **Disconnect** to confirm it.<br/><img src={useBaseUrl('img/integrations/disconnect-confirmation-message.png')} alt="Disconnect Confirmation Message" style={{border: '1px solid gray'}} width="500" />
 
-This revokes your authorization, and you lose access to all its tools until you reconnect. You must set its permissions again. Other users and the connection itself are not affected.
+This revokes your authorization, and you lose access to all its tools until you reconnect. You need to set its permissions again. Other users and the connection itself are not affected.

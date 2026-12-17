@@ -104,9 +104,9 @@ This section has instructions for collecting logs for the Sumo Logic Split webho
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Split events.
+Follow the below steps to configure the hosted collector to receive Split events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP Source - for example, `webhook/split` - for the Split integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -153,19 +153,19 @@ The **Split - Overview** dashboard offers transparency into actions performed by
 
 <img src={useBaseUrl('img/integrations/webhooks/Split-Overview.png')} style={{border: '1px solid black'}} alt="Split Overview"/>
 
-### Users and Groups
+### Users and groups
 
 The **Split - Users and Groups** dashboard offers concise statistical summaries pertaining to Split users and groups, including administrative actions taken concerning them.
 
 <img src={useBaseUrl('img/integrations/webhooks/Split-Users_and_Groups.png')} style={{border: '1px solid black'}} alt="Split Users_and_Groups"/>
 
-## Upgrade/Downgrade the Split app (Optional)
+## Upgrade/Downgrade the Split app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Split app (Optional)
+## Uninstalling the Split app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

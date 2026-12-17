@@ -22,7 +22,7 @@ import TabItem from '@theme/TabItem';
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="AI Observability icon" width="60"/>
 
-The Sumo Logic AI Observability app reads OpenLLMetry traces, which follow the OpenTelemetry GenAI semantic conventions (`gen_ai.*`) and add `traceloop.*` attributes. Any library that emits `gen_ai.*` span attributes works, and you don't need a Sumo Logic agent or SDK.
+The Sumo Logic AI Observability app reads OpenLLMetry traces, which follow the OpenTelemetry GenAI semantic conventions (`gen_ai.*`) and add `traceloop.*` attributes. Any library that emits `gen_ai.*` span attributes works, and you do not need a Sumo Logic agent or SDK.
 
 ## Get started with OpenLLMetry instrumentation
 
@@ -54,9 +54,9 @@ The following providers and frameworks have been tested with OpenLLMetry. Any pr
 
 ### Prerequisites
 
-- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you don't need to set headers or API keys.
+- Create a Sumo Logic [OTLP/HTTP source](/docs/send-data/hosted-collectors/http-source/otlp/) and copy its source URL. The URL contains the authentication token, so you do not need to set headers or API keys.
 - Use Python 3.10 or later, or Node.js 22.15 or later.
-- Use one virtual environment (Python) or one project (Node.js) per method. Don't install OpenTelemetry and OpenLLMetry instrumentation together.
+- Use one virtual environment (Python) or one project (Node.js) per method. Do not install OpenTelemetry and OpenLLMetry instrumentation together.
 
 ### Instrument your application
 
@@ -215,7 +215,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
     ```
     OpenLLMetry emits an `execute_task` span for each LangGraph node. A plain LangChain chain appears as a `RunnableSequence.workflow` span with `execute_task` and `ChatOpenAI.chat` child spans.
 
-    LangGraph's `thread_id` doesn't set the conversation ID with OpenLLMetry. Call `set_conversation_id()` instead. For more information, see [Track conversations](#track-conversations-in-python-optional).
+    LangGraph's `thread_id` does not set the conversation ID with OpenLLMetry. Call `set_conversation_id()` instead. For more information, see [Track conversations](#track-conversations-in-python-optional).
     
     **Additional resources**:
     - [OpenLLMetry LangChain](https://github.com/traceloop/openllmetry/tree/main/packages/opentelemetry-instrumentation-langchain)
@@ -226,7 +226,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
   <details>
     <summary>LlamaIndex</summary>
 
-    Traces the LLM calls made by [LlamaIndex](https://docs.llamaindex.ai/) query engines and agents. Each query appears as an `openai.chat` span. OpenLLMetry doesn't emit separate retrieval spans; to trace retrieval, use the [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) method.
+    Traces the LLM calls made by [LlamaIndex](https://docs.llamaindex.ai/) query engines and agents. Each query appears as an `openai.chat` span. OpenLLMetry does not emit separate retrieval spans; to trace retrieval, use the [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) method.
 
     **Install**:
 
@@ -265,7 +265,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
     `pip install "traceloop-sdk>=0.62.0" "haystack-ai>=2.11,<3"`
 
-    `haystack-ai` 3.x isn't supported by the OpenLLMetry Haystack instrumentor.
+    `haystack-ai` 3.x is not supported by the OpenLLMetry Haystack instrumentor.
 
     **Run the following code after the [Python exporter setup](#set-up-the-exporter-for-python)**:
 
@@ -350,13 +350,13 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
   ### Track conversations in Python (optional)
 
-  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
 
   Import `set_conversation_id` from `traceloop.sdk.tracing`, then call `set_conversation_id("<ID>")` before your LLM calls.
 
   ### Other providers in Python (optional)
 
-  If OpenLLMetry doesn't cover your provider, call `Traceloop.init()` as in the [Python exporter setup](#set-up-the-exporter-for-python), and then set the `gen_ai.*` attributes on your own span:
+  If OpenLLMetry does not cover your provider, call `Traceloop.init()` as in the [Python exporter setup](#set-up-the-exporter-for-python), and then set the `gen_ai.*` attributes on your own span:
 
   ```
   from opentelemetry import trace
@@ -403,7 +403,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
         @opentelemetry/instrumentation@0.301.2
       ```
 
-  3. Add the following code at the start of your application, before you load any LLM or framework library. These packages patch a library when it is first loaded, so a client created earlier isn't traced:
+  3. Add the following code at the start of your application, before you load any LLM or framework library. These packages patch a library when it is first loaded, so a client created earlier is not traced:
 
       ```
       const { trace, context, propagation } = require("@opentelemetry/api");
@@ -474,7 +474,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
     })();
     ```
 
-    Gemini spans use the operation name `generate_content`, not `chat`. The provider is reported as `gcp.gen_ai`. Embedding calls (`embedContent`) aren't traced.
+    Gemini spans use the operation name `generate_content`, not `chat`. The provider is reported as `gcp.gen_ai`. Embedding calls (`embedContent`) are not traced.
 
     **Additional resources**:
     - [OpenLLMetry Google Generative AI](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-google-generativeai)
@@ -485,7 +485,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
   <details>
     <summary>Groq</summary>
 
-    There is no OpenLLMetry package for the native `groq-sdk`, so calls made with it aren't traced. Use one of these instead:
+    There is no OpenLLMetry package for the native `groq-sdk`, so calls made with it are not traced. Use one of these instead:
 
     - Call Groq through LangChain with `ChatGroq` (`@langchain/groq`). The LangChain and LangGraph example below traces it with no other change.
     - Call Groq's OpenAI-compatible endpoint with the OpenAI SDK, `https://api.groq.com/openai/v1`. See the OpenAI and AI gateways example below.
@@ -532,9 +532,9 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
     A plain LangChain chain appears as `workflow` spans for each step and a `chat <model>` span for the model call.
 
-    Tool spans are named `execute_tool DynamicStructuredTool`, not after your tool. The package doesn't set `gen_ai.conversation.id`, and LangGraph's `thread_id` doesn't set it either, so the Conversation Analytics dashboard has nothing to group by.
+    Tool spans are named `execute_tool DynamicStructuredTool`, not after your tool. The package does not set `gen_ai.conversation.id`, and LangGraph's `thread_id` does not set it either, so the Conversation Analytics dashboard has nothing to group by.
 
-    Don't also enable the OpenAI instrumentation in the same process. A `ChatOpenAI` call can then produce two `chat` spans and count its tokens twice.
+    Do not also enable the OpenAI instrumentation in the same process. A `ChatOpenAI` call can then produce two `chat` spans and count its tokens twice.
 
     **Additional resources**:
     - [OpenLLMetry LangChain](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-langchain)
@@ -574,7 +574,7 @@ You can use Python or Node.js to instrument your LLM application directly with O
     })();
     ```
 
-    The embedding calls made while building the index aren't traced. Only the query-time embedding is. Calls made through the Groq provider are reported with the provider `openai`.
+    The embedding calls made while building the index are not traced. Only the query-time embedding is. Calls made through the Groq provider are reported with the provider `openai`.
 
     **Additional resources**:
     - [OpenLLMetry LlamaIndex](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-llamaindex)
@@ -623,9 +623,9 @@ You can use Python or Node.js to instrument your LLM application directly with O
     })();
     ```
 
-    The provider is reported as `openai` for every gateway, and the spans don't carry `server.address`, so the **Gateway/API Base Distribution** panel can't split traffic by gateway.
+    The provider is reported as `openai` for every gateway, and the spans do not carry `server.address`, so the **Gateway/API Base Distribution** panel cannot split traffic by gateway.
 
-    This package doesn't trace embedding calls or failed calls, such as an unknown model, and streamed calls report no token usage. To trace those, use the [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) method.
+    This package does not trace embedding calls or failed calls, such as an unknown model, and streamed calls report no token usage. To trace those, use the [OpenTelemetry](/docs/integrations/aiml/ai-observability/instrument-your-llm-application-with-opentelemetry) method.
 
     **Additional resources**:
     - [OpenLLMetry OpenAI](https://github.com/traceloop/openllmetry-js/tree/main/packages/instrumentation-openai)
@@ -635,9 +635,9 @@ You can use Python or Node.js to instrument your LLM application directly with O
 
   ### Track conversations in Nodejs (optional)
 
-  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Don't include personal data.
+  The Conversation Analytics dashboard and the `conversation_id` filter require `gen_ai.conversation.id` on each LLM span. Use one ID for every call in the same chat or session. Do not include personal data.
 
-  The Node.js instrumentation packages don't set this attribute. To add it, make these two changes to the [Node.js exporter setup](#set-up-the-exporter-for-nodejs):
+  The Node.js instrumentation packages do not set this attribute. To add it, make these two changes to the [Node.js exporter setup](#set-up-the-exporter-for-nodejs):
 
   1. Add a context key and a helper, before you create the `TracerProvider`:
 
@@ -675,11 +675,11 @@ You can use Python or Node.js to instrument your LLM application directly with O
   });
   ```
 
-  Spans created outside the wrapper have no conversation ID. LangGraph's `thread_id` doesn't set it either.
+  Spans created outside the wrapper have no conversation ID. LangGraph's `thread_id` does not set it either.
 
   ### Other providers in Nodejs (optional)
 
-  If OpenLLMetry doesn't cover your provider or SDK, create a span yourself with the `@opentelemetry/api` tracer, which the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) already installs, and set the `gen_ai.*` attributes on it:
+  If OpenLLMetry does not cover your provider or SDK, create a span yourself with the `@opentelemetry/api` tracer, which the [Node.js exporter setup](#set-up-the-exporter-for-nodejs) already installs, and set the `gen_ai.*` attributes on it:
 
   ```
   const { trace, SpanKind } = require("@opentelemetry/api");

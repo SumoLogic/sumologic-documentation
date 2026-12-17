@@ -12,7 +12,7 @@ The Sumo Logic app for Payment Card Industry (PCI) Compliance for Palo Alto Netw
 
 ## Prerequisites
 
-You must have Palo Alto Networks Web administrative user permissions to successfully set up collection.
+You need to have Palo Alto Networks Web administrative user permissions to successfully set up collection.
 
 ## Log types
 
@@ -31,7 +31,7 @@ You must have Palo Alto Networks Web administrative user permissions to successf
   </tr>
 </table>
 
-## Collect Logs for PCI Compliance for Palo Alto Networks 10
+## Collect logs for PCI Compliance for Palo Alto Networks 10
 
 This section provides instructions for configuring log collection for the Sumo Logic app for PCI Compliance for Palo Alto Networks 10, as well as sample log messages and a query example from an app dashboard. This includes the following tasks:
 
@@ -46,7 +46,7 @@ In this step you configure a hosted collector with a Cloud Syslog source that wi
 
 To configure a hosted collector with a Cloud Syslog source, do the following:
 
-1. Sign in to Sumo Logic and [create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
+1. Sign in to Sumo Logic and [create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector.md).
 2. Create a [Cloud Syslog Source](/docs/send-data/hosted-collectors/cloud-syslog-source) on the hosted collector, specifying the following:
     1. Enter a Source Name.
     2. Provide a Source Category: **NW/PAN/V10**
@@ -55,7 +55,7 @@ To configure a hosted collector with a Cloud Syslog source, do the following:
 
 ### Step 2. Define the destination for the logs
 
-In this step you create a server profile where you can define the log destination. This will be the host name, port and protocol (TLS) of the Sumo Logic Cloud Syslog source.
+In this step you create a server profile where you can define the log destination. This will be the host name, port, and protocol (TLS) of the Sumo Logic Cloud Syslog source.
 
 To create a server profile specifying  the log destination, do the following:
 
@@ -199,13 +199,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <img src={useBaseUrl('img/integrations/pci-compliance/PCI-Compliance-For-Palo-Alto-Networks-10-PCI-Req-02-04-Insecure-Data-In-Transit.png')} alt="Palo Alto 10 dashboards" />
 
-## Upgrade/Downgrade the PCI for Palo Alto Networks 10 app (Optional)
+## Upgrade/Downgrade the PCI for Palo Alto Networks 10 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI for Palo Alto Networks 10 app (Optional)
+## Uninstalling the PCI for Palo Alto Networks 10 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

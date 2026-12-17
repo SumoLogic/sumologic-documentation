@@ -59,7 +59,7 @@ These metrics are then forwarded to Sumo Logic HTTP Source. The collection start
 
 <TabItem value="non-k8s">
 
-### Step 1: Metric Collection in Non-Kubernetes Environment
+### Step 1: Metric collection in Non-Kubernetes environment
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for JMX. Follow the below instructions to set up the metric collection.
 1. **Configure metrics for JMX**. To configure JMX metrics using Jolokia, do the following:
@@ -80,13 +80,13 @@ This section provides instructions for configuring metrics collection for the Su
    #Jolokia is already attached to PID 723#http://127.0.0.1:8778/${agentContext}/
    ```
    More information can be found using a [JVM agent](https://jolokia.org/reference/html/agents.html#agents-jvm). Make a note of the URL that will be used in telegraf configuration.
-2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)section of the Sumo Logic documentation
+2. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector ](/docs/send-data/hosted-collectors/configure-hosted-collector)section of the Sumo Logic documentation
 3. **Configure a HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions. ](/docs/send-data/hosted-collectors/http-source/logs-metrics)
    * Make a note of **HTTP Source URL**.
 4. **Install Telegraf**. Use the [following steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md) to install Telegraf.
 5. **Configure and start Telegraf**. Create a file called telegraf.conf and add the appropriate configuration. The following is a basic example:
 
-Metrics filtering is done by whitelisting the metrics we want through name/mbean/paths configuration.
+Metrics filtering is done by allowlisting the metrics we want through name/mbean/paths configuration.
 
 ```sql
 [agent]
@@ -159,10 +159,10 @@ paths = ["ThreadAllocatedMemoryEnabled", "ThreadAllocatedMemorySupported"]
   data_format = "prometheus"  
 ```
 
-* `interval`. This is the frequency to send data to Sumo Logic, in this example, we will send the metrics every 60 seconds. Please refer to [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
-* `urls`. The url to the Jolokia server. This can be a comma-separated list to connect to multiple Jolokia servers. Please refer [to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on configuring the Jolokia input plugin for Telegraf.
+* `interval`. This is the frequency to send data to Sumo Logic, in this example, we will send the metrics every 60 seconds. Refer to [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
+* `urls`. The url to the Jolokia server. This can be a comma-separated list to connect to multiple Jolokia servers. Refer [to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2) for more information on configuring the Jolokia input plugin for Telegraf.
 * `url`. This is the HTTP source URL created in step 3. Refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
-* `data_format`. The format to use when sending data to Sumo Logic. Please refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
+* `data_format`. The format to use when sending data to Sumo Logic. Refer [to this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on configuring the Sumo Logic Telegraf output plugin.
 
 After you have finalized your telegraf.conf file, you can run the following command to start telegraf.
 ```bash
@@ -172,9 +172,9 @@ telegraf --config /path/to/telegraf.conf
 </TabItem>
 <TabItem value="k8s">
 
-### Step 2: Metric Collection in Kubernetes Environment
+### Step 2: Metric collection in Kubernetes environment
 
-The following steps assume you are collecting JMX metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
+The following steps assume you are collecting JMX metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture).
 
 1. [Set up Kubernetes Collection with the Telegraf Operator.](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md)
 2. On your Pods, add the following annotations to configure Telegraf.
@@ -251,7 +251,7 @@ annotations:
           prometheus.io/port: "9273"
 ```
 
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Jolokia Input plugin. Please refer [to this doc ](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2)for more information on configuring the Jolokia input plugin for Telegraf. Note: As telegraf will be run as a sidecar, the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Jolokia Input plugin. Refer [to this doc ](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/jolokia2)for more information on configuring the Jolokia input plugin for Telegraf. Note: As telegraf will be run as a sidecar, the host should always be localhost.
 * `telegraf.influxdata.com/class: sumologic-prometheus`. This instructs the Telegraf operator what output to use. This should not be changed.
 * `prometheus.io/scrape: "true"`. This ensures our Prometheus will scrape the metrics.
 * `prometheus.io/port: "9273"`. This tells Prometheus what ports to scrape on. This should not be changed.
@@ -340,7 +340,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/JMX_CPU.png')} alt="jmx dashboard" />
 
 
-### Garbage Collector
+### Garbage collector
 
 The **JMX - Garbage Collector** dashboard shows key Garbage Collector statistics like the duration of the last GC run, objects collected, threads used, and memory cleared in the last GC run of your java virtual machine.
 
@@ -363,7 +363,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/JMX_Thread.png')} alt="jmx dashboard" />
 
 
-### Memory Pool
+### Memory pool
 
 The **JMX - Memory Pool** dashboard provides key information about the memory pool usage, peak usage, collection usage, garbage collection across various memory pools of your Java virtual machine.
 
@@ -374,7 +374,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/JMX_MemoryPool.png')} alt="jmx dashboard" />
 
-### Class Loading and Compilation
+### Class loading and compilation
 
 The **JMX - Class Loading and Compilation** dashboard shows key information about the rate of total loaded class, compilation time, unloaded classes of your java virtual machine.
 
@@ -384,13 +384,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/JMX_ClassLoadingCompilation.png')} alt="jmx dashboard" />
 
-## Upgrade/Downgrade the JMX app (Optional)
+## Upgrade/Downgrade the JMX app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the JMX app (Optional)
+## Uninstalling the JMX app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

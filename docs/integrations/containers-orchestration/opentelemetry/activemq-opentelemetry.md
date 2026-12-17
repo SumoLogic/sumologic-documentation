@@ -134,7 +134,7 @@ Below is the input required:
 - **ActiveMQ process name**. Enter the ActiveMQ process name.It will be used for filtering process metrics based on process name.
 - **Fields**. `messaging.cluster.name` User configured. Enter a name to identify this ActiveMQ cluster. This cluster name will be shown in the Sumo Logic dashboards.
 
-Click on the **Download YAML File** button to get the YAML file.
+Click the **Download YAML File** button to get the YAML file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

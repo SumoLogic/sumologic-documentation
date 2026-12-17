@@ -25,7 +25,7 @@ Updated: April 30, 2026***
 [Create an access key](/docs/manage/security/access-keys/#create-an-access-key) and copy the resulting **Access ID** and **Access Key**. Store the ID and access key (temporally) into a text editor.
 
 :::note
-The ID and key won't be available again once you close the confirmation screen.
+The ID and key will not be available again once you close the confirmation screen.
 :::
 
 ## Configure Sumo Logic Rules Tuning in Automation Service and Cloud SOAR

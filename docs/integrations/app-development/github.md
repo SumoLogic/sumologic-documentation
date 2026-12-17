@@ -17,10 +17,10 @@ If you want to collect audit logs for [GitHub Enterprise](https://docs.github.co
 1. Follow the instructions on [how to stream GitHub Enterprise Audit Logs to an Amazon S3 bucket](https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise#setting-up-streaming-to-amazon-s3) or [Azure Event Hubs](https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise#setting-up-streaming-to-azure-event-hubs). Use an [Amazon S3 source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) or [Event Hubs Source](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source/) to send those logs to Sumo Logic. 
 1. This app will work with [global webhook for Github enterprise](https://docs.github.com/en/enterprise-cloud@latest/webhooks/using-webhooks/creating-webhooks#creating-a-global-webhook-for-a-github-enterprise), [organization webhook](https://docs.github.com/en/enterprise-cloud@latest/webhooks/using-webhooks/creating-webhooks#creating-an-organization-webhook) or [repository webhook](https://docs.github.com/en/enterprise-cloud@latest/webhooks/using-webhooks/creating-webhooks#creating-a-repository-webhook).
 
-Make sure not to select the same webhook event type at multiple levels (i.e., enterprise, organization, or repository) to avoid ingesting duplicate data.
+Make sure not to select the same webhook event type at multiple levels (that is, enterprise, organization, or repository) to avoid ingesting duplicate data.
 :::
 
-This app includes dashboards for GHAS, but to be able to ingest GHAS events you must have a separate GHAS license.
+This app includes dashboards for GHAS, but to be able to ingest GHAS events you need to have a separate GHAS license.
 
 ## Event types
 
@@ -125,12 +125,12 @@ GitHub sends all fields in the payload, documented according to [Event Type](htt
 The Sumo Logic App for GitHub connects to your GitHub repository at the Organization or Repository level and ingests GitHub events via a webhook. These events populate the preconfigured dashboards to give you a complete overview of your GitHub’s branch, issues, pull requests, user activity, and security events.
 
 
-### Configure Hosted Collector to Receive GitHub Events
+### Configure hosted collector to receive GitHub events
 
-In this step, you configure a Hosted Collector to receive Webhook Events from GitHub and set up an HTTP Source on it.
+In this step, you configure a hosted collector to receive Webhook Events from GitHub and set up an HTTP Source on it.
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP Source.
-2. Configure an[ HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the Hosted Collector.
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP Source.
+2. Configure an[ HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the hosted collector.
     1. For Source Category, enter any string to tag the output collected from this Source, such as `GitHub`.
     1. Click **+Add Field** and provide the following:
         * **Field Name**. `_convertHeadersToFields`
@@ -139,7 +139,7 @@ In this step, you configure a Hosted Collector to receive Webhook Events from Gi
     1. In the **Enable Timestamp Parsing** section, check **Extract timestamp information from log file entries**.
     1. Click **Save** and make note of the HTTP address for the Source. You will supply it when you configure the GitHub Webhook in the next section.<br/><img src={useBaseUrl('img/integrations/app-development/Field_GitHub.png')} alt="Field_GitHub" />
 
-### Configure a GitHub Webhook
+### Configure a GitHub webhook
 
 In GitHub, configure a Webhook to connect to your Sumo Logic HTTP Source. You can configure the Webhook at the Organization or Repository level. Once configured, it will be triggered each time one or more subscribed events occur in that Organization or Repository.
 
@@ -160,11 +160,11 @@ To configure a GitHub Webhook:
 6. Click **Add Webhook**.
 
 
-### GitHub Event tagging at Sumo Logic
+### GitHub event tagging at Sumo Logic
 
 To properly identify the event type for incoming events (for example, repo:push events), Sumo Logic automatically adds the [x-github-event](https://docs.github.com/en/developers/webhooks-and-events/webhook-events-and-payloads) event type to the [Fields](/docs/manage/fields) during app installation.
 
-## Installing the GitHub App
+## Installing the GitHub app
 
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
@@ -179,7 +179,7 @@ If you are getting the following error after installing the app - `Field x-githu
 2. Add it again using the **Dropped Fields** option.
 
 
-## Viewing ​GitHub Dashboards
+## Viewing ​GitHub dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -194,7 +194,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/GitHub-Overview.png')} alt="GitHub Overview" />
 
-### Branch Overview
+### Branch overview
 
 The **GitHub - Branch Overview** dashboard provides information about the commits, file operations like addition, deletion, and modifications per branch.
 
@@ -207,7 +207,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/Github-Branch-Overview.png')} alt="GitHub dashboard" />
 
 
-### Issue Overview
+### Issue overview
 
 The **GitHub - Issue Overview** dashboard provides detailed information about the issues opened, closed, and unassigned issues.
 
@@ -218,7 +218,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/GitHubIssueOverview.png')} alt="GitHub Overview" />
 
-### Pull Request Overview
+### Pull request overview
 
 The **GitHub - Pull Request Overview** dashboard gives the view of pull requests by the target branch. It also provides a detailed view of the pull requests in comparison to created, merged, and declined.
 
@@ -240,7 +240,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/GitHub-Security.png')} alt="GitHub Overview" />
 
-### User Activity
+### User activity
 
 The **GitHub - User Activity** dashboard provides detailed insight into all user activity and potential suspicious activities.
 

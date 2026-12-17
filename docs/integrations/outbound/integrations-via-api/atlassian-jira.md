@@ -51,7 +51,7 @@ import AccessKey from '../../../reuse/automation-service/access-key.md';
 
 * **Personal Access Token (PAT)**. Enter your Jira [personal access token](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html).
 
-* **Username**. If you don't provide a personal access token, enter the username (email address) of the Jira admin user authorized to authenticate the integration.
+* **Username**. If you do not provide a personal access token, enter the username (email address) of the Jira admin user authorized to authenticate the integration.
 
 * **Password**. Enter the password for your Jira admin user.
 * <IntegrationTimeout/>

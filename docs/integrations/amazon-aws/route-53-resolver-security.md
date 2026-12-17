@@ -14,7 +14,7 @@ Query logging enables visibility to inbound and outbound DNS queries to the Reso
 
 With [Route 53 Resolver DNS Firewall](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall.html), you can filter and regulate outbound DNS traffic for your virtual private cloud (VPC). To do this, you create reusable collections of filtering rules in DNS Firewall rule groups, associate the rule groups to your VPC. By integrating these DNS Firewall logs with Sumo Logic you can monitor VPC activity for misconfigurations and suspicious traffic.
 
-DNS Firewall is a feature of Route 53 Resolver and doesn't require any additional Resolver setup to use.
+DNS Firewall is a feature of Route 53 Resolver and does not require any additional Resolver setup to use.
 
 ## Log types
 
@@ -22,9 +22,9 @@ The Amazon Route 53 Resolver Security app uses:
 * [Route 53 Resolver query log](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html)
 * [DNS Resolver Firewall Log](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/firewall-resolver-query-logs-configuring.html)
 
-If you aren't using DNS Resolver Firewall, the Amazon Route 53 Resolver Security app can still provide security insights from your [resolver query logs](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html), but data specific to the DNS Resolver Firewall data will not populate in the corresponding panels.
+If you are not using DNS Resolver Firewall, the Amazon Route 53 Resolver Security app can still provide security insights from your [resolver query logs](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html), but data specific to the DNS Resolver Firewall data will not populate in the corresponding panels.
 
-## Collect Logs for the Amazon Route 53 Resolver Security app
+## Collect logs for the Amazon Route 53 Resolver Security app
 
 This topic has instructions for collecting logs for the Amazon Route 53 Resolver Security app.
 
@@ -59,7 +59,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Query Logging Overview
+### Query logging overview
 
 The Query Logging Overview Dashboard provides insights into DNS activities such as DNS queries by location, VPC and instance ID. Additional security information is provided, including blocked and alerted DNS queries from the Route 53 DNS Resolver Firewall, and threat intel matches from Sumo Logic [threat intelligence](/docs/security/threat-intelligence/).
 
@@ -90,7 +90,7 @@ Panels include:
 * Blocked DNS Queries by Instance ID Over Time
 
 
-### Resolver DNS Firewall
+### Resolver DNS firewall
 
 The Resolver DNS Firewall Dashboard provides monitoring and insights into DNS Firewall activity.
 
@@ -104,19 +104,19 @@ Use this Dashboard to:
 
 Panels include:
 * Alerted Queries IPv4 Resolution by GeoLocation
-* Alerted DNS Queries by Rule Group ID & Domain List ID
+* Alerted DNS Queries by Rule Group ID and Domain List ID
 * Alerted Queries by Instance ID and Source Address
 * Anomalies within Alerted DNS Queries
 * Alerted DNS Queries by Instance ID Over Time
 * Top 10 Alerted Domains
-* Blocked DNS Queries by Rule Group ID & Domain List ID
+* Blocked DNS Queries by Rule Group ID and Domain List ID
 * Blocked Queries by Instance ID and Source Address
 * Anomalies within Blocked DNS Queries
 * Blocked DNS Queries by Instance ID Over Time
 * Top 10 Blocked Domains
 
 
-### Security Detail
+### Security detail
 
 Security Detail Dashboard provides insights into DNS activities such as number of DNS requests and data throughput by VPC and instance ID. The Dashboard also provides a detailed drill down per request, displaying information such as the request, request type, ASN Number and ASN Org Name and DNS Resolver Firewall Actions.
 
@@ -139,10 +139,10 @@ Panels include:
 * Top 50 Domains by Query Length and InstanceID
 * DNS Queries by Instance ID and Source Address
 * Resolver Query Logs Detail
-* Reverse DNS Query to Non-Existent Domain by Query Name & Instance ID
+* Reverse DNS Query to Non-Existent Domain by Query Name and Instance ID
 * Reverse DNS Query to Non-Existent Domain by Query Name
 * Reverse DNS Query to Non-Existent Domain by Instance ID
-* Successful Reverse DNS Query by Query Name & Instance ID
+* Successful Reverse DNS Query by Query Name and Instance ID
 * Successful Reverse DNS Query by nstance ID
 * Successful Reverse DNS Query by Query Name
 * Total Hits from Threat Intel Source
@@ -150,7 +150,7 @@ Panels include:
 * Threat Outlier
 
 
-### Threat Intel
+### Threat intel
 
 The Threat Intel Dashboard provides details of AWS DNS Resolver Queries that matches the Sumo Logic [threat intelligence](/docs/security/threat-intelligence/) data with known malicious IP addresses and Domains, allowing for real-time security analytics to help detect threats in your environment and protect against cyber attacks.
 
@@ -167,13 +167,13 @@ Panels include:
 * Malicious URIs
 * Malicious IPs
 
-## Upgrade/Downgrade the Amazon Route 53 Resolver Security app (Optional)
+## Upgrade/Downgrade the Amazon Route 53 Resolver Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Route 53 Resolver Security app (Optional)
+## Uninstalling the Amazon Route 53 Resolver Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

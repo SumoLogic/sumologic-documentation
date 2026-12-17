@@ -291,13 +291,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 |:--|:--|:--|:--|
 | `Zimperium - Important and Critical Detections` | This alert is triggered when a threat marked as Important or Critical is detected. It immediately notifies security analysts of high-risk threats on managed mobile devices, enabling rapid triage of incidents such as active exploits, malicious network connections, device tampering, or non-compliant configurations. By surfacing only the most critical detections, it helps prioritize response efforts and protect sensitive data from potential compromise. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Zimperium app (Optional)
+## Upgrade/Downgrade the Zimperium app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Zimperium app (Optional)
+## Uninstalling the Zimperium app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

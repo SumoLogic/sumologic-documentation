@@ -116,17 +116,17 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 The **Webex - Overview** dashboard provides a holistic view of all critical activities within the Webex environment. It summarizes total audit events, device creation, deletion, reboot status, and user management activities including creation, deletion, and updates. The dashboard categorizes events by type, user agent, and administrator actions, displaying trends over time and geographical locations of events. It includes a section for recent events, highlighting the immediate actions taken within the system. This dashboard aids administrators in maintaining an overview of operational status and identifying any anomalies or unusual activities promptly. <br/><img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Webex/Webex-Overview.png' alt="Webex Overview" />
 
-### Security Events
+### Security events
 
 The **Webex - Security Events** dashboard in Sumo Logic offers a detailed view of security-related activities within the Webex environment. It tracks changes in Multi-Factor Authentication (MFA) status, remote access events, login activities, and authorization events over time. The dashboard includes sections for recent login and authorization code events, recent deactivated and reactivated users, and activities on allow and deny lists. Additionally, it provides insights into external admin additions and accounts assigned to external users. This dashboard provides information about potential security issues and helps in proactive incident management. <br/><img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Webex/Webex-Security-Events.png' alt="Webex Security Events" />
 
-## Upgrade/Downgrade the Webex app (Optional)
+## Upgrade/Downgrade the Webex app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Webex app (Optional)
+## Uninstalling the Webex app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -286,20 +286,20 @@ This section provides instructions for configuring log and metric collection for
 The Sumo Logic Jenkins plugin is compatible with Jenkins version 2.426.3 and above. For more information, refer to the [Sumo Logic Jenkins Plugin WIKI](https://plugins.jenkins.io/sumologic-publisher) page.
 
 
-### Step 1: Configure a Collector
+### Step 1: Configure a collector
 
-To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 
-### Step 2: Configure an HTTP Log and Metric Source
+### Step 2: Configure an HTTP log and metric source
 
 To create a new HTTP logs and metric source:
 
 1. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 2. Make a note of **HTTP Source URL** and **Source Category**, as you will need them later in the configuration process.
 
-### Step 3: Install the Jenkins Plugin
+### Step 3: Install the Jenkins plugin
 
-You must have Admin privileges to perform any of the following installation procedures. This section walks you through the ways in which you can install the Jenkins plugin.
+You need to have Admin privileges to perform any of the following installation procedures. This section walks you through the ways in which you can install the Jenkins plugin.
 
 :::note
 Sumo Logic's latest Jenkins plugin is certified against Java 21 with Jenkins versions 2.516.2. It requires Jenkins to run on Java 11, 17, or 21 and a minimum Jenkins version of 2.426.3.
@@ -349,7 +349,7 @@ The plugin is available on the Jenkins plugin center. Ignore the version mention
 
 </details>
 
-### Step 4: Configure Jenkins Plugin
+### Step 4: Configure Jenkins plugin
 
 This task walks you through configuring the Jenkins Plugin for Sumo Logic.
 
@@ -431,7 +431,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-Overview.png')} alt="jenkins" />
 
-### System Monitoring
+### System monitoring
 
 The **Jenkins - System Monitoring** dashboards provide information on system activities related to master node metrics, job metrics, worker nodes, and audit activities. System Monitoring dashboards help you to monitor changes related to the Jenkins configuration, job configuration, the health of the Jenkins master, performance of the job queue, and run duration, as well as the health of all worker nodes available to the Jenkins master node.
 
@@ -448,7 +448,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-Audit.png')} alt="jenkins" />
 
-#### Master Health
+#### Master health
 
 The **Jenkins - Master Health** dashboard provides insight into the health of Jenkins master nodes with information on shutdown events, Jenkins system logs, and metrics events such as CPU, memory, job duration,  threads, and executors.
 
@@ -462,7 +462,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-MasterHealth.png')} alt="jenkins" />
 
-#### Job Health
+#### Job health
 
 The **Jenkins - Job Health** dashboard provides insight into the health of Jenkins jobs across various master nodes with information on job counts, job run duration, queue information, and garbage collection metrics.
 
@@ -473,7 +473,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-JobHealth.png')} alt="jenkins" />
 
-#### Node Health
+#### Node health
 
 The **Jenkins - Node Health** dashboard provides insights into the health of all Jenkins master and worker nodes, with information on node details, recent builds, resource consumption, and node events.
 
@@ -484,11 +484,11 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-NodeHealth.png')} alt="jenkins" />
 
-### Job Monitoring
+### Job monitoring
 
 Job Monitoring Dashboards provide information on job activities like job run duration, job status, test results, pipeline stages, and console Logs. Job monitoring dashboards help you monitor job duration, status, failed jobs, and test cases. You can determine stack trace failures, failed stages details, source control management details, job configuration changes, and stage-wise console logs.
 
-#### Job Overview
+#### Job overview
 
 The **Jenkins - Job Overview** dashboard provides a high-level view of the job and builds status, trends, comparisons, and results.
 
@@ -502,7 +502,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-JobOverview.png')} alt="jenkins" />
 
-#### Job Information
+#### Job information
 
 The **Jenkins - Job Information** dashboard provides detailed information about a specific job. Panels show information on job URLs, duration trends, execution results, test case trends, slowest stages for pipeline jobs, console logs, and common errors.
 
@@ -516,7 +516,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-JobInformation.png')} alt="jenkins" />
 
 
-#### Build Information
+#### Build information
 
 The **Jenkins - Build Information** dashboard provides detailed information about a specific build. Panels show information on build parameters, source control management, commit details, test cases, pipeline stages, console logs, and configuration changes before a build.
 
@@ -530,7 +530,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/app-development/Jenkins-BuildInformation.png')} alt="jenkins" />
 
 
-#### Pipeline Stage Monitoring
+#### Pipeline stage monitoring
 
 The **Jenkins - Pipeline Stage Monitoring** dashboard provides insights into pipeline performance.
 
@@ -542,13 +542,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jenkins_Pipeline_Stage_Monitoring.png')} alt="jenkins" />
 
-## Upgrade/Downgrade the Jenkins app (Optional)
+## Upgrade/Downgrade the Jenkins app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Jenkins app (Optional)
+## Uninstalling the Jenkins app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

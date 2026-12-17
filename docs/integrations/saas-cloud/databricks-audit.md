@@ -137,7 +137,7 @@ The dashboard tracks login activity and failed login attempts over time, allowin
 
 By consolidating these critical insights, the dashboard enables security and compliance teams to detect unusual behaviors, investigate incidents, and proactively strengthen the security of their Databricks workspaces. <br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Databricks-Audit/Databricks-Audits-Overview.png' alt="Databricks Audit Overview" />
 
-### Security Overview
+### Security overview
 
 The **Databricks Audit - Security Overview** dashboard provides targeted insights into key security events and potential risk exposures across your Databricks environment. It enables proactive detection of suspicious activity by visualizing failed API calls over time, authentication method usage, and API response codes that may indicate unauthorized access attempts or configuration issues.
 
@@ -158,13 +158,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Databricks Audits - Audits from Embargoed Geo Locations` | This alert is triggered when audit logs are generated from sanctioned or embargoed regions, helping you to maintain compliance with legal and regulatory requirements. | Critical | Count > 0 | 
 | `Users with Failed Login` | This alert is triggered when there are more than three failed login attempts, supporting you to early detect the potential unauthorized access attempts. | Critical | Count > 3 |
 
-## Upgrading the Databricks Audit app (Optional)
+## Upgrading the Databricks Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Databricks Audit app (Optional)
+## Uninstalling the Databricks Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
