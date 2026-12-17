@@ -95,9 +95,9 @@ account=* region=* namespace=aws/sqs eventname eventsource "sqs.amazonaws.com"
 
 ## Collecting logs and metrics for Amazon SQS
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon SQS CloudWatch metrics
 
@@ -150,7 +150,7 @@ In case you have a centralized collection of CloudTrail logs and are ingesting t
 * **Applied at**: Ingest Time
 * **Scope (Specific Data)**: _sourceCategory=aws/observability/cloudtrail/logs
 
-### Parse Expression
+### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub account. For example, if you used the “dev” alias for an AWS account with ID "528560886094" and the “prod” alias for an AWS account with ID "567680881046", your parse expression would look like:
 
@@ -181,7 +181,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon SQS Service is AWS/SQS.
 - `queuename` Amazon SQS Service Queue Name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilitySQSCloudTrailLogsFER** to extract fields `region`, `namespace`, `accountid`, and `queuename` will be created as a part of app installation.
 
@@ -205,13 +205,13 @@ The **1. Amazon SQS - Overview** dashboard provides insights into SQS metrics an
 
 Use this dashboard to:
 
-* Monitor events by status, type, queues, location and users.
+* Monitor events by status, type, queues, location, and users.
 * Monitor number of messages received, sent, deleted and other metrics.
 * Monitor message states, queue health, and message lag.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-SQS/AmazonSQS-Overview.png' alt="Amazon SQS Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Queue Stats
+### Queue stats
 
 The **1. Amazon SQS - Queue Stats** dashboard provides details of SQS queue metrics including the delayed, invisible, deleted, lag, size, received and sent messages. This dashboard contains line chart panels showing trends for all the SQS metrics and a few use cases of them.Use this dashboard to:
 * Monitor trend of messages received, sent, deleted and other metrics.
@@ -219,18 +219,18 @@ The **1. Amazon SQS - Queue Stats** dashboard provides details of SQS queue metr
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-SQS/AmazonSQS-QueueStats.png' alt="1. Amazon SQS - Queue Stats" style={{border: '1px solid gray'}} width="800" />
 
-### Audit Events
+### Audit events
 
 The **2. Amazon SQS - Audit Events** dashboard provides the details of SQS from CloudTrail audit logs including the top users, event locations, event status associated with queues. The dashboard has panels regarding successful and failure event locations, error code
 Use this dashboard to:
-* Monitor events by status, type, queues, location and users.
+* Monitor events by status, type, queues, location, and users.
 * Monitor successful, failure event locations and trends.
 * Monitor event details by users.
 * Monitor successful and error event details.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-SQS/AmazonSQS-AuditEvents.png' alt="2. Amazon SQS - Audit Events" style={{border: '1px solid gray'}} width="800" />
 
-### Threat Intel
+### Threat intel
 
 The **3. Amazon SQS - Threat Intel** dashboard provides insights into incoming requests to your Amazon SQS services from malicious sources determined via Sumo Logic’s Threat Intel feature. Panels show detailed information on malicious IPs and the malicious confidence of each threat.
 
@@ -241,7 +241,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Amazon-SQS/AmazonSQS-ThreatIntel.png' alt="3. Amazon SQS - Threat Intel" style={{border: '1px solid gray'}} width="800" />
 
-### Performance Trends
+### Performance trends
 
 The **1. Amazon SQS - Performance Trends** dashboard provides derived performance insights including true consumer lag, empty receive rate trends, and cross-queue rankings by backlog and message staleness.
 
@@ -271,13 +271,13 @@ These alerts are available for the AWS SQS app.
 | `AWS SQS - Queue has stopped receiving messages` | This alert fires when we detect that the queue has stopped receiving messages. That is, the average number of messages received in the queue &lt;1 for an interval of 30 minutes. | Count &lt; 1 | Count >= 1 |
 
 
-## Upgrade/Downgrade the Amazon SQS app (Optional)
+## Upgrade/Downgrade the Amazon SQS app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon SQS app (Optional)
+## Uninstalling the Amazon SQS app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/SecMon_AWS_VPCFlow.png')} alt="Security Monitoring AWS VPC Flow icon" width="70"/>
 
-The Amazon VPC (Virtual Private Cloud) Flow - Cloud Security Monitoring and Analytics app thoroughly assess Amazon VPC Flow logs to gain a better understanding of your environment and associated traffic patterns. Dig deep into the data, broken down by access levels, group creation, etc.
+The Amazon VPC (Virtual Private Cloud) Flow - Cloud Security Monitoring and Analytics app thoroughly assess Amazon VPC Flow logs to gain a better understanding of your environment and associated traffic patterns. Dig deep into the data, broken down by access levels, group creation and so on.
 
 The Amazon VPC Flow Logs show the IP network traffic of your VPC, allowing you to troubleshoot traffic and security issues. The Amazon VPC Flow Logs App leverages this data to provide real-time visibility and analysis of your environment. It consists of predefined searches and Dashboards.
 
@@ -19,7 +19,7 @@ The VPC Flow Logs can be published to Amazon CloudWatch Logs and Amazon S3. You 
 
 Each method has advantages. Using an Amazon S3 source is more reliable, while using a CloudWatch Logs source with the CloudFormation template allows you to optimize your logs. With the CloudWatch Logs source  and CloudFormation template, you can customize logs by adding more information and filtering out unwanted data. The Security Groups dashboard utilizes customized logs that are generated from the Lambda function and created with the CloudFormation template from logs sent to CloudWatch Logs.
 
-## Field Extraction Rule for VPC Flow logs
+## Field extraction rule for VPC Flow logs
 Here is an example [Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule.md) for VPC Flow logs.
 ```
 Rule Name: VPCFlowLogFER
@@ -52,7 +52,7 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 2. Select the VPC.
 3. Click **Actions** > **Create Flow Log**.
 4. On the **Create Flow Log** page, select a **Role** to use Flow logs.
-   * If you haven't set up IAM permissions, click **Set Up Permissions**.
+   * If you have not set up IAM permissions, click **Set Up Permissions**.
    * From the new tab, **VPC Flow Logs is requesting permissions to use resources in your account**:
    * From the IAM Role, select **Create a new IAM Role.**
    * Add a Role Name that describes your logs, for example, VPC-Flow-Logs.
@@ -64,7 +64,7 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 
 ### Step 2: Configure hosted collector and HTTP source
 
-1. [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector)in Sumo Logic.
+1. [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector)in Sumo Logic.
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics) in Sumo Logic. When configuring the source:
 3. Under **Advanced Options for Logs**, for **Timestamp Format**, click **Specify a format**.
 4. Under **Format**, enter: `epoch`.
@@ -77,12 +77,12 @@ To enable Amazon Virtual Private Cloud (VPC) Flow Logs from the AWS console:
 Follow the steps on [Amazon CloudWatch Logs](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs), starting with the [Download the CloudFormation template](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template/#step-2-download-the-cloudformation-template) step and ending with the [Dealing with alarms](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template#dealing-with-alarms) step. As you perform the procedure note the additional instructions below, regarding log format and optional environment variables.
 
 
-#### Configure LogFormat correctly (Required)  
+#### Configure LogFormat correctly (required)  
 
 When you [Create a stack on the AWS CloudFormation console](/docs/send-data/hosted-collectors/amazon-aws/configure-your-aws-source-cloudformation/#create-a-stack-on-the-aws-cloudformation-console), in Step 5, make sure you select either VPC-JSON or VPC-RAW in the LogFormat field in the Specify Details window.
 
 
-#### Environment Variables for VPC Flow log collection (Optional)
+#### Environment variables for VPC Flow log collection (optional)
 
 When you [Configure environment variables for Lambda functions](/docs/send-data/collect-from-other-data-sources/amazon-cloudwatch-logs/collect-with-cloudformation-template#configure-environment-variables-for-lambda-functions-optional), in addition to the variables listed, you can optionally also define the following environment variables.
 
@@ -106,7 +106,7 @@ __Description__: This option is supported only if you set LogFormat to VPC-JSON.
 If you set the value to `true`, follow the instructions in [Grant Lambda permissions (Optional)](#grant-lambda-permissions-optional).
 
 
-#### Grant Lambda permissions (Optional)
+#### Grant Lambda permissions (optional)
 
 This step is supported only if `INCLUDE_SECURITY_GROUP_INFO` is set to `true`.
 
@@ -129,7 +129,7 @@ Paste the JSON below, after adding the ARN of the Lambda functions.
 ```
 
 
-### Step 4: Subscribe the Lambda function to the VPC Flow Log group
+### Step 4: Subscribe the Lambda function to the VPC Flow log group
 
 1. Select the VPC Flow Log group in the CloudWatch Logs management panel.
 This is the Log Group created in the first part (VPCFlowLogs was used).
@@ -141,7 +141,7 @@ This is the Log Group created in the first part (VPCFlowLogs was used).
 7. Click **Start Streaming**. Wait a few minutes, and check to make sure your logs are flowing into Sumo Logic.
 
 
-## Collect Amazon VPC Flow Logs Using an Amazon S3 Source
+## Collect Amazon VPC Flow Logs using an Amazon S3 source
 
 This section has instructions for collecting Amazon VPC Flow Logs using an Amazon S3 source. If you prefer to collect VPC logs using a CloudFormation template, see [Collect Amazon VPC Flow Logs using a CloudFormation Template](#collect-amazon-vpc-flow-logs-from-cloudwatch-using-cloudformation).
 
@@ -153,17 +153,17 @@ This section has instructions for collecting Amazon VPC Flow Logs using an Amazo
 3. Confirm that logs are being delivered to the S3 bucket. Log files are saved to the bucket using following folder structure: `bucket_ARN/optional_folder/AWSLogs/aws_account_id/vpcflowlogs/region/year/month/day/log_file_name.log.gz`.
 
 
-### Step 2: Configure Amazon S3 Source  
+### Step 2: Configure Amazon S3 source  
 
 1. [Grant Access to an Amazon S3 Bucket](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
 2. [Enable logging using the AWS Management Console](https://docs.aws.amazon.com/AmazonS3/latest/dev/enable-logging-console.html).
-3. When you create an AWS Source, you associate it with a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use, or create a new Hosted Collector. For instructions, see [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+3. When you create an AWS Source, you associate it with a hosted collector. Before creating the Source, identify the hosted collector you want to use, or create a new hosted collector. For instructions, see [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 4. Add an [AWS Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source) for the S3 Source to Sumo Logic. When you configure the S3 source:
     1. In the **Advanced Options for Logs** section, uncheck the **Detect messages spanning multiple lines** option.
     2. In the **Processing Rules for Logs** section, add an **Exclude messages that match** processing rule to ignore the following file header lines: `version account-id interface-id srcaddr dstaddr srcport dstport protocol packets bytes start end action log-status`.
 
 
-## Installing the AWS VPC Security App
+## Installing the AWS VPC Security app
 
 Now that you have set up collection, install the Sumo Logic App for Amazon VPC Flow to use the preconfigured searches and dashboards that provide insight into your data.
 

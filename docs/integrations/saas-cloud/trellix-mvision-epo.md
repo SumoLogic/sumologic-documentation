@@ -162,13 +162,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Trellix mVision ePO - Repeated Infections on Same Host` | This alert is triggered when more than three threat events occur on the same endpoint within one hour. This alert helps you to detect repeated compromise or reinfection of a host. | Critical | Count > 0|
 | `Trellix mVision ePO - Multiple Hosts Affected by Same Threat` | This alert is triggered when the same threat indicator appears across more than five unique hosts within 30 minutes. This alert helps you to detect a widespread or rapidly propagating attack. | Critical | Count > 0|
 
-## Upgrading/Downgrading the Trellix mVision ePO app (Optional)
+## Upgrading/Downgrading the Trellix mVision ePO app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Trellix mVision ePO app (Optional)
+## Uninstalling the Trellix mVision ePO app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

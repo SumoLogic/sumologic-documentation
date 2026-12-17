@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 AWS Web Application Firewall (WAF) is a web application firewall that helps protect your web applications from common web exploits that could affect application availability, compromise security, or consume excessive resources.
 
-The Sumo Logic app for AWS WAF analyzes traffic flowing through AWS WAF and automatically detects threats using Sumo Logic Threat Intel. The app provides pre-configured dashboards and searches that allow you to monitor threat and traffic details by client IP,  allowed and blocked traffic, malicious IPs, threat actors, location, rules configured, trends and more.
+The Sumo Logic app for AWS WAF analyzes traffic flowing through AWS WAF and automatically detects threats using Sumo Logic Threat Intel. The app provides pre-configured dashboards and searches that allow you to monitor threat and traffic details by client IP,  allowed and blocked traffic, malicious IPs, threat actors, location, rules configured, trends, and more.
 
 
 ## Sample log messages
@@ -85,8 +85,8 @@ In this step you set up AWS WAF to send log data to an S3 bucket using an Kinesi
 
 ### Configure a Sumo Logic collector and source to receive AWS WAF logs
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
-2. To your Hosted Collector, add an [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+2. To your hosted collector, add an [Amazon S3 Source](/docs/send-data/hosted-collectors/amazon-aws/aws-s3-source).
     * **Name**. Enter a name to display for the new Source.
     * **Description**. Enter an optional description.
     * **S3 Region**. Select the Amazon Region for your S3 bucket.
@@ -95,10 +95,10 @@ In this step you set up AWS WAF to send log data to an S3 bucket using an Kinesi
     * **Source Category**. Enter a source category. For example, AWS/WAF.
     * **Access Method**. Select the appropriate AWS access control mechanism.
     * **Scan Interval**. Use the default of Automatic, or select a scan interval from the pulldown.
-    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+    * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
     * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
     * **Timestamp Format.** Select **Automatically detect the format**.
-    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+    * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 3. Click **Save**.
 
 ## Installing the AWS WAF app
@@ -115,19 +115,19 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### AWS WAF Overview
+### AWS WAF overview
 
 See an overview of threats detected and traffic passing through AWS WAF.
 <img src={useBaseUrl('img/integrations/amazon-aws/aws-waf-overview.png')} alt="AWS WAF" />
 
-### AWS WAF Threat Intelligence
+### AWS WAF threat intelligence
 
 See details of threats allowed and blocked by AWS WAF.
 <img src={useBaseUrl('img/integrations/amazon-aws/aws-waf-threat-intelligence.png')} alt="AWS WAF" />
 
-### AWS WAF Traffic
+### AWS WAF traffic
 
-See details of allowed and blocked AWS WAF traffic by location, rules and outliers.
+See details of allowed and blocked AWS WAF traffic by location, rules, and outliers.
 <img src={useBaseUrl('img/integrations/amazon-aws/aws-waf-traffic.png')} alt="AWS WAF" />
 
 ## Create monitors for AWS WAF app
@@ -145,13 +145,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS WAF - Known Malicious IP Blocked` | This alert is triggered when AWS WAF blocks a request from a known malicious IP address detected via threat intelligence. `Note: Please configure the scope filter to match your AWS WAF log source.` | Count > 0 | Count < = 0 |
 | `AWS WAF - URI Scanning Burst from Single IP` | This alert is triggered when a single IP address accesses more than 5 distinct URIs within 5 minutes, indicating web scanning or directory enumeration activity. `Note: Please configure the scope filter to match your AWS WAF log source.` | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the AWS WAF app (Optional)
+## Upgrade/Downgrade the AWS WAF app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS WAF app (Optional)
+## Uninstalling the AWS WAF app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

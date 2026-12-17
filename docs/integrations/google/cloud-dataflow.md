@@ -27,7 +27,7 @@ You can collect the logs for Sumo Logic's Google Cloud Dataflow integration by f
    (resource.type=audited_resource AND resource.labels.service=datapipelines.googleapis.com)
    ```
 
-* Collect **Platform Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). [Here](https://cloud.google.com/dataflow/docs/guides/logging#log-types) are the log types collected as pipeline logs. By default, only log lines marked INFO and higher will be sent to Cloud Logging. While creating the sync in GCP, as part of the **Choose logs to include in sink** section, you can use the following query:
+* Collect **Platform Logs** using the [Google Cloud Platform source](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source). See [log types](https://cloud.google.com/dataflow/docs/guides/logging#log-types) for the log types collected as pipeline logs. By default, only log lines marked INFO and higher will be sent to Cloud Logging. While creating the sync in GCP, as part of the **Choose logs to include in sink** section, you can use the following query:
    ```sql
    (resource.type=dataflow_step )
    ```

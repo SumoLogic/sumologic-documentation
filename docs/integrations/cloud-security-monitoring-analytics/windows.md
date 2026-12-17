@@ -71,14 +71,14 @@ _sourceCategory=Labs/windows-jsonformat ( "Audit Policy Change" or "System audit
 
 ## Collecting logs for Windows Cloud Security Monitoring and Analytics
 
-### Configure a Collector and a Source
+### Configure a collector and a source
 
 To configure a collector and source, do the following:
 
 1. Configure an [Installed Windows collector](/docs/send-data/installed-collectors/windows) through the user interface or from the command line.
 2. Configure either a local or remote Windows Event Log source. To configure a Windows Event Log source set the following:
     * **Event Format.** Select **Collect using JSON format.** Events are formatted into JSON that is designed to work with Sumo Logic features, making it easier for you to reference your data.
-    * **Event Collection Level.** When JSON format is selected you have to select Complete Message from the dropdown.
+    * **Event Collection Level.** When JSON format is selected you need to select Complete Message from the dropdown.
 
 **Complete Message** will ingest the entire event content along with metadata.
 
@@ -105,7 +105,7 @@ The **Windows (Classic) - Security Monitoring - Inventory** dashboard helps you 
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Monitoring-Inventory.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### Critical Events
+### Critical events
 
 The **Windows (Classic) - Security Monitoring - Critical Events** dashboard helps you when the audit logs are tampered, services are stopped, and ingestion delays go above ten seconds, these are all good indicators that there are action items to be taken to resolve issues within your Windows machines.
 
@@ -113,7 +113,7 @@ The **Windows (Classic) - Security Monitoring - Critical Events** dashboard help
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Monitoring-Critical-Events.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### Windows Updates
+### Windows updates
 
 The **Windows (Classic) - Security Analytics - Windows Updates** dashboard provides rich visualizations to indicate the ongoing flow of Windows updates within your organization, so that engineering teams are made aware of red flags or update schedules that require updating.
 
@@ -137,7 +137,7 @@ The **Windows (Classic) - Security Analytics - Windows Defender** dashboard is d
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Analytics-Windows-Defender.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### User Group Updates
+### User group updates
 
 The **Windows (Classic) - Security Analytics - User Group Updates** dashboard provides User Group Updates that are generally a good litmus test for a summarized trend of how successfully Windows groups are being updated and on a correct cadence depending on policy requirements.
 
@@ -145,7 +145,7 @@ The **Windows (Classic) - Security Analytics - User Group Updates** dashboard pr
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Analytics-User-Group-Updates.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### User Authentication
+### User authentication
 
 The **Windows (Classic) - Security Analytics - User Authentication** dashboard points to snapshots of trends for successful logins as well as unsuccessful logins.
 
@@ -153,7 +153,7 @@ The **Windows (Classic) - Security Analytics - User Authentication** dashboard p
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Analytics-User-Authentication.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### User Account Changes
+### User account changes
 
 The **Windows (Classic) - Security Analytics - User Account Changes** dashboard shows user accounts created, deleted, locked out, as well as password changes for a given account.
 
@@ -161,7 +161,7 @@ The **Windows (Classic) - Security Analytics - User Account Changes** dashboard 
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Analytics-User-Account-Changes.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### TLS Certificates and Secure Channels
+### TLS certificates and secure channels
 
 The **Windows (Classic) - Security Analytics - TLS Certificates and Secure Channels** dashboard indicates TLS Certificate and Secure Channel activity and associated computers, trends, and latest events.
 
@@ -169,7 +169,7 @@ The **Windows (Classic) - Security Analytics - TLS Certificates and Secure Chann
 
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/Windows-Security-Analytics-TLS-Certificates-and-Secure-Channels.png')} alt="Windows cloud Security Analytics dashboards" />
 
-### Default Accounts Usage
+### Default accounts usage
 
 The **Windows (Classic) - Security Analytics - Default Accounts Usage** dashboard allows you to filter Default Accounts Usage by EventID, Computer, SubjectUserName, and TargetUserName.
 
@@ -196,13 +196,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Windows (Classic) - Security Analytics - Windows Firewall Disabled` | This alert is triggered when the Windows Firewall Service is stopped (EventID 5025). A disabled firewall significantly increases the attack surface and may indicate an attacker attempting to open network access. | Count > 0 | Count &lt;= 0 |
 | `Windows (Classic) - Security Analytics - Default Account Activity` | This alert is triggered when activity is detected from default or built-in accounts (Administrator, Guest, Root). These accounts should not be used in a properly configured environment and activity may indicate unauthorized access or policy violation. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Windows Cloud Security app (Optional)
+## Upgrade/Downgrade the Windows Cloud Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Windows Cloud Security app (Optional)
+## Uninstalling the Windows Cloud Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

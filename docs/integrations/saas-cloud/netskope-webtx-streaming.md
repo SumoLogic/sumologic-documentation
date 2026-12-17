@@ -85,25 +85,25 @@ The **Netskope WebTx Streaming - Overview** dashboard in Sumo Logic provides a h
 
 <img src={useBaseUrl('/img/send-data/Netskope-WebTx-Streaming-Overview.png')} alt="Netskope WebTx Streaming Overview" />
 
-### Security Overview
+### Security overview
 
 The **Netskope WebTx Streaming - Security Overview** dashboard in Sumo Logic delivers a focused view of web transaction security for network administrators and security teams. It highlights blocked transactions, triggered policies, unauthorized access attempts, and SSL errors, while surfacing risky geographic activity and potential data exfiltration. Upload and download trends provide additional context for data movement, making this dashboard essential for threat detection and compliance monitoring.
 
 <img src={useBaseUrl('/img/send-data/Netskope-WebTx-Streaming-Security-Overview.png')} alt="Netskope WebTx Streaming Security Overview" />
 
-### File Activity
+### File activity
 
 The **Netskope WebTx Streaming - File Activity** dashboard in Sumo Logic tracks file transfer activity across web transactions. It provides visibility into object type distributions, top file types transferred, and data throughput trends over time. A detailed recent file transfer events table captures object names, types, categories, and sizes, helping teams monitor data movement and support data loss prevention efforts.
 
 <img src={useBaseUrl('/img/send-data/Netskope-WebTx-Streaming-File-Activity.png')} alt="Netskope WebTx Streaming File Activity" />
 
-### Client and Network Insights
+### Client and network insights
 
 The **Netskope WebTx Streaming - Client and Network Insights** dashboard in Sumo Logic offers visibility into the network and client-side aspects of web transactions. It covers top DNS destinations, transaction hosts, geographic regions, HTTP methods, operating systems, browser types, device types, and access methods. These insights give network and IT teams the context needed to understand client diversity, traffic patterns, and access behaviors across the environment.
 
 <img src={useBaseUrl('/img/send-data/Netskope-WebTx-Streaming-Client-and-Network-Insights.png')} alt="Netskope WebTx Streaming Client and Network Insights" />
 
-### Users and Applications Overview
+### Users and applications overview
 
 The **Netskope WebTx Streaming - Users and Applications Overview** dashboard in Sumo Logic provides visibility into user behavior and application usage across web traffic. It surfaces top users with policy violations, login and logout trends, most-used applications, and application categories. Sanctioned versus unsanctioned traffic comparisons and Cloud Confidence Level (CCL) ratings help teams manage shadow IT risk and enforce application governance policies.
 
@@ -128,13 +128,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Netskope WebTx Streaming - Suspicious Login from Unusual Location`                         | This alert is triggered when logins originate from geographic locations that deviate from typical user behavior patterns, which may indicate account compromise or unauthorized access.                                                                                                  | Critical                                        | Count > 0       |
 | `Netskope WebTx Streaming - Unauthorized Access Attempts` | This alert is triggered when unauthorized access attempts (401/403) are detected in web transactions, highlighting unusually frequent failures across users or devices for timely investigation. | Critical | Count > 2 |
 
-## Upgrading/Downgrading the Netskope WebTx Streaming app (Optional)
+## Upgrading/Downgrading the Netskope WebTx Streaming app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Netskope WebTx Streaming app (Optional)
+## Uninstalling the Netskope WebTx Streaming app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

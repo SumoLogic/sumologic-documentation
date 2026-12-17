@@ -9,9 +9,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/sumo-apps/sumologic_EnterpriseSearchAudit.png')} alt="Sumo Logic Enterprise Search Audit icon" width="75"/>
 
-The Enterprise Search Audit App provides immediate visibility into your account's search activity and helps you identify areas of improvement. It gives an overview of search usage within your org, with a breakdown by analytic tiers and other relevant search metrics such as data scanned bytes, etc. The pre-built dashboards also help you identify opportunities for improving search performance using the Search Audit Index.
+The Enterprise Search Audit App provides immediate visibility into your account's search activity and helps you identify areas of improvement. It gives an overview of search usage within your org, with a breakdown by analytic tiers and other relevant search metrics such as data scanned bytes and so on. The pre-built dashboards also help you identify opportunities for improving search performance using the Search Audit Index.
 
-Before you can use the Enterprise Search Audit App, an administrator must first enable the feature. For more information, see [Enable and Manage the Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index).
+Before you can use the Enterprise Search Audit App, an administrator needs to first enable the feature. For more information, see [Enable and Manage the Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index).
 
 ## Installing the Enterprise Search Audit app
 
@@ -158,13 +158,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Enterprise Search Audit - Scanned Bytes Threshold`        | This alert is triggered when query scanned bytes goes over the set threshold value.            | Count > 500     | Count < = 500     |
 
 
-## Upgrade/Downgrade the Enterprise Search Audit app (Optional)
+## Upgrade/Downgrade the Enterprise Search Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Enterprise Search Audit app (Optional)
+## Uninstalling the Enterprise Search Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

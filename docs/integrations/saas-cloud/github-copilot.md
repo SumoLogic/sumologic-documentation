@@ -797,29 +797,29 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Org Adoption and Code Activity
+### Org adoption and code activity
 
 The **GitHub Copilot - Org Adoption and Code Activity** dashboard gives an organization-level view of Copilot adoption and coding activity. It tracks code acceptance rate, lines of code added, user-initiated interactions, and daily, weekly, and monthly active users. It compares code generation against acceptance and lines suggested against lines added, with breakdowns by feature, IDE, language, and model. AI adoption phase panels show how users progress and how productivity differs between phases. <br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/GitHub+Copilot/GitHub-Copilot-Org-Adoption-and-Code-Activity.png')} alt="GitHub Copilot Org Adoption and Code Activity dashboard" />
 
-### Org Pull Requests and Agentic Features
+### Org pull requests and agentic features
 
 The **GitHub Copilot - Org Pull Requests and Agentic Features** dashboard shows how Copilot affects pull request workflows and how your organization uses its agentic and extensibility features. It tracks pull requests reviewed by Copilot, pull request volume, median time to merge, and Copilot review suggestions by comment type and apply rate. It also covers active users by product, VS Code agent sessions, usage of skills, MCP, plugins, slash commands, and custom agents, and Copilot app sessions and token usage. The dashboard helps you assess Copilot’s effect on review speed and quality and track adoption of advanced capabilities. <br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/GitHub+Copilot/GitHub-Copilot-Org-Pull-Requests-and-Agentic-Features.png')} alt="GitHub Copilot Org Pull Requests and Agentic Features dashboard" />
 
-### Team Analysis
+### Team analysis
 
 The **GitHub Copilot - Team Analysis** dashboard gives a team-level view of Copilot usage by applying team membership to per-user activity. It tracks team size, active users, code acceptance rate, lines of code added, and AI credits used, and compares teams over time on a selected metric. Breakdowns by feature, IDE, language, model, AI adoption phase, and capability show how each team uses Copilot. A panel listing inactive team members helps you find where adoption is lagging and target training or license reallocation. <br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/GitHub+Copilot/GitHub-Copilot-Team-Analysis.png')} alt="GitHub Copilot Team Analysis dashboard" />
 
-### User Analysis
+### User analysis
 
 The **GitHub Copilot - User Analysis** dashboard gives a user-level view of Copilot activity. It tracks active users, code generation activities, user-initiated interactions, code acceptance rate, lines of code added, and AI credits used. A per-user activity summary and top users by a selected metric sit alongside breakdowns by feature, IDE, language, and model, and panels for AI adoption phases, extensibility usage, and IDE and plugin versions. The dashboard helps you identify power users, spot developers who need support, and keep IDE and plugin versions current. <br/><img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/GitHub+Copilot/GitHub-Copilot-User-Analysis.png')} alt="GitHub Copilot User Analysis dashboard" />
 
-## Upgrading the GitHub Copilot app (Optional)
+## Upgrading the GitHub Copilot app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the GitHub Copilot app (Optional)
+## Uninstalling the GitHub Copilot app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

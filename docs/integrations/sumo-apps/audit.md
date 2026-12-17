@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Sumo Logic Audit app uses Sumo Logic audit index events to present information about account management activities, user activities, and management of Library content (searches, dashboards/reports, and folders) in your Sumo Logic account. The app uses predefined searches and Dashboards that provide visibility into your environment.
 
 :::info caution
-* Make sure that the Sumo Logic auditing is enabled. If it is not, an administrator must enable it before you install the Audit app. For instructions, see [Enable and Manage Auditing](/docs/manage/security/audit-indexes/audit-index.md).  
+* Make sure that the Sumo Logic auditing is enabled. If it is not, an administrator needs to enable it before you install the Audit app. For instructions, see [Enable and Manage Auditing](/docs/manage/security/audit-indexes/audit-index.md).  
 * Data is provided from the time the Sumo Logic Auditing is enabled. Audit data is not backfilled to any time before the feature was enabled.
 :::
 
@@ -33,7 +33,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Account Management Overview
+### Account management overview
 
 See an overview of account management activities, including role, operation, and access key operations; and the location where administrative activities were performed.  
 
@@ -91,7 +91,7 @@ See information about permissions added or removed to Library content scheduled 
 
 **Added Permission breakdown by Type.** Displays the type (user, role, organization) that was given permission on a pie chart for the last 24 hours.
 
-**Removed Permission breakdown by Type.** Displays the type (i.e. user, role, organization) that was removed of permission on a pie chart for the last 24 hours.
+**Removed Permission breakdown by Type.** Displays the type (that is, user, role, organization) that was removed of permission on a pie chart for the last 24 hours.
 
 **Added Permission by Content.** Shows the number of users that were given permission to library content (searches, dashboards, folders) on a bar chart for the last 24 hours.
 
@@ -100,11 +100,11 @@ See information about permissions added or removed to Library content scheduled 
 
 ### Library Content - Admin Mode
 
-See information about  content management actions made in Admin mode to Library content searches, dashboards/reports, and folders). The dashboard shows information about  content changes, include the deletion, whitelisting, and sharing of content; and the addition or removal of permissions.
+See information about  content management actions made in Admin mode to Library content searches, dashboards/reports, and folders). The dashboard shows information about  content changes, include the deletion, allowlisting, and sharing of content; and the addition or removal of permissions.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/audit-library-content-admin-mode.png')} alt="test" />
 
-**Content Whitelisted and Shared with World.** Shows an aggregation table of content whitelisted and shared with the world with columns for the time, user, type of content, name of content, and level of visibility, for the last 24 hours.
+**Content Allowlisted and Shared with World.** Shows an aggregation table of content allowlisted and shared with the world with columns for the time, user, type of content, name of content, and level of visibility, for the last 24 hours.
 
 **Removed Permission.** Shows an aggregation table of permissions remove with columns for the time, user, type of content, name of content, type, target, permissions removed, and count, for the last 24 hours.
 
@@ -148,7 +148,7 @@ See information about content management actions performed to Library content (s
 
 ### Library Content - Imported/Exported/Installed/Shared Publicly
 
-See information about Library Content (searches, dashboards/reports, and folders) that has been shared, exported or imported.
+See information about Library Content (searches, dashboards/reports, and folders) that has been shared, exported, or imported.
 
 <img src={useBaseUrl('img/integrations/sumo-apps/audit-library-content-imported-exported.png')} alt="test" />
 
@@ -253,7 +253,7 @@ See information on scheduled searches that have been triggered, along with detai
 **Count of Status Codes for Webhooks**. A listing of status codes for Webhooks and their respective counts.
 
 
-### Mobot Usage Overview
+### Mobot usage overview
 
 See Mobot interactions, unique users, top users, interface usage breakdown and trend, recent prompts, geolocation of Mobot interactions, and interactions from malicious IP addresses. Use the **interface**, **user_email**, and **status** filters at the top of the dashboard to narrow the results.
 
@@ -294,13 +294,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `High 4XX and 5XX Errors`                              | This alert is triggered when high 4XX/5XX errors are detected.                                             | Count > 20      | Count < = 20      |
 
 
-## Upgrade/Downgrade the Sumo Logic Audit app (Optional)
+## Upgrade/Downgrade the Sumo Logic Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Sumo Logic Audit app (Optional)
+## Uninstalling the Sumo Logic Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

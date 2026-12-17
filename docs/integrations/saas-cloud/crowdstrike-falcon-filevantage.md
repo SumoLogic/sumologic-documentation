@@ -179,13 +179,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `CrowdStrike Falcon FileVantage - Suppressed Changes` | This alert captures file changes that have been intentionally excluded or suppressed due to pre-defined policies or filters. It provides visibility into the suppressed events for auditing or validation purposes. | Critical | Count > 0|
 | `CrowdStrike Falcon FileVantage - Critical Changes` | This alert tracks high-severity file modifications, deletions, or access attempts flagged as critical by CrowdStrike Falcon FileVantage. These changes could indicate potential security incidents, such as unauthorized access or malicious activity. | Critical | Count > 0|
 
-## Upgrade/Downgrade the CrowdStrike Falcon FileVantage app (Optional)
+## Upgrade/Downgrade the CrowdStrike Falcon FileVantage app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CrowdStrike Falcon FileVantage app (Optional)
+## Uninstalling the CrowdStrike Falcon FileVantage app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

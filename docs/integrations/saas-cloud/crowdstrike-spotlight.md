@@ -451,13 +451,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Exploit Status Change` | This alert notifies you when there is a change in the exploitability status of a known vulnerability. A status change indicates that a vulnerability has either become more or less susceptible to exploitation, which may require immediate action depending on the new status. | Critical | Count > 5|
 | `Vulnerabilities Detected from Risky Locations` | This alert is activated when vulnerabilities are detected from high-risk geographical locations or IP addresses. This could indicate potential malicious activity, as risky locations often correlate with areas known for cybercrime. | Critical | Count > 0|
 
-## Upgrading the CrowdStrike Spotlight app (Optional)
+## Upgrading the CrowdStrike Spotlight app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CrowdStrike Spotlight app (Optional)
+## Uninstalling the CrowdStrike Spotlight app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

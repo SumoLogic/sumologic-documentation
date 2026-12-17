@@ -26,7 +26,7 @@ Enrich IP addresses with reputation information gathered from AbuseIPDB.
 1. [Create an AbuseIPDB account](https://www.abuseipdb.com/register).
 2. Navigate to the **Account** tab. 
 3. Go to **API**.
-4. Click on **Create Key**. 
+4. Click **Create Key**. 
 5. Copy the **API key**.
 
 ## Configure AbuseIPDB in Automation Service and Cloud SOAR

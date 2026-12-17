@@ -102,12 +102,12 @@ Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distributio
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 ### Configure metrics collection
 
-This section explains the steps to collect HAProxy metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more on this [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). Follow the steps listed below to collect metrics from a Kubernetes environment.
+This section explains the steps to collect HAProxy metrics from a Kubernetes environment. In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). Follow the steps listed below to collect metrics from a Kubernetes environment.
 
 1. On your HAProxy Pods, add the following annotations:
 ```sql
@@ -142,7 +142,7 @@ annotations:
      * `proxy_system: “haproxy”` - Identifies the proxy system.
     :::
 
-   For all other parameters, please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
+   For all other parameters, see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf#configuring-telegraf) for more parameters that can be configured in the Telegraf agent globally.
 3. Kubernetes collection will start collecting metrics from the pods having the labels and annotations defined in the previous step.
 4. Verify metrics in Sumo Logic.
 
@@ -194,7 +194,7 @@ This section explains the steps to collect HAProxy logs from a Kubernetes enviro
 </TabItem>
 <TabItem value="non-k8s">
 
-We use the Telegraf operator for HAProxy metric collection and the Sumo Logic Installed Collector for collecting HAProxy logs. The diagram below illustrates the components of the HAProxy collection in a **non-Kubernetes** environment. Telegraf runs on the same system as HAProxy and uses the [HAProxy input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) to obtain HAProxy metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from HAProxy on the other hand are sent to either a Sumo Logic Local File source or a Syslog source.
+We use the Telegraf operator for HAProxy metric collection and the Sumo Logic installed collector for collecting HAProxy logs. The diagram below illustrates the components of the HAProxy collection in a **non-Kubernetes** environment. Telegraf runs on the same system as HAProxy and uses the [HAProxy input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) to obtain HAProxy metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from HAProxy on the other hand are sent to either a Sumo Logic Local File source or a Syslog source.
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-nonk8s.png')} alt="Backend dashboard" />
 
@@ -202,7 +202,7 @@ This section provides instructions for configuring metrics collection for the Su
 
 ### Configure metrics collection
 
-1. Configure a Hosted Collector: To create a new Sumo Logic hosted collector, perform the steps in the[Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. Configure a hosted collector: To create a new Sumo Logic hosted collector, perform the steps in the[Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. Configure an HTTP Logs and Metrics Source: Create a new HTTP Logs and Metrics Source in the hosted collector created above by following[ these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the **HTTP Source URL**.
 3. Install Telegraf using [these steps](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/install-telegraf.md).
 4. Configure and start Telegraf: As part of collecting metrics data from Telegraf, we will use the [HAProxy input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) to get data from Telegraf and the [Sumo Logic output plugin](https://github.com/influxdata/telegraf/tree/master/plugins/outputs/sumologic) to send data to Sumo Logic.  
@@ -223,15 +223,15 @@ Create or modify telegraf.conf, and copy and paste the text below:
   data_format = "prometheus"
 ```
 
-Please enter values for the following parameters (marked `CHANGEME` above):
+Enter values for the following parameters (marked `CHANGEME` above):
 
 * In the input plugins section, that is `[[inputs.haproxy]]`:
-    * `servers` - The URL to the HAProxy server. This can be a comma-separated list to connect to multiple HAProxy servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) for more information on additional parameters for configuring the HAProxy input plugin for Telegraf.
+    * `servers` - The URL to the HAProxy server. This can be a comma-separated list to connect to multiple HAProxy servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/haproxy) for more information on additional parameters for configuring the HAProxy input plugin for Telegraf.
     * In the tags section, `[inputs.haproxy.tags]`:
         * `environment`. This is the deployment environment where the HAProxy server identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `proxy_cluster`. Enter a name to identify this HAProxy cluster. This cluster name will be shown in the Sumo Logic dashboards.
 * In the output plugins section, which is `[[outputs.sumologic]]`:
-    * **`url`** - This is the HTTP source URL created in step 2. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+    * **`url`** - This is the HTTP source URL created in step 2. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
 
     **Do not modify** the following values set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
 
@@ -270,7 +270,7 @@ Based on your infrastructure and networking setup, choose one of these methods t
 
     All logging settings are located in [Haproxy.conf](https://www.haproxy.com/blog/introduction-to-haproxy-logging/).
 
-    For the dashboards to work properly, must set the log format:
+    For the dashboards to work properly, you need to set the log format:
    ```bash
    %ci:%cp\ [%tr]\ %ft\ %b/%s\ %TR/%Tw/%Tc/%Tr/%Ta\ %ST\ %B\ %CC\ %CS\ %tsc\ %ac/%fc/%bc/%sc/%rc\ %sq/%bq\ %hr\ %hs\ %{+Q}r
    ```
@@ -323,7 +323,7 @@ Follow the steps below to enable HAProxy logs to go to log files:
    ```
 1. Restart HAProxy and rsyslog server to enforce configuration changes.
 1. Verify that the files are created in **/var/log** location.
-1. Configuring a Collector: To add an Installed collector, perform the steps as defined on the page [Configure an Installed Collector.](/docs/send-data/installed-collectors)
+1. Configuring a Collector: To add an Installed collector, perform the steps as defined on the page [Configure an installed collector.](/docs/send-data/installed-collectors)
 1. Configuring a Source:
    * **To add a Syslog Source source for HAProxy, do the following**
       1. Add a [Syslog source](/docs/send-data/installed-collectors/sources/syslog-source) in the installed collector configured in the previous step.
@@ -432,7 +432,7 @@ The **HAProxy - Server** dashboard provides an at-a-glance view detail of the HA
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-Server.png')} alt="test" />
 
-### Error Log Analysis
+### Error log analysis
 
 The **HAProxy  - Error Logs Analysis** dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, outliers, client requests, request trends, and request outliers.
 
@@ -443,7 +443,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-ErrorLog.png')} alt="test" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **HAProxy -  Outlier Analysis** dashboard provides a high-level view of HAProxy server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -453,7 +453,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-Outlier.png')} alt="test" />
 
-### Threat Analysis
+### Threat analysis
 
 The **HAProxy - Threat Analysis** dashboard provides an at-a-glance view of threats to HAProxy servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -468,7 +468,7 @@ The **HAProxy - Trends** dashboard provides an at-a-glance view of traffic to HA
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-Trends.png')} alt="test" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **HAProxy - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
@@ -478,7 +478,7 @@ These insights can be useful for planning in which browsers, platforms, and oper
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-Visitor-Access.png')} alt="test" />
 
-### Visitor Locations
+### Visitor locations
 
 The **HAProxy - Visitor Locations** dashboard provides a high-level view of HAProxy visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -487,7 +487,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-Visitor-Locations.png')} alt="test" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **HAProxy - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -497,7 +497,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/HAProxy-VisitorTrafficInsight.png')} alt="test" />
 
-### Web Server Operations
+### Web server operations
 
 The **HAProxy - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 

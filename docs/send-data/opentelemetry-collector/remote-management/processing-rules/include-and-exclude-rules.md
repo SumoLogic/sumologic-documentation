@@ -7,7 +7,7 @@ description: Use include and exclude processing rules to specify what kind of da
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-You can use include and exclude processing rules to define which data is sent to Sumo Logic using the OpenTelemetry Collector. These rules internally utilize the [filter processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/filterprocessor) to filter data for logs and metrics.
+You can use include and exclude processing rules to define which data is sent to Sumo Logic using the OpenTelemetry Collector. These rules internally use the [filter processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/filterprocessor) to filter data for logs and metrics.
 
 * Exclude rule functions as denylist filters, ensuring that matching data is not sent to Sumo Logic.
 * Include rule functions as allowlist filters, ensuring that only matching data is sent to Sumo Logic.
@@ -53,7 +53,7 @@ For example, to collect only network metrics while collecting host metrics, spec
 
 To filter by metric dimensions, select this option and specify key-value pairs in the dimension table.
 
-* The key must match the exact dimension name.
+* The key needs to match the exact dimension name.
 * The value can be a regex matching the corresponding value.
 * Multiple key-value pairs are evaluated using an `AND` condition.
 
@@ -65,7 +65,7 @@ For example, when collecting host metrics, you can filter CPU metrics data for a
 
 To filter by both metric name and dimensions, specify a regex for the metric name along with key-value pairs for dimensions.
 
-* The key must match the exact dimension name.
+* The key needs to match the exact dimension name.
 * The value can be a regex matching the corresponding value for the key given.
 * The metric name and all key-value pairs are evaluated using an `AND` condition.
 

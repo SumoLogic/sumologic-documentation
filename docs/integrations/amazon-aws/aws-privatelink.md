@@ -67,7 +67,7 @@ Sumo Logic exposes AWS PrivateLink endpoints to different [regions that depend 
 
   <img src={useBaseUrl('img/integrations/amazon-aws/privatelink-create-endpoint.png')} alt="CreateEndpoint" width="500"/>
 
-### No VPC Peering
+### No VPC peering
 
 If the VPC is in the same [AWS region as your deployment](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security), you do not need to set up VPC peering. Navigate to **Actions**, then select **Modify private DNS name**.
 
@@ -77,7 +77,7 @@ Check the box to enable private DNS names.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/privatelink-dns-checkbox.png')} alt="Modify Private DNS Name" style={{border: '1px solid gray'}} width="600" />
 
-### VPC Peering
+### VPC peering
 
 If the VPC is not in the same [AWS region as your deployment](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security), you'll need to [set up VPC peering](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-peering.html).
 

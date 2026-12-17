@@ -27,7 +27,7 @@ Query data and utilize actions on SonicWall Next-Gen Firewall.
 
 ## SonicWall configuration
 
-For configuration purposes, refer [here](https://www.sonicwall.com/support/technical-documentation/docs/sonicos-7-0-0-0-api/Content/SonicOS_API_Guide/API_Authentication/authentication-methods.htm/).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/sonicwall/sonicwall-1.png')} style={{border:'1px solid gray'}} alt="snyk" width="800"/>
+For configuration purposes, refer to the [SonicOS API authentication documentation](https://www.sonicwall.com/support/technical-documentation/docs/sonicos-7-0-0-0-api/Content/SonicOS_API_Guide/API_Authentication/authentication-methods.htm/).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/sonicwall/sonicwall-1.png')} style={{border:'1px solid gray'}} alt="snyk" width="800"/>
 
 ## Configure SonicWall in Automation Service and Cloud SOAR
 

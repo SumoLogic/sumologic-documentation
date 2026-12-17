@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The Sumo Logic App for Payment Card Industry (PCI) Compliance for Amazon VPC Flow Logs App offers dashboards to monitor systems, account and users activity to ensure that login activity and privileged users are within the expected ranges. The PCI Compliance for Amazon VPC Flow Logs App covers PCI requirements 01, 02, and 04.
 
-For more information on Amazon VPC Flow Logs, see [here](https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/flow-logs.html).
+For more information, see [Amazon VPC Flow Logs](https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/flow-logs.html).
 
 ## Sample log messages
 
@@ -29,7 +29,7 @@ _sourceCategory=vpc_flow_logs ACCEPT
 | sort by UniqueDestinationPorts
 ```
 
-## Collect Logs for the PCI Compliance for Amazon VPC Flow Logs App
+## Collect Logs for the PCI Compliance for Amazon VPC Flow Logs app
 
 VPC Flow Logs can be published to Amazon CloudWatch Logs and Amazon S3. Each method has advantages. Using an Amazon S3 source is more reliable, while using a CloudFormation template allows you to customize your logs by adding more information and filtering unwanted data.
 
@@ -48,7 +48,7 @@ import AppInstallV2 from '../../reuse/apps/app-install-v2.md';
 
 As part of the app installation process, the following **content** will be created by default along with dashboards and monitor template:
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **PciComplianceForAmazonVpcFlowFER** to extract fields `logStream`, `logGroup`, `msg`, `direction`, `version`, `accountID`, `interfaceID`, `src_ip`, `dest_ip`, `src_port`, `dest_port`, `Protocol`, `Packets`, `bytes`, `StartSample`, `EndSample`, `Action`, and `status` will be created as a part of app installation.
 
@@ -140,17 +140,17 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `PCI Compliance For Amazon VPC Flow Logs - Rejected Traffic Burst from Single Source` | This alert is triggered when a single source IP generates more than 100 rejected flows within a 5 minute window, indicating a targeted attack or brute-force scanning attempt against the network perimeter. | Count > 0 | Count < = 0 |
 | `PCI Compliance For Amazon VPC Flow Logs - Possible Horizontal Port Scan - Allowed` | This alert is triggered when a single destination port is accepted on more than 4 distinct destination hosts, indicating a successful horizontal port scan where an attacker is discovering services across multiple hosts. | Count > 0 | Count < = 0 |
 | `PCI Compliance For Amazon VPC Flow Logs - Possible Vertical Port Scan - Allowed` | This alert is triggered when a single destination IP has more than 4 distinct destination ports accepted, indicating a successful vertical port scan where an attacker is mapping open services on a specific host. | Count > 0 | Count < = 0 |
-| `PCI Compliance For Amazon VPC Flow Logs - Multi-Service Detected on Same Host` | This alert is triggered when a host is detected accepting both web traffic (ports 80, 8008, 8080, 443) and database traffic (MySQL, Redshift, PostgreSQL, MSSQL, etc.) simultaneously. This violates PCI DSS Req 2.2.1 which requires single primary function per server and indicates a network segmentation failure. | Count > 0 | Count < = 0 |
+| `PCI Compliance For Amazon VPC Flow Logs - Multi-Service Detected on Same Host` | This alert is triggered when a host is detected accepting both web traffic (ports 80, 8008, 8080, 443) and database traffic (MySQL, Redshift, PostgreSQL, MSSQL and so on) simultaneously. This violates PCI DSS Req 2.2.1 which requires single primary function per server and indicates a network segmentation failure. | Count > 0 | Count < = 0 |
 | `PCI Compliance For Amazon VPC Flow Logs - Unencrypted HTTP Traffic to or from CDE` | This alert is triggered when unencrypted HTTP traffic (ports 80, 8008, 8080) is accepted to or from the cardholder data environment. PCI Req 04 requires all cardholder data to be encrypted during transmission over open, public networks. | Count > 0 | Count < = 0 |
 | `PCI Compliance For Amazon VPC Flow Logs - Large Outbound Data Transfer` | This alert is triggered when an internal host sends more than 100MB of data outbound in a 5 minute window. This is a potential data exfiltration indicator relevant to PCI Req 10.6 (review logs for anomalies) and Req 12.10 (incident response). | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the PCI Compliance for Amazon VPC Flow Logs app (Optional)
+## Upgrade/Downgrade the PCI Compliance for Amazon VPC Flow Logs app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the PCI Compliance for Amazon VPC Flow Logs app (Optional)
+## Uninstalling the PCI Compliance for Amazon VPC Flow Logs app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

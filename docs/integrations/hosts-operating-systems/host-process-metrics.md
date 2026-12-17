@@ -10,12 +10,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The Sumo Logic app for Host and Process Metrics allows you to monitor the performance and resource utilization of hosts and processes that your mission critical applications are dependent upon. Preconfigured dashboards provide insight into CPU, memory, network, file descriptors, page faults, and TCP connectors. This app uses Telegraf, an open-source, plugin-based collector for the collection of both host and process metrics data.
 
-This app uses Telegraf and associated input plugins to collect both host and process metrics. To use the installed collector to collect and analyze host metrics, please see the [Host Metrics app](/docs/integrations/hosts-operating-systems/host-metrics).
+This app uses Telegraf and associated input plugins to collect both host and process metrics. To use the installed collector to collect and analyze host metrics, see the [Host Metrics app](/docs/integrations/hosts-operating-systems/host-metrics).
 
-This app has been validated on Linux(Ubuntu 20.04.2 LTS) and  Windows (Microsoft Windows Server 2019) and higher using Telegraf 1.18.2. This app is not recommended in Kubernetes environments; instead please use the [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes).
+This app has been validated on Linux(Ubuntu 20.04.2 LTS) and  Windows (Microsoft Windows Server 2019) and higher using Telegraf 1.18.2. This app is not recommended in Kubernetes environments; instead use the [Kubernetes app](/docs/integrations/containers-orchestration/kubernetes).
 
 
-## Collecting metrics for Host and Processes
+## Collecting metrics for Host and processes
 
 We use the Telegraf agent for Host and Process metrics collection. Telegraf runs on the same system and uses the input plugins to obtain host and process metrics, and the Sumo Logic output plugin to send the metrics to Sumo Logic.
 
@@ -47,7 +47,7 @@ For Windows:
 
 This section provides instructions for configuring metrics collection for the Sumo Logic app for Host and Process metrics. Follow the below instructions to set up the metric collection for a given machine:
 
-1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
+1. **Configure a Hosted Collector**. To create a new Sumo Logic hosted collector, perform the steps in the[ Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) section of the Sumo Logic documentation.
 2. **Configure an HTTP Logs and Metrics Source**. Create a new HTTP Logs and Metrics Source in the hosted collector created above by following [these instructions](/docs/send-data/hosted-collectors/http-source/logs-metrics). Suggestions for setting your source category:
    * For identifying a specific cluster or a group of hosts: `<clustername>/metrics`
    * For identifying a group of hosts within a given deployment: `<environment name>/<clustername>/metrics`. Make a note of the HTTP Source URL and source category.
@@ -60,7 +60,7 @@ This section provides instructions for configuring metrics collection for the Su
       * for Windows: [windows_sample_telegraf.conf](https://github.com/SumoLogic/terraform-sumologic-sumo-logic-monitor/blob/main/monitor_packages/host_process_metrics/host_process_metrics_windows_sample.conf)
    * Enter values for the following parameters (marked with `CHANGE_ME`) in the downloaded file:
       * In the output plugins section which is `[[outputs.sumologic]]`:
-        * URL - This is the HTTP source URL created in step 3. Please see [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
+        * URL - This is the HTTP source URL created in step 3. See [this doc](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/configure-telegraf-output-plugin.md) for more information on additional parameters for configuring the Sumo Logic Telegraf output plugin.
         * **Do not modify** the following values set by this Telegraf configuration as it will cause the Sumo Logic app to not function correctly.
            * data_format = “carbon2” In the output plugins section, which is `[[outputs.sumologic]]`, This indicates that metrics should be sent in the carbon2 format to Sumo Logic.
         * For other optional parameters refer to the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for configuring the input plugins for Telegraf.
@@ -83,7 +83,7 @@ See Telegraf’s [Metric filtering capabilities](https://github.com/influxdata/t
 
 On Linux servers, the strings that you specify in an exe or pattern section are evaluated as regular expressions.
 
-Example: For filtering executable name containing nginx (i.e., `pgrep <exe>`)
+Example: For filtering executable name containing nginx (that is, `pgrep <exe>`)
 
 ```sql
 [[inputs.procstat]]
@@ -92,7 +92,7 @@ Example: For filtering executable name containing nginx (i.e., `pgrep <exe>`)
 ```
 
 
-Example: For filtering command lines containing config (i.e., `pgrep -f <pattern>`)
+Example: For filtering command lines containing config (that is, `pgrep -f <pattern>`)
 
 ```sql
 [[inputs.procstat]]
@@ -154,7 +154,7 @@ Example: For defining multiple patterns for multiple processes you can use the p
 * If the telegraf conf changes are not reflecting, make sure to restart Telegraf using the command
     * Windows: `./telegraf.exe --service restart`
     * Linux: `sudo service telegraf restart`
-* If certain metrics are not coming you may have to run the telegraf agent as root. Check the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for more information.
+* If certain metrics are not coming you may need to run the telegraf agent as root. Check the respective plugin documentation [listed here](#collecting-metrics-for-host-and-processes) for more information.
 
 ## Sample queries
 
@@ -247,7 +247,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Host-Metrics-TCP.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Overview
+### Process overview
 
 The **Host and Process Metrics - Process Overview** dashboard gives you an at-a-glance view of all the processes by open file descriptors, CPU usage, memory usage, disk read/write operations and thread count. You can drill down from this dashboard to the **Host and Process Metrics - Process Details** dashboard by using the honeycombs or line charts in all the panels.
 
@@ -258,7 +258,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Process-Metrics-Overview.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Details
+### Process details
 
 The **Host and Process Metrics - Process Details** dashboard gives you a detailed view of key process related metrics such as CPU and memory utilization, disk read/write throughput, and major/minor page faults.
 
@@ -270,7 +270,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Process-Metrics-Details.png')} alt="Host and Process Metrics dashboards" />
 
 
-### Process Trends
+### Process trends
 
 The **Host and Process Metrics - Process Trends** dashboard gives you insight into the state of your processes over time.
 
@@ -318,13 +318,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Host and Process Metrics - Process High Read Rate` | This alert is triggered when a process is reading an unusually high amount of data (> 20 MB/s) over a 5-minute time interval. | > 20 MB/s (Warning) | &lt;= 20 MB/s |
 | `Host and Process Metrics - Process High Write Rate` | This alert is triggered when a process is writing an unusually high amount of data (> 20 MB/s) over a 5-minute time interval. | > 20 MB/s (Warning) | &lt;= 20 MB/s |
 
-## Upgrade/Downgrade the Host and Process Metrics app (Optional)
+## Upgrade/Downgrade the Host and Process Metrics app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Host and Process Metrics app (Optional)
+## Uninstalling the Host and Process Metrics app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

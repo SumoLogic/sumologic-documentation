@@ -76,11 +76,11 @@ _sourceCategory=workday_logs and _sourceName=signonlogs
 | sort by _count
 ```
 
-## Before You Deploy
+## Before you deploy
 
 Sumo Logic collects data from the User Activity and Signon Activity Reports via the Workday APIs. Once data collection is set up, the data in the Sumo Logic platform is analyzed via the Workday app in the Sumo Logic **App catalog**.
 
-User activity data is collected through the Workday Activity Logs API. To ensure that no sensitive information is being sent to Sumo Logic via this report, please run the “User Activity” Report and check the columns (specifically the Target column). If the data contains sensitive info, you can enable data masking for the security group created in the steps outlined below by following the instructions in [this Workday doc](https://doc.workday.com/reader/Z9lz_01hqDMDg6NSf7wCBQ/uHBXsJmAzuJ2QFVU6D3o2w).
+User activity data is collected through the Workday Activity Logs API. To ensure that no sensitive information is being sent to Sumo Logic via this report, run the “User Activity” Report and check the columns (specifically the Target column). If the data contains sensitive info, you can enable data masking for the security group created in the steps outlined below by following the instructions in [this Workday doc](https://doc.workday.com/reader/Z9lz_01hqDMDg6NSf7wCBQ/uHBXsJmAzuJ2QFVU6D3o2w).
 
 ## Collection configuration and app installation
 
@@ -127,7 +127,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-Overview.png')} alt="workday dashboards" />
 
-### Login Activity
+### Login activity
 
 The **Workday - Login Activity** dashboard provides detailed insights into login summary, trends, and malicious activities. This panel also displays recent login activity and details of devices and browsers used to log in to the Workday portal.
 
@@ -139,7 +139,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-Login-Activity.png')} alt="workday dashboards" />
 
-### User Activity
+### User activity
 
 The **Workday - User Activity** dashboard provides detailed insight into all user activity and potential suspicious activities in your Workday instance.
 
@@ -150,7 +150,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-User-Activity.png')} alt="workday dashboards" />
 
-### System User Activity
+### System user activity
 
 The **Workday - System User Activity** dashboard monitors the system user activities. This panel also identifies all configuration changes related to domain security, business processes, security groups, and API client modules.
 
@@ -160,13 +160,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-System-User-Activity.png')} alt="workday dashboards" />
 
-### API Activity
+### API activity
 
 The **Workday - API Activity** dashboard gives you insight into all analytics for REST API calls and web service-related authentications and monitors access attempts from known malicious IP addresses.
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-APIActivity1.png')} alt="workday dashboards" />
 
-The API activity dashboard populates if there is any API activity happening in their tenant. If there aren't any Workday rest APIs (not SOAP) they are using, they can verify this by going to the User Activity report in their Workday tenant and running the report with the following filters.
+The API activity dashboard populates if there is any API activity happening in their tenant. If there are not any Workday rest APIs (not SOAP) they are using, they can verify this by going to the User Activity report in their Workday tenant and running the report with the following filters.
 
 Task contains `api/` and System Account is not equal to `SumoLogic_ISU`.
 
@@ -177,7 +177,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-API-Activity.png')} alt="workday dashboards" />
 
-### Data Access and Exfiltration Risk
+### Data access and exfiltration risk
 
 The **Workday - Data Access and Exfiltration Risk** dashboard tracks report execution patterns, high-volume data access sessions, sensitive task targets, and users with anomalous read or download activity volumes that may indicate data exfiltration risk.
 
@@ -189,7 +189,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-Data-Access-and-Exfiltration-Risk.png')} alt="workday dashboards" />
 
-### Security Posture
+### Security posture
 
 The **Workday - Security Posture** dashboard tracks MFA adoption, password change events, device management compliance, TLS version usage, and OAuth vs password authentication trends across your Workday tenant.
 
@@ -201,7 +201,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Workday-Security-Posture.png')} alt="workday dashboards" />
 
-### Session Intelligence
+### Session intelligence
 
 The **Workday - Session Intelligence** dashboard provides insights into user session durations, browser and OS usage patterns, concurrent sessions, and session-level activity volume to identify unusual session behaviors.
 
@@ -219,7 +219,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Workday C2C Alerts
+### Workday C2C alerts
 
 | Name  | Description | Alert Condition |
 |:--|:--|:--|
@@ -228,13 +228,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Workday - Successful Login After Multiple Failures` | This alert is triggered when a user successfully authenticates after multiple (more than 3 times) failed attempts in the same time window, indicating a likely brute force success. | Count > 3 |
 | `Workday - System Account Login from External IP` | This alert is triggered when an automation account logs in from an external IP, indicating possible credential misuse outside Workday’s infrastructure. | Count > 0 |
 
-## Upgrade/Downgrade the Workday app (Optional)
+## Upgrade/Downgrade the Workday app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Workday app (Optional)
+## Uninstalling the Workday app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

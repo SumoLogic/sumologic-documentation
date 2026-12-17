@@ -39,7 +39,7 @@ Kickstart Data is preloaded in all new Sumo Logic Trial accounts to help you exp
 Kickstart Data is streamed continuously throughout your trial. As a result, the total volume of sample data will grow daily unless you manually stop the collector.
 
 :::note
-In some cases, the Kickstart collector may remain active beyond the 7-day period originally expected. To stop ingestion entirely, you must delete the collector manually.
+In some cases, the Kickstart collector may remain active beyond the 7-day period originally expected. To stop ingestion entirely, you need to delete the collector manually.
 :::
 
 ### How to manage or remove Kickstart Data
@@ -78,5 +78,5 @@ If you need Kickstart Data to be fully removed from your account for compliance 
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

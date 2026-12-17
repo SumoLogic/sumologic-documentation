@@ -27,17 +27,17 @@ For complete details on configuring your Deep Security system for use with Sumo 
 This section provides instructions for configuring on-prem log collection for the Trend Micro Deep Security app, as well as examples of relevant log and query samples.
 
 
-### Configure Collector and Sources
+### Configure collector and sources
 
 To collect logs for Deep Security, do the following:
 
-1. Configure a [Installed Collector](/docs/send-data/installed-collectors).
+1. Configure a [installed collector](/docs/send-data/installed-collectors).
 2. Configure a [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source).
 
 When you configure the Syslog Sources, for Protocol, select UDP.
 
 
-### Configure Deep Security System Event Log Forwarding
+### Configure Deep Security system event log forwarding
 
 For complete details on configuring your Deep Security system for use with Sumo Logic, see the White Paper, “[Deep Security Integration with Sumo Logic](https://www.trendmicro.com/aws/wp-content/uploads/2016/06/Deep-Security-Sumo-Logic-Integration-Guide-FV1.62.pdf)”.
 
@@ -46,8 +46,8 @@ To forward Deep Security system events to Sumo Logic, do the following:
 
 1. In Deep Security, go to **Administration > System Settings > SIEM**.
 2. Configure **SIEM**:
-    1. **Forward System Events to a remote computer (via Syslog).** Activate this check box.
-    2. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    1. **Forward System Events to a remote computer (via Syslog).** Activate this checkbox.
+    2. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     3. **UDP port to which events should be sent.** Enter 514.
     4. **Syslog Facility.** Select Local 0.
     5. **Syslog Format.** Select Common Event Format.
@@ -56,16 +56,16 @@ To forward Deep Security system events to Sumo Logic, do the following:
 
 ### Configure the Policy
 
-Now you must add the Syslog Source to your Policy configuration. Set the integration details at the Top (root/base) policy as follows:
+Now you need to add the Syslog Source to your Policy configuration. Set the integration details at the Top (root/base) policy as follows:
 
 1. Go to **Settings > SIEM**.
 2. For **Anti-Malware Event Forwarding**, select **Forward Events To:** and **Relay via the Manager**.
-    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     1. **UPD port to which events should be sent.**  Enter **514**.
     1. **Syslog Facility.** Select **Local 1**.
     1. **Syslog Format.** Select **Common Event Format**.
 3. For **Web Reputation Event Forwarding**, select **Forward Events To:** and **Relay via the Manager**.
-    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic Installed Collector.
+    1. **Hostname or IP address to which events should be sent.** This is the hostname or IP address of the Sumo Logic installed collector.
     1. **UPD port to which events should be sent.**  Enter **514**.
     1. **Syslog Facility.** Select **Local 1**.
     1. **Syslog Format.** Select **Common Event Format**.
@@ -134,8 +134,8 @@ For Log Source Identifier field, use this format: `Deep Security Manager [token 
 5. Under **Event Forwarding Configuration (from the Agent/Appliance)**, specify the syslog configuration to use for each protection module, choosing from the following options:
    * **Inherited (configuration name):** The behavior is inherited from a parent policy or computer.
    * **None:** Events are not forwarded.
-   * **_Syslog (configuration name):** Events are forwarded to the specified syslog configuration. To see details about the configuration or edit it, click **Edit**. The configuration must have **Agents should forward logs** set to "Via the Deep Security Manager".
-   * **New:** Enables you to define a new configuration (for details, see [Define a syslog configuration](https://help.deepsecurity.trendmicro.com/siem-syslog-forwarding-secure.html#Define).) The configuration must have **Agents should forward logs** set to "Via the Deep Security Manager".
+   * **_Syslog (configuration name):** Events are forwarded to the specified syslog configuration. To see details about the configuration or edit it, click **Edit**. The configuration needs to have **Agents should forward logs** set to "Via the Deep Security Manager".
+   * **New:** Enables you to define a new configuration (for details, see [Define a syslog configuration](https://help.deepsecurity.trendmicro.com/siem-syslog-forwarding-secure.html#Define).) The configuration needs to have **Agents should forward logs** set to "Via the Deep Security Manager".
 6. Click **Save**.
 
 
@@ -264,13 +264,13 @@ The Sumo Logic app for Trend Micro - Deep Security provides the following filter
 * severity
 * signature_id
 
-## Upgrade/Downgrade the Trend Micro Deep Security app (Optional)
+## Upgrade/Downgrade the Trend Micro Deep Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Trend Micro Deep Security app (Optional)
+## Uninstalling the Trend Micro Deep Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -34,7 +34,7 @@ This receiver has been built to support ESXi and vCenter versions:
 - 8.0
 - 7.0
 
-A “Read Only” user assigned to a vSphere with permissions to the vCenter server, cluster, and all subsequent resources being monitored must be specified in order for the receiver to retrieve information about them.
+A “Read Only” user assigned to a vSphere with permissions to the vCenter server, cluster, and all subsequent resources being monitored need to be specified in order for the receiver to retrieve information about them.
 
 ## Collection configuration and app installation
 
@@ -59,7 +59,7 @@ In this step, we will configure the YAML file required for VMWare Collection. He
 - **Password** of User which has access to vCenter server.
 - **collection_interval** this receiver collects metrics on an interval. If the vCenter is fairly large, this value may need to be increased. Valid time units are `ns`, `us` (or `µs`), `ms`, `s`, `m`, `h`.
 
-You can add any custom fields which you want to tag along with the data ingested in Sumo Logic. Click on the **Download YAML File** button to get the YAML file.
+You can add any custom fields which you want to tag along with the data ingested in Sumo Logic. Click the **Download YAML File** button to get the YAML file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 

@@ -63,14 +63,14 @@ To set several criteria, separate them with commas (,). Only results matching al
 
 ### Entity Selector
 
-The entity scope of the query. You must set one of these criteria:
+The entity scope of the query. You need to set one of these criteria:
 
 * Entity type: type("TYPE")
-* Dynatrace entity ID: entityId("id"). You can specify several IDs, separated by a comma (entityId("id-1","id-2")). All requested entities must be of the same type.
+* Dynatrace entity ID: entityId("id"). You can specify several IDs, separated by a comma (entityId("id-1","id-2")). All requested entities need to be of the same type.
 
 You can add one or several of the following criteria. Values are case-sensitive and the EQUALS operator is used unless otherwise specified.
 
-* Tag: tag("value"). Tags in [context]key:value, key:value, and value formats are detected and parsed automatically. Any colons (:) that are part of the key or value must be escaped with a backslash(\), otherwise, it will be interpreted as the separator between the key and the value. All tag values are case-sensitive.
+* Tag: tag("value"). Tags in [context]key:value, key:value, and value formats are detected and parsed automatically. Any colons (:) that are part of the key or value need to be escaped with a backslash(\), otherwise, it will be interpreted as the separator between the key and the value. All tag values are case-sensitive.
 * Management zone ID: mzId(123)
 * Management zone name: mzName("value")
 * Entity name: entityName("value"). By default this filters for entities, whose name contains the given value and is not case sensitive. The following modifications are available:
@@ -105,12 +105,12 @@ You can set additional transformation operators, separated by a colon (:). See [
 
 Only aggregation, merge, parents, and splitBy transformations are supported by this endpoint.
 
-If the metric key contains any symbols you must quote (") the key. The following characters inside of a quoted metric key must be escaped with a tilde (~):
+If the metric key contains any symbols you need to quote (") the key. The following characters inside of a quoted metric key needs to be escaped with a tilde (~):
 
 * Quotes (")
 * Tildes (~)
 
-For example, to query the metric with the key of ext:selfmonitoring.jmx.Agents: Type "APACHE" you must specify this selector:
+For example, to query the metric with the key of ext:selfmonitoring.jmx.Agents: Type "APACHE" you need to specify this selector:
 
 "ext:selfmonitoring.jmx.Agents: Type ~"APACHE~""
 
@@ -120,12 +120,12 @@ To find metrics based on a search term, rather than metricId, use the text query
 
 The log search query.
 
-The query must use the [Dynatrace search query language](https://www.dynatrace.com/support/help/how-to-use-dynatrace/log-monitoring/analyze-log-data/log-viewer#sql).   
+The query needs to use the [Dynatrace search query language](https://www.dynatrace.com/support/help/how-to-use-dynatrace/log-monitoring/analyze-log-data/log-viewer#sql).   
 The query has a limit of 20 relations (logical operators between simple expressions (AND, OR) or comparison operators (=, !=, &lt;, &lt;=, &gt;, &gt;=) in simple expressions).
 
 ### Dynatrace documentation
 
-More information can be found [here](https://www.dynatrace.com/support/help).
+More information can be found in the [Dynatrace support documentation](https://www.dynatrace.com/support/help).
 
 ## Dynatrace configuration
 
@@ -134,7 +134,7 @@ To be authenticated to use the Dynatrace API, you need a valid access token. To 
 1. In the "Dynatrace menu", select **Access tokens**.
 2. Select **Generate new token**.
 3. Enter a name for your token.   
-   Dynatrace doesn't enforce unique token names. You can create multiple tokens with the same name. Be sure to provide a meaningful name for each token you generate. Proper naming helps you to efficiently manage your tokens and perhaps delete them when they're no longer needed.
+   Dynatrace does not enforce unique token names. You can create multiple tokens with the same name. Be sure to provide a meaningful name for each token you generate. Proper naming helps you to efficiently manage your tokens and perhaps delete them when they're no longer needed.
 4. Select the required scopes for the token.
 5. Select **Generate**.
 6. Copy the generated token to the clipboard. Store the token in a password manager for future use. 

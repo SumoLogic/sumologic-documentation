@@ -105,9 +105,9 @@ account={{account}} region={{region}} namespace={{namespace}} eventname eventsou
 
 ## Collecting logs and metrics for AWS EC2
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect AWS EC2 CloudWatch metrics
 
@@ -129,7 +129,7 @@ Follow the steps below to add custom metadata [fields](/docs/manage/fields) with
       * You will have the option to automatically add or enable the field.
       * If a field is sent but not present or enabled in the schema, it is ignored and marked as **Dropped**.
 
-AWS EC2 automatically monitors functions on your behalf, reporting [AWS EC2 metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html) through Amazon CloudWatch. These metrics are collected by our Hosted Collector by configuring the Amazon CloudWatch source.
+AWS EC2 automatically monitors functions on your behalf, reporting [AWS EC2 metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html) through Amazon CloudWatch. These metrics are collected by our hosted collector by configuring the Amazon CloudWatch source.
 
 The Sumo Logic app for AWS EC2 (CloudWatch Metrics) allows you to collect your EC2 instance metrics and display them using predefined dashboards. The app provides dashboards to analyze EC2 instance metrics for CPU, disk, network, EBS, and Health Status Check.
 
@@ -170,7 +170,7 @@ Applied at: Ingest Time
 Scope (Specific Data): _sourceCategory=<SourceCategory_of_CloudTrail_source_created_in_sumo>
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub account. For example, if you used the `“dev”` alias for an AWS account with ID `"528560886094"` and the `“prod”` alias for an AWS account with ID `"567680881046"`, your parse expression would look like:
 
@@ -201,7 +201,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for EC2 CW Metrics Service.
 - `instanceid` EC2 Instance Id.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityEC2CloudTrailLogsFER** to extract fields `region`, `namespace`, `accountid`, and `instanceid` will be created as a part of app installation.
 
@@ -231,10 +231,10 @@ The **AWS EC2 Summary (CloudWatch Metrics)** dashboard provides at-a-glance info
 
 Use this dashboard to:
 
-* Monitor CPU utilization along with CPU credit details & status check counts for EC2
+* Monitor CPU utilization along with CPU credit details and status check counts for EC2
 * EBS related metrics for EC2 instance
-* Observe Instance Disk Store (Disk Read/Write - Bytes & ops) for EC2 instance.
-* Monitor Network usage metrics (Network in/out - Byes & packets) for EC2 instance
+* Observe Instance Disk Store (Disk Read/Write - Bytes and ops) for EC2 instance.
+* Monitor Network usage metrics (Network in/out - Byes and packets) for EC2 instance
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSEC2CWMetrics/1.1.-AWS-EC2-Summary-CloudWatch-Metrics.png' alt="AWS EC2 Summary (CloudWatch Metrics) dashboard" style={{border: '1px solid gray'}} width="800" />
 
@@ -295,7 +295,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSEC2CWMetrics/5.1.-AWS-EC2-Network-CloudWatch-Metrics.png' alt="AWS EC2 Network (CloudWatch Metrics) dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Status Check (CloudWatch Metrics)
+### Status check (CloudWatch Metrics)
 
 The **AWS EC2 Status Check (CloudWatch Metrics)** dashboard provides detailed information about an EC2 instance's health check status based on an instance, system, and overall health status.
 
@@ -325,13 +325,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS EC2 CW - Low EBS IO Credit Balance` | This alert fires when the average EBS IO Balance percentage within a 5 minute interval for an EC2 instance is low (&lt;=10%), indicating the instance is close to being throttled on EBS IOPS. | Count &lt;= 10 | Count > 10 |
 | `AWS EC2 CW - Low CPU Credit Balance` | This alert fires when the average CPU Credit Balance within a 30 minute interval for an EC2 instance is low (&lt;=5), indicating a burstable instance is close to losing burst capability and will be limited to baseline performance. | Count &lt;= 5 | Count > 5 |
 
-## Upgrade/Downgrade the AWS EC2 app (Optional)
+## Upgrade/Downgrade the AWS EC2 app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS EC2 app (Optional)
+## Uninstalling the AWS EC2 app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

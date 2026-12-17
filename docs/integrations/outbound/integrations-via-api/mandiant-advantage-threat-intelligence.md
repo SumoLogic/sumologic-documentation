@@ -20,7 +20,7 @@ Mandiant Threat Intelligence is a comprehensive and powerful SaaS platform that 
 
 1. Log in to [Mandiant Threat Intelligence](https://advantage.mandiant.com/). <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/mandiant-advantage-threat-intelligence/mandiant-advantage-threat-intelligence-1.png')} style={{border:'1px solid gray'}} alt="Mandiant advantage threat intelligence 1" width="600"/>
 1. On **Threat Intelligence** click **Settings**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/mandiant-advantage-threat-intelligence/mandiant-advantage-threat-intelligence-2.png')} style={{border:'1px solid gray'}} alt="Mandiant advantage threat intelligence 2" width="800"/>
-1. Click on **Get Key ID And Secret**.
+1. Click **Get Key ID And Secret**.
 
 ## Configure Mandiant Advantage Threat intelligence in Automation Service and Cloud SOAR
 
