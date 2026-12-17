@@ -301,7 +301,7 @@ The **AI Observability - Cost Analytics** dashboard provides estimated LLM spend
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Cost-Analytics.png' alt="AI Observability - Cost Analytics dashboard" style={{border: '1px solid gray'}} width="800" />
 
-### Developer and service Observability
+### Developer and service observability
 
 The **AI Observability - Developer and Service Observability** dashboard provides visibility into instrumentation health and service topology across LLM applications. Use this dashboard to monitor active services and environments, and SDK language and version distribution, to ensure consistent instrumentation. Identify service activity across your LLM applications. Analyze requests and error rate by environment and the service by environment matrix for coverage validation and telemetry quality assessment.
 
@@ -317,7 +317,7 @@ The **AI Observability - Errors and Reliability** dashboard provides visibility 
 
 The **AI Observability - MCP** dashboard provides visibility into MCP servers and clients. Use this dashboard to monitor MCP error rate, average and P95 latency, unique MCP tools, and cancellations, where a client or server stops a request that is still running, usually after a client timeout. Track MCP requests and errors over time, requests by MCP method, and tool calls by tool and span kind. Compare error rate by MCP server, by tool, and by `_sourceCategory`, and review tool latency and MCP errors by type. Use client versus server latency to measure transport overhead, the downstream dependencies panel to see whether a slow or failing tool is caused by its own code or by a database, HTTP, or queue call it makes, and the tool retry and loop detector to find agent runs that call the same tool again and again. Track server-initiated requests, where an MCP server asks the client to run an LLM call (sampling) or asks the user for input (elicitation). Review resources and prompts usage, client connections per MCP server, ping failures, and the MCP server scorecard. Use the recent MCP errors and slowest MCP calls tables, with trace IDs, to drill down into the trace view.
 
-<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-MCP-Observability.png' alt="AI Observability - MCP dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-MCP.png' alt="AI Observability - MCP dashboard" style={{border: '1px solid gray'}} width="800" />
 
 :::note
 Most panels count both client and server MCP spans, so a call traced on both sides is counted once on each side. Use the `span_kind` filter to view one side, for example `server` for tool execution time only. Latency panels leave out connection setup calls (`server/discover` and `initialize`). The **MCP Error Rate by Server**, **MCP Server Scorecard**, and **Resources and Prompts Usage** panels count server spans only. **Client vs Server Latency by Method** needs both the client and the server to send traces, and **Downstream Dependencies Inside Tools** needs instrumentation for the libraries the tools use. **Server-Initiated Requests**, **Client Connections per MCP Server**, and **Ping Failures** show data only when your MCP servers and clients use those features. Sampling is deprecated in MCP protocol version 2026-07-28, and that protocol version has no `initialize` handshake. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
@@ -351,7 +351,7 @@ The **AI Observability - Prompt and Response Analytics** dashboard provides visi
 
 The **AI Observability - Quality and Safety** dashboard provides visibility into the quality and safety signals that your LLM applications and providers report. Use this dashboard to monitor the average evaluation score, evaluations recorded, evaluation score and request count by evaluator, evaluation score by workflow, and the lowest-scoring evaluations. Check evaluation coverage and prompt capture coverage, and review content-filtered requests (by provider), requests with an AWS Bedrock guardrail attached, and counts of secrets and structured personal data found in captured prompts.
 
-<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Quality-and-Safety.png.png' alt="Quality and safety dashboard" style={{border: '1px solid gray'}} width="800" />
+<img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/AiObservability/AI-Observability-Quality-and-Safety.png' alt="AI Observability - Quality and Safety dashboard" style={{border: '1px solid gray'}} width="800" />
 
 ### Token usage
 
