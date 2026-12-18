@@ -68,7 +68,7 @@ This section provides instructions on configuring log collection for the Windows
 [Windows Performance](/docs/integrations/microsoft-azure/performance) is considered a separate data type.
 
 
-### Configure a Collector and a Source
+### Configure a collector and a source
 
 To configure a collector and source, do the following:
 
@@ -124,7 +124,7 @@ The **Windows 7+ - 2008 (Legacy) - Default** dashboard shows information about t
 **Errors and Warnings Over Time.** Shows the number of errors and warnings per hour in a timeline. To display details of the data in a pop-up menu, hover over a line in the chart. Hover over the text **Last 24 Hours** in the upper right corner to see details of the time frame for the displayed data.
 
 
-### Login Status
+### Login status
 
 The **Windows 7+ - 2008 (Legacy) - Login Status** dashboard shows information about successful and failed logins, and successful RDP reconnects.
 
@@ -139,7 +139,7 @@ The **Windows 7+ - 2008 (Legacy) - Login Status** dashboard shows information ab
 **Successful RDP Logins.** Provides a table with a list of successful remote desktop logins including details on computer name, destination user, and number of attempts. Information is displayed for the last two hours.
 
 
-### Event Errors
+### Event errors
 
 The **Windows 7+ - 2008 (Legacy) - Event Errors** dashboard shows information about Window event messages that contain a keyword that indicates a problem. (If a Windows event contains "error", "timeout", "exception", or "fail", Sumo Logic tags the message with "error_keyword", "timeout_keyword", "exception_keyword", or "fail_keyword" respectively.)
 
@@ -174,13 +174,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Windows 7+ - 2008 (Legacy) - Firewall Rule Modified` | This alert is triggered when a Windows Firewall rule is added, modified, or deleted. Unauthorized firewall changes may indicate an attacker attempting to open access to the system or exfiltrate data. | Count > 0 | Count &lt;= 0 |
 | `Windows 7+ - 2008 (Legacy) - User Account Deleted` | This alert is triggered when a user account is deleted. This could indicate unauthorized administrative activity or an insider threat attempting to disrupt operations. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Windows Legacy app (Optional)
+## Upgrade/Downgrade the Windows Legacy app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Windows Legacy app (Optional)
+## Uninstalling the Windows Legacy app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

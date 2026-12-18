@@ -80,9 +80,9 @@ This section has instructions for collecting logs for the Sumo Logic Mailgun web
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Mailgun events:
+Follow the below steps to configure the hosted collector to receive Mailgun events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP source - for example, `webhook/mailgun` - for the Mailgun integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -127,19 +127,19 @@ The **Mailgun - Overview** dashboard offers a comprehensive overview of email sy
 
 <img src={useBaseUrl('img/integrations/webhooks/mailgun_overview.png')} style={{border: '1px solid black'}} alt="Mailgun - Overview"/>
 
-### Failed, Complained Events
+### Failed, complained events
 
 The **Mailgun - Failed, Complained Events** dashboard offers a holistic view of email system performance and user interactions, featuring panels like Failed Events, Severity, Top Failure Codes, Top Failure Reasons, Top Sender and Recipient for Failure Events, Recent Failed Events, Complained Events, Top Sender and Recipient for Complained Events, Top Subject for Complained Events, Event Geolocation, and Recent Complained Events. This dashboard equips Mailgun users to closely monitor email delivery, assess issues, understand complaint patterns, and track geographic trends in events and complaints, facilitating effective email management and optimization.
 
 <img src={useBaseUrl('img/integrations/webhooks/mailgun_failedComplainedEvents.png')} style={{border: '1px solid black'}} alt="Mailgun - Failed, Complained Events"/>
 
-## Upgrade/Downgrade the iLeMailgunrt app (Optional)
+## Upgrade/Downgrade the iLeMailgunrt app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Mailgun app (Optional)
+## Uninstalling the Mailgun app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

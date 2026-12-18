@@ -8,7 +8,7 @@ description: Learn about methods for collecting logs and metrics from Docker.
 This page describes and compares alternative methods for collecting Docker logs and metrics. You can employ these methods in self-managed Docker environments or with managed Docker services like ECS and Swarm.
 
 :::important
-While Kubernetes can run Docker, it supports multiple container runtime systems and it may not be running Docker. The Docker collection methods described below are strictly for Docker, and don’t collect Kubernetes metadata, as the methods described in Kubernetes Collection Methods do.
+While Kubernetes can run Docker, it supports multiple container runtime systems and it may not be running Docker. The Docker collection methods described below are strictly for Docker, and do not collect Kubernetes metadata, as the methods described in Kubernetes Collection Methods do.
 :::
 
 ## Support for logs and metrics
@@ -40,11 +40,11 @@ The Docker Logging Driver is supported with Docker Version 18.03.0-ce or higher.
     * May not work in all Docker environments. Versions of Docker prior to Docker Version 18.03.0-ce may not support the new plugin architecture.
     * Does not support the Sumo Logic Docker app, which requires the use of Sumo Logic’s Docker Stats source.
 
-### Installed Collector on Docker Host
+### Installed collector on Docker Host
 
-In this method, you run an Installed Collector on each Docker host machine and use Sumo Logic Sources for Docker, as described on Collect Logs and Stats from Docker. 
+In this method, you run an installed collector on each Docker host machine and use Sumo Logic sources for Docker, as described on Collect Logs and Stats from Docker. 
 
-The Docker Logs Source collects logs from the containers running on the host and events from the Docker daemon. The Docker Stats Source collects container metrics.
+The Docker Logs source collects logs from the containers running on the host and events from the Docker daemon. The Docker Stats source collects container metrics.
 
 You can bake the Collector into an image, install it manually, or use automation tools like Chef, Puppet, or Ansible.
 
@@ -54,7 +54,7 @@ You can bake the Collector into an image, install it manually, or use automat
         * Container Metrics
         * Host Logs
         * Host Metrics (Sumo Logic's [Host Metrics source](/docs/send-data/installed-collectors/sources/host-metrics-source.md) is required.)
-    * Logs are cached locally, so if a source is throttled by Sumo Logic, you won’t drop data.  
+    * Logs are cached locally, so if a source is throttled by Sumo Logic, you will not drop data.  
     * You can bake Installed Collectors into AMIs to allow for consistent deployments across all your hosts.
     * Configurable metadata. You can use variables available from Docker and the Docker host to configure the `_sourceCategory` and `sourceHost` for a Docker log source or a Docker stats. For more information, see [Configure `_sourceCategory` and `sourceHost` using variables](/docs/send-data/installed-collectors/sources/docker-sources#configure-sourcecategory-and-sourcehost-using-variables).
 * **Cons**
@@ -68,11 +68,11 @@ collector.
 
 * **Pros**
     * No need to bake into any AMIs. Can be fully automated depending on your automation tooling around Docker.
-    * The Collector will cache the files in the container, so if a Source is throttled by Sumo Logic, you won’t drop data. Ensure that you have ample space, or use persistent storage.
+    * The collector will cache the files in the container, so if a source is throttled by Sumo Logic, you will not drop data. Ensure that you have ample space, or use persistent storage.
     * Easy to upgrade: it’s a container, just deploy a new one!
     * Configurable metadata. You can use variables available from Docker and the Docker host to configure the `_sourceCategory` and `sourceHost` for a Docker log source or a Docker stats. For more information, see [Configure `_sourceCategory` and `sourceHost` using variables](/docs/send-data/installed-collectors/sources/docker-sources#configure-sourcecategory-and-sourcehost-using-variables).
 * **Cons**
-    * With this method, you cannot collect host metrics from the Docker host. The Collector must be installed on the Docker host to get the host metrics. You can still collect container logs, container metrics and host logs.
+    * With this method, you cannot collect host metrics from the Docker host. The collector needs to be installed on the Docker host to get the host metrics. You can still collect container logs, container metrics, and host logs.
     * It's not as easy to set up this method to monitor selected containers on a host, as opposed to all containers. You might need to configure multiple sources to achieve this goal.
 
 ### OpenTelemetry Collector with Docker Source Template
@@ -93,7 +93,7 @@ Docker logs are collected using the OpenTelemetry [filelog receiver](https://git
     * Requires running the `docker events` command to capture container event logs.
     * Newer method that may have less community documentation compared to traditional collectors.
 
-### Docker Platform Considerations
+### Docker platform considerations
 
 The following table describes the collection methods that are supported by different Docker platforms.
 

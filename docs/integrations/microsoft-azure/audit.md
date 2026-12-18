@@ -69,7 +69,7 @@ Use this dashboard to get a high-level view of Azure activity by location, along
 
 **Events by Category**. Shows event details by category in a stacked column chart on a timeline for the last seven days.
 
-### Resource Usage
+### Resource usage
 
 Use this dashboard to view details on resource groups and resource providers.
 
@@ -89,7 +89,7 @@ Use this dashboard to view details on resource groups and resource providers.
 
 **Events by Resource Provider**. Displays event details by Resource Provider over time in a stacked column chart on a timeline for the last seven days.
 
-### Service Health
+### Service health
 
 Use this dashboard to view details about Azure service health, including level, status, and events.
 
@@ -105,7 +105,7 @@ Use this dashboard to view details about Azure service health, including level, 
 
 **Unresolved Events**. Provides information on unresolved service health events in a table chart, including details on correlation ID, level, event name, location, status, and time for the last 30 days.
 
-### User Activity
+### User activity
 Use this dashboard to see the details on events, resources, and users.
 
 <img src={useBaseUrl('https://sumologic-app-data.s3.amazonaws.com/dashboards/AzureAudit/UserActivity.png')} alt="User Activity" />
@@ -144,13 +144,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Azure Audit - Excessive Resource Creation` | This alert is triggered when a high volume of resource creation (WRITE) operations are detected from a single user or IP address. Excessive resource creation may indicate cryptomining deployment, unauthorized infrastructure provisioning, cost abuse, or a compromised service principal spinning up attacker-controlled resources. | Count > 0 | Count < = 0 |
 | `Azure Audit - Key Vault Access Policy Changed` | This alert is triggered when Azure Key Vault access policies are modified. Key Vaults store secrets, certificates, and encryption keys. Unauthorized changes to access policies can grant attackers access to sensitive credentials, enable data decryption, or facilitate lateral movement across the environment. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Azure Audit app (Optional)
+## Upgrade/Downgrade the Azure Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Audit app (Optional)
+## Uninstalling the Azure Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -237,13 +237,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Mimecast - Sender from Embargoed Geo Locations` | Monitors and highlights events where sender is located in sanctioned or embargoed regions to maintain adherence to legal and regulatory standards. | Critical | Count > 0 |
 | `Mimecast - Receiver from Embargoed Geo Locations` | Monitors and highlights events where receiver is located in sanctioned or embargoed regions to maintain adherence to legal and regulatory standards. | Critical | Count > 10 |
 
-## Upgrade/Downgrade the Mimecast app (Optional)
+## Upgrade/Downgrade the Mimecast app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Mimecast app (Optional)
+## Uninstalling the Mimecast app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

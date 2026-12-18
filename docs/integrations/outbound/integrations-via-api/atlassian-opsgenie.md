@@ -47,7 +47,7 @@ Follow the steps below to create an API key.
 
 1. Navigate to the **Settings** page.
 1. Go to **Integrations** > **Integrations**.
-1. Click on **Default API**.
+1. Click **Default API**.
 1. Copy the **API key**.
 
 ### Trial accounts
@@ -65,9 +65,9 @@ The main purpose of usage for these API keys is configuration based API requests
 To run the other actions, you need to have an API from **Team Integrations**:
 
 1. Navigate to the **Teams** page.
-1. Click on the team you want to integrate with.
+1. Click the team you want to integrate with.
 1. Go to **Integrations**
-1. Click on **Add Integration**.
+1. Click **Add Integration**.
 1. Select **API**.
 1. Enter a name **Integration Name** and **Assign the Team**.
 1. Click **Continue**.
@@ -75,7 +75,7 @@ To run the other actions, you need to have an API from **Team Integrations**:
 1. Click **Turn On Integration**.
 
 :::warning
-Please keep in mind that the API keys of the team integrations can only be used for the alerts/incidents of the specific team and the team-based configurations, whereas the API keys of the global integrations can be used for all of the API requests, including account-based configurations.
+Keep in mind that the API keys of the team integrations can only be used for the alerts/incidents of the specific team and the team-based configurations, whereas the API keys of the global integrations can be used for all of the API requests, including account-based configurations.
 :::
 
 ## Configure Atlassian OpsGenie in Automation Service and Cloud SOAR

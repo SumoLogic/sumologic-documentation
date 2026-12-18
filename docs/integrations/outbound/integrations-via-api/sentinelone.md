@@ -15,9 +15,9 @@ SentinelOne Endpoint Protection Platform (EPP) unifies prevention, detection, an
 ## Actions
 
 * **Hash Reputation** *(Enrichment)*- Gather hash reputation information.
-* **Add Blacklist Items** (*Containment*) - Add a wildcard hash to blacklist.
-* **Get Blacklist Items** *(Enrichment)* - Get blacklisted hashes.
-* **Delete Blacklist Items** (*Containment*) - Remove a wildcard hash from blacklist.
+* **Add Blacklist Items** (*Containment*) - Add a wildcard hash to denylist.
+* **Get Blacklist Items** *(Enrichment)* - Get denylisted hashes.
+* **Delete Blacklist Items** (*Containment*) - Remove a wildcard hash from denylist.
 * **Get Threats** *(Enrichment)* - Get all Threats.
 * **List Group IDs** *(Enrichment)* - List Group IDs on the system.
 * **List Agents** *(Enrichment)* - Listagents.

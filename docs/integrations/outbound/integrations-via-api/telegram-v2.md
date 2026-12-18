@@ -20,7 +20,7 @@ Send messages from Cloud SOAR integration with Telegram V2.
 In Telegram application, create new [bot](https://core.telegram.org/bots) sending a message /newbot to Botfather. Choose name and username for your bot. After creating your bot you will receive a message with your token to access the HTTP API. Keep your token secure and store it safely.
 
 :::note
-* The bot must be the administrator of the chat to send your message.
+* The bot needs to be the administrator of the chat to send your message.
 * The chat ID will be sent without writing it as a parameter in the Chat field if there are chat updates in 24 hours. Otherwise, it needs to send a message to the chat in the Telegram application to continue. Another possible way to obtain a chat ID is to follow these steps in the Telegram application: go on the group of choice, add @rose bot, type the command /id, and the chat ID will be sent. Use that value in the parameter for Chat.
 :::
 

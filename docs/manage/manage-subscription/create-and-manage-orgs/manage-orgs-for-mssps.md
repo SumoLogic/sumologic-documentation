@@ -31,7 +31,16 @@ To be able to see insights in child organizations, add child organizations that 
 
 As an MSSP administrator, you can manage feature availability for your child organizations directly from the Organizations UI. This allows you to opt in or opt out individual child organizations from specific Sumo Logic features without needing to contact Sumo Logic support.
 
-This includes the **AI features** toggle (Mobot and Parse Assist), the **SOC Analyst Agent** toggle, and the **MCP Server access** toggle. See [Feature Management](/docs/dojo-ai/about/#feature-management) for details. It also includes the **App Catalog** toggle, which controls whether the child org can browse and install pre-built integrations and applications. Unlike standalone orgs, MSSP parent orgs do not see these toggles on their own **Feature Management** page; manage them per child org here instead.
+You can access feature settings in two ways:
+
+* **From the parent org**. Go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features**. Only parent orgs have the **Organizations** tab. This path includes the **App Catalog** toggle. For steps, see [Opt in a child organization to a feature](#opt-in-a-child-organization-to-a-feature).
+* **From your own org**. Go to **Administration** > **Account** > **Feature Management**, the same path standalone orgs use. This path does not include the **App Catalog** toggle.
+
+The parent org path includes the **AI features** toggle (Dojo Studio, agents, Mobot, and Parse Assist), the **MCP Server access** toggle, the **Dojo AI role-based access** toggle, the **Data Masking** toggle, and the **App Catalog** toggle. The **SOC Analyst Agent** toggle is no longer listed. See [Feature Management](/docs/dojo-ai/about/#feature-management) for details.
+
+When **AI features** is off for a child org, agents are unavailable for that org's data, even when you access it through the parent org. The parent org setting takes priority. If the MSSP parent org administrator turns a feature off for a child org, the feature stays off, and the child org administrator cannot turn it back on. The toggle is greyed out on the child org's **Feature Management** page. If the parent org leaves a feature on, the child org administrator can turn it on or off for their own org. The audit log records the user and the parent org for changes made from the parent org.
+
+You no longer turn the SOC Analyst Agent, Root Cause Agent, or custom agents on or off from the parent org. Turn each one on or off in the child org's [Dojo Studio](/docs/dojo-ai/dojo-studio), in each child org individually. Bulk updates are not supported.
 
 :::note
 Support account users cannot manage child-org features from an MSSP parent org, even with the Administrator role.
@@ -48,7 +57,7 @@ You can apply changes to multiple child organizations in a single action.
 
 ### Opt in a child organization to a feature
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**.
 1. Click the child organization you want to manage. A details pane opens on the right.
 1. In the details pane, click the **More Actions** dropdown and select **Manage Features**.<br/><img src={useBaseUrl('img/manage/subscriptions/manage-features-button.png')} alt="More Actions dropdown with Manage Features option highlighted" style={{border: '1px solid gray'}} width="400"/><br/>Alternatively, you can scroll down the details pane to the **Features** section and select **Manage Features**.<br/><img src={useBaseUrl('img/manage/subscriptions/manage-features-button-bottom.png')} alt="Features section with Manage Features link highlighted" style={{border: '1px solid gray'}} width="400"/> 
 1. In the **Manage Features** panel, toggle next to the feature you want to enable.<br/><img src={useBaseUrl('img/manage/subscriptions/select-features.png')} alt="Select Features" style={{border: '1px solid gray'}} width="800"/>
@@ -56,11 +65,17 @@ You can apply changes to multiple child organizations in a single action.
 
 ### Opt out a child organization from a feature
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**.
 1. Click the child organization you want to manage. A details pane opens on the right.
 1. In the details pane, click the **More Actions** dropdown and select **Manage Features**.<br/><img src={useBaseUrl('img/manage/subscriptions/manage-features-button.png')} alt="More Actions dropdown with Manage Features option highlighted" style={{border: '1px solid gray'}} width="400"/><br/>Alternatively, you can scroll down the details pane to the **Features** section and select **Manage Features**.<br/><img src={useBaseUrl('img/manage/subscriptions/manage-features-button-bottom.png')} alt="Features section with Manage Features link highlighted" style={{border: '1px solid gray'}} width="400"/>
 1. In the **Manage Features** panel, toggle next to the feature you want to disable.<br/><img src={useBaseUrl('img/manage/subscriptions/de-select-features.png')} alt="De-select Features Button" style={{border: '1px solid gray'}} width="400"/>
 1. Click **Save Changes** button to apply your changes.
+
+### Manage the App Catalog feature
+
+The **App Catalog** toggle controls whether a child org can browse and install pre-built integrations and apps from the App Catalog. It exists for the parent and child org hierarchy, so it is available only to MSSP parent orgs managing child orgs. Standalone orgs do not have this toggle, and the **Feature Management** page does not list it.
+
+To turn the App Catalog on or off for a child org, follow the steps in [Opt in a child organization to a feature](#opt-in-a-child-organization-to-a-feature) or [Opt out a child organization from a feature](#opt-out-a-child-organization-from-a-feature), and select **App Catalog** in the **Manage Features** panel.
 
 ## Manage content
 
@@ -75,7 +90,7 @@ You can push the following:
 * [Cloud SIEM rule tuning expressions](/docs/cse/rules/rule-tuning-expressions/)
 * [Library](/docs/get-started/library)
 * [Monitors](/docs/alerts/monitors/)
-* [source templates](/docs/send-data/opentelemetry-collector/remote-management/source-templates/)
+* [Source Templates](/docs/send-data/opentelemetry-collector/remote-management/source-templates/)
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Organizations**. You can also click the **Go To...** menu at the top of the screen and select **Organizations**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations**.
 1. Select the **Manage Content** tab.

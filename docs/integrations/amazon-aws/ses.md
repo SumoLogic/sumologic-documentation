@@ -14,8 +14,8 @@ Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and rece
 ## Log types
 
 The Amazon SES App uses:
-* AWS CloudTrail events for SES. For more details, see [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail).
-* SES Notifications. For more details, see [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/monitor-sending-using-notifications.html).
+* AWS CloudTrail events for SES. For more details, see [Logging Amazon SES API calls using AWS CloudTrail](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail).
+* SES Notifications. For more details, see [Monitoring email sending using notifications](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/monitor-sending-using-notifications.html).
 
 Amazon Simple Email Service (Amazon SES) is a cloud-based email sending and receiving service. The Amazon SES App helps you monitor the email platform activities, utilizing CloudTrail events and SES notifications (via SNS).
 
@@ -125,7 +125,7 @@ The following query works with both log formats. It reads `notificationType` or 
 
 This section provides instructions for collecting CloudTrail Event logs and SES Notifications Via SNS.
 
-### Step 1. Plan Source Categories
+### Step 1. Plan source categories
 
 Before you configure the log sources for the Amazon SES app, decide on the source category you will assign to each. A hierarchical approach allows you to make use of wildcards when you perform searches. For example:
 
@@ -142,7 +142,7 @@ Before you configure the log sources for the Amazon SES app, decide on the sourc
 ### Step 3: Collect Amazon SES events using CloudTrail
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. On the **Collectors** page, click **Add Source** next to a Hosted Collector, either an existing Hosted Collector, or one you have created for this purpose.
+2. On the **Collectors** page, click **Add Source** next to a hosted collector, either an existing hosted collector, or one you have created for this purpose.
 3. Select AWS CloudTrail as your AWS Source type.
 4. Enter a name for the new Source. A description is optional.
 5. Select an **S3 region** or keep the default value of **Others**. The S3 region must match the appropriate S3 bucket created in your Amazon account.
@@ -163,7 +163,7 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
 9. For **Source Category**, enter any string to tag the output collected from this Source. (Category metadata is stored in a searchable field called `_sourceCategory`.)
 10. **Fields**. Click the **+Add Field** link to add custom log metadata [Fields](/docs/manage/fields). Then define the fields you want to associate, each field needs a name (key) and value.
     * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+    * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
 11. For **AWS Access** you have two **Access Method** options. Select **Role-based access** or **Key access** based on the AWS authentication you are providing. Role-based access is preferred, this was completed in the prerequisite step [Grant Sumo Logic access to an AWS Product](/docs/send-data/hosted-collectors/amazon-aws/grant-access-aws-product).
     * For **Role-based access** enter the Role ARN that was provided by AWS after creating the role.
     * For **Key access** enter the **Access Key ID **and** Secret Access Key.** See [AWS Access Key ID](https://docs.aws.amazon.com/STS/latest/UsingSTS/UsingTokens.html#RequestWithSTS) and [AWS Secret Access Key](https://aws.amazon.com/iam/) for details.
@@ -221,7 +221,7 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
 
 ### Step 4: Configure and collect Amazon SNS notifications for Amazon SES
 
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an  [HTTP](/docs/send-data/hosted-collectors/http-source/logs-metrics) source.
 * **Name** — Enter a name to display for the new Source.
 * **Description** — Enter an optional description.
@@ -251,7 +251,7 @@ Selecting an AWS GovCloud region means your data will be leaving a FedRAMP-high 
      ```
     * Look in Sumo Logic for the source category, and get the SubscribeURL field value. You need to confirm the subscription by entering the SubscribeURL field value in the **Subscription confirmation URL** field.
     * Go to **AWS Account > SNS service**, and select the subscription you just created. Then, choose **Confirm Subscription**, paste the SubscribeURL, and click **Confirm Subscription**.
-7. Select the subscription, then under **Other Subscription actions** or **Actions**, select **Edit Subscription Attributes**, check the check box for **Raw message delivery**, and click **Set Subscription attributes**. This delivers a message to Sumo Logic source with only one field as raw.
+7. Select the subscription, then under **Other Subscription actions** or **Actions**, select **Edit Subscription Attributes**, check the checkbox for **Raw message delivery**, and click **Set Subscription attributes**. This delivers a message to Sumo Logic source with only one field as raw.
 8. After completing successful subscription, Configure Notifications Using the Amazon SES Console. For detailed instructions, see the [Amazon documentation](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/configure-sns-notifications.html#configure-feedback-notifications-console).
 
 :::note
@@ -274,7 +274,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### CloudTrail Events Overview
+### CloudTrail events overview
 
 See the overview of SES CloudTrail events including failed and successful events, error codes, users, and event locations.
 
@@ -305,7 +305,7 @@ See the overview of SES CloudTrail events including failed and successful events
 **Events Trend by Event Name**. See the trend in events by event name in the last 24 hours on a stacked column chart.
 
 
-### CloudTrail Events by Event Name
+### CloudTrail events by event name
 
 See the details of various SES CloudTrail events including the identity, get send, domain, receipt, and email address events.
 
@@ -332,7 +332,7 @@ See the details of various SES CloudTrail events including the identity, get sen
 **Email Address Event Details**. See the details of the email address event in the last seven days including the event time, event name, event type, type, user, AWS region, source IP address, event status, account ID, request ID, error code, error message, and event count, displayed in a table.
 
 
-### Notification Overview
+### Notification overview
 
 See the overview of SES notifications including the source IP locations, notification types, mail source, and notification type.
 
@@ -349,7 +349,7 @@ See the overview of SES notifications including the source IP locations, notific
 **Notification Type Trend**. See the trend in the notification types in the last 24 hours on a line chart.
 
 
-### Delivered Notifications
+### Delivered notifications
 
 See the details of delivered notifications including the email destinations, domains, reporting MTA, and delivery processing time.
 
@@ -368,7 +368,7 @@ See the details of delivered notifications including the email destinations, dom
 **Delivery Processing Time Outlier**. See the outlier in the delivery processing time in the last 24 hours on a line chart.
 
 
-### Bounced Notifications
+### Bounced notifications
 
 See the details of bounced notifications by email addresses, domains, bounce types, and bounce subtypes.
 
@@ -399,9 +399,9 @@ See the details of bounced notifications by email addresses, domains, bounce typ
 **Undetermined Bounce.** Sub Type Trend. See the trend in the undetermined bounce type by subtype on a stacked column chart in the last 24 hours.
 
 
-### Complaint Notifications
+### Complaint notifications
 
-See information about complaints (a complaint occurs when a recipient reports that he doesn't want to receive an email), including the top email addresses, email domains, and user agents associated with complaints and the sender's AccountId, AWS region, SourceIP, and identity associated with complaints.
+See information about complaints (a complaint occurs when a recipient reports that he does not want to receive an email), including the top email addresses, email domains, and user agents associated with complaints and the sender's AccountId, AWS region, SourceIP, and identity associated with complaints.
 
 <img src={useBaseUrl('img/integrations/amazon-aws/AmazonSESComplaintNotifications.png')} alt="AWS SES Complaint Notifications" />
 
@@ -423,13 +423,13 @@ See information about complaints (a complaint occurs when a recipient reports th
 
 **Sending Identity.** See the identity of the users sending emails generating complaint notifications in the last 24 hours.
 
-## Upgrade/Downgrade the Amazon SES app (Optional)
+## Upgrade/Downgrade the Amazon SES app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon SES app (Optional)
+## Uninstalling the Amazon SES app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

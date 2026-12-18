@@ -163,9 +163,9 @@ This section has instructions for collecting logs for the Sumo Logic Squadcast w
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Squadcast events.
+Follow the below steps to configure the hosted collector to receive Squadcast events.
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP Source - for example, `webhook/squadcast` - for the Squadcast integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -224,13 +224,13 @@ The **Squadcast - Incidents** offers valuable statistics and insights regarding 
 
 <img src={useBaseUrl('img/integrations/webhooks/Squadcast-Incidents.png')} style={{border: '1px solid black'}} alt="Squadcast Incidents"/>
 
-## Upgrade/Downgrade the Squadcast app (Optional)
+## Upgrade/Downgrade the Squadcast app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Squadcast app (Optional)
+## Uninstalling the Squadcast app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

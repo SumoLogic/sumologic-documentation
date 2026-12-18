@@ -79,9 +79,9 @@ account={{account}} region={{region}} namespace={{namespace}} TopicName={{topicn
 
 ## Collecting logs and metrics for Amazon SNS
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon SNS CloudWatch metrics 
 
@@ -133,7 +133,7 @@ In case, you have a centralized collection of CloudTrail logs and are ingesting 
 * **Applied at**: Ingest Time
 * **Scope (Specific Data)**: `_sourceCategory=aws/observability/cloudtrail/logs`
 
-### Parse Expression
+### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub account. For example, if you used the “dev” alias for an AWS account with ID "528560886094" and the “prod” alias for an AWS account with ID "567680881046", your parse expression would look like:
 
@@ -164,7 +164,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon SNS service is aws/sns.
 - `topicname` Amazon SNS a Topic Name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilitySNSCloudTrailLogsFER** to extract fields `region`, `namespace`, `accountid`, and `topicname` will be created as a part of app installation.
 
@@ -251,16 +251,16 @@ These alerts are available for the AWS SNS app.
 | `AWS SNS - Failed Events` | This alert fires when an SNS app has high number of failed events (>5) within last 5 minutes. | Count > 5 | Count &lt;= 5 |
 | `AWS SNS - Failed Notifications` | This alert fires where there are many failed notifications (>=5) within an interval of 5 minutes. | Count > 2 | Count &lt;= 2 |
 | `AWS SNS - Notification to DLQ` | This alert fires when an SNS topic messages are moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
-| `AWS SNS - Notification to DLQ Failure` | This alert fires when an SNS topic messages that couldn't be moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
+| `AWS SNS - Notification to DLQ Failure` | This alert fires when an SNS topic messages that could not be moved to a dead-letter queue. | Count > 0 | Count &lt;= 0 |
 
 
-## Upgrade/Downgrade the Amazon SNS app (Optional)
+## Upgrade/Downgrade the Amazon SNS app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon SNS app (Optional)
+## Uninstalling the Amazon SNS app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -365,43 +365,43 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Admin and Security
+### Admin and security
 
 The **ChatGPT Compliance – Admin and Security** dashboard provides visibility into administrative and security events across the ChatGPT Enterprise workspace. Track workspace configuration changes, user management actions, GPT governance decisions, SAML/SSO configuration updates, and role-based access control activities. Use this dashboard to maintain a complete audit trail of all privileged administrative operations and detect unauthorized or anomalous workspace changes.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Admin-and-Security.png' alt="ChatGPT Compliance - Admin and Security dashboard" />
 
-### App Authentication Lifecycle
+### App authentication lifecycle
 
 The **ChatGPT Compliance – App Authentication Lifecycle** dashboard tracks the full lifecycle of application authentication events, including OAuth link and unlink operations for third-party app integrations. Monitor auth event trends over time, detect anomalies such as rapid unlink bursts, and review per-user and per-app authentication activity to ensure your integration posture remains secure and governed.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-App-Authentication-Lifecycle.png' alt="ChatGPT Compliance - App Authentication Lifecycle dashboard" />
 
-### App Monitoring
+### App monitoring
 
 The **ChatGPT Compliance – App Monitoring** dashboard monitors ChatGPT plugin and connector invocations, providing detailed visibility into request and response metrics, app type distribution, background versus conversation usage, failure tracking, and complete audit trails for all app events. Use this dashboard to identify high-volume integrations, detect failures, and ensure app usage aligns with organizational policy.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-App-Monitoring.png' alt="ChatGPT Compliance - App Monitoring dashboard" />
 
-### Audit Overview
+### Audit overview
 
 The **ChatGPT Compliance – Audit Overview** dashboard delivers a comprehensive view of all ChatGPT audit log events, covering action result distributions, top actors, source IP analysis, API key activity, privilege distribution, and a complete audit trail. Use this dashboard as the primary entry point for compliance investigations, providing a broad summary of who is doing what within your ChatGPT Enterprise workspace.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Audit-Overview.png' alt="ChatGPT Compliance - Audit Overview dashboard" />
 
-### Authentication and Threat Detection
+### Authentication and threat detection
 
 The **ChatGPT Compliance – Authentication and Threat Detection** dashboard focuses on authentication security and threat detection, tracking login success and failure rates, password reset activity, Sentinel-based blocks and challenges, auth provider usage, and suspicious access patterns. Use this dashboard to identify brute force attempts, account takeovers, and other credential-based threats targeting your ChatGPT Enterprise workspace.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Authentication-and-Threat-Detection.png' alt="ChatGPT Compliance - Authentication and Threat Detection dashboard" />
 
-### Codex Development Intelligence
+### Codex development intelligence
 
 The **ChatGPT Compliance – Codex Development Intelligence** dashboard provides development intelligence for ChatGPT Codex usage, including token consumption metrics, prompt activity, cache hit ratios, model and client usage breakdowns, environment lifecycle events, and response status analysis. Use this dashboard to understand how development teams are leveraging Codex, optimize token spend, and track environment-level activity.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Codex-Development-Intelligence.png' alt="ChatGPT Compliance - Codex Development Intelligence dashboard" />
 
-### Codex Security Operations
+### Codex security operations
 
 The **ChatGPT Compliance – Codex Security Operations** dashboard tracks security operations within Codex workflows, including vulnerability findings by criticality and status, scan configuration changes, patch PR creation, finding resolution trends, and top users by security action. Use this dashboard to maintain oversight of code security posture, prioritize remediation efforts, and ensure security scanning is active across all repositories.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Codex-Security-Operations.png' alt="ChatGPT Compliance - Codex Security Operations dashboard" />
 
-### Compliance Executive Summary
+### Compliance executive summary
 
 The **ChatGPT Compliance – Compliance Executive Summary** dashboard presents an executive-level summary of compliance posture across all ChatGPT Enterprise event types. Highlights include security incidents, privilege escalations, data governance indicators, Codex token usage versus security findings, and compliance API access trends. Use this dashboard to provide leadership with a concise, audit-ready snapshot of organizational risk and AI governance status.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Compliance-Executive-Summary.png' alt="ChatGPT Compliance - Compliance Executive Summary dashboard" />
 
-### Conversation Intelligence and Content Governance
+### Conversation intelligence and content governance
 
 The **ChatGPT Compliance – Conversation Intelligence and Content Governance** dashboard monitors conversation activity and content governance across the workspace, covering message volumes by author type, file attachment usage, custom GPT adoption, model distribution, temporary chat usage, and project-level message activity. Use this dashboard to enforce content policies, understand model adoption patterns, and identify conversations involving sensitive file attachments.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-Conversation-Intelligence-and-Content-Governance.png' alt="ChatGPT Compliance - Conversation Intelligence and Content Governance dashboard" />
 
-### User Activity and Data Access
+### User activity and data access
 
 The **ChatGPT Compliance – User Activity and Data Access** dashboard tracks user-level data access and management activities, including compliance API operations, conversation deletions and sharing, skill lifecycle events, memory access and deletion, and invitation activity patterns. Use this dashboard to detect data exfiltration risks, enforce data retention policies, and maintain a complete record of user-driven data operations within your ChatGPT Enterprise environment.<br/><img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/chatgpt-compliance/ChatGPT-Compliance-User-Activity-and-Data-Access.png' alt="ChatGPT Compliance - User Activity and Data Access dashboard" />
 
@@ -428,13 +428,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `ChatGPT Compliance - Token Revocations and Mass Logouts` | This alert is triggered when token revocation events or admin-forced logouts occur, which may indicate a security incident response or an account compromise in progress. | Critical | Count > 10 in 15m |
 | `ChatGPT Compliance - User Invitations and Bulk User Changes` | This alert is triggered when mass user operations occur, including bulk invites, auto-accept toggles, and external domain access grants that could rapidly expand workspace membership. | Critical | Count > 5 in 30m |
 
-## Upgrading/Downgrading the ChatGPT Compliance app (Optional)
+## Upgrading/Downgrading the ChatGPT Compliance app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the ChatGPT Compliance app (Optional)
+## Uninstalling the ChatGPT Compliance app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

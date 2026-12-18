@@ -13,7 +13,7 @@ This article provides a quick reference to configure authentication for [automat
 ## How to configure authentication for automation integrations
 
 1. [Install the integration](/docs/integrations/outbound/integrations-via-api/install-automation-integrations/#install-an-integration-from-app-catalog) from App Catalog.<br/>
-Before you can access integrations, you must have the Access App Central role capability. For more information on role capabilities needed to use the Automation Service, see [Configure role capabilities](/docs/platform-services/automation-service/about-automation-service/#configure-role-capabilities).<br/>
+Before you can access integrations, you need to have the Access App Central role capability. For more information on role capabilities needed to use the Automation Service, see [Configure role capabilities](/docs/platform-services/automation-service/about-automation-service/#configure-role-capabilities).<br/>
 1. Select the integration you want to configure in the App Catalog and then click **Configure Integration**. You will be redirected to the [**Automation Service Integrations**](/docs/platform-services/automation-service/automation-service-integrations/) page.
 1. Hover your cursor over the resource name and click the **Edit** icon that appears.<br/><img src={useBaseUrl('img/cse/automations-edit-resource.png')} style={{border:'1px solid gray'}} alt="Edit a resource" width="800"/>
 1. Enter the authentication needed by the resource. <br/>What you enter is specific to the resource you're using. Each resource's configuration screen may be different, but in most cases, you will need information such as IP addresses, API tokens, usernames, and passwords for the application you're integrating with. <br/>For example, in the following screen enter the **API URL** and **API Key** from the vendor. <br/><img src={useBaseUrl('img/cse/automations-edit-resource-2.png')} style={{border:'1px solid gray'}} alt="Edit a resource" width="300"/>
@@ -49,7 +49,7 @@ The following outlines the authentication requirements for commonly used integra
 * **[Sumo Logic Notifications by Gmail](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/)**:
    * Provide the **Sumo Logic API URL** (for example, `https://api.sumologic.com`). Enter the [API endpoint URL](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) for your region.
    * Enter the **Access ID** and **Access Key** from a Sumo Logic [access key](/docs/manage/security/access-keys/). Select **Default** as the scope when generating access keys.
-   * Provide **Client ID (Gmail)** and **Client Secret ID (Gmail)** setup steps obtained as described [here](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/#sumo-logic-notifications-by-gmail-configuration).
+   * Provide **Client ID (Gmail)** and **Client Secret ID (Gmail)** setup steps obtained as described in [Sumo Logic notifications by Gmail](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-gmail/#sumo-logic-notifications-by-gmail-configuration).
    * Configure authorization separately from the playbook (initial one-time setup).
 * **[Sumo Logic Notifications by Microsoft](/docs/integrations/outbound/integrations-via-api/sumo-logic-notifications-by-microsoft/)**:
    * For the first **API URL** field, provide the Microsoft Graph API URL.
@@ -68,11 +68,11 @@ These integrations execute without additional authentication:
 
 ## Troubleshooting general issues
 
-### Sumo Logic access key doesn't work
+### Sumo Logic access key does not work
 
 To resolve access key issues:
 * Confirm the Access ID and Access Key are correctly copied from the [Access Keys](/docs/manage/security/access-keys/) page.
-* Ensure your key has the **Default** scope and hasn't expired.
+* Ensure your key has the **Default** scope and has not expired.
 * Ensure permissions tied to your access key allow the specific integration actions being attempted.
 * If issues persist, regenerate your access key and retry.
 
@@ -114,7 +114,7 @@ Use [Check-Host](https://check-host.net/) to monitor website and host availabili
 
 ### AWS integrations
 
-This section applies to all AWS integrations, (for example, [AWS EC2](/docs/integrations/outbound/integrations-via-api/aws-ec2/), [AWS S3](/docs/integrations/outbound/integrations-via-api/aws-s3/), etc.)
+This section applies to all AWS integrations, (for example, [AWS EC2](/docs/integrations/outbound/integrations-via-api/aws-ec2/), [AWS S3](/docs/integrations/outbound/integrations-via-api/aws-s3/) and so on)
 
 For AWS service endpoints information, see [AWS documentation](https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html).
 
@@ -126,7 +126,7 @@ AWS recommends using IAM roles with temporary security credentials over long-ter
 
 #### Regional configuration
 
-A single integration can be used across multiple AWS regions. However, if region-specific actions are required in playbooks, separate resources must be created, and conditional logic can be applied for selection.
+A single integration can be used across multiple AWS regions. However, if region-specific actions are required in playbooks, separate resources need to be created, and conditional logic can be applied for selection.
 
 #### Service specifics
 

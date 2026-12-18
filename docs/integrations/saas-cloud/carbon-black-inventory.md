@@ -124,13 +124,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Carbon Black Inventory – Outdated or Inactive Sensors` | This alert is triggered when endpoints are running outdated sensors or have inactive sensor states, which may reduce visibility and impair policy enforcement. | Critical | Count > 0|
 | `Carbon Black Inventory – High Vulnerability Devices` | This alert is triggered when endpoints report high or critical vulnerability scores, highlighting an elevated risk of exploitation and the need for prioritized patching. | Critical | Count > 0|
 
-## Upgrading/Downgrading the Carbon Black Inventory app (Optional)
+## Upgrading/Downgrading the Carbon Black Inventory app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Carbon Black Inventory app (Optional)
+## Uninstalling the Carbon Black Inventory app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

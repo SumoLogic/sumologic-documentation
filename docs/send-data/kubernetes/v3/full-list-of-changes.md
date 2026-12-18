@@ -19,7 +19,7 @@ description: This page describes full list of changes in Kubernetes Collection v
   Removed explicit configuration for otelcol under `metadata.metrics.config`. Added option to merge configuration under `metadata.metrics.config.merge` or overwrite default configuration `metadata.metrics.config.override`
 
 - Removing support for `sumologic.cluster.load_config_file`. Leaving this configuration will result in setup job failure.
-- Upgrading Falco helm chart to `v2.4.2` which changed their configuration: Please validate and adjust your configuration to new version according to [Falco documentation]
+- Upgrading Falco helm chart to `v2.4.2` which changed their configuration: Validate and adjust your configuration to new version according to [Falco documentation]
 
 - Moved parameters from `fluentd.logs.containers` to `sumologic.logs.container`
 

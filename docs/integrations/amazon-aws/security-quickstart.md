@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Sumo Logic Amazon Security Quick Start solution helps you automate the collection of security events from AWS security services and the installation and configuration of Sumo Logic apps designed for AWS Security.
 
 
-## Sumo Logic Security Integrations for AWS Organizations
+## Sumo Logic Security integrations for AWS organizations
 
 The Sumo Logic Security Integrations for AWS Organizations solution is based on Amazon’s [Security reference Architecture](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html) and helps you automate the collection of security events from AWS security services from multiple accounts and the installation and configuration of 7 Sumo Logic apps designed for AWS Security including:
 
@@ -25,7 +25,7 @@ The Sumo Logic Security Integrations for AWS Organizations solution is based on 
 * AWS WAF - Cloud Security Monitoring and Analytics
 
 
-## Sumo Logic Security Integrations for a Single AWS Account
+## Sumo Logic Security integrations for a single AWS account
 
 The Sumo Logic AWS Security Quick Start solution helps you automate the collection of security events from AWS security services and the installation and configuration of 13 Sumo Logic apps designed for AWS Security including:
 
@@ -44,7 +44,7 @@ The Sumo Logic AWS Security Quick Start solution helps you automate the collecti
 * AWS Network Firewall
 
 
-## Security Quick Start Setup Guide
+## Security Quick Start setup guide
 
 This Quick Start was created in collaboration with Amazon Web Services (AWS). Quick Start guides are automated reference deployments that use AWS CloudFormation templates to deploy key technologies on AWS.
 
