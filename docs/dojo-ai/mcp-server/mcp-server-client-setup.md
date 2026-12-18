@@ -35,7 +35,7 @@ You need:
 
 AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrator creates in Sumo Logic. See [Set up AWS DevOps Agent](#set-up-aws-devops-agent).
 
-:::info 
+:::info
 When you install the Sumo Logic plugin in Claude, select the deployment region that matches your Sumo Logic deployment. For example, if your org is on US2, select US West (Oregon). If the regions don't match, the plugin can't connect to Sumo Logic.
 :::
 
