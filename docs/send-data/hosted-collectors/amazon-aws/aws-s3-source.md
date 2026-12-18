@@ -87,6 +87,8 @@ Sumo Logic’s S3 integration combines scan-based discovery and event based disc
 
 Enabling event based notifications is an S3 bucket-level operation that subscribes to an SNS topic. An SNS topic is an access point that Sumo Logic can dynamically subscribe to to receive event notifications. When creating a source that collects from an S3 bucket Sumo Logic assigns an endpoint URL to the source. The URL is for you to use in the AWS subscription to the SNS topic so AWS notifies Sumo Logic when there are new files. See [Configuring Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html) for more information.
 
+You can send S3 event notifications to Sumo Logic using either Amazon SNS or Amazon EventBridge. Use EventBridge if your bucket already sends `s3:ObjectCreated` events to another SNS topic. See [Log File Discovery](log-file-discovery.md) to choose a method and set it up.
+
 You can adjust the configuration of when and how AWS handles communication attempts with Sumo Logic. See [Setting Amazon SNS Delivery Retry Policies](https://docs.aws.amazon.com/sns/latest/dg/DeliveryPolicies.html) for details.
 
 ## Create an Amazon S3 source
@@ -129,54 +131,16 @@ You can adjust the configuration of when and how AWS handles communication attem
    * For **Role-based access** enter the Role ARN that was provided by AWS after creating the role. <br/><img src={useBaseUrl('img/send-data/Role-based-access-input-roleARN.png')} alt="AWS Access method selection screen with role-based access" style={{border: '1px solid gray'}} width="500" />
    * For **Key access** enter the **Access Key ID** and **Secret Access Key.** See [AWS Access Key ID](https://docs.aws.amazon.com/STS/latest/UsingSTS/UsingTokens.html#RequestWithSTS) and [AWS Secret Access Key](https://aws.amazon.com/iam/) for details.
 
-1. **Log File Discovery.** You have the option to set up Amazon Simple Notification Service (SNS) to notify Sumo Logic of new items in your S3 bucket. A scan interval is required and automatically applied to detect log files.
+1. **Log File Discovery.** A scan interval is required and automatically applied to detect log files. You can also set up Amazon Simple Notification Service (SNS) or Amazon EventBridge notifications so Sumo Logic collects new files as soon as they arrive.
 
     :::important
-    Sumo Logic highly recommends using an SNS Subscription Endpoint for its ability to maintain low-latency collection. This is essential to support up-to-date Alerts.
+    Sumo Logic highly recommends setting up event notifications for their ability to maintain low-latency collection. This is essential to support up-to-date Alerts.
 
-    If you're collecting from a Cisco Umbrella bucket SNS Subscription Endpoint is not supported.
+    If you're collecting from a Cisco Umbrella bucket, event notifications are not supported.
     :::
 
-    * **Scan Interval.** Sumo Logic will periodically scan your S3 bucket for new items in addition to SNS notifications. **Automatic** is recommended to not incur additional AWS charges. This sets the scan interval based on if subscribed to an SNS topic endpoint and how often new files are detected over time. If the source is not subscribed to an SNS topic and set to **Automatic** the scan interval is 5 minutes. You may enter a set frequency to scan your S3 bucket for new data. To learn more about Scan Interval considerations, see [About setting the S3 Scan Interval](aws-s3-scan-interval-sources.md).
-    * **SNS Subscription Endpoint** (**Highly Recommended**). New files will be collected by Sumo Logic as soon as the notification is received. This will provide faster collection versus having to wait for the next scan to detect the new file.
-
-        To set up the subscription you need to get an endpoint URL from Sumo Logic to provide to AWS. This process will save your source and begin scanning your S3 bucket when the endpoint URL is generated. Click **Create URL** and use the provided endpoint URL when creating your subscription in step C.     
-
-    <img src={useBaseUrl('img/send-data/SNS-create-URL-button.png')} alt="Log File Discovery settings with Create URL button highlighted" style={{border: '1px solid gray'}} width="500" />
-
-### Set up SNS in AWS (Highly Recommended)
-
-The following steps use the Amazon SNS Console. You may instead use AWS CloudFormation. Follow the instructions to use [CloudFormation to set up an SNS Subscription Endpoint](configure-your-aws-source-cloudformation.md).
-
-1. Go to **Services >** **Simple Notification Service** and click **Create Topic**. Enter a **Topic name** and click **Create topic**. Copy the provided **Topic ARN**, you’ll need this for the next step.
- Make sure that the topic and the bucket are in the same region.
-
-1. Again go to **Services >** **Simple Notification Service** and click **Create Subscription**. Paste the **Topic ARN** from step B above. Select **HTTPS** as the protocol and enter the **Endpoint** URL provided while creating the S3 source in Sumo Logic. Click **Create subscription** and a confirmation request will be sent to Sumo Logic. The request will be automatically confirmed by Sumo Logic.
-
-1. Select the **Topic** created in step B and navigate to **Actions > Edit Topic Policy**. Use the following policy template, replace the `SNS-topic-ARN` and `bucket-name` placeholders in the `Resource` section of the JSON policy with your actual SNS topic ARN and S3 bucket name:
-
-    ```json
-    {
-        "Version": "2008-10-17",
-        "Statement": [{
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "*"
-            },
-            "Action": [
-                "SNS:Publish"
-            ],
-            "Resource": "SNS-topic-ARN",
-            "Condition": {
-                "ArnLike": {
-                    "aws:SourceArn": "arn:aws:s3:*:*:bucket-name"
-                }
-            }
-        }]
-    }
-    ```
-
-1. Go to **Services > [S3](https://s3.console.aws.amazon.com/s3/buckets/)** and select the bucket to which you want to attach the notifications. Navigate to **Properties > Events > Add Notification**. Enter a **Name** for the event notification. In the **Events** section select **All object create events**. In the **Send to** section (notification destination) select **SNS Topic**. An **SNS** section becomes available, select the name of the topic you created in step B from the dropdown. Click **Save**.
+    * **Scan Interval.** Sumo Logic will periodically scan your S3 bucket for new items in addition to event notifications. **Automatic** is recommended to not incur additional AWS charges. If the Source is not subscribed to event notifications and set to **Automatic**, the scan interval is 5 minutes. You may enter a set frequency to scan your S3 bucket for new data. To learn more about Scan Interval considerations, see [About setting the S3 Scan Interval](aws-s3-scan-interval-sources.md).
+    * **Set up event notifications (Recommended).** Click **Generate notification endpoint**, and then use the endpoint to configure SNS or EventBridge in AWS. This process saves your Source and begins scanning your S3 bucket. For setup steps, troubleshooting, and using one bucket with multiple Sources, see [Log File Discovery](log-file-discovery.md).
 
 ### Complete setup in Sumo Logic
 
@@ -195,47 +159,6 @@ The following steps use the Amazon SNS Console. You may instead use AWS CloudFo
 1. Create any Processing Rules you'd like for the AWS Source.
 1. When you are finished configuring the source, click **Save**.
 
-### SNS with one bucket and multiple sources
+### Set up and troubleshoot event notifications
 
-:::important
-S3 Event Notifications do not allow you to have overlapping suffixes in two rules if the prefixes are overlapping for the same event type. In this scenario, you will likely need to have a single Event Notification for the suffix that sends to an SNS Topic, and then have multiple SNS Subscriptions to the same Topic. This will allow you to have parallel data streams for the same Event Notifications (that is, one that points to a Sumo Logic Endpoint, and one that points elsewhere).
-:::
-
-When collecting from one Amazon S3 bucket with multiple Sumo Logic sources, you need to create a separate topic and subscription for each source. Subscriptions and Sumo Logic sources should both map to only one endpoint. If you were to have multiple subscriptions Sumo Logic would collect your objects multiple times.
-
-Each topic needs a separate filter (prefix/suffix) so that collection does not overlap. For example, the following image shows a bucket configured with two notifications that have filters (prefix/suffix) set to notify Sumo Logic separately about new objects in different folders.
-
-<img src={useBaseUrl('img/send-data/S3-bucket-two-notifications-for-SNS.png')} alt="Events filter settings for SNS notifications in AWS S3" style={{border: '1px solid gray'}} width="400" />
-
-### Update source to use S3 event notifications
-
-:::tip
-There is a [community supported script](https://github.com/SumoLogic/sumologic-content/tree/master/Sumo-Logic-Tools/Event_Based_S3_Automation) available that configures event based object discovery on existing AWS sources.
-:::
-
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page navigate to your source and click **Edit**. Scroll down to **Log File Discovery** and note the Endpoint **URL** provided, you will use this in step 13.C when creating your subscription.
-1. Complete steps 13.B through 13.E for [configuring SNS Notifications](#set-up-sns-in-aws-highly-recommended).
-
-### Troubleshoot S3 event notifications
-
-In the web interface under **Log File Discovery** it shows a red exclamation mark with "Sumo Logic has not received a validation request from AWS".  
-
-<img src={useBaseUrl('img/send-data/SNS-red-tick-mark.png')} alt="SNS error" style={{border: '1px solid gray'}} width="300" />
-
-Steps to troubleshoot:
-
-1. Refresh the source’s page to view the latest status of the subscription in the SNS Subscription section by clicking **Cancel** then **Edit** on the source in the Collection tab.
-1. Verify you have enabled sending **Notifications** from your S3 bucket to the appropriate SNS topic. This is done in the last step of [Set up SNS](#set-up-sns-in-aws-highly-recommended).
-1. If you did not use CloudFormation check that the SNS topic has a confirmed subscription to the URL in AWS console. A "Pending Confirmation" state likely means that you entered the wrong URL while creating the subscription.    
-
-In the web interface under **Log File Discovery** it shows a green check with "Sumo Logic has received an AWS validation request at this endpoint." but you still have high latencies.  
-
-<img src={useBaseUrl('img/send-data/sns-green-tick.png')} alt="NS green tick mark" style={{border: '1px solid gray'}} width="400" />
-
-The green check confirms that the endpoint was used correctly, but it does not mean Sumo Logic is receiving notifications successfully.
-
-Steps to troubleshoot:
-
-1. AWS writes CloudTrail and S3 Audit Logs to S3 with a latency of a few minutes. If you’re seeing latencies of around 10 minutes for these sources it is likely because AWS is writing them to S3 later than expected. 
-1. Verify you have enabled sending **Notifications** from your S3 bucket to the appropriate SNS topic. This is done in the last step of [Set up SNS](#set-up-sns-in-aws-highly-recommended).
+For steps to set up SNS or EventBridge notifications, update an existing Source to use event notifications, use one bucket with multiple Sources, or troubleshoot notification status, see [Log File Discovery](log-file-discovery.md).
