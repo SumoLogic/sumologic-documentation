@@ -8,6 +8,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import RoleStacking from '../../../reuse/role-stacking-tip.md';
 
 This page describes how to define search filters for a role. These instructions apply to the **Search Filter** option in the [Create a role](/docs/manage/users-roles/roles/create-manage-roles/#create-a-role) procedure. 
+
+:::important
+The **Log Analytics data filter** does not restrict access to [Cloud SIEM security indexes](/docs/cse/records-signals-entities-insights/search-cse-records-in-sumo#partition-for-cloud-siem-signals), such as `sec_record_*`. To control access to Cloud SIEM data, use the **Security data filter** or the **Index Access** option. For details on the scope of each filter, see [Create a role](/docs/manage/users-roles/roles/create-manage-roles/#create-a-role).
+:::
   
 ## Search filter basics
 
