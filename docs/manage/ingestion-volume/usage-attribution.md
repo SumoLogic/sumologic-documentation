@@ -26,6 +26,10 @@ Usage Attribution builds on the Data Volume Index. Before you use it:
 - Make sure the [Data Volume Index](/docs/manage/ingestion-volume/data-volume-index/) is enabled for your organization. Credits accounts need an administrator to turn on **Enable Granular Data Tracking**.
 - Make sure you have the [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#usage-management) you need. The **View Usage Management** capability lets you see the **Usage Attribution** tab and its data. The **Manage Usage Management** capability lets you change the configuration, such as custom tags and the lookup CSV. Contact your Sumo Logic administrator if you do not see the tab.
 
+:::important
+Usage Attribution uses the Data Volume Index. Enabling Usage Attribution generates additional granular volume data that is chargeable. The cost depends on the volume of data generated and scanned.
+:::
+
 :::note
 Usage Attribution data starts when the Data Volume Index is enabled. Sumo Logic does not rebuild historical data.
 :::
@@ -46,7 +50,7 @@ The Usage Attribution dashboard is an out-of-the-box dashboard for your organiza
 The dashboard includes the following panels:
 
 - **Total Ingested Volume (GB).** The volume ingested in the selected time range.
-- **Distinct field values.** The number of distinct values (entities) for the field you selected in **Breakdown by**. For example, if you break down by `collector`, it shows how many collectors sent data.
+- **Distinct field values.** The number of distinct values (entities) for the field you selected in **Breakdown by**. For example, if you break down by `collectorName`, it shows how many collectors sent data.
 - **% Volume Tagged.** The share of volume that has a value for the selected field. Use this coverage figure to find how much volume is still unassigned.
 - **Tier Share** and **Volume by Tier (GB).** How the volume splits across data tiers (Continuous, Frequent, Infrequent, and Flex).
 - **Volume by *field* (Top 10).** The 10 values that account for the most volume for the selected field.
@@ -66,11 +70,11 @@ Use the variables to filter the data. The variables are hidden by default. Click
 
 The variables are:
 
-- **Breakdown by.** A dropdown list that sets the field the dashboard groups volume by. By default, you can select `collector`, `sourceCategory`, `sourceHost`, `sourceName`, or `viewName`. The list also includes any custom tags you add and every column from your ownership lookup CSV, such as `team` or `owner`. The panels that follow the selected field update to match. For example, select `collector` to see **Volume by collector (Top 10)**, **Top Consumers by collector**, and the other collector panels.
-- **Field boxes.** One box for each field in the **Breakdown by** list. Enter a value in a box to narrow every panel to data that matches it. For example, enter `prod-k8s-us-west` in the **collector** box to see only the volume, tiers, and entities for that collector. Filtering by a custom tag or a column from your ownership lookup CSV, such as `team` or `owner`, narrows every panel in the same way.
+- **Breakdown by.** A dropdown list that sets the field the dashboard groups volume by. By default, you can select `bladeName (source)`, `collectorName`, `sourceCategory`, `sourceHost`, or `viewName`. The list also includes any custom tags you add and every column from your ownership lookup CSV, such as `team` or `owner`. The panels that follow the selected field update to match. For example, select `collectorName` to see **Volume by collectorName (Top 10)**, **Top Consumers by collectorName**, and the other collector panels.
+- **Field boxes.** One box for each field in the **Breakdown by** list. Enter a value in a box to narrow every panel to data that matches it. For example, enter `prod-k8s-us-west` in the **collectorName** box to see only the volume, tiers, and entities for that collector. Filtering by a custom tag or a column from your ownership lookup CSV, such as `team` or `owner`, narrows every panel in the same way.
 - **Tier.** Select a data tier to show only that tier. The default is **All**.
 
-<img src={useBaseUrl('img/manage/ingestion-volume/usage-attribution/filters-and-time-panels.png')} alt="Usage Attribution dashboard with the filter variables open, including Breakdown by, a box for each field, and Tier" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/manage/ingestion-volume/usage-attribution/filters-and-time-panels.png')} alt="Usage Attribution tab with the filter variables open, including Breakdown by set to bladeName (source), a box for each field, and Tier" style={{border: '1px solid gray'}} width="800" />
 
 Sumo Logic saves your filters and **Breakdown by** selection, so they remain when you reload the page. You enter filter values manually. Autocomplete and multi-select for filter values are not available.
 
@@ -111,7 +115,7 @@ Upload a CSV file to map the values of a tag to the team, owner, and other detai
 
 The CSV needs to follow these rules:
 
-- The first column is the key. Its header needs to match one of your configured usage attribution dimensions: `collector`, `sourceCategory`, `sourceHost`, `sourceName`, `viewName`, or a custom tag.
+- The first column is the key. Its header needs to match one of your configured usage attribution dimensions: `bladeName (source)`, `collectorName`, `sourceCategory`, `sourceHost`, `viewName`, or a custom tag.
 - Each remaining column becomes a new field you can use in **Breakdown by** and in filters. For example, `team`, `owner`, or `business_unit`. These columns can have any names. They do not need to match parsed fields or field extraction rules (FERs) in your logs.
 - Each row maps one value of the key field to the values for the other columns.
 
@@ -190,6 +194,10 @@ Part of your volume has no value for the field you selected in **Breakdown by**.
 ### What is the difference between Usage Attribution and the Data Volume Index?
 
 The Data Volume Index records how much data you ingest, by fields such as source category, collector, and host. Usage Attribution builds on it. It adds ownership fields, custom tags, and a dashboard that attributes volume to teams and owners.
+
+### Will turning on Usage Attribution add to my costs?
+
+Yes. Usage Attribution uses the Data Volume Index. Enabling it generates additional granular volume data that is chargeable. The cost depends on the volume of data generated and scanned.
 
 ### Can I see how much my usage costs?
 
