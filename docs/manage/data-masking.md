@@ -8,21 +8,28 @@ keywords:
 description: Data masking rules dynamically redact sensitive values from your logs at query time, based on each user's role. Create, review, and manage rules from one place.
 ---
 
-<head>
-  <meta name="robots" content="noindex" />
-</head>
-
-<p><a href={useBaseUrl('docs/preview')}><span className="preview-private">Private Preview</span></a></p>
-
-:::info
-This feature is in Private Preview. For more information, contact your Sumo Logic account representative.
-:::
-
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Data masking dynamically redacts sensitive values from your log data at query time. Logs are stored unmasked, and what each user sees depends on their role. The **Data Masking** page gives you one place to create, review, and manage masking rules across your organization, so sensitive information stays hidden from users who should not see it.
 
-An administrator turns data masking on or off for your organization with the **Data Masking** toggle in **Administration** > **Account** > **Feature Management**. The page is available to any user with the Administrator role or the **Manage Organization Settings** permission. Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management).
+## Turn on data masking
+
+Data masking is available to all organizations. An administrator needs to turn it on before the **Data Masking** page and rules take effect. You turn it on for your own org, and if your org is a parent org, you can also turn it on for each child org.
+
+**For your own org**
+
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Feature Management**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Feature Management**.
+1. Turn on the **Data Masking** toggle.<br/><img src={useBaseUrl('img/dojo-ai/feature-management.png')} alt="Feature Management page showing the AI features, MCP Server access, Dojo AI role-based access, and Data Masking toggles" style={{border: '1px solid gray'}} width="800"/>
+
+**For a child org (parent orgs only)**
+
+Only parent orgs have the **Organizations** tab.
+
+1. In the main Sumo Logic menu, select **Organizations**, and then click the **Manage Accounts** tab.
+1. Select the child org from the list.
+1. In the details pane, click **More Actions** and select **Manage Features**.
+1. In the **Manage Features** panel, turn on the **Data Masking** toggle.
+1. Click **Save Changes**.
 
 ## How does data masking work?
 
@@ -130,6 +137,7 @@ Data masking runs as the final step of query processing (see [How does data mask
 | **Lookup UI page** | Results displayed on the Lookup UI page are always shown unmasked. |
 | **Cloud SIEM (CSE) pages** | Data masking is not applied to any Cloud SIEM pages. |
 | **Search autocomplete suggestions** | Masking is not applied to search autocomplete suggestions, regardless of the user's role or data access level. |
+| **Caller modules** | Data masking is applied by default to the `api`, `service`, and `mcp` caller modules only. To apply masking to additional caller modules, contact [Sumo Logic Support](https://support.sumologic.com). |
 
 ## FAQ
 
@@ -160,6 +168,10 @@ Yes. An organization can have a maximum of **50 data masking rules**. To add a n
 ### At what point is a data masking rule applied?
 
 Data masking rules are applied as the final step during query processing. Logs are stored in their original form, and masking is applied dynamically when a query runs. To mask logs during ingestion instead, use [Mask Rules](/docs/send-data/collection/processing-rules/mask-rules/) within Processing Rules.
+
+### How do I turn on data masking?
+
+An administrator turns on the **Data Masking** toggle in **Administration** > **Account** > **Feature Management**. Parent orgs can also turn it on for each child org from **Organizations** > **Manage Accounts** > **More Actions** > **Manage Features**. See [Turn on data masking](#turn-on-data-masking).
 
 ### Can I manage data masking rules programmatically?
 
