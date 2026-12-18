@@ -19,7 +19,14 @@ import Iframe from 'react-iframe';
 import MSSPfeatureMgmt from '../../reuse/mssp-feat-mgmt.md';
 import ConvPlaybookLimits from '../../reuse/conv-playbook-limits.md';
 
-In a single conversation, Mobot determines whether you have a log data or a how-to question and responds accordingly. For log data questions, it identifies relevant sources, correlates information across logs, and returns inline results with anomaly callouts and suggested next steps. For how-to questions, it provides structured answers and reference links from Sumo Logic documentation. Conversation context lets you refine, pivot, and dig deeper without starting over.
+Mobot is Sumo Logic's conversational AI interface, and the single place to work with AI agents in Sumo Logic. You can reach it from anywhere in the platform:
+
+* **Full page**. Click **Mobot** in the left navigation for an expanded, dedicated workspace.
+* **Sidebar**. Click **Ask Mobot** in the top navigation bar to get guidance beside the page you are working on. See [Mobot Sidebar (Extended Preview)](/docs/dojo-ai/mobot/mobot-sidebar-preview).
+
+<!-- CONFIRM with PM: Confluence says the sidebar is "in Preview". The sidebar page says Extended Preview. -->
+
+In a single conversation, the Personal Assistant determines whether you have a log data or a how-to question and responds accordingly. For log data questions, it identifies relevant sources, correlates information across logs, and returns inline results with anomaly callouts and suggested next steps. For how-to questions, it provides structured answers and reference links from Sumo Logic documentation. Conversation context lets you refine, pivot, and dig deeper without starting over.
 
 <img src={useBaseUrl('img/dojo-ai/mobot/general-tab.png')} alt="Mobot welcome screen with example prompts grouped by General, Security, Observability, and Administration" style={{border: '1px solid gray'}} width="700" />
 
@@ -34,12 +41,14 @@ In a single conversation, Mobot determines whether you have a log data or a how-
 ## Key capabilities
 
 * **Unified conversation**. Investigate logs and ask how-to questions without switching tools or losing context.
+* **Choice of agents**. Use the Personal Assistant for everyday questions, or switch to a shared or custom agent, such as the SOC Analyst Agent or Root Cause Agent, for deep domain workflows. See [Choose an agent](#choose-an-agent).
 * **Guided analysis**. Mobot asks targeted questions when your intent is ambiguous and identifies missing sources or partitions when required data is not configured.
 * **Context-aware analysis**. Mobot plans multi-step analyses and considers relevant data sources, schemas, lookup tables, historical queries, and time ranges. It also uses queries from dashboards opened in your organization in the last 90 days through retrieval-augmented generation (RAG) to better understand your intent and data structure.
 * **Documentation-grounded answers**. How-to responses include information and reference links from official Sumo Logic documentation.
 * **Inline findings and visualizations**. Mobot returns structured results, highlights notable findings, recommends next steps, and generates charts that you can add to dashboards.
 * **Content creation and management**. Create and manage monitors, dashboards, and playbooks through conversation, with a human in the loop before anything is deployed or activated. See [Create and manage content](#create-and-manage-content).
 * **Cloud SIEM investigations**. On a Cloud SIEM insight, click **Ask Mobot** to continue a [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) investigation in Mobot with the insight's evidence-backed verdict and context loaded. You start this from the insight, not from Mobot directly.
+* **Personal memory**. The Personal Assistant can learn your preferences, habits, and frequently used workflows so its answers fit how you work. See [Personal memory](#personal-memory).
 * **Conversation history**. Saved conversations let you resume, revisit, or branch previous investigations.
 * **Mobot sidebar**. Open Mobot beside the page you are working on, with that page as context. See [Mobot Sidebar (Extended Preview)](/docs/dojo-ai/mobot/mobot-sidebar-preview).
 
@@ -75,6 +84,77 @@ Watch this micro lesson to learn what Mobot is, its key capabilities, and how it
 
 :::
 
+## Choose an agent
+
+Inside Mobot, you can work with two types of AI agents:
+
+* **Personal Assistant**. Your general-purpose co-pilot for navigating, administering, and querying data across Sumo Logic.
+* **Shared agents and custom agents**. Specialized teammates for deep, autonomous operational workflows, such as alert triage and root cause investigation.
+
+### Personal Assistant
+
+Use the Personal Assistant for general platform guidance, feature discovery, configuration help, and quick ad hoc log analysis.
+
+| What you want to do | Example prompts |
+| --- | --- |
+| Learn how features work | `What's the difference between a monitor and a scheduled search?` |
+| Configure data collection | `Which collector should I use to bring in logs from AWS?` |
+| Filter or transform ingest data | `How do I filter out noisy logs before they're ingested?` |
+| Construct queries and analyze logs | `Write a query to parse status codes and count 5xx errors by service` or `Summarize errors from these log results` |
+| Manage accounts and budgets | `How do I set an ingest budget for one team?` |
+| Interpret what is on your screen | `Explain this query` or `What does this dashboard show?` |
+
+:::tip
+The Personal Assistant can write queries, explain operators, and run fast, exploratory log analysis. For deep domain workflows that need automated multi-step investigation, threat correlation, or service topology tracing, use the SOC Analyst Agent or Root Cause Agent instead.
+:::
+
+### Personal memory
+
+:::info
+Personal memory is in public preview.
+:::
+
+<!-- CONFIRM with PM: Confluence says "In Public Preview" in one heading and "In preview" elsewhere. If it is not public preview, use the Extended Preview badge pattern from mobot-sidebar-preview.md. -->
+
+Personal memory lets the Personal Assistant learn from your preferences, habits, frequently used workflows, and past interactions, so its recommendations become more tailored to how you work.
+
+To teach it, tell the Personal Assistant what to remember or how you want it to respond. For example:
+
+* `Remember that I usually work on AWS ingestion issues and prefer concise setup steps.`
+* `When I ask about dashboards, tailor your examples to executive usage views rather than engineering deep dives.`
+* `Use my usual troubleshooting flow for noisy logs: check source category, parsing, and ingest filters first.`
+* `Based on how I usually investigate failed deployments, suggest the next query I should run.`
+
+:::note
+The Personal Assistant can learn about your organization's environment, but that context is private to you. To teach an agent organization-wide or team-wide context that your teammates can use, use a shared agent such as the [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) or [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent), or configure a shared custom agent in [Dojo Studio](/docs/dojo-ai/dojo-studio). In Dojo Studio you can add [knowledge](/docs/dojo-ai/dojo-studio#knowledge) and [memories](/docs/dojo-ai/dojo-studio#memories) for the whole agent.
+:::
+
+<!--
+CONFIRM with PM before publishing. None of this is in the Confluence source:
+1. How a user turns personal memory on or off, if they can.
+2. How a user views, edits, or deletes what the Personal Assistant remembered.
+3. Whether an admin can disable it for the org (Feature Management?).
+4. Whether it works in the sidebar as well as the full-page view.
+-->
+
+### Shared and custom agents
+
+Switch to a shared or custom agent when your investigation needs collaboration across team members, organizational context, or deep domain expertise.
+
+* **SOC Analyst Agent**. Built for security operations. Correlates entities, triages Cloud SIEM Insights, investigates potential threats, and compiles incident summaries. See [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent).
+* **Root Cause Agent**. Built for DevOps and SRE teams. Traces errors across distributed services, inspects metric anomalies, and diagnoses the blast radius of an outage. See [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent).
+* **Custom agents**. Agents that you or your organization create in Dojo Studio. See [Configure Agents in Dojo Studio](/docs/dojo-ai/dojo-studio).
+
+### Select and switch agents
+
+Mobot keeps the agent you selected for the conversation. It does not switch agents for you partway through.
+
+1. **Check the active agent**. The label next to the send button in the prompt bar shows which agent answers your next question.
+1. **Switch agents**. Click **Switch agent**, then choose the Personal Assistant or any available shared or custom agent.
+1. **Find more agents**. In the switch menu, select **All agents** to see the agents active in your organization, or open [Dojo Studio](/docs/dojo-ai/dojo-studio) to explore custom agents.
+
+<!-- CONFIRM with PM: which agent is selected when Mobot first opens. -->
+
 ## Get started
 
 1. **Open Mobot**. Click the **Mobot** tile on your **Home** tab or left nav.<br/><img src={useBaseUrl('img/dojo-ai/mobot/home-nav.png')} alt="Mobot tile on home page" width="650" />
@@ -83,7 +163,7 @@ Watch this micro lesson to learn what Mobot is, its key capabilities, and how it
    :::
 1. Type a question in the text field and press Enter or click the send button.<br/><img src={useBaseUrl('img/dojo-ai/mobot/ask-something-mobotv2.png')} alt="Mobot interface showing unified prompt input" style={{border: '1px solid gray'}} width="600" />
 
-You can ask something about your log data (for example, `Show me logs from last 15 minutes`) or a how-to question (for example, `How do I set up an OTel Collector?`). See [How Mobot responds](#how-mobot-responds) for what happens next, or jump to [Example end-to-end conversation](#example-end-to-end-conversation) to see it in action.
+With the Personal Assistant selected, you can ask something about your log data (for example, `Show me logs from last 15 minutes`) or a how-to question (for example, `How do I set up an OTel Collector?`). See [How Mobot responds](#how-mobot-responds) for what happens next, or jump to [Example end-to-end conversation](#example-end-to-end-conversation) to see it in action. To work with a different agent, see [Select and switch agents](#select-and-switch-agents).
 
 ## How Mobot responds
 
