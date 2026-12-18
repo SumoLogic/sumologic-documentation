@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.4.0  
 Updated: December 18, 2026***
 
-Amazon Athena is a cloud-based service that enables you to run SQL queries on data stored in Amazon S3 without the need to set up any infrastructure. It is a serverless, pay-per-query service that makes it easy to analyze large amounts of data.
+[Amazon Athena](https://docs.aws.amazon.com/athena/) is a cloud-based service that enables you to run SQL queries on data stored in Amazon S3 without the need to set up any infrastructure. It is a serverless, pay-per-query service that makes it easy to analyze large amounts of data.
   
 * **Run Query** *(Enrichment)* - Runs an SQL query in Amazon Athena, waits for it to finish (up to 800 seconds), and returns the first page of its results. Use this action for short queries during triage. For long-running queries, use **Start Query** followed by **Get Query Results** or **Check Run Query Status**.
 * **Check Run Query Status** *(Scheduled)* - Checks the state of an Amazon Athena query by its query execution ID every minute for up to 30 minutes. It returns the first page of results when the query succeeds. Use it after **Start Query** for long-running queries. If more rows exist, it returns a `NextToken` for use with **Get Query Results**.
