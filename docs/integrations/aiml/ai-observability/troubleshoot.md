@@ -57,7 +57,7 @@ Raise `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` in your application.
 
 Both OpenTelemetry and OpenLLMetry are enabled. Remove one.
 
-### MCP Observability is empty
+### MCP dashboard is empty
 
 Your MCP server or client is not exporting spans. Install the OpenTelemetry packages, set `OTEL_EXPORTER_OTLP_ENDPOINT`, and start it with `opentelemetry-instrument`. See [Send MCP traces to Sumo Logic](/docs/integrations/aiml/ai-observability/send-mcp-traces-to-sumo-logic).
 
@@ -69,7 +69,7 @@ Only client spans are arriving, for example because you call a third-party MCP s
 
 Expected when both the MCP client and server send traces: each call has a client span and a server span. Set the `span_kind` filter to one side.
 
-### The session_id filter is empty on MCP Observability
+### The session_id filter is empty on the MCP dashboard
 
 `mcp.session.id` is set only on session-based protocol versions over Streamable HTTP. stdio and stateless protocol versions have no session ID.
 

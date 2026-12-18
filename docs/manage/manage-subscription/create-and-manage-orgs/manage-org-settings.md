@@ -68,16 +68,19 @@ You can only delete an organization for Free and Trial accounts.
 
 ## Manage features
 
-As an account owner or administrator, you can manage feature availability for your child organizations directly from the Organizations UI. This lets you opt in or opt out of specific Sumo Logic features without needing to contact Sumo Logic support.
+As an account owner or administrator, you can opt in or opt out of specific Sumo Logic features without needing to contact Sumo Logic support. You can do this in two ways:
 
-Features available for self-service management are controlled by Sumo Logic. Only features that have been made available for your enablement appear in the **Manage Features** list. Features may be:
+* **Your own org**. Go to **Administration** > **Account** > **Feature Management**. This page is available to every org, including standalone orgs and MSSP parent and child orgs. Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management).
+* **Child orgs of a parent org**. The **Organizations** tab is available only to parent orgs. From the parent org, go to **Organizations** > **Manage Accounts**, select the child org, and click **Manage Features**. Follow the steps below.
+
+Features available for self-service management are controlled by Sumo Logic. Only features that have been made available for your enablement appear in the feature list. Features may be:
 
 - **Opt-in**. You can explicitly enable them for one or more child organizations.
 - **Opt-out**. You can disable them for child organizations that do not require them.
 
 ### Opt in to a feature
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**.
 1. Click the child organization you want to manage. A details pane opens on the right.
 1. In the details pane, click the **More Actions** dropdown and select **Manage Features**. Or, scroll down the details pane to the **Features** section and select **Manage Features**.
 1. In the **Manage Features** panel, toggle next to the feature you want to enable.
@@ -85,7 +88,7 @@ Features available for self-service management are controlled by Sumo Logic. Onl
 
 ### Opt out of a feature
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**.
 1. Click the child organization you want to manage. A details pane opens on the right.
 1. In the details pane, click the **More Actions** dropdown and select **Manage Features**. Or, scroll down the details pane to the **Features** section and select **Manage Features**.
 1. In the **Manage Features** panel, toggle next to the feature you want to disable.
@@ -155,7 +158,7 @@ But if you are user with only **View Organizations** capability you can see the 
 
 Follow the steps below to manage access to the child org:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**. 
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**. 
 1. Click the child org for which you want to restrict the access.
 1. In the right hand pane, click **More Actions** dropdown and select **Manage Access**.<br/><img src={useBaseUrl('img/manage/subscriptions/child-org-manage-access-button.png')} alt="Child Org Manage Access Button" style={{border: '1px solid gray'}} width="400"/>
 1. When prompted, select the users and assign their respective roles for the selected child organization. This allows parent-organization administrators to manage default role assignments for users who access child organizations through SSO. Administrators can either assign a single role to all users or assign roles individually:
@@ -166,7 +169,7 @@ Follow the steps below to manage access to the child org:
 
 Follow the below steps to view the child orgs access details:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Account**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Organizations** select **Manage Account**. You can also click the **Go To...** menu at the top of the screen and select **Manage Account**. 
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Organizations > Manage Accounts**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Organizations**, and then select **Manage Accounts**. You can also click the **Go To...** menu at the top of the screen and select **Manage Accounts**. 
 1. Click the child org for which you want to view the access details.
 1. Scroll down in the right pane to the **Access Control** section. You can see one among the following:
      - **All users in the organization have Administrator access**. This will be displayed if the selected child org is configured with custom role for all users.

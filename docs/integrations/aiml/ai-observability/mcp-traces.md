@@ -8,7 +8,7 @@ keywords:
   - mcp
   - model context protocol
   - opentelemetry
-description: Learn how to send MCP server and client traces to Sumo Logic with OpenTelemetry, so the AI Observability MCP Observability dashboard shows your data.
+description: Learn how to send MCP server and client traces to Sumo Logic with OpenTelemetry, so the AI Observability MCP dashboard shows your data.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -19,7 +19,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/observability/ai-observability/AI-Observability-icon.png')} alt="AI Observability icon" width="60"/>
 
-The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every MCP request, so you do not change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP Observability** dashboard.
+The MCP Python SDK has built-in OpenTelemetry tracing. It creates a span for every MCP request, so you do not change your MCP server or client code. To send these spans to Sumo Logic, install the OpenTelemetry exporter and start your server and client with `opentelemetry-instrument`. The spans populate the **AI Observability - MCP** dashboard.
 
 Each MCP call produces two spans in the same trace:
 
@@ -108,7 +108,7 @@ When your agent also sends LLM traces with [OpenTelemetry](/docs/integrations/ai
 |:--|:--|
 | Overview, Token Usage, Cost Analytics, Performance and Latency | The agent's LLM calls. |
 | Agent and Workflow Intelligence | The agent's tool calls, counted once. Use **Agent Runs** for one row per run, and **Trace Explorer** for every step of a run, including MCP and database calls. |
-| MCP Observability | The MCP client and server spans. |
+| MCP | The MCP client and server spans. |
 
 To follow one run across dashboards, set the `trace_id` filter to its trace ID. The `conversation_id` filter does not apply to MCP spans, because they do not carry `gen_ai.conversation.id`.
 
@@ -122,7 +122,7 @@ _index=_trace_spans "mcp.method.name"
 | count by service, kind, mcp_method, tool_name, error_type, statuscode
 ```
 
-You should see one row per service, span kind, and MCP method. Then open the **AI Observability - MCP Observability** dashboard and select your service in the `service` filter.
+You should see one row per service, span kind, and MCP method. Then open the **AI Observability - MCP** dashboard and select your service in the `service` filter.
 
 ## Additional resources
 

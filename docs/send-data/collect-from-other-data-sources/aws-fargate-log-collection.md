@@ -63,7 +63,7 @@ You need to create a new task definition with a Log Router based on a *FluentBi
 
 Before creating the task definition, replace the following values in the sample JSON:
 
- * **ECS Task IAM Role**: Create a new role called [ecs_task_iam_role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html).
+ * **IAM roles**: Create the task execution role and the task role. See [IAM roles](#iam-roles).
  * **AWS Fluent Bit Image**: The default image is **amazon/aws-for-fluent-bit:latest**. The default image is hosted on [Docker Hub](https://hub.docker.com/r/amazon/aws-for-fluent-bit). We recommend that you use this image but in case you want to use another, we recommend using the region specific [Amazon ECR](https://aws.amazon.com/ecr/) image repositories, as they provide higher availability.
  * **Sumo Logic `<endpoint>` and `<token>`**: The endpoint and token need to be extracted from the HTTP Source Address URL you generated in [Step 1](#step-1-add-a-hosted-collector-and-http-source). 
 
@@ -87,6 +87,31 @@ https://endpoint3.collection.us2.sumologic.com/receiver/v1/http/ExampleToken5Uil
              "tls.verify": "off",
              "Format": "json_lines"      }
 ```
+
+##### IAM roles
+
+A Fargate task uses two separate IAM roles:
+
+| Role | Task definition field | Used by | Purpose |
+|:--|:--|:--|:--|
+| Task execution role (`ecsTaskExecutionRole`) | `executionRoleArn` | Amazon ECS, before the containers start | Pulls images, sends the log router's logs to CloudWatch (if used), and reads secrets (if used) |
+| Task role (`ecs_task_iam_role`) | `taskRoleArn` | Your application containers | Gives your code permission to call AWS APIs. Sending logs to Sumo Logic needs no permissions, so this role can have no policies. |
+
+Both roles have the same trust relationship (`ecs-tasks.amazonaws.com`), which the **Elastic Container Service Task** use case sets for you.
+
+To create the task execution role:
+
+1. Open the [IAM console](https://console.aws.amazon.com/iam/) and click **Roles** > **Create role**.
+1. For **Trusted entity type**, select **AWS service**.
+1. For **Use case**, select **Elastic Container Service** > **Elastic Container Service Task**. Click **Next**.
+1. Search for and select the managed policy **AmazonECSTaskExecutionRolePolicy**. Click **Next**.
+1. Enter the role name `ecsTaskExecutionRole` and click **Create role**.
+
+To create the task role:
+
+1. Click **Create role** again, then select **AWS service** > **Elastic Container Service** > **Elastic Container Service Task**.
+1. Do not select any permission policies. Click **Next**.
+1. Enter the role name `ecs_task_iam_role` and click **Create role**.
 
 ##### Source category 
 
@@ -113,11 +138,11 @@ The sample JSON creates an [*httpd*](https://httpd.apache.org/) application cont
         "logConfiguration": {
 ```
 
-##### CloudWatch group
+##### CloudWatch group (optional)
 
-In the sample JSON we've provided, the [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) Log Router container is configured to send its own logs to the CloudWatch group **"awslogs-ecs-fargate-sumo”**. We recommended you send the FireLens logs to CloudWatch to debug Fluent Bit Issues.
+By default, the sample JSON sends the [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) log router's own logs to the CloudWatch log group **awslogs-ecs-fargate-sumo**. Your application logs go directly from FireLens to Sumo Logic and do not use CloudWatch. Sending the log router's logs to CloudWatch is recommended for debugging Fluent Bit, but it is not required.
 
-If you would like to keep this configuration, then create a [log group](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) named **“awslogs-ecs-fargate-sumo”** in **us-west-1**. Also replace the [task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) if it is named other than the default **“executionRoleArn”** and populate the **account id** shown in bold in the following example:
+To keep this configuration, create a [log group](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html) named **awslogs-ecs-fargate-sumo** in the same Region as your task, and keep the `executionRoleArn`. See [IAM roles](#iam-roles) to create the role. Replace `<account_id>` with your AWS account ID in the following example. If your task execution role has a different name, update it as well.
 
 ```
 "executionRoleArn":
@@ -137,8 +162,10 @@ You can also create a log group with a different name. To do this, update the t
         }
 ```
 
+To send logs only to Sumo Logic, delete the whole `logConfiguration` block from the `log_router` container (both `logDriver` and `options`). Keep `firelensConfiguration` on the log router, and keep the `awsfirelens` `logConfiguration` on your application container. Without this block, no CloudWatch log group is created or needed, and the task execution role needs no CloudWatch Logs permissions.
+
 :::note
-You can choose not to send the FireLens container logs to CloudWatch by deleting the entire **options** block shown  from the JSON; this will not impact your ability to send logs to Sumo Logic. The [task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) executionRoleArn is also required for the awslogs logdriver. This can also be removed if this logdriver is not used.
+The [task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) (`executionRoleArn`) is required if the task uses the `awslogs` log driver, pulls images from a private Amazon ECR repository, or reads secrets from AWS Secrets Manager or Systems Manager Parameter Store. If you use none of these, you can omit it.
 :::
 
 #### Other properties
@@ -155,16 +182,27 @@ aws ecs register-task-definition --region us-west-1 --cli-input-json  file://htt
 
 ##### Launch the service
 
-You will use the following command syntax to launch the service. The command requires subnets and the security groups for the service.  You will need to substitute the cluster VPC, subnet, and security group variables with real values for your environment. You can determine your cluster VPC, subnets, and associated security group from the AWS console.
+Run the following command on a single line. Replace the values in angle brackets with your own.
 
 ```bash
-aws ecs create-service   --cluster fargate-ecs-firelens-cluster       
---service-name firelens-sumologic-fargate    --task-definition firelens-sumologic-fargate:1   
---desired-count 1   --region us-west-1   --launch-type "FARGATE"   --network-configuration
-"awsvpcConfiguration={subnets=[subnet-1,subnet-2],securityGroups=[sg-1],assignPublicIp=ENABLED}"
+aws ecs create-service --cluster <cluster-name> --service-name <service-name> --task-definition firelens-sumologic-fargate:<revision> --desired-count 1 --region <region> --launch-type FARGATE --network-configuration "awsvpcConfiguration={subnets=[<subnet-id-1>,<subnet-id-2>],securityGroups=[<security-group-id>],assignPublicIp=ENABLED}"
 ```
 
-You can use the following command to determine the security group for the VPC ID:
+| Field | Replace with | Where to find it |
+|:--|:--|:--|
+| `<cluster-name>` | The ECS cluster that runs the service. It must already exist. | ECS console, **Clusters** |
+| `<service-name>` | A name for the service, for example `firelens-sumologic-fargate`. | You choose it |
+| `<revision>` | The revision number returned by `register-task-definition`. | ECS console, **Task definitions** |
+| `<region>` | The Region where you registered the task definition. | Must match the task definition |
+| `<subnet-id-1>,<subnet-id-2>` | One or more subnet IDs from the cluster's VPC. Do not add spaces between them. | VPC console, **Subnets** |
+| `<security-group-id>` | A security group in the same VPC. It must allow outbound TCP 443. | VPC console, **Security groups** |
+| `assignPublicIp` | `ENABLED` for a public subnet. Use `DISABLED` in a private subnet with a NAT gateway. | Depends on your network |
+
+:::note
+The subnet needs a route to the internet (an internet gateway or a NAT gateway). Otherwise the log router cannot reach Sumo Logic.
+:::
+
+You can use the following command to determine the security group for the VPC ID:
 
 ```
 aws ec2 describe-security-groups --filters Name=vpc-id,Values=VPC_ID --region us-west-1

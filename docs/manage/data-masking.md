@@ -22,6 +22,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Data masking dynamically redacts sensitive values from your log data at query time. Logs are stored unmasked, and what each user sees depends on their role. The **Data Masking** page gives you one place to create, review, and manage masking rules across your organization, so sensitive information stays hidden from users who should not see it.
 
+An administrator turns data masking on or off for your organization with the **Data Masking** toggle in **Administration** > **Account** > **Feature Management**. The page is available to any user with the Administrator role or the **Manage Organization Settings** permission. Learn more about [Feature Management](/docs/dojo-ai/about/#feature-management).
+
 ## How does data masking work?
 
 :::tip
