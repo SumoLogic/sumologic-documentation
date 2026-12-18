@@ -1202,6 +1202,7 @@ For bucket_details (used with Kinesis Firehose Logs Source):
 
 * If `create_bucket` is `false`, provide a name of an existing S3 bucket where you would like to store cw logs. If this is empty, a new bucket will be created.
 * If `create_bucket` is `true`, the script creates a bucket, the name of the bucket has to be unique; this is achieved internally by generating a random-id and then post-fixing it to the "aws-observability-" string.
+* `enable_s3_auto_replay` (optional, default `true`). Configures S3 auto replay on the Kinesis Firehose Log Source, so that Sumo Logic ingests the logs that Kinesis Firehose failed to deliver and stored in this bucket (under `http-endpoint-failed/`). The module creates an IAM role that Sumo Logic assumes to read the bucket, and uses `sumologic_organization_id` for the role's trust policy. Set it to `false` to turn replay off. Failed objects are not deleted from the bucket after they are ingested. For details, see [Failed logs bucket for the Kinesis Firehose Log Source](/docs/observability/aws/deploy-use-aws-observability/v3.1.0/before-you-deploy/#failed-logs-bucket-for-the-kinesis-firehose-log-source).
 
 For `lambda_log_forwarder_config` (used with Lambda Log Forwarder):
 
@@ -1218,6 +1219,7 @@ For `lambda_log_forwarder_config` (used with Lambda Log Forwarder):
  "bucket_details": {
    "bucket_name": "aws-observability-random-id",
    "create_bucket": true,
+   "enable_s3_auto_replay": true,
    "force_destroy_bucket": true
  },
  "description": "This source is created using Sumo Logic terraform AWS Observability module to collect AWS Cloudwatch Logs.",
@@ -1243,6 +1245,7 @@ cloudwatch_logs_source_details = {
  "bucket_details": {
    "bucket_name": "aws-observability-cw-logs",
    "create_bucket": true,
+   "enable_s3_auto_replay": true,
    "force_destroy_bucket": true
  },
  "description": "This source is created using Sumo Logic terraform AWS Observability module to collect AWS Cloudwatch Logs.",
