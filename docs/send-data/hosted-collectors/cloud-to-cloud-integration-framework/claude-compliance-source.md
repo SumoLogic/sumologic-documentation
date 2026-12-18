@@ -162,9 +162,9 @@ This error can occur due to the following reasons:
 
 ### Transcript page read limit exceeded
 
-If the source encounters the `transcript_page_read_limit_exceeded` error, please contact the Anthropic Support team directly. The source has already implemented the approach recommended by Anthropic to handle this error.
+If the source encounters the `transcript_page_read_limit_exceeded` error, contact the Anthropic support team. The source already implements the approach Anthropic recommends for this error.
 
-For more information, refer to [Anthropic's documentation: Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large).
+For more information, see [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) in the Anthropic documentation.
 
 ## FAQ
 
