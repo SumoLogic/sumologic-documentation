@@ -11,7 +11,8 @@ Updated: December 18, 2026***
 
 Amazon Athena is a cloud-based service that enables you to run SQL queries on data stored in Amazon S3 without the need to set up any infrastructure. It is a serverless, pay-per-query service that makes it easy to analyze large amounts of data.
   
-* **Run Query** *(Enrichment)* - Runs the SQL query statements contained in the query, waits for the query to finish (up to 30 minutes), and returns the results.
+* **Run Query** *(Enrichment)* - Runs an SQL query in Amazon Athena, waits for it to finish (up to 800 seconds), and returns the first page of its results. Use this action for short queries during triage. For long-running queries, use **Start Query** followed by **Get Query Results** or **Check Run Query Status**.
+* **Check Run Query Status** *(Scheduled)* - Checks the state of an Amazon Athena query by its query execution ID every minute for up to 30 minutes. It returns the first page of results when the query succeeds. Use it after **Start Query** for long-running queries. If more rows exist, it returns a `NextToken` for use with **Get Query Results**.
 * **Start Query** *(Enrichment)* - Start a query execution.
 * **Get Query Execution** (*Enrichment*) - Returns the details of a single query execution or a list of up to 50 query executions.
 * **Get Query Results** *(Enrichment)* - Streams the results of a single query execution specified by the Query Execution ID. Supports pagination with the optional **Limit** field (up to 1,000) and the `NextToken` output.
@@ -109,7 +110,7 @@ Local [Automation Bridge](/docs/platform-services/automation-service/automation-
 
 | Version | Date | Description |
 |:--|:--|:--|
-| v1.4.0 | December 18, 2026 | <ul><li>Added the optional **Limit** field and a `NextToken` output for pagination to the **List Databases**, **List Workgroups**, **List Table Metadata**, and **Get Query Results** actions.</li><li>Added input validation, clearer error messages, and field hints to all actions.</li></ul> |
+| v1.4.0 | December 18, 2026 | <ul><li>Added the optional **Limit** field and a `NextToken` output for pagination to the **List Databases**, **List Workgroups**, **List Table Metadata**, and **Get Query Results** actions.</li><li>Added the **Check Run Query Status** action for queries that may take longer than 15 minutes.</li><li>Added input validation, clearer error messages, and field hints to all actions.</li></ul> |
 | v1.3 | July 23, 2026 | Resolved an issue where the integration fails due to deprecated dependency warnings. |
 | v1.2 | July 29, 2025 | Added support for IAM role authentication. Users can now authenticate using an AWS IAM Role in addition to access key–based authentication. |
 | v1.1 | June 15, 2023 | Updated the integration with Environmental Variables. |
