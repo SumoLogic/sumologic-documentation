@@ -37,6 +37,10 @@ When you run `terraform destroy`, the module removes the same three fields from 
 * The AWS credentials used by the `aws` provider must allow `ec2:DescribeInstances`.
 * A Sumo Logic access ID and key that can read and update sources, and run metrics queries. For more information, see [Access Keys](/docs/manage/security/access-keys).
 
+:::note
+The module finds Host Metrics sources through the `InstanceId` tag on the host metrics. A [Host Metrics source on an Amazon EC2 instance](/docs/send-data/installed-collectors/sources/host-metrics-source/#host-metrics-source-on-ec2-instances) adds this tag, along with the instance type, availability zone, region, and account ID, automatically. If the metrics from your source do not carry `InstanceId`, the module does not find the source, and `terraform apply` succeeds without adding any fields. See [Troubleshooting](#troubleshooting).
+:::
+
 ## Add fields to Host Metrics sources
 
 The option is off by default. To turn it on, set `add_fields_to_host_metrics_sources` to `true`.
@@ -136,5 +140,6 @@ When the fields are removed, the module uses the list of EC2 instances stored wh
 ## Troubleshooting
 
 * **The apply succeeds but the fields are not added.** No Host Metrics source sent data for your running instances in the last hour. Check that the installed collector is running and the source is receiving data, then change `host_metrics_fields_version` and run `terraform apply` again. To check, run the metrics query `_contentType=HostMetrics InstanceId=<instance-id>` in Sumo Logic.
+* **The host metrics have no `InstanceId` tag.** The module cannot find a source whose metrics do not carry `InstanceId`, so the apply succeeds without adding any fields. To check, run `_contentType=HostMetrics _collector=<collector-name>` in Sumo Logic and look at the dimensions of the results. If `InstanceId` is missing, the source may have been created before the installed collector finished loading the instance's EC2 metadata. A source created within seconds of the collector registering had no `InstanceId`, while one created three minutes later did. Recreate the source a few minutes after the collector has started, wait for new metrics to arrive, then change `host_metrics_fields_version` and run `terraform apply` again.
 * **`ModuleNotFoundError: No module named 'sumologic'`.** Install the Python package with `pip3 install sumologic-sdk` on the machine running Terraform.
 * **Terraform does not show the script output.** Terraform hides the output of the script because the Sumo Logic access key, which is passed to the script, is marked as sensitive. Open the source in Sumo Logic, under **Manage Data** > **Collection** > **Collection**, to confirm that the fields were added.
