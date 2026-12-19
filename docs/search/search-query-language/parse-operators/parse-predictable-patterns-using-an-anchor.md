@@ -23,10 +23,10 @@ This topic describes how to use the parse anchor UI tool to add parsing to a que
 
 ## Rules
 
-* User-created fields, such as extracted or parsed fields, can be named using alphanumeric characters and underscores (`_`). Fields must start with an alphanumeric character. 
+* User-created fields, such as extracted or parsed fields, can be named using alphanumeric characters and underscores (`_`). Fields need to start with an alphanumeric character. 
 * If no field is specified, the entire text of incoming messages is used.
-* A wildcard is used as a placeholder for the extracted field. Wildcards must be separated by a space or other character. `**` is not valid. Use a different parse operator, like [parse regex](parse-variable-patterns-using-regex.md) instead.
-* The number of wildcards in the pattern string must match the number of variables.
+* A wildcard is used as a placeholder for the extracted field. Wildcards need to be separated by a space or other character. `**` is not valid. Use a different parse operator, like [parse regex](parse-variable-patterns-using-regex.md) instead.
+* The number of wildcards in the pattern string need to match the number of variables.
 * Multiple extractions are allowed for a single parse operator.
 * Characters quoted with double quotes (not single quotes) are string literals. Use a backslash to escape double quotes in the string. For example: `| parse "\"tier\" : *," as tier`
 
@@ -79,7 +79,7 @@ Sample log message:
 Aug 2 04:06:08: host=10.1.1.124: local/ssl2 notice mcpd[3772]: User=jsmith@demo.com: severity=warning: 01070638:5: Pool member 172.31.51.22:0 monitor status down.
 ```
 
-In the following examples, the start_anchor is **"user="** and the stop_anchor is **":"**, which ends the email address. The asterisk (`*`) is the glob representing the parsed term. The examples create a new field for each message named **"user"** and that field will contain the value of the email address, in this case `jsmith@demo.com`.
+In the following examples, the start_anchor is **"user="** and the stop_anchor is **":"**, which ends the email address. The asterisk (`*`) is the glob representing the parsed term. The examples create a new field for each message named **"user"** and that field contains the value of the email address, in this case `jsmith@demo.com`.
 
 ```sumo
 ... | parse "user=*:" as user 
@@ -91,9 +91,9 @@ The parse operator also allows you to extract multiple fields in one command:
 ... | parse "user=*: severity=*:" as user, severity | ... 
 ```
 
-This example creates two fields from the sample log message: `user=jsmith@demo.com` and `severity``=warning`.
+This example creates two fields from the sample log message: `user=jsmith@demo.com` and `severity=warning`.
 
-### Name Fields with Special Characters
+### Name fields with special characters
 
 You can create field names that contain special characters, for example, spaces, dashes, and backslashes or forward slashes, using the following syntax:
 
@@ -101,19 +101,19 @@ You can create field names that contain special characters, for example, spaces,
 ... | parse \<string\>" as %\<field name with special character\>"
 ```
 
-For example, this query will allow you to parse the phrase "Class ID", including the space:
+For example, this query lets you parse the phrase "Class ID", including the space:
 
 ```sumo
 ... | parse "[Classification:*]" as %"Class ID"
 ```
 
-Special characters in field names are not permitted with Regex parsing. You must rename the field after parsing.
+Special characters in field names are not permitted with regex parsing. You need to rename the field after parsing.
 
 Example: `extract "\[Classification:(?<class_id>.*)\]" | class_id as %"Class ID"`
 
-### Use Line Breaks as an Anchor
+### Use line breaks as an anchor
 
-If your logs are delivered in a multi-line format, you may want to parse up until a line break in the message. In order to do so, use the following regular expressions as a stop anchor on the line break: 
+If your logs are delivered in a multiline format, you might want to parse up until a line break in the message. To do so, use the following regular expressions as a stop anchor on the line break: 
 
   Linux logs:    `\n `  
   Windows logs:    `\r`

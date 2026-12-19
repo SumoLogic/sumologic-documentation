@@ -14,11 +14,11 @@ Finds the standard deviation value for a distribution of numerical values within
 
 ## Rules
 
-* Creates field named **`_stddev`**
+* Creates a field named **`_stddev`**
 
 ## Example
 
-You can use the query below to view the standard deviation of time delay, along with the average of time delay, max delay, and the min delay for a Source. You can use this query to troubleshoot large message time, receipt time, and searchable time discrepancies.
+You can use the following query to view the standard deviation of time delay, along with the average of time delay, max delay, and the min delay for a source. You can use this query to troubleshoot large message time, receipt time, and searchable time discrepancies.
 
 ```sumo
 _source=CollectD
@@ -29,7 +29,7 @@ _source=CollectD
 
 <img src={useBaseUrl('img/search/searchquerylanguage/group-aggregate-operators/stddev.png')} alt="Avg results" style={{border: '1px solid gray'}} width="600" />
 
-When you calculate the standard deviation of more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `stddev` fields. See this example:
+When you calculate the standard deviation of more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `stddev` fields. See this example:
 
 ```sumo
 _sourceCategory="OS/Windows"

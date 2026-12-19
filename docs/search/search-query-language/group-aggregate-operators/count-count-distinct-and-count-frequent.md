@@ -50,13 +50,13 @@ The same example above with an alias field name, `countOfPort`, and an addition
 | sort by countOfPort
 ```
 
-When you want to count more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `_count` fields.
+When you want to count more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `_count` fields.
 
 ## count_distinct
 
 Counts only distinct occurrences of the value of a field being counted within the time range analyzed.
 
-An empty value still counts as a unique value and will be counted.
+An empty value still counts as a unique value and is counted.
 
 ### Syntax
 
@@ -64,7 +64,7 @@ An empty value still counts as a unique value and will be counted.
 
 ### Rules
 
-* Creates field named `_count_distinct`
+* Creates a field named `_count_distinct`
 
 ### Examples
 
@@ -88,11 +88,11 @@ The approximation algorithm uses a relative error parameter of 2%, for example:
 * 95% of the time, results are within +/- 4%.
 * 99% of the time, results are within +/- 6%.
 
-So for example, if the true count of distinct items is 1,000, the result returned by the approximation algorithm is between 950 and 1050 about 95% of the time.
+So for example, if the true count of distinct items is 1,000, the result returned by the approximation algorithm is between 950 and 1,050 about 95% of the time.
 
 The error parameter value is important to making the `count_distinct` function return results quickly and in a scalable way.
 
-Also, note that when you want to count the distinct occurrences of more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `_count_distinct` fields. See this example:
+Also, note that when you want to count the distinct occurrences of more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `_count_distinct` fields. See this example:
 
 ```sumo
 _sourceCategory=PaloAltoNetworks
@@ -105,7 +105,7 @@ The `count_frequent` function can be used in cases where you want to identify th
 
 The `count_frequent` function is followed immediately by one or more field names.
 
-You can use the `count_frequent` operator in Dashboard queries, but the number of results returned is limited to the top 100 most frequent results. All results are available when the search is run on the **Search** page, but only the top 100 are displayed in the Panel.
+You can use the `count_frequent` operator in dashboard queries, but the number of results returned is limited to the top 100 most frequent results. All results are available when the search is run on the **Search** page, but only the top 100 are displayed in the panel.
 
 ### Syntax
 
@@ -113,7 +113,7 @@ You can use the `count_frequent` operator in Dashboard queries, but the number
 
 ### Rules
 
-* Creates field named `_approxcount`
+* Creates a field named `_approxcount`
 * Cannot be used with other aggregating functions like `sum` or `avg`
 * Sort is built into the query and defaults to a most-to-least order
 

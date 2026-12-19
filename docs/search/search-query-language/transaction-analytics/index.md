@@ -8,7 +8,7 @@ import MobotCallout from '../../../reuse/mobot-callout.md';
 
 <MobotCallout/>
 
-Transaction Analytics provides insight into correlated events helping you identify issues and visualize the flow of data. There are a few operators that group your logs based on transaction information that you provide.
+Transaction Analytics provides insight into correlated events, helping you identify issues and visualize the flow of data. There are a few operators that group your logs based on transaction information that you provide.
 
 * **Merge** combines data based on a specified strategy. You can merge groups created by Transactionize. 
 * **Transaction** groups logs by defined states that have a unique identifier. You have the option to group transactions by states or their flow (latency). This operator supports further aggregation and can show your transactions in a flow chart. There is a 10,000 group limit.
@@ -16,7 +16,7 @@ Transaction Analytics provides insight into correlated events helping you identi
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -34,7 +34,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/search-query-language/transaction-analytics/flow-diagrams')}><img src={useBaseUrl('img/icons/operations/analytics.png')} alt="Analytics icon" width="40"/><h4>Flow Diagrams</h4></a>
-  <p>Flow Diagrams can show the flow within a distributed system.</p>
+  <p>Flow diagrams can show the flow within a distributed system.</p>
   </div>
 </div>
 <div className="box smallbox card">

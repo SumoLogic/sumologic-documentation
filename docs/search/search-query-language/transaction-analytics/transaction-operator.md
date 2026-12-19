@@ -5,13 +5,13 @@ title: Transaction Operator
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-No matter what type of data you are analyzing, from tracking website sign ups, to e-commerce data, to watching system activity across a distributed system, the transaction operator can be used in a variety of use cases. Ultimately, data is always ordered, at least by timestamp. But during analysis, the transaction operator can process otherwise unordered data and produce results using ordered data (data that has an ordered flow).
+No matter what type of data you are analyzing, from tracking website sign-ups, to e-commerce data, to watching system activity across a distributed system, the transaction operator can be used in a variety of use cases. Ultimately, data is always ordered, at least by timestamp. But during analysis, the transaction operator can process otherwise unordered data and produce results using ordered data (data that has an ordered flow).
 
-For example, if you operated a retail website, you'd use the transaction operator to track your customer's movements through the log events that determine the states of their transaction, such as login, cart, payment, and checkout. From the results of your query, you'd visualize your customers as they move or "flow" through the site as a [Flow Diagram](flow-diagrams.md), and identify any problems, such as a drop-off at the payment state, which prevents them from completing their purchase.
+For example, if you operated a retail website, you would use the transaction operator to track your customers' movements through the log events that determine the states of their transaction, such as login, cart, payment, and checkout. From the results of your query, you would visualize your customers as they move or "flow" through the site as a [flow diagram](flow-diagrams.md), and identify any problems, such as a drop-off at the payment state, which prevents them from completing their purchase.
 
 The transaction operator requires:
 
-* **One or more transaction IDs to group related log messages together.** You could use session IDs, IPs, username, email, or any other unique IDs that are relevant to your query. You will define transaction IDs in a query. The transaction IDs are extracted using operators such as [parse](/docs/search/search-query-language/parse-operators/parse-predictable-patterns-using-an-anchor) and [parse regex](/docs/search/search-query-language/parse-operators/parse-variable-patterns-using-regex).
+* **One or more transaction IDs to group related log messages together.** You could use session IDs, IPs, username, email, or any other unique IDs that are relevant to your query. You define transaction IDs in a query. The transaction IDs are extracted using operators such as [parse](/docs/search/search-query-language/parse-operators/parse-predictable-patterns-using-an-anchor) and [parse regex](/docs/search/search-query-language/parse-operators/parse-variable-patterns-using-regex).
 * **Mapping from a log message to a state.** Specify the mapping from a log message to a state through the syntax of the [matches](/docs/search/search-query-language/search-operators/matches) operator, or through fields that are already parsed.
 
 ## Syntax
@@ -26,7 +26,7 @@ States act as matching statements, searching your log for that specific state. T
 2018-02-15 13:00:28,799 -0800 INFO  [hostId=nite-spark-app-1] [module=sumo-app] [localUserName=sumo-app] [logger=sumo.app.SumoAppSearchSessionProtocolHandler] [thread=DTP-soa.sumo-app-soa.SearchSessionProtocol-32] [auth=Customer:0000000000000111:0000000000000111:0000000000000111:false:DefaultSumoSystemUser:-1:UNKNOWN] [sessionId=B6C329D84D1E37C6] [customer=0000000000000111] [remotemodule=sumo-app] Starting session B6C329D84D1E37C6
 ```
 
-you'd specify the state as a matching statement on the `sessionId` like this:
+you would specify the state as a matching statement on the `sessionId` like this:
 
 ```sumo
 | transaction on sessionid with "* Starting session *" as init
@@ -88,13 +88,13 @@ The state is the text in the field.
 
 Once states have been defined for ordered data, you can use them to order data using the fromstate and tostate arguments, described in the next section.
 
-## Ordered vs Unordered data
+## Ordered versus unordered data
 
-When used with ordered data, you can monitor the transition between two distinct states, allowing you to build a Flow Diagram to visually represent the transitions a transaction goes through, and the number of transactions between transitions. On unordered data, you can use the transaction operator to build a table of results.
+When used with ordered data, you can monitor the transition between two distinct states, allowing you to build a flow diagram to visually represent the transitions a transaction goes through, and the number of transactions between transitions. On unordered data, you can use the transaction operator to build a table of results.
 
-The difference between ordered and unordered data is the flow (order) that you define in a transaction query. Both types of data require you to define states. Ordered data is returned when specifying `results by flow` by referring to the latency between states. There will be a `latency` field generated by the operator that provides the milliseconds between states. 
+The difference between ordered and unordered data is the flow (order) that you define in a transaction query. Both types of data require you to define states. Ordered data is returned when specifying `results by flow` by referring to the latency between states. The operator generates a `latency` field that provides the milliseconds between states. 
 
-Below you will see two nearly identical queries. On the left, unordered data is searched, and the results are displayed in a table. On the right, by adding **results by flow** as well as counting the max latency between each **fromstate** and **tostate**, we can build a [Flow Diagram](flow-diagrams.md).
+The following are two nearly identical queries. On the left, unordered data is searched, and the results are displayed in a table. On the right, by adding **results by flow** as well as counting the max latency between each **fromstate** and **tostate**, we can build a [flow diagram](flow-diagrams.md).
 
 <Tabs
   groupId="order-unorder"
@@ -150,7 +150,7 @@ _sourceCategory=oursite
 
 Since transaction operator queries are constrained by a time window, some transactions may be cut off if they occur near the edges of the time window. It is possible to filter them out using the fringe argument.
 
-If `tw` is the time window for a query, then transactions that satisfy the following will be filtered out:
+If `tw` is the time window for a query, then transactions that satisfy the following are filtered out:
 
 * ends in \[tw.start, tw.start + fringe)
 * starts in (tw.end - fringe, tw.end\]
@@ -168,15 +168,15 @@ results by transactions
 
 ## Limitations
 
-For ordered data, there is a group limit of 10,000. The transaction operator uses a least recently used scheme to phase out transactions. So when this limitation is reached, the transactions that are included in the results are not the first 10,000 transactions, but the 10,000 most-frequently used transactions. This is due to the fact that some earlier transactions have ended prematurely, as stated in the following error.
+For ordered data, there is a group limit of 10,000. The transaction operator uses a least recently used scheme to phase out transactions. So when this limitation is reached, the transactions that are included in the results are not the first 10,000 transactions, but the 10,000 most frequently used transactions. This is because some earlier transactions have ended prematurely, as stated in the following error.
 
 This message is displayed if you use more than 10,000 groups with the Transaction operator:
 
 `Group or memory limit exceeded, some transactions may have ended prematurely.`
 
-For unordered data, once group limit of 10,000 is reached, new transactions are ignored.
+For unordered data, once the group limit of 10,000 is reached, new transactions are ignored.
 
-## Transaction Examples
+## Transaction examples
 
 The following examples can help you understand the way transaction works.
 
@@ -198,7 +198,7 @@ sum("1") for init as initcount
 
 ### Use fields created by transaction
 
-There are two fields created by the transaction operator,  `_start_time` and `_end_time`. These fields show up as Start Time and End Time on the Aggregates tab, but you must reference them in queries using the names with underscores or we will not recognize them.
+There are two fields created by the transaction operator,  `_start_time` and `_end_time`. These fields show up as Start Time and End Time on the Aggregates tab, but you need to reference them in queries using the names with underscores or they are not recognized.
 
 :::note
 The fields are assigned a timestamp in milliseconds.
@@ -219,7 +219,7 @@ You reference the `_end_time` and `_start_time` fields to calculate the duration
 
 ### Detecting a potential e-commerce failure
 
-In this example, you'd track the states of your e-commerce site to see if there is a disconnect or drop off between two states that would indicate a potential failure.
+In this example, you would track the states of your e-commerce site to see if there is a disconnect or drop off between two states that would indicate a potential failure.
 
 Running a query similar to:
 
@@ -237,10 +237,10 @@ results by flow
 | count by fromstate, tostate
 ```
 
-could produce a Flow Diagram with normal drop-off rates at the different states: `cart`, `shipping`, `billing`, `billingVerification`, `confirmation`, and `ordershipped`.
+could produce a flow diagram with normal drop-off rates at the different states: `cart`, `shipping`, `billing`, `billingVerification`, `confirmation`, and `ordershipped`.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/transaction-analytics/ecommerce-flowchart.png')} alt="E-commerce flowchart" style={{border: '1px solid gray'}} width="800" />
 
-Now, if you ran this query and saw results as shown below, where there is a big drop-off at the verification state, you'd determine that there is likely a problem with the verification service and start an investigation.
+If you ran this query and saw the following results, where there is a big drop-off at the verification state, you would determine that there is likely a problem with the verification service and start an investigation.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/transaction-analytics/ecommerce-flowchart-missing-states.png')} alt="E-commerce flowchart missing states" style={{border: '1px solid gray'}} width="800" />

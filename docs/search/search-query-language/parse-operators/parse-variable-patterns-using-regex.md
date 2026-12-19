@@ -6,11 +6,11 @@ description: The Parse Regex operator enables you to extract nested fields and
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The Parse Regex operator (also called the `extract` operator) enables users comfortable with regular expression syntax to extract more complex data from log lines. Parse regex can be used, for example, to extract nested fields.
+The Parse Regex operator (also called the `extract` operator) lets users comfortable with regular expression syntax extract more complex data from log lines. Parse regex can be used, for example, to extract nested fields.
 
-User added fields, such as extracted or parsed fields, can be named using alphanumeric characters as well as underscores (`_`). They must start and end with an alphanumeric character.
+User-added fields, such as extracted or parsed fields, can be named using alphanumeric characters as well as underscores (`_`). They need to start and end with an alphanumeric character.
 
-For more information on Regular Expressions, see the [Perl documentation](http://perldoc.perl.org/perlre.html#Regular-Expressions). Or try the regex tester at [regex101.com](https://regex101.com/).
+For more information on regular expressions, see the [Perl documentation](http://perldoc.perl.org/perlre.html#Regular-Expressions). Or try the regex tester at [regex101.com](https://regex101.com/).
 
 ## Syntax
 
@@ -31,35 +31,35 @@ You can use the alternate term `extract`:
 * `multi`. This option allows you to parse multiple values *within* a single log message.
 
 :::note
-`parse multi` is not supported in [Field Extraction Rules (FERs)](/docs/manage/field-extractions).
+`parse multi` is not supported in [field extraction rules (FERs)](/docs/manage/field-extractions).
 :::
 
 ## Rules
 
-* Regex must be a valid JAVA or RE2 regular expression enclosed within quotes.
-* Matching is case sensitive. If any of the text segments cannot be matched, then none of the variables will be assigned.
+* Regex needs to be a valid Java or RE2 regular expression enclosed within quotes.
+* Matching is case-sensitive. If any of the text segments cannot be matched, none of the variables are assigned.
 * If no **field** is specified, then the entire text of incoming messages is used.
 * Multiple parse expressions are processed in the order they are specified. Each expression always starts matching from the beginning of the message string.
 * Multiple parse expressions can be written with shorthand using comma-separated terms.
 * Can be used with the [parse anchor](/docs/search/search-query-language/parse-operators/parse-predictable-patterns-using-an-anchor) operator.
 * Nesting named capture groups is not supported.
-* The parse regex operator only supports regular expressions that contain at least one named capturing group. We do not support regular expressions that either do not have any capturing groups or contain unnamed/numbered capturing group. See [Named Capturing Groups](https://www.regular-expressions.info/named.html) for further details.
+* The parse regex operator only supports regular expressions that contain at least one named capturing group. We do not support regular expressions that either do not have any capturing groups or contain unnamed or numbered capturing groups. See [Named capturing groups](https://www.regular-expressions.info/named.html) for further details.
 
 You can convert your normal regular expressions into named capturing groups with the following steps:  
 
-Wrap everything in parenthesis, and append `?` followed by a capturing group name enclosed within `< >`. Let's see an example below, the highlighted portions is what has been added.
+Wrap everything in parentheses, and append `?` followed by a capturing group name enclosed within `< >`. In the following example, the highlighted portions are what has been added.
 * Normal Regex: `\d{3}-[\w]*`
 * Regex with named capturing group: `(?<regex>\d{3}-[\w]*)`
 
 If your regex contains a capturing group (part of the regex is enclosed within parentheses), then you have two options:
 
-You can convert it into a non-capturing group. In this case we will not extract out that part of your regex into a Sumo Logic field. You can convert these easily by appending `?:` to the group right after the starting parenthesis.
+You can convert it into a non-capturing group. In this case, we do not extract that part of your regex into a Sumo Logic field. You can convert these easily by appending `?:` to the group right after the starting parenthesis.
 
 This approach will not work in cases where you only have non-capturing groups in your regex. You need to have at least one capturing group in your regex.
 * Normal Regex: `(abc|\d{3})`
 * Regex with non-capturing group: `(?:abc|\d{3})`
 
-If you want to extract out the value from your numbered capturing group to a named capturing group within your regex you can convert it into a named capturing group. Do this by appending a `?` and enclosing the name of the capturing group within `< >`. Sumo Logic will generate a field with the same name that is specified in the named capturing group.
+If you want to extract out the value from your numbered capturing group to a named capturing group within your regex you can convert it into a named capturing group. Do this by appending a `?` and enclosing the name of the capturing group within `< >`. Sumo Logic generates a field with the same name that is specified in the named capturing group.
 * Normal Regex: `(abc|\d{3})`
 * Regex with named capturing group: `(?<test_group>abc|\d{3})`
 
@@ -67,7 +67,7 @@ If you want to extract out the value from your numbered capturing group to a nam
 
 ### Parsing an IP address
 
-Extracting IP addresses from logs is straight-forward using a parse regex similar to:
+Extracting IP addresses from logs is straightforward using a parse regex similar to:
 
 ```sumo
 ... | parse regex "(?<ip_address>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
@@ -114,12 +114,12 @@ If you mean to also capture whether it is an `accepted` or a `denied` into an al
 ### Parse multi
 
 :::note
-`parse multi` is not supported in Field Extraction Rules.
+`parse multi` is not supported in field extraction rules.
 :::
 
 In addition to parsing a field value, the **multi** option (also called parse multi) allows you to parse multiple values *within* a single log message. This means that the **multi** keyword instructs the parse regex operator to not just look for the first value in a log message, but for all of the values, even in messages with a varying number of values. As a part of this process, the **multi** keyword creates copies of each message so that each individual value in a field can be counted.
 
-For example, in the Amazon VPC flow logs you can identify the messages with the same source and destination IP addresses using parse regex multi.
+For example, in Amazon VPC flow logs you can identify the messages with the same source and destination IP addresses using parse regex multi.
 
 ```sumo
 _sourceCategory=aws/vpc
@@ -132,7 +132,7 @@ The output looks like:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/parse-operators/ParseRegexMulti.png')} alt="Screenshot of Sumo Logic log search results. The table has columns for IP address, raw message data, and count. Each row contains detailed log information in JSON format, including fields like ingestion time, timestamp, message, event ID, and log group." style={{border: '1px solid gray'}} width="800" />
 
-### Case insensitive parse regex
+### Case-insensitive parse regex
 
 You can tell the parser to use case insensitivity by supplying the regex parameter of `(?i)`. For example, let's say we have the following log messages:
 
@@ -148,7 +148,7 @@ Use the following parse regex expression to match the "error" in the logs. The `
 | parse regex "reported:\s(?<exception>(?i)error)\s"
 ```
 
- This would result in the following parsed fields
+ This results in the following parsed fields
 
 | Exception | Message |
 |:---------------|:-----------------------------------------------------------|

@@ -1,15 +1,15 @@
 ---
 id: parse-nodrop-option
-title: Parse nodrop option
+title: Parse nodrop Option
 description: Use the nodrop option with parse operators to include messages that do not match any segment of the parse expression in your results.
 ---
 
 
 The `nodrop` option forces results to also include messages that do not match any segment of the parse expression.
 
-For all parse operators, messages must match at least one segment of the parse expression or they are dropped from the results. Adding the `nodrop` option forces results to also include messages that do not match any segment of the parse expression.
+For all parse operators, messages need to match at least one segment of the parse expression or they are dropped from the results. Adding the `nodrop` option forces results to also include messages that do not match any segment of the parse expression.
 
-When your query has multiple parse expressions, using `nodrop` acts as an **OR** condition. In this case, using `nodrop` will pass any non-matching logs to the next parse expression. If the following parse expression does not use `nodrop`, the results from the first parse expression using `nodrop`, even when they do not match the following parse expression are still returned in your search results.
+When your query has multiple parse expressions, using `nodrop` acts as an **OR** condition. In this case, using `nodrop` passes any non-matching logs to the next parse expression. If the following parse expression does not use `nodrop`, the results from the first parse expression using `nodrop`, even when they do not match the following parse expression are still returned in your search results.
 
 ## Syntax
 
@@ -34,7 +34,7 @@ When your query has multiple parse expressions, using `nodrop` acts as an **OR
 ## Rules
 
 * Messages with zero matches are included in the output but do not contain any alias fields or tags related to the parse expression.
-* Using the `nodrop` option, you can express advanced boolean logic in choosing your desired message output when you chain the Parse operators.
+* Using the `nodrop` option, you can express advanced Boolean logic in choosing your desired message output when you chain the parse operators.
 * The `nodrop` option is not supported with the csv, split, parseDate, or parseHex operators.
 
 ## Examples
@@ -59,7 +59,7 @@ _sourceCategory=Apache* 
 
 ### Use parse nodrop as an OR condition
 
-When specifying `nodrop` in one parse expression but not another the search will return logs that match **either** the first **OR** second parse statements. For example, you can return logs that match either `GET` or `POST` in a URL:
+When specifying `nodrop` in one parse expression but not another, the search returns logs that match **either** the first **OR** second parse statement. For example, you can return logs that match either `GET` or `POST` in a URL:
 
 ```sumo
 _sourceCategory=Apache*
