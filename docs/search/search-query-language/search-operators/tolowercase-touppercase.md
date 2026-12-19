@@ -41,7 +41,7 @@ which provides results like:
 
 <img src={useBaseUrl('img/reuse/query-search/toUpperCase.png')} alt="toUpperCase example" style={{border: '1px solid gray'}} width="300" />
 
-### Using toLowerCase or toUpperCase with an equating condition
+### Using toLowerCase or toUpperCase with an equating condition
 
 **toLowerCase** and **toUpperCase** are useful when you use the equal to sign (`=`) or the not equal to sign (`!=`) with Sumo Logic operators. These conditions are case-sensitive in Sumo Logic. The following example uses **toLowerCase** to convert the hash value to lowercase before performing the lookup. 
 

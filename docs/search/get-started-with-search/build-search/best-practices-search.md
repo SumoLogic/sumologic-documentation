@@ -6,7 +6,7 @@ description: Use these easy-to-follow rules to get the most out of your Sumo Log
 
 Use these easy-to-follow rules to get the most out of your Sumo Logic searches.
 
-## Be specific with search scope
+## Be specific with search scope
 
 At a minimum, all searches should use one or more [metadata](../search-basics/built-in-metadata.md) tags in the scope, for example:  `_sourceCategory`, `_source`, `_sourceName`, `_sourceHost`, or `_collector`.
 

@@ -16,7 +16,7 @@ After running a search, you can make these changes in the **Messages** tab:
 * [Parse a field from message text](#parse-a-field-from-message-text)
 * [Format JSON messages in search results](../search-basics/view-search-results-json-logs.md)
 
-### Add to your search
+### Add to your search
 
 After you select text and right-click, a menu appears with the following options:
 
