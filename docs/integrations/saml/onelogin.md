@@ -194,7 +194,7 @@ _sourceCategory={{userLogsdatasource}} id lastname username
 ## Installing the OneLogin app
 
 To install the app, do the following:
-:::note
+:::info Required permissions
     Next-Gen App: To install or update the app, you need to be an account administrator or have the required permissions, such as Manage Apps, Manage Monitors, Manage Fields, Manage Metric Rules, and Manage Collectors, depending on the content included in the app.
 :::
 1. Select **App Catalog**.
