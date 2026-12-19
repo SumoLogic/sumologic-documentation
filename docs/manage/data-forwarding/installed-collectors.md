@@ -25,7 +25,9 @@ Data forwarding processing rules are processed after all other [processing rules
 
 ## Step 1: Configure data forwarding destination
 
+:::info Required permissions
 You need the [Manage Collectors role capability](/docs/manage/users-roles/roles/role-capabilities/#data-management) to create a data forwarding destination.
+:::
 
 To set up a data forwarding destination:
 

@@ -10,7 +10,9 @@ import FerLimit from '../../reuse/fer-limitations.md';
 
 You can create a field extraction rule of your own from scratch by following the instructions below. We also provide [data-source-specific templates](/docs/manage/field-extractions/fer-templates/index.md) for AWS, Apache, and more.
 
+:::info Required permissions
 You need the **Manage field extraction rules** [role capability](../users-roles/roles/role-capabilities.md) to create a field extraction rule.
+:::
 
 :::note
 Fields specified in field extraction rules are automatically added and enabled in your [Fields](/docs/manage/fields) table schema.

@@ -111,7 +111,7 @@ To view any existing macro, follow the steps below:
 
 Macro recommendations are automatically generated based on the most frequently run queries within your organization. By converting these recommended queries into macros, you can streamline repetitive tasks and improve overall efficiency.
 
-:::note
+:::info Required permissions
 To accept (**+ Add Macro**) or reject a recommendation, you must have the **Manage Macros** capability.
 :::
 

@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 This page explains how to upgrade a Free or Trial Sumo Logic account to Essentials and adjust existing Essentials plans.
 
-:::note
+:::info Required permissions
 You must be an account *administrator* to upgrade your Sumo Logic plan.
 :::
 
