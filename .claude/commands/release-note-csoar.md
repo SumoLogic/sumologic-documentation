@@ -103,7 +103,7 @@ Ask the user which type of release:
 
 **Keywords (for both types):**
 * Ask user to confirm or customize keywords
-* Keywords are optional. When you add them, follow the keywords rule: three to five single words or short terms (one or two words) that name what the note covers, such as the feature, technology, or protocol. Choose terms that tell this note apart from others
+* Keywords are optional: 3-5 terms, one or two words each, naming the integrations or playbooks covered
 
 **Validate:**
 * Check that date is not in the future
@@ -216,8 +216,8 @@ hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - okta
-  - playbooks
-  - bug fixes
+  - eks insights
+  - proofpoint
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -375,7 +375,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Content Release" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "June 5")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: three to five single words or short terms from the release content
+* [ ] Keywords: 3-5 terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] Simple intro paragraph present
@@ -390,7 +390,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Application Update" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "March 6")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: three to five single words or short terms from the release content
+* [ ] Keywords: 3-5 terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] H2 header: "## {Month} release"
@@ -435,7 +435,7 @@ Claude:
 4. Creates: blog-csoar/2026-03-06-application-update.md
 5. Generates frontmatter:
    - title: "March 6, 2026 - Application Update"
-   - keywords: okta, playbooks, bug fixes
+   - keywords: okta, eks insights, proofpoint
 6. Writes content with:
    - H2: "## February release"
    - Intro: "Following are the updates made in February 2026."
@@ -499,7 +499,7 @@ Titles use the [style guide](/docs/contributing/style-guide/#release-notes) date
 * **Validate release month alignment** with publication date
 * **Verify integration links** exist before including them
 * **Use consistent formatting** for all integration changes
-* **Name what the release covers**. Three to five single words or short terms, such as integration names
+* **Name what the release covers** with 3-5 keywords, such as integration names
 * **Group bug fixes by category** for clarity
 * **Keep descriptions concise** but informative
 
@@ -533,7 +533,7 @@ Checklist:
 * [ ] H2 header is "## {Month} release"
 * [ ] Integration changes use [Added]/[Updated] tags
 * [ ] All integration links are valid
-* [ ] Keywords name what the release covers (three to five single words or short terms)
+* [ ] Keywords name what the release covers (3-5 terms)
 * [ ] Bug fixes grouped by category
 
 The release note will appear on the Cloud SOAR release notes page in reverse chronological order (newest first).

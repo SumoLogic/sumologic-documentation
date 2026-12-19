@@ -114,7 +114,7 @@ keywords:
 ```
 
 **Rules:**
-- `keywords`: three to five single words or short terms (one or two words) that name what the page covers: the specific feature, technology, vendor, or concept. Include both an acronym and its spelled-out name when readers use both. Choose terms that tell this page apart from its neighbors
+- `keywords`: 3-5 terms, one or two words each, naming the specific feature, technology, or concept. Include both an acronym and its spelled-out name when readers use both
 - `id` must match the filename without `.md`
 - `title` must be Title Case and under 60 characters; if the ticket summary is longer, shorten it and note the change
 - `description` must be 140–160 characters; do not start with "This page" or "This doc"

@@ -113,12 +113,12 @@ hide_table_of_contents: true
 
 **Keywords:**
 * **Always ask user to confirm keywords before creating file**
-* Use three to five single words or short terms (one or two words), not phrases
+* Use 3-5 terms, one or two words each
 * Suggest terms that name what the note covers:
   * The feature (e.g., "app registration", "context menu")
   * The technology or source (e.g., "microsoft 365", "oauth")
   * An alternate name or acronym readers use (e.g., "office 365")
-* Choose terms that tell this note apart from others. The category already appears in the title
+* Skip the category (`apps`, `ui`); the title already has it
 * Format:
   ```yaml
   keywords:
@@ -471,9 +471,7 @@ Would you like me to help refine the content or add additional details?
 * Final element: "Learn more" link to docs
 
 **Keywords:**
-* Use three to five single words or short terms
-* Name the feature and the technology or source it covers
-* Include an alternate name or acronym when readers use one
+* 3-5 terms: the feature, the technology or source, and an alternate name or acronym if readers use one
 
 ## References
 

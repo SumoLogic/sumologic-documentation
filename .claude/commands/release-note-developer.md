@@ -103,7 +103,7 @@ hide_table_of_contents: true
 
 **Keywords (optional but recommended):**
 * **Always ask user if they want to include keywords**
-* Keywords are optional. When you add them, follow the keywords rule: three to five single words or short terms (one or two words) that name what the note covers, such as the feature, technology, or protocol. Choose terms that tell this note apart from others
+* Keywords are optional: 3-5 terms, one or two words each
 * Suggest terms from the content: the API or service name, the endpoint or version, and the type of change (e.g., `metrics api`, `v1`, `endpoint`, `deprecation`)
 * Format:
   ```yaml
@@ -201,8 +201,7 @@ hide_table_of_contents: true
 keywords:
   - india
   - mumbai
-  - deployment
-  - sunset
+  - data center
 ---
 
 As previously communicated to impacted customers, effective as of April 30, 2025, customers will no longer be able to ingest data into the Sumo Logic Mumbai data center (`https://api.in.sumologic.com/`). Customers will retain access to historical data and basic search functionality until April 30, 2026, at which point all access will be terminated.
@@ -273,7 +272,7 @@ Before finishing, verify:
 * [ ] Content is clear and includes relevant links
 * [ ] Breaking changes are clearly marked (use bold or H4 sections)
 * [ ] Documentation links use relative paths (start with `/docs/`)
-* [ ] Keywords added if applicable (three to five single words or short terms that name what changed)
+* [ ] Keywords added if applicable (3-5 terms naming what changed)
 * [ ] No trailing whitespace
 
 ## Example usage
@@ -309,7 +308,7 @@ Claude:
 3. Creates: blog-developer/2025-04-09-india-datacenter-deprecation.md
 4. Generates frontmatter:
    - title: "April 9, 2025 - Deprecation of Sumo Logic India Data Center"
-   - keywords: india, mumbai, deployment, sunset
+   - keywords: india, mumbai, data center
 5. Writes content with:
    - What's being deprecated
    - Timeline and dates

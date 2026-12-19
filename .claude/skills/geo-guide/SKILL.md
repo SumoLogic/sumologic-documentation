@@ -61,7 +61,7 @@ If the prompt says only "update the authentication page", make the content chang
 - [ ] Page answers exactly one question and is self-contained
 - [ ] H2/H3 headings are statement-style (no question marks) or "How to" task statements
 - [ ] FAQ section with 3–8 distinct, self-contained Q&As
-- [ ] `keywords` present in frontmatter: three to five single words or short terms that name the page's specific feature, technology, or concept
+- [ ] `keywords` present in frontmatter (3-5 terms specific to the page)
 
 ## Frontmatter Template (SEO + GEO optimized)
  
@@ -86,7 +86,7 @@ When generating optimized frontmatter, add `# [SEO: …]` or `# [GEO: …]` inli
  
 - `title` is phrased as a "How to" task statement (or a What/Why/Which question for concept pages) and matches the H1 (generated from frontmatter). Use "How to X", not "How do I X".
 - `description` is one sentence describing what the feature does and what problem it solves.
-- `keywords` include: the integrated product name, its alias or acronym, and 2–3 capability terms (for example: `okta`, `authentication`, `audit logs`). Use single words or short terms, not phrases.
+- `keywords` include: the integrated product name, its alias or acronym, and 2–3 capability terms (for example: `okta`, `authentication`, `audit logs`).
 - **Never change `id` or `slug` on an existing page** unless the prompt explicitly asks. Changing either changes the URL, breaks inbound links, and can drop existing rankings. If a URL change is truly needed, add a redirect and flag it for human review.
 ---
  
@@ -248,7 +248,7 @@ Every major page ends with a structured FAQ block. These are the highest-value c
 
 ### Principle 5 — Structured metadata and schema markup
  
-Add `keywords` to major documentation pages: three to five single words or short terms that name the page's specific feature, technology, or concept, chosen to tell the page apart from its neighbors. See the [Frontmatter Template](#frontmatter-template-seo--geo-optimized) above for the full pattern. Per-page JSON-LD schema injection requires a swizzled `@theme/DocItem/Metadata` component that does not yet exist in this repo.
+Add `keywords` to major documentation pages: 3-5 terms that name the page's specific feature or technology. See the [Frontmatter Template](#frontmatter-template-seo--geo-optimized) above for the full pattern. Per-page JSON-LD schema injection requires a swizzled `@theme/DocItem/Metadata` component that does not yet exist in this repo.
  
 Note: `keywords` is a weak signal for Google ranking, and there is no documented evidence that AI crawlers rely on it. Keep the terms accurate and specific, put the main effort into the title, description, headings, and body text, and do not stuff the field.
  

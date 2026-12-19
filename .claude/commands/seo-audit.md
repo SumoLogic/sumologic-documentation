@@ -34,7 +34,7 @@ Use the Read tool to read the complete file content including frontmatter.
 * [ ] `description` present — **Critical** if missing
 * [ ] `description` is 140–160 characters — **Warning** if under 100 or over 160; **Suggestion** if 100–139 (functional but below target)
 * [ ] `description` leads with an action verb or product name (not "This page" or "This doc")
-* [ ] `keywords` field present with three to five single words or short terms that name the page's specific feature, technology, or concept — **Suggestion** if missing or if the terms are shared by many pages (such as `apps` or `ui`)
+* [ ] `keywords` field present with 3-5 terms specific to the page (not generic like `apps` or `ui`) — **Suggestion** if missing or generic
 * [ ] No `slug` on a regular content page (breaks sidebar linking) — **Critical** if present
 
 **Headings**
@@ -164,7 +164,7 @@ Do not modify files without explicit user approval.
 | Issue | Why it matters |
 |-------|---------------|
 | `description` is 100–139 chars | Functional but below the 140–160 target; AI crawlers get less to cite |
-| Missing or generic `keywords` | Terms shared by many pages don't tell this page apart; use the specific feature, technology, or concept |
+| Missing or generic `keywords` | Generic terms don't tell this page apart; use the specific feature or technology |
 | No question-format headings | Featured snippets and "People also ask" prefer question/answer structure |
 | No "At a glance" section | LLMs prefer pages with scannable summaries they can cite verbatim |
 | No FAQ section | FAQ blocks are the highest-value content for AI citation; see `geo-guide/SKILL.md` |

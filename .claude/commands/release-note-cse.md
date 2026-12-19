@@ -68,7 +68,7 @@ Ask the user for:
 
 **Keywords (for both types):**
 * Ask user to confirm or customize keywords
-* Keywords are optional. When you add them, follow the keywords rule: three to five single words or short terms (one or two words) that name what the note covers, such as the feature, technology, or protocol. Choose terms that tell this note apart from others
+* Keywords are optional: 3-5 terms, one or two words each, naming the feature, technology, or protocol
 
 **Validate:**
 * Check that date is not in the future (use today's date if not specified).

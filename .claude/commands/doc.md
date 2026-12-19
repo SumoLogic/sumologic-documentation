@@ -56,7 +56,7 @@ Ask the user for:
 * **Description**: One or two sentences for search engines and metadata.
 
 **Optional:**
-* **Keywords**: Three to five single words or short terms that name what the page covers. See [Keywords best practices](#keywords-best-practices).
+* **Keywords**: See [Keywords best practices](#keywords-best-practices).
 * **Sidebar label**: Alternative text for sidebar navigation (if different from title).
 * **CID needed**: Whether this doc needs a permanent URL for UI links.
 * **Hub page**: Whether to add a card to a parent index page.
@@ -65,7 +65,7 @@ Ask the user for:
 * Title is under 60 characters.
 * File path follows repo conventions (`docs/{category}/{filename}.md`).
 * File does not already exist.
-* Keywords follow the keywords rule: three to five single words or short terms that name what the page covers, with no duplicates.
+* Keywords follow [Keywords best practices](#keywords-best-practices), with no duplicates.
 
 ### Step 2: Create the markdown file
 
@@ -102,7 +102,7 @@ keywords:
 * **title**: Required. Title Case, under 60 characters, includes main keywords.
 * **sidebar_label**: Optional. Use if title is too long for sidebar.
 * **description**: Required for SEO. 140–160 characters. Plain text only — no backticks or Markdown syntax. Do not start with "This page" or "This doc." Lead with an action verb or the product/feature name.
-* **keywords**: Optional. Three to five single words or short terms that name what the page covers. See [Keywords best practices](#keywords-best-practices).
+* **keywords**: Optional. See [Keywords best practices](#keywords-best-practices).
 
 **Special frontmatter cases:**
 
@@ -403,13 +403,11 @@ Before finishing, verify:
 
 ### Keywords best practices
 
-Keywords are optional and a weak ranking signal, so write the title, description, headings, and body text first. When you add keywords:
+Keywords are optional and a weak ranking signal. Put the effort into the title, description, headings, and body. When you add keywords:
 
-* Use three to five.
-* Use single words or short terms (one or two words), not phrases or sentences.
-* Name what the page covers: the specific feature, technology, vendor, protocol, or concept.
-* Use the terms people search for. When readers use both an acronym and its spelled-out name, include both (`SSO` and `single sign-on`).
-* Choose terms that tell this page apart from its neighbors. A term shared by many pages, such as `apps`, `ui`, or `mobot`, can't do that, so replace it with the specific feature the page covers.
+* Use 3-5 terms, one or two words each.
+* Name what the page covers: the specific feature, technology, vendor, or protocol. Include both an acronym and its spelled-out name when readers use both (`SSO`, `single sign-on`).
+* Skip terms shared by many pages, such as `apps`, `ui`, or `authentication`. They don't tell this page apart.
 
 **Examples:**
 ```yaml
@@ -418,7 +416,6 @@ keywords:
   - chart panel
   - time series
   - line chart
-  - bar chart
 
 # How-to guide for exporting dashboard data
 keywords:

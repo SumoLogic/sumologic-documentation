@@ -79,7 +79,7 @@ id: page-slug          # required for content pages; kebab-case, short
 title: Page Title      # required; Title Case; max 60 chars for SEO; include keywords
 sidebar_label: Label   # optional; what appears in sidebar nav
 description: One or two sentences for search engines. 140–160 characters. Plain text only — no backticks or Markdown. Do not start with "This page" or "This doc."
-keywords:              # optional; 3-5 single words or short terms
+keywords:              # optional; 3-5 terms, 1-2 words each
   - feature or technology name
   - alternate name or acronym
   - related concept
@@ -91,20 +91,16 @@ keywords:              # optional; 3-5 single words or short terms
 
 ### Keywords
 
-Keywords are optional and a weak ranking signal, so write the title, description, headings, and body text first. When you add keywords:
+Keywords are optional and a weak ranking signal. Put the effort into the title, description, headings, and body. When you add keywords:
 
-- **Use three to five.**
-- **Use single words or short terms** (one or two words), not phrases or sentences. For example: `SAML`, `OAuth`, `CSV`, `throttling`.
-- **Name what the page covers.** Choose the specific feature, technology, vendor, protocol, or concept.
-- **Use the terms people search for.** When readers use both an acronym and its spelled-out name, include both, such as `SSO` and `single sign-on`.
-- **Choose terms that tell this page apart from its neighbors.** A term shared by many pages, such as `apps`, `ui`, or `mobot`, can't do that, so replace it with the specific feature the page covers.
-
-Example, for a page on authenticating a source with OAuth:
+- **Use 3-5 terms, one or two words each.** For example: `SAML`, `throttling`, `client credentials`.
+- **Name what the page covers:** the specific feature, technology, vendor, or protocol. Include both an acronym and its spelled-out name when readers use both (`SSO`, `single sign-on`).
+- **Skip terms shared by many pages**, such as `apps`, `ui`, or `authentication`. They don't tell this page apart.
 
 ```yaml
+# Page on authenticating a source with OAuth
 keywords:
   - oauth
-  - authentication
   - token
   - client credentials
 ```
@@ -258,7 +254,7 @@ Every post filename must start with `YYYY-MM-DD-`. Docusaurus takes the publish 
 - Copy frontmatter from a recent post in the same folder. Two fields matter for every release note:
   - `hide_table_of_contents: true` — renders the note clean and full-width.
   - `image` — used by the RSS feed and social card. Use a screenshot from the note if it has one, otherwise the Sumo Logic logo: `https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg`
-- Add `keywords` when they aid discoverability. Follow the [Keywords](#keywords) rule: three to five single words or short terms that name what the note covers.
+- Add `keywords` when they aid discoverability, per [Keywords](#keywords).
 
 ### Per-folder conventions
 
