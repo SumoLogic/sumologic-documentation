@@ -141,7 +141,7 @@ hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - {feature or technology name}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept}
 ---
 ```
@@ -154,7 +154,7 @@ hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - {feature or technology name}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept}
 ---
 ```
@@ -164,7 +164,7 @@ keywords:
 * Dates follow the [style guide](/docs/contributing/style-guide/#release-notes): full month name, no ordinal, no leading zero
 
 **Keywords:**
-* **Always ask user to confirm keywords before creating file**
+* **Offer suggested keywords before creating the file; skip them if the user declines**
 * Suggest terms from the release content: the names of the integrations or playbooks it covers (e.g., `aws waf`, `okta`, `eks insights`)
 * User may want to add or swap terms based on specific content
 
@@ -215,9 +215,9 @@ title: March 6, 2026 - Application Update
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - okta
-  - eks insights
-  - proofpoint
+  - {integration or feature name}
+  - {integration or feature name}
+  - {integration or feature name}
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -375,7 +375,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Content Release" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "June 5")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: 3-5 terms from the release content
+* [ ] Keywords (optional): 3-5 terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] Simple intro paragraph present
@@ -390,7 +390,7 @@ Fixed issues while selecting variables containing the period character in textar
 * [ ] Title is "Month D, YYYY - Application Update" (no ordinal, no leading zero)
 * [ ] Date uses full month name, no leading zero (e.g., "March 6")
 * [ ] Image URL: Standard Sumo Logic preview image
-* [ ] Keywords: 3-5 terms from the release content
+* [ ] Keywords (optional): 3-5 terms from the release content
 * [ ] `hide_table_of_contents: true` is present
 * [ ] Import statement included
 * [ ] H2 header: "## {Month} release"
@@ -435,7 +435,7 @@ Claude:
 4. Creates: blog-csoar/2026-03-06-application-update.md
 5. Generates frontmatter:
    - title: "March 6, 2026 - Application Update"
-   - keywords: okta, eks insights, proofpoint
+   - keywords: names of the integrations or features in the update
 6. Writes content with:
    - H2: "## February release"
    - Intro: "Following are the updates made in February 2026."

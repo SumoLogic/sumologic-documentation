@@ -84,7 +84,7 @@ title: {Feature Description} ({Category})
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - {feature or technology name}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept}
 hide_table_of_contents: true
 ---
@@ -112,7 +112,7 @@ hide_table_of_contents: true
 * URL: `https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082`
 
 **Keywords:**
-* **Always ask user to confirm keywords before creating file**
+* **Offer suggested keywords before creating the file; skip them if the user declines**
 * Use 3-5 terms, one or two words each
 * Suggest terms that name what the note covers:
   * The feature (e.g., "app registration", "context menu")
@@ -124,7 +124,7 @@ hide_table_of_contents: true
   keywords:
     - feature name
     - technology name
-    - alternate name or acronym
+    - alternate name or acronym, or another specific term
   ```
 * User can customize the list
 
@@ -149,7 +149,7 @@ image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-cente
 keywords:
   - feature name
   - technology name
-  - alternate name or acronym
+  - alternate name or acronym, or another specific term
 hide_table_of_contents: true
 ---
 
@@ -171,7 +171,6 @@ keywords:
   - microsoft 365
   - office 365
   - app registration
-  - azure ad
 hide_table_of_contents: true
 ---
 
@@ -271,7 +270,7 @@ title: Improved Dashboard Loading Performance (New UI)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - dashboards
-  - load time
+  - query execution
   - progressive rendering
 hide_table_of_contents: true
 ---
@@ -306,11 +305,11 @@ User: "Create a Service release note for Microsoft 365 Audit Source App Registra
 Claude:
 1. Confirms category: Collection
 2. Confirms date: 2026-03-20
-3. Asks for keywords (suggests: "microsoft 365", "office 365", "app registration", "azure ad")
+3. Asks for keywords (suggests: "microsoft 365", "office 365", "app registration")
 4. Creates: blog-service/2026-03-20-collection.md
 5. Generates frontmatter:
    - title: "App Registration Authentication for Microsoft 365 Audit Source (Collection)"
-   - keywords: microsoft 365, office 365, app registration, azure ad
+   - keywords: microsoft 365, office 365, app registration
 6. Writes content with:
    - Description of new authentication method
    - Business value
@@ -379,7 +378,7 @@ Claude:
 * **Include documentation links**. Help users find more info
 * **Use standard frontmatter**. Consistent image URL and structure
 * **Keep content focused**. One feature per release note
-* **Always ask user to confirm keywords** before creating file
+* **Offer suggested keywords** before creating the file; skip them if the user declines
 
 ## Post-completion message
 

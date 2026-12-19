@@ -98,7 +98,7 @@ title: {Month} {D}, {Year} - Content Release
 hide_table_of_contents: true
 keywords:
   - {feature or technology name}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept}
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 ---
@@ -111,14 +111,14 @@ title: {Month} {D}, {Year} - Application Update
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
   - {feature or technology name}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept}
 hide_table_of_contents: true
 ---
 ```
 
 **Keywords guidance:**
-* **Always ask user to confirm keywords before creating file**
+* **Offer suggested keywords before creating the file; skip them if the user declines**
 * Suggest terms from the release content: the feature, rule source, parser, or log mapper it covers (e.g., `okta`, `sigma`, `insights`, `entities`)
 * User may want to add or modify keywords based on specific content
 
@@ -299,7 +299,7 @@ Use standard vendor names:
 ```markdown
 ---
 title: {Year} Release Notes Archive - Cloud SIEM
-keywords: [siem, changelog, archive]
+keywords: [cloud siem, release notes, archive]
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 ---
 

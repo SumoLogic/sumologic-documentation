@@ -92,7 +92,7 @@ sidebar_label: Short Label
 description: One or two sentences describing what this page covers.
 keywords:
   - feature or technology name
-  - alternate name or acronym
+  - alternate name or acronym, or another specific term
   - related concept
 ---
 ```
@@ -403,7 +403,7 @@ Before finishing, verify:
 
 ### Keywords best practices
 
-Keywords are optional and a weak ranking signal. Put the effort into the title, description, headings, and body. When you add keywords:
+Keywords are optional. When you add them:
 
 * Use 3-5 terms, one or two words each.
 * Name what the page covers: the specific feature, technology, vendor, or protocol. Include both an acronym and its spelled-out name when readers use both (`SSO`, `single sign-on`).

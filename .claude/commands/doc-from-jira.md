@@ -108,7 +108,7 @@ sidebar_label: {Shorter label if title is over 40 chars}
 description: {1–2 sentences drawn from the ticket description — 140–160 chars, action-led}
 keywords:
   - {feature or technology the ticket covers}
-  - {alternate name or acronym}
+  - {alternate name or acronym, or another specific term}
   - {related concept from the description}
 ---
 ```

@@ -52,7 +52,7 @@ Check for required fields and proper formatting:
 **For release notes:**
 * [ ] `hide_table_of_contents: true` present
 * [ ] `image` uses standard Sumo Logic preview URL
-* [ ] `keywords` present (unless Collector type), 3-5 terms naming what the note covers
+* [ ] `keywords`, if present, are 3-5 terms naming what the note covers
 
 ### Step 4: Check content structure
 

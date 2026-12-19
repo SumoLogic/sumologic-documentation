@@ -26,7 +26,7 @@ sidebar_label: Section Title
 description: Description of this section.
 keywords:                      # optional; 3-5 terms, 1-2 words each
   - feature or technology name
-  - alternate name or acronym
+  - alternate name or acronym, or another specific term
   - related concept
 ---
 ```
