@@ -51,9 +51,12 @@ A data masking rule is applied as the **last step** of query processing. Any str
 
 To create a data masking rule:
 
+:::info Required permissions
+You need the `Manage Data Masking Rules` [role capability](/docs/manage/users-roles/roles/role-capabilities/) to create, edit, or disable a rule. The `View Unmasked Data` [role capability](/docs/manage/users-roles/roles/role-capabilities/) only lets you view unmasked data; it does not allow rule changes.
+:::
+
 :::note
-- You need the `Manage Data Masking Rules` [role capability](/docs/manage/users-roles/roles/role-capabilities/) to create, edit, or disable a rule. The `View Unmasked Data` [role capability](/docs/manage/users-roles/roles/role-capabilities/) only lets you view unmasked data; it does not allow rule changes.
-- An organization can have a maximum of **50 data masking rules**.
+An organization can have a maximum of **50 data masking rules**.
 :::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the Data Masking page, in the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Data Masking**. You can also click the **Go To...** menu at the top of the screen and select **Data Masking**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Data Masking**.

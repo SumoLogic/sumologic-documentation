@@ -179,10 +179,12 @@ Data Pipelines do not use versions. Each pipeline has a published version that p
 
 ## Prerequisites
 
+:::info Required permissions
 You need the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#data-management). If you do not have the capability for an action, Sumo Logic returns a 403 error.
 
 - **View Data Pipelines**. List pipelines, open a pipeline, and read pipeline metrics.
 - **Manage Data Pipelines**. Create, update, delete, and reorder pipelines. Enable and disable pipelines. Validate and test a pipeline with sample data. Publish a pipeline, discard a draft, and update pipeline details.
+:::
 
 ## Create a pipeline
 

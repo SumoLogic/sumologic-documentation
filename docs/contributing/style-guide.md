@@ -1176,7 +1176,7 @@ import ApiRoles from '../reuse/api-roles.md';
 <ApiRoles/>
 ```
 
-For example, `reuse/api-roles.md` is one sentence about required role capabilities. Around 50 API reference docs import it under their own `## Required role capabilities` heading, then follow it with the capabilities specific to that API.
+For example, `reuse/api-roles.md` is one sentence about required role capabilities. Around 50 API reference docs import it inside a `:::info Required permissions` admonition, then follow it with the capabilities specific to that API.
 
 Headings inside a reuse file do not show up in the right-side nav of the docs that import it. So keep any H2 or H3 heading in the importing doc, and put only the body (and any H4 or lower headings) in the reuse file.
 

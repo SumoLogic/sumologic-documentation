@@ -17,7 +17,11 @@ See [Partitions](/docs/manage/partitions) for limitations.
 
 ## Prerequisites
 
-To create or edit a partition, you must be an account Administrator or have the [Manage Partitions role capability](/docs/manage/users-roles/roles/role-capabilities). It's important to note that partitions only affect data generated from the date of their creation onwards; any data predating their establishment is not included.
+:::info Required permissions
+To create or edit a partition, you must be an account Administrator or have the [Manage Partitions role capability](/docs/manage/users-roles/roles/role-capabilities).
+:::
+
+It's important to note that partitions only affect data generated from the date of their creation onwards; any data predating their establishment is not included.
  
 ## Create a partition
 

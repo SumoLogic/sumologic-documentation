@@ -8,7 +8,7 @@ description: Role-Based Access Control (RBAC) allows you to grant capabilities a
 
 Sumo Logic supports Role-Based Access Control (RBAC) to control access to Sumo Logic functionality and to limit the data that users may view.  
 
-:::note
+:::info Required permissions
 To manage users and roles, you must have the Administrator role or your role must have been assigned the [Manage Users and Roles capability](/docs/manage/users-roles/roles/role-capabilities/#user-management).
 :::
 

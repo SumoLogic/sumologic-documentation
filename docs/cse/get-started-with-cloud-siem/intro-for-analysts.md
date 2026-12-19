@@ -14,7 +14,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 As a Cloud SIEM analyst, you investigate insights, which are groups of correlated signals generated from your log data, to identify and respond to potential security threats. This article provides an introduction to Cloud SIEM for analysts.
 
+:::info Required permissions
 If you are unsure whether you are an analyst or administrator, you can view your role in **Preferences** (see [Onboarding Checklists](/docs/get-started/onboarding-checklists/)). To use Cloud SIEM as an analyst, you must be assigned [Cloud SIEM role capabilities](/docs/manage/users-roles/roles/role-capabilities/#cloud-siem) that allow you to view Cloud SIEM elements and perform analyst tasks.
+:::
 
 ## From logs to security insights
 

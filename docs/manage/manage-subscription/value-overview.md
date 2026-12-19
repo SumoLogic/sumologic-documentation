@@ -40,7 +40,9 @@ Hours saved are estimates, not measured time. Sumo Logic calculates them from th
 
 ## Prerequisites
 
+:::info Required permissions
 You need the **View Value Overview** and **View Account Overview** [role capabilities](/docs/manage/users-roles/roles/role-capabilities/) to see the page, and the **Manage Value Overview** capability to change assumptions.
+:::
 
 ## How to open Value Overview
 

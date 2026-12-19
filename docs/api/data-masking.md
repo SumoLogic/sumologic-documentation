@@ -42,7 +42,7 @@ Create, read, update, and delete (CRUD) operations may take up to 30 seconds to 
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/dataMaskingManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/dataMaskingManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -50,3 +50,5 @@ Create, read, update, and delete (CRUD) operations may take up to 30 seconds to 
 * **View Unmasked Data**. Allows users to view log data in its original, unmasked form.
 
 These capabilities will be listed under [Security](/docs/manage/users-roles/roles/role-capabilities/#security) in Role Capabilities when this feature is GA.
+
+:::

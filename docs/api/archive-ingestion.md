@@ -35,10 +35,12 @@ You need the [Manage or View Collectors role capability](/docs/manage/users-role
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/archiveManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/archiveManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Collectors
     * View Collectors
+
+:::

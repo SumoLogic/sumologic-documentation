@@ -10,14 +10,14 @@ This article describes how to manage features, Cloud SIEM rules, rule tuning exp
 
 ## Considerations
 
-### Roles
-
+:::info Required permissions
 You must have the following [organization role capabilities](/docs/manage/users-roles/roles/role-capabilities/#organizations) to create and manage organizations as an MSSP administrator:
 
 * Organizations
    * View Organizations
    * Create Organizations
    * Manage Organizations
+:::
 
 ### Multi-insights list page in Cloud SIEM
 

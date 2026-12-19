@@ -36,7 +36,7 @@ The Scan Budget Management APIs allows you to manage scan budgets from HTTP endp
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/budgetManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/budgetManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -45,3 +45,5 @@ The Scan Budget Management APIs allows you to manage scan budgets from HTTP endp
     * Manage Usage Management
 
 To manage scan budgets, you must have the **Manage Usage Management** role capability. Enabling this will also automatically enable the **View Usage Management** capability.
+
+:::

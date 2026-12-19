@@ -196,7 +196,7 @@ Use instructions for behavior, and use [knowledge](#knowledge) for reference mat
 
 ### Knowledge
 
-:::note
+:::info Required permissions
 Adding, changing, or deleting knowledge requires the Administrator role or Manage access to the agent. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
 :::
 

@@ -18,7 +18,7 @@ This section provides information about the baseline and throttling limits set. 
 
 ### Enable ingestion throttling notifications
 
-:::note
+:::info Required permissions
 Only users with administrator access can enable this feature.
 :::
 

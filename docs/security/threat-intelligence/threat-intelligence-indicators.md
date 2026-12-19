@@ -146,7 +146,7 @@ To search your logs for activity related to an indicator, click **View in Log Se
 
 You can change the confidence score and expiration date of an individual indicator, for example to override a feed-provided score or extend an indicator's lifetime.
 
-:::note
+:::info Required permissions
 Editing and deleting indicators requires the **Manage Threat Intel Data Store** role capability. See [Role capabilities](/docs/security/threat-intelligence/about-threat-intelligence/#role-capabilities).
 :::
 

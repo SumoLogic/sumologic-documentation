@@ -10,7 +10,9 @@ These sections describe how to administer 2-Step Verification across your organi
 
 ## Configure the global 2-Step Verification policy
 
+:::info Required permissions
 Configuring 2-Step Verification policy requires the role capability to [set up a password policy](/docs/manage/security/set-password-policy/).  See [About 2-Step Verification](/docs/manage/security/about-2-step-verification/) for an explanation of the **Required** and **Optional** options.
+:::
 
 To configure the 2-Step Verification policy for your organization:
 

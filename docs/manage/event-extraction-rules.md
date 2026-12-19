@@ -22,7 +22,7 @@ Event extraction rules enable you to automatically extract, correlate, and enric
 
 You can create an event extraction rule of your own from scratch by following the instructions below.
 
-:::note
+:::info Required permissions
 You need the `Manage Event Extraction Rules` [role capability](/docs/manage/users-roles/roles/role-capabilities/) to create an event extraction rule.
 :::
 

@@ -168,7 +168,7 @@ Use this option if no CloudTrail trail exists in the Log Archive AWS account / C
 
 In this step, you create a Field Extraction Rule (FER) that will tag logs with the account aliases you set up for each child account in the previous step.
 
-:::note
+:::info Required permissions
 You must have a role that grants you the Manage Field Extractions capability to create an FER.
 :::
 

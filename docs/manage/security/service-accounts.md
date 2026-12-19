@@ -24,7 +24,9 @@ You can use the API to create and manage service accounts. See [Service Accounts
 
 ## Prerequisites
 
+:::info Required permissions
 Only administrators can create service accounts. If you are unsure whether you are an administrator, you can view your role in **Preferences** (see [Onboarding Checklists](/docs/get-started/onboarding-checklists/)).
+:::
 
 ## Create a service account
 

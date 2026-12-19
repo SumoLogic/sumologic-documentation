@@ -35,7 +35,9 @@ This guide provides an overview of Sumo Logic Reliability Management using Servi
 
 ## Prerequisites
 
+:::info Required permissions
 To work with SLOs, you need the following Sumo Logic [role capabilities](/docs/manage/users-roles/roles/role-capabilities/): View SLOs (`viewSlos`) and Manage SLOs (`manageSlos permissions`).
+:::
 
 
 ## Terminology

@@ -31,10 +31,12 @@ The Service Accounts API allows you to manage service accounts. [Service account
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/serviceAccountManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/serviceAccountManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [User Management](/docs/manage/users-roles/roles/role-capabilities/#user-management) (all role capabilities)
 
 Only administrators can create service accounts. If you are unsure whether you are an administrator, you can view your role in **Preferences** (see [Onboarding Checklists](/docs/get-started/onboarding-checklists/)).
+
+:::

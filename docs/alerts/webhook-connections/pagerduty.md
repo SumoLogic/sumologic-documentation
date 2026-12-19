@@ -31,7 +31,7 @@ PagerDuty has a [Sumo Logic Integration Guide](https://www.pagerduty.com/docs/g
 
 ## Set Up a Webhook Connection for PagerDuty
 
-:::note
+:::info Required permissions
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to create webhook connections.
 :::
 

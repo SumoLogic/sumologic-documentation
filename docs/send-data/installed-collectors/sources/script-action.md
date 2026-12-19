@@ -6,7 +6,7 @@ description: A Script Action receives data uploads that are triggered by a sched
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-:::note
+:::info Required permissions
 You'll need the [View Collectors role capability](/docs/manage/users-roles/roles/role-capabilities) to set a Script Action alert.
 :::
 
