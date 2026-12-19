@@ -6,24 +6,24 @@ description: Configure user accounts and firewall settings on Windows Server 201
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Use the instructions in this topic to configure a system for remote access by a Remote Windows Event Log Source. For information on collecting local Windows Event Logs, see [Configure a Local Windows Event Log Source](local-windows-event-log-source.md).
+Use the instructions in this topic to configure a system for remote access by a Remote Windows Event Log source. For information on collecting local Windows Event Logs, see [Configure a Local Windows Event Log Source](local-windows-event-log-source.md).
 
 :::important
 Windows events can only be collected remotely from systems running Windows Server 2012 or later.
 :::
 
 :::tip
-Once this is configured, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput at scale. WinRM has a delivery ceiling that's independent of Collector version.
+Once this is configured, see [Remote Windows Event Log Benchmarks](/docs/send-data/ic-vs-ot-collector-performance-benchmarks/remote-windows-event-log-benchmarks/) for expected CPU usage and throughput at scale. WinRM has a delivery ceiling that's independent of collector version.
 :::
 
 There are two primary configuration requirements to enable remote event log collection:
 
-1. The user account specified in the source must have permissions to read the event log remotely
-1. The firewall on the remote machine must be configured to allow inbound connections for reading the event log
+1. The user account specified in the source needs to have permissions to read the event log remotely
+1. The firewall on the remote machine needs to be configured to allow inbound connections for reading the event log
 
 ## User account
 
-When configuring the Source, you will enter a domain name, user name, and password. This user account will be used by the Collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the Collector's memory. The account must be configured such that it has permissions to read the event log from each of the specified remote systems.
+When configuring the source, you will enter a domain name, user name, and password. This user account will be used by the collector to perform the remote collection of event log records. The credentials are stored in Sumo Logic's database encrypted and in the collector's memory. The account needs to be configured such that it has permissions to read the event log from each of the specified remote systems.
 
 <img src={useBaseUrl('img/send-data/remotewin-sourceuser.png')} alt="User account configuration" style={{border: '1px solid gray'}} width="500" />
 
@@ -33,7 +33,7 @@ An account has permissions to read events remotely if it is either a local Admin
 
 1. Open the Computer Management app (compmgmt.msc)
 1. Navigate to **Local Users and Groups**, and select **Groups.**<br/><img src={useBaseUrl('img/send-data/remotewin-localgroups.png')} alt="Select Groups" style={{border: '1px solid gray'}} width="800" />
-1. Double-click on the Event Log Readers group, and add the account as a new member.<br/><img src={useBaseUrl('img/send-data/remotewin-logreaders.png')} alt="Event Log Readers properties" style={{border: '1px solid gray'}} width="400" />
+1. Double-click the Event Log Readers group, and add the account as a new member.<br/><img src={useBaseUrl('img/send-data/remotewin-logreaders.png')} alt="Event Log Readers properties" style={{border: '1px solid gray'}} width="400" />
 
 ### Command line
 
@@ -61,7 +61,7 @@ For each of these firewall rules, you can do fine-grained scoping to allow traff
 
 <img src={useBaseUrl('img/send-data/remotewin-firewalladvanced.png')} alt="Remote Event Log Management properties advanced tab" style={{border: '1px solid gray'}} width="500" />
 
-### Command Line
+### Command line
 
 You can configure firewall rules from the command line with the **netsh** command:
 

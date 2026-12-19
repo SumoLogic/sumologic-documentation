@@ -9,10 +9,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/cloudwatch-icon.png')} alt="CloudWatch icon" width="40"/>
 
-A Sumo Logic CloudWatch Source allows you to gather metrics data from an Amazon resource. 
+A Sumo Logic CloudWatch source allows you to gather metrics data from an Amazon resource. 
 
 :::tip newer version available
-We recommend using the newer AWS Kinesis Firehose for Metrics Source to collect CloudWatch metrics. For more information, see [Which to use: Kinesis Firehose source or CloudWatch source?](aws-kinesis-firehose-metrics-source.md)
+We recommend using the newer AWS Kinesis Firehose for Metrics source to collect CloudWatch metrics. For more information, see [Which to use: Kinesis Firehose source or CloudWatch source?](aws-kinesis-firehose-metrics-source.md)
 :::
 
 import TerraformLink from '../../../reuse/terraform-link.md';
@@ -25,9 +25,9 @@ You can use Terraform to provide an Amazon CloudWatch source with the [`sumologi
 
 ## Supported AWS metrics
 
-A Sumo Logic CloudWatch Source only supports CloudWatch metrics that are emitted at a regular interval. It cannot ingest metrics that are emitted with significant latency, such as Amazon S3 Daily Storage Metrics or AWS Billing metrics, or at sporadic intervals, such as Amazon DynamoDB throttled events.
+A Sumo Logic CloudWatch source only supports CloudWatch metrics that are emitted at a regular interval. It cannot ingest metrics that are emitted with significant latency, such as Amazon S3 Daily Storage Metrics or AWS Billing metrics, or at sporadic intervals, such as Amazon DynamoDB throttled events.
 
-Sumo Logic does support S3 Request Metrics. Since S3 does not publish the request metrics by default, you must enable them if you want to collect them. For more information, see [Monitoring Metrics with Amazon CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html) in AWS help.
+Sumo Logic does support S3 Request Metrics. Since S3 does not publish the request metrics by default, you need to enable them if you want to collect them. For more information, see [Monitoring Metrics with Amazon CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html) in AWS help.
 
 :::tip
 EC2 metrics have high latency and can increase the costs of your AWS account. For EC2 metrics, consider [Installing a Collector with a Host Metrics Source](/docs/send-data/installed-collectors/sources/host-metrics-source.md). The advantage is near zero latency and more information at a lower overall cost.
@@ -105,7 +105,7 @@ AWS tag filtering is supported for the following AWS namespaces.
 
 1. Before you begin, grant permission for Sumo Logic to list available metrics and get metric data points. See [Grant Access to an AWS Product](grant-access-aws-product.md) for details.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Click **Add Source** next to a Hosted Collector.
+1. Find your Sumo Logic hosted collector and click **Add Source**.
 1. Select **AWS CloudWatch Metrics**. <br/><img src={useBaseUrl('img/send-data/cloudwatch-metrics-configure.png')} alt="CloudwWtch metrics configure" style={{border: '1px solid gray'}} width="500" />
 
 1. **Name**. Enter a name to display for the new source.
@@ -130,14 +130,14 @@ AWS tag filtering is supported for the following AWS namespaces.
    :::
 
 1. **Custom Namespaces.** Enter a comma-separated list of any custom namespaces from which you want to collect custom metrics. For more information about custom metrics, see http://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html.
-1. **Source Category.** Enter any string to tag the output collected from this Source. (Category metadata is stored in a searchable field called `_sourceCategory`.)
+1. **Source Category.** Enter any string to tag the output collected from this source. (Category metadata is stored in a searchable field called `_sourceCategory`.)
 1. For **AWS** **Access** you have two **Access Method** options. Select **Role-based access** or **Key access** based on the AWS authentication you are providing. Role-based access is preferred, this was completed in step 1, [Grant Sumo Logic access to an AWS Product](grant-access-aws-product.md).
 
    * For **Role-based access** enterthe Role ARN that was provided by AWS after creating the role.
    * For **Key access** enter the **Access Key ID** and **Secret Access Key.** See [AWS Access Key ID](https://docs.aws.amazon.com/STS/latest/UsingSTS/UsingTokens.html#RequestWithSTS) and [AWS Secret Access Key](https://aws.amazon.com/iam/) for details in AWS's documentation.
 
 1. **Scan Interval**. Use the default of 5 minutes, or change this value to indicate how frequently Sumo Logic should poll the CloudWatch API. To learn more about polling interval considerations, see [AWS CloudWatch Scan Interval](#aws-cloudwatch-scaninterval) below.
-1. **Total Metrics.** This field displays the total number of metrics (unique metric time series) that will be collected if the Source is created with the current configuration. If all of your CloudWatch metrics are published at a 1 minute interval, then "Total Metrics" will also be the total number of 'data points per minute' that are generated by this source. However, if your CloudWatch metrics are published every 5 minutes, then you would divide this number by 5 to get the number of 'data points per minute' that would be generated by this source. The field automatically refreshes the count when there are changes to the following fields: Regions, Namespaces, or AWS credentials.
+1. **Total Metrics.** This field displays the total number of metrics (unique metric time series) that will be collected if the source is created with the current configuration. If all of your CloudWatch metrics are published at a 1 minute interval, then "Total Metrics" will also be the total number of 'data points per minute' that are generated by this source. However, if your CloudWatch metrics are published every 5 minutes, then you would divide this number by 5 to get the number of 'data points per minute' that would be generated by this source. The field automatically refreshes the count when there are changes to the following fields: Regions, Namespaces, or AWS credentials.
 1. Click **Save**.
 
 ## Unique time series per namespace
@@ -166,7 +166,7 @@ Querying the AWS CloudWatch Metrics API can incur data transfer charges that may
 
 AWS automatically throttles CloudWatch data if the limits that Amazon sets for the associated APIs are exceeded. If you have a high volume of metrics data points in your account, it is likely that Amazon will throttle your CloudWatch data.
 
-If no adjustments are made on the Sumo Logic side, throttling on the Amazon side can cause metrics data to be dropped. To prevent this from occurring, Sumo Logic automatically doubles the CloudWatch scan interval if more than one throttling message is received in a single interval. However, the change in scan interval isn't reflected in the Sumo Logic UI. The original configured interval is still shown.
+If no adjustments are made on the Sumo Logic side, throttling on the Amazon side can cause metrics data to be dropped. To prevent this from occurring, Sumo Logic automatically doubles the CloudWatch scan interval if more than one throttling message is received in a single interval. However, the change in scan interval is not reflected in the Sumo Logic UI. The original configured interval is still shown.
 
 If the scan interval is automatically changed, a message similar to the following is added to the audit log. No action is required by the Sumo Logic user. CloudWatch source ui-cw-oldPrimary received throttling exception from AWS while querying for metrics.  Increasing scan interval to 20 minutes.
 

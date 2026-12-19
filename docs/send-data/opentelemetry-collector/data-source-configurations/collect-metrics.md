@@ -121,7 +121,7 @@ receivers:
 Once your metrics are flowing into Sumo Logic, you can visualize them in a [dashboard](/docs/dashboards/create-dashboard-new/) and [set up monitors](/docs/alerts/monitors/create-monitor/) to alert on threshold breaches.
 
 :::note
-You'll need to restart the collector process in order to apply changes.
+You'll need to restart the collector process to apply changes.
 :::
 
 :::tip

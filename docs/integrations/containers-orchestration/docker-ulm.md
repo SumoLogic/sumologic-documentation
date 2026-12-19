@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker.png')} alt="Docker icon" width="90"/>
 
 :::note
-The Docker app will be fully functional working with Docker setup using cgroup v1. For more details on cgroup click [here](https://docs.docker.com/config/containers/runmetrics/#control-groups).
+The Docker app will be fully functional working with Docker setup using cgroup v1. For more details on cgroup, see [Docker runtime metrics](https://docs.docker.com/config/containers/runmetrics/#control-groups).
 :::
 
 The Sumo Logic app for Docker ULM is a unified logs and metrics app that allows you to monitor your Docker deployment. The preconfigured dashboards present information about container state and resource usage, including CPU, memory, block I/O, and network. This app has been tested with Docker v8.03.1-ce and Docker API v1.37.
@@ -32,14 +32,14 @@ Docker is a lightweight open platform that provides a way to package application
 
 Windows operating systems are not supported.
 
-You can add the following types of Docker Sources to an Installed Collector on Linux:
+You can add the following types of Docker Sources to an installed collector on Linux:
 * **Docker Logs.** Collects stdout/stderr logs from processes that are running within Docker containers.
 * **Docker Stats.** Collects metrics about Docker containers.
 
 There are alternative methods for collecting Docker logs and metrics. See [Docker Collection Methods](/docs/send-data/collect-from-other-data-sources/docker-collection-methods.md) for more information.
 
 
-### Docker Source Recommendations
+### Docker source recommendations
 
 * We recommend running the Sumo Logic collector on the same host where you run Docker. You can deploy the collector as a Docker container. For more information, see [https://hub.docker.com/r/sumologic/collector/](https://hub.docker.com/r/sumologic/collector/).
 * The Sumo Logic Collector uses the Docker Remote API to collect Docker logs. This requires that the log driver configured on the container uses either the `json-file` or `journald` option, as described in [https://docs.docker.com/engine/admin/logging/overview/](https://docs.docker.com/engine/admin/logging/overview/).
@@ -77,7 +77,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Docke
    * **Source Category**. Enter a string used to tag the output collected from this Source with searchable metadata. For example, typing **web_apps** tags all the logs from this Source in the sourceCategory field, so running a search on **`_sourceCategory=web_apps`** would return logs from this Source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions) and our [Best Practices: Good Source Category, Bad Source Category](/docs/send-data/best-practices). If desired, you can use Docker variables to construct the Source Category value. For more information, see [Configure `sourceCategory` and `sourceHost` using variables](#configure-sourcecategory-and-sourcehost-using-variables).
    * **Fields**. Click the **+Add Field** link to add custom log metadata [Fields](/docs/manage/fields). Define the fields you want to associate, each field needs a name (key) and value.
       * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-      * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+      * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
 5. Configure the Advanced options.
    * **Enable Timestamp Parsing**. This option is checked by default and **required**.
    * **Time Zone**. Default is “Use time zone from log file”.
@@ -89,7 +89,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Docke
 6. Configure processing rules. For more information, see [Processing Rules](/docs/send-data/collection/processing-rules).
 
 
-### Add a Docker Stats Source
+### Add a Docker stats source
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Navigate to the collector you installed on the Docker host, and select **Add > Add Source**.
@@ -120,7 +120,7 @@ There are alternative methods for collecting Docker logs and metrics. See [Docke
    * **Metrics** (Available if content type selected is Metrics). Select the Docker metrics you want to be ingested, see [Docker metrics definitions](/docs/send-data/installed-collectors/sources/docker-sources#docker-metrics-definitions) for details.
 
 
-## Docker Metrics definitions
+## Docker metrics definitions
 
 :::info
 There will be no **Network** metrics if you use the `host` network mode for the container.
@@ -489,7 +489,7 @@ Where:
 
 The table below defines the types of variables you can use.
 
-Docker engine event log data doesn't support the tagging with metadata.
+Docker engine event log data does not support the tagging with metadata.
 
 | Namespace/VAR_TYPE | Description                                       | VAR_NAME     |
 |:--------------------|:------------------------------|:------------|
@@ -561,7 +561,7 @@ See an overview of Docker activity, including the number of Docker hosts; the nu
 
 **Top 5 Containers by Memory Usage**. A line chart that shows the memory usage by the top five containers that used the most memory over the last 24 hours.
 
-### CPU Usage
+### CPU usage
 
 See information about CPU usage and container throttling over the last three hours.
 
@@ -580,7 +580,7 @@ See information about CPU usage and container throttling over the last three hou
 **Count of Periods with Throttling Active**. A line chart that shows how many times each container's CPU was throttled over the last three hours.
 
 
-### Memory Usage
+### Memory usage
 
 See information about container memory usage and page faults over the last three hours.
 
@@ -601,7 +601,7 @@ See information about container memory usage and page faults over the last three
 **RSS Memory by Container**. A line chart that shows the amount of RSS memory for each container over the last three hours.
 
 
-### Network Usage
+### Network usage
 
 See information about network usage over the last three hours.
 
@@ -631,13 +631,13 @@ See information about network usage over the last three hours.
 
 **Count of Tx Error Packets**. A line chart that shows the count of error packets transmitted per timeslice by each container over the last three hours.   
 
-## Upgrade/Downgrade the Docker ULM app (Optional)
+## Upgrade/Downgrade the Docker ULM app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Docker ULM app (Optional)
+## Uninstalling the Docker ULM app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

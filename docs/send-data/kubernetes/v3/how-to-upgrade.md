@@ -143,13 +143,13 @@ kubectl delete sts --namespace=${NAMESPACE} --cascade=orphan -lapp=${HELM_RELEAS
 
 The reason this is necessary is that the Service name for this StatefulSet has changed, and Kubernetes forbids modification of this value on existing StatefulSets.
 
-### Additional Service Monitors
+### Additional service monitors
 
 **When?**: If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`.
 
-If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`, you have to remove all Sumo Logic related service monitors from the list, because they are now covered by `sumologic.metrics.serviceMonitors` configuration. This will make your configuration more clear.
+If you're using `kube-prometheus-stack.prometheus.additionalServiceMonitors`, you need to remove all Sumo Logic related service monitors from the list, because they are now covered by `sumologic.metrics.serviceMonitors` configuration. This will make your configuration more clear.
 
-### Remote Write Migration
+### Remote write migration
 
 **When?**: If you're using `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite`.
 
@@ -157,7 +157,7 @@ If you're using `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite` yo
 `kube-prometheus-stack.prometheus.prometheusSpec.additionalRemoteWrite` and leave
 `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite` unchanged.
 
-In addition please ensure that `url` for all `remoteWrite` configurations starts with
+In addition, ensure that `url` for all `remoteWrite` configurations starts with
 `http://$(METADATA_METRICS_SVC).$(NAMESPACE).svc.cluster.local.:9888` instead of
 `http://$(FLUENTD_METRICS_SVC).$(NAMESPACE).svc.cluster.local.:9888`
 
@@ -288,7 +288,7 @@ The mechanism to replace special configuration values for traces marked by the '
 
 The above special configuration values can be replaced either to direct values or be set as reference to other parameters from `values.yaml`.
 
-### OpenTelemetry Collector Deployments
+### OpenTelemetry Collector deployments
 
 - **Otelcol Deployment**
 
@@ -337,7 +337,7 @@ Once you've taken care of any manual steps necessary for your configuration, run
 helm upgrade --namespace "${NAMESPACE}" "${HELM_RELEASE_NAME}" sumologic/sumologic --version=3.0.0 -f new-values.yaml
 ```
 
-After you're done, please review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
+After you're done, review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
 
 ## Known issues
 
@@ -349,7 +349,7 @@ If you are using Tailing Sidecar Operator and see the following error:
 Error from server: admission webhook "tailing-sidecar.sumologic.com" denied the request: there is no content to decode
 ```
 
-Please try to remove the pod later.
+Try to remove the pod later.
 
 [kube-prometheus-stack-image-migration]: https://github.com/prometheus-community/helm-charts/tree/kube-prometheus-stack-42.1.0/charts/kube-prometheus-stack#from-41x-to-42x
 
@@ -357,7 +357,7 @@ Please try to remove the pod later.
 
 This is done by design. We are not going to read logs from before the collection has been installed.
 
-In order to keep old behavior (can result in logs duplication for some cases), please use the following configuration:
+To keep old behavior (can result in logs duplication for some cases), use the following configuration:
 
 ```yaml
 metadata:

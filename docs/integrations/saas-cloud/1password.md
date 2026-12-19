@@ -219,19 +219,19 @@ The **1Password - Failed Sign-ins** dashboard provides geographic location of fa
 
 <img src={useBaseUrl('img/integrations/1password/1Password-Failed-Sign-ins.png')} alt="1Password Failed Sign ins" />
 
-### Threat Intel
+### Threat intel
 
 The **1Password - Threat Intel** dashboard provides high-level views of threats throughout your 1Password Service. Dashboard panels display visual graphs and detailed information on Threats by the client, target user, source app, platform, threats by actors, and threats by malicious confidence.
 
 <img src={useBaseUrl('img/integrations/1password/1Password-Threat-Intel.png')} alt="1Password Threat Intel" />
 
-### Item Usage
+### Item usage
 
 The **1Password - Item Usage** dashboard shows information about items in shared vaults that have been modified, accessed, or used. This dashboard provides you geo-locations of clients who accessed items in the shared vault, it also provides threat intel analysis of client IPs to secure your vault access.
 
 <img src={useBaseUrl('img/integrations/1password/1Password-Item-Usage.png')} alt="1Password Item Usage" />
 
-### Audit Security
+### Audit security
 
 The **1Password - Audit Security** dashboard provides a comprehensive view of security-related activities and monitors critical user activities by tracking key metrics such as account activations, deletions, email changes, and group creations. This dashboard helps you visualize the geographical distribution of audit events and highlights top actions, risky locations, and changes to security configurations like MFA and SSO. It includes detailed logs of recent access activities, role changes, and service account token events, ensuring comprehensive oversight of security events. This dashboard is essential for quick identification and rectification of potential security threats in 1Password.
 
@@ -254,13 +254,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Audit Events from Risky Locations` | This alert is fired when an audit event is registered from an embargo location (Afghanistan, China, Cuba, North Korea, Iran, Libya, Nigeria, Sudan, Syria, and Yemen). | Critical | Count > 0 |
 | `1Password tenant-level Changes` | This alert is fired when changes are made to firewall rules, SSO settings, or a user sets up their 1Password account to unlock with SSO. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the 1Password app (Optional)
+## Upgrade/Downgrade the 1Password app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the 1Password app (Optional)
+## Uninstalling the 1Password app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

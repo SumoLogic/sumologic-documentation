@@ -57,7 +57,7 @@ There are several scenarios here, depending on the exact use case:
 
 **When?**: If you use the [Sumo Logic Kubernetes app](/docs/integrations/containers-orchestration/kubernetes/)
 
-Recording rule metrics removed in version 4 were used in the Sumo Logic Kubernetes app. A new version of the app must be installed to ensure compatibility with version 4 of Helm Chart. See [here][k8s_app_upgrade] for upgrade instructions.
+Recording rule metrics removed in version 4 were used in the Sumo Logic Kubernetes app. A new version of the app needs to be installed to ensure compatibility with version 4 of Helm Chart. See [here][k8s_app_upgrade] for upgrade instructions.
 
 [k8s_app_upgrade]: /docs/integrations/containers-orchestration/kubernetes/#upgradedowngrade-the-kubernetes-app-optional
 
@@ -88,7 +88,7 @@ kube-prometheus-stack:
 #### Update custom resource definition for OpenTelemetry operator
 
 :::note
-Starting with v4.12.0, please follow the steps below.
+Starting with v4.12.0, follow the steps below.
 :::
 
 Delete any existing CRDs:
@@ -153,7 +153,7 @@ kube-prometheus-stack:
     enabled: true
 ```
 
-Starting with v4.12.0, please use the configuration below:
+Starting with v4.12.0, use the configuration below:
 
 ```yaml
 sumologic:
@@ -179,7 +179,7 @@ opentelemetry-operator:
 
 If you've already switched to OTel, skip straight to the [next major section](#switch-to-otlp-sources).
 
-The following configuration options aren't used anymore, and should be removed from your `user-values.yaml`:
+The following configuration options are not used anymore, and should be removed from your `user-values.yaml`:
 
 - `fluent-bit.*`
 - `sumologic.logs.collector.allowSideBySide`
@@ -188,7 +188,7 @@ The following configuration options aren't used anymore, and should be removed f
 - `sumologic.logs.metadata.provider`
 - `sumologic.metrics.metadata.provider`
 
-### Configuration Migration
+### Configuration migration
 
 See the [v3 migration guide][v3_migration_guide].
 
@@ -245,7 +245,7 @@ helm upgrade --namespace "${NAMESPACE}" "${HELM_RELEASE_NAME}" sumologic/sumolog
 Make sure to replace `--version=4.0.0` with the version of the helm chart you prefer to use. The latest release can be found in our [Sumo Logic Kubernetes Collection GitHub Repository](https://github.com/SumoLogic/sumologic-kubernetes-collection/releases).
 :::
 
-After you're done, please review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
+After you're done, review the [full list of changes](full-list-of-changes.md), as some of them may impact you even if they do not require additional action.
 
 [application_metrics_annotation]: /docs/send-data/kubernetes/collecting-metrics#application-metrics-are-exposed-one-endpoint-scenario
 [kubernetes_metrics_v3]: https://github.com/SumoLogic/sumologic-kubernetes-collection/blob/release-v3/docs/collecting-kubernetes-metrics.md#collecting-kubernetes-metrics

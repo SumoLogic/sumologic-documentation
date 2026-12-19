@@ -25,7 +25,7 @@ The Sumo Logic app for Apache assumes:
 This app includes [built-in monitors](#apache-alerts). For details on creating custom monitors, refer to [Create monitors for Apache app](#create-monitors-for-apache-app).
 :::
 
-## Fields Creation in Sumo Logic for Apache
+## Fields creation in Sumo Logic for Apache
 
 Following are the [Fields](/docs/manage/fields/) which will be created as part of Apache app installation, if not already present.
 
@@ -194,7 +194,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Overview.png' alt="Overview" />
 
-### Error Log Analysis
+### Error log analysis
 
 The **Apache - Error Log Analysis** dashboard provides a high-level view of error log levels, clients causing errors, critical error messages and trends.
 
@@ -213,49 +213,49 @@ The **Apache - Trends** dashboard provides trends around HTTP responses, server 
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Trends.png' alt="Trends" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Apache - Outlier Analysis** dashboard helps you quickly identify outliers for key Apache metrics such bytes served, number of visitors, server errors, and client errors. Use this dashboard to automatically detect outliers in the operations of your Apache web servers and take corrective actions if needed.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Outlier-Analysis.png' alt="Outlier Analysis" />
 
-### Threat Analysis
+### Threat analysis
 
 The **Apache - Threat Analysis** dashboard provides an at-a-glance view of incoming threats to your Apache servers based on known malicious IP addresses. Dashboard panels displays the insights on the threat counts, geographic locations, actors, threat severity, and URLS accessed. Use this dashboard to identify threats from incoming traffic based on incoming client IP addresses and discover potential IOCs.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Threat-Analysis.png' alt="Threat Analysis" />
 
-### Visitor Locations
+### Visitor locations
 
 The **Apache - Visitor Locations** dashboard provides a high-level view of Apache visitor geographic locations both worldwide and in the United States. Use this dashboard to obtain insights into geographic locations of your user base.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Visitor-Locations.png' alt="Visitor Locations" />
 
-### Visitor Access Types
+### Visitor access types
 
 The **Apache - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, device types, and operating systems. Use this dashboard to understand the platform and browsers that are being used to access your applications.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Visitor-Access-Types.png' alt="Visitor Access Types" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Apache - Visitor Traffic Insight** dashboard provides summarized information on the top URLs, referrers, search terms, and media types served. Use this dashboard to understand the content types of content that are frequently requested by users.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Visitor-Traffic-Insight.png' alt="Visitor Traffic Insight" />
 
-### Web Server Operations
+### Web server operations
 
 The **Apache - Web Server Operations** dashboard provides an at-a-glance view of the operations of your Apache web servers. Dashboard panels show information on bots, geographic locations, errors, and URLs. Use this dashboard to get insights into client locations, bots, and response codes.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Web-Server-Operations.png' alt="Web Server Operations" />
 
-### Request State Analysis
+### Request state analysis
 
 The **Apache - Request State Analysis** dashboard shows trends around the state of incoming requests to your Apache web servers. Use this dashboard to monitor the state of requests being handled by worker threads over time and take remedial actions to optimize your web servers if needed.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Apache-OpenTelemetry/Apache-Request-State-Analysis.png' alt="Request State Analysis" />
 
-### Server Status
+### Server status
 
 The **Apache - Server Status** dashboard shows information related to the state of your Apache server and includes information such as requests and bytes served and latency. information on the number of requests served, time taken to serve the request, and bytes served.
 

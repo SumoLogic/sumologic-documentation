@@ -41,7 +41,7 @@ Learn to set up NGINX for non-Kubernetes Sources.
 
 This section provides instructions for configuring log and metric collection for the Sumo Logic app for Nginx. The following tasks are required:
 
-Sumo Logic supports the collection of logs and metrics data from Nginx in both Kubernetes and non-Kubernetes environments. Please click on the appropriate links below based on the environment where your Nginx farms are hosted.
+Sumo Logic supports the collection of logs and metrics data from Nginx in both Kubernetes and non-Kubernetes environments. Click the appropriate links below based on the environment where your Nginx farms are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -53,18 +53,18 @@ Sumo Logic supports the collection of logs and metrics data from Nginx in both K
 
 <TabItem value="k8s">
 
-In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more about it [here](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Nginx in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
+In Kubernetes environments, we use the Telegraf Operator, which is packaged with our Kubernetes collection. You can learn more in [Telegraf collection architecture](/docs/send-data/collect-from-other-data-sources/collect-metrics-telegraf/telegraf-collection-architecture). The diagram below illustrates how data is collected from Nginx in Kubernetes environments. In the architecture shown below, there are four services that make up the metric collection pipeline: Telegraf, Telegraf Operator, Prometheus, and [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector).
 
 <img src={useBaseUrl('img/integrations/web-servers/nginxk8s.png')} alt="Web servers" />
 
-The first service in the pipeline is Telegraf. Telegraf collects metrics from Nginx. Note that we’re running Telegraf in each pod we want to collect metrics from as a sidecar deployment: i.e. Telegraf runs in the same pod as the containers it monitors. Telegraf uses the [Nginx input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/nginx) to obtain metrics. For simplicity, the diagram doesn’t show the input plugins.
+The first service in the pipeline is Telegraf. Telegraf collects metrics from Nginx. Note that we’re running Telegraf in each pod we want to collect metrics from as a sidecar deployment: that is, Telegraf runs in the same pod as the containers it monitors. Telegraf uses the [Nginx input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/nginx) to obtain metrics. For simplicity, the diagram doesn’t show the input plugins.
 The injection of the Telegraf sidecar container is done by the Telegraf Operator.
 Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector), which enriches metadata and sends metrics to Sumo Logic.
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
 ### Configure metrics collection
@@ -94,11 +94,11 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
  ```
 
 Enter in values for the following parameters (marked `CHANGEME` in the snippet above):
-* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Nginx Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Nginx input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+* `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf Nginx Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Nginx input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
     * In the input plugins section, that is `[[inputs.nginx]]`:
-        * `urls` - An array of Nginx stub_status URI to gather stats. This can be a comma-separated list to connect to multiple Nginx servers. Please see [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/nginx#nginx-input-plugin) for more information on additional parameters for configuring the Nginx input plugin for Telegraf.
+        * `urls` - An array of Nginx stub_status URI to gather stats. This can be a comma-separated list to connect to multiple Nginx servers. See [this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/nginx#nginx-input-plugin) for more information on additional parameters for configuring the Nginx input plugin for Telegraf.
     * In the tags section, `[inputs.nginx.tags]`
-        * `environment`. This is the deployment environment where the Nginx farm identified by the value of `servers` resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+        * `environment`. This is the deployment environment where the Nginx farm identified by the value of `servers` resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
         * `webserver_farm `- Enter a name to identify this Nginx farm. This farm name will be shown in the Sumo Logic dashboards.  
 
 :::warning Do not modify these values
@@ -120,7 +120,7 @@ Modifying these values will cause the Sumo Logic apps to not function correctly.
 4. Verify metrics in Sumo Logic.
 
 
-### Configure Logs Collection
+### Configure logs collection
 
 This section explains the steps to collect Nginx logs from a Kubernetes environment.
 
@@ -173,7 +173,7 @@ This section explains the steps to collect Nginx logs from a Kubernetes environm
 </TabItem>
 <TabItem value="non-k8s">
 
-Sumo Logic uses the Telegraf operator for Nginx metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting Nginx logs. The diagram below illustrates the components of the Nginx collection in a non-Kubernetes environment.
+Sumo Logic uses the Telegraf operator for Nginx metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting Nginx logs. The diagram below illustrates the components of the Nginx collection in a non-Kubernetes environment.
 
 <img src={useBaseUrl('img/integrations/web-servers/nginx-nonk8s.png')} alt="Web servers" />
 
@@ -185,9 +185,9 @@ The process to set up collection for Nginx data is done through the following st
 
 #### Set up a Sumo Logic HTTP source
 
-1. **Configure a Hosted Collector for Metrics.** To create a new Sumo Logic hosted collector, perform the steps in the [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+1. **Configure a Hosted Collector for Metrics.** To create a new Sumo Logic hosted collector, perform the steps in the [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. **Configure an HTTP Logs & Metrics source**:
-    1. On the created Hosted Collector on the Collection Management screen, select **Add Source**.
+    1. On the created hosted collector on the Collection Management screen, select **Add Source**.
     2. Select **HTTP Logs & Metrics.**
         1. **Name.** (Required). Enter a name for the source.
         2. **Description.** (Optional).
@@ -199,17 +199,17 @@ The process to set up collection for Nginx data is done through the following st
 
 The Nginx app supports the default access logs and error logs format.
 
-1. **Configure logging in Nginx.** Before you can configure Sumo Logic to ingest logs, you must configure the logging of errors and processed requests in NGINX Open Source and NGINX Plus. For instructions, refer to the following [documentation](https://docs.nginx.com/nginx/admin-guide/monitoring/logging/)
+1. **Configure logging in Nginx.** Before you can configure Sumo Logic to ingest logs, you need to configure the logging of errors and processed requests in NGINX Open Source and NGINX Plus. For instructions, refer to the following [documentation](https://docs.nginx.com/nginx/admin-guide/monitoring/logging/)
 2. **Configure an Installed Collector.** If you have not already done so, install and configure an installed collector for Windows by [following the documentation](/docs/send-data/installed-collectors/windows).
 3. **Configure a Collector** Use one of the following Sumo Logic Collector options:
-    1. To collect logs directly from the Nginx machine, configure an [Installed Collector](/docs/send-data/installed-collectors).
-    2. If you're using a service like Fluentd, or you would like to upload your logs manually, [Create a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+    1. To collect logs directly from the Nginx machine, configure an [installed collector](/docs/send-data/installed-collectors).
+    2. If you're using a service like Fluentd, or you would like to upload your logs manually, [Create a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 4. **Configure a local file source**. Choose a method:
 
 <details>
-<summary>For an Installed Collector</summary>
+<summary>For an installed collector</summary>
 
-To collect logs directly from your Nginx machine, use an Installed Collector and a Local File Source.  
+To collect logs directly from your Nginx machine, use an installed collector and a Local File Source.  
 
 1. Add a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).
 2. Configure the Local File Source fields as follows:
@@ -238,9 +238,9 @@ To collect logs directly from your Nginx machine, use an Installed Collector and
 </details>
 
 <details>
-<summary>For a Hosted Collector</summary>
+<summary>For a hosted collector</summary>
 
-If you're using a service like Fluentd, or you would like to upload your logs manually, use a Hosted Collector and an HTTP Source.
+If you're using a service like Fluentd, or you would like to upload your logs manually, use a hosted collector and an HTTP Source.
 
 1. Add an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
 2. Configure the HTTP Source fields as follows:
@@ -331,7 +331,7 @@ Additionally, if you are using Nginx in the Kubernetes environment, the followin
 * `pod_labels_webserver_system`
 * `pod_labels_webserver_farm`
 
-## Viewing Nginx Dashboards
+## Viewing Nginx dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -348,7 +348,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Overview.png')} alt="Nginx Overview" />
 
-### Error Logs
+### Error logs
 
 The **Nginx - Error Logs Analysis** dashboard provides a high-level view of log level breakdowns, comparisons, and trends. The panels also show the geographic locations of clients and clients with critical messages, new connections, outliers, client requests, request trends, and request outliers.
 
@@ -369,7 +369,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Trends.png')} alt="Nginx Trends" />
 
-### Outlier Analysis
+### Outlier analysis
 
 The **Nginx -  Outlier Analysis** dashboard provides a high-level view of Nginx server outlier metrics for bytes served, number of visitors, and server errors. You can select the time interval over which outliers are aggregated, then hover the cursor over the graph to display detailed information for that point in time.
 
@@ -381,7 +381,7 @@ You can use schedule searches to send alerts to yourself whenever there is an ou
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Outlier-Analysis.png')} alt="Nginx Outlier Analysis" />
 
-### Threat Intel
+### Threat intel
 
 The **Nginx - Threat Intel** dashboard provides an at-a-glance view of threats to Nginx servers on your network. Dashboard panels display the threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
@@ -391,7 +391,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-Threat-Intel.png')} alt="Nginx Threat Intel" />
 
 
-### Web Server Operations
+### Web server operations
 
 The **Nginx - Web Server Operations** dashboard provides a high-level view combined with detailed information on the top ten bots, geographic locations, and data for clients with high error rates, server errors over time, and non 200 response code status codes. Dashboard panels also show information on server error logs, error log levels, error responses by a server, and the top URIs responsible for 404 responses.
 
@@ -403,7 +403,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-WebServerOperations.png')} alt="Nginx Web Server Operations" />
 
 
-### Visitor Access Types
+### Visitor access types
 
 The **Nginx - Visitor Access Types** dashboard provides insights into visitor platform types, browsers, and operating systems, as well as the most popular mobile devices, PC and Mac versions used.
 
@@ -415,7 +415,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorAccessTypes.png')} alt="Nginx Visitor Access Types" />
 
 
-### Visitor Locations
+### Visitor locations
 
 The **Nginx - Visitor Locations** dashboard provides a high-level view of Nginx visitor geographic locations both worldwide and in the United States. Dashboard panels also show graphic trends for visits by country over time and visits by  US region over time.
 
@@ -425,7 +425,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorLocations.png')} alt="Nginx Visitor Locations" />
 
-### Visitor Traffic Insight
+### Visitor traffic insight
 
 The **Nginx - Visitor Traffic Insight** dashboard provides detailed information on the top documents accessed, top referrers, top search terms from popular search engines, and the media types served.
 
@@ -436,7 +436,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/web-servers/Nginx-VisitorTrafficInsight.png')} alt="Nginx Visitor Traffic Insight" />
 
-### Connections and Requests Metrics
+### Connections and requests metrics
 
 The **Nginx - Connections and Requests Metrics** dashboard provides insight into active, dropped connections, reading, writing, and waiting requests.
 

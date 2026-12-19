@@ -38,11 +38,11 @@ The following logs, located in your Linux machine's `/var/log` folder, are requi
 * messages
 * yum.log
 
-### Configure a Collector
+### Configure a collector
 
-Configure an [Installed Collector](/docs/send-data/installed-collectors).
+Configure an [installed collector](/docs/send-data/installed-collectors).
 
-### Configure a Source
+### Configure a source
 
 To configure a source for collecting Linux logs, you create a Local File Source. Following the instructions on [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source). When you define a Source Category for the source, we recommend something like: `prod/os/linux`. For more information about Source Categories, see [Best Practices](/docs/send-data/best-practices).
 
@@ -79,25 +79,25 @@ The **Linux - Overview** dashboard provides an overview of Linux activity, inclu
 
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/Overview.png')} alt="Linux dashboards" />
 
-### Event Sources
+### Event sources
 
 The **Linux - Event Sources** dashboard provides information about system events, including their distribution across hosts, event counts per host by hour, and even counts by host and service.
 
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/EventSources.png')} alt="Linux dashboards" />
 
-### Login Status
+### Login status
 
 The **Linux - Login Status** dashboard provides information about logins to Linux hosts; including logins by hour; failed logins per host; the top 30 successful and failed logins; and the top 30 successful and failed remote logins.  
 
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/LoginStatus.png')} alt="Linux dashboards" />
 
-### Security Status
+### Security status
 
 The **Linux - Security Status** dashboard provides information about security on Linux hosts, including su, sudo attempts, new and existing user assignments, package operations, and system start events.
 
 <img src={useBaseUrl('img/integrations/hosts-operating-systems/SecurityStatus.png')} alt="Linux dashboards" />
 
-## Suggested Searches for Linux OS
+## Suggested searches for Linux OS
 
 These suggested searches cover some of the most common scenarios for monitoring user activity and security activity on a Linux server. These searches work on RedHat, Debian, SuSe platforms, and their derivations (for example, CentOS, Ubuntu, OpenSuSe).
 
@@ -115,11 +115,11 @@ Meta field: `SourceCategory=OS/Linux/Security`
 These logs might have also been collected by the Collector (if selected during its installation).
 
 
-### User Activity
+### User activity
 
 These searches are intended to help you understand how privileged and non-privileged users are authenticating to and using your Linux servers.
 
-#### Successful User Login events
+#### Successful user login events
 
 Returns all successful remote and local logins by a user. Suggested time range: -1 day.
 
@@ -142,7 +142,7 @@ _sourceCategory=OS/Linux* ("su:" or "sudo:" or "sshd:" or "sshd[" or "pam:") (("
 | sort by _timeslice, dest_host, dest_user, message, protocol, src_host, src_ip, src_user
 ```
 
-#### All Failed authentication attempts
+#### All failed authentication attempts
 
 Returns all failed authentication attempts by either a user or a process. Suggested time range: -1 day.
 
@@ -172,7 +172,7 @@ _sourceCategory=*linux* ("authentication failure" or "FAILED SU" or "input_usera
 | if (src_host=" " or isEmpty(src_host), _sourceHost, src_host) as src_host | src_host as src_ip
 ```
 
-#### Root Activities
+#### Root activities
 
 Returns all sudo/su attempts, or activities by "root" user. Modify to include other privileged users that you want to track in your environment.
 
@@ -213,9 +213,9 @@ _sourceCategory=*linux*("authentication failure" or "FAILED SU" or "input_userau
 | count as attempts by dest_hostname, src_user, dest_user | sort - attempts
 ```
 
-### Security Activity Monitoring
+### Security activity monitoring
 
-#### New Users
+#### New users
 
 Returns a list of all new users.
 
@@ -257,7 +257,7 @@ _sourceCategory=OS/Linux/S* "to group" or "default group changed" or "change use
 | where dest_gid in("10","0","4") or dest_group in ("root", "wheel", "adm")
 ```
 
-#### Failed Password Changes
+#### Failed password changes
 
 Returns all failed attempts to change a user password.
 
@@ -271,7 +271,7 @@ _sourceCategory=OS/Linux/* "Authentication failure"
 | where process_name="passwd"
 ```
 
-#### System Start
+#### System start
 
 Returns all incidents when the system starts (or restarts).
 
@@ -311,13 +311,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Linux (Classic) - User Added to Privileged Group` | This alert is triggered when a user is added to a privileged group (root, wheel, or adm). This may indicate privilege escalation or unauthorized access. | Count > 0 | Count &lt;= 0 |
 | `Linux (Classic) - User Account Created` | This alert is triggered when a new user account is created on a Linux host. This should be reviewed to ensure it is an authorized change. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Linux app (Optional)
+## Upgrade/Downgrade the Linux app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Linux app (Optional)
+## Uninstalling the Linux app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

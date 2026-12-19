@@ -584,13 +584,41 @@ For wide logos (like [in this doc](/docs/integrations/microsoft-azure/iis-7/)), 
 
 ### Screenshots
 
-Use screenshots only when they clarify complex instructions. Our UI changes often, so minimizing screenshots reduces maintenance overhead.
+Use screenshots only when they clarify complex instructions. Our UI changes often, so minimizing screenshots reduces maintenance overhead. The goal is the right visual support at the right time, not the most screenshots.
 
 * Prefer clear, concise text instructions over images when possible.
 * Only include screenshots if they significantly aid user understanding.
 * Avoid screenshots for simple UI interactions.
 * When updating docs, evaluate whether screenshots are outdated or redundant.
 * If you come across unnecessary screenshots, use your judgment to delete or replace them.
+
+#### When to include a screenshot
+
+Include a screenshot when it helps readers understand the UI or finish a task:
+
+* Orienting readers in an unfamiliar or complex UI, especially one with hidden features.
+* Showing the expected result or required settings at the end of a complex procedure or configuration.
+* Drawing attention to a specific area of the UI.
+* Helping readers tell apart UI elements that look similar.
+
+#### When not to include a screenshot
+
+Skip a screenshot when it adds little value, is costly to maintain, or creates accessibility problems:
+
+* The instructions are simple and clear in text.
+* The UI changes often. An outdated screenshot causes confusion and support tickets.
+* The visual focus is unclear.
+* The only purpose is to make the page more visually appealing.
+* The screenshot would be the only source of the information. Many readers, including search engines and AI assistants, rely on text.
+* The content is localized, since localizing screenshots is difficult.
+
+Crop screenshots as tightly as possible around the relevant part of the UI. If something outside the crop changes and is unrelated to the feature, you would otherwise have to redo the screenshot.
+
+When a screenshot has a large stretch of empty or irrelevant space between the parts that matter, crop out the middle and join the remaining parts, rather than showing the whole area. In Snagit, use the **Cut Out** tool.
+
+| &#9989; **Do** | &#10060; **Don't** |
+|:---------------|:-------------------|
+| <img src={useBaseUrl('img/contributing/screenshot-crop-middle-yes.png')} alt="Dialog screenshot with the empty space in the middle cropped out" width="400"/> | <img src={useBaseUrl('img/contributing/screenshot-crop-middle-no.png')} alt="Same dialog screenshot with a large empty space in the middle" width="400"/> |
 
 Make sure screenshots are large enough to be legible, but never wider than 800px. Avoid oversized images.
 

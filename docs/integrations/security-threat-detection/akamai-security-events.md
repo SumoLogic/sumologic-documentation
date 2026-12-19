@@ -125,7 +125,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Akamai-Security-Events-Overview.png')} alt="Akamai Security Events dashboards" />
 
-### Attack Data
+### Attack data
 
 The **Akamai Security Events - Attack Data** dashboard helps you understand the nature of each attack and its corresponding Rule information.
 
@@ -137,7 +137,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Akamai-Security-Events-Attack-Data.png')} alt="Akamai Security Events dashboards" />
 
-### HTTP Data
+### HTTP data
 
 The **Akamai Security Events - HTTP Data** dashboard provides context and visualization of attack’s HTTP request.
 
@@ -148,19 +148,19 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Akamai-Security-Events-HTTP-Data.png')} alt="Akamai Security Events dashboards" />
 
-### Threat Intel
+### Threat intel
 
 The **Akamai Security Events - Threat Intel** dashboard provides an at-a-glance view of threats analyzed using Sumo Logic [threat intelligence](/docs/security/threat-intelligence/). Dashboard panels display threat count over a selected time period, geographic locations where threats occurred, source breakdown, actors responsible for threats, severity, and a correlation of IP addresses, method, and status code of threats.
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Akamai-Security-Events-Threat-Intel.png')} alt="Akamai Security Events dashboards" />
 
-## Upgrade/Downgrade the Akamai Security Events app (Optional)
+## Upgrade/Downgrade the Akamai Security Events app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Akamai Security Events app (Optional)
+## Uninstalling the Akamai Security Events app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

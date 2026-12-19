@@ -88,7 +88,7 @@ Follow these steps to create the app registration:
 1. Under **Manage**, select **App registrations > New registration**.
 1. Enter a Name for your application. Users of your app might see this name, and you can change it later.
 1. Select Register to complete the initial app registration.
-1. Don't enter anything for **Redirect URI (optional)**. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews-daemon/microsoft-ews-daemon-2.png')} style={{border:'1px solid gray'}} alt="Microsoft defender atp" width="800"/>
+1. Do not enter anything for **Redirect URI (optional)**. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/microsoft-ews-daemon/microsoft-ews-daemon-2.png')} style={{border:'1px solid gray'}} alt="Microsoft defender atp" width="800"/>
 
 When registration completes, the Azure portal displays the app registration's Overview pane, which includes its Application (client) ID. Also referred to as just client ID, this value uniquely identifies your application in the Microsoft identity platform.
 
@@ -174,7 +174,7 @@ Office 365 Exchange Online (3)
 
 full\_access\_as\_app Use Exchange Web Services with full access to all mailboxes
 
-Once API permission are added then Admin must consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
+Once API permission are added then Admin needs to consent to a grant these permissions, [Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).
 
 :::info Important Note
 When using the Microsoft EWS Daemon action within an automation rule, note that it will only pull in emails that are marked "Unread" within the respective mailbox scope. To ensure all relevant alerts are processed correctly, keep this mailbox a dedicated entity and avoid any manual reviews by other stakeholders.

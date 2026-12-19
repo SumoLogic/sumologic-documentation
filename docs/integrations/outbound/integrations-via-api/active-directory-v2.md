@@ -67,7 +67,7 @@ If an existing Windows Server is not available, follow these steps to set up a n
    1. Proceed with the installation and wait for it to complete.
 1. Promote the server to a domain controller.
    1. After installation, navigate to **Server Manager > AD DS**.
-   1. Click on **Promote this server to a domain controller**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/active-directory-v2/active-directory-v2-promote-server.png')} style={{border:'1px solid gray'}} alt="Promote server" width="600"/>
+   1. Click **Promote this server to a domain controller**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/active-directory-v2/active-directory-v2-promote-server.png')} style={{border:'1px solid gray'}} alt="Promote server" width="600"/>
    1. Choose **Add a new forest** and provide a root domain name (for example, `csoar.com`).<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/active-directory-v2/active-directory-v2-root-domain-name.png')} style={{border:'1px solid gray'}} alt="Root domain name" width="600"/>
    1. Configure **Domain Controller Options**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/active-directory-v2/active-directory-v2-domain-controller-options.png')} style={{border:'1px solid gray'}} alt="Domain controller options" width="600"/>
    1. Set a **Directory Services Restore Mode (DSRM) password**.
@@ -100,7 +100,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 * **CA Certificate Format**. Select the format (**PFX, P12** or **PEM**).
 
-* **CA Certificate**. Enter the certificate. Only required if you selected **LDAP over TLS**. The certificate must be in Base64 encoded format.
+* **CA Certificate**. Enter the certificate. Only required if you selected **LDAP over TLS**. The certificate needs to be in Base64 encoded format.
 
 * **Certificate Passphrase**. Enter the passphrase. Only required if you selected the **PFX, P12** certificate format.
 

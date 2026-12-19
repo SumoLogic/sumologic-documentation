@@ -15,7 +15,7 @@ The Apache source template creates an OpenTelemetry configuration that can be pu
 
 ## Fields created by the source template
 
-When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they don’t already exist):
+When you create a source template, the following [fields](/docs/manage/fields/) are automatically added (if they do not already exist):
 
 - **`sumo.datasource`**. Fixed value of **apache**.
 - **`webengine.system`**. Fixed value of **apache**.

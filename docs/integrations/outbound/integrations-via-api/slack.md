@@ -36,12 +36,12 @@ Create a public or private channel, Send messages or Files to channels or Users 
 ## Slack configuration
 
 1. [Create](https://api.slack.com/apps) a Slack App on your workspace.
-1. Click on **Create an App** button.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-1.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
+1. Click **Create an App** button.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-1.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
 1. Choose **From scratch**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-2.png')} style={{border:'1px solid gray'}} alt="slack" width="400"/>
 1. Insert a name for the app and select the workspace.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-3.png')} style={{border:'1px solid gray'}} alt="slack" width="400"/>
-1. Once you create your App, you have to add **Permissions**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-4.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
+1. Once you create your App, you need to add **Permissions**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-4.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
 1. Alternatively, you can see **OAuth & Permissions** from this page.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-5.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
-1. Now you have to add the Scopes for User Token and Bot Token. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-6.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
+1. Now you need to add the Scopes for User Token and Bot Token. <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/slack/slack-6.png')} style={{border:'1px solid gray'}} alt="slack" width="800"/>
     * Tokens
         * Bot tokens let your app act independently.
         * User tokens allow you to work directly on behalf of users, based on the OAuth scopes that installing users awards to your app.
@@ -49,7 +49,7 @@ Create a public or private channel, Send messages or Files to channels or Users 
         * Send Message Action <br/>BOT users cannot post to a direct message conversation between two users using Send Message Action. If your app was involved in the conversation, then it would be a multi-person direct message instead. Apps can post to direct message conversations between users when a shortcut or slash command belonging to that app is used in the conversation.
         * Get User Action <br/>This Action returns information about a member of a workspace. If you want to search for users, it's possible to manage it with an Exact match or without an Exact match. Also, this action will return on the field name users\_ids in JSON, which you can use in Playbook, if you want to invite many users to the channel.
         * Delete Action <br/>When used with a typical user token, may only delete messages posted by that user. When used with a bot user's token, may delete only messages posted by that bot user.
-        * Invite To Channel Action <br/>This action invites 1–1000 users to a public or private channel. The calling user must be a member of the channel. And also the invites must not be the owner of the channel.
+        * Invite To Channel Action <br/>This action invites 1–1000 users to a public or private channel. The calling user needs to be a member of the channel. And also the invites cannot be the owner of the channel.
         * Create Channel Action <br/>At least one user needs to be invited when creating a public or private conversation. Otherwise, workspace apps could create invisible channels, which might cause a few problems.
         * Deactivate Account Action <br/>This Admin API removes a user from a workspace. This app cannot be installed on a workspace. Apps with this feature are only available to Enterprise customers.
         * Archive Channel Action <br/>This Action archives a conversation. Not all types of conversations can be archived.   

@@ -150,7 +150,7 @@ Use this dashboard to review keyspace hit, connected clients, Uptime, Evicted vs
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Redis-OpenTelemetry/Redis-Overview.png' alt="Redis Overview dashboards" />
 
-### Cluster Operations
+### Cluster operations
 
 The **Redis - Cluster Operations** Operations dashboard provides a high-level view of the activity and health of Master and Slaves on your network. Dashboard panels display visual graphs and detailed information on cache rate and most importantly, resource usage.
 
@@ -158,7 +158,7 @@ Use this dashboard to review keyspace hit, Cache miss rate by host, CPU - System
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Redis-OpenTelemetry/Redis-Cluster-Operations.png' alt="Redis Cluster Operations dashboards" />
 
-### Cluster Overview
+### Cluster overview
 
 The **Redis - Cluster Overview** dashboard provides a high-level view of cluster infrastructure, comparisons, and trends.
 
@@ -166,7 +166,7 @@ Use this dashboard to review Average Master Uptime, Connected Slaves, Redis Upti
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Redis-OpenTelemetry/Redis-Cluster-Overview.png' alt="Redis Cluster Overview dashboards" />
 
-### Command Stats Delta
+### Command stats delta
 
 The **Redis - Command Stats Delta** dashboard provides an at-a-glance view of commands running on your Redis server.
 
@@ -175,7 +175,7 @@ Use this dashboard to review String Commands, Key Commands, Hash Commands, Sets 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Redis-OpenTelemetry/Redis-Command-Stats-Deltas.png' alt="Redis Command Stats Delta dashboards" />
 
 
-### Performance and Capacity
+### Performance and capacity
 
 The **Redis – Performance and Capacity** dashboard provides at-a-glance view of key Redis performance metrics and resource limits. 
 This dashboard offers detailed insights into command latency analysis, execution time tracking, memory consumption patterns, and capacity limits, enabling teams to monitor performance, optimize resource usage, and proactively prevent capacity-related issues.

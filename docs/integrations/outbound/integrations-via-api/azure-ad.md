@@ -6,8 +6,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/azure-ad.png')} alt="Azure AD icon" width="80"/>
 
-***Version: 1.17  
-Updated: Sep 3, 2026***
+***Version: 1.17.2  
+Updated: December 16, 2026***
 
 [Microsoft Entra ID](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id), formerly known as Azure Active Directory (Azure AD), is an identity and access management solution from Microsoft that helps organizations secure and manage identities in cloud and on-premises environments.
 
@@ -62,8 +62,8 @@ The following steps show how to create an Azure AD Application in order to work 
 1. Click the **Add a permission** button.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-4.png')} style={{border:'1px solid gray'}} alt="Azure AD add a permission" width="600"/>
 1. Select your application in App registrations in the Azure portal. Application permissions are for service or daemon-type applications that need to access the API as themselves, without user interaction for sign-in or consent.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-5.png')} style={{border:'1px solid gray'}} alt="Azure AD permissions" width="700"/>
 1. Select the following **Application** permissions to add: `Device.ReadWrite.All`, `Directory.Read.All`, `Directory.ReadWrite.All`, `Group.ReadWrite.All`, `GroupMember.ReadWrite.All`, `IdentityRiskyUser.ReadWrite.All`, `User-PasswordProfile.ReadWrite.All`, `User.EnableDisableAccount.All`, `User.Read.All`, `User.ReadWrite.All`, `User.RevokeSessions.All`, `UserAuthenticationMethod.ReadWrite.All`.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-6.png')} style={{border:'1px solid gray'}} alt="Azure AD application permissions" width="600"/>
-1. Once API permissions are added, then Admin must consent to grant these permissions ([Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).) <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-7.png')} style={{border:'1px solid gray'}} alt="Azure AD admin consent" width="600"/>
-1. Once Admin Consent is granted, API permissions configuration has been completed. Then we have to add a Client secret for authentication, along with the Client ID and Directory ID. To add a client secret, go to Certificates and secrets, and click **New client secret**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-8.png')} style={{border:'1px solid gray'}} alt="Azure AD new client secret" width="600"/>
+1. Once API permissions are added, then Admin needs to consent to grant these permissions ([Learn more about permissions and consent](https://docs.microsoft.com/azure/active-directory/develop/v2-permissions-and-consent?WT.mc_id=Portal-Microsoft_AAD_RegisteredApps).) <br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-7.png')} style={{border:'1px solid gray'}} alt="Azure AD admin consent" width="600"/>
+1. Once Admin Consent is granted, API permissions configuration has been completed. Then we need to add a Client secret for authentication, along with the Client ID and Directory ID. To add a client secret, go to Certificates and secrets, and click **New client secret**.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-8.png')} style={{border:'1px solid gray'}} alt="Azure AD new client secret" width="600"/>
 1. Select the description and expiry period for the created secret and create it. 
 1. Once it's created, make sure you save its value, since it's only displayed once.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-9.png')} style={{border:'1px solid gray'}} alt="Azure ad 9" width="600"/>
 1. Once you do these steps, you will need to find the Tenant ID in order to use it on your resources file.<br/><img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/azure-ad/azure-ad-10.png')} style={{border:'1px solid gray'}} alt="Azure AD tenant ID" width="600"/>
@@ -75,7 +75,7 @@ The following steps show how to create an Azure AD Application in order to work 
 
 Complete this setup once to enable delegated actions such as **Reset User Password With Writeback**. After setup, playbooks run automatically using the stored refresh token — no repeat browser sign-in needed.
 
-**Prerequisite**: The signed-in user must hold the **Privileged Auth Admin** role in Azure AD.
+**Prerequisite**: The signed-in user needs to hold the **Privileged Auth Admin** role in Azure AD.
 
 1. In the integration resource, set **Authentication Type** to **Delegated**.
 1. Run **Initiate Delegated Auth**. Note the `user_code` and `verification_uri` from the output.
@@ -129,6 +129,7 @@ For information about Microsoft Entra ID (formerly Azure AD), see [Entra ID docu
 
 | Version | Date | Description |
 |:--|:--|:--|
+| v1.17.2 | December 16, 2026 | Improved field hints for the integration and its actions. |
 | v1.17 | September 3, 2026 | <ul><li>Added Delegated (Device Code Flow) authentication support alongside existing Application (Client Credentials) auth.</li><li>Added new actions (Delegated auth only): **Initiate Delegated Auth**, **Exchange Device Code**, and **Reset User Password With Writeback**.</li><li>Added new integration resource fields: Authentication Type, Delegated Refresh Token.</li></ul> |
 | v1.15 | July 31, 2026 | <ul><li>Added new actions: **Confirm User Compromised**, **Dismiss Risky User**, **Enable User**, **Get Risky User**, and **List Risky Users**.</li><li>Improved integration reliability, enhanced error handling, better edge case support, and more user-friendly error messages.</li></ul> |
 | v1.14 | May 7, 2026 | Fixed an issue in the Reset User Password and Remove Member From Group actions that caused errors when processing the response. |

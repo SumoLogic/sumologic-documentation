@@ -70,9 +70,9 @@ This section has instructions for collecting logs for the Sumo Logic Hasura webh
 
 ### Source configuration
 
-Follow the below steps to configure the Hosted Collector to receive Hasura events:
+Follow the below steps to configure the hosted collector to receive Hasura events:
 
-1. In the Sumo Logic portal, create a new [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
+1. In the Sumo Logic portal, create a new [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector/) or use an existing one. Then add an [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source).
 2. Configure **Source Category** in the HTTP source - for example, `webhook/hasura` - for the Hasura integration.
 3. Copy and save the endpoint URL of the source.
 
@@ -120,13 +120,13 @@ The **Hasura - Overview** dashboard offers a comprehensive snapshot of data even
 
 <img src={useBaseUrl('img/integrations/webhooks/hasura_overview.png')} style={{border: '1px solid black'}} alt="Hasura - Overview"/>
 
-## Upgrade/Downgrade the Hasura app (Optional)
+## Upgrade/Downgrade the Hasura app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Hasura app (Optional)
+## Uninstalling the Hasura app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

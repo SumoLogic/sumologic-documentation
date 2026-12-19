@@ -75,7 +75,7 @@ This document provides instructions for configuring the collection of NSG Flow L
 
 Before you begin configuring NSG Flow Log collection, make sure the following environment prerequisites are met:
 
-* Your Storage Account must be of type General-purpose v2 or Blob storage.
+* Your Storage Account needs to be of type General-purpose v2 or Blob storage.
 * Your Network Security Group and Storage Account should be in same resource location.
 * You also need to have Microsoft Authorization/role Assignments/write permissions, so they should be a "User Access Administrator" or "Owner".
 
@@ -85,7 +85,7 @@ Resource group names should not contains underscores (`_`).
 
 In this step you configure a storage account to which you will export monitoring data for your Azure service.   
 
-The storage account must be a General-purpose v2 (GPv2) storage account
+The storage account needs to be a General-purpose v2 (GPv2) storage account
 
 If you have a storage account with a container that you want to use for this purpose, make a note of its resource group, storage account name and container name and proceed to [step 2](#step-2-configure-an-http-source).
 
@@ -106,22 +106,22 @@ And now proceed to [step 2](#step-2-configure-an-http-source). By default, the f
 
 If you have a storage account that you want to use for this purpose, make a note of its resource group, storage account name, then proceed to [step 2](#step-2-configure-an-http-source). If you want to collect only flow logs from the storage account then you can add the filter `/blobServices/default/containers/insights-logs-networksecuritygroupflowevent/`.
 
-### Step 2: Configure an HTTP Source
+### Step 2: Configure an HTTP source
 
 This section demonstrates how to configure an HTTP source to receive logs from the Azure function.
 
 To configure an HTTP source for Azure, do the following:
-1. Select a hosted collector where you want to configure the HTTP source. If desired, create a new hosted collector, as described on [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. Select a hosted collector where you want to configure the HTTP source. If desired, create a new hosted collector, as described on [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an HTTP source, as described on [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the URL for the source, you will need it in the next step.
 3. In **Advanced Options for Logs**, under **Timestamp Format**, click **Specify a format** and enter the following:
    * Specify Format as epoch
    * Specify Timestamp locator as `\"time\": (.*),`
 
-### Step 3: Configure Azure Resources using ARM template
+### Step 3: Configure Azure resources using ARM template
 
 To deploy the ARM template-based Blob Storage collection, refer to step 3 of [Collect Logs from Azure Blob Storage](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/collect-logs#step-3-configure-azure-resources-using-arm-template).
 
-### Step 4: Enable NSG flow logs via the Azure Portal
+### Step 4: Enable NSG flow logs via the Azure portal
 
 In this step, you enable NSG flow logs with the Azure portal.
 
@@ -167,7 +167,7 @@ The **Network Watcher - Overview** dashboard provides general information of the
 
 **Denied Traffic Comparison (Today Vs Yesterday) - Outlier.** Compares denied traffic of last 24 hours with previous 24 hours and shows any unexpected difference between two time periods.
 
-### Denied Traffic Flow
+### Denied traffic flow
 
 The **Network Watcher - Denied Traffic Flow** dashboard drills down on denied traffic flow logs, shows geographic hotspots of denied traffic, top denied IPs and ports, and denied traffic trends by rule name.
 
@@ -187,13 +187,13 @@ The **Network Watcher - Denied Traffic Flow** dashboard drills down on denied tr
 
 **Denied Traffic per Hour -  Outlier.** Using Sumo Logic machine learning [Outlier](/docs/search/search-query-language/search-operators/outlier) operator, shows any unexpected sequence in denied traffic.
 
-## Upgrade/Downgrade the Azure Network Watcher app (Optional)
+## Upgrade/Downgrade the Azure Network Watcher app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Azure Network Watcher app (Optional)
+## Uninstalling the Azure Network Watcher app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

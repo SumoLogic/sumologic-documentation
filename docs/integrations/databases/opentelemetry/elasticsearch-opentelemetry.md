@@ -23,7 +23,7 @@ The diagram below illustrates the components of the Elasticsearch collection for
 This app includes [built-in monitors](#elasticsearch-alerts). For details on creating custom monitors, refer to [Create monitors for Elasticsearch app](#create-monitors-for-elasticsearch-app).
 :::
 
-## Fields Create in Sumo Logic for Elasticsearch
+## Fields create in Sumo Logic for Elasticsearch
 
 Following are the [Fields](/docs/manage/fields/) which will be created as part of Elasticsearch app installation, if not already present:
 
@@ -38,7 +38,7 @@ Following are the [Fields](/docs/manage/fields/) which will be created as part o
 
 This receiver supports Elasticsearch versions 7.9+.
 
-If Elasticsearch security features are enabled, you must have either the monitor or manage cluster privilege. See the [Elasticsearch docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html) for more information on authorization and [Security privileges](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-privileges.html).
+If Elasticsearch security features are enabled, you need to have either the monitor or manage cluster privilege. See the [Elasticsearch docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html) for more information on authorization and [Security privileges](https://www.elastic.co/guide/en/elasticsearch/reference/current/security-privileges.html).
 
 ### For logs collection
 
@@ -184,13 +184,13 @@ The **Elasticsearch - Overview** dashboard provides the health of Elasticsearch 
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Overview.png' alt="Overview" />
 
-### Total Operations Stats
+### Total operations stats
 
 The **Elasticsearch - Total Operations stats** dashboard provides information on the operations of the Elasticsearch system.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Total-Operations-Stats.png' alt="Total Operations Stats" />
 
-### Thread Pool
+### Thread pool
 
 The **Elasticsearch - Thread Pool** dashboard analyzes thread pools operations to manage memory consumption of nodes in the cluster.
 
@@ -202,7 +202,7 @@ The **Elasticsearch - Resource** dashboard monitors JVM Memory, Network, Disk, N
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Resource.png' alt="Resource" />
 
-### Performance Stats
+### Performance stats
 
 The **Elasticsearch - Performance Stats** dashboard performance statistics such as latency and Translog operations and size.
 
@@ -226,19 +226,19 @@ The **Elasticsearch - Caches** dashboard allows you to monitor query cache size,
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Caches.png' alt="Caches" />
 
-### Errors And Warnings
+### Errors and warnings
 
 The **Elasticsearch - Errors And Warnings** dashboard shows errors and warnings by Elasticsearch components.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Errors-And-Warnings.png' alt="Errors And Warnings" />
 
-### Garbage Collection
+### Garbage collection
 
 The **Elasticsearch - Garbage Collector** dashboard provides information on the garbage collection of the Java Virtual Machine.
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Elasticsearch-OpenTelemetry/Elasticsearch-Garbage-Collection.png' alt="Garbage Collection" />
 
-### Login And Connections
+### Login and connections
 
 The **Elasticsearch - Login And Connections** dashboard shows geo location of client connection requests, failed connection logins and count of failed login attempts.
 

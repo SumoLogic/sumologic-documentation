@@ -100,7 +100,7 @@ These topics provide basic information about administrator Sumo Logic accounts, 
 
 ### AI features and access
 
-* [Feature Management](/docs/dojo-ai/about/#feature-management). AI features are on by default. To turn them or MCP server access on or off, go to **Administration** > **Feature Management**.
+* [Feature Management](/docs/dojo-ai/about/#feature-management). AI features are on by default. To turn them or MCP server access on or off, go to **Administration** > **Account** > **Feature Management**.
 * [Dojo Studio](/docs/dojo-ai/dojo-studio). Configure DojoAI agents with your team's instructions and knowledge.
 * [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits). Learn how DojoAI usage is metered.
 * [Audit DojoAI usage](/docs/dojo-ai/about/#audit-dojoai-usage). Review user prompts and agent actions with the Audit Event Index.

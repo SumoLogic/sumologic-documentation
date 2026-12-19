@@ -12,7 +12,7 @@ Below are the commands and steps to upgrade the collector depending on your oper
 
 ## Step 1. Upgrade to the latest version
 
-### RPM-based Systems (RHEL, CentOS, Amazon Linux, etc.)
+### RPM-based systems (RHEL, CentOS, Amazon Linux)
 
 Run the following command to upgrade to the latest version:
 
@@ -20,7 +20,7 @@ Run the following command to upgrade to the latest version:
 
 On RPM-based systems, use the yum package manager to update the existing otelcol-sumo package to the latest available version. This command checks for updates in your configured repositories and installs the latest release.
 
-### Debian-based Systems (Ubuntu, Debian, etc.)
+### Debian-based systems (Ubuntu, Debian)
 
 Run the following command to upgrade to the latest version:
 
@@ -54,13 +54,13 @@ Running the installation script again on macOS will automatically detect any exi
 
 For systems using **FIPS-enabled packages**, the upgrade process differs by operating system.
 
-#### RPM-based Systems (FIPS)
+#### RPM-based systems (FIPS)
 
 Run the following command to upgrade to the latest FIPS-compliant version:
 
 `yum update otelcol-sumo-fips`
 
-#### Debian-based Systems (FIPS)
+#### Debian-based systems (FIPS)
 
 Run the following command to upgrade to the latest FIPS-compliant version:
 

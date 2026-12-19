@@ -13,15 +13,15 @@ You can use AWS CloudFormation to leverage AWS products without creating or conf
 
 For more information about AWS CloudFormation, see the [AWS CloudFormation Product Page](http://aws.amazon.com/cloudformation/).
 
-## Set up an SNS Subscription Endpoint
+## Set up an SNS subscription endpoint
 
 You can use either the [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI) or [create a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html) to set up the SNS subscription.
 
-Both methods require a YAML file with the template. You can create a file with the provided [YAML template](#yaml-template-to-create-topic-and-sns-subscription) or download the template from the Sumo Logic interface. When creating the Source click **Create URL** and a **Generate event-based polling template** button becomes available.
+Both methods require a YAML file with the template. You can create a file with the provided [YAML template](#yaml-template-to-create-topic-and-sns-subscription) or download the template from the Sumo Logic interface. When creating the source click **Create URL** and a **Generate event-based polling template** button becomes available.
 
 <img src={useBaseUrl('img/send-data/generate-cloudformation-template-event-subscription.png')} alt="Generate cloudformation template event subscription" style={{border: '1px solid gray'}} width="500" />
 
-## Create a Stack on the AWS CloudFormation console
+## Create a stack on the AWS CloudFormation console
 
 1. Visit **Services > [Cloudformation](https://console.aws.amazon.com/cloudformation/home) > Create Stack > Upload a template to Amazon S3** and upload the file with the CloudFormation template and click **Next**. See [Selecting a Stack Template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-template.html) for details.<br/><img src={useBaseUrl('img/send-data/upload-template-when-creating-cloudformation-stack.png')} alt="Upload template when creating cloudformation stack" style={{border: '1px solid gray'}} width="800" />
 
@@ -29,7 +29,7 @@ Both methods require a YAML file with the template. You can create a file with t
     Make sure that the AWS region is the same as the S3 bucket when uploading the template.
     :::
 
-1. Specify Details. Provide an appropriate **Stack Name**, the S3 **bucket-name** and **endpoint** URL you obtained when creating the Source in Sumo Logic and click **Next**. See [Specifying Stack Name and Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-parameters.html) for details.
+1. Specify Details. Provide an appropriate **Stack Name**, the S3 **bucket-name** and **endpoint** URL you obtained when creating the source in Sumo Logic and click **Next**. See [Specifying Stack Name and Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-parameters.html) for details.
 
     :::note
     If you downloaded and used the template from the Sumo Logic interface AWS will not prompt you for **Parameters**.
@@ -51,7 +51,7 @@ Both methods require a YAML file with the template. You can create a file with t
 
 1. The topic is created by AWS and named based on the following format: `SumoSNSTopic-<AWS::StackName>`
 
-## YAML Template to Create Topic and SNS Subscription
+## YAML template to create topic and SNS subscription
 
 ```yaml
 AWSTemplateFormatVersion: "2010-09-09"
@@ -110,11 +110,11 @@ Resources:
    Type: "AWS::SNS::TopicPolicy"
 ```
 
-## Set up an IAM Role
+## Set up an IAM role
 
 You can grant Sumo Logic access to your AWS Product with an IAM Role using CloudFormation. You can use the [AWS Command Line Interface](https://aws.amazon.com/cli/) (CLI) or [create a stack on the AWS CloudFormation console](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html).
 
-Both methods require a YAML file with the CloudFormation template. You can create a file with the provided [YAML template](#yaml-template-toset-up-an-iam-role) or download a generated template from the Sumo Logic interface when creating your Source by clicking the **Generate role-based access template** button. The button will only become available after you input the bucket name.
+Both methods require a YAML file with the CloudFormation template. You can create a file with the provided [YAML template](#yaml-template-toset-up-an-iam-role) or download a generated template from the Sumo Logic interface when creating your source by clicking the **Generate role-based access template** button. The button will only become available after you input the bucket name.
 
 <img src={useBaseUrl('img/send-data/iam-role-generate-cloudformation-template-in-UI.png')} alt="IA< role generate CloudFormation" style={{border: '1px solid gray'}} width="500" />
 
@@ -129,12 +129,12 @@ Both methods require a YAML file with the CloudFormation template. You can creat
 1. The role will be created by AWS and named based on the following format: `<stack_name>-SumoRole-<random_characters>`
 
     :::important
-    Now that you have completed these steps and have created an IAM Role you need to wait two to five minutes before using it for an AWS Source's authentication. This is to account for AWS's [eventual consistency](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency).
+    Now that you have completed these steps and have created an IAM Role you need to wait two to five minutes before using it for an AWS source's authentication. This is to account for AWS's [eventual consistency](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency).
     :::
 
 1. Copy the Role ARN back to Sumo Logic.
 
-## Create a Stack on the AWS CloudFormation console
+## Create a stack on the AWS CloudFormation console
 
 1. Visit **Services > [Cloudformation](https://console.aws.amazon.com/cloudformation/home ) > Create Stack > Upload a template to Amazon S3** and upload the file with the CloudFormation template and click **Next**. See [Selecting a Stack Template](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-template.html) for details.<br/><img src={useBaseUrl('img/send-data/upload-template-when-creating-cloudformation-stack.png')} alt="Upload template when creating CloudFormation stack" style={{border: '1px solid gray'}} width="800" />
 1. Specify Details. Provide an appropriate **Stack Name**. Then click **Next**. See [Specifying Stack Name and Parameters](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-console-create-stack-parameters.html) for details.<br/><img src={useBaseUrl('img/send-data/specify-details-no-params.png')} alt="Specify details no params" style={{border: '1px solid gray'}} width="800" />
@@ -144,12 +144,12 @@ Both methods require a YAML file with the CloudFormation template. You can creat
 1. The role will be created by AWS and named based on the following format: `<stack_name>-SumoRole-<random_characters>`
 
     :::important
-    Now that you have completed these steps and have created an IAM Role you need to wait two to five minutes before using it for an AWS Source's authentication. This is to account for AWS's [eventual consistency](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency).
+    Now that you have completed these steps and have created an IAM Role you need to wait two to five minutes before using it for an AWS source's authentication. This is to account for AWS's [eventual consistency](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency).
     :::
 
 1. Copy the Role ARN back to Sumo Logic.
 
-## YAML Template to set up an IAM Role
+## YAML template to set up an IAM role
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'

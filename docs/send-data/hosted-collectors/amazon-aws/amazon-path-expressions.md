@@ -7,7 +7,7 @@ description: See examples of path expressions you can use to collect data from A
 
 ## Rules
 
-* **The S3 bucket name is not part of the path**, so don’t include the bucket name when you are setting the Path Expression. They are separate entities.
+* **The S3 bucket name is not part of the path**, so do not include the bucket name when you are setting the Path Expression. They are separate entities.
 * **Amazon path expressions DO NOT use a leading forward slash.** To collect all logs at a hierarchical level, use some portion of the source path and asterisk as a wildcard. You can use more than one wildcard in the path expression.
 
 For example, the path expression below would result in no file objects being found, due to the leading forward slash.
@@ -34,6 +34,6 @@ Another example would be to collect only the objects found in the 2014 path matc
 
 `CloudTrail/2014/*.json.gz`.
 
-## Updating Path Expressions
+## Updating path expressions
 
 You can update a Path Expression at any time. However, if you change a Path Expression, only new logs will be collected; any logs that existed before the change will not be re-ingested.

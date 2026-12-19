@@ -44,22 +44,22 @@ You need to provide the **Organization Name** and a **PAT Token** to configure t
 
 ### Source configuration
 
-When you create a GitHub Copilot source, you add it to a Hosted Collector. Before creating the source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a GitHub Copilot source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a GitHub Copilot source, follow the steps below:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Github Copilot**.
 1. Enter a **Name** for the source. The description is optional.
 1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
 1. (Optional) **Base URL**. Base URL of the GitHub REST API. The default value is `https://api.github.com`. Change it only if your GitHub organization is accessed through a different API base URL.
 1. **Organization Name**. Name of the GitHub organization. The name is not case sensitive.
 1. **PAT Token**. Enter the PAT generated from GitHub, as described in [Vendor configuration](#vendor-configuration).
-1. (Optional) **Collect User Teams**. Select this check box to collect the Copilot user team report, which contains the team memberships of the users in your organization.
-1. (Optional) **Collect User Metrics**. Select this check box to collect the daily Copilot usage metrics of each user in your organization.
+1. (Optional) **Collect User Teams**. Select this checkbox to collect the Copilot user team report, which contains the team memberships of the users in your organization.
+1. (Optional) **Collect User Metrics**. Select this checkbox to collect the daily Copilot usage metrics of each user in your organization.
 1. **Metrics Aggregation Period (in days)**. Specifies the number of past days for which to collect metrics data. The range is 1 to 28 days, and the default is 1 day. You can adjust it based on your needs.
 1. (Optional) **Processing Rules for Logs**. Expand the section to add filters that exclude, include, hash, or mask log messages that match a regular expression.
 1. When you are finished configuring the source, click **Save**.
@@ -113,5 +113,5 @@ GitHub returns an HTTP 204 status (no content) when the API call requests data f
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

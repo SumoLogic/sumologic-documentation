@@ -32,7 +32,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 
 * **Password**. Enter the password for the admin user.
 
-* **Kaspersky Certificate**. Enter the Kaspersky [certificate](https://support.kaspersky.com/KTIPS/en-EN/153080.htm). The certificate must be in PEM (base64encode) format.
+* **Kaspersky Certificate**. Enter the Kaspersky [certificate](https://support.kaspersky.com/KTIPS/en-EN/153080.htm). The certificate needs to be in PEM (base64encode) format.
 * <IntegrationTimeout/>
 * <IntegrationEngine/>
 * <IntegrationProxy/>

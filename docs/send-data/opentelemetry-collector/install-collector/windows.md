@@ -11,12 +11,12 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Follow the steps in this topic to install or uninstall an OpenTelemetry Collector on Windows. See [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector) for information on other operating systems.
 
-## System Requirements
+## System requirements
 
 Minimal resource requirements are the following:
 
-* 200 MB of disk space
-* 64 MB of RAM
+* 200MB of disk space
+* 64MB of RAM
 
 Supported Versions
 
@@ -32,30 +32,30 @@ You can install our OpenTelemetry Collector using either of the following method
 
 If your environment restricts internet access, refer to [Packagecloud's security documentation](https://packagecloud.io/docs/security) for the hostnames to allowlist. For strict firewall policies, mirror the repository and use a configuration management tool (Chef, Puppet, or Ansible) instead of the UI installer.
 
-### UI Installation
+### UI installation
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **OpenTelemetry Collection**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collection**. 
 1. On the OpenTelemetry Collection page, click **Add Collector**.
 1. On the left panel, select **Windows** as the platform.<br/> <img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-windows.png')} alt="Windows terminal" style={{border: '1px solid gray'}} width="900"/>
 1. Select/create an installation token and customize your tags.
-1. Select the **Time Zone**. By default, the timezone is set to `(UTC) Etc/UTC`.
+1. Select the **Time Zone**. By default, the time zone is set to `(UTC) Etc/UTC`.
 1. (Optional) In the **Collector Settings**, select the **Ephemeral** checkbox to auto-delete your collector after 12 hours and select the **Locally Manage Collector** checkbox if you want to configure, maintain, and monitor the collector locally.
 1. Copy the command.
 1. Open PowerShell and execute the command in the PowerShell where the collector needs to be installed.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-install-command.png')} alt="Windows UI installation - PowerShell" width="900" />
 1. Wait for the installation process to complete, then click **Next** to proceed.
 1. On the next screen, you will see a list of available Source Templates. Select the required Source Template and proceed with the data configuration.
 
-If you choose to close this Source template creation screen, you can navigate back. [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Source Template**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Manage Data > Collection > Source Template**. 
+If you choose to close this source template creation screen, you can navigate back. [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Source Template**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Manage Data > Collection > Source Template**. 
 
 ### Install Script
 
 A single-line installation powered by Install Script.
 
-#### Get the Installation Token
+#### Get the installation token
 
 Get your [installation token](/docs/manage/security/installation-tokens) if you do not already have it. We will refer to this token as `<TOKEN>` in the next steps.
 
-#### Run Installation Script
+#### Run installation script
 
 Run the following command in the same PowerShell window, replacing `<TOKEN>` with your token from the previous step:
 
@@ -70,7 +70,7 @@ The script is going to perform the following operations:
 * Create user configuration directory (`C:\ProgramData\Sumo Logic\OpenTelemetry Collector\config\conf.d`) with `common.yaml` file, which will contain installation token
 * Create `OtelcolSumo` (`Sumo Logic OpenTelemetry Collector`) service
 
-#### Script Options
+#### Script options
 
 | Name | Description | Takes Value |
 |:--|:--|:--|
@@ -80,7 +80,7 @@ The script is going to perform the following operations:
 | `-Fips` | If set to `$True`, installs the FIPS-compliant binary. The default is `$False`. See [FIPS](#fips) section for more details. | Yes, for example: `-Fips $True` or `-Fips $False` |
 | `-Version` | Version of Sumo Logic Distribution for OpenTelemetry Collector to install. By default, it gets the latest version. | Yes, for example: `-Version 0.94.0-sumo-2` |
 
-### Manual Step-by-Step Installation
+### Manual Step-by-Step installation
 
 1. Go to the [latest release documentation](https://github.com/SumoLogic/sumologic-otel-collector-packaging/releases/latest).
 2. Download `otelcol-sumo_x.y.z.0_en-US.x64.msi` from the `Assets` section.<br/> <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-installation.png')} alt="Assets section" width="450" />
@@ -95,7 +95,7 @@ The script is going to perform the following operations:
    `C:\ProgramData` directory is hidden by default.
    :::
 
-### Verify the Installation
+### Verify the installation
 
 Run the following command in PowerShell:
 
@@ -108,11 +108,11 @@ Running  OtelcolSumo        Sumo Logic OpenTelemetry Collector
 ```
 Alternatively, you can open `Services.msc` and check whether the Sumo Logic OTel Collector Service is running or not.
 
-### Additional Settings
+### Additional settings
 
 This section describes common OpenTelemetry customizations.
 
-#### Using Proxy
+#### Using proxy
 
 Exporters leverage the HTTP communication and respect the following proxy environment variables:
 
@@ -151,7 +151,7 @@ Restart `Sumo Logic OpenTelemetry Collector` (`OtelcolSumo`) service to apply th
 :::
 
 :::note
-For running multiple collectors on the same host, you must configure each collector to use a unique credentials directory. To do this, set the `collector_credentials_directory` field in the Sumo Logic extension configuration to a different directory for each collector. This ensures that collectors do not share the same credentials. For more details, refer to the [Sumo Logic extension documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.137.0/extension/sumologicextension).
+For running multiple collectors on the same host, you need to configure each collector to use a unique credentials directory. To do this, set the `collector_credentials_directory` field in the Sumo Logic extension configuration to a different directory for each collector. This ensures that collectors do not share the same credentials. For more details, refer to the [Sumo Logic extension documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.137.0/extension/sumologicextension).
 :::
 
 #### FIPS
@@ -184,7 +184,7 @@ Set-ExecutionPolicy RemoteSigned -Scope Process -Force; [System.Net.ServicePoint
 1. Find **OpenTelemetry Collector** and click **Uninstall**.<br/>  <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-uninstall-2.png')} alt="Add or remove programs" width="550" />
 1. Confirm the uninstallation.<br/>  <img src={useBaseUrl('img/send-data/opentelemetry-collector/windows-uninstall-3.png')} alt="Uninstall" width="350" />
 
-## Upgrading the Collector
+## Upgrading the collector
 
 The upgrade process depends on how the collector was originally installed.
 
@@ -203,7 +203,7 @@ If the Collector was installed manually, upgrade it by completing the following 
 1. [Uninstall the Collector manually](#manual-uninstall).
 1. [Reinstall the Collector with a new version](#manual-step-by-step-installation). Reinstalling will upgrade the binary in place.
 
-## Update your Config
+## Update your config
 
 After upgrading, verify that your OpenTelemetry Collector configuration is up to date.
 
@@ -212,7 +212,7 @@ After upgrading, verify that your OpenTelemetry Collector configuration is up to
 
 ## Troubleshooting
 
-### Cannot restart service during Installation
+### Cannot restart service during installation
 
 If you get the following output while restarting the service:
 

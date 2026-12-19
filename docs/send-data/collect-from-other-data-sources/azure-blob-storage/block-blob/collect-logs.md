@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Iframe from 'react-iframe';
 
 :::info
-This section has instructions for configuring a pipeline for shipping logs available from Azure Blob Storage to an Event Hub, on to an Azure Function, and finally to an HTTP source on a hosted collector in Sumo Logic.
+This section has instructions for configuring a pipeline for shipping logs available from Azure Blob Storage to an Event Hub, on to an Azure Function, and finally to an HTTP source on a Sumo Logic hosted collector in Sumo Logic.
 :::
 
 ## Requirements
@@ -46,7 +46,7 @@ Watch this tutorial to learn how to collect logs from Azure Blob Storage.
 
 ## Step 1. Configure Azure storage account
 
-In this step, you configure a storage account to which you will export monitoring data for your Azure service. The storage account must be a General-purpose v2 (GPv2) storage account.
+In this step, you configure a storage account to which you will export monitoring data for your Azure service. The storage account needs to be a General-purpose v2 (GPv2) storage account.
 
 If you have a storage account with a container you want to use for this purpose, make a note of its resource group, storage account name and container name, and proceed to [Step 2](#step-2-configure-an-http-source).
 
@@ -71,7 +71,7 @@ In this step, you configure an HTTP source to receive logs from the Azure functi
 
 1. Select a hosted collector where you want to configure the HTTP source. If desired, create a new hosted collector, as described on [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
     :::note
-      Make sure the hosted collector is tagged with tenant_name field for the out of the box Azure apps to work. You can get the tenant name using the instructions [here](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
+      Make sure the hosted collector is tagged with tenant_name field for the out of the box Azure apps to work. You can get the tenant name using [Microsoft's instructions](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name#get-your-tenant-name).
     :::
 1. Configure an HTTP source, as described on [HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Make a note of the URL for the source, you will need it in the next step.
 
@@ -112,8 +112,8 @@ In this step, you use a Sumo Logic-provided Azure Resource Manager (ARM) templat
 This section describes how to push logs from a network security group into Azure Blob Storage by configuring nsg flow Logs. The instructions use a network security group as an example.
 * Login to the Azure Portal.
 * Click **Network security groups > Select a network security group**.
-* Click on **NSG flow logs** when you see it under **Monitoring**, and click **Create**.
-* Click on **Select resource** and choose a NSG that is present in the same region as the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
+* Click **NSG flow logs** when you see it under **Monitoring**, and click **Create**.
+* Click **Select resource** and choose a NSG that is present in the same region as the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
 * Under **Subscription > Storage Accounts**, select the storage account configured in [Step 1](#step-1-configure-azure-storage-account).
 * Specify the **Retention (days)** and click **Review + create**. <br/><img src={useBaseUrl('/img/send-data/review+create.png')} alt="review+create" width="700"/>
 * Review the configuration of the flow log and click **Create**. <br/><img src={useBaseUrl('/img/send-data/review-configuration.png')} alt="Review configuration" width="600"/>
@@ -124,7 +124,7 @@ This section describes how to push logs from a network security group into Azure
 If logs from Azure Blob Storage do not start to flow into Sumo Logic, see the [Troubleshoot Azure Storage Log Collection](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/troubleshoot-log-collection).
 :::
 
-## Ingesting from Multiple Storage Accounts (Optional)
+## Ingesting from multiple Storage Accounts (optional)
 
 If you want to ingest data into Sumo Logic from multiple storage accounts, perform following tasks for each storage account separately.
 
@@ -154,7 +154,7 @@ To authorize the App Service to list the Storage Account key, do the following:
 1. Click **Review + assign**
 1. Click **Save**.
 
-### Step 2: Create an Event Grid Subscription
+### Step 2: Create an Event Grid subscription
 
 This section provides instructions for creating an event grid subscription, that subscribes all blob creation events to the Event Hub created by ARM template in [Step 3](#step-3-configure-azure-resources-using-arm-template) above.
 
@@ -179,7 +179,7 @@ To create an event grid subscription, do the following:
 1. Specify the following details for Endpoint Types:
 
    * **Endpoint Type**. Select **Event Hubs** from the dropdown.
-   * **Endpoint.**  Click on **Configure an endpoint.**
+   * **Endpoint.**  Click **Configure an endpoint.**
 
     The Select Event Hub dialog appears.<br/><img src={useBaseUrl('img/send-data/AzureBlob_SelectEventHub-EventGrid.png')} alt="Azure Blob Select Event Hub" style={{border: '1px solid gray'}} width="400" />
 
@@ -198,15 +198,15 @@ To create an event grid subscription, do the following:
 
 1. Verify the deployment was successful by checking **Notifications** in the top right corner of the Azure Portal.
 
-## Enabling VNet Integration (Optional)
+## Enabling VNet integration (optional)
 
-This assumes that your storage account access is not public and is enabled for selected networks i.e. your storage account is behind a virtual network. This requires you to used the modified template which uses standard/premium plan for BlobTaskConsumer and DLQTaskConsumer functions. In case you want the whole data pipeline sending logs to sumo logic, to be under a virtual network follow the instruction [here](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/full-vnet-integration.md).
+This assumes that your storage account access is not public and is enabled for selected networks that is, your storage account is behind a virtual network. This requires you to used the modified template which uses standard/premium plan for BlobTaskConsumer and DLQTaskConsumer functions. In case you want the whole data pipeline sending logs to sumo logic, to be under a virtual network follow the [virtual network integration instructions](/docs/send-data/collect-from-other-data-sources/azure-blob-storage/block-blob/full-vnet-integration.md).
 
 1. Create a subnet in a virtual network using the instructions in the [doc](https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-subnet#add-a-subnet). If you have multiple accounts in the same region you can skip step 2 below and use the same subnet and add it to the storage account as mentioned in step 3.
 1. Perform below steps for both BlobTaskConsumer and [DLQTaskConsumer](https://portal.azure.com/#blade/WebsitesExtension/FunctionMenuBlade/resourceId/%2Fsubscriptions%2Fc088dc46-d692-42ad-a4b6-9a542d28ad2a%2FresourceGroups%2Fleast%2Fproviders%2FMicrosoft.Web%2Fsites%2FSUMOBRDLQProcessorekbxzlepnhs4g%2Ffunctions%2FDLQTaskConsumer) function apps.
 
    1. Go to **Function App > Settings > Networking**.
-   1. Under Outbound traffic, click on Vnet Integration.<br/><img src={useBaseUrl('img/send-data/azureblob-outbound.png')} alt="Azure Blob outbound" style={{border: '1px solid gray'}} width="800" />
+   1. Under Outbound traffic, click Vnet Integration.<br/><img src={useBaseUrl('img/send-data/azureblob-outbound.png')} alt="Azure Blob outbound" style={{border: '1px solid gray'}} width="800" />
 
    1. Add the Vnet and subnet created in Step 1.<br/><img src={useBaseUrl('img/send-data/azureblob-vnet.png')} alt="Azure Blob Vnet" style={{border: '1px solid gray'}} width="<insert-pixel-number>" />
 
@@ -214,10 +214,10 @@ This assumes that your storage account access is not public and is enabled for s
 
 1. Verify by going to the subnet. You should see Subnet delegation and service endpoints as shown in the screenshot below.<br/><img src={useBaseUrl('img/send-data/azureblob-subnet.png')} alt="<Azure Blob subnet" style={{border: '1px solid gray'}} width="800" />
 
-## Upgrading Azure Functions
+## Upgrading Azure functions
 
 1. Go to the resource group where ARM template was deployed and go to each of the function apps.<br/><img src={useBaseUrl('img/send-data/azure_functionapp.png')} alt="Azure function app list" style={{border: '1px solid gray'}} width="800" />
-1. Go to `Deployment -> Deployment Center` and click on `Sync`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_sync.png')} alt="Azure function app sync" style={{border: '1px solid gray'}} width="800" />
+1. Go to `Deployment -> Deployment Center` and click `Sync`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_sync.png')} alt="Azure function app sync" style={{border: '1px solid gray'}} width="800" />
 1. Go to `Logs` tab and check the `Status` column, it should show `Success`.<br/><img src={useBaseUrl('img/send-data/azure_upgrade_status.png')} alt="Azure function app status" style={{border: '1px solid gray'}} width="800" />
 
 ## Collection testing performance numbers
