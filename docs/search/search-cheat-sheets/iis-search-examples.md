@@ -11,19 +11,19 @@ The examples use this sample Access log message where applicable:
 
 `2015-06-03 00:02:48 GET /myurl dp=mysearch 8200 10.1.1.1 Windows-RSS-Platform/2.0+(IE+11.0;+Windows+NT+6.2) - - abcd.com 200 0 0 2583 271 15`
 
-## Keyword Expressions
+## Keyword expressions
 
 | Use Case | Sumo Logic Query Example |
 | :-- | :-- |
 | Look for failures or errors with a specific message. | `"ID = 123456" AND (fail* OR error)` |
-| Look for errors in sshd logs. AND is assumed. Case insensitive, unless double-quoted. | `sshd (fail* OR error OR allowed OR identity)` |
+| Look for errors in sshd logs. AND is assumed. Case-insensitive unless double-quoted. | `sshd (fail* OR error OR allowed OR identity)` |
 | Look for general authorization failures excluding router messages. | `(fail* OR error?) NOT _source=routers` |
 
 :::sumo More Info
 For more information, see [Keyword Search Expressions](../get-started-with-search/build-search/keyword-search-expressions.md).
 :::
 
-## Parse, Count, and Top Operators
+## Parse, count, and top operators
 
 <table>
   <tr>
@@ -31,7 +31,7 @@ For more information, see [Keyword Search Expressions](../get-started-with-sear
    <td><strong>Sumo Logic Query Example</strong></td>
   </tr>
   <tr>
-   <td>Extract "from" and "to" fields using a simple wild card. For example, if a raw event contains "From: Jane To: John", then from=Jane and to=John.</td>
+   <td>Extract "from" and "to" fields using a simple wildcard. For example, if a raw event contains "From: Jane To: John", then from=Jane and to=John.</td>
    <td><code>* | parse "From: * To: *" as from, to</code></td>
   </tr>
   <tr>
@@ -50,7 +50,7 @@ For more information, see [Keyword Search Expressions](../get-started-with-sear
   </tr>
   <tr>
    <td> </td>
-   <td><strong>Examples below assume the parsing used above</strong></td>
+   <td><strong>The following examples assume the parsing used above</strong></td>
   </tr>
   <tr>
    <td>Calculate the total number of bytes transferred to each client IP address.</td>
@@ -94,7 +94,7 @@ For more information, see [Keyword Search Expressions](../get-started-with-sear
 For more information, see [Parsing](/docs/search/search-query-language/parse-operators), [Count](/docs/search/search-query-language/group-aggregate-operators/count-count-distinct-and-count-frequent), and [Top](/docs/search/search-query-language/group-aggregate-operators/top).
 :::
 
-## Timeslice and Transpose
+## Timeslice and transpose
 
 <table>
   <tr>
@@ -118,7 +118,7 @@ For more information, see [Parsing](/docs/search/search-query-language/parse-op
 For more information, see [Timeslice](/docs/search/search-query-language/search-operators/timeslice) and [Transpose](/docs/search/search-query-language/search-operators/transpose).
 :::
 
-## Conditional Operators
+## Conditional operators
 
 <table>
   <tr>
@@ -152,7 +152,7 @@ For more information, see [Timeslice](/docs/search/search-query-language/search
    <code>| where cs_uri_stem matches "*Courses*"</code></td>
   </tr>
   <tr>
-   <td>Find version numbers that match numeric values 2, 3 or 6. Use the num operator to change the string into a number.</td>
+   <td>Find version numbers that match numeric values 2, 3, or 6. Use the num operator to change the string into a number.</td>
    <td><code>* | parse "Version=*." as number </code><br/>
    <code>| num(number) | where number in (2,3,6)</code></td>
   </tr>
@@ -162,4 +162,4 @@ For more information, see [Timeslice](/docs/search/search-query-language/search
 For more information, see [Where](/docs/search/search-query-language/search-operators/where) and [If](/docs/search/search-query-language/search-operators/if). 
 :::
 
-For any query, you can increase specificity by adding metadata fields to the keyword expression. Metadata fields include `_sourceCategory`, `_sourceHost `, and `_sourceName`. Edit Source metadata in the **Collection** tab. For details, see [Search Metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata).
+For any query, you can increase specificity by adding metadata fields to the keyword expression. Metadata fields include `_sourceCategory`, `_sourceHost`, and `_sourceName`. Edit Source metadata in the **Collection** tab. For details, see [Search Metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata).
