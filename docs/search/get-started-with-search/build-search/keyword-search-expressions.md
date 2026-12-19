@@ -4,11 +4,11 @@ title: Keyword Search Expressions
 description: The text that comes before the first pipe symbol in a query is called the keyword expression or scope.
 ---
 
-A _Keyword Search Expression_ defines the scope of data for the query.
+A _keyword search expression_ defines the scope of data for the query.
 
 Boolean logic and wildcards enable you to search for multiple terms, express logic about term distribution within messages, and specify partial terms with wildcards. The keyword expression can include [built-in metadata fields](../search-basics/built-in-metadata.md) such as `_collector`, `_sourceCategory`, `_sourceName`, and `_sourceHost` as well as custom log metadata fields.
 
-Click any term from the messages listed in the **Message** tab to add it to the keyword search expression (**AND term**). Alt-click any term to remove the term from results (**NOT term** or **!term**). Run the query again to match the new keyword expression.
+Click any term from the messages listed in the **Messages** tab to add it to the keyword search expression (**AND term**). Alt-click any term to remove the term from results (**NOT term** or **!term**). Run the query again to match the new keyword expression.
 
 Keyword search expressions are often referred to as the **scope** of a query.
 
@@ -26,12 +26,12 @@ Keyword search expressions are often referred to as the **scope** of a query.
 ## Rules
 
 * `AND` is implicit.
-* Supports boolean operators `NOT`, `AND`, `OR`. The precedence of boolean operators is `NOT`, `AND`, `OR`. Parentheses will override the precedence.
+* Supports Boolean operators `NOT`, `AND`, `OR`. The precedence of Boolean operators is `NOT`, `AND`, `OR`. Parentheses override the precedence.
 * A wildcard `*` represents zero or more characters.
-* Supports built-in metadata fields created during configuration of Collectors and Sources, like `_sourceHost`, `_sourceCategory`, and `_sourceName`.
+* Supports built-in metadata fields created during configuration of collectors and sources, like `_sourceHost`, `_sourceCategory`, and `_sourceName`.
 * Supports custom [log metadata fields](/docs/manage/fields).
 * Punctuation characters are allowed (`-`, `_`, `:`, `/`, `.`, `+`, `@`, `#`, `$`, `%`, `^`).
-* Expressions containing spaces or special characters must be enclosed in quotes (`" "`).
+* Expressions containing spaces or special characters need to be enclosed in quotes (`" "`).
 * Keyword expressions are case-insensitive.
 * Parentheses group search expressions and provide the structure necessary to perform complex queries. Parentheses are necessary only if **both** of the following conditions apply:
     * The query includes three or more search expressions.
@@ -52,7 +52,7 @@ Keyword search expressions are often referred to as the **scope** of a query.
 * `_sourceHost=Atlanta AND (_sourceCategory="win-app-logs" OR _sourceName="win-firewall-logs")`
 * `_sourceHost="10.1.12.22" AND_sourceCategory="my category" NOT _sourceCategory="some-other" AND _sourceName="/var/log/some.log"`
 
-It can be hard to create a search query if you do not know what data you have in your Sumo Logic environment. For simple example queries to discover existing Source Categories, Source Names, and Source Hosts, see [What Data Do I Have?](/docs/search/get-started-with-search/build-search)
+It can be hard to create a search query if you do not know what data you have in your Sumo Logic environment. For simple example queries to discover existing source categories, source names, and source hosts, see [What data do I have?](/docs/search/get-started-with-search/build-search)
 
 ## Phrases
 
@@ -65,9 +65,9 @@ A phrase is any text with these boundaries. So given this sample message:
 ```
 
 * Sumo Logic indexes each value separately, 2013, 08, 13, 21, 25, 15, 456, 98765432, com, test, services, test, TESTClientImpl, TEST, Request, id, 1234567, and TEST1234567.
-* The special characters were not included in the above list for simplification, but those would also be indexed as separate keywords.
+* The special characters were not included in the preceding list for simplification, but those would also be indexed as separate keywords.
 * To search for messages that include any of the previously indexed values, you need to provide keywords in your query that *specifically match* those terms. Boolean logic and wildcards enable you to search for multiple terms, express logic about term distribution within messages, and specify partial terms with wildcards: use an asterisk (`*`), for zero or more characters, or a question mark (`?`) for a single character.
-* Keywords are case insensitive.
+* Keywords are case-insensitive.
 
 **Examples:**
 
@@ -86,13 +86,13 @@ The wildcard (`*`) will only represent one individual full term between supplied
 
 For example, the keyword `com*services` will not find the message, because there are periods attempting to be represented by the wildcard. If you change it to have the periods, `com.*.services*`, the query will return our message, as the `*` only indicates the individual term of `test`.
 
-To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, simply add a space between the terms. When you do this, Sumo Logic will imply an "AND" condition to the keyword search. For example, searching `com services` will search for `com AND services`.
+To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, add a space between the terms. When you do this, Sumo Logic implies an "AND" condition to the keyword search. For example, searching `com services` searches for `com AND services`.
 
-### Case sensitive keyword search
+### Case-sensitive keyword search
 
-By default, keyword expressions are case-insensitive. Technically there isn't a way to define case sensitivity in the keyword search  expression, you will have to define this with an operator. 
+By default, keyword expressions are case-insensitive. You cannot define case sensitivity in the keyword search expression, so use an operator. 
 
-After the keyword search expression, to search for case sensitive keywords, you can use the [parse regex operator](../../search-query-language/parse-operators/parse-variable-patterns-using-regex.md). You should still specify the keyword in the scope of the query, before the first pipe `|`, to keep the search efficient. 
+After the keyword search expression, to search for case-sensitive keywords, you can use the [parse regex operator](../../search-query-language/parse-operators/parse-variable-patterns-using-regex.md). You should still specify the keyword in the scope of the query, before the first pipe `|`, to keep the search efficient. 
 
 For example, if you want to search for the keyword "**info**" in lowercase, you'd use this query:
 
@@ -112,12 +112,12 @@ To convert a string to all lowercase or all uppercase letters, you can use the 
 
 ## Normalization of phrase queries
 
-Sumo Logic normalizes the way it matches raw messages to log query source expressions, regardless of the tier in which the data is stored. One of the effects/use-cases of normalization is the replacement of consecutive whitespace characters within quoted phrases with a single space character. This ensures that query results are consistent when searching data in the continuous/frequent/infrequent tiers.
+Sumo Logic normalizes the way it matches raw messages to log query source expressions, regardless of the tier in which the data is stored. One of the effects of normalization is the replacement of consecutive whitespace characters within quoted phrases with a single space character. This ensures that query results are consistent when searching data in the Continuous, Frequent, and Infrequent tiers.
 
 Let’s understand the following terms:
 * **Payload**. Payload is the data that is stored as part of the raw (message) field. The `raw field` is where the raw ingested logs are stored.
-* **Source Expression**. Source Expression or the Search Expression of a query is the string that comes before the first pipe. The `_raw field` is matched against the source expression to filter the requested log lines.
-* **Whitespace Normalization**. Whitespace normalization means replacing a consecutive list of whitespace characters with a single space. We follow the Java convention of whitespace characters.
+* **Source expression**. The source expression, or search expression, of a query is the string that comes before the first pipe. The `_raw field` is matched against the source expression to filter the requested log lines.
+* **Whitespace normalization**. Whitespace normalization means replacing a consecutive list of whitespace characters with a single space. We follow the Java convention of whitespace characters.
 
 ### Java convention of whitespace characters
 
@@ -152,7 +152,7 @@ It is '\u001F', U+001F UNIT SEPARATOR
 
 * **Tab whitespace character**. This character determines the tab whitespace character present in the payload or in the source expression.
 
- For example, in the the following query there is a tab character present in `"VM Periodic" and "Task Thread"`, but normalization returns the same result as a single space whitespace character.
+ For example, in the following query there is a tab character present in `"VM Periodic" and "Task Thread"`, but normalization returns the same result as a single space whitespace character.
  ```sumo
  _sourceCategory=stream_thread_dumps "VM Periodic_Task Thread"
  ```
@@ -174,7 +174,7 @@ It is '\u001F', U+001F UNIT SEPARATOR
 
 * **New line tab character**. This character determines the new line and tab whitespace characters present in the payload or source expression.
 
-  For example, in the the following query, there is a new line and tab character after the string `Task`, but normalization returns the same result as a single space whitespace character. This shows that a query string with a single space can match a log line that has a new line and a tab whitespace character.
+  For example, in the following query, there is a new line and tab character after the string `Task`, but normalization returns the same result as a single space whitespace character. This shows that a query string with a single space can match a log line that has a new line and a tab whitespace character.
   ```sumo
   _sourceCategory=stream_thread_dumps "VM Periodic Task\n\tThread"
   ```
@@ -182,7 +182,7 @@ It is '\u001F', U+001F UNIT SEPARATOR
   The character `\n\t` is used to describe the new line + tab whitespace characters.
   :::
 
-All of the above queries containing various whitespace characters will accept a single space whitespace character by default and return the desired results. See the query below.
+All of these queries containing various whitespace characters accept a single space whitespace character by default and return the desired results. For example:
 ```sumo
 _sourceCategory=stream_thread_dumps "VM Periodic Task Thread"
 ```

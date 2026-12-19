@@ -7,7 +7,7 @@ description: Use the isPrivateIP operator to check if an IPv4 address is a priva
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `isPrivateIP` operator checks if an IPv4 address is private and returns a boolean.
+The `isPrivateIP` operator checks if an IPv4 address is private and returns a Boolean.
 
 ## Syntax
 

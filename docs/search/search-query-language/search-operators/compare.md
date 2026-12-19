@@ -7,7 +7,7 @@ description: Use the compare operator to compare current aggregate query results
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `compare` operator can be used with the [**Time Compare**](/docs/search/time-compare) button in the Sumo Logic interface, which automatically generates the appropriate syntax and adds it to your aggregate query. The following information can also be found documented in Time Compare.
+The `compare` operator can be used with the [**Time Compare**](/docs/search/time-compare) button in the Sumo Logic interface, which automatically generates the appropriate syntax and adds it to your aggregate query. You can also find the following information in [Time Compare](/docs/search/time-compare).
 
 You can use `compare` to:
 
@@ -22,13 +22,13 @@ Use the compare operator in the following ways:
 * Compare with multiple time periods in the past.
 * Compare with an aggregate over multiple time periods in the past.
 
-By default, results are displayed in the **Aggregates** tab on the search page in a table. Each column of the output table contains results from one of the specified queries. The first column is suffixed with the keyword **target**, appended to the original column name, and contains results from the present time (or the time range specified in the time range field). Additional columns are suffixed by the timeshift (the period shifted back in time) of the queries. From here, you can select a chart type to display results visually.
+By default, results are displayed in the **Aggregates** tab on the **Search** page in a table. Each column of the output table contains results from one of the specified queries. The first column is suffixed with the keyword **target**, appended to the original column name, and contains results from the present time (or the time range specified in the time range field). Additional columns are suffixed by the time shift (the period shifted back in time) of the queries. From here, you can select a chart type to display results visually.
 
 For example, if you were doing a comparison with yesterday, when you use the compare operator after the count operator, the aggregation table results will display the column names `count_target` and `count_1d`.
 
 ## Syntax
 
-### Single Comparison
+### Single comparison
 
 Compare the present results with a single time period in the past. To make the comparison, specify the time interval you want to go back, in the form of number and time granularity:
 
@@ -50,13 +50,13 @@ In another example, this query returns data from the present along with results
 ... | compare timeshift 1w
 ```
 
-### Multiple Comparison
+### Multiple comparisons
 
 Compare the present results with multiple time periods in the past. The first parameter specifies the time interval between the present query and the most recent comparison point. The second parameter specifies how many comparison points to create.
 
 `... | compare timeshift <number><time granularity> <number of timeshifts>`
 
-The following query returns results from the present, along with results from every day of the past week. The first parameter, 1d, specifies the interval between the points of comparison, and the second parameter, 7, specifies the number of comparisons.
+The following query returns results from the present, along with results from every day of the past week. The first parameter, `1d`, specifies the interval between the points of comparison, and the second parameter, `7`, specifies the number of comparisons.
 
 ```sumo
 ... | compare timeshift 1d 7
@@ -66,13 +66,13 @@ Which can be displayed visually as:
 
 <img src={useBaseUrl('img/reuse/query-search/compare_multiple_diagram.png')} alt="Compare multiple diagram" style={{border: '1px solid gray'}} width="800" />
 
-The following query returns result from the present with results from the same day in the last 3 weeks. So if today is Monday, then this query will show a result for today and the last three Mondays.
+The following query returns results from the present with results from the same day in the last 3 weeks. So if today is Monday, then this query shows a result for today and the last three Mondays.
 
 ```sumo
 ... | compare timeshift 1w 3
 ```
 
-### Aggregate Comparison
+### Aggregate comparison
 
 Aggregate the results from multiple past time periods using an aggregation operator (`avg`, `min`, or `max`).
 
@@ -95,7 +95,7 @@ Other examples:
 
 ### Advanced
 
-You can also do multiple different comparisons queries under the same compare operator by using multiple timeshift phrases separated by commas.
+You can also do multiple different comparison queries under the same compare operator by using multiple timeshift phrases separated by commas.
 `... | compare\<comparison >,\<comparison >, ...`
 
 For example:
@@ -116,7 +116,7 @@ For example:
 
 ## Rules
 
-* The compare operator must follow a group by aggregate operator, such as: `count`, `min`, `max`, or `sum`.
+* The `compare` operator needs to follow a group by aggregate operator, such as: `count`, `min`, `max`, or `sum`.
 * If you want to use `timeslice` with `compare`, do not alias `timeslice`.
 
 ### Limitations
@@ -127,7 +127,7 @@ For example:
     ... | compare timeshift 1d 14
     ```
 
-    This query compares with the past 14 days data. It is not allowed as it generates 14 queries. 
+    This query compares with the past 14 days of data. It is not allowed as it generates 14 queries. 
 
     ```sumo
     ... | compare timeshift 1d 5 avg, timeshift 1w  4
@@ -141,8 +141,8 @@ For example:
     ... | compare timeshift 1d 7 as last_week, timeshift 1d 7 avg as last_week
     ```
 
-* Real-time queries using time compare need to have at least three timeslices within its time range. For example, if the time range is 10 minutes, your timeslices need to be no longer than 3 minutes so that there are at least three of them.
-* Compare is not supported in Scheduled Views.
+* Real-time queries using time compare need to have at least three time slices within their time range. For example, if the time range is 10 minutes, your time slices need to be no longer than 3 minutes so that there are at least three of them.
+* Compare is not supported in scheduled views.
 * Compare can only be used once in a search query.
 
 ## Examples
@@ -217,7 +217,7 @@ These results would create a line chart such as the following.
 
 <img src={useBaseUrl('img/search/timecompare/DelayLineChart.png')} alt="Delay line chart" style={{border: '1px solid gray'}} width="800" />
 
-### Compare after a Transpose operation
+### Compare after a transpose operation
 
 You can use the `compare` operator after a `transpose` operation, such as the following:
 

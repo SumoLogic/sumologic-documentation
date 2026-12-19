@@ -7,7 +7,7 @@ description: Use the fields operator to specify which fields to display and thei
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `fields` operator allows you to specify which fields to display and their order in the results of a query. Use a fields operator to reduce the "clutter" of a search output that contains fields that aren't completely relevant to your query.
+The `fields` operator allows you to specify which fields to display and their order in the results of a query. Use a fields operator to reduce the "clutter" of a search output that contains fields that are not relevant to your query.
 
 :::info
 Using the `fields` operator includes both the specified fields and the default fields (from built-in sources and FERs). However, when `fields =` is used, only the specified fields are included in the query results. Make sure to use the `_messagetime` and `_messagecount` for `fields =` operator to function.
@@ -15,10 +15,10 @@ Using the `fields` operator includes both the specified fields and the default f
 
 There are two fields operator modes:
 
-* Allowlist - only the fields included are kept in the search output.
-* Denylist - all the fields except those you specify to be excluded are in the search output.
+* **Allowlist**. Only the fields included are kept in the search output.
+* **Denylist**. All the fields except those you specify to be excluded are in the search output.
 
-To specify the [order of returned fields](#ordering-fields) you must use the fields operator last, at the end of your query.
+To specify the [order of returned fields](#ordering-fields) you need to use the fields operator last, at the end of your query.
 
 :::note
 Fields are not returned in the specified order in [Search Job API](/docs/api/search-job/) and Webhook results.
@@ -60,7 +60,7 @@ _sourceCategory=*apache*
 
 Make sure that your query does not repeat or duplicate individual fields, or your search query will fail. 
 
-## Non-aggregate vs. Aggregate Query Results
+## Non-aggregate versus aggregate query results
 
 The fields displayed in query results are different for non-aggregate and aggregate queries.
 
@@ -95,7 +95,7 @@ This would provide the following results:
 
 <img src={useBaseUrl('img/reuse/query-search/fields_operator_aggregate.png')} alt="Aggregate query results" style={{border: '1px solid gray'}} width="200" />
 
-## Use a Field Name that Contains Spaces or Special Characters
+## Use a field name that contains spaces or special characters
 
 The Sumo Logic search language allows `a-zA-Z\` as valid characters for identifiers for fields. In cases where a field name contains other characters you need to escape the field name by using the `%` character and wrapping the field name in double quotes. 
 

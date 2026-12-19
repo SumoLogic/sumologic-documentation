@@ -29,4 +29,4 @@ You do not need to escape field names that:
 * do not begin with a number or `.` (dot)
 * do not have more than one `.` (dot) together
 
-Escaping field names with the syntax `%"<field_name>"` is a safe practice when using special characters. You will need to escape any quote characters `"` with a backslash `\` to use them in the field name when referencing a field with special characters.
+Escaping field names with the syntax `%"<field_name>"` is a safe practice when using special characters. You need to escape any quote characters `"` with a backslash `\` to use them in the field name when referencing a field with special characters.

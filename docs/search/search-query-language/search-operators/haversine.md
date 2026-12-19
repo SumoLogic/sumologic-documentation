@@ -29,7 +29,7 @@ To convert kilometers (KM) to miles you can divide the KM value by 1.609344.
 
 ### Landspeed violation example
 
-You can use the following query detect landspeed violations in AWS CloudTrail with haversine:
+You can use the following query to detect landspeed violations in AWS CloudTrail with haversine:
 
 ```sumo
 _sourceCategory=Labs/AWS/CloudTrail

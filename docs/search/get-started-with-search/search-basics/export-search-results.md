@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 After your search query completes, you can download up to 100,000 rows of results from your browser as a CSV (comma-separated values) text file. If your results are more than 100,000 rows, then run multiple searches with a shorter time range and export the respective search results.
 
 :::note
-To export search results, you must have a [role](/docs/manage/users-roles) that grants you the Download Search Results capability.
+To export search results, you need a [role](/docs/manage/users-roles) that grants you the Download Search Results capability.
 :::
 
 ## Export grouped (aggregate) results
@@ -18,7 +18,7 @@ From the table view of a completed query, click the **Export Results** icon in
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/export-search-results/exportaggregate.png')} alt="Export aggregate" style={{border: '1px solid gray'}} width="800" />
 
-If the export is successful, your browser will automatically download the data and save it to a CSV file.
+If the export is successful, your browser automatically downloads the data and saves it to a CSV file.
 
 ## Export messages
 
@@ -26,12 +26,12 @@ You can export message fields to a CSV file, either just the fields displayed, o
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/export-search-results/display-hidden-fields.png')} alt="Display hidden fields" style={{border: '1px solid gray'}} width="800" />
 
-Click the gears icon in the top-right corner of the **Messages** tab, and then select **Export** **(Display Fields)** to export only the messages displayed, or **Export (All Fields)** to export all message fields. If the export is successful, your browser will automatically download the data and save it to a CSV file.
+Click the gears icon in the top-right corner of the **Messages** tab, and then select **Export** **(Display Fields)** to export only the messages displayed, or **Export (All Fields)** to export all message fields. If the export is successful, your browser automatically downloads the data and saves it to a CSV file.
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/export-search-results/export-fields.png')} alt="Export fields" style={{border: '1px solid gray'}} width="200" />
 
 :::info
-Audit events will be generated for every search results export (displayed fields or all fields). Administrators can use `_sourceCategory=content` with `eventName:"SearchExported"` to view these [audit events](/docs/manage/security/audit-indexes/audit-event-index/) to ensure that no sensitive data is exported.
+Audit events are generated for every search results export (displayed fields or all fields). Administrators can use `_sourceCategory=content` with `eventName:"SearchExported"` to view these [audit events](/docs/manage/security/audit-indexes/audit-event-index/) to ensure that no sensitive data is exported.
 
 <details>
   <summary>Sample log message</summary>

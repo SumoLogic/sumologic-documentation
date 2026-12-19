@@ -88,4 +88,4 @@ The <img src={useBaseUrl('img/search/log-search-eye-icon.png')} alt="Eye button"
 
 ### Do I need special permissions to see macro suggestions?
 
-You need access to the macros in your organization. Only macros you have permission to view are surfaced in the recommendation panel. Role-based access controls apply. If you do not have access to a macro, it will not appear in suggestions.
+You need access to the macros in your organization. Only macros you have permission to view are surfaced in the recommendation panel. Role-based access controls apply. If you do not have access to a macro, it does not appear in suggestions.

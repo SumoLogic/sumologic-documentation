@@ -6,11 +6,11 @@ description: Use the CSV operator to parse comma-separated value formatted log e
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The **CSV** operator allows you to parse CSV (Comma Separated Values) formatted log entries. It uses a comma as the default delimiter.
+The **CSV** operator lets you parse comma-separated values (CSV) formatted log entries. It uses a comma as the default delimiter.
 
-For example, let’s say you have a .csv file that maps internal IP addresses to your data center locations and names. Once the .csv file is ingested into Sumo Logic, you can use the CSV operator to parse the fields of the file and populate a lookup table. Then you'd use the Geo Lookup operator to map your data center IP addresses and display them on a map of the world.
+For example, let’s say you have a .csv file that maps internal IP addresses to your data center locations and names. Once the .csv file is ingested into Sumo Logic, you can use the CSV operator to parse the fields of the file and populate a lookup table. Then you would use the Geo Lookup operator to map your data center IP addresses and display them on a map of the world.
 
-To parse delimited log entries other than CSV files, such as space delimited files, use the [Split](parse-delimited-logs-using-split.md) operator.
+To parse delimited log entries other than CSV files, such as space-delimited files, use the [Split](parse-delimited-logs-using-split.md) operator.
 
 ## Syntax
 
@@ -32,14 +32,14 @@ Specify an escape, and quote character:
 
 ## Rules
 
-* By default, the CSV operator uses a comma (,) for a delimiter, backlash (\\) for an escape character, and (“) quote for a quote character.
+* By default, the CSV operator uses a comma (,) for a delimiter, backslash (\\) for an escape character, and (`"`) quote for a quote character.
 * A field to extract from is always required. To extract from your original message use the `_raw` [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field.
 
 ## Examples
 
-### Parse comma delimited fields
+### Parse comma-delimited fields
 
-Use the following query to parse a CSV file’s comma delimited fields as
+Use the following query to parse a CSV file’s comma-delimited fields as
 shown:
 
 ```sumo
@@ -63,4 +63,4 @@ This produces results like:
 
 <img src={useBaseUrl('img/reuse/query-search/csv_operator_example_695x65.png')} alt="CSV operator" style={{border: '1px solid gray'}} width="800" />
 
-For more information on parsing CSV files, see [Lookup](/docs/search/search-query-language/search-operators/lookup-classic) operator and [Save](/docs/search/search-query-language/search-operators/save-classic) operator.
+For more information on parsing CSV files, see the [lookup](/docs/search/search-query-language/search-operators/lookup-classic) operator and [save](/docs/search/search-query-language/search-operators/save-classic) operator.

@@ -6,9 +6,9 @@ description: You can change the preferences for Live Tail line spacing, message 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Live Tail preferences allow you to change the appearance of line spacing, size of your message text, and your message color.
+Live Tail preferences let you change the appearance of line spacing, size of your message text, and your message color.
 
-**To change Live Tail Preferences:**
+**To change Live Tail preferences:**
 
 1. Select the Live Tail **details** icon (on the far right) and choose **Preferences** from the dropdown list. <br/><img src={useBaseUrl('img/search/livetail/live-tail-preferences/LiveTail_Details_Preferences.png')} alt="Live Tail details preferences" style={{border: '1px solid gray'}} width="800" />
 1. From **Preferences**, change the **Line Spacing**, **Message Text**, or **Message Color**.<br/><img src={useBaseUrl('img/search/livetail/live-tail-preferences/LiveTail_Preferences_Dialog1.png')} alt="Live Tail preferences dialog" style={{border: '1px solid gray'}} width="400" />

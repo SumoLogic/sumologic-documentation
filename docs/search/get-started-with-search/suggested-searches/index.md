@@ -11,7 +11,7 @@ Sumo Logic queries can help track and diagnose common IT issues. Take a look at 
 
 ## Guide contents
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">

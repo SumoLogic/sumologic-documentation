@@ -10,7 +10,7 @@ keywords:
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Iframe from 'react-iframe';
 
-Log Search allows you to query and analyze log data sent to Sumo Logic. There are many features to help you use our robust Search Query Language, such as the LogCompare, LogReduce®, and LogExplain operators, Lookup Tables, Subqueries, and Time Compare. See [Get Started with Search](/docs/search/get-started-with-search) to begin exploring your data in Sumo Logic.
+Log Search allows you to query and analyze log data sent to Sumo Logic. There are many features to help you use our search query language, such as the LogCompare, LogReduce®, and LogExplain operators, lookup tables, subqueries, and Time Compare. See [Get Started with Search](/docs/search/get-started-with-search) to begin exploring your data in Sumo Logic.
 
 :::training Sumo Logic Academy
 
@@ -40,7 +40,7 @@ You can use Terraform to provide a search with the [`sumologic_log_search`](http
 
 ## Guides
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -70,7 +70,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/live-tail')}><img src={useBaseUrl('img/icons/search.png')} alt="Search icon" width="35"/><h4>Live Tail</h4></a>
-  <p>Real-time live feed of log events associated with a Source or Collector.</p>
+  <p>Real-time feed of log events associated with a source or collector.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -82,7 +82,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/lookup-tables')}><img src={useBaseUrl('img/icons/search.png')} alt="Search icon" width="35"/><h4>Lookup Tables</h4></a>
-  <p>Learn about Lookup tables and the search operators you can use with them.</p>
+  <p>Learn about lookup tables and the search operators you can use with them.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -149,26 +149,26 @@ In this micro lesson, learn about the ingestion pipeline and the journey that a 
 
 :::
 
-## Partitions and Views
+## Partitions and views
 
-Logs collected by Sumo Logic are indexed in Partitions and Scheduled Views. In addition, there are internal indexes such as Health Events, Archive, Audit, and Volume indexes.
+Logs collected by Sumo Logic are indexed in partitions and scheduled views. In addition, there are internal indexes such as Health Events, Archive, Audit, and Volume indexes.
 
-* A Partition stores your data in an index separate from the rest of your account data so you can [optimize searches](optimize-search-performance.md), [manage variable retention](/docs/manage/partitions/manage-indexes-variable-retention), and specify certain [data to forward to S3 or GCS](/docs/manage/data-forwarding/forward-data-from-sumologic). See how to [Run a Search Against a Partition](/docs/search/optimize-search-partitions).
-* Scheduled Views speed the search process subsets of your data by functioning as a pre-aggregated index. See how to [Run a Search Against a Scheduled View](/docs/manage/scheduled-views/run-search-against-scheduled-view).
-* Health Events monitor the health of your Collectors and Sources. See how to [Search Health Events](/docs/manage/health-events).
-* Archive allows you to forward log data from Installed Collectors to Amazon S3 buckets to collect at a later time. See how to [Search ingested Archive data](/docs/manage/data-archiving/archive).
+* A partition stores your data in an index separate from the rest of your account data so you can [optimize searches](optimize-search-performance.md), [manage variable retention](/docs/manage/partitions/manage-indexes-variable-retention), and specify certain [data to forward to S3 or GCS](/docs/manage/data-forwarding/forward-data-from-sumologic). See how to [Run a search against a partition](/docs/search/optimize-search-partitions).
+* Scheduled views speed up searches of subsets of your data by functioning as a pre-aggregated index. See how to [Run a search against a scheduled view](/docs/manage/scheduled-views/run-search-against-scheduled-view).
+* Health Events monitor the health of your collectors and sources. See how to [Search Health Events](/docs/manage/health-events).
+* Archive allows you to forward log data from installed collectors to Amazon S3 buckets to collect at a later time. See how to [Search ingested archive data](/docs/manage/data-archiving/archive).
 * Audit and Event Audit provide information on the internal events that occur in Sumo Logic. See how to search the Audit and [Audit Event Index](/docs/manage/security/audit-indexes/audit-event-index).
-* Data Volume gives you visibility into how much data you are sending to Sumo Logic, allowing you to proactively manage your systems’ behavior and to fine tune your data ingest with respect to the data plan for your Sumo Logic subscription. See [Data Volume Index](/docs/manage/ingestion-volume/data-volume-index) for details.
+* Data Volume gives you visibility into how much data you are sending to Sumo Logic, allowing you to proactively manage your systems’ behavior and to fine-tune your data ingest with respect to the data plan for your Sumo Logic subscription. See [Data Volume Index](/docs/manage/ingestion-volume/data-volume-index) for details.
 
-## Data Tiers
+## Data tiers
 
-Data Tiers provide the ability to allocate data to different storage tiers based on the frequency of access: Continuous, Frequent, and Infrequent.
+Data tiers provide the ability to allocate data to different storage tiers based on the frequency of access: Continuous, Frequent, and Infrequent.
 
-To search specific Data Tiers. See [Searching Data Tiers](/docs/manage/partitions/data-tiers).
+To search specific data tiers, see [Searching data tiers](/docs/manage/partitions/data-tiers).
 
 ## Traces
 
-Traces are collected with SumoLogic Kubernetes Collection or a standalone OpenTelemetry collector through an HTTP Traces Source.
+Traces are collected with Sumo Logic Kubernetes Collection or a standalone OpenTelemetry Collector through an HTTP Traces source.
 
-* Search raw spans from tracing data from the last seven days. See [Search Query Language support for Traces](get-started-with-search/search-basics/view-traces-search-results.md).
-* View tracing data from search log messages by right-clicking an entry and selecting **Open Trace**. See [View Traces](/docs/apm/traces/view-and-investigate-traces) from Search Results.
+* Search raw spans from tracing data from the last seven days. See [Search query language support for traces](get-started-with-search/search-basics/view-traces-search-results.md).
+* View tracing data from search log messages by right-clicking an entry and selecting **Open Trace**. See [View traces](/docs/apm/traces/view-and-investigate-traces) from search results.

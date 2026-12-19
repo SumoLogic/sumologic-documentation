@@ -7,7 +7,7 @@ description: Use the parseHex operator to convert hexadecimal strings of 16 or f
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-The parseHex operator allows you to convert a hexadecimal string of 16 or fewer characters to a number.
+The parseHex operator lets you convert a hexadecimal string of 16 or fewer characters to a number.
 
 ## Syntax
 
@@ -22,7 +22,7 @@ The parseHex operator allows you to convert a hexadecimal string of 16 or fewer 
 
 ### Convert a literal hex string to a decimal value
 
-The following query will convert a hexadecimal string to a decimal number.
+The following query converts a hexadecimal string to a decimal number.
 
 ```sumo
 * | parseHex("12D230") as decimalValue

@@ -7,12 +7,12 @@ description: Use the Geo Lookup (Map) operator to match parsed IPv4 or IPv6 addr
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic can match a [parsed](/docs/search/search-query-language/parse-operators) IPv4 or IPv6 address to its geographical location on a map. To create the map the lookup operator matches parsed IP addresses to their physical location based on the latitude and longitude of where the addresses originated. The precision for latitude and longitude degrees is up to five decimal places. 
+Sumo Logic can match a [parsed](/docs/search/search-query-language/parse-operators) IPv4 or IPv6 address to its geographical location on a map. To create the map, the lookup operator matches parsed IP addresses to their physical location based on the latitude and longitude of where the addresses originated. The precision for latitude and longitude degrees is up to five decimal places. 
 
-Any IP addresses that do not have a location, such as internal addresses, will return null values.
+Any IP addresses that do not have a location, such as internal addresses, return null values.
 
 :::note
-The Geo Lookup (Map) operator is the first step in creating [Map Charts](/docs/dashboards/panels/map-charts).
+The Geo Lookup (Map) operator is the first step in creating [map charts](/docs/dashboards/panels/map-charts).
 :::
 
 Required fields:
@@ -21,7 +21,7 @@ Required fields:
 * longitude
 * _count
 
-Optional fields, depending on how specific you’d like the output to be you can include all the optional fields or choose a subset:
+Optional fields, depending on how specific you would like the output to be, you can include all the optional fields or choose a subset:
 
 * continent
 * country_code
@@ -41,7 +41,7 @@ Details of these data fields can be found in <a href={useBaseUrl('files/IP-Geo-P
 
 The Geo Lookup operator uses [`lookup`](/docs/search/search-query-language/search-operators/lookup) with a specific path, `geo://location`, to produce a map. 
 
-To map the IP addresses properly you must [count](/docs/search/search-query-language/group-aggregate-operators/count-count-distinct-and-count-frequent) by the `latitude` and `longitude` fields. You must have the `_count` field in your results. If you want to use a different field's value [rename](as.md) it to `_count` so the map uses the field.
+To map the IP addresses properly, you need to [count](/docs/search/search-query-language/group-aggregate-operators/count-count-distinct-and-count-frequent) by the `latitude` and `longitude` fields. You need to have the `_count` field in your results. If you want to use a different field's value, [rename](as.md) it to `_count` so the map uses the field.
 
 Your query should use the following syntax:
 
@@ -51,7 +51,7 @@ Your query should use the following syntax:
 | count by latitude, longitude, [other geo_locator fields]
 | sort _count`
 
-This syntax produces aggregate results, so you can add a map to a Dashboard.
+This syntax produces aggregate results, so you can add a map to a dashboard.
 
 ## Limitations
 
@@ -79,18 +79,18 @@ would produce the following results:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/geo-lookup-world-map.png')} alt="Geo lookup world map" style={{border: '1px solid gray'}} width="800" />
 
-### View map of Geo Lookup results
+### View a map of Geo Lookup results
 
-Enter a query that parses the IP field from your logs, a **lookup** operator to match IP addresses to a lookup table, and then the geolocation fields you’d like to use to chart each IP address.
+Enter a query that parses the IP field from your logs, a **lookup** operator to match IP addresses to a lookup table, and then the geolocation fields you would like to use to chart each IP address.
 
 1. By default, results display as a table:<br/><img src={useBaseUrl('img/search/searchquerylanguage/search-operators/geo-lookup-results-fields.png')} alt="Geo lookup results fields" style={{border: '1px solid gray'}} width="800" />
 1. Click the **Map** icon in the **Aggregates** tab. The map displays:<br/><img src={useBaseUrl('img/search/searchquerylanguage/search-operators/map-icon-location.png')} alt="Map icon location" style={{border: '1px solid gray'}} width="800" />
 1. Do any of the following:
 
-    * Use the zoom slider to zoom in or out on an area of the map. Alternately, click and drag to zoom in or see different areas of a map.
+    * Use the zoom slider to zoom in or out on an area of the map. Alternatively, click and drag to zoom in or see different areas of a map.
     * Click any marker on the map to see more detail about where IPs originate in a specific area:<br/><img src={useBaseUrl('img/search/searchquerylanguage/search-operators/click-map-marker-with-zoomed-results.png')} alt="Click map marker with zoomed results" style={{border: '1px solid gray'}} width="800" />
 
-1. (Optional) Click **Add to Dashboard** to create a new Dashboard or add the map to an existing Dashboard. After adding a map to a Dashboard you will still be able to zoom in and drill down on the data.
+1. (Optional) Click **Add to Dashboard** to create a new dashboard or add the map to an existing dashboard. After adding a map to a dashboard, you can still zoom in and drill down on the data.
 
 ### Handle null values
 
