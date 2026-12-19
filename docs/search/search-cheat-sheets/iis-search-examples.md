@@ -50,7 +50,7 @@ For more information, see [Keyword Search Expressions](../get-started-with-sear
   </tr>
   <tr>
    <td> </td>
-   <td><strong>The following examples assume the parsing used above</strong></td>
+   <td><strong>The following examples assume the preceding parsing</strong></td>
   </tr>
   <tr>
    <td>Calculate the total number of bytes transferred to each client IP address.</td>

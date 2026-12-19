@@ -1,7 +1,7 @@
 ---
 id: best-practices-search
 title: Best Practices for Searches
-description: Use these easy-to-follow rules to get the most out of your Sumo Logic searches.
+description: Use these rules to get the most out of your Sumo Logic searches.
 ---
 
 Use these easy-to-follow rules to get the most out of your Sumo Logic searches.
@@ -91,11 +91,11 @@ Sumo Logic provides two index-based search optimization features: partitions and
 
 ## Use search parameters
 
-If your search contains filtering criteria that could change each time the search is executed, take advantage of [search templates](search-templates.md). Search templates make it easier for less expert users to obtain search results, and also reduces the risk that such users will run expensive searches.
+If your search contains filtering criteria that could change each time the search is executed, take advantage of [search templates](search-templates.md). Search templates make it easier for less expert users to obtain search results, and also reduces the risk that such users run expensive searches.
 
 ## Aggregate before a lookup
 
-Whenever possible, aggregate data before doing a [lookup](/docs/search/search-query-language/search-operators/lookup-classic). In some cases, this will significantly reduce the amount of data the lookup is referencing.
+Whenever possible, aggregate data before doing a [lookup](/docs/search/search-query-language/search-operators/lookup-classic). In some cases, this significantly reduces the amount of data the lookup is referencing.
 
 **Best approach:**
 

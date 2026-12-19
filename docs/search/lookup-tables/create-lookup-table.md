@@ -36,7 +36,7 @@ Before you create or update a lookup table, note the following.
 
 ### Size limits
 
-* Lookup files can be up to 100 MB in size. If the .csv file contains duplicate rows (rows with the same primary key) the duplicate rows are included in the file size calculation, and apply toward the 100 MB limit.
+* Lookup files can be up to 100MB in size. If the .csv file contains duplicate rows (rows with the same primary key) the duplicate rows are included in the file size calculation, and apply toward the 100MB limit.
 * The maximum length for a primary key string field is 1,024 characters.
 * The total size of any row cannot be larger than 200 KB.
 
@@ -61,7 +61,7 @@ The ability to reference a field in a new-style lookup table in a [search tem
 
 ### How many lookup tables can you have?
 
-The number of lookup tables you can have depends on what type of Sumo Logic account you have, as shown in the table below.
+The number of lookup tables you can have depends on what type of Sumo Logic account you have, as shown in the following table.
 
 <LookupTableLimits/>
 
@@ -88,7 +88,7 @@ schema without populating the table.
    * **Do you want a TTL for table entries?** A TTL specifies a time limit beyond which an unchanged row in the table is unavailable for reads and is deleted. For example, if you set a TTL of 5 minutes for a lookup table, when 5 minutes pass without a row being updated, that row is no longer returned by lookups and is deleted from the lookups table. A TTL is useful for managing the freshness of the data and the size of the table.
        1. Click **Yes** if you want to set a TTL.
        1. Enter an integer value in the **Duration** field, and select a unit of time from the dropdown:  **Seconds**, **Minutes** (default), **Hours**, or **Days**.
-   * **Size Limit Handling**. This option controls how additions to the lookup table are handled when it reaches its size limit (100 MB).
+   * **Size Limit Handling**. This option controls how additions to the lookup table are handled when it reaches its size limit (100MB).
        * **Stop Incoming Data**. Once the lookup table size limit is reached, no new data is added to the table. 
        * **Delete Old Data**. The rows that have been modified or updated least recently are replaced by new rows.
    * **How do you want to create lookup?** Click **Create Schema only**.
@@ -96,7 +96,7 @@ schema without populating the table.
 1. **Schema**. For the first column in the table, enter:
     * **Field**. Enter a name for the field. As you name your fields, note reserved keywords listed in [Reserved keywords](create-lookup-table.md).
     * **Value Type**. Choose the value type: Boolean, int, long, double, or string (default).
-    * **Primary Key**. Click the **Yes** check box if the field is part of the primary key for the table. If your table's primary key is a composite key, select this check box for each field that is part of the key. You need to define a primary key for your lookup table.
+    * **Primary Key**. Click the **Yes** checkbox if the field is part of the primary key for the table. If your table's primary key is a composite key, select this checkbox for each field that is part of the key. You need to define a primary key for your lookup table.
 1. To add another column to the table, click the plus sign to the right of the first column and repeat the previous step.
 1. To remove a column from the table, select **Delete Column** from the three-dot kebab menu.
 1. When you are done adding columns, click **Create**. 
@@ -105,7 +105,7 @@ schema without populating the table.
 
 Follow these instructions to create and populate a lookup table with the contents of a .csv file.
 
-Before you start, create a .csv file containing the rows you want to put in the new lookup table. The file should have a .csv extension, and not be larger than 100 MB. The first row of the table should contain the names of the fields in the table.
+Before you start, create a .csv file containing the rows you want to put in the new lookup table. The file should have a .csv extension, and not be larger than 100MB. The first row of the table should contain the names of the fields in the table.
 
 For example: `username,IPAddress,region`
 
@@ -131,7 +131,7 @@ As you name your fields, note the information in [Reserved keywords](#reserved-k
 1. The **Schema** section of the page refreshes, and displays up to 10 rows from the .csv file you uploaded.<br/><img src={useBaseUrl('img/search/lookup-tables/create-by-upload.png')} alt="Create by upload" style={{border: '1px solid gray'}} width="800" />
 1. For each column in the table:
     * **Value Type**. Choose the value type: Boolean, int, long, double, or string (default).
-    * **Primary Key**. Click the **Yes** check box if the field is part of the primary key for the table. Defining a primary key for your lookup table is required.
+    * **Primary Key**. Click the **Yes** checkbox if the field is part of the primary key for the table. Defining a primary key for your lookup table is required.
 1. Click **Create** in the upper right of the page.
 
 ## View lookup tables content

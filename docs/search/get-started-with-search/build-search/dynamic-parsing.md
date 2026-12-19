@@ -52,7 +52,7 @@ Run Time FERs have a scope, exactly like an Ingest Time FER, that defines which 
 To create a Run Time FER, follow [Creating a new Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule#creating-a-new-field-extraction-rule) and select **Run Time** for **Applied At**.
 
 :::note
-You may see a warning that this will create a duplicate rule. This is expected: your account already has a default Run Time FER (**JSON Auto Parsing - All Sources**) applied to all data. Narrowing the **Scope** to a specific partition, source category, or other metadata resolves this.
+You may see a warning that this creates a duplicate rule. This is expected: your account already has a default Run Time FER (**JSON Auto Parsing - All Sources**) applied to all data. Narrowing the **Scope** to a specific partition, source category, or other metadata resolves this.
 :::
 
 After you create at least one Run Time FER, you can start querying your JSON data and the fields inside those JSON payloads are automatically extracted.

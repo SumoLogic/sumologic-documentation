@@ -66,7 +66,7 @@ Which can be displayed visually as:
 
 <img src={useBaseUrl('img/reuse/query-search/compare_multiple_diagram.png')} alt="Compare multiple diagram" style={{border: '1px solid gray'}} width="800" />
 
-The following query returns results from the present with results from the same day in the last 3 weeks. So if today is Monday, then this query will show a result for today and the last three Mondays.
+The following query returns results from the present with results from the same day in the last 3 weeks. So if today is Monday, then this query shows a result for today and the last three Mondays.
 
 ```sumo
 ... | compare timeshift 1w 3

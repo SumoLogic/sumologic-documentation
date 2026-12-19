@@ -29,7 +29,7 @@ To influence the relevance of signatures, select the **Signatures** tab and:
 * **Promote** a signature by clicking the Thumbs-Up icon for a signature to indicate to Sumo Logic that the data included in the signature is relevant to you. This feedback is taken into consideration when you next run the LogReduce operator.<br/><img src={useBaseUrl('img/search/logreduce/LogReducePromote.png')} alt="LogReduce Promote" style={{border: '1px solid gray'}} width="800" />
 * **Demote** a signature by clicking the Thumbs-Down icon for a signature to indicate that this signature is not relevant to you.<br/><img src={useBaseUrl('img/search/logreduce/LogReduceDemote.png')} alt="LogReduce Demote" style={{border: '1px solid gray'}} width="800" />
 
-If no one in your account has ever promoted or demoted a signature, the default [relevance score](understand-the-logreduce-relevance-column.md) calculated by Sumo Logic is displayed. If you have never promoted or demoted a signature but someone else in your account has, then you will see the global setting for this signature. If you have promoted or demoted a signature, then you will see your personally calculated relevance score.
+If no one in your account has ever promoted or demoted a signature, the default [relevance score](understand-the-logreduce-relevance-column.md) calculated by Sumo Logic is displayed. If you have never promoted or demoted a signature but someone else in your account has, then you see the global setting for this signature. If you have promoted or demoted a signature, then you see your personally calculated relevance score.
 
 ## Splitting a signature
 
@@ -41,9 +41,9 @@ Click the **Split** icon next to the signature you want to split.
 When you split a signature, those changes are perpetuated organization-wide from now on.
 :::
 
-After you split a signature, the position of the signatures may move (one might even move to another page of results). Each line is still highlighted so you can easily identify them.
+After you split a signature, the position of the signatures may move (one might even move to another page of results). Each line is still highlighted so you can identify them.
 
-For example, in your Windows logs you have selected a signature to split. The Category shouldn't be generic; by splitting the signature you should get more specific results.
+For example, in your Windows logs you have selected a signature to split. The Category should not be generic; by splitting the signature you should get more specific results.
 
 <img src={useBaseUrl('img/search/logreduce/LogReduceSplit.png')} alt="LogReduce Split" style={{border: '1px solid gray'}} width="800" />
 

@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The LogReduce® algorithm uses fuzzy logic and soft matching to group messages with similar structures and common repeated text strings into **signatures**, providing a quick investigative view, or snapshot, for the keywords or time range provided.
 
-The **Signatures** tab displays LogReduce results as signatures. A signature is a reflection of the logs grouped by LogReduce—not all logs grouped in a signature match it exactly. Within a signature, fields that vary are displayed with wildcard placeholders (`**********`) while other fields, such as timestamp (and some URLs), are ignored and replaced with placeholder variables such as `$DATE` and `$URL`.
+The **Signatures** tab displays LogReduce results as signatures. A signature is a reflection of the logs grouped by LogReduce. Not all logs grouped in a signature match it exactly. Within a signature, fields that vary are displayed with wildcard placeholders (`**********`) while other fields, such as timestamp (and some URLs), are ignored and replaced with placeholder variables such as `$DATE` and `$URL`.
 
 You can refine the results of the LogReduce algorithm to make the outcome more generic or more specific. See [Influence the LogReduce Outcome](influence-the-logreduce-outcome.md) for more information.
 
@@ -18,7 +18,7 @@ The LogReduce operator truncates raw 256KB messages to 64KB before matching and 
 
 ## Will my LogReduce search results match my keyword search results?
 
-Generally speaking, no. The LogReduce operator is intended to be a starting point for your analysis. Unlike a keyword search, where you are looking for data related to, say, a specific source or an error message, the LogReduce operator returns signatures that contain messages that *may* be of interest to you using fuzzy logic. If you are not happy with a signature, you can [teach](influence-the-logreduce-outcome.md) LogReduce how you would like the results to be made more specific. Do not think of a signature as an example of what logs are grouped under it; instead think of a signature as a reflection of what the LogReduce operator considers you will find interesting if that signature catches your eye. Once you begin digging into LogReduce results, you then want to structure a keyword query that delivers precise results.
+Generally speaking, no. The LogReduce operator is intended to be a starting point for your analysis. Unlike a keyword search, where you are looking for data related to, say, a specific source or an error message, the LogReduce operator returns signatures that contain messages that *may* be of interest to you using fuzzy logic. If you are not happy with a signature, you can [teach](influence-the-logreduce-outcome.md) LogReduce how you would like the results to be made more specific. Do not think of a signature as an example of what logs are grouped under it; instead think of a signature as a reflection of what the LogReduce operator considers interesting to you if that signature catches your eye. Once you begin digging into LogReduce results, you then want to structure a keyword query that delivers precise results.
 
 ## Running a LogReduce query
 

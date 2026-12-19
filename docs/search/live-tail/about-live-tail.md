@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Use Live Tail to see a real-time feed of log events associated with a source or collector. These live feeds can help you with development and troubleshooting.
 
-Live Tail mimics the output of the command-line command `tail -f` with a solid black background and easy-to-read white text. You can see all log messages as they come in, with low latency, but they are not sorted as they are with Search.
+Live Tail mimics the output of the command-line command `tail -f` with a solid black background and readable white text. You can see all log messages as they come in, with low latency, but they are not sorted as they are with Search.
 
 You can tail logs ingested from sources configured on installed collectors and from HTTP and cloud syslog sources on hosted collectors.
 

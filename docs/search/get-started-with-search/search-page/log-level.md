@@ -64,7 +64,7 @@ Run a log search to see the `_loglevel` field:
 | C | [Field Browser](/docs/search/get-started-with-search/search-page/field-browser) **_loglevel** filter. You can use this reserved field in your queries to perform advanced operations.
 | D | Log level for this log message. Quickly identify the log level of each log message using the color-coded Histogram legend for each message.
 | E | Distribution of log levels under **_loglevel** field in the field browser.
-| F | **Hide Log Levels**. Click this to hide log levels from the Histogram chart, however, the **_loglevel** field will still show in the **Messages** table, but log level color coding is removed from individual messages. To enable it again, just click **Show Log Levels**.
+| F | **Hide Log Levels**. Click this to hide log levels from the Histogram chart, however, the **_loglevel** field still shows in the **Messages** table, but log level color coding is removed from individual messages. To enable it again, click **Show Log Levels**.
 
 The <strong>_loglevel</strong> field value for log messages with the log level <code>""</code> in the Histogram is <code>null</code>. To query these messages, you can run:
 

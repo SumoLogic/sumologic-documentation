@@ -81,7 +81,7 @@ which produces results like:
 
 ### Find a user name and convert it to lowercase
 
-This query will search a source category for a user name and convert it to lowercase, no matter how the name has been input.
+This query searches a source category for a user name and converts it to lowercase, no matter how the name has been input.
 
 ```sumo
 _sourceCategory=OS/Linux/Security

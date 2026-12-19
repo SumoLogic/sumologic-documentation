@@ -30,7 +30,7 @@ The `order` operator is synonymous with the `sort` operator. You can use them in
 * Default sort order is descending.
 * Sorting is case-sensitive, with lowercase followed by uppercase.
 * To reverse the sort order to ascending, type a plus sign (+) before the field name you are sorting by. Alternatively, you can type **asc** after the field name.
-* To sort numerically, first [cast the field to a number](/docs/search/search-query-language/search-operators/manually-cast-data-string-number). Otherwise, the sort will be ordered as a text field.
+* To sort numerically, first [cast the field to a number](/docs/search/search-query-language/search-operators/manually-cast-data-string-number). Otherwise, the sort is ordered as a text field.
 
 ## Examples
 

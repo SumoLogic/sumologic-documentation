@@ -254,7 +254,7 @@ Logs are clustered into patterns, called signatures. The structure of logs is an
 
 ## Time Shift versus Time Range example
 
-The following table shows how the Time Range and Time Shift affect the Target and Baseline searches. The dates shown are based on a LogCompare search run on May 10th.
+The following table shows how the Time Range and Time Shift affect the Target and Baseline searches. The dates shown are based on a LogCompare search run on May 10.
 
 | Time Range | Time Shift | Target (current) | Baseline (historical) |
 |:---|:---|:---|:---|

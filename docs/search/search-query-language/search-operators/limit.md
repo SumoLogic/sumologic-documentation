@@ -7,7 +7,7 @@ description: Use the limit operator to reduce the number of raw messages or aggr
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `limit` operator reduces the number of raw messages or aggregate results returned. If you query for a particular term, for example "error" without using an aggregation operator such as group by, limit will reduce the number of raw messages returned. If you first use group-by or other aggregation operator, the limit operator will reduce the number of grouped results instead.
+The `limit` operator reduces the number of raw messages or aggregate results returned. If you query for a particular term, for example "error" without using an aggregation operator such as group by, limit reduces the number of raw messages returned. If you first use group-by or other aggregation operator, the limit operator reduces the number of grouped results instead.
 
 The limit operator is useful for creating lists of events for a dashboard, which allows you to see at a glance, for example, the "Top 10" service operations, system operations, errors, or other system or user activities.
 
@@ -25,7 +25,7 @@ Sumo Logic apps often use the limit operator in queries to display system data i
 
 ### Top 10 errors
 
-In this example, we query for the term "error" without using an aggregation operator, and limit will reduce the number of raw messages returned to 10.
+In this example, we query for the term "error" without using an aggregation operator, and limit reduces the number of raw messages returned to 10.
 
 ```sumo
 error *

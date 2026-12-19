@@ -72,7 +72,7 @@ For example, this query would set the following parameters:
 
 ## Limitations
 
-* Because the most recent time bucket in a query may have incomplete data, it is ignored by outlier. Consequently, if an alert is set to trigger on `<field>_violation` changing to 1, this alert will trigger one time slice later.
+* Because the most recent time bucket in a query may have incomplete data, it is ignored by outlier. Consequently, if an alert is set to trigger on `<field>_violation` changing to 1, this alert triggers one time slice later.
 
 ## Examples
 

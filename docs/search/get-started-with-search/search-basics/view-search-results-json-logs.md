@@ -24,7 +24,7 @@ You can also expand and collapse the JSON objects in a particular message using 
 
 ## Why copy JSON fields?
 
-Copying JSON fields from search results can require manually highlighting the exact text for each value or label, which is repetitive and error-prone. With the copy options, hovering over a JSON field and clicking the **Copy** icon captures the full value automatically. If you prefer to copy only a portion, you can still drag to select specific text and copy just that selection.
+Copying JSON fields from search results can require manually highlighting the exact text for each value or label, which is repetitive and error-prone. With the copy options, hovering over a JSON field and clicking the **Copy** icon captures the full value automatically. If you prefer to copy only a portion, you can still drag to select specific text and copy only that selection.
 
 ## Copy message content
 Right-click an individual message to see the following option:

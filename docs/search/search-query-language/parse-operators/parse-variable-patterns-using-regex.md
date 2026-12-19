@@ -53,7 +53,7 @@ Wrap everything in parentheses, and append `?` followed by a capturing group nam
 
 If your regex contains a capturing group (part of the regex is enclosed within parentheses), then you have two options:
 
-You can convert it into a non-capturing group. In this case, we do not extract that part of your regex into a Sumo Logic field. You can convert these easily by appending `?:` to the group right after the starting parenthesis.
+You can convert it into a non-capturing group. In this case, we do not extract that part of your regex into a Sumo Logic field. You can convert these by appending `?:` to the group right after the starting parenthesis.
 
 This approach will not work in cases where you only have non-capturing groups in your regex. You need to have at least one capturing group in your regex.
 * Normal Regex: `(abc|\d{3})`

@@ -26,7 +26,7 @@ Keyword search expressions are often referred to as the **scope** of a query.
 ## Rules
 
 * `AND` is implicit.
-* Supports Boolean operators `NOT`, `AND`, `OR`. The precedence of Boolean operators is `NOT`, `AND`, `OR`. Parentheses will override the precedence.
+* Supports Boolean operators `NOT`, `AND`, `OR`. The precedence of Boolean operators is `NOT`, `AND`, `OR`. Parentheses override the precedence.
 * A wildcard `*` represents zero or more characters.
 * Supports built-in metadata fields created during configuration of collectors and sources, like `_sourceHost`, `_sourceCategory`, and `_sourceName`.
 * Supports custom [log metadata fields](/docs/manage/fields).
@@ -86,7 +86,7 @@ The wildcard (`*`) will only represent one individual full term between supplied
 
 For example, the keyword `com*services` will not find the message, because there are periods attempting to be represented by the wildcard. If you change it to have the periods, `com.*.services*`, the query will return our message, as the `*` only indicates the individual term of `test`.
 
-To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, add a space between the terms. When you do this, Sumo Logic will imply an "AND" condition to the keyword search. For example, searching `com services` will search for `com AND services`.
+To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, add a space between the terms. When you do this, Sumo Logic implies an "AND" condition to the keyword search. For example, searching `com services` searches for `com AND services`.
 
 ### Case-sensitive keyword search
 
@@ -182,7 +182,7 @@ It is '\u001F', U+001F UNIT SEPARATOR
   The character `\n\t` is used to describe the new line + tab whitespace characters.
   :::
 
-All of these queries containing various whitespace characters will accept a single space whitespace character by default and return the desired results. For example:
+All of these queries containing various whitespace characters accept a single space whitespace character by default and return the desired results. For example:
 ```sumo
 _sourceCategory=stream_thread_dumps "VM Periodic Task Thread"
 ```

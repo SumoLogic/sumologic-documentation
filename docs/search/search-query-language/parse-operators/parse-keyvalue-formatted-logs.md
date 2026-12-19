@@ -12,7 +12,7 @@ For example, a log could contain the following keys (highlighted):
 
 <img src={useBaseUrl('img/reuse/query-search/Keyvalue_highlight.png')} alt="Key value" style={{border: '1px solid gray'}} width="800" />
 
-From that log message, you can use the **keyvalue** operator to get the values for one or more keys. For example, if you want to see information just about the "remote_ip" value, running this query:
+From that log message, you can use the **keyvalue** operator to get the values for one or more keys. For example, if you want to see information only about the "remote_ip" value, running this query:
 
 `... | keyvalue "remote_ip" ...`
 

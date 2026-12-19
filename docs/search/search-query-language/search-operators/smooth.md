@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The `smooth` operator calculates the rolling (or moving) average of a field, measuring the average of a value to "smooth" random variation. Smooth operator reveals trends in the data set you include in a query.
 
-Within a query that contains a smooth operator you choose a window (described as window_length in the syntax below); the average of the values within the window creates a data point.
+Within a query that contains a smooth operator you choose a window (described as window_length in the following syntax); the average of the values within the window creates a data point.
 
 If you specify a window length of 5, but only 4 data points are available, the smooth operator takes the average of whatever is available.
 

@@ -111,7 +111,7 @@ Returns the following results:
 
 ### Remove only consecutive duplicate events
 
-Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates need to have the same combination of values as the country and continent fields for them to be removed. Non-consecutive events with the same combination of source and host fields will be retained.
+Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates need to have the same combination of values as the country and continent fields for them to be removed. Non-consecutive events with the same combination of source and host fields are retained.
 
 ```sumo
 | dedup consecutive by country, continent

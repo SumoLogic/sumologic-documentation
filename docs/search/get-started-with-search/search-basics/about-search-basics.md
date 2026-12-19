@@ -51,12 +51,12 @@ This method lines up the pipes and makes your query much easier to read.
 The data that is used to execute the query when there is no `_index`, `_sourcecategory`, `_view` , or metadata fields in the source expression of a query is called Default scope data.
 
 - For data tier customers, data in the Continuous tier is the default scope. For queries relying on the default scope, without `_index`, `_sourcecategory`, `_view` , or metadata fields, such as `error | count` or `*`, only Continuous tier data is considered, as Frequent and Infrequent tier data is excluded from the default scope.
-- For [Flex customers](/docs/manage/partitions/flex/create-edit-partition-flex), you can modify the default scope by selecting or deselecting the **Include this partition in default scope** checkbox when you create or update the partition. For example, suppose you have three partitions: Partition A (Excluded), Partition B (Included), and Partition C (Included). When you run the query without referring to `_index`, for example `error | count` or `*`, only Partition B and Partition C will be considered for the query, as Partition A is excluded from the default scope.
+- For [Flex customers](/docs/manage/partitions/flex/create-edit-partition-flex), you can modify the default scope by selecting or deselecting the **Include this partition in default scope** checkbox when you create or update the partition. For example, suppose you have three partitions: Partition A (Excluded), Partition B (Included), and Partition C (Included). When you run the query without referring to `_index`, for example `error | count` or `*`, only Partition B and Partition C are considered for the query, as Partition A is excluded from the default scope.
 
 ## See also
 
 * Learn [how to build a search](/docs/search/get-started-with-search/build-search).
 * Expand the complexity of your search queries with [Sumo Logic search operators](/docs/search/search-query-language/group-aggregate-operators).
 * [Save a search](save-search.md) to reuse later or to run as regularly [scheduled searches](/docs/alerts/scheduled-searches/schedule-search) that can be delivered to your email address.
-* [Share a link](share-link-to-search.md) to the results of a search query, depending on each user's permissions. To share a link to a search, after your query has run, click **Share** under the search query box. This link will be available for three years after it is created. 
+* [Share a link](share-link-to-search.md) to the results of a search query, depending on each user's permissions. To share a link to a search, after your query has run, click **Share** under the search query box. This link is available for three years after it is created. 
 * See [Best Practices for Searches](/docs/search/get-started-with-search/build-search/best-practices-search) for tips on writing efficient searches.

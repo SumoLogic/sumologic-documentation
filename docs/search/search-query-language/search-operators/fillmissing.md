@@ -14,8 +14,8 @@ The `fillmissing` operator allows you to specify groups that should be represent
 
 This can be a problem because:
 
-* The lack of data is sometimes also an interesting event, but there is no easy way to capture this information. For example, the [`outlier`](outlier.md) operator cannot catch anomalies arising from missing data because it can only mark an existing time slice as anomalous.
-* Missing data can lead to misleading visualizations. For example, if you plot a line chart across time slices with missing data, the chart will interpolate across the missing time slices and represent them deceptively as nonempty.
+* The lack of data is sometimes also an interesting event, but there is no direct way to capture this information. For example, the [`outlier`](outlier.md) operator cannot catch anomalies arising from missing data because it can only mark an existing time slice as anomalous.
+* Missing data can lead to misleading visualizations. For example, if you plot a line chart across time slices with missing data, the chart interpolates across the missing time slices and represent them deceptively as nonempty.
 
 The `fillmissing` operator addresses this shortcoming by allowing you to specify groups that should be represented in the output, even if those groups have no data.
 

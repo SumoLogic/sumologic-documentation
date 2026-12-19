@@ -43,7 +43,7 @@ For example:
 If your .csv file does not conform to the requirements described here, some or all of the rows in the table are not indexed and saved, depending on the error encountered. Here’s how Sumo Logic handles different types of errors in lookup files:
 
 * Data type mismatches. Sumo Logic does not index and store a row if any of its columns contain data whose type varies from the type defined for that column in the table schema. For example, if a field whose type is numeric contains a non-numeric string (“foo”), or a field whose type is boolean contains a non-boolean string ("blah") instead of "true" or "false".
-* Schema mismatches. Sumo Logic will not index and file any row in a file, if the schema of the .csv file does not match the schema of the lookup table. In this case, Sumo Logic rejects the entire file.  
+* Schema mismatches. Sumo Logic does not index and file any row in a file, if the schema of the .csv file does not match the schema of the lookup table. In this case, Sumo Logic rejects the entire file.  
 * Overly large lookup file. Sumo Logic will not index and file any row in a lookup file if the file is too large or has too many rows. In this case, Sumo Logic will reject the entire file.  
 
 ### Dashboard limitation 
@@ -54,9 +54,9 @@ For example, say you are plotting the average price of a stock over the last 30 
 
 In live mode, `lookup` returns the real-time price and retains the previously looked up data points during the 30 day period.
 
-In an interactive search, `lookup` will only use the real-time stock price to plot over the past 30 days. In this case, you would have to provide the previous stock prices for the past 30 days.
+In an interactive search, `lookup` only uses the real-time stock price to plot over the past 30 days. In this case, you would need to provide the previous stock prices for the past 30 days.
 
-In other words, in live mode, `lookup` uses and retains the lookup data at that point in time when it ran. Whereas `lookup` in an interactive search will only use the data that was available when it ran.
+In other words, in live mode, `lookup` uses and retains the lookup data at that point in time when it ran. Whereas `lookup` in an interactive search only uses the data that was available when it ran.
 
 ### Tables and primary keys
 

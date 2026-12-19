@@ -23,7 +23,7 @@ The `replace` operator allows you to replace all instances of a specified string
 * If the searchString is not found or the regex does not match, the sourceString is returned intact.
 * Regex needs to be [RE2-compliant](https://github.com/google/re2/wiki/Syntax).
 * The string is case-sensitive.
-* When using multiple replace operators on the same field, you need to use the same alias, see an [example below](#use-the-replace-operator-on-multiple-strings-within-one-field).
+* When using multiple replace operators on the same field, you need to use the same alias, see an [following example](#use-the-replace-operator-on-multiple-strings-within-one-field).
 * Ensure that the output message length is less than 100k.
 
 ### Regex usage

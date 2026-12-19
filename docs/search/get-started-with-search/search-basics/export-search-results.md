@@ -18,7 +18,7 @@ From the table view of a completed query, click the **Export Results** icon in
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/export-search-results/exportaggregate.png')} alt="Export aggregate" style={{border: '1px solid gray'}} width="800" />
 
-If the export is successful, your browser will automatically download the data and saves it to a CSV file.
+If the export is successful, your browser automatically downloads the data and saves it to a CSV file.
 
 ## Export messages
 

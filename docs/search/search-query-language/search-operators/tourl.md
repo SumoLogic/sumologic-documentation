@@ -55,7 +55,7 @@ If you’re sharing the Akamai Denials by Host search query in a dashboard with 
 | count AkamaiQuery
 ```
 
-When you add this to a dashboard, you see the short name. When you click the link, it will open the Akamai denials by host search query.
+When you add this to a dashboard, you see the short name. When you click the link, it opens the Akamai denials by host search query.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/tourl-AkamaiSearchQuery.png')} alt="Akamai search query" style={{border: '1px solid gray'}} width="600" />
 

@@ -27,8 +27,8 @@ Consider the following queries:
 
 * **Query 1**. There are no custom partitions created and you only have the Default Index, 100% of your data across all partitions is scanned in order to find all production log messages for the Snort security app.
 * **Query 2**. Partitions do exist, `_index=prod` limits the scope of the query and only about 40% of the data is scanned to get the same results as Query 1. But it is redundant.
-* **Query 3**. You can take advantage of partitions without having to rewrite your existing queries. Sumo Logic's behind-the-scenes Query Rewriting, performed for queries run against data, is smart enough to understand that the scope of what you are looking for is included within `_index=prod`; therefore at runtime, it will rewrite the query as Query 2.
-* **Query 4**. We want to search for data that is in a custom partition, as well as data that exists in the Default Index. However, query rewriting does not have the ability to OR indexes together. Instead, another behind-the-scenes feature, Inverse View Rewriting kicks in, we know that the data is NOT contained in the DEV and QA index, so those will be skipped. This query will only scan the Prod index and the Default Index.
+* **Query 3**. You can take advantage of partitions without having to rewrite your existing queries. Sumo Logic's behind-the-scenes Query Rewriting, performed for queries run against data, is smart enough to understand that the scope of what you are looking for is included within `_index=prod`; therefore at runtime, it rewrites the query as Query 2.
+* **Query 4**. We want to search for data that is in a custom partition, as well as data that exists in the Default Index. However, query rewriting does not have the ability to OR indexes together. Instead, another behind-the-scenes feature, Inverse View Rewriting kicks in, we know that the data is NOT contained in the DEV and QA index, so those are skipped. This query only scans the Prod index and the Default Index.
 
 You can create partitions within both data tier and flex plans.
 
@@ -69,7 +69,7 @@ This is possible because:
 * The searches are using `_sourceCategory`, so they can be mapped to partitions
 * The scope of this search (`_sourceCategory=prod/security/snort`) falls within the scope of the partition (`_sourceCategory=prod/*`)
 
-Therefore, defining a broad scope for your partitions (for example, `_sourceCategory=prod/*`), and searching with `_sourceCategory` allows you to take advantage of query rewriting, and it allows you to potentially not have to manually rewrite your existing queries.
+Therefore, defining a broad scope for your partitions (for example, `_sourceCategory=prod/*`), and searching with `_sourceCategory` allows you to take advantage of query rewriting, and it allows you to potentially avoid having to manually rewrite your existing queries.
 
 :::note
 We have used a simple example of non-overlapping partitions all defined on `_sourceCategory`. Your data organization needs may be more complex, and in those cases we try to do a best effort query re-writing.
@@ -94,7 +94,7 @@ To [create a partition](/docs/manage/partitions/data-tiers/create-edit-partition
 
 ## How can my team use partitions?
 
-Once created, partitions can be used by anyone in your account, helping you reduce the scope of your searches and improve the performance for all users. Query 2 above takes advantage of our newly created partition to scan only 40% of the data. As noted above, Query 3 is also a good option, because Query Rewriting will produce the same results as Query 1. This might eliminate the need to edit all your queries once your partitions are in place.
+Once created, partitions can be used by anyone in your account, helping you reduce the scope of your searches and improve the performance for all users. The preceding Query 2 takes advantage of our newly created partition to scan only 40% of the data. As noted earlier, Query 3 is also a good option, because Query Rewriting produces the same results as Query 1. This might eliminate the need to edit all your queries once your partitions are in place.
 
 <img src={useBaseUrl('img/search/optimize/reduce-scope.png')} alt="Reduce scope" width="600" />
 
@@ -130,7 +130,7 @@ Use `_sourceCategory` in your partitions definitions and avoid keywords to keep 
 
 ### Group similar data together
 
-In the preceding example, we used prod, QA, and dev environments, as you will most often be searching across all your Prod data. If you need to search across environments, you can OR two or more partitions.
+In the preceding example, we used prod, QA, and dev environments, as you are most often searching across all your Prod data. If you need to search across environments, you can OR two or more partitions.
 
 ## More information
 

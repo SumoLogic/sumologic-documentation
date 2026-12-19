@@ -271,7 +271,7 @@ A query using a filter operator like `if` may take longer to run than a query th
 
 Once the parent query is ready and recognizes the same field name, in this case `src_ip`, place the child query in the parent query as the if condition. As mentioned in the syntax section, `keywords` is not supported with if operations.
 
-The following will create a field named `boolean` that is returned as true or false based on whether our most active user's IP address is found. The subquery will return `(src_ip="243.63.233.30")` and the if operator checks it against the logs from the parent query, in this case, true if the `src_ip` is the same as the log evaluated from the parent query.
+The following creates a field named `boolean` that is returned as true or false based on whether our most active user's IP address is found. The subquery will return `(src_ip="243.63.233.30")` and the if operator checks it against the logs from the parent query, in this case, true if the `src_ip` is the same as the log evaluated from the parent query.
 
 ```sumo {5-7}
 _sourceCategory=reinvent/travel/checkout
@@ -364,7 +364,7 @@ We support the ISO 8601 format. 
 
 Generally, when you build an alert you have to perform some complex calculations to make sure that alerts only fire when something goes wrong. These complex calculations are only required for alert firing, but are generally not required in the actual results that are returned from the alert.
 
-Before subqueries, this level of detail was not possible in your alerts, but with subqueries you can get it. For example, you want to get alerted whenever you have an issue deploying an index. First, see whether a given index was not successfully deployed even after retrying `_count\> 3`, if that happens the subquery will send useful information about the given index, like which host it was deployed on.
+Before subqueries, this level of detail was not possible in your alerts, but with subqueries you can get it. For example, you want to get alerted whenever you have an issue deploying an index. First, see whether a given index was not successfully deployed even after retrying `_count\> 3`, if that happens the subquery sends useful information about the given index, like which host it was deployed on.
 
 ```sumo
 _sourceCategory=search "error while retrying to deploy index"
@@ -408,7 +408,7 @@ _sourceCategory=weblogs
 
 When you want to correlate data from different sources or conduct further aggregation on data from a child query without passing it with `compose`, since it would act upon the scope of the query limiting results, you can use the [`save`](/docs/search/search-query-language/search-operators/save-classic) and [`lookup`](/docs/search/search-query-language/search-operators/lookup-classic) operators to get the data you need in the parent query.
 
-Updates to the newer version of [lookup tables](/docs/search/lookup-tables) are performed asynchronously. For this reason, saving to such lookup tables from a subquery isn't allowed. If you were to save data to a lookup table from a subquery and then query the same table from the parent query, it's possible that the data written to the table by the subquery might not be available, resulting in incorrect results.
+Updates to the newer version of [lookup tables](/docs/search/lookup-tables) are performed asynchronously. For this reason, saving to such lookup tables from a subquery is not allowed. If you were to save data to a lookup table from a subquery and then query the same table from the parent query, it is possible that the data written to the table by the subquery might not be available, resulting in incorrect results.
 
 This query identifies specific sessions and correlates them to status messages across services from different data sources:
 
@@ -447,7 +447,7 @@ Here are a few tips and tricks to help you have a smoother experience with subqu
 
 These concepts are covered in [How to Build a Search](/docs/search/get-started-with-search/build-search) documents.
 
-* Your queries will perform better if you have the child query in the search expression (before the first pipe, `|`), rather than having it in the filter clause. The following examples highlight this point. In the first, we use subquery before the first pipe and it executes in 17 seconds:  
+* Your queries perform better if you have the child query in the search expression (before the first pipe, `|`), rather than having it in the filter clause. The following examples highlight this point. In the first, we use subquery before the first pipe and it executes in 17 seconds:  
 
     <img src={useBaseUrl('img/search/sub-queries/17seconds.png')} alt="17 seconds example" style={{border: '1px solid gray'}} width="800" />
 
@@ -482,7 +482,7 @@ These concepts are covered in [How to Build a Search](/docs/search/get-started-w
     <img src={useBaseUrl('img/search/sub-queries/GuardDuty.png')} alt="GuardDuty example" style={{border: '1px solid gray'}} width="800" />
 
 * If the subquery is generating too many records, try reducing the time range of the query.
-* If the subquery returns more than 10,000 results or exceeds the 100MB memory limit, you will receive the following error message:  
+* If the subquery returns more than 10,000 results or exceeds the 100MB memory limit, you receive the following error message:  
 
     `Subquery reached the maximum memory limit. Some records will be truncated.`  
 

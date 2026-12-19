@@ -71,11 +71,11 @@ Examples:
 * `*456*` - finds the terms "456", "1234567" and "TEST1234567"  
      
 
-If you enter a phrase, or series of keywords, such as an email or IP address, the Sumo Logic search engine looks for the individual indexed terms that appear next to each other. You can use a wildcard to represent one full term (for example, `jsmith@*.com`), but not a partial term (for example, `jsmith@some*re.com`). The wildcard (`*`) will only represent one individual full term between supplied values, so if additional terms exist between the defined values, the search will return no results.
+If you enter a phrase, or series of keywords, such as an email or IP address, the Sumo Logic search engine looks for the individual indexed terms that appear next to each other. You can use a wildcard to represent one full term (for example, `jsmith@*.com`), but not a partial term (for example, `jsmith@some*re.com`). The wildcard (`*`) represents only one individual full term between supplied values, so if additional terms exist between the defined values, the search returns no results.
 
-For example, the keyword `com*services` will not find the message, because there are multiple terms attempting to be represented by the wildcard. In this case `<period> test <period>`. If you change this keyword to `com.*.services`, the query returns our message, as the `*` only indicates the individual term of "test".
+For example, the keyword `com*services` does not find the message, because there are multiple terms attempting to be represented by the wildcard. In this case `<period> test <period>`. If you change this keyword to `com.*.services`, the query returns our message, as the `*` only indicates the individual term of "test".
 
-To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, add a space between the terms. When you do this, Sumo Logic will imply an "AND" condition to the keyword search. For example, searching `com services` will search for `com AND services`.
+To search for multiple keyword values in a message, the best practice is to break the keywords into multiple terms. To do this, add a space between the terms. When you do this, Sumo Logic implies an "AND" condition to the keyword search. For example, searching `com services` searches for `com AND services`.
 
 ## Why does log search return no results?
 

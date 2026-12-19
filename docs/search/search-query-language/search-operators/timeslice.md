@@ -61,7 +61,7 @@ Successful logins per hour.
 
 There is a known issue with the `timeslice` operator and daylight saving time (DST). When the clock moves forward, any `timeslice` operation that crosses the DST boundary is affected. For this reason, results may show more than one entry for that day.
 
-For example, in Australia, DST goes into effect on October 2nd for Spring. For that day, with a 1d time slice, you would see two entries for the same day: one for 12:00am and another for 11:00pm
+For example, in Australia, DST goes into effect on October 2 for spring. For that day, with a 1d time slice, you would see two entries for the same day: one for 12:00am and another for 11:00pm
 
 In another example, if you had a 4h time slice, you would usually see results at 12:00am, 4:00am, 8:00am, 12:00pm, and so on. But when the DST happens, the result after 12:00am could be either 3:00am or 5:00am, depending on Fall or Spring.
 

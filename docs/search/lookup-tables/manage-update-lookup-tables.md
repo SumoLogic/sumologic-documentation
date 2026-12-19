@@ -127,7 +127,7 @@ The notifications include what type of update was initiated and its status.
 Types of updates include: 
 
 * **Full Replace**. The contents of the  lookup table were completely replaced. 
-* **Merge Data**. The contents of the lookup table were updated (if they already existed), or additional rows were appended (if they didn't already exist). No data was deleted.
+* **Merge Data**. The contents of the lookup table were updated (if they already existed), or additional rows were appended (if they did not already exist). No data was deleted.
 * **Delete Data**. The contents of the current lookup were completely deleted by the user.
 
 The status of an update can be one of the following:

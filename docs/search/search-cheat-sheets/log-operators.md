@@ -258,7 +258,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic opera
   </tr>
   <tr>
    <td>[format](/docs/search/search-query-language/search-operators/format)</td>
-   <td>The format operator lets you format and combine data from fields in message logs—including numbers, strings, and dates—into a single user-defined string. This allows data in message logs, such as dates or currency amounts, to be formatted as human readable, when otherwise it would be hard to decipher.</td>
+   <td>The format operator lets you format and combine data from fields in message logs (including numbers, strings, and dates) into a single user-defined string. This allows data in message logs, such as dates or currency amounts, to be formatted as human readable, when otherwise it would be hard to decipher.</td>
    <td></td>
    <td></td>
    <td><code>error <br/>| parse "fiveMinuteRate=*," as rate <br/>| format("%s : %s","Five Minute Rate is" , rate) as formattedVal</code></td>
@@ -457,7 +457,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic opera
    <td>[now](/docs/search/search-query-language/search-operators/now)</td>
    <td>The now operator returns the current epoch time in milliseconds. It can be used with the [formatDate](/docs/search/search-query-language/search-operators/formatdate) operator to get the formatted current time.</td>
    <td></td>
-   <td>Can be used in dashboard panels, but the <code>now()</code> time presented in Live mode (the time the data is processed) doesn't match the search time, so the results are different.<br/>
+   <td>Can be used in dashboard panels, but the <code>now()</code> time presented in Live mode (the time the data is processed) does not match the search time, so the results are different.<br/>
    The results for search could be hours or days later than the time presented in Live mode.</td>
    <td><code>| now() as current_date</code></td>
   </tr>
@@ -535,7 +535,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic opera
   </tr>
   <tr>
    <td>[substring](/docs/search/search-query-language/search-operators/substring)</td>
-   <td>The substring operator lets you specify an offset that outputs only part of a string, referred to as a substring. You can use this operator to output just a part of a string instead of the whole string, for example, if you wanted to output an employee’s initials instead of their whole name.</td>
+   <td>The substring operator lets you specify an offset that outputs only part of a string, referred to as a substring. You can use this operator to output only a part of a string instead of the whole string, for example, if you wanted to output an employee’s initials instead of their whole name.</td>
    <td></td>
    <td></td>
    <td><code>| substring("Hello world!", 6)</code></td>
@@ -591,7 +591,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic opera
   </tr>
   <tr>
    <td>[transactionize](/docs/search/search-query-language/transaction-analytics/transactionize-operator)</td>
-   <td>The transactionize operator groups logs that match on any fields you specify. Unlike other "group by" operators, where the logs in a group need to match on all defined fields, transactionize just needs one field to match in order to assign logs to the same group.</td>
+   <td>The transactionize operator groups logs that match on any fields you specify. Unlike other "group by" operators, where the logs in a group need to match on all defined fields, transactionize only needs one field to match in order to assign logs to the same group.</td>
    <td>_group<br/>_group_duration<br/>_group_size<br/>_group_orphaned</td>
    <td></td>
    <td><code>| parse "[system=001] [sessionId=*]" as system1Id nodrop <br/>| parse "[system=002][sessionId=*]" as system2Id nodrop <br/>| parse "[system=003][sessionId=*]" as system3Id nodrop <br/>| parse "system=001 with sessionId=*" as system1Id nodrop <br/>| transactionize system1Id, system2Id, system3Id</code></td>
