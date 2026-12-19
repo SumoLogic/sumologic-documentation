@@ -299,7 +299,7 @@ Use standard vendor names:
 ```markdown
 ---
 title: {Year} Release Notes Archive - Cloud SIEM
-keywords: [cloud siem, release notes, archive]
+keywords: [rules, signals, schema, log mappers, parsers, cloud siem]
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 ---
 
