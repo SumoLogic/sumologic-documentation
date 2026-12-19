@@ -13,8 +13,6 @@ import ApiRoles from '../reuse/api-roles.md';
 
 Roles determine the functions that users are able to perform in Sumo Logic. The Role Management API allows you to [manage roles](/docs/manage/users-roles/roles/create-manage-roles) from HTTP endpoints.
 
-To manage roles, you must have an administrator role or your role must have been assigned the manage users and roles capability. For more information, see [Manage Roles](/docs/manage/users-roles/).
-
 ## Documentation
 
 <ApiIntro/>
@@ -33,8 +31,12 @@ To manage roles, you must have an administrator role or your role must have been
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/roleManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/roleManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [User Management](/docs/manage/users-roles/roles/role-capabilities/#user-management) (all role capabilities)
+
+To manage roles, you must have an administrator role or your role must have been assigned the manage users and roles capability. For more information, see [Manage Roles](/docs/manage/users-roles/).
+
+:::

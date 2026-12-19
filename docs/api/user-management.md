@@ -11,7 +11,7 @@ import ApiRoles from '../reuse/api-roles.md';
 
 <img src={useBaseUrl('img/icons/business/user-permissions.png')} alt="User Permissions icon" width="50"/>
 
-The User Management API allows you to [manage user accounts](/docs/manage/users-roles/users) from HTTP endpoints. To manage users, you must have the administrator role or your role must have been assigned the manage users and roles capability. For more information, see [Manage Users](/docs/manage/users-roles/users/).
+The User Management API allows you to [manage user accounts](/docs/manage/users-roles/users) from HTTP endpoints.
 
 ## Documentation
 
@@ -31,8 +31,12 @@ The User Management API allows you to [manage user accounts](/docs/manage/users-
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/userManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/userManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [User Management](/docs/manage/users-roles/roles/role-capabilities/#user-management) (all role capabilities)
+
+To manage users, you must have the administrator role or your role must have been assigned the manage users and roles capability. For more information, see [Manage Users](/docs/manage/users-roles/users/).
+
+:::

@@ -31,9 +31,11 @@ Use this API to customize parsers. The parsers library contains the parsers used
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/parsersLibraryManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/parsersLibraryManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * View Parsers
+
+:::

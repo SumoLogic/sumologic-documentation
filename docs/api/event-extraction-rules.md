@@ -39,10 +39,12 @@ The Event Analytics Management API allows you to configure event extraction rule
 | US1        | https://api.sumologic.com/docs/#tag/eventAnalytics     |
 | US2        | https://api.us2.sumologic.com/docs/#tag/eventAnalytics |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Event Extraction Rules
     * View Event Extraction Rules
+
+:::
