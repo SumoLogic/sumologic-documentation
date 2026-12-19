@@ -10,7 +10,7 @@ Previously, there was no direct visibility into the contribution of cardinality 
 
 To address this, you can now run a query to identify total cardinality and cardinality at the source level and analyze which sources contribute the most within a given collector. This enables more targeted actions and helps avoid unnecessary impact on other sources.
 
-Use the following query to determine the cardinality associated with sources for a specific collector.
+Use the query below to determine the cardinality associated with sources for a specific collector.
 
 ```metrics
 _view=sumologic_volume _sourceCategory=cardinalityPerSourceCollector

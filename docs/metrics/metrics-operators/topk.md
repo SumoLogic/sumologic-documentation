@@ -16,7 +16,7 @@ topk (N, SCALAR_EXPRESSION) [by FIELD [, FIELD, ...]]
 Where: 
 
 * `N` is the number of time series to chart
-* `SCALAR_EXPRESSION` is one of these functions:
+* `SCALAR_EXPRESSION` is one these functions:
     * `min`. Rank matching time series by which had the minimum value of the metric across the time range, and return the top n time series. 
     * `max`. Rank matching time series by which had the maximum value of the metric across the time range, and return the top n time series.
     * `avg`. Rank matching time series by the average value of the metric across the time range, and return the top n time series. 
@@ -37,7 +37,7 @@ metric=CPU_Sys | topk (10, max)
 
 Top 10 time series based on a calculated value.
 
-This query applies a math expression, `(max / avg * 2)`, to each time series that matches the query selector. The time series are ranked by the calculated value, and the top 10 time series are returned.
+This query applies a math expression — `(max / avg * 2)` — to each time series that matches the query selector. The time series are ranked by the calculated value, and the top 10 time series are returned.
 
 ```metrics
 metric=CPU_Sys |topk (10, max / avg * 2)

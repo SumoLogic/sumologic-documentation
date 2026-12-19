@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 If a metric query returns results with empty time slices, the visualization contains a straight line between the data points on either side of the empty time slice(s).
 
-You can use the `fillmissing` operator to fill empty time slices in metric query results with a derived data point. You can choose between several methods of deriving a data point, or leave empty time slices empty.
+You can use the `fillmissing` operator to fill empty time slices in metric query results with a derived data point. You can choose between several methods of deriving a data point, or leave empty timeslices empty.
 
 ## Syntax
 
@@ -21,7 +21,7 @@ Where `<policy>` is one of:
 * `empty`. No data point is derived, and the visualization is discontinuous.
 * `interpolation`. The derived data point is a linear interpolation of the data points prior to and after the empty time slice(s).
 * `last`. The derived data point is the same value as the previous data point.
-* `<fixed>`. With this option, you supply a fixed value, for example “50”, and the derived data point has that value.
+* `<fixed>`. With this option, you supply a fixed value, for example “50”, and the derived data point will have that value.
 
 ## Examples
 

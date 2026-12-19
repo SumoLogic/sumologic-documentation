@@ -13,13 +13,13 @@ Histograms are data structures that aggregate potentially unlimited numbers of m
 This feature is only available for [APM](/docs/apm/traces/tracing-dashboards/) and [RUM](/docs/apm/real-user-monitoring/dashboards/) metrics.
 :::
 
-Some of the reasons to use histograms:
+Some of the reasons to use Histograms:
 * It is capable of accurately computing any percentile.
 * It can be safely combined with other histograms using specific query methods.
 * Histograms are more efficient than aggregating pre-computed raw percentiles.
 * They store an approximate representation of the data that provides enough information to calculate percentiles with the specified accuracy, as well as exact values for other aggregations such as average, sum, count, minimum, and maximum.
 
-To use histograms in your metrics queries, you need to include `metric.type=exponential_histogram` in the selector part of the query. You can then use operators like `quantize`, `pct(<p>)` to calculate percentiles for each time series separately or aggregated by selected dimensions.
+To use histograms in your metrics queries, you'll need to include `metric.type=exponential_histogram` in the selector part of the query. You can then use operators like `quantize`, `pct(<p>)` to calculate percentiles for each time series separately or aggregated by selected dimensions.
 
 ## Syntax
 
@@ -33,7 +33,7 @@ where `<operator>` typically is:
 * `pct(<p>) by <dimensions>`. To calculate desired percentile aggregated by selected dimension(s).
 * `pct(<p>)`. To calculate desired percentile for all time series aggregated.
 
-Note that `<p>` should be replaced with the desired percentile value, such as `50` for the 50th percentile or `99` for the 99th percentile. These operators let you specify the percentile you want to calculate, as well as any dimensions you want to aggregate by.
+Note that `<p>` should be replaced with the desired percentile value, such as `50` for the 50th percentile or `99` for the 99th percentile. These operators allow you to specify the percentile you want to calculate, as well as any dimensions you want to aggregate by.
 
 Here's an example of what your metrics query might look like:
 
@@ -41,7 +41,7 @@ Here's an example of what your metrics query might look like:
 
 This query selects data from a specific source category and service, and then calculates a histogram using exponential binning. It then quantizes the data to 1-minute intervals using the histogram.
 
-The following histogram shows the distribution of values over time for the selected metric.<br/><img src={useBaseUrl('img/metrics/metric-histogram.png')} alt="Metric histogram" width="800" />.
+The histogram below shows the distribution of values over time for the selected metric.<br/><img src={useBaseUrl('img/metrics/metric-histogram.png')} alt="Metric histogram" width="800" />.
 
 ## Why use histograms?
 
@@ -65,7 +65,7 @@ Currently, the only metric types that generate histograms in Sumo Logic are APM 
 Percentiles are an important metric used in analyzing data, and histograms are particularly useful in calculating them.
 
 To calculate a percentile for each histogram individually, use `pct` quantization by including `quantize using pct(50)` in your query.
-This calculates the 50th percentile for each histogram, taking all existing dimensions into account.
+This will calculate the 50th percentile for each histogram, taking all existing dimensions into account.
 
 ### Methods for calculating percentiles in histograms
 
@@ -100,7 +100,7 @@ To calculate the 50th percentile for this histogram, you can run the following q
 
 The query uses the `browser_cls_histogram` metric and specifies that it is an `exponential_histogram` type. The `quantize` using `pct(50)` part of the query specifies that the 50th percentile should be calculated for each histogram.
 
-**Output**. The result is as follows:
+**Output**. The result will be as follows:
 
 | metric                | country code | pct_50.0 |
 | :--------------------- | :------------| :-------- |
@@ -116,7 +116,7 @@ To calculate the 50th percentile for this histogram, you can use the following q
 
 `metric=browser_cls_histogram metric.type=exponential_histogram metric=browser_cls_histogram | quantize using pct(50)`
 
-**Output**. The result is as follows:
+**Output**. The result will be as follows:
 
 | metric                | browser   | country code | value     |
 | :-------------------- | :-------- | :---------- | --------- |
@@ -124,7 +124,7 @@ To calculate the 50th percentile for this histogram, you can use the following q
 
 ### Percentiles grouped by a specific dimension
 
-Grouping histograms based on a specific attribute, such as browser type or country code, allows for percentile calculations for each group, enabling comparisons between groups and identification of patterns in the data. To calculate percentiles for data grouped by a specific dimension, use `histogram` quantization in the selector part of the query.
+Grouping histograms based on a specific attribute, such as browser type or country code, allows for percentile calculations to be made for each group, enabling comparisons between groups and identification of patterns in the data. To calculate percentiles for data grouped by a specific dimension, use `histogram` quantization in the selector part of the query.
 
 **Example**. For the same 4 data sets of histograms, calculate percentiles for data that is grouped by a specific dimension returned by the selector part of the query using `histogram` quantization.
 
@@ -134,7 +134,7 @@ To calculate the 50th percentile for all histograms grouped by country code, you
 
 The query uses the `browser_cls_histogram` metric and specifies that it is an `exponential_histogram` type. The `pct(50)` by `countryCode` part of the query specifies that the 50th percentile should be calculated for each histogram grouped by country code.
 
-**Output**. The result is as follows. It returns 50th percentile latencies for each country.
+**Output**. The result will be as follows. It will return 50th percentile latencies for each country.
 
 | metric   | country code | pct_50.0  |
 | :------- | :---------- | :-------- |
@@ -147,13 +147,13 @@ An aggregated percentile is determined by collapsing all the histograms with the
 
 **Example**. For the same 4 data sets of histograms, calculate the percentiles for all histograms returned by the selector part of the query using `histogram` quantization.
 
-To calculate the 50th percentile (p50) for the `browser_cls_histogram` metric, aggregated by browser and country code, you can use the following query.
+To calculate the 50th percentile (p50) for the `browser_cls_histogram` metric, aggregated by browser and country code. You can use the following query.
 
 `metric.type=exponential_histogram metric=browser_cls_histogram | pct(50)`
 
 The query uses the `browser_cls_histogram` metric and specifies that it is an `exponential_histogram` type. The `pct(50)` part of the query specifies that the 50th percentile should be calculated for all histograms.
 
-**Output**. The result is as follows. It shows the calculated value of the aggregated 50th percentile with a 5% margin of error for all histograms.
+**Output**. The result will be as follows. It shows the calculated value of the aggregated 50th percentile with a 5% margin of error for all histograms.
 
 | metric   | value    |
 | :------- | :------- |
@@ -173,7 +173,7 @@ Histograms support a variety of quantizations such as `avg`, `min`, `max`, `sum`
 
 `metric.type=exponential_histogram metric=browser_cls_histogram | quantize to 10m using avg`
 
-This query creates quantization buckets that are 10 minutes long and returns the average of all raw measurements used to create the histogram for each histogram and bucket. This can be useful when you want to get an idea of the average value of the data over a certain time period. The 10-minute long quantization buckets let you see the average value of the data over that time period.
+This query creates quantization buckets that are 10 minutes long and returns the average of all raw measurements used to create the histogram for each histogram and bucket. This can be useful when you want to get an idea of the average value of the data over a certain time period. The 10-minute long quantization buckets allow you to see the average value of the data over that time period.
 
 Similarly, using the `max` aggregation, you can return the maximum value across all the raw measurements.
 
@@ -189,7 +189,7 @@ Histogram type metrics support a limited set of operators and statements, which 
 * `quantize using histogram or pct(), avg, min, max, count, and rate`.
 *  aggregation: `avg`, `min`, `max`, `sum`, `count`.
 
-Using any unsupported operator results in a query failure. <br/> <img src={useBaseUrl('img/metrics/metric-failure.png')} alt="Metric failure" width="550" />
+Using any unsupported operator will result in a query failure. <br/> <img src={useBaseUrl('img/metrics/metric-failure.png')} alt="Metric failure" width="550" />
 
 However, you can use other operators after applying a histogram operator. For example, you can use the `pct(99)` operator with a histogram metric and filter the results based on a specific threshold by running this query.
 

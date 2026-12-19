@@ -2,7 +2,7 @@
 id: metrics-dpm
 title: Metrics Data Ingestion
 sidebar_label: Metrics Data Ingestion
-description: Metrics Data Ingestion lets you view metrics ingest volumes across your teams and services to find which sources are sending metrics data. 
+description: Metrics Data Ingestion allows you to view metrics ingest volumes across your teams and services to find which sources are sending metrics data. 
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -11,13 +11,13 @@ You can view your metrics data ingestion volume on the **Metrics Data Ingestion*
 
 Understanding the volume of metrics that you are ingesting is important because when you exceed the credit limit, data is cached on the host and the source is throttled, reducing query performance and accuracy. For more information, see [Data Limits for Metrics](/docs/metrics/manage-metric-volume/data-limits-for-metrics/).
 
-Data volume for metrics is often measured in data points per minute (DPM). A data point is an individual piece of data. The total number of data points being sent in a given time can give you a good idea of where the load is heaviest. For example, say you want to find out how much data is being sent to metrics from a certain source, host, or source category. You can look at the actual number of individual data points per minute being sent from these to determine whether they are consuming too much metrics bandwidth. Knowing the DPM for these and other kinds of data lets you monitor your consumption rates.
+Data volume for metrics is often measured in data points per minute (DPM). A data point is an individual piece of data. The total number of data points being sent in a given time can give you a good idea of where the load is heaviest. For example, let's say you want to find out how much data is being sent to metrics from a certain source, host, or source category. You can look at the actual number of individual data points per minute being sent from these to determine whether they are consuming too much metrics bandwidth. Knowing the DPM for these and other kinds of data allows you to monitor your consumption rates.
 
 While you can also see metrics ingestion breakdown in the [**Metrics** dashboard](/docs/integrations/sumo-apps/data-volume/#metrics) of the Data Volume app, the dashboard only shows volume usage at a source category or source host level. Use the Metrics Data Ingestion screen to get more detailed information.
 
 :::note
-* To see data volume, you need to enable the [audit index](/docs/manage/security/audit-indexes/audit-index).
-* How far back in time you can view data is determined by your organization’s retention period for the audit index. For more information, see [Index Retention Period](/docs/manage/security/audit-indexes/audit-index/#index-retention-period).
+* To see data volume, you'll need to enable [Audit Index](/docs/manage/security/audit-indexes/audit-index).
+* How far back in time you can view data is determined by your organization’s retention period for Audit Index. For more information, see [Index Retention Period](/docs/manage/security/audit-indexes/audit-index/#index-retention-period).
 :::
  
 ## View Metrics Data Ingestion

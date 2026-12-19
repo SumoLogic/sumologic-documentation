@@ -1,7 +1,7 @@
 ---
 slug: /metrics
 title: Metrics
-description: Sumo Logic metrics can measure infrastructure, application performance, or custom business and operational data.
+description: Sumo Logic metrics can measure infrastructure, application performance or custom business and operational data.
 keywords:
   - metrics
 ---
@@ -54,14 +54,14 @@ To interact with other Sumo Logic users, post feedback, or ask a question about 
 </div>
 <div className="box smallbox card">
   <div className="container">
-  <a href={useBaseUrl('docs/metrics/manage-metric-volume')}><img src={useBaseUrl('img/icons/metrics.png')} alt="Metrics icon" width="40"/><h4>Managing metrics volume</h4></a>
+  <a href={useBaseUrl('docs/metrics/manage-metric-volume')}><img src={useBaseUrl('img/icons/metrics.png')} alt="Metrics icon" width="40"/><h4>Managing Metrics Volume</h4></a>
   <p>Metric ingestion and storage, metric data limits, and metrics throttling.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/metrics/metric-rules-editor')}><img src={useBaseUrl('img/icons/metrics.png')} alt="Metrics icon" width="40"/><h4>Metrics Rules Editor</h4></a>
-  <p>The metrics rules editor lets you tag metrics with data derived from the metric identifier.</p>
+  <p>The metrics rules editor allows you to tag metrics with data derived from the metric identifier.</p>
   </div>
 </div>
 <div className="box smallbox card">

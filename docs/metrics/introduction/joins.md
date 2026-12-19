@@ -23,7 +23,7 @@ By using the [`along`](/docs/metrics/metrics-operators/along) statement in joins
 
 This section explains the benefit of using `along` when you join metrics queries.
 
-In the Metrics Search, you can run up to six separate queries and display and compare the query results on the same chart. The queries are labeled from #A to #F.
+In the Metrics Search you can run up to six separate queries and display and compare the query results on the same chart. The queries are labeled from #A to #F.
 
 <img src={useBaseUrl('img/metrics/multiple-queries.png')} alt="Multiple queries" style={{border: '1px solid gray'}} width="700"/>
 
@@ -35,21 +35,21 @@ Here’s an example of a simple join that sums two metrics:
 
 <img src={useBaseUrl('img/metrics/simple-join.png')} alt="Simple join" style={{border: '1px solid gray'}} width="700"/>
 
-This join works if each of the joined queries returns a single result. But, if a query contains references to multiple rows, and two or more of the referenced rows return more than one result, you need to use an `along` statement to match time series from different rows using one or more fields that you specify.
+This join works fine, if each of the joined queries returns a single result. But, if a query contains references to multiple rows, and two or more of the referenced rows return more than one result, you need to use an `along` statement to match time series from different rows using one or more fields that you specify.
 
-For such a query, by default we calculate results for all combinations of result sets from the referenced rows, like a cross-join in SQL.
+For such a query, by default we calculate results for all combinations of result sets from the referenced rows—like a cross-join in SQL.
 
-Summing the `CPU_User` and `CPU_System` metric when the referenced rows return metrics for multiple environments (like lab, prod, stage) results in many matchings that are not useful. For example, you would end up summing the `CPU_User` and `CPU_System` values for your lab and prod environments, the `CPU_User` and `CPU_System` values for your lab and stage environments, and so on.
+Summing the `CPU_User` and `CPU_System` metric when the referenced rows return metrics for multiple environments (like lab, prod, stage) will result in many matchings which are not useful. For example, you’d end up summing the `CPU_User` and `CPU_System` values for your lab and prod environments, the `CPU_User` and `CPU_System` values for your lab and stage environments, and so on.
 
-It is a good idea to use `along` in your queries to exclude excessive results when comparing and using data from multiple queries, unless you are sure that the cross-join is what you need. Most likely, it is not.
+It’s a good idea to use `along` in your queries to exclude excessive results when comparing and using data from multiple queries, unless you are sure that the cross-join is what you need—most likely, it is not.
 
 ## Understanding along
 
-As described above, if you use query IDs to reference results from multiple rows, you end up with _all_ combinations of the results.
+As described above, if you use query IDs to reference results from multiple rows, you'll end up with _all_ combinations of the results.
 
 Using the `along` statement restricts operations on result rows such that computations are performed only for datasets having matching fields. This is similar to performing an SQL `inner join ON`.
 
-As an example, consider the sum of the rows returning metrics for dev, stage and prod accounts. The results of summing the query results (#A + #B) include sums of metrics for different accounts, when our goal is to get the sums for metrics from each account separately.
+As an example, consider the sum of the rows returning metrics for dev, stage and prod accounts. The results of summing the query results (#A + #B) will include sums of metrics for different accounts, when our goal is to get the sums for metrics from each account separately.
 
 Given these example queries:
 
@@ -91,7 +91,7 @@ Query #C returns 9 result sets:
 
 <img src={useBaseUrl('img/metrics/join-results-without-along.png')} alt="Join results without along" style={{border: '1px solid gray'}} width="800" />
 
-Including `along account` in the query ensures that only result sets in which the value of the `account` field match are used for computation. This narrows down the result set list to the result sets expected.
+Including `along account` in the query ensures that only result sets in which the value of the `account` field match should be used for computation. This narrows down the result set list to the result sets expected.
 
 Queries with modified #C row:
 
@@ -101,7 +101,7 @@ Queries with modified #C row:
 #C: #A + #B along account
 ```
 
-return the same result sets for row #A and #B and only three results for row #C:
+return same result sets for row #A and #B and only three results for row #C:
 
 ```
 (metric=CPU_User, account=dev) + (metric=CPU_Sys, account=dev)
@@ -122,7 +122,7 @@ For example, consider a joined query that compares the `CPU_User` metric from tw
 #C: #A+#B/2
 ```
 
-Doing a quick comparison of metrics and average value over a short period can yield surprising results, as the following screenshot illustrates.
+Doing a quick comparison of metrics and average value over a short period can yield can surprising results, as the screenshot below illustrates.
 
 <img src={useBaseUrl('img/metrics/odd-join-results.png')} alt="Odd join results" style={{border: '1px solid gray'}} width="800" />
 
@@ -130,9 +130,9 @@ Doing a quick comparison of metrics and average value over a short period can yi
 query `#C` computed the two values of the average value.
 :::
 
-At the right end of each query row, you can see that the quantization period automatically optimized for the selected period is one second (`quantize 1s (avg)`). If the quantization bucket size (one second in this case) is less than the interval at which the metrics are reported, some of the buckets may not contain data points from both query #A and query #B. In our example, there were only two one-second buckets in which both hosts reported metrics.
+At the right end of each query row, you can see that that quantization period automatically optimized for the selected period is one second (`quantize 1s (avg)`). If the quantization bucket size (one second in this case) is less than the interval at which the metrics are reported, some of the buckets may not contain data points from both query #A and query #B. In our example, there were only two one-second buckets in which both hosts reported metrics.
 
-To avoid this issue, you can specify a longer quantization bucket using the `quantize` operator. We recommend that you explicitly set the quantization interval in queries that a joined query references. For example:
+To avoid this issue, you can specify a longer quantization bucket using the `quantize` operator. We recommend you explicitly set the quantization interval in queries that a joined query references. For example:
 
 ```metrics
 #A: metric=CPU_User _source=”HostMetrics” | quantize to 15s
@@ -183,7 +183,7 @@ This query calculates `bytes_in` as a percentage of `bytes_total` for each node.
 ```
 ### Queries with aggregate operator
 
-When running join queries with an aggregate operator, as a rule of thumb, include all the aggregation dimensions in the result query using `along`:
+When running a join queries with an aggregate operator, as a rule of thumb, include all the aggregation dimensions in the result query using `along`:
 
 ```metrics
 #A: metric=Net_InBytes | avg by _sourceHost
@@ -198,13 +198,13 @@ Filtering metrics using metadata can be useful when you have requirements like:
 * *"Show all metrics of CPU_LoadAvg for 1 minute, 5 minutes, and 15 minutes for top three servers according to the CPU_LoadAvg_1min"*, or
 * *"Show CPU utilization of the host with the highest memory consumption".*
 
-The following query simulates the effect of filtering on metadata from another row (#A) by using a metric join that includes only data for metrics available in results from that other row. This example effectively filters results from row #B to leave only those with the `_sourceHost` value returned by query #A:
+The query below simulates the effect of filtering on metadata from another row (#A) by using a metric join that includes only data for metrics available in results from that other row. This example effectively filters results from row #B to leave only those with the `_sourceHost` value returned query #A:
 
 ```metrics
 #B + 0 * #A along _sourceHost
 ```
 
-The easiest way to analyze this query is to work backward from the end. In this query, for each quantization bucket we get data for all `_sourceHost` dimensions from results of row #A, then we multiply it by 0 so we get value of 0, then we add 0 to the results of row #B for same `_sourceHost` and quantization bucket. At the end, the result is provided only for quantization buckets where values are available for both referenced result sets and for `_sourceHost` dimensions which are returned by both #A and #B. This has some side effects:
+The easiest way to analyze this query is going from the end backwards. In this query, for each quantization bucket we get data for all `_sourceHost` dimensions from results of row #A, then we multiply it by 0 so we get value of 0, then we add 0 to the results of row #B for same `_sourceHost` and quantization bucket. At the end, the result is provided only for quantization buckets where values are available for both referenced result sets and for `_sourceHost` dimensions which are returned by both #A and #B. This has some side effects:
 
 * There are no results for metric dimensions which are not available in any of the rows.
 * There are no results if data points fall into different quantization buckets.
@@ -223,5 +223,5 @@ We use results from row #A here, both for comparison on a chart and as a filter 
 
 ## Troubleshooting tips
 
-* **Misaligned quants**. If you see fewer results than expected (or no results at all), most likely you should increase the size of the quantization bucket. For more information, see [Quantization and joined queries](#quantization-and-joined-queries).
+* **Misaligned quants**. If you see fewer results than expected (or no results at all), most likely you should most increase the size of the quantization bucket. For more information, see [Quantization and joined queries](#quantization-and-joined-queries).
 * **Missing `along`**. If you see more results than expected (or unexpectedly exceed the maximum output cardinality), you probably forgot to add `along` to your query. For more information, see [Understanding `along`](#understanding-along).

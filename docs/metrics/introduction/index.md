@@ -19,11 +19,11 @@ Metrics are an effective tool for monitoring, troubleshooting, and identifying t
 
 ## What is a metric?
 
-A metric is a set of data points that measure the value of something. For example, the weather service collects measurements of temperature over time. Perhaps you weigh yourself once a week, or check the height of your child every three months.
+A metric is a set of data points that measure the value of something. For example, the weather service collects measurements of temperature over time. Perhaps you weigh yourself once a week, or check the height of your child every 3 months.
 
 Customers use Sumo Logic to collect metrics that measure the availability, usage, and performance of their application and computing resource, sometimes many times per minute.
 
-In Sumo Logic, we use the term *time series* to refer to a set of timestamped values of a specific measurement. More generally, we often refer to metrics as *time series data*.
+In Sumo Logic, we use the term *time series* to refer a set of timestamped values of a specific measurement. More generally, we often refer to metrics as *time series data*.
 
 ## How do metrics get into Sumo Logic?
 
@@ -51,7 +51,7 @@ Sumo Logic supports the Graphite, Carbon 2.0, and Prometheus metric formats. Fo
 Metrics reported with a timestamp older than 24 hours ago or newer than 24 hours in the future from the time they are reported are dropped.
 :::
 
-Available metric sources are:
+Currently available metric sources are:
 
 * [HTTP Logs and Metrics source.](/docs/send-data/hosted-collectors/http-source/logs-metrics) You can use an HTTP source on a hosted collector to collect Graphite, Carbon 2.0, and Prometheus metrics from environments where it is impractical to deploy an installed collector.
 
@@ -63,13 +63,13 @@ Available metric sources are:
 
 * [Streaming Metrics source.](/docs/send-data/installed-collectors/sources/streaming-metrics-source/) You can use Sumo Logic’s streaming metrics source with an installed collector to collect metrics over TCP or UDP in Graphite, Carbon 2.0, or Prometheus format.
 
-* [AWS Metadata (Tag) source for Metrics.](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source) This is a special type of source, in that it does not collect metrics, but instead collects tags from EC2 instances running on AWS. Sumo Logic applies the collected tags to metrics ingested by two Sumo Logic source types: the streaming metric source and the host metrics source. Tagging metrics with the EC2 tags lets you query metrics using EC2 tags.
+* [AWS Metadata (Tag) source for Metrics.](/docs/send-data/hosted-collectors/amazon-aws/aws-metadata-tag-source) This is a special type of source, in that it does not collect metrics, but instead collects tags from EC2 instances running on AWS. Sumo Logic applies the collected tags to metrics ingested by two Sumo Logic source types: the streaming metric source and the host metrics source. Tagging metrics with the EC2 tags allows you to query metrics using EC2 tags.
 
 * [Docker Stats source.](/docs/send-data/installed-collectors/sources/docker-sources) You can use the Docker Stats source on an installed collector to collect Docker container metrics, such as CPU usage, memory usage, network IO, and disk IO.
 
 ## Metrics rules editor
 
-You can use Sumo Logic’s metrics rules editor to tag metrics with key-value pairs derived from the metrics. Then, you can use those key-value pairs in metric queries. This is especially useful if you ingest Graphite-formatted metrics. For example, given a Graphite metric like this one:
+You can can use Sumo Logic’s metrics rules editor to tag metrics with key-value pairs derived from the metrics. Then, you can use those key-value pairs in metric queries. This is especially useful if you ingest Graphite-formatted metrics. For example, given a Graphite metric like this one:
 
 `cluster-1.node-1.cpu-1.cpu-idle 97.29 1460061337`
 
@@ -82,7 +82,7 @@ cpu = cpu-1
 measurement = cpu-idle
 ```
 
-Sumo Logic creates a key-value pair for each dot-separated segment of the metric path. This makes it much easier to query Graphite metrics.
+Sumo Logic creates a key-value pair for each dot-separated segment of the metric path. This makes it a lot easier to query Graphite metrics.
 
 For more information, see [About metrics rules](/docs/metrics/metric-rules-editor#about-metrics-rules).
 
@@ -92,14 +92,14 @@ For more information, see [About metrics rules](/docs/metrics/metric-rules-edito
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  To access Metrics Search, go to the **Home** screen and select **Metrics**. 
 
-In the following screenshot, the Metrics Search shows the results of two queries.
+In the screenshot below, the Metrics Search shows the results of two queries.
 
 <img src={useBaseUrl('img/metrics/pre-join.png')} alt="Before joining queries" style={{border: '1px solid gray'}} width="800" />
 
 
 ### What’s in a metric query?
 
-A metric query consists of a metric, one or more filters and, optionally, one or more metric operators. Strictly speaking, both filters and operators are optional. In practice, your metric queries almost always contain filters that narrow the scope of your query. 
+A metric query consists of a metric, one or more filters and optionally, one or more metric operators. Strictly speaking, both filters and operators are optional. In practice, your metric queries will almost always contain filters that narrow the scope of your query. 
 
 #### Metric
 
@@ -107,14 +107,14 @@ When you [create a metric query](/docs/metrics/metrics-queries/metrics-explorer/
 
 #### Filters  
 
-Filters, sometimes referred to as selectors, narrow the scope of your query. If you do not include one or more filters in a metric query or apply an aggregation operator, it is possible that the query returns too many results to display.  A filter can be one or more key-value pairs, or a keyword string, or a combination of key-value pairs and keywords. When you click in the **Filters** field, a list of metadata fields appears, for example, `_sourceCategory`, `_collector`, `availabilityzone`, and so on. After you select a metadata field, a list of values appears. Here are two examples of filters:
+Filters, sometimes referred to as selectors, narrow the scope of your query. If you do not include one or more filters in a metric query or apply an aggregation operator, it's possible that the query will return too many results to display.  A filter can be one or more key-value pairs, or a keyword string, or a combination of key-value pairs and keywords. When you click in the **Filters** field, a list of metadata fields appears, for example, `_sourceCategory`, `_collector`, `availabilityzone`, and so on. After you select a metadata field, a list of values appear. Here are two examples of filters:
 
 * `cluster=cluster-1 node=node-1 cpu=cpu-1 metric=cpu-idle`
 * `_sourceCategory=hostmetrics`
 
 #### Operators
 
-You can use metric operators of various sorts to process the metric data that matches your selectors. For example, you can use aggregation operators like `avg`, `max`, `min`, `sum`, and `count`; statistical operators like `pct` and `rate`; and select time series that have the highest or lowest values of a particular metric using `topk` and `bottomk`. 
+You can use metric operators of various sorts to process the metric data that matches your selectors. For example, you can use aggregation operators like `avg`, `max`, `min`, `sum`, and `count`; statistical operators like `pct` and `rate`;  and select time series that have the highest or lowest values of a particular metric using `topk` and `bottomk`. 
 
 For more information, see [Metrics Operators](/docs/metrics/metrics-operators).
 
@@ -124,15 +124,15 @@ For instructions on how to create a metric query, see [Create a metric query](/d
 
 ### Metric monitors
 
-You can configure a metric monitor for a metric query so that Sumo Logic sends an alert notification when the query results match the rules that you define for the monitor. There are two notification types: email and webhook. 
+You can configure a metric monitor for a metric query so that Sumo Logic will send an alert notification, when the query results match the rules that you define for the monitor. There are two notification types: email and webhook. 
 
-You can set up several types of monitors: Critical, Warning, and Missing Data. Critical and Warning result in value-based alerts. They are triggered when a metric in a time series varies from a threshold for a specified period of time.  A Missing Data monitor triggers an alert when no data is received for a specified period of time.  
+You can set up several types of monitors: Critical, Warning, and Missing Data. Critical and Warning result in value-based alerts—they are triggered when a metric in a time series varies from a threshold for a specified period of time.  A Missing Data monitor triggers an alert when no data is received for a specified period of time.  
 
 For more information, see [Monitors](/docs/alerts/monitors).
 
 ## Metrics throttling
 
-With Sumo Logic metrics, an account has a Data Points per Minute (DPM) limit, which is shown on the **Account** page. To allow for spikes in metrics ingestion, Sumo Logic applies a multiplier to your DPM limit to let you send metrics at a higher rate, referred to as your *DPM burst limit*, before Sumo Logic starts to throttle your sources. The multiplier depends on your daily DPM account limit. When you exceed your DPM burst limit, Sumo Logic throttles your metric sources—your ingestion is slowed down until the rate of ingestion is within the allowable contracted limits. For more information, see [Metric Throttling](/docs/metrics/manage-metric-volume/metric-throttling/).
+With Sumo Logic metrics, an account has Data Points per Minute (DPM) limit, which is shown on the **Account Page**. To allow for spikes in metrics ingestion, Sumo Logic applies a multiplier to your DPM limit to allow you send metrics at a higher rate, referred as your *DPM burst limit*, before Sumo Logic starts to throttle your sources. The multiplier depends on your daily DPM account limit. When you exceed your DPM burst limit, Sumo Logic throttles your metric sources—your ingestion will be slowed down until the rate of ingestion returns is within the allowable contracted limits. For more information, see [Metric Throttling](/docs/metrics/manage-metric-volume/metric-throttling/).
 
 ## Metrics ingest data volume index
 
@@ -141,7 +141,7 @@ An account’s metrics ingestion volume in data points is tracked in Sumo Logic�
 
 ## Guides
 
-This guide covers the following topics:
+In this section, we'll introduce the following concepts:
 
 <div className="box-wrapper">
 <div className="box smallbox card">

@@ -28,7 +28,7 @@ Although they share a dashboard chart UI, logs and metrics query languages are d
 
 | Concept | Logs | Metrics |
 | :-- | :-- | :-- |
-| Timestamp | Have a `_messagetime` parsed from the timestamp string and `_receipttime` (time sent to Sumo Logic). | All metrics have a timestamp of receipt unless it is explicitly stated in the metric format. For example, for Prometheus it can be sent in payload or inferred as "now": <br/>`http_requests_total{method="post",code="200"} 1027 1395066363000` <br/>`http_requests_total{method="post",code="200"} 1027` |
+| Timestamp | Have a `_messagetime` parsed from the timestamp string and `_receipttime` (time sent to Sumo Logic). | All metrics have a timestamp of receipt unless it's explicitly stated in the metric format. For example, for Prometheus it can be sent in payload or inferred as "now": <br/>`http_requests_total{method="post",code="200"} 1027 1395066363000` <br/>`http_requests_total{method="post",code="200"} 1027` |
 | Graphing Over Time | Use timeslice / count + optional transpose operator pattern to convert to charting format over time. Timeslice interval is set in the query. | No `_timeslice` since all metric data points already have a timeslice called quantization. |
 | Aggregation | Specific to the log search query (for example, sum by host vs avg by host), and can have multiple aggregations. | All metrics have multiple rollups stored: `sum`, `min`, `max`, `count`, `latest`, `_value`. By default `avg` is used and this can have dramatic effects on output of the metric query. |
 | Retention | Set at partition level, logs stored immutably until retention is reached, but could be pre-summarized using scheduled views. | Raw metric is retained for 30 days, and a 1-hour rollup for 13 months. For historical 1-hour rollups Sumo Logic calculates the `max`, `min`, `avg`, `sum`, and `count` values for a metric per hour. Metrics transformation rules available for custom summarization. |
@@ -53,7 +53,7 @@ There are [`where`](#where) filter operators, but always filter via scope whenev
 
 ### Scope wildcards
 
-Scope wildcards are allowed, and matches are case-insensitive. For example:
+Scope wildcards are allowed, and matches are case insensitive. For example:
 
 ```
 cluster=prod* metric=cpu_idle | avg by node
@@ -82,7 +82,7 @@ is the same as:
 
 ### Quantize
 
-Quantize is always applied to metrics (like time slicing in logs). Every metric series has multiple rollup types: `min`, `max`, `latest`, `avg`, `sum` and `count`. Quantize and rollup have a large impact on the resulting output. `avg` is the default.
+Quantize is always applied to metrics (like time slicing in logs). Every metric series has multiple rollup types: `min`, `max`, `latest`, `avg`, `sum` and `count`. Quantize and rollup will have a large impact on the resulting output. `avg` is the default.
 
 Pick the correct rollup for the query use case via the `quantize` operator. For example:
 
@@ -109,7 +109,7 @@ Use the `#A` `#B` `#C` pattern with the [`along` operator](/docs/metrics/metrics
 ```
 ### eval
 
-It is often necessary to use math on a metric value via the [`eval` operator](/docs/metrics/metrics-operators/eval/). For example: 
+It's often necessary to use math on a metric value via the [`eval` operator](/docs/metrics/metrics-operators/eval/). For example: 
 
 ```
 metric=CPU_Idle | filter max > .3  | eval 100 * (1 - _value) | avg by hostname 
@@ -130,12 +130,12 @@ results in new tags: `type = app`, `name = app-song-8d`, `id = 4567223890123456`
 
 The [`where`](/docs/metrics/metrics-operators/where/) and older [`filter`](/docs/metrics/metrics-operators/filter/) operators are best used for value-based filtering, not scope of query. You can use the `where` operator to filter out either entire time series, or individual data points within a time series. Supported reducer functions are: 
 * `avg`, `min`, `max`, `sum`, `count`
-* `pct(n)` (the nth percentile of the values in the time series)
+* `pct(n)` (he nth percentile of the values in the time series)
 * `latest` (the last data point in the time series)
 
 ### CloudWatch metrics
 
-The [CloudWatch metrics from AWS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html) also sends a statistic tag, so there are multiple versions of each metric sent. You need to use `statistic=<type>` in every query to ensure valid results.
+The [CloudWatch metrics from AWS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html) also sends a statistic tag, so there are multiple versions of each metric sent. You must use `statistic=<type>` in every query to ensure valid results.
 
 For example:
 ```
@@ -146,7 +146,7 @@ This further complicates the quantization type.
 
 ## Quantization
 
-Quantization is at the heart of query output for metrics. You need to use the correct quantization for every use case. 
+Quantization is at the heart of query output for metrics. You must use the correct quantization for every use case. 
 
 Every metric series has multiple rollup types: `min`, `max`, `latest`, `avg`, `sum`, and `count`. Every metric query has auto quantize by default using `avg`, but we override with the [`quantize` operator](/docs/metrics/metrics-operators/quantize/). The `quantize` operator has a time window (similar to the [`timeslice` search operator](/docs/search/search-query-language/search-operators/timeslice/) in logs), and a rollup type, for example, `avg` or `sum`.
 
@@ -229,7 +229,7 @@ Notice the following:
 
 ### Metric chart types
 
-Unlike log searches, you often do not need to format the query output to make different types of charts. Some panels like **Single Value** do need aggregate output formatted a certain way.
+Unlike log searches, you often do not need to format the query output to make different types or charts. Some panels like **Single Value** do need aggregate output formatted a certain way.
 
 For metrics, the UI has a large impact on the resulting chart (compared to log search charting). The same query can produce many types of charts even when not aggregated (unlike in logs).
 
@@ -238,20 +238,20 @@ For metrics, the UI has a large impact on the resulting chart (compared to log s
 Good reasons to aggregate in metrics:
 * Better control over resulting time series from query.
 * Much easier to get the query output you want to chart.
-* Queries scale to larger numbers of series and data points.<br/>For a single metrics query row, Sumo Logic limits the number of input time series to 1,000 for non-aggregate queries. For aggregate queries (queries that have an aggregate operator like `avg` or `max`) the limit is at least 200,000 for time ranges within last 24 hours and 50,000 otherwise.
+* Queries will scale to larger numbers of series and data points.<br/>For a single metrics query row, Sumo Logic limits the number of input time series to 1000 for non-aggregate queries. For aggregate queries (queries that have an aggregate operator like `avg` or `max`) the limit is at least 200,000 for time ranges within last 24 hours and 50,000 otherwise.
 * For monitors, you get alert grouping, for example, per cluster, per pod, per host.
 * In monitor payloads you can use `ResultsJson.<fieldname>` for custom alert text.
 
 ### Fix "too many timeseries in the output"
 
-When you run a metric query, you may see the following message: <br/> `There were too many timeseries in the output, showing first 1000`.
+When you perform a metric query, you may see the following message: <br/> `There were too many timeseries in the output, showing first 1000`.
 
 <img src={useBaseUrl('img/metrics/timeseries-error-message.png')} alt="Too many timeseries message" style={{border: '1px solid gray'}} width="400" />
 
-You cannot have more than 1,000 groups in aggregation or raw data series. This is called the "output limit". For more information, see [Output data limit](/docs/metrics/metrics-queries/metric-query-error-messages/#output-data-limit).
+You cannot have more than 1000 groups in aggregation or raw data series. This is called the "output limit". For more information, see [Output data limit](/docs/metrics/metrics-queries/metric-query-error-messages/#output-data-limit).
 
 Try the following fixes:
-* Perform a final aggregation by a dimension with fewer than 1,000 groups:
+* Perform a final aggregation by a dimension with less than 1000 groups:
     <br/>`| sum by pod | sum`
     <br/>or
     <br/>`| sum by namespace`
@@ -275,7 +275,7 @@ Pay special attention to these UI options as they can impact your metrics chart 
 
 ### Overrides to improve series naming
 
-Use the **Display Overrides** tab to show readable aliases for metric series names in legends and pop-ups, as well as the more usual options for custom chart formatting, such as the left/right axis. For more information, see [Override dashboard displays](/docs/dashboards/panels/modify-chart/#overridedashboard-displays).
+Use the **Display Overrides** tab to show readable aliases for metric series names in legends and popups, as well as the more usual options for custom chart formatting, such as the left/right axis. For more information, see [Override dashboard displays](/docs/dashboards/panels/modify-chart/#overridedashboard-displays).
 
 Following are examples of queries with and without override.
 
@@ -342,7 +342,7 @@ When using the ABC pattern, keep in mind:
 * If this is `per x` it must be grouped correctly, for example, `sum by pod`. Take careful note of quantization period and type.
 * Create a #C series with required computation.
 * Make sure the quantization period is identical for all three series, or results will be strange. 
-* If grouping, you need to include [`along`](/docs/metrics/metrics-operators/along/) in #C. For an example, see [Join Metrics Queries](/docs/metrics/introduction/joins/).
+* If grouping, you must include [`along`](/docs/metrics/metrics-operators/along/) in #C. For an example, see [Join Metrics Queries](/docs/metrics/introduction/joins/).
 
 ### ABC example 1 - Disk usage % top 20
 
@@ -420,11 +420,11 @@ metric=kube_pod_container_status_restarts_total
 ```
 
 Note that:
-* `quantize` using `max` not `avg` (default), or you get odd fractional results.
-* `delta` is the easiest operator to measure counter change. `rate` produces fractions, not integers.
+* `quantize` using `max` not `avg` (default), or you will get odd fractional results.
+* `delta` is the easiest operator to measure counter change. `rate` will produce fractions not integer.
 * `sum` the delta of the max rollup, and use a stacked bar for an insightful view.
 
-Following is the correct way to structure your query to show pod restarts. Use `max` with `quantize`, the `delta` operator in counter mode, and `topk` to show only the 100 pods with the most restarts. The stacked chart clearly shows the restart rate by pod.<br/><img src={useBaseUrl('img/metrics/metric-query-correct-pod-restart.png')} alt="Correct query for pod restart" style={{border: '1px solid gray'}} width="800" />
+Following is the correct way to structure your query to show pod restarts. Use `max` with `quantize`, the `delta` operator in counter mode, and `topk` to show only 100 most restarts. The stacked chart clearly shows the restart rate by pod.<br/><img src={useBaseUrl('img/metrics/metric-query-correct-pod-restart.png')} alt="Correct query for pod restart" style={{border: '1px solid gray'}} width="800" />
 
 Following is an incorrect way to query for pod restarts. It uses `sum` over time for the cumulative total of restarts per container.<br/><img src={useBaseUrl('img/metrics/metric-query-wrong-pod-restart.png')} alt="Incorrect query for pod restart" style={{border: '1px solid gray'}} width="800" />
 
@@ -432,7 +432,7 @@ Following is an incorrect way to query for pod restarts. It uses `sum` over time
 
 ### What drives DPM?
 
-Metrics are billed in data points per minute (DPM), typically at a rate of 3 credits per 1,000 DPM averaged over each 24 hour period. `DPM = metrics * entities * total cardinality` of all tag names/values, so sending more metric/tag combinations increases cost. 
+Metrics are billed in data points per minute (DPM), typically at a rate of 3 credits per 1000 DPM averaged over each 24 hour period. `DPM = metrics * entities * total cardinality` of all tag names/values, so sending more metric/tag combinations increases cost. 
 
 We have three tools in Sumo Logic to track DPM usage and drill down into drivers of high metric cardinality:
 * The account page shows metric consumption per day over time:<br/><img src={useBaseUrl('img/metrics/metric-query-dpm-1.png')} alt="Account page showing data points per minute" style={{border: '1px solid gray'}} width="800" />
@@ -453,30 +453,30 @@ Excessively high cardinality for a metric or single tag might trigger rate limit
 
 #### Number of hosts, sources, or entities
 
-Having more of something sending metrics means more DPM. For example, if you sent 50 metrics per host and have 1,000 hosts, that is 50,000 DPM.
+Having more of something sending metrics means more DPM. For example, if you sent 50 metrics per host and have 1000 hosts, that will be 50,000 DPM.
 
 In some use cases you can filter out unwanted hosts. For example, you could filter by Kubernetes namespace or AWS tag to reduce the total number of metric entities.
 
 #### Increase in cardinality
 
-Sending dimension (tag) values for metrics with high cardinality results in high data points per minute for that metric. Also high cardinality can make analyzing and interpreting metrics difficult.
+Sending dimension (tag) values for metrics with high cardinality will result in high data points per minute for that metric. Also high cardinality can make analyzing and interpreting metrics difficult.
 
 The cardinality (and hence DPM) of a single metric is the product of all possible cardinalities of tags. For example:
 
 * host x10 and service x20 = up to 200 DPM 
 * host x10 and service x20  and url_path x 5000 = up to 10,000 DPM
 * host x10 and service x20  and thread_id x1000s and customer id and x2M customers = millions (likely to get rate limited)
-* host x10 and service x20 and epoch nanosecond `1737579476122` = every data point becomes a unique time series producing millions (likely to get rate limited)
+* host x10 and service x20 and epoc nano sec `1737579476122` = every data point becomes a unique time series producing millions (likely to get rate limited)
 
-Ideally, tag value cardinality should be low (less than 100). If you need high cardinality, logs are usually a better option. The log query engine is much more flexible and can handle high cardinality by design.
+Ideally, tag value cardinality should be low (less than 100). If you need high cardinality, logs are usually a better option. Log query engine is much more flexible and can handle high cardinality by design.
 
-Never send high cardinality tag values where it's likely to have more than a few thousand values per tag such as:
+Never send high cardinality tag values where it's likely to have more than a few 1000 values per tag such as:
 * Timestamps or epoch times
 * User or customer IDs or usernames (where there could be more than 50k possible values, possibly millions)
 * Query string, for example, on a search form where any search text is a tag
 * URL or paths with high cardinality such as unique per customer URLs (for example, `http://foo.bar/473639029/account`)
 
-At best, metrics with 10k of tag values are expensive to ingest and hard to query, and at worst, they are blocked.
+At best, metrics with 10k of tag values will be expensive to ingest and hard to query, and at worst, they will be blocked.
 
 #### Increase in number of metrics
 
@@ -486,9 +486,9 @@ If you see an increase in the number of metric series, look for new metric sourc
 
 #### Frequency of data points
 
-Sending one data point per minute makes one DPM per entity x tag cardinality. But sending four data points per minute (every 15s) makes four DPM per entity x tag cardinality. Check the default frequency of metric sources and reduce the frequency to reduce DPM.
+Sending one data point per minute will make one DPM per entity x tag cardinality. But sending four data points per minute (every 15s) will make four DPM per entity x tag cardinality. Check the default frequency of metric sources and reduce the frequency to reduce DPM.
 
-A common use case is reducing scrape interval to 1m or 2m in Kubernetes collection. Steps for Kubernetes collection v4 (OpenTelemetry) and v3 (Prometheus) can be found [here](/docs/send-data/kubernetes/best-practices/#changing-scrape-interval-for-opentelemetry-metrics-collection).
+A common use case is reducing scape interval so 1m or 2m in Kubernetes collection. Steps for Kubernetes collection v4 (OpenTelemetry) and v3 (Prometheus) can be found [here](/docs/send-data/kubernetes/best-practices/#changing-scrape-interval-for-opentelemetry-metrics-collection).
 
 ## FAQ
 
@@ -498,7 +498,7 @@ Most unexpected metric query results come down to quantization and rollup type. 
 
 ### How do I fix "too many timeseries in the output"?
 
-Reduce the number of result groups below 1,000 by aggregating on a lower-cardinality dimension (for example, `| sum by namespace` instead of `| sum by pod`), using the `topk` operator, or filtering out series with the `filter` or `where` operators.
+Reduce the number of result groups below 1000 by aggregating on a lower-cardinality dimension (for example, `| sum by namespace` instead of `| sum by pod`), using the `topk` operator, or filtering out series with the `filter` or `where` operators.
 
 ### What increases metric ingest cost (DPM)?
 

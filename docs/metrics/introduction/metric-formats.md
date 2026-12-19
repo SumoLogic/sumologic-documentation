@@ -27,25 +27,25 @@ Here’s an example of a graphite metric:  
 cluster-1.node-1.cpu-1.cpu-idle 97.29 1460061337
 ```
 
-In the preceding metric: 
+In the metric above: 
 
 * The thing being measured is `cluster-1.node-1.cpu-1.cpu-idle`, which we could colloquially refer to as the `cpu-idle` value for cpu-1, in node-1, in cluster-1.  
 * The value measured is 97.29.
 * The timestamp for the instant that the metric was measured is 1460061337.
 
 :::tip
-You can use Sumo Logic's metric rules editor to tag metrics with key-value pairs derived from a Graphite metric’s `metric_path`. Then, you can use those key-value pairs in metric queries. For more information, see [About metrics rules](/docs/metrics/metric-rules-editor#about-metrics-rules).
+You can use Sumo Logic's metric rules editor to tag metrics with key-value pairs derived from a Graphite metric’s `metric_path`. Then, you can use those key-value pairs in metric queries. For more information, see [About Metric Rules](/docs/metrics/metric-rules-editor#about-metrics-rules).
 :::
 
 ### Inferred metric name
 
 The Graphite format does not have a notion of named tags. Since Sumo Logic requires each metric to have a valid metric name, for Graphite metrics, the metric name must be inferred. To accomplish that, for every Graphite metric sent to our backend, Sumo Logic adds an additional `metric` tag, whose value is equal to the last segment of a dot-separated `metric_path`.
 
-For example, for the following Graphite metric sent to Sumo Logic:
+For example, for the below Graphite metric sent to Sumo Logic:
 ```
 cluster-1.node-1.cpu-1.cpu-idle  73.12 1112470620
 ```
-the inferred metric name is `metric=cpu-idle`, and that key-value pair is added.
+the inferred metric name will be `metric=cpu-idle` and such a key-value pair will be added.
 
 ## Carbon 2.0
 
@@ -63,10 +63,10 @@ There are two spaces between `intrinsic_tags` and `meta_tags`. This is intention
 
 Where:
 
-* `intrinsic_tags` is one or more space-separated key-value pairs that uniquely identify what is being measured and are metric identifiers. Intrinsic tags are also referred to as dimensions. If you have two data points sent with the same set of dimension values, they are values in the same metric time series.
+* `intrinsic_tags` is one or more space-separated key-value pairs that uniquely identify what is being measured and are metric identifiers. Intrinsic tags are also referred to as dimensions. If you have two data points sent with the same set of dimension values then they will be values in the same metric time series.
 
   :::note
-  `intrinsic_tags` needs to be followed by two spaces.
+  `intrinsic_tags` must be followed by two spaces.
   :::
 
 * `meta_tags` is zero or more space-separated key-value pairs that provide additional, but not identifying information about the thing being measured. A meta tag is a piece of metadata that might be useful in querying your metrics. It does not identify the thing being measured, but provides additional information of interest. Meta tags are meant to be used in addition to intrinsic tags so that you can more conveniently select the metrics. For example, it might be interesting to know the collection agent that obtained the measurement. 
@@ -74,10 +74,10 @@ Where:
 * `timestamp` is a UNIX timestamp.
 
 :::important
-Currently, Sumo Logic interprets meta tags as non-identifying dimensions. This is subject to change, and meta tags and intrinsic tags will both be treated as identifying dimensions in the future. To conform to the target behavior from the beginning, we suggest that you place all your metric metadata in the `intrinsic_tags` section.
+Currently Sumo Logic interprets meta tags as non-identifying dimensions. This is subject to a change and meta tags and intrinsic tags will both be treated as identifying dimensions in the future. To conform to the target behavior from the beginning, we suggest to place all your metric metadata in the `intrinsic_tags` section.
 :::
 
-In the Graphite-formatted metric described above, the bit that identifies the thing being measured, the `metric_path`, is:
+In the Graphite-formatted metric described above, the bit that identifies the thing being measured—the `metric_path`—is:
 
 ```
 cluster-1.node-1.cpu-1.cpu-idle
@@ -97,20 +97,20 @@ cluster=cluster-1 node=node-1 cpu=cpu-1 metric=cpu_idle  97.29 1460061337
 
 ### Mandatory metric name
 
-Unlike Prometheus, Carbon 2.0 format does not enforce the presence of a metric name. It also cannot be reliably inferred automatically. Therefore, Sumo Logic requires a `metric` key to be present among `intrinsic_tags`. All metrics without a `metric` key specified are not ingested into Sumo Logic, and a `MetricsMetricNameMissing` health event for the associated metric source is triggered (for more information, see [Health events](/docs/manage/health-events)).
+Unlike Prometheus, Carbon 2.0 format does not enforce the presence of a metric name. It also cannot be reliably inferred automatically. Therefore, Sumo Logic requires a `metric` key to be present among `intrinsic_tags`. All metrics without a `metric` key specified will not be ingested to Sumo Logic and a `MetricsMetricNameMissing` Health Event for the associated metric source will be triggered (for more information on Health Events, see [Health Events](/docs/manage/health-events)).
 
-For example, the following metric is correctly ingested into Sumo Logic:
+For example, the following metric will be correctly ingested to Sumo Logic:
 ```
 cluster=cluster-1 node=node-1 cpu=cpu-1 metric=cpu_idle  73.12 1112470620
 ```
-while the following one is dropped:
+while the one below will be dropped:
 ```
 cluster=cluster-2 node=node-2 cpu=cpu-2  73.12 1112470620
 ```
 
 ## Prometheus
 
-In the [Prometheus](https://prometheus.io/) format, a time series is uniquely identified by its metric name and a set of labels, which are key-value pairs. It is formed like this:
+In the [Prometheus](https://prometheus.io/) format, a time series is uniquely identified by its metric name and a set of labels, which are key-value pairs. It's formed like this:
 
 ```
 # HELP metric_name metric_description
@@ -128,15 +128,15 @@ http_requests_total{method="post",code="200"} 1027 1395066363000
 http_requests_total{method="post",code="400"}    3 1395066363000
 ```
 
-See the following table for descriptions of the components of a Prometheus metric exposition.
+See the table below for descriptions of the components of a Prometheus metric exposition.
 
 | Component | Description |
 |:--|:--|
 | `metric_name` | Specifies the general feature of a system that is measured. For example: `http_requests_total` |
 | `metric_description` | An arbitrary description or category for the metric. For example: `requests` |
-| `metric_type` | The type of the metric, one of `counter`, `gauge`, `histogram`, `summary`, or `untyped`.
+| `metric_type` | the type of the metric, one of `counter`, `gauge`, `histogram`, `summary`, or `untyped`.
 | `labels` | Zero or more space-separated key-value pairs that identify a particular dimensional instantiation of the metric, for example: `http_requests_total{method="post",code="200"} 1027 1395066363000`<br/>`http_requests_total{method="post",code="400"}    3 1395066363000` |
 | `value` | Value of the metric. |
 | `timestamp` | The time the metric was collected, in int64 format.  |
 
-The Prometheus format does not support metadata in the format itself. You can attach metadata to Prometheus metrics by specifying it in the HTTP header when you upload the metrics to Sumo Logic. For more information, see [Upload Metrics to an HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).
+The Prometheus format does not support metadata in the format itself. You can attach metadata to Prometheus metrics by specifying it the HTTP header when you upload the metrics to Sumo Logic. For more information, see [Upload Metrics to an HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/upload-metrics).

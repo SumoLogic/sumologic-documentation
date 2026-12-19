@@ -66,7 +66,7 @@ To view metrics, open your browser to:
 `http://127.0.0.1:8001/api/v1/namespaces/SUMOLOGIC_HELM_CHART_NAMESPACE/services/SUMOLOGIC_HELM_CHART_RELEASE_NAME-kube-state-metrics:8080/proxy/metrics`
 
 Where `SUMOLOGIC_HELM_CHART_NAMESPACE` is the namespace where the Sumo Logic Kubernetes Collection Helm Chart is installed and
-`SUMOLOGIC_HELM_CHART_RELEASE_NAME` is the release name of the Sumo Logic Kubernetes Collection Helm Chart in your cluster.
+`SUMOLOGIC_HELM_CHART_RELEASE_NAME` is the the release name of the Sumo Logic Kubernetes Collection Helm Chart in your cluster.
 
 ## Controller Manager (kube-controller-manager) metrics
 
@@ -90,7 +90,7 @@ curl -k --cert /tmp/server.crt --key /tmp/server.key https://localhost:10257/met
 
 ## Scheduler (kube-scheduler) metrics
 
-[Scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/) metrics provide information about Kubernetes scheduling.
+[Scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/) metrics provide information about for kubernetes scheduling.
 
 Collection of scheduler metrics requires a service to be deployed to talk to scheduler. The [Sumo Logic Kubernetes Collection Helm Chart](https://github.com/SumoLogic/sumologic-kubernetes-collection) creates this service.
 
@@ -171,7 +171,7 @@ Where `NODE_NAME` is the name of your node. For example:
 
 ## cAdvisor (kubelet) metrics
 
-[cAdvisor](https://github.com/google/cadvisor) is an open-source container resource usage and performance analysis agent.
+[cAdvisor](https://github.com/google/cadvisor) is an open source container resource usage and performance analysis agent.
 
 You can collect cAdvisor metrics in managed Kubernetes environments, such as GKE, EKS, or AKS, or in a Kubernetes deployment you manage yourself.
 
@@ -245,7 +245,7 @@ To view metrics, open your browser to:
 `http://127.0.0.1:8001/api/v1/namespaces/SUMOLOGIC_HELM_CHART_NAMESPACE/services/SUMOLOGIC_HELM_CHART_RELEASE_NAME-prometheus-node-exporter:9100/proxy/metrics`
 
 Where `SUMOLOGIC_HELM_CHART_NAMESPACE` is the namespace where the Sumo Logic Kubernetes Collection Helm Chart is installed and
-`SUMOLOGIC_HELM_CHART_RELEASE_NAME` is the release name of the Sumo Logic Kubernetes Collection Helm Chart in your cluster.
+`SUMOLOGIC_HELM_CHART_RELEASE_NAME` is the the release name of the Sumo Logic Kubernetes Collection Helm Chart in your cluster.
 
 ## Additional information
 

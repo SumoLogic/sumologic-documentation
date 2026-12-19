@@ -6,7 +6,7 @@ description: Use the stddev metrics operator to measure the magnitude of deviati
 ---
 
 
-The `stddev` operator measures the magnitude of deviations between the values in a time series.
+The `stddev` operator measures of the magnitude of deviations between the values in a time series.
 
 Often used in financial applications, calculating standard deviations also has value in analyzing system behaviors. Measuring the standard deviation of a system metric is useful in performance analysis, transaction monitoring, and identifying or removing outliers. A low deviation value indicates that the data points tend to be close to the mean, whereas a high deviation value indicates that the data are spread out over a large range of values. A low standard deviation implies that there is a more stable, or consistent, performance within the system.
 

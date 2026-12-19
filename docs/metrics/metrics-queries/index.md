@@ -9,7 +9,7 @@ This guide has information about Sumo Logic metrics query operators and how to 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-This guide covers the following topics:
+In this section, we'll introduce the following concepts:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">

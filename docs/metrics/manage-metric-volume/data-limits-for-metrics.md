@@ -23,7 +23,7 @@ For billing and reporting purposes, data volume for metrics is measured in Data 
 
 The calculation of DPM varies according to the type of metric source.
 
-The examples in this topic assume a one-minute scan interval, but shorter scan intervals increase the DPM.  For example, collecting at a 10-second scan interval leads to six times the DPM of a one-minute scan interval. 
+The examples in this topic assume a one-minute scan interval, but shorter scan intervals will increase the DPM.  For example, collecting at a 10-second scan interval will lead to six times the DPM of a one-minute scan interval. 
 
 ## Limits for host metrics sources
 
@@ -35,7 +35,7 @@ For host metrics, DPM depends on the number of hosts, the number of unique data 
 
     Total disk metrics for multiple hosts = 10 x number of disks per host x number of hosts  
 
-    **Example:** A host with 8 disks generates 80 metrics. If you have 3 hosts, each with 8 disks, 10 x 8 x 3 = 240 individual metrics are generated.
+    **Example:** A host with 8 disks will generate 80 metrics. If you have 3 hosts, each with 8 disks, 10 x 8 x 3 = 240 individual metrics will be generated.
 
 * **Network metrics.** Network metrics are calculated per interface on each host, and approximately 4 metrics per interface are collected.  
 
@@ -43,7 +43,7 @@ For host metrics, DPM depends on the number of hosts, the number of unique data 
 
     Total network metrics for multiple hosts = 4 x number of interfaces per host x number of hosts  
 
-    **Example:** A host with 6 network interfaces generates 24 metrics. If you have 5 identical hosts, 4 x 6 x 5 = 120 metrics are generated.
+    **Example:** A host with 6 network interfaces will generate 24 metrics. If you have 5 identical hosts, 4 x 6 x 5 = 120 metrics will be generated.
 
 * **CPU, memory, and TCP metrics.** Approximately 10 CPU, memory, and TCP metrics are collected for each host.  
 
@@ -61,7 +61,7 @@ See the [AWS documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/
 
 ### Limits for streaming metric sources
 
-Streaming metric sources are custom, as are the number of collected metrics. Customers can specify the reporting interval external to the Sumo Logic configuration. The reporting interval determines when the source sends data to Sumo Logic (which does not poll for the data).  Be aware of this when you are setting up the source.
+Streaming metric sources are custom, as are the number of collected metrics. Customers can specify the reporting interval external to the Sumo Logic configuration. The reporting interval determines when the source sends data to Sumo Logic (which does not poll for the data).  Be aware of this when you’re setting up the source.
 
 ### Limits on number of unique time series
 
@@ -71,7 +71,7 @@ In some cases, Sumo Logic disables a metrics source to limit the number of inge
 
 This section describes the limits Sumo Logic enforces on the metadata tags attached to ingested metrics. These limits apply to both metric dimensions and metatags. We use the term *dimension* to refer to metadata that uniquely identifies what the metric measures. We use the term *metatag* to refer to additional, but not identifying, information about what the metric measures. Metatags provide context about a metric, and are useful in querying your metrics. 
 
-Except where noted, the following metadata that Sumo Logic requires or adds to metrics do not count toward the limits described below: 
+Except where noted, the following metadata that Sumo Logic requires or adds to metrics do not count towards the limits described below: 
 * `metric`
 * `_rawName`
 * `_collector`
@@ -85,29 +85,29 @@ Except where noted, the following metadata that Sumo Logic requires or adds to m
 
 #### Total length of metadata per metric
 
-For any single metric, Sumo Logic accepts a total of 4,000 characters of metadata, excluding the tags that Sumo Logic requires or adds to the metric. Metrics exceeding this limit are not ingested.
+For any single metric, Sumo Logic will accept a total of 4000 characters of metadata, excluding the tags that Sumo Logic requires or adds to the metric. Metrics exceeding this limit will not be ingested.
 
 #### Number of dimensions and metatags
 
-For any single metric, Sumo Logic accepts a total of 100 dimensions and metatags, excluding the tags that Sumo Logic requires or adds to the metric. Sumo Logic excludes metatags first, and dimensions, as necessary.  
+For any single metric, Sumo Logic will accept a total of 100 dimensions and metatags, excluding the tags that Sumo Logic requires or adds to the metric. Sumo Logic excludes metatags first, and dimensions, as necessary.  
 
 #### Tag name length
 
-The name (key) of a metadata item, whether a dimension or metatag, is limited to 255 characters. Any name exceeding this limit is removed from the metric.
+The name (key) of a metadata item, whether a dimension or metatag, is limited to 255 characters. Any name exceeding this limit will be removed from the metric.
 
 #### Tag value length 
 
-The value of a metadata item, whether it is a dimension, metatag, or metadata required or added by Sumo Logic, is limited to 400 characters with one exception: the  `_rawName` tag in Graphite metrics is limited to 1,000 characters. Metadata whose value exceeds this limit is removed from the metric. If the removed tag is `_rawName` (in Graphite metrics) or `metric`, the whole metric is ignored.
+The value of a metadata item, whether it is a dimension, metatag, or metadata required or added by Sumo Logic, is limited to 400 characters with one exception: the  `_rawName` tag in Graphite metrics is limited to 1000 characters. Metadata whose value exceeds this limit will be removed from the metric. If the removed tag is `_rawName` (in Graphite metrics) or `metric`, the whole metric will be ignored.
 
 #### Audit logging 
 
-When one of the limits described above is exceeded, Sumo Logic creates a [`MetricsMetadataLimitsExceeded`](https://service.sumologic.com/audit/docs/#operation/getMetricsMetadataLimitsExceeded) health event for the associated metric source and writes an error or warning message to the [system event index](/docs/manage/security/audit-indexes/system-event-index/).
+When one of the limits described above is exceeded, Sumo Logic creates a [`MetricsMetadataLimitsExceeded`](https://service.sumologic.com/audit/docs/#operation/getMetricsMetadataLimitsExceeded) Health Event for the associated metric source and writes an error or warning message to the [System Event Index](/docs/manage/security/audit-indexes/system-event-index/).
 
-Here is an example of a [health event](/docs/manage/health-events) for a metrics source that sent offending metrics:
+Here is an example of a [Health Event](/docs/manage/health-events) for a metrics source that sent offending metrics:
 
 <img src={useBaseUrl('/img/metrics/metadata-health-event.png')} alt="MetricsMetadataLimitsExceeded health event error" style={{border: '1px solid gray'}} width="400" />
 
-Here is an example of a system event index message generated when
+Here is an example of a System Event Index message generated when
 metrics sent to Sumo Logic exceed the metadata value limit:
 
 ```json
