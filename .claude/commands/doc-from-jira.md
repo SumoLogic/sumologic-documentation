@@ -107,13 +107,14 @@ title: {Title derived from ticket summary — Title Case, under 60 chars}
 sidebar_label: {Shorter label if title is over 40 chars}
 description: {1–2 sentences drawn from the ticket description — 140–160 chars, action-led}
 keywords:
-  - {primary feature or product name from ticket}
-  - {secondary keyword from description}
-  - {use case or action keyword}
+  - {feature or technology the ticket covers}
+  - {alternate name or acronym, or another specific term}
+  - {related concept from the description}
 ---
 ```
 
 **Rules:**
+- `keywords`: 3-5 terms, one or two words each, naming the specific feature, technology, or concept. Include both an acronym and its spelled-out name when readers use both
 - `id` must match the filename without `.md`
 - `title` must be Title Case and under 60 characters; if the ticket summary is longer, shorten it and note the change
 - `description` must be 140–160 characters; do not start with "This page" or "This doc"
