@@ -122,9 +122,9 @@ hide_table_of_contents: true
 * Format:
   ```yaml
   keywords:
-    - feature name
-    - technology name
-    - alternate name or acronym, or another specific term
+    - {feature name}
+    - {technology name}
+    - {alternate name or acronym, or another specific term}
   ```
 * User can customize the list
 
@@ -147,9 +147,9 @@ Content goes directly after frontmatter (and optional import). No H3 heading nee
 title: Feature Name (Category)
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
-  - feature name
-  - technology name
-  - alternate name or acronym, or another specific term
+  - {feature name}
+  - {technology name}
+  - {alternate name or acronym, or another specific term}
 hide_table_of_contents: true
 ---
 
