@@ -7,13 +7,13 @@ description: The following searches were built for use with Windows 2008 Events.
 
 The following searches were built for use with Windows 2008 Events.
 
-## Domain Controller/Windows Server Events
+## Domain controller and Windows server events
 
 We recommend saving the following searches and scheduling them to run every 10 minutes over the last 10 minutes.
 
 ### Detect when the audit policy was cleared
 
-* Suggested Time Range: -10m
+* Suggested time range: -10m
 
 ```sumo
 _sourceCategory=OS/Windows 1102
@@ -23,7 +23,7 @@ _sourceCategory=OS/Windows 1102
 
 ### Detect when the audit policy was changed
 
-* Suggested Time Range: -10m
+* Suggested time range: -10m
 
 ```sumo
 _sourceCategory=OS/Windows 4719
@@ -36,7 +36,7 @@ _sourceCategory=OS/Windows 4719
 This event indicates that the computer's Security Settings\\Account Policy or Account policy was modified, either via Local Security Policy or Group Policy in Active Directory. Similar to the audit policy, the Account Policy should not change often, making this a critical event to
 monitor.
 
-* Suggested Time Range: -10m
+* Suggested time range: -10m
 
 ```sumo
 _sourceCategory=OS/Windows 4739
@@ -48,7 +48,7 @@ _sourceCategory=OS/Windows 4739
 
 This event indicates a machine restart, and is important to monitor because production systems should never go down.
 
-* Suggested Time Range: -10m
+* Suggested time range: -10m
 
 ```sumo
 _sourceCategory=OS/Windows 4608
@@ -58,9 +58,9 @@ _sourceCategory=OS/Windows 4608
 
 ### Detect service installation
 
-This events indicates that a new service was installed in the system. Any new service installed on the domain controller needs to be monitored closely.
+This event indicates that a new service was installed in the system. Any new service installed on the domain controller needs to be monitored closely.
 
-* Suggested Time Range: -10m
+* Suggested time range: -10m
 
 ```sumo
 _sourceCategory=OS/Windows (4946 OR 4947 OR 4948)
@@ -68,13 +68,13 @@ _sourceCategory=OS/Windows (4946 OR 4947 OR 4948)
 | where event_id in ("4946","4947","4948")
 ```
 
-## Logon/Logoff Events
+## Logon and logoff events
 
-### Failed logins on the Domain Controller
+### Failed logins on the domain controller
 
-These events indicate failed logins, either on the Domain Controller or on member servers.
+These events indicate failed logins, either on the domain controller or on member servers.
 
-* Suggested Time Range: -1h
+* Suggested time range: -1h
 
 ```sumo
 _sourceCategory=OS/Windows (4771 OR 4768 OR 4776)
@@ -84,9 +84,9 @@ _sourceCategory=OS/Windows (4771 OR 4768 OR 4776)
 
 ### Consecutive failed logins by the same user
 
-These events indicate consecutive failed logins whether on the Domain Controller or on member servers.
+These events indicate consecutive failed logins whether on the domain controller or on member servers.
 
-* Suggested Time Range: Save as a search; set the search to run every 15 minutes only if the number of groups is greater than 0.
+* Suggested time range: Save as a search; set the search to run every 15 minutes only if the number of groups is greater than 0.
 
 ```sumo
 _sourceCategory=OS/Windows (4771 OR 4768 OR 4776)
@@ -98,7 +98,7 @@ _sourceCategory=OS/Windows (4771 OR 4768 OR 4776)
 
 This event is logged when a user account is changed.
 
-* Suggested Time Range: -1d
+* Suggested time range: -1d
 
 ```sumo
 _sourceCategory=OS/Windows 4738
@@ -110,7 +110,7 @@ _sourceCategory=OS/Windows 4738
 
 These events are logged when a user is added to a group.
 
-* Suggested Time Range: -1d
+* Suggested time range: -1d
 
 ```sumo
 _sourceCategory=OS/Windows (4728 OR 4732 OR 4756)
@@ -122,7 +122,7 @@ _sourceCategory=OS/Windows (4728 OR 4732 OR 4756)
 
 This event is logged when new accounts are created.
 
-* Suggested Time Range: -1d
+* Suggested time range: -1d
 
 ```sumo
 _sourceCategory=OS/Windows 4720
@@ -134,7 +134,7 @@ _sourceCategory=OS/Windows 4720
 
 This event is logged when a user is locked out after repeated logon failures.
 
-* Suggested Time Range: -15m; Save as a search to run every 15 minutes if the number of messages is less than one.
+* Suggested time range: -15m; Save as a search to run every 15 minutes if the number of messages is less than one.
 
 ```sumo
 _sourceCategory=OS/Windows 4740
@@ -146,7 +146,7 @@ _sourceCategory=OS/Windows 4740
 
 This search returns the total number of successful logins on a local machine every hour, over the past 24 hours.
 
-* Suggested Time Range: -24h
+* Suggested time range: -24h
 
 ```sumo
 _sourceCategory=OS/Windows 4624
@@ -158,7 +158,7 @@ _sourceCategory=OS/Windows 4624
 
 ### Consecutive failed logins on a local machine
 
-* Suggested Time Range:-15m; Save as a search to run every 15 minutes and return results if the number of messages is >1.
+* Suggested time range:-15m; Save as a search to run every 15 minutes and return results if the number of messages is >1.
 
 ```sumo
 _sourceCategory=OS/Windows 4625
@@ -172,7 +172,7 @@ _sourceCategory=OS/Windows 4625
 
 This search returns the top reasons why logins are failing.
 
-* Suggested Time Range: -6h
+* Suggested time range: -6h
 
 ```sumo
 _sourceCategory=OS/Windows 4625
@@ -182,13 +182,13 @@ _sourceCategory=OS/Windows 4625
 | top 10 fail_reason by _count
 ```
 
-## User/Account Changes
+## User and account changes
 
 ### User password reset attempt
 
-This search returns all instances where an attempt has been made to reset a user's password. This event is triggered by someone else changing a user's password (not the user himself).
+This search returns all instances where an attempt has been made to reset a user's password. This event is triggered by someone else changing a user's password (not the user).
 
-* Suggested Time Range: -6h
+* Suggested time range: -6h
 
 ```sumo
 _sourceCategory=OS/Windows 4724
@@ -198,9 +198,9 @@ _sourceCategory=OS/Windows 4724
 
 ### User password changes
 
-This search returns the number of times user have changed their own passwords each day over the past week.
+This search returns the number of times users have changed their own passwords each day over the past week.
 
-* Suggested Time Range: -7d
+* Suggested time range: -7d
 
 ```sumo
 _sourceCategory=OS/Windows 4723

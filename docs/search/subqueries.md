@@ -17,7 +17,7 @@ In a subquery, the parent query contains the main body of the query while the c
 * **Parent query**. Depends on the input from a child query or queries to finish its execution.
 
 :::note Limitations
-Subqueries are not supported in auto refresh dashboards, Field Extraction Rules, and Scheduled Views.
+Subqueries are not supported in auto refresh dashboards, field extraction rules, and scheduled views.
 :::
 
 ## Syntax
@@ -48,7 +48,7 @@ Parent query
 Rest of parent query
 ```
 
-You can use the not `!` option using the [`where` operator](/docs/search/search-query-language/search-operators/where) syntax, like `| where ![<subquery>]`.
+You can use the not (`!`) option with the [`where` operator](/docs/search/search-query-language/search-operators/where) syntax, like `| where ![<subquery>]`.
 
 **`if` operator syntax:**
 
@@ -61,10 +61,10 @@ Parent query
 Rest of parent query
 ```
 
-You can use the not `!` option using the [if operator](/docs/search/search-query-language/search-operators/if) syntax, like `| if !(<subquery>],1,0) as <field>`.
+You can use the not (`!`) option with the [if operator](/docs/search/search-query-language/search-operators/if) syntax, like `| if !(<subquery>],1,0) as <field>`.
 
 :::note
-The `parent query` can be any query that returns results. Always test it before you add the child query.
+The parent query can be any query that returns results. Always test it before you add the child query.
 :::
 
 ### Required arguments
@@ -93,7 +93,7 @@ This would be converted to a single output as follows:
 ```
 
 * Results have `AND` between columns and `OR` between rows.
-* Each row is wrapped in parenthesis `( )` and all results are wrapped inside another parenthesis `( )`.
+* Each row is wrapped in parentheses `( )`, and all results are wrapped inside another set of parentheses `( )`.
 
 ### Optional arguments
 
@@ -147,9 +147,9 @@ The results only contain the values from the key-value pairs, the keys (field n
 * [Receipt Time](get-started-with-search/build-search/use-receipt-time.md) is not supported.
 * Subquery is not supported in the following cases:
 
-    * In Scheduled Views
+    * In scheduled views
     * Inside FERs
-    * Auto Refresh Dashboards
+    * Auto refresh dashboards
 
 ## Example subquery 
 
@@ -194,10 +194,10 @@ The result of this query has the IP address (243.63.233.30) we want to pass to 
 Combine the two queries into a subquery to allow the parent query to harness the child query results. There are a few approaches to the subquery:
 
 * Include `keywords` so the IP address from the child query is used as a keyword in the search expression (before the first pipe, `|`).
-* Exclude the `keywords` argument so results are returned as a table, in key-value pairs, note that any fields (keys) returned must exist in the parent query results.
+* Exclude the `keywords` argument so results are returned as a table in key-value pairs. Any fields (keys) returned need to exist in the parent query results.
 * Use a subquery with a `where` or `if` operator.
     * If you filter the IP address in a `where` clause then you can substitute it with a subquery that dynamically generates the filter expression.
-    * If you use the IP address as an `if` condition you can assign values to a new field based on if the condition is returned as true or false.
+    * If you use the IP address as an `if` condition you can assign values to a new field based on whether the condition is returned as true or false.
 
 #### Keywords
 
@@ -245,7 +245,7 @@ To use a filter condition we need the parent query to also return the same fiel
 A query using a filter operator like `where` may take longer to run than a query that defines the filter within its search expression. See [best practices](#best-practices) for an example.
 :::
 
-Once the parent query is ready and recognizes the same field name, in this case `src_ip`, simply place the child query in the query as the where filter expression. As mentioned in the syntax section, `keywords` is not supported with where operations.
+Once the parent query is ready and recognizes the same field name, in this case `src_ip`, place the child query in the query as the where filter expression. As mentioned in the syntax section, `keywords` is not supported with where operations.
 
 ```sumo {5-7}
 _sourceCategory=reinvent/travel/checkout
@@ -271,7 +271,7 @@ A query using a filter operator like `if` may take longer to run than a query th
 
 Once the parent query is ready and recognizes the same field name, in this case `src_ip`, place the child query in the parent query as the if condition. As mentioned in the syntax section, `keywords` is not supported with if operations.
 
-The following will create a field named `boolean` that is returned as true or false based on if our most active user's IP address is found. The subquery will return `(src_ip="243.63.233.30")` and the if operator checks it against the logs from the parent query, in this case, true if the `src_ip` is the same as the log evaluated from the parent query.
+The following will create a field named `boolean` that is returned as true or false based on whether our most active user's IP address is found. The subquery will return `(src_ip="243.63.233.30")` and the if operator checks it against the logs from the parent query, in this case, true if the `src_ip` is the same as the log evaluated from the parent query.
 
 ```sumo {5-7}
 _sourceCategory=reinvent/travel/checkout
@@ -289,7 +289,7 @@ _sourceCategory=reinvent/travel/checkout
 
 By default, the child query runs on the same time range as the parent query, but it can be customized. You can specify either relative time or absolute time.
 
-Use both `from` and `to`, as shown below to explicitly specify a time range. Only the highlighted brackets `[ ]` are required, the rest indicate optional arguments.
+Use both `from` and `to`, as shown here to explicitly specify a time range. Only the highlighted brackets `[ ]` are required, the rest indicate optional arguments.
 
 ```sumo
 Parent query
@@ -327,15 +327,15 @@ To specify a relative time range, only provide the `from` argument. See the fo
 
 **Relative:**
 
-* `s` - seconds
-* `m` - minute
-* `h` - hour
-* `d` - day
-* `w` - week
+* `s`. Seconds
+* `m`. Minute
+* `h`. Hour
+* `d`. Day
+* `w`. Week
 
 **Epoch:**
 
-Timestamp in millis since 01/01/1970 00:00:00.000 UTC
+Timestamp in milliseconds since 01/01/1970 00:00:00.000 UTC
 
 **Absolute Time:**
 
@@ -360,11 +360,11 @@ We support the ISO 8601 format. 
 
 ## Examples
 
-### Better Alerting with Subquery
+### Better alerting with subquery
 
 Generally, when you build an alert you have to perform some complex calculations to make sure that alerts only fire when something goes wrong. These complex calculations are only required for alert firing, but are generally not required in the actual results that are returned from the alert.
 
-Before subquery, this level of detail was not possible in your alerts, but with Subquery you can easily get it. For example, you want to get alerted whenever you have an issue deploying an index. First, see if there is a given index was not successfully deployed even after retrying `_count\> 3`, if that happens the subquery will send useful information about the given index, like which host it was deployed on.
+Before subqueries, this level of detail was not possible in your alerts, but with subqueries you can get it. For example, you want to get alerted whenever you have an issue deploying an index. First, see whether a given index was not successfully deployed even after retrying `_count\> 3`, if that happens the subquery will send useful information about the given index, like which host it was deployed on.
 
 ```sumo
 _sourceCategory=search "error while retrying to deploy index"
@@ -375,7 +375,7 @@ _sourceCategory=search "error while retrying to deploy index"
 | count by _sourceHost, cus, index
 ```
 
-### Check Malicious Activity with Subquery
+### Check malicious activity with subquery
 
 The following search allows a security analyst to track logs related to a malicious IP address that was flagged by Amazon GuardDuty and also by a [threat intelligence](/docs/security/threat-intelligence/about-threat-intelligence/) feed. The subquery is returning the field `src_ip` with the IP addresses deemed as threats to the parent query, note that the keywords option was not used so the parent query will expect a field src_ip to exist. The results will include logs from the weblogs sourceCategory that have a `src_ip` value that was deemed a threat from the subquery.
 
@@ -408,7 +408,7 @@ _sourceCategory=weblogs
 
 When you want to correlate data from different sources or conduct further aggregation on data from a child query without passing it with `compose`, since it would act upon the scope of the query limiting results, you can use the [`save`](/docs/search/search-query-language/search-operators/save-classic) and [`lookup`](/docs/search/search-query-language/search-operators/lookup-classic) operators to get the data you need in the parent query.
 
-Updates to the newer version of [Lookup Tables](/docs/search/lookup-tables) are performed asynchronously. For this reason, saving to such lookup tables from a subquery isn't allowed. If you were to save data to a lookup table from a subquery and then query the same table from the parent query, it's possible that the data written to the table by the subquery might not be available, resulting in incorrect results.
+Updates to the newer version of [lookup tables](/docs/search/lookup-tables) are performed asynchronously. For this reason, saving to such lookup tables from a subquery isn't allowed. If you were to save data to a lookup table from a subquery and then query the same table from the parent query, it's possible that the data written to the table by the subquery might not be available, resulting in incorrect results.
 
 This query identifies specific sessions and correlates them to status messages across services from different data sources:
 
@@ -447,7 +447,7 @@ Here are a few tips and tricks to help you have a smoother experience with subqu
 
 These concepts are covered in [How to Build a Search](/docs/search/get-started-with-search/build-search) documents.
 
-* Your queries will perform better if you have the child query in the search expression (before the first pipe, `|`), rather than having it in the filter clause. The below examples highlight this point. In the first, we use subquery before the first pipe and it executes in 17 seconds:  
+* Your queries will perform better if you have the child query in the search expression (before the first pipe, `|`), rather than having it in the filter clause. The following examples highlight this point. In the first, we use subquery before the first pipe and it executes in 17 seconds:  
 
     <img src={useBaseUrl('img/search/sub-queries/17seconds.png')} alt="17 seconds example" style={{border: '1px solid gray'}} width="800" />
 
@@ -456,7 +456,7 @@ These concepts are covered in [How to Build a Search](/docs/search/get-started-w
 
     <img src={useBaseUrl('img/search/sub-queries/29Seconds.png')} alt="29 seconds example" style={{border: '1px solid gray'}} width="800" />
 
-* If the child query is used to build the filter clause, try having the filter clause close to the search expression (rather than having it further down in the query to improve performance. Your query should be more like the one on the right.
+* If the child query is used to build the filter clause, try having the filter clause close to the search expression (rather than further down in the query) to improve performance. Your query should be more like the one on the right.
 
     ```sumo title="Less Efficient"
     query scope
@@ -482,7 +482,7 @@ These concepts are covered in [How to Build a Search](/docs/search/get-started-w
     <img src={useBaseUrl('img/search/sub-queries/GuardDuty.png')} alt="GuardDuty example" style={{border: '1px solid gray'}} width="800" />
 
 * If the subquery is generating too many records, try reducing the time range of the query.
-* If the subquery returns more than 10000 results or exceeds the 100MB memory limit, you will receive the following error message:  
+* If the subquery returns more than 10,000 results or exceeds the 100MB memory limit, you will receive the following error message:  
 
     `Subquery reached the maximum memory limit. Some records will be truncated.`  
 

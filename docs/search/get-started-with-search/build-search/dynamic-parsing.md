@@ -30,14 +30,14 @@ You can enable Auto Parse mode in three ways:
 * **Log Search page (UI)**. Click the search config ⚙️ gear icon and toggle on **Auto Parse** mode, as described below.<br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/auto-parse-mode-option.png')} alt="Auto parse mode option" style={{border: '1px solid gray'}} width="250"/>
    * Parses out all fields detected in your JSON data source, regardless of whether you are using them in your query or not.
    * Supports aggregate scheduled searches. This mode is only applicable when searching JSON data sources that have been properly set up in a Run Time FER.
-* **Scheduled Views (UI)**. Set the **Search Mode** field to **Auto Parse Mode** when you [add a Scheduled View](/docs/manage/scheduled-views/add-scheduled-view).<br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/auto-parse-mode-view-option.png')} alt="Auto parse mode option" style={{border: '1px solid gray'}} width="300"/>
+* **Scheduled views (UI)**. Set the **Search Mode** field to **Auto Parse Mode** when you [add a scheduled view](/docs/manage/scheduled-views/add-scheduled-view).<br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/auto-parse-mode-view-option.png')} alt="Auto parse mode option" style={{border: '1px solid gray'}} width="300"/>
 * **Search Job API**. Set the `autoParsingMode` parameter to `AutoParse` when you [create a search job](/docs/api/search-job). This is the API equivalent of the Log Search page toggle.
 
 ## Manual mode
 
 To disable Auto Parse, set your search mode to **Manual**.<br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/manual-parse.png')} alt="Manual mode option" style={{border: '1px solid gray'}} width="250"/>
 
-This mode is best suited for advanced users who want full control over parsing. Fields won't be parsed automatically unless defined by an Ingest Time FER, and you'll need to add parsing logic manually.
+This mode is best suited for advanced users who want full control over parsing. Fields are not parsed automatically unless defined by an Ingest Time FER, and you'll need to add parsing logic manually.
 
 ## Set up a Custom Run Time FER (optional)
 
@@ -52,10 +52,10 @@ Run Time FERs have a scope, exactly like an Ingest Time FER, that defines which 
 To create a Run Time FER, follow [Creating a new Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule#creating-a-new-field-extraction-rule) and select **Run Time** for **Applied At**.
 
 :::note
-You may see a warning that this will create a duplicate rule. This is expected: your account already has a default Run Time FER (**JSON Auto Parsing - All Sources**) applied to all data. Narrowing the **Scope** to a specific Partition, sourceCategory, or other metadata resolves this.
+You may see a warning that this will create a duplicate rule. This is expected: your account already has a default Run Time FER (**JSON Auto Parsing - All Sources**) applied to all data. Narrowing the **Scope** to a specific partition, source category, or other metadata resolves this.
 :::
 
-Now that you have created at least one Run Time FER, you can start querying your JSON data and the fields inside those JSON payloads will be automatically extracted.
+After you create at least one Run Time FER, you can start querying your JSON data and the fields inside those JSON payloads are automatically extracted.
 
 ## Reference parsed JSON fields
 
@@ -69,7 +69,7 @@ The [field browser](/docs/search/get-started-with-search/search-page/field-brows
 
 ### Search results table
 
-* You can copy field names from JSON structures. After selecting (click and highlight) a JSON key in your results, right click and select **Copy field name**. See [modifying a search from the messages tab](/docs/search/get-started-with-search/search-page/modify-search-from-messages-tab) for details on the other provided options. <br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/JSON-right-click-copy-options.png')} alt="JSON right click copy options" style={{border: '1px solid gray'}} width="400" />
+* You can copy field names from JSON structures. After selecting (click and highlight) a JSON key in your results, right-click and select **Copy field name**. See [modifying a search from the Messages tab](/docs/search/get-started-with-search/search-page/modify-search-from-messages-tab) for details on the other provided options. <br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/JSON-right-click-copy-options.png')} alt="JSON right click copy options" style={{border: '1px solid gray'}} width="400" />
    * Copying a field name using this option will automatically format [field names that have special characters](/docs/search/get-started-with-search/search-basics/reference-field-special-characters). For example, the field name shown in the screenshot, **total time-series**, is automatically formatted to **%"total time-series"** to work properly in a search query.      
 * Click the copy button to the right of each column (field) name to copy its name.<br/><img src={useBaseUrl('img/search/get-started-search/build-search/dynamic-parsing/copy-button-messages-table.png')} alt="Copy button messages table" style={{border: '1px solid gray'}} width="500" />
 
@@ -83,7 +83,7 @@ The [field browser](/docs/search/get-started-with-search/search-page/field-brows
     :::note
     When a field contains null values, dynamic parsing attempts to interpret those values and assigns them a string data type. This can create issues if you expect different data types for that field. To resolve the issue, use `field=*` in the source expression to eliminate null values.
     :::
-* **Ingest-time FER priority**. Ingest Time FERs take precedence for field assignments. A Run Time FER will not override a field assignment from an Ingest Time FER. Conflicts between Ingest and Run Time fields are evaluated by each log line in the following ways:
+* **Ingest-time FER priority**. Ingest Time FERs take precedence for field assignments. A Run Time FER does not override a field assignment from an Ingest Time FER. Conflicts between Ingest and Run Time fields are evaluated by each log line in the following ways:
     * If the Ingest Time field has a valid value or is empty, and a Run Time field does not exist, the value from the Ingest Time field is applied.
     * If the Ingest Time field does not exist or is empty and a Run Time field has a valid value or is empty, the value from the Run Time field is applied.
     * If both an Ingest and Run Time field have valid values, the value from the Ingest Time field is applied.
@@ -94,5 +94,5 @@ The [field browser](/docs/search/get-started-with-search/search-page/field-brows
 * Dynamic Parsing extracts up to 100 fields per message. This 100 field count includes all built-in and parsed fields.
 * Total fields shown in the field browser consist of all the fields extracted across log lines.
 * The [field browser](/docs/search/get-started-with-search/search-page/field-browser) displays the count of the fields as well as the distribution of values of each field. These calculations are done for the first 200 fields parsed by a Run Time FER and 100 dynamically parsed fields.
-* Non-aggregate queries in Scheduled Views and Scheduled Searches aren't supported.
+* Non-aggregate queries in scheduled views and scheduled searches are not supported.
 * Different messages may contain different sets of parsed fields when the number of parsed fields exceeds the dynamic parsing limit. This is expected behavior caused by batched and distributed message processing.

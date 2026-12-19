@@ -15,12 +15,12 @@ Even with these methods, you need to ensure you are following our [best practice
 
 ## Index-based methods
 
-* [**Partitions**](/docs/manage/partitions) route unstructured data into an index (see also: [How to Optimize Your Search with Partitions](/docs/search/optimize-search-partitions))
-* [**Scheduled Views**](/docs/manage/scheduled-views) pre-aggregate data and then index it
+* [**Partitions**](/docs/manage/partitions) route unstructured data into an index (see also [Optimize Your Search with Partitions](/docs/search/optimize-search-partitions))
+* [**Scheduled views**](/docs/manage/scheduled-views) pre-aggregate data and then index it
 
 ## Metadata methods
 
-With metadata tags assigned to your logs you can reference them in the [scope (keyword search expression)](get-started-with-search/build-search/keyword-search-expressions.md) of queries to drastically increase search performance.
+With metadata tags assigned to your logs you can reference them in the [scope (keyword search expression)](get-started-with-search/build-search/keyword-search-expressions.md) of queries to greatly improve search performance.
 
 import MetadataEn from '../reuse/metadata-data-enrichment.md';
 
@@ -32,17 +32,17 @@ When data enters Sumo Logic, search optimization is done in the
 following order:
 
 1. Metadata is applied to your data as [Fields](/docs/manage/fields). If the same custom field is assigned to a message through more than one mechanism, Sumo Logic resolves the conflict using this order of precedence, from highest to lowest:
-    * Field Extraction Rule (FER)
+    * Field extraction rule (FER)
     * Amazon EC2 resource tags
     * Amazon EC2 instance information
     * HTTP Header
-    * Fields configured at the [Source level](/docs/manage/fields#collector-and-source-fields)
-    * Fields configured at the [Collector level](/docs/manage/fields#collector-and-source-fields)
+    * Fields configured at the [source level](/docs/manage/fields#collector-and-source-fields)
+    * Fields configured at the [collector level](/docs/manage/fields#collector-and-source-fields)
 
     This precedence list determines which value wins a naming conflict between custom fields. It is not an end-to-end routing sequence for your data. It also does not apply to Sumo Logic's [built-in metadata fields](get-started-with-search/search-basics/built-in-metadata.md), such as `_source` and `_collector`, which are populated automatically.
-1. The fields assigned in the previous step, along with other criteria such as `_sourceCategory`, can be referenced in [Partition](/docs/manage/partitions) routing expressions. Partitions and Scheduled Views are applied to route matching data into an index. If both are defined for the same data, Partitions are applied first.
+1. The fields assigned in the previous step, along with other criteria such as `_sourceCategory`, can be referenced in [partition](/docs/manage/partitions) routing expressions. Partitions and scheduled views are applied to route matching data into an index. If both are defined for the same data, partitions are applied first.
     :::note
-    Overlapping Partition routing expressions can cause the same data to be indexed more than once, increasing your billed ingest. See [Don't create overlapping partitions](/docs/search/optimize-search-partitions/#dont-create-overlapping-partitions).
+    Overlapping partition routing expressions can cause the same data to be indexed more than once, increasing your billed ingest. See [Don't create overlapping partitions](/docs/search/optimize-search-partitions/#dont-create-overlapping-partitions).
     :::
 1. The data is indexed.
 1. The optimized and indexed data is available for use with other Sumo Logic features.
@@ -51,17 +51,17 @@ following order:
 
 Yes. Indexes can be overused, and in some situations, they can even slow the search process. When designing your organization's indexes, think about the minimal amount of data it makes sense to index, regardless of the tool. When running a search on non-indexed data, Sumo Logic might need to process all indexed data as well, which can take a long time.
 
-## How do Partitions and Scheduled Views differ?
+## How do partitions and scheduled views differ?
 
-Partitions begin building a **non-aggregate** index from the date a Partition started, only indexing data moving forward.
+Partitions begin building a **non-aggregate** index from the date a partition started, only indexing data moving forward.
 
-Scheduled Views **backfill**, meaning that all data that extends back to the start date of the Scheduled View can be queried.
+Scheduled views **backfill**, meaning that all data that extends back to the start date of the scheduled view can be queried.
 
 ## Choosing the right indexed search optimization tool
 
 Here's a quick look at how to choose the right indexed search optimization tool.
 
-| I want to... | Partition | Scheduled View |
+| I want to... | Partition | Scheduled view |
 | :-- | :-- | :-- |
 | Run queries against a certain set of data | Choose if the quantity of data to be indexed is more than 2% of the total data. | Choose if the quantity of data to be indexed is less than 2% of the total data. |
 | Use data to identify long-term trends |   | Yes |
@@ -70,13 +70,13 @@ Here's a quick look at how to choose the right indexed search optimization tool.
 | Use RBAC to deny or grant access to the data set | Yes | Yes |
 | Reuse the fields that I'm parsing for other searches against this same _sourceCategory |   |   |
 
-## How is data added to Partitions and Scheduled Views?
+## How is data added to partitions and scheduled views?
 
-As data enters Sumo Logic, it is first routed to any Partitions for indexing. It is then checked against Scheduled Views, and any data that matches the Scheduled Views is indexed.
+As data enters Sumo Logic, it is first routed to any partitions for indexing. It is then checked against scheduled views, and any data that matches the scheduled views is indexed.
 
-Data can be in both a Partition and a Scheduled View because the two tools are used differently (and are indexed separately). Although Partitions are indexed first, the process does not slow the indexing of Scheduled Views.
+Data can be in both a partition and a scheduled view because the two tools are used differently (and are indexed separately). Although partitions are indexed first, the process does not slow the indexing of scheduled views.
 
-## Additional methods to optimize Search performance
+## Additional methods to optimize search performance
 
 ### Use the smallest time range
 
@@ -84,7 +84,7 @@ Always set the search time range to the minimum duration required for your use c
 
 ### Use fields extracted by FERs
 
-Instead of relying on the `where` operator, filter the data using fields that are already extracted through the Field Extraction Rules (FERs) in the source expression. This approach is more efficient and improves query performance.
+Instead of relying on the `where` operator, filter the data using fields that are already extracted through the field extraction rules (FERs) in the source expression. This approach is more efficient and improves query performance.
 
 **Not recommended approach:**
 
@@ -121,7 +121,7 @@ _sourceCategory=Prod/User/Eventlog completed action
 
 ### Filter data before aggregation
 
-While filtering the date, reduce the result set to the smallest possible size before performing aggregate operations such as sum, min, max, and average. Also, use subquery in source expression instead of using `if` or `where` search operators. 
+While filtering the data, reduce the result set to the smallest possible size before performing aggregate operations such as sum, min, max, and average. Also, use subquery in source expression instead of using `if` or `where` search operators. 
 
 **Not recommended approach:**
 
@@ -211,7 +211,7 @@ If the same operators are used multiple times in different levels of query, if p
 Minimize the data processed by the `lookup` operator in the query, as lookup is an expensive operation. It can be done in two ways:
 
 - Use the lookup as late as possible in the query assuming that clauses before lookup are doing additional data filtering.
-- Move the lookup after an aggregation to drastically reduce the data processed by lookup, as aggregated data is generally far less than non-aggregated data.
+- Move the lookup after an aggregation to greatly reduce the data processed by lookup, as aggregated data is generally far less than non-aggregated data.
 
 **Not recommended approach:**
 
@@ -247,7 +247,7 @@ _sourceCategory=Prod/User/Eventlog
 
 A parse `multi` statement causes a single log to produce multiple logs in the results. But if a parse `multi` statement is followed by more parse `multi` statements, it can lead to data explosion and the query may never finish. Even if the query works the results may not be as expected.
 
-For example, consider the below query where the assumption is that a single log line contains multiple users and multiple event names.
+For example, consider the following query where the assumption is that a single log line contains multiple users and multiple event names.
 
 ```sumo
 _sourceCategory=Prod/User/Eventlog

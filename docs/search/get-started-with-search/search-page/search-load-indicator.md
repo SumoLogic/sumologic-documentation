@@ -24,5 +24,5 @@ Look for the load indicator in the bar below the bar chart in the search result
 
 Click the dotted icon to get more information:
 
-* If the load is low, there won’t be any suggested improvements, but you can click to open the [Best Practices](../build-search/best-practices-search.md) topic, which has some general suggestions to make your queries more efficient.
+* If the load is low, there are no suggested improvements, but you can click to open the [Best Practices](../build-search/best-practices-search.md) topic, which has some general suggestions to make your queries more efficient.
 * If the load is medium or high, a window opens with some tips on how to make your queries more specific.
