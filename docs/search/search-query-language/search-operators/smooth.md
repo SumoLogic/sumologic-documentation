@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The `smooth` operator calculates the rolling (or moving) average of a field, measuring the average of a value to "smooth" random variation. Smooth operator reveals trends in the data set you include in a query.
 
-Within a query that contains a smooth operator you will choose a window (described as window_length in the syntax below); the average of the values within the window creates a data point.
+Within a query that contains a smooth operator you choose a window (described as window_length in the syntax below); the average of the values within the window creates a data point.
 
 If you specify a window length of 5, but only 4 data points are available, the smooth operator takes the average of whatever is available.
 
@@ -22,14 +22,14 @@ Adding a group by function to a smooth operator query produces a running average
 ## Rules
 
 * An alias for smooth is optional. When an alias is not provided, `_smooth` is the default alias.
-* The specified field must contain numeric values.
-* To add a query that includes a smooth operator to a Dashboard, you must add a group by function before the smooth operator.
+* The specified field needs to contain numeric values.
+* To add a query that includes a smooth operator to a dashboard, you need to add a group by function before the smooth operator.
 * The default window length is 10.
 * The maximum window length is 1000.
 
 ## Example
 
-The following examples use the `sort` operator to sort the time prior to calculating the rolling average with `smooth`.
+The following examples use the `sort` operator to sort the time before calculating the rolling average with `smooth`.
 
 ### Use smooth to see the difference of fields between time points, grouped by source host
 
@@ -49,7 +49,7 @@ produces results like:
 
 ### Smooth the difference of a quantity between time points
 
-Using smooth with timeslice, you can run a query similar to:
+Using `smooth` with `timeslice`, you can run a query similar to:
 
 ```sumo
 * | parse "bytes transmitted: '*'" as bytes

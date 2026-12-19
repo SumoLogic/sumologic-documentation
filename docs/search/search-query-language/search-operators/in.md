@@ -15,7 +15,7 @@ The `in` operator returns a Boolean value: true if the specified property is in 
 
 In the syntax, we are checking the value of the field provided for the \<field\> argument.
 
-If the value of `<field>` matches any of value arguments (`<value_1>, <value_2>, ...`) the function will return true. Otherwise, it will return false.
+If the value of `<field>` matches any of value arguments (`<value_1>, <value_2>, ...`) the function returns true. Otherwise, it returns false.
 
 ## Examples
 
@@ -29,7 +29,7 @@ _sourceCategory=Apache/Access
 | if (status_code in ("500", "501", "502", "503", "504", "505", "506", "401", "402", "403", "404"), "error", "OK message") as reason
 ```
 
-would return results similar to:
+returns results similar to:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/in.png')} alt="in search operator" style={{border: '1px solid gray'}} width="800" />
 

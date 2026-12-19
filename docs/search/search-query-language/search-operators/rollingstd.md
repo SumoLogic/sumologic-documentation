@@ -9,9 +9,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The `rollingstd` operator finds the rolling standard deviation of a field, allowing you to identify changes over time.
 
-For example, you'd use `rollingstd` in a query to identify spikes in activity for a Collector, or for a URL in your site. You can use a `rollingstd` to find compute the average number from the past, to identify changes (larger or smaller) over time.
+For example, you would use `rollingstd` in a query to identify spikes in activity for a collector, or for a URL in your site. You can use `rollingstd` to compute the average number from the past, to identify changes (larger or smaller) over time.
 
-Two or more data points are needed to get accurate results from a `rollingstd` operator. If you attempt to find the `rollingstd` of a single data point the results will automatically be zero.
+Two or more data points are needed to get accurate results from a `rollingstd` operator. If you attempt to find the `rollingstd` of a single data point the results are automatically zero.
 
 If you specify a window length of 5, but only 4 data points are available, the `rollingstd` operator takes the average of whatever is available.
 
@@ -22,8 +22,8 @@ If you specify a window length of 5, but only 4 data points are available, the `
 ## Rules
 
 * An alias for `rollingstd` is optional. When an alias is not provided, **`_rollingstd`** is the default alias.
-* Specified fields must contain numeric values.
-* To add a query that includes a `rollingstd` operator to a Dashboard, you must add a group by function **before** the `rollingstd` operator.
+* Specified fields need to contain numeric values.
+* To add a query that includes a `rollingstd` operator to a dashboard, you need to add a group by function **before** the `rollingstd` operator.
 * The default window length is 10.
 * The maximum window length is 1000.
 

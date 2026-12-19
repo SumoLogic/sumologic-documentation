@@ -7,7 +7,7 @@ description: Use the tourl operator to assign short descriptive names to URLs, s
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `tourl` operator provides you the ability to assign a short name that describes the URL. It is similar to creating a href for the URL with a short name. URLs are generally long and they do not tell you what information is displayed when the URL is opened. A common benefit of using this operator is to provide a description of a URL to display in dashboards.
+The `tourl` operator lets you assign a short name that describes the URL. It is similar to creating an href for the URL with a short name. URLs are generally long and they do not tell you what information is displayed when the URL is opened. A common benefit of using this operator is to provide a description of a URL to display in dashboards.
 
 
 ## Syntax
@@ -25,7 +25,7 @@ Where:
 
 ## Rules
 
-* If you choose to specify one optional parameter, you must specify both the optional parameters - prefix and suffix. You should provide an empty string (`""`) if you do not have a value for one.
+* If you choose to specify one optional parameter, you need to specify both the optional parameters - prefix and suffix. You should provide an empty string (`""`) if you do not have a value for one.
 * Only fully-formed URLs (for example, `https://google.com`) are supported as values for `url_column_name`.
 * For the link to be clickable your query needs to aggregate by the returned field.
 * You can only specify a single URL. `tourl` does not support merging multiple outputs into a single field.
@@ -33,7 +33,7 @@ Where:
 
 #### Tabs
 
-When your URL points to another Sumo Logic feature from your account, such as a Dashboard, Search, Traces, or Collection page, you will have the option to open the link in another Sumo Logic tab or browser tab.
+When your URL points to another Sumo Logic feature from your account, such as a dashboard, **Search**, **Traces**, or **Collection** page, you have the option to open the link in another Sumo Logic tab or browser tab.
 
 Right-click the link to view the tab-options menu:
 
@@ -41,29 +41,29 @@ Right-click the link to view the tab-options menu:
 
 If you do not see the menu, it is not a supported link.
 
-* The URL must be from the same host.
-* The menu isn't available in full-screen mode. 
+* The URL needs to be from the same host.
+* The menu is not available in full-screen mode. 
 
 ## Example
 
 #### Providing a static name as short name
 
-If you’re sharing the Akamai Denials by Host search query in a dashboard with others, you can use the `tourl` operator to add a href to the URL in the dashboard. You’ll run this query to generate the short name:
+If you’re sharing the Akamai Denials by Host search query in a dashboard with others, you can use the `tourl` operator to add an href to the URL in the dashboard. You run this query to generate the short name:
 
 ```sumo
 | tourl("https://www.sumologic.net/ui/#section/search/H10KMVHzntXo9PrFAumuFemdU27f2iqU7bA3U7Lq", "Akamai Denials by Host") as AkamaiQuery
 | count AkamaiQuery
 ```
 
-When you add this to a dashboard, you’ll see the short name. When you click the link, it will open the Akamai denials by host search query.
+When you add this to a dashboard, you see the short name. When you click the link, it will open the Akamai denials by host search query.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/tourl-AkamaiSearchQuery.png')} alt="Akamai search query" style={{border: '1px solid gray'}} width="600" />
 
 #### Using a column for short name, and a prefix
 
-In the dashboard of failed scheduled searches, you can use the tourl operator to display the time when the scheduled searches failed and linking it to the search URL, instead of displaying the URL of the scheduled searches.
+In the dashboard of failed scheduled searches, you can use the tourl operator to display the time when the scheduled searches failed and link it to the search URL, instead of displaying the URL of the scheduled searches.
 
-You’ll run this query to generate the short name:
+You run this query to generate the short name:
 
 ```sumo
 _index=sumologic_audit class=scheduled_search action=FINISH status=FAILURE
@@ -79,6 +79,6 @@ The query result will be:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/tourlResult.png')} alt="tourl result" style={{border: '1px solid gray'}} width="600" />
 
-When you add the result to a dashboard, you’ll see the short name. When you click the link, it will take you to the scheduled search query.
+When you add the result to a dashboard, you see the short name. When you click the link, it takes you to the scheduled search query.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/toUrlDashboard.png')} alt="toUrl dashboard" style={{border: '1px solid gray'}} width="800" />

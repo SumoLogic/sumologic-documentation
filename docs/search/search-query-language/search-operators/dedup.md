@@ -7,9 +7,9 @@ description: Use the dedup operator to remove duplicate results from your search
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `dedup` operator removes duplicate results. You have the option to remove consecutively and by specific fields. This allows you to filter your results to identify the most recent or last few events based on an identical combination of results.
+The `dedup` operator removes duplicate results. You have the option to remove consecutively and by specific fields. This lets you filter your results to identify the most recent or last few events based on an identical combination of results.
 
-For example, to find the most recent value of services you'd use the following operation: `| dedup 1 by service`.
+For example, to find the most recent value of services you would use the following operation: `| dedup 1 by service`.
 
 ## Supported features
 
@@ -33,7 +33,7 @@ The `dedup` operator is supported for the following features:
   <tr>
    <td>consecutive</td>
    <td>removes duplicate combinations of values that are in succession.</td>
-   <td>Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates must have the same combination of values as the source and host fields for them to be removed. Non-consecutive events with the same combination of source and host fields will be retained.<br/><code>... | dedup consecutive by source, host</code></td>
+   <td>Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates need to have the same combination of values as the source and host fields for them to be removed. Non-consecutive events with the same combination of source and host fields are retained.<br/><code>... | dedup consecutive by source, host</code></td>
   </tr>
   <tr>
    <td>int</td>
@@ -99,7 +99,7 @@ Returns the following results:
 
 ### Keep results with same combination of values in multiple fields
 
-For search results that have the same country AND continent values, keep the first two search results that occur and remove all subsequent results.
+For search results that have the same country and continent values, keep the first two search results that occur and remove all subsequent results.
 
 ```sumo
 | dedup 2 by country, continent
@@ -111,7 +111,7 @@ Returns the following results:
 
 ### Remove only consecutive duplicate events
 
-Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates must have the same combination of values as the country and continent fields for them to be removed. Non-consecutive events with the same combination of source and host fields will be retained.
+Remove only consecutive duplicate events. Keep non-consecutive duplicate events. In this example, duplicates need to have the same combination of values as the country and continent fields for them to be removed. Non-consecutive events with the same combination of source and host fields will be retained.
 
 ```sumo
 | dedup consecutive by country, continent

@@ -23,14 +23,14 @@ Adding a group by function to a diff operator query calculates the difference 
 
 * An alias for diff is optional. When an alias is not provided, _diff
     is the default alias.
-* Specified fields must contain numeric values.
-* If a row contains non-numeric values, that row will be
+* Specified fields need to contain numeric values.
+* If a row contains non-numeric values, that row is
     skipped; diff uses the row before that (until it finds an acceptable
     row with a numeric value).
 * The diff corresponding to the first row in any results is null
     (empty).
-* To add a query that includes a diff operator to a Dashboard, you
-    must add a group by function before the diff operator.
+* To add a query that includes a diff operator to a dashboard, you
+    need to add a group by function before the diff operator.
 
 ## Examples
 
@@ -57,7 +57,7 @@ and compressed bytes:
 * | parse "data: '*'" as Bytes  | diff Bytes as b  | parse "compress: '*'" as Compressed  | diff Compressed as c
 ```
 
-**Adding a diff operator query to a Dashboard.** To add a query that
+**Adding a diff operator query to a dashboard.** To add a query that
 includes a **diff** operator, make sure to structure your query similar
 to:
 
@@ -65,5 +65,5 @@ to:
 * | parse "encoded: '*'" as e  | parse "compressed: '*'" as c  | count by e,c  | diff e as d
 ```
 
-If your query isn't compatible with a Dashboard, an error message
+If your query is not compatible with a dashboard, an error message
 appears when you attempt to add it.

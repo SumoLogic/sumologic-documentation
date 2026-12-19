@@ -16,13 +16,13 @@ The `num` operator converts a field to a double value (64-bit IEEE 754 double-pr
 
 ## Rules
 
-* The value of the field must be a negative/positive integer or a real number. For example, 500, 123234820932, or 352.748.
+* The value of the field needs to be a negative/positive integer or a real number. For example, 500, 123234820932, or 352.748.
 
 ## Examples
 
 ### Sort scheduled searches by execution time
 
-Use this query to use num to search for Scheduled Searches, and sort them by the time it took each search to execute in seconds. Without the conversion, the results would be sorted in alphabetical order.
+Use this query to use num to search for scheduled searches, and sort them by the time it took each search to execute in seconds. Without the conversion, the results are sorted in alphabetical order.
 
 ```sumo
 _sourceCategory=concierge completed execution

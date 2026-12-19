@@ -21,9 +21,9 @@ The `replace` operator allows you to replace all instances of a specified string
 * An alias is required.
 * If any of the inputs are null, the output is null.
 * If the searchString is not found or the regex does not match, the sourceString is returned intact.
-* Regex must be [RE2 compliant](https://github.com/google/re2/wiki/Syntax).
-* The string is case sensitive.
-* When using multiple replace operators on the same field you must use the same alias, see an [example below](#use-the-replace-operator-on-multiple-strings-within-one-field).
+* Regex needs to be [RE2-compliant](https://github.com/google/re2/wiki/Syntax).
+* The string is case-sensitive.
+* When using multiple replace operators on the same field, you need to use the same alias, see an [example below](#use-the-replace-operator-on-multiple-strings-within-one-field).
 * Ensure that the output message length is less than 100k.
 
 ### Regex usage
@@ -32,11 +32,11 @@ You can use a regex to define what you want to replace. Capture groups are opti
 
 Named capture groups: `/(?<section>flight)\/(?<id>[0-9]{5,})/`
 
-Where you'd reference the named capture group **section** by its name in the `<replaceString>` with `${section}`.
+Where you would reference the named capture group **section** by its name in the `<replaceString>` with `${section}`.
 
 Numbered capture group: `/(flight)\/([0-9]{5,})/`
 
-Where you'd reference the first capture group in the `<replaceString>` with `$1`, and the second capture group with `$2`.
+Where you would reference the first capture group in the `<replaceString>` with `$1`, and the second capture group with `$2`.
 
 Using `$0` will reference the whole matching string.
 
@@ -44,7 +44,7 @@ Using `$0` will reference the whole matching string.
 
 If the `<replaceString>` needs to include the dollar sign (`$`), it needs to be escaped as `\\$`. Similarly, backslash itself needs to be escaped as `\\\\`. Some other escapable characters include:
 
-* `\n` : replace with a new line character
+* `\n` : replace with a newline character
 * `\t` : a tab character
 
 ## Examples
@@ -87,7 +87,7 @@ The regex has two capture groups and in the `<replaceString>` we have specified 
 
 ### Replace periods in a field with different punctuation
 
-To replace periods in a field with different punctuation, you'd use the following query. This query also uses the [Fields](fields.md) operator to display only the required fields.
+To replace periods in a field with different punctuation, you would use the following query. This query also uses the [fields](fields.md) operator to display only the required fields.
 
 ```sumo
 error
@@ -102,7 +102,7 @@ which provides results like:
 
 ### Remove underscores from a field to make it human readable
 
-If you had underscores in a field called `moduleName`, you'd use a query such as:
+If you had underscores in a field called `moduleName`, you would use a query such as:
 
 ```sumo
 ... | replace(moduleName, "_", " ") as humanReadableModuleName
@@ -110,7 +110,7 @@ If you had underscores in a field called `moduleName`, you'd use a query such as
 
 ### Replace periods in a phone number with dashes
 
-To replace periods in a phone number with dashes, you'd use a query such as:
+To replace periods in a phone number with dashes, you would use a query such as:
 
 ```sumo
 phone_num
@@ -120,7 +120,7 @@ phone_num
 
 ### Rename a deployment’s abbreviation with a full name
 
-In this example, we have a field called `deploymentName` with values that are abbreviations for the different deployments in an environment, such as `apac-prod`, `eu-prod`, `us-prod`, and `us-dev`. To replace the abbreviations with full titles for each deployment, you'd use a query like this:
+In this example, we have a field called `deploymentName` with values that are abbreviations for the different deployments in an environment, such as `apac-prod`, `eu-prod`, `us-prod`, and `us-dev`. To replace the abbreviations with full titles for each deployment, you would use a query like this:
 
 ```sumo
 replace(deploymentName,"apac","Asia Pacific") as deploymentName
@@ -130,9 +130,9 @@ replace(deploymentName,"apac","Asia Pacific") as deploymentName
 | replace(deploymentName,"dev","Development") as deploymentName
 ```
 
-### Use the Replace operator on multiple strings within one field
+### Use the replace operator on multiple strings within one field
 
-For example, in multiple strings, to replace all number 5's with number 7's, and also replace all 4's with 2's, use multiple replace operations, as shown in the following query:
+For example, in multiple strings, to replace all number 5s with number 7s, and also replace all 4s with 2s, use multiple replace operations, as shown in the following query:
 
 ```sumo
 | replace(field, "5","7") as field
@@ -140,7 +140,7 @@ For example, in multiple strings, to replace all number 5's with number 7's, and
 ```
 
 :::important
-The same field name, `field` in the above example, needs to be passed to subsequent replace operations. You can change the field name (alias) in the last replace operation.
+The same field name, `field` in the preceding example, needs to be passed to subsequent replace operations. You can change the field name (alias) in the last replace operation.
 :::
 
 In this example, we set the initial event_id to match the event_code, and then do the replace operation on the event_id. This way, the event_id is always set with the match, and then the replaced value is passed back into the field with any subsequent operations that do not match.

@@ -66,13 +66,13 @@ For example, this query would set the following parameters:
 
 ## Rules
 
-* The outlier operator must appear after a group by aggregator, such as `count`, `min`, `max`, or `sum`.
-* The original target field must be numeric.
+* The `outlier` operator needs to appear after a group by aggregator, such as `count`, `min`, `max`, or `sum`.
+* The original target field needs to be numeric.
 * A [`timeslice`](timeslice.md) is required.
 
 ## Limitations
 
-* Because the most recent time bucket in a query may have incomplete data, it is ignored by outlier. Consequently, if an alert is set to trigger on `<field>_violation` changing to 1, this alert will trigger one timeslice later.
+* Because the most recent time bucket in a query may have incomplete data, it is ignored by outlier. Consequently, if an alert is set to trigger on `<field>_violation` changing to 1, this alert will trigger one time slice later.
 
 ## Examples
 
@@ -93,7 +93,7 @@ _sourceCategory=IIS/Access
 
 The outlier values are represented by the pink triangles in the resulting chart.
 
-### Apache logs - Server Errors Over Time
+### Apache logs: Server errors over time
 
 Run the following query to find outlier values in Apache logs over the last 3 hours.
 
@@ -132,9 +132,9 @@ This example will only produce an aggregation table, not a chart, but the indica
 
 To alert on an outlier, check the `Alert when result is greater than or equal to <threshold> standard deviations from baseline for <consecutive> consecutive out of <window> data points` checkbox in the **Trigger Type** section while creating the monitor. For more information, refer to the [Trigger Type - Outlier detection method](/docs/alerts/monitors/create-monitor/#outlier-detection-method).
 
-### Multidimensional Outlier Detection
+### Multidimensional outlier detection
 
-The Outlier operator supports multidimensional or multi-time series detection. Multidimensional outlier detection is useful when you want to monitor the behavior of each user, server, application feature, or other single “entity”, rather than some aggregation across all entities.  
+The `outlier` operator supports multidimensional or multi-time series detection. Multidimensional outlier detection is useful when you want to monitor the behavior of each user, server, application feature, or other single “entity”, rather than some aggregation across all entities.  
 
 For example, you'd detect failed logins by user. To do so, you'd want to understand whether any user account, individually, has experienced a strange amount of failed logins, not whether we have seen some spike in the average or total amount of failed logins across all users. The latter may be useful, but with hundreds or thousands of users (entities), a spike in failed logins may get lost in the noise of a “normal” amount of total failed logins, and you'd miss a spike in failed logins for one specific user.
 
@@ -144,7 +144,7 @@ Other examples include:
 * Monitoring the performance of every workstation simultaneously, without the need to build an outlier report for each one.
 * Monitoring failed image uploads for every user of an application (not total failed uploads across all users).
 
-If you have used the outlier operator, it is easy to create a multidimensional outlier operation. Just add **`by <dimension>`** to the end of the query.
+If you have used the outlier operator, you can create a multidimensional outlier operation. Add **`by <dimension>`** to the end of the query.
 
 For example, the following example query will determine many time series, one per each `_sourceHost`:
 
@@ -155,15 +155,15 @@ _sourceCategory=Apache/Access
 | outlier _count by _sourceHost
 ```
 
-You can display the raw results of a multidimensional time series in a table chart, but currently other chart options are not available.
+You can display the raw results of a multidimensional time series in a table chart, but other chart options are not available.
 
-In the following table chart, a value of 1 in the `_count_violation` column indicates that the data point corresponding to that timeslice is an outlier.
+In the following table chart, a value of 1 in the `_count_violation` column indicates that the data point corresponding to that time slice is an outlier.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/Multidimensional.png')} alt="Table chart showing multidimensional outlier violation results by _sourceHost" style={{border: '1px solid gray'}} width="800" />
 
-### Alerts Based on Multidimensional Outlier Results
+### Alerts based on multidimensional outlier results
 
-To create an alert based on the multi-series outlier table above, extract `_count_violation`.
+To create an alert based on the multi-series outlier table in the preceding example, extract `_count_violation`.
 
 This way, you will not need to build an alert for each series of data (each `_sourceHost` in the previous example), and you can automatically monitor a dynamic series for deviating behavior.
 
@@ -181,17 +181,17 @@ _sourceCategory=O365*
 | transpose row _timeslice column user_id
 ```
 
-Once you have run the query, you can click **Save As** to create a [Scheduled Search](/docs/alerts/scheduled-searches/schedule-search.md) and configure it to send an [alert](/docs/alerts) when any user account experiences an unusual amount of failures, or other event you want to monitor each series of data for.
+Once you have run the query, you can click **Save As** to create a [scheduled search](/docs/alerts/scheduled-searches/schedule-search.md) and configure it to send an [alert](/docs/alerts) when any user account experiences an unusual amount of failures, or other event you want to monitor each series of data for.
 
-To visualize your results, on the Search page, you can create a column chart, then change the stacking property to normal to display alerts by unique **user_id** (the multidimensional aspect).
+To visualize your results, on the **Search** page, you can create a column chart, then change the stacking property to normal to display alerts by unique **user_id** (the multidimensional aspect).
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/Outlier-Alert.png')} alt="Column chart showing outlier alert results stacked by user_id" style={{border: '1px solid gray'}} width="800" />
 
-### Chart Multidimensional Outlier Results
+### Chart multidimensional outlier results
 
 This section provides two examples of how to display multidimensional outlier results in charts.
 
-#### Example 1: Outlier Distribution Across Time
+#### Example 1: Outlier distribution across time
 
 In this example, we’ll extract `_count_violation` from the multi-series outlier table and display that. This allows you to display the distribution of outliers among various time-series.
 
@@ -208,9 +208,9 @@ When you select a [line chart](/docs/dashboards/panels/line-charts), this exampl
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/OutlierDistri.png')} alt="Line chart showing the distribution of outlier occurrences across time series by _sourceCategory" style={{border: '1px solid gray'}} width="800" />
 
-#### Example 2: Outlier Ranking
+#### Example 2: Outlier ranking
 
-This example query uses the **`_count_error`** (distance from the expected value for that timeslice) and the value of the standard deviation for the baseline, then determines how many standard deviation a data point is from its expected value.
+This example query uses the **`_count_error`** (distance from the expected value for that time slice) and the value of the standard deviation for the baseline, then determines how many standard deviations a data point is from its expected value.
 
 This way, you can display outliers visually in terms of deviation from the expected value.
 
@@ -237,7 +237,7 @@ This approach effectively displays the severity of the outlier, because the spik
 
 ### How do I detect outliers in my log data?
 
-Aggregate a numeric field by `_timeslice`, then add `outlier <field>` after the aggregation. The query must include `timeslice` and an aggregating operator such as `count`, `min`, `max`, or `sum`.
+Aggregate a numeric field by `_timeslice`, then add `outlier <field>` after the aggregation. The query needs to include `timeslice` and an aggregating operator such as `count`, `min`, `max`, or `sum`.
 
 ### What are the default values for the outlier parameters?
 
@@ -247,9 +247,9 @@ The defaults are `window=10`, `threshold=3.0`, `consecutive=1`, and `direction=+
 
 An indicator (`<field>_indicator=1`) marks one data point outside the lower and upper boundaries. A violation (`<field>_violation=1`) is set when the number of consecutive indicators reaches the `consecutive` value.
 
-### Why does my outlier alert trigger one timeslice late?
+### Why does my outlier alert trigger one time slice late?
 
-The outlier operator ignores the most recent time bucket because it may contain incomplete data. An alert on `<field>_violation` changing to 1 therefore triggers one timeslice later.
+The `outlier` operator ignores the most recent time bucket because it may contain incomplete data. An alert on `<field>_violation` changing to 1 therefore triggers one time slice later.
 
 ### How do I find outliers separately for each host or user?
 

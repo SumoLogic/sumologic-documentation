@@ -7,7 +7,7 @@ description: Use the isReservedIP operator to check if an IPv4 address is reserv
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `isReservedIP` operator checks if an IPv4 address is reserved as defined by [RFC 5735](https://tools.ietf.org/html/rfc5735) and returns a boolean.
+The `isReservedIP` operator checks if an IPv4 address is reserved as defined by [RFC 5735](https://tools.ietf.org/html/rfc5735) and returns a Boolean.
 
 ## Syntax
 

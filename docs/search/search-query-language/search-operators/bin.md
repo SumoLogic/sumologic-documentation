@@ -7,7 +7,7 @@ description: Use the bin operator to assign numeric values to user-defined bins 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `bin` operator assigns output results to user defined bins. A bin is configured to hold a range of values that can be used for sorting results in a histogram and further aggregation. It is a quick and effective way to visualize the distribution of data.
+The `bin` operator assigns output results to user-defined bins. A bin is configured to hold a range of values that can be used for sorting results in a histogram and further aggregation. It is an effective way to visualize the distribution of data.
 
 ## Syntax
 
@@ -20,7 +20,7 @@ Where:
 * `<min>` is the lower boundary of the results as a floating point number. All data points with values less than the **min** are assigned to the first bin. **Optional**.
 * `<max>` is the upper boundary of the results as a floating point number. All data points with values more than the **max** are assigned to the last bin. **Optional**.
 
-### Output Fields
+### Output fields
 
 * `_bin_label` is the default alias field, which has a standard interval representation.
 * `_bin_lower` is the lower boundary of the bin interval.
