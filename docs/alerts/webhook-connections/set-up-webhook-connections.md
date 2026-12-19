@@ -7,7 +7,7 @@ description: Learn how to configure webhook connections in Sumo Logic to send al
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-:::info Prerequisite
+:::info Required permissions
 To create a webhook connection, you need the View Connections and Manage Connections [role capabilities](/docs/manage/users-roles/roles/role-capabilities). Contact your org administrator for assistance.
 :::
 

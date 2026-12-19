@@ -39,7 +39,7 @@ In Sumo Logic, scheduled searches send alerts to other tools via webhook connect
 
 ### Create a webhook
 
-:::note
+:::info Required permissions
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to create webhook connections.
 :::
 

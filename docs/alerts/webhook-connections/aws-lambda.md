@@ -63,7 +63,7 @@ If you're building an API Gateway to expose a Lambda function, you'll need to:
 
 ## Create a Webhook connection
 
-:::note
+:::info Required permissions
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities) to create webhook connections.
 :::
 
