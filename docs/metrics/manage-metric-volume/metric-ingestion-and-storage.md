@@ -8,7 +8,7 @@ This page has information about how Sumo Logic stores raw and rolled up metrics 
 
 ## Metric ingestion
 
-Sumo Logic stores metrics data points with timestamps that are within a window of -24 hours through +24 hours compared to the current time. Metrics data points with a timestamp outside this window will not be stored.
+Sumo Logic stores metrics data points with timestamps that are within a window of -24 hours through +24 hours compared to the current time. Metrics data points with a timestamp outside this window are not stored.
 
 
 ## Metric retention
@@ -48,4 +48,4 @@ Sumo Logic creates hourly rollups from the raw data point. The rollups look like
 13:00:00: {count=60, min=60, max=119, sum=5370, avg=89.5}
 ```
 
-30 days after collection of raw metric data, you can only access the hourly rollups. This means you'll be able to see the value of a statistic (`count`, `min`, `max`, `sum`, or `avg`) in particular hours but not in particular minutes, because the more granular data will not be available anymore.
+30 days after collection of raw metric data, you can only access the hourly rollups. This means you can see the value of a statistic (`count`, `min`, `max`, `sum`, or `avg`) in particular hours but not in particular minutes, because the more granular data is no longer available.

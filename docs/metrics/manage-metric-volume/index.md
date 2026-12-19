@@ -9,7 +9,7 @@ This guide has information about how Sumo Logic ingests and saves metric data, s
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper">
 <div className="box smallbox card">
@@ -33,7 +33,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/metrics/manage-metric-volume/metric-throttling')}><img src={useBaseUrl('img/icons/cloud/performance.png')} alt="Performance icon" width="40"/><h4>Metric Throttling</h4></a>
-  <p>Get information on how Sumo Logic throttles metric when metrics ingestion exceeds your DPM limit.</p>
+  <p>Get information on how Sumo Logic throttles metrics when metrics ingestion exceeds your DPM limit.</p>
   </div>
 </div>
 <div className="box smallbox card">

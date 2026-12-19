@@ -14,7 +14,7 @@ The `pct` operator calculates, at each timestamp, the nth percentile of values o
 pct(DOUBLE) [by FIELD [, FIELD, ...]]
 ```
 
-Where `DOUBLE` is floating point number between 0.0 and 100.0, both inclusive.
+Where `DOUBLE` is a floating-point number between 0.0 and 100.0, both inclusive.
 
 ## Examples
 

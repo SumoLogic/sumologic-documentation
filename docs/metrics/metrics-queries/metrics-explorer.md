@@ -23,8 +23,8 @@ You can use Terraform to provide a metrics search with the [`sumologic_metrics_s
 The Metrics Search appears when you open a new metrics tab. The page
 has two modes:
 
-* **Basic**. Basic mode provides a query builder UI: you can construct metric queries by selecting metadata fields, dimensions, metrics, and operators from pull-down lists. This makes it easier to create your search scope and to apply operators to the metrics that are returned. You’ll still want to understand the functionality of [metric operators](/docs/metrics/metrics-operators), but the Metrics Search helps you by prompting you with a list of available operators, and after you choose an operator, the options or qualifiers that the operator supports.
-* **Advanced**. In advanced mode, you can enter free-form metric queries. You can enter your entire query manually, but advanced mode will also prompt you with pull-down lists of metadata fields, dimensions, metrics, and operators.
+* **Basic**. Basic mode provides a query builder UI: you can construct metric queries by selecting metadata fields, dimensions, metrics, and operators from dropdown lists. This makes it easier to create your search scope and to apply operators to the metrics that are returned. You still want to understand the functionality of [metric operators](/docs/metrics/metrics-operators), but the Metrics Search helps you by prompting you with a list of available operators, and after you choose an operator, the options or qualifiers that the operator supports.
+* **Advanced**. In advanced mode, you can enter free-form metric queries. You can enter your entire query manually, but advanced mode also prompts you with dropdown lists of metadata fields, dimensions, metrics, and operators.
 
 If your query supports basic mode, you can freely move between basic and advanced mode to build and run your query.
 
@@ -34,7 +34,7 @@ When you open a new Metrics tab, it is displayed in basic mode. You can switch t
 
 If you use the advanced mode to build complex metrics, you can convert it to basic mode by selecting the option. If the query cannot support basic mode, you receive a message informing you "Your query cannot be switched to basic mode."
 
-Example of queries that *will not* convert:
+Example of queries that *do not* convert:
 
 * `metric=CPU_Sys _sourceCategory=autocomplete | bottomk (5, avg + 3 * stddev)` This query is not supported because `bottomk` in basic mode only supports simple aggregators such as `avg` or `count`. It does not support arbitrary formulas.
 * `(metric=CPU_Sys OR metric=CPU_Idle) _sourceCategory=autocomplete` This query is not supported because basic mode does not support logical `OR` for the selector part of the query.
@@ -45,9 +45,9 @@ When converted, the filters convert allowing you to select and modify, make diff
 
 ### View metrics query history
 
-Every query run by a user is saved in query history (both incorrect and correct queries). You can use the metrics query history to find your previous metric queries. Both those run in the Metrics tab and the dashboard panels. Queries as saved and stored in user settings, just like information on hidden columns for Preview Table and open tabs.
+Every query run by a user is saved in query history (both incorrect and correct queries). You can use the metrics query history to find your previous metric queries. Both those run in the Metrics tab and the dashboard panels. Queries are saved and stored in user settings, just like information on hidden columns for Preview Table and open tabs.
 
-When you select a query from the list, it is updated for a query row where you opened query history dropdown. Selected queries from the list are adjusted to the current query editor mode selected by the user. For example, if you are in basic mode and the query was run before in advanced mode, the user interface will adjust to basic mode.
+When you select a query from the list, it is updated for a query row where you opened query history dropdown. Selected queries from the list are adjusted to the current query editor mode selected by the user. For example, if you are in basic mode and the query was run before in advanced mode, the user interface adjusts to basic mode.
 
 :::note
 If the query editor mode cannot be adjusted, it is changed to advanced mode so that it can handle queries from history. It is possible to run queries which were used with parameters/template variables.
@@ -55,7 +55,7 @@ If the query editor mode cannot be adjusted, it is changed to advanced mode so t
 
 ## Metrics Browser
 
-The **Metrics Browser** pane provides a clear and searchable view of all available metrics, including their associated dimensions and values. This allows you to build accurate queries without relying on guesswork, trial-and-error, or broad data scans.
+The **Metrics Browser** pane provides a clear and searchable view of all available metrics, including their associated dimensions and values. This lets you build accurate queries without relying on guesswork, trial-and-error, or broad data scans.
 
 By displaying only the dimension values relevant to your current selections, the pane helps you refine queries efficiently and avoid unnecessary data exploration. This reduces troubleshooting time, improves query precision, and can help optimize data usage. With contextual filtering and guided selection, you can construct metric queries more quickly and confidently.
 
@@ -95,12 +95,12 @@ For a single metrics query row, Sumo Logic limits the number of input time serie
 
     <img src={useBaseUrl('img/metrics/click-in-metrici-area.png')} alt="Select metric" style={{border: '1px solid gray'}} width="800" />
 
-1. Click the **Filters** field. A list of metadata fields and metric dimensions appears. Scroll through the list, or begin typing to dynamically narrow the list. Click a field or dimension. In the screenshot below, we clicked the `_sourceCategory` metadata field. A dropdown list of values for the selected item appears.
+1. Click the **Filters** field. A list of metadata fields and metric dimensions appears. Scroll through the list, or begin typing to dynamically narrow the list. Click a field or dimension. In this example, we clicked the `_sourceCategory` metadata field. A dropdown list of values for the selected item appears.
 
     <img src={useBaseUrl('img/metrics/filter-values.png')} alt="Filter values" style={{border: '1px solid gray'}} width="800" />
 
-1. Scroll through the list, or begin typing to dynamically narrow the list. Click the desired value. The **Filter** field now contains the key-value pair you selected. You can click a filter setting to edit it. You can preface a filter value with and exclamation point (!) to NOT the value.
-1. As desired, repeat the previous steps to add additional filters to the query. 
+1. Scroll through the list, or begin typing to dynamically narrow the list. Click the desired value. The **Filter** field now contains the key-value pair you selected. You can click a filter setting to edit it. You can preface a filter value with an exclamation point (!) to NOT the value.
+1. As needed, repeat the previous steps to add additional filters to the query. 
 1. When you are ready to run your query, click the run button: <img src={useBaseUrl('img/metrics/run-button.png')} alt="Run button" style={{border: '1px solid gray'}} width="50" />
 1. The metrics returned by your query appear in the **Time Series Table**.
 
@@ -110,7 +110,7 @@ For a single metrics query row, Sumo Logic limits the number of input time serie
 
     <img src={useBaseUrl('img/metrics/query-visualization.png')} alt="Metrics search results in a chart" style={{border: '1px solid gray'}} width="800" />
 
-1. If you want to apply an operator, click **Add Operator** to the right of the **Filters** field. A list of metric operators appears. Note that when you hover over an operator, a tool tip displays the [advanced mode](#switch-betweenbasic-and-advancedmode) syntax and a description of the operator.
+1. If you want to apply an operator, click **Add Operator** to the right of the **Filters** field. A list of metric operators appears. Note that when you hover over an operator, a tooltip displays the [advanced mode](#switch-betweenbasic-and-advancedmode) syntax and a description of the operator.
 
     <img src={useBaseUrl('img/metrics/delta-hover.png')} alt="Add operator" style={{border: '1px solid gray'}} width="400" />
 
@@ -118,11 +118,11 @@ For a single metrics query row, Sumo Logic limits the number of input time serie
 
     <img src={useBaseUrl('img/metrics/results-with-operator.png')} alt="Results with operator" style={{border: '1px solid gray'}} width="800" />
 
-1. Apply additional operators to the query, as desired. 
+1. Apply additional operators to the query, as needed.
 
 ## Set warning and critical thresholds
 
-For some chart types, you can use the **Thresholds** tab in the **Display Settings** panel to define warning and critical thresholds. The **Thresholds** tab is available in the Chart view for a Time Series panel, and for these  chart types for categorical panels: Line, Area, Bar, Column, and Table.
+For some chart types, you can use the **Thresholds** tab in the **Display Settings** panel to define warning and critical thresholds. The **Thresholds** tab is available in the Chart view for a Time Series panel, and for these chart types for categorical panels: Line, Area, Bar, Column, and Table.
 
 **To set threshold values**
 
@@ -136,9 +136,9 @@ For some chart types, you can use the **Thresholds** tab in the **Display Settin
     * **less than or equal**. Any value less than or equal to the value you specify will violate the threshold.
     * **includes.** Any value between the two values you specify will violate the threshold.
     * **excludes**. Every value NOT between the two values you specify will violate the threshold.
-5. Threshold bands appear on the chart. The red band shows the Critical threshold, the yellow band is Warning. The chart type in the screenshot below is a line chart. For other chart types, the threshold visualization may vary. For example, in bar and column charts, the bars and columns are shaded yellow, red, and green  in accordance with the thresholds defined. The critical threshold has higher priority than the warning threshold. If the thresholds you define overlap, only the Critical shading (red) is applied to the overlapping area. fill-green.png
+5. Threshold bands appear on the chart. The red band shows the Critical threshold, the yellow band is Warning. The chart type in the screenshot is a line chart. For other chart types, the threshold visualization may vary. For example, in bar and column charts, the bars and columns are shaded yellow, red, and green  in accordance with the thresholds defined. The critical threshold has higher priority than the warning threshold. If the thresholds you define overlap, only the Critical shading (red) is applied to the overlapping area.
 6. If you toggle the **Fill remaining area as green** option, the portion of the chart with no thresholds is shaded in green. <br/><img src={useBaseUrl('img/metrics/fill-green.png')} alt="Fill remaining area as green" style={{border: '1px solid gray'}} width="800" />
-7. If you toggle the **Highlight Violations** option, the horizontal threshold shading is removed. Instead you’ll see vertical red and yellow highlighting in the timelices where those thresholds were violated. <br/> <img src={useBaseUrl('img/metrics/highlight-mode.png')} alt="Highlight violations" style={{border: '1px solid gray'}} width="800" />
+7. If you toggle the **Highlight Violations** option, the horizontal threshold shading is removed. Instead, you see vertical red and yellow highlighting in the time slices where those thresholds were violated. <br/> <img src={useBaseUrl('img/metrics/highlight-mode.png')} alt="Highlight violations" style={{border: '1px solid gray'}} width="800" />
 
 ## Add another metric query
 
@@ -154,7 +154,7 @@ To add an additional query:
 ## Join metric queries
 
 :::note
-Metric query joins are only supported in advanced mode. The instructions below show how to switch to advanced mode and enter a join query.
+Metric query joins are only supported in advanced mode. The following instructions show how to switch to advanced mode and enter a join query.
 :::
 
 You can perform basic math operations (+, -, \*, /) on two or more metrics queries, and use an additional query to apply an operation to the results of the other queries. For example, in the metric query tab below, the two queries return the incoming and outgoing network bytes.
@@ -199,7 +199,7 @@ between basic and advanced anytime.
 ## Duplicate a metric query
 
 1. Select **Duplicate Query** from the more options menu. <br/><img src={useBaseUrl('img/metrics/duplicate-query.png')} alt="Duplicate query" style={{border: '1px solid gray'}} width="150" />
-1. Your query will be copied to a new row in the query builder area.
+1. Your query is copied to a new row in the query builder area.
 
 ## Tailoring charts
 
@@ -212,16 +212,16 @@ To add a metric chart to a dashboard, click the **Add to Dashboard** button in t
 
 ## Metrics Search FAQs
 
-Below are some FAQs about the Metrics Search.
+Following are some FAQs about the Metrics Search.
 
 ### What value does Metrics Search provide?
 
-The Metrics Search gives you more visualization types and makes your metrics easier to  discover. Metrics Search provides the same visualizations available in dashboards, from tables and category charts, to time series charts and honeycomb visualizations. The Metrics Search has richer and more comprehensive autocomplete support, providing suggestions for even high cardinality queries. The structured query builder approach also makes the metrics experience friendlier to infrequent and inexperienced metrics users.
+The Metrics Search gives you more visualization types and makes your metrics easier to discover. Metrics Search provides the same visualizations available in dashboards, from tables and category charts, to time series charts and honeycomb visualizations. The Metrics Search has richer and more comprehensive autocomplete support, providing suggestions for even high cardinality queries. The structured query builder approach also makes the metrics experience friendlier to infrequent and inexperienced metrics users.
 
 ### Can I put logs and metrics on the same panel in the Metrics Search?
 
-Yes you can. The experience is consistent with the dashboards experience and has the same features.
+Yes, you can. The experience is consistent with the dashboards experience and has the same features.
 
 ### How does autocomplete work when searching metrics?
 
-Autocomplete in the Metrics Search works by taking what you type and looking for tokenized prefixes that match your input. We tokenize based on spaces, underscores, hyphens, and a variety of other special characters. For example, assume you have a metric `metric_this_is`. If you enter `is` in the **Metric** field, Sumo Logic will suggest `metric_this_is` because `is` is a token in the metric. Similarly, entering `met` will result in the same recommendation because `met` is a prefix for the token `metric`. However, if you enter `ric`, we will not suggest `metric_this_is` because `ric` is not a prefix of any of the tokens in token in that metric name. 
+Autocomplete in the Metrics Search works by taking what you type and looking for tokenized prefixes that match your input. We tokenize based on spaces, underscores, hyphens, and a variety of other special characters. For example, assume you have a metric `metric_this_is`. If you enter `is` in the **Metric** field, Sumo Logic suggests `metric_this_is` because `is` is a token in the metric. Similarly, entering `met` results in the same recommendation because `met` is a prefix for the token `metric`. However, if you enter `ric`, we do not suggest `metric_this_is` because `ric` is not a prefix of any of the tokens in that metric name. 

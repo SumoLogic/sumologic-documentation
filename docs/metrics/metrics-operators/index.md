@@ -13,7 +13,7 @@ Want every operator in one place? <a href={useBaseUrl('files/metrics-operators-c
 
 ## Guide contents
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper">
 <div className="box smallbox card">

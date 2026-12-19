@@ -37,12 +37,12 @@ The following PromQL query measures the 99th quantile of the `apiserver_request_
 histogram_quantile(0.99, rate(apiserver_request_latencies_bucket{}[5m]))
 ```
 
-It would be written in Sumo Logic as:
+It is written in Sumo Logic as:
 
 ```metrics
 metric=apiserver_request_latencies_bucket | quantize using max | delta | histogram_quantile(0.99)
 ```
 
 :::note
-You must include the `quantize` and `delta` operators to get the same results as the PromQL query would produce.
+You need to include the `quantize` and `delta` operators to get the same results as the PromQL query would produce.
 :::

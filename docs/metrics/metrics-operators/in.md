@@ -22,7 +22,7 @@ Where:
 
 
 ## Examples
-This example will match time series in which the value of the `dimX` field is one of the strings in the array enclosed in parentheses.
+This example matches time series in which the value of the `dimX` field is one of the strings in the array enclosed in parentheses.
 
 ```metrics
 metric=CPU_Total dimX=(123, 345, 567)

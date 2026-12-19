@@ -17,10 +17,10 @@ Sumo Logic also disables a logs-to-metrics rule that generates too many time ser
 
 ## Global metric ingestion limit
 
-Sumo Logic imposes a global limit across all of the  metric sources in your account:
+Sumo Logic imposes a global limit across all of the metric sources in your account:
 
-* 50M unique time series per week, for metrics with long term retention
-* 100M unique time series per week, for metrics with short term retention
+* 50M unique time series per week, for metrics with long-term retention
+* 100M unique time series per week, for metrics with short-term retention
 
 The storage is based on the metrics retention period, which you can control using [Metrics Transformation Rules](/docs/metrics/metrics-transformation-rules/).
 
@@ -30,8 +30,8 @@ When you approach one of these limits, Sumo Logic generates a health event and w
 
 The health event and audit message are generated when your metric ingestion reaches these levels:
 
-* 35M unique time series per week, for metrics with long term retention
-* 70M unique time series per week, for metrics with short term retention
+* 35M unique time series per week, for metrics with long-term retention
+* 70M unique time series per week, for metrics with short-term retention
 
 The health event is named [`HighCardinalityMetricsDetected`](https://service.sumologic.com/audit/docs/#operation/getHighCardinalityMetricsDetected). 
 
@@ -61,16 +61,16 @@ Following is an example of the message written to the system event index:
 
 When your metric cardinality across your sources drops to 80% of the global limit, all of the disabled sources are re-enabled. The thresholds for re-enabling the sources are:
 
-* 40M unique time series per week, for metrics with long term retention
-* 80M unique time series per week, for metrics with short term retention
+* 40M unique time series per week, for metrics with long-term retention
+* 80M unique time series per week, for metrics with short-term retention
 
 ## High cardinality dimensions are dropped
 
-If a metric source has produced more than 5000 unique values for a dimension within the last 12 hours, or 100K unique values for metrics with short term retention, the dimension will be dropped. 
+If a metric source has produced more than 5,000 unique values for a dimension within the last 12 hours, or 100K unique values for metrics with short-term retention, the dimension is dropped. 
 
 This limit does not apply to AWS CloudWatch metrics, AWS XRay metrics, or Host Metrics. 
 
-This limit does not apply to the Kubernetes dimensions, Docker dimensions, or the built-in metadata fields listed below:
+This limit does not apply to the Kubernetes dimensions, Docker dimensions, or the built-in metadata fields listed here:
 
 * `metric`
 * `pod`
@@ -122,7 +122,7 @@ Following is an example of the message written to the system event index:
 
 ## Why Sumo Logic disables a metrics source 
 
-Too many unique time series can occur with metrics whose names contain dynamically-generated strings, for example, a timestamp. This is sometimes the case with Graphite metrics. Similarly, Dropwizard metric names sometimes contain names of threads. With dynamically-generated metric names, a new time series is created with each new name. When this happens, the total number of time series can be subjected to unbounded growth over time. And the time series are typically of little use, given their ephemeral nature.
+Too many unique time series can occur with metrics whose names contain dynamically generated strings, for example, a timestamp. This is sometimes the case with Graphite metrics. Similarly, Dropwizard metric names sometimes contain names of threads. With dynamically generated metric names, a new time series is created with each new name. When this happens, the total number of time series can be subjected to unbounded growth over time. And the time series are typically of little use, given their ephemeral nature.
 
 In the case of EC2 CloudWatch metrics, Amazon’s metric naming convention causes a new time series to be created for each EC2 instance.
 

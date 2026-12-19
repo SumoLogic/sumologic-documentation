@@ -27,11 +27,11 @@ When you run a metric query, Sumo Logic divides up your metric query time range 
 metric=CPU_Idle | quantize to 15m
 ```
 
-Sumo Logic divides your time range into 15 minute buckets.
+Sumo Logic divides your time range into 15-minute buckets.
 
-For each bucket, Sumo Logic uses a rollup type, described below, to aggregate the values of all the data points in the bucket. The aggregated values are displayed in your metric visualization or processed further in the pipeline.
+For each bucket, Sumo Logic uses a rollup type, described in the following section, to aggregate the values of all the data points in the bucket. The aggregated values are displayed in your metric visualization or processed further in the pipeline.
 
-By default, Sumo Logic uses the `avg` rollup type. You can specify another rollup type by using the `quantize` operator, as described in [Quantize with rollup type specified](/docs/metrics/introduction/metric-quantization#quantize-with-rollup-type-specified) below.
+By default, Sumo Logic uses the `avg` rollup type. You can specify another rollup type by using the `quantize` operator, as described in [Quantize with rollup type specified](/docs/metrics/introduction/metric-quantization#quantize-with-rollup-type-specified) in the following section.
 
 
 #### Rollup types
@@ -51,13 +51,13 @@ Sumo Logic quantizes metrics upon ingestion and at query time.
 
 ### Quantization at ingestion
 
-Upon ingestion, Sumo Logic quantizes raw metric data points to one hour resolutions for all rollup types: `avg`, `min`, `max`, `sum`, `count`, and `rate`. This data is stored in one hour rollup tables in Sumo Logic. The raw data is stored in a table referred to as the baseline table. For information about retention times, see [Metric Ingestion and Storage](/docs/metrics/manage-metric-volume/metric-ingestion-and-storage).
+Upon ingestion, Sumo Logic quantizes raw metric data points to one-hour resolutions for all rollup types: `avg`, `min`, `max`, `sum`, `count`, and `rate`. This data is stored in one-hour rollup tables in Sumo Logic. The raw data is stored in a table referred to as the baseline table. For information about retention times, see [Metric Ingestion and Storage](/docs/metrics/manage-metric-volume/metric-ingestion-and-storage).
 
 ### Automatic quantization at query time
 
-This section describes how Sumo Logic quantizes metrics when you run a metric query without specifying quantization interval.
+This section describes how Sumo Logic quantizes metrics when you run a metric query without specifying a quantization interval.
 
-If you do not use the `quantize to INTERVAL` in your metric query, Sumo Logic automatically determines an optimal quantization interval, based on the age of the data you are querying and the query time range. The quantization interval is shown at the top of the metric query tab.
+If you do not use `quantize to INTERVAL` in your metric query, Sumo Logic automatically determines an optimal quantization interval, based on the age of the data you are querying and the query time range. The quantization interval is shown at the top of the metric query tab.
 
 
 <img src={useBaseUrl('img/metrics/quantization-query-time.png')} alt="metrics" />
@@ -65,20 +65,20 @@ If you do not use the `quantize to INTERVAL` in your metric query, Sumo Logic au
 
 The age of the metrics in the time range governs the minimum quantization interval (based on what rollups are available for the query time range). Sumo Logic retains only the last 30 days of raw metric data. So, when you query metrics that are more than 30 days old, Sumo Logic must quantize the data to at least 1 hour, because that’s the minimum resolution rollup available given the age of the data.
 
-If you want, you can override the automatic quantization interval. In the Metrics Search’s basic mode you can set the quantization interval in the row creator in the UI. In advanced mode, use the `quantize` operator and specify the interval that fits your need.
+If you want, you can override the automatic quantization interval. In basic mode in the Metrics Search, you can set the quantization interval in the row creator in the UI. In advanced mode, use the `quantize` operator and specify the interval that fits your need.
 
-Sumo Logic sets the actual quantization interval to be as close to your selection as possible. If it is not possible to set the actual interval to the targeted interval—typically because too many buckets would be produced to reasonably show on the chart—Sumo Logic displays a message like the following:
+Sumo Logic sets the actual quantization interval to be as close to your selection as possible. If it is not possible to set the actual interval to the targeted interval (typically because too many buckets would be produced to reasonably show on the chart), Sumo Logic displays a message like the following:
 
 <img src={useBaseUrl('img/metrics/quantization-warning.png')} alt="metrics" />
 
-Sumo Logic will never decrease the quantization interval that you specify. We’ll either use that interval, or increase it as appropriate.
+Sumo Logic will never decrease the quantization interval that you specify. We either use that interval, or increase it as appropriate.
 
 
 #### How Sumo Logic chooses rollup table and quantization interval
 
-If you do not specify a rollup type in your query, Sumo Logic will run the query using the `avg` rollup.
+If you do not specify a rollup type in your query, Sumo Logic runs the query using the `avg` rollup.
 
-The table below shows how Sumo Logic selects a quantization interval based on query time range, in the case that you do not specify those options explicitly using the `quantize` operator.
+The following table shows how Sumo Logic selects a quantization interval based on query time range, in the case that you do not specify those options explicitly using the `quantize` operator.
 
 | Query time range | Default quantization interval |
 |:---|:---|
@@ -108,24 +108,24 @@ Specifying rollup type and quantization interval is optional for the `quantize` 
 
 #### Quantize with rollup type specified  
 
-To specify the rollup type for quantization, include the `quantize` operator as the first operator in your query (immediately after the selector), and specify the rolloup type with the `using` clause. For example, given this query:
+To specify the rollup type for quantization, include the `quantize` operator as the first operator in your query (immediately after the selector), and specify the rollup type with the `using` clause. For example, given this query:
 
 ```metrics
 metric=CPU_Idle | quantize to 15m using sum
 ```
 
-Sumo Logic will quantize to the `sum` rollup type.
+Sumo Logic quantizes to the `sum` rollup type.
 
-Also, you can skip specifying target quantization interval:
+Also, you can skip specifying the target quantization interval:
 
 ```metrics
 metric=CPU_Idle | quantize using max
 ```
 
-In this case, Sumo Logic will automatically determine appropriate quantization interval and quantize to the `max` rollup type.
+In this case, Sumo Logic automatically determines an appropriate quantization interval and quantizes to the `max` rollup type.
 
 :::note
-If the `quantize` operator in your query is preceded by another metrics operator, a rollup type you specify with `using` will be ignored. It will not be applied at the selector level.
+If the `quantize` operator in your query is preceded by another metrics operator, a rollup type you specify with `using` is ignored. It is not applied at the selector level.
 :::
 
 #### Quantize with no rollup type specified  
@@ -138,4 +138,4 @@ For example, given this query:
 metric=CPU_Idle | quantize to 15m
 ```
 
-15-minute interval and `avg` rollup will be used.
+15-minute interval and `avg` rollup are used.

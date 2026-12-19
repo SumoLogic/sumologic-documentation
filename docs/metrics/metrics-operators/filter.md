@@ -6,7 +6,7 @@ description: Use the filter metrics operator to limit results returned by a metr
 ---
 
 :::note
-The functionality provided by the `filter` operator has been incorporated into the `where` operator. We recommend the use of `where` over `filter`, because `filter` will be deprecated in the future. For more information, see [`where` Metrics Operator](/docs/metrics/metrics-operators/where/).
+The functionality provided by the `filter` operator has been incorporated into the `where` operator. We recommend using `where` over `filter`, because `filter` will be deprecated in the future. For more information, see [`where` Metrics Operator](/docs/metrics/metrics-operators/where/).
 :::
 
 You can use the `filter` operator to limit the results returned by a metric query. There are several ways you can restrict results. You can apply an aggregation function, such as `avg`, to a time series. You can also filter based on how many times the value of individual data points meet a value condition over a particular duration.
@@ -89,7 +89,7 @@ metric=CPU_User | filter latest > 50
 Return only the time series in which all data points during the last 5 minutes of the query time range have a value greater than 3. 
 
 :::note
-There must be a least one data point in the last 5 minutes of the time range for this to be valid.
+There needs to be at least one data point in the last 5 minutes of the time range for this to be valid.
 :::
 
 ```metrics
@@ -117,7 +117,7 @@ metric=CPU_User | filter _value > 3 all any 5m
 Return only the time series that have only values greater than 3 for the first 5 minutes of the query time range. 
 
 :::tip
-There must be a least one data point in the first 5 minutes of the time range for this to be valid.
+There needs to be at least one data point in the first 5 minutes of the time range for this to be valid.
 :::
 
 ```metrics

@@ -6,7 +6,7 @@ description: Use the quantize metrics operator to control quantization behavior 
 ---
 
 
-You can use the `quantize` operator to control the Sumo Logic’s quantization behavior, which is described in detail in [Metrics Quantization](/docs/metrics/introduction/metric-quantization/).
+You can use the `quantize` operator to control Sumo Logic’s quantization behavior, which is described in detail in [Metrics Quantization](/docs/metrics/introduction/metric-quantization/).
 
 You can specify:
 * The size of the time buckets across which Sumo Logic aggregates your metrics. If you do not specify a quantization interval, Sumo Logic determines an optimum size for time buckets, as described in [Automatic quantization at query time](/docs/metrics/introduction/metric-quantization/#automatic-quantization-at-query-time).  
@@ -26,18 +26,18 @@ where:
 * At least one of the `to INTERVAL` or `using ROLLUP` clauses needs to be present.
 
 :::note
-To apply the quantization directly to the selector, `quantize` has to follow the selector immediately. Otherwise, it will work on top of whatever has been returned by the previous step.
+To apply the quantization directly to the selector, `quantize` has to follow the selector immediately. Otherwise, it works on top of whatever has been returned by the previous step.
 :::
 
 :::note
-In the Metrics Search, you must [switch to advanced mode](/docs/metrics/metrics-queries/metrics-explorer/#switch-betweenbasic-and-advancedmode) to enter the `drop last` option.
+In the Metrics Search, you need to [switch to advanced mode](/docs/metrics/metrics-queries/metrics-explorer/#switch-betweenbasic-and-advancedmode) to enter the `drop last` option.
 :::
 
 ## Examples 
 
 ### Set time bucket size
 
-The `quantize` clause in this metric query sets the time bucket size to 5 minutes. Sumo Logic will aggregate the metrics in each time bucket using the default rollup type, `avg`. 
+The `quantize` clause in this metric query sets the time bucket size to 5 minutes. Sumo Logic aggregates the metrics in each time bucket using the default rollup type, `avg`. 
 
 ```metrics
 _sourceCategory=hostmetrics | quantize to 5m
@@ -45,7 +45,7 @@ _sourceCategory=hostmetrics | quantize to 5m
 
 ### Set time bucket size and rollup type
 
-The `quantize` clause in this metric query sets the time bucket size to 10 minutes, and specifies the `max` rollup type. Sumo Logic will take maximum of the metric values in each 10 minute time bucket and return that value.
+The `quantize` clause in this metric query sets the time bucket size to 10 minutes, and specifies the `max` rollup type. Sumo Logic takes the maximum of the metric values in each 10-minute time bucket and return that value.
 
 ```metrics
 metric=CPU_User cluster=kafka | quantize to 10m using max
@@ -53,7 +53,7 @@ metric=CPU_User cluster=kafka | quantize to 10m using max
 
 ### Set time bucket size, rollup type, and drop last 
 
-The `quantize` clause in this metric query sets the time bucket size to 10 minutes, and specifies the `max` rollup type. Sumo Logic will take maximum of the metric values in each 10 minute time bucket and return that value. If the last time bucket ends after the end of the query time range, that bucket is dropped.
+The `quantize` clause in this metric query sets the time bucket size to 10 minutes, and specifies the `max` rollup type. Sumo Logic takes the maximum of the metric values in each 10-minute time bucket and return that value. If the last time bucket ends after the end of the query time range, that bucket is dropped.
 
 ```metrics
 metric=CPU_User cluster=kafka | quantize to 10m using max drop last
@@ -61,7 +61,7 @@ metric=CPU_User cluster=kafka | quantize to 10m using max drop last
 
 ### Omit time bucket size
 
-In this example we omit the `to INTERVAL` part of the query and let Sumo Logic determine appropriate quantization interval according to [How Sumo Logic chooses rollup table and quantization interval](/docs/metrics/introduction/metric-quantization/#quantization-at-ingestion). `max` rollup type will be used to aggregate the metrics in each time bucket.
+In this example we omit the `to INTERVAL` part of the query and let Sumo Logic determine an appropriate quantization interval according to [How Sumo Logic chooses rollup table and quantization interval](/docs/metrics/introduction/metric-quantization/#quantization-at-ingestion). `max` rollup type is used to aggregate the metrics in each time bucket.
 
 ```metrics
 metric=CPU_User cluster=kafka | quantize using max

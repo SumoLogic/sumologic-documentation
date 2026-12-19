@@ -7,7 +7,7 @@ description: Learn how to get started with metrics and create your first visuali
 
 import Iframe from 'react-iframe';
 
-The easiest way get started with metrics is to add a Host Metrics source, which allows you to collect data pertaining to the local installed collector host. 
+The easiest way to get started with metrics is to add a Host Metrics source, which lets you collect data pertaining to the local installed collector host. 
 
 :::note
 Metrics reported with a timestamp older than 24 hours ago or newer than 24 hours in the future from the time they are reported are dropped.
@@ -15,12 +15,12 @@ Metrics reported with a timestamp older than 24 hours ago or newer than 24 hours
 
 ## 1. Add a source to collect your data
 
-The easiest way get started with metrics is to add a [Host Metrics source](/docs/send-data/installed-collectors/sources/host-metrics-source/), which allows you to collect data pertaining to the local installed collector host.  
+The easiest way to get started with metrics is to add a [Host Metrics source](/docs/send-data/installed-collectors/sources/host-metrics-source/), which lets you collect data pertaining to the local installed collector host.  
 
-If you already have an installed collector, upgrade the collector to start ingesting Host Metrics.
+If you already have an installed collector, upgrade the collector to start ingesting host metrics.
 
 Other metrics source options are also available:
-* [**Amazon CloudWatch source for Metrics**](/docs/send-data/hosted-collectors/amazon-aws/amazon-cloudwatch-source-metrics/). Allows you to gather metrics data from an Amazon resource. First grant access to read the CloudWatch metrics, and then set up the Amazon CloudWatch source. 
+* [**Amazon CloudWatch source for Metrics**](/docs/send-data/hosted-collectors/amazon-aws/amazon-cloudwatch-source-metrics/). Lets you gather metrics data from an Amazon resource. First grant access to read the CloudWatch metrics, and then set up the Amazon CloudWatch source. 
 * [**Streaming Metrics source**](/docs/send-data/installed-collectors/sources/streaming-metrics-source/). Receives data in the Graphite, Carbon 2.0, and Prometheus format sent over a TCP or UDP socket.
 
 ## 2. Query and visualize your data
