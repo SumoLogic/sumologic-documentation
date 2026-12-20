@@ -62,7 +62,7 @@ Yes, you can search any log data that is still retained and searchable using the
 
 No. No results in your dashboards can mean that nothing has been identified by Intel 471 as a threat, verified or unverified.
 
-It could be a case-sensitivity issue. In Sumo Logic, the equal sign (`=`) and the not equal to sign (`!=`) conditions are case-sensitive. When you use them with Sumo Logic operators you may need to convert the string to which the condition is applied to upper or lower case. For more information, see [Using toLowerCase or toUpperCase with an equating condition](/docs/search/search-query-language/search-operators/tolowercase-touppercase/#using-tolowercaseor-touppercase-with-an-equating-condition).
+It could be a case-sensitivity issue. In Sumo Logic, the equal sign (`=`) and the not equal to sign (`!=`) conditions are case-sensitive. When you use them with Sumo Logic operators you may need to convert the string to which the condition is applied to upper or lower case. For more information, see [Using toLowerCase or toUpperCase with an equating condition](/docs/search/search-query-language/search-operators/tolowercase-touppercase/#using-tolowercase-or-touppercase-with-an-equating-condition).
 
 ### I found an IoC in VirusTotal (or any other third-party threat feed), but why can I not find that IoC in Intel 471 using the Sumo Logic lookup?
 

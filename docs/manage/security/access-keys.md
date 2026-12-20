@@ -91,7 +91,7 @@ All personal access keys created in the organization are displayed in the **Acce
 
 Unlike the [Personal Access Keys tab](#from-the-personal-access-keys-tab) (your own keys) or a [service account](#from-a-service-account) (a specific service account's keys), the **Access Keys** tab spans your entire organization: every personal and service account key created by anyone in your org. It's the central place to view and manage every key in the org, and administrators can also create new keys directly from here.
 
-:::note
+:::info Required permissions
 This tab is visible only to Administrators, or users with the [Manage Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities#security). Other users only see their own keys under [Personal Access Keys](#from-the-personal-access-keys-tab).
 :::
 
@@ -157,7 +157,7 @@ Administrators, or users with the **Manage Organization Settings** role capabili
 
 By default, Sumo Logic automatically deactivates access keys that have not been used for 30 days or more. However, you can adjust the number of days before deactivation. This extra security measure ensures forgotten keys cannot be used later to access your account.
 
-:::note
+:::info Required permissions
 This section is visible only to Administrators, or users with the **Manage Organization Settings** role capability.
 :::
 
@@ -169,7 +169,7 @@ To configure the access keys deactivation policy:
 
 By default, access keys are set to never expire. However, you can use the **Access Keys Expiration** policy to set access keys to expire after a set time period. Automatically expiring keys ensures they don't remain in use past your company's access key rotation rules.
 
-:::note
+:::info Required permissions
 This section is visible only to Administrators, or users with the **Manage Organization Settings** role capability.
 :::
 

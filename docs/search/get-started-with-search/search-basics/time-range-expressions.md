@@ -21,10 +21,10 @@ The last millisecond of the defined time range is not searched. For example, a
 
 Preset values are available to choose from, with **Last 15 Minutes** as the default start value and "now" being the implied end time. In cases where more control of the start and end time is required, you can type a time range expression directly into the time range field.
 
-Search time ranges use either the default timezone set in your web browser, or the [Default Timezone](../../../get-started/account-settings-preferences.md) setting on the **Preferences** page, if you have set it.
+Search time ranges use either the default time zone set in your web browser, or the [Default Timezone](../../../get-started/account-settings-preferences.md) setting on the **Preferences** page, if you have set it.
 
 :::note
-When you create a [Scheduled Search](/docs/alerts/scheduled-searches), the time range of the search that you save uses the time zone that is set for the Sumo Logic user interface at the time of saving. Changing the **Default Timezone** setting later does not automatically update existing Scheduled Searches or real-time alerts, so edit and save them again to apply the new time zone.
+When you create a [scheduled search](/docs/alerts/scheduled-searches), the time range of the search that you save uses the time zone that is set for the Sumo Logic user interface at the time of saving. Changing the **Default Timezone** setting later does not automatically update existing scheduled searches or real-time alerts, so edit and save them again to apply the new time zone.
 :::
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/time-range-expressions.png')} alt="Time range expressions" style={{border: '1px solid gray'}} width="300" />
@@ -48,7 +48,7 @@ Valid time multipliers are:
 
 Future time expressions (for example, **now to +15m**) are supported and will return results if timestamps for any collected data are set in the future.
 
-The table below contains examples of relative time-range expressions. 
+The following table contains examples of relative time range expressions. 
 
 | Relative Expression | Definition |
 | :-- | :-- |
@@ -70,7 +70,7 @@ There are many different ways to combine year, month, and days in an absolute ti
 If your browser is set to a locale that uses day/month/year format instead of month/day/year, dates in the Sumo Logic UI are presented in that format. Absolute time range expressions themselves must still use the mm/dd/yyyy slash format described in [General rules](#general-rules).
 :::
 
-The table below contains examples of absolute time-range expressions. 
+The following table contains examples of absolute time range expressions. 
 
 | Absolute Expression | Definition |
 | :-- | :-- |

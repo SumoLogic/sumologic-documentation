@@ -6,19 +6,19 @@ description: These suggested searches cover some of the most common scenarios fo
 ---
 
 
-These suggested searches cover some of the most common scenarios for monitoring Security, Audit, and Performance issues on a Linux server. You can enter these queries into the Search box as a starting baseline, and then customize the queries for your system.
+These suggested searches cover some of the most common scenarios for monitoring Security, Audit, and Performance issues on a Linux server. You can enter these queries into the search box as a starting baseline, and then customize the queries for your system.
 
-Be sure to [save your search](../search-basics/save-search.md) queries if you plan to run them often.
+[Save your search](../search-basics/save-search.md) queries if you plan to run them often.
 
-These are a few valuable search queries you can enter in the Search field when you want to discover details about your Cisco ASA traffic.
+These are a few valuable search queries you can enter in the search field when you want to discover details about your Cisco ASA traffic.
 
-The `_sourceCategory` fields shown in these sample queries are based on Sumo Logic's recommendations for [adding metadata to Sources](/docs/send-data/collection/edit-source.md). To reuse these queries, type the Category you entered for the relevant Source after `"_sourceCategory="` or use an asterisk wildcard (`*`) instead.
+The `_sourceCategory` fields shown in these sample queries are based on Sumo Logic's recommendations for [adding metadata to sources](/docs/send-data/collection/edit-source.md). To reuse these queries, type the category you entered for the relevant source after `"_sourceCategory="` or use an asterisk wildcard (`*`) instead.
 
-## Top Denied Sources
+## Top denied sources
 
 Returns the top sources that were denied.
 
-* Suggested Time Range: -1h
+* Suggested time range: -1h
 
 ```sumo
 _sourceCategory=*cisco*asa* AND ("denied" OR "Deny")
@@ -28,11 +28,11 @@ _sourceCategory=*cisco*asa* AND ("denied" OR "Deny")
 | limit 10
 ```
 
-## Top Denied Destinations
+## Top denied destinations
 
 Returns the top destinations that were denied.
 
-* Suggested Time Range: -1d
+* Suggested time range: -1d
 
 ```sumo
 _sourceCategory=*cisco*asa* AND ("denied" OR "Deny")
@@ -42,11 +42,11 @@ _sourceCategory=*cisco*asa* AND ("denied" OR "Deny")
 | limit 10
 ```
 
-## Top Sources with Outbound Connections
+## Top sources with outbound connections
 
 Returns the top sources with outbound connections by the number of connections.
 
-* Suggested Time Range: -1h
+* Suggested time range: -1h
 
 ```sumo
 _sourceCategory=*cisco*asa* AND "built outbound"
@@ -56,11 +56,11 @@ _sourceCategory=*cisco*asa* AND "built outbound"
 | limit 10
 ```
 
-## Top Internal Destinations
+## Top internal destinations
 
 Returns the top internal destinations by number of connections.
 
-* Suggested Time Range: -1h
+* Suggested time range: -1h
 
 ```sumo
 _sourceCategory=*cisco*asa* AND "built inbound"
@@ -71,11 +71,11 @@ _sourceCategory=*cisco*asa* AND "built inbound"
 | limit 10
 ```
 
-## Detected Attacks
+## Detected attacks
 
 Returns all attacks detected by the IPS.
 
-* Suggested Time Range: -15m; run as a scheduled search to return results only if number of messages is > 0
+* Suggested time range: -15m; run as a scheduled search to return results only if number of messages is > 0
 
 ```sumo
 _sourceCategory=*cisco*asa* ": ``ips``:" AND ("attack" OR "Proxied RPC Request" OR "buffer overflow" OR "IP Impossible Packet" OR "IP Fragments Overlap" OR "Fragmented ICMP Traffic" OR "Large ICMP Traffic" OR "TCP NULL flags" OR "TCP SYN+FIN flags" OR "TCP FIN only flags")

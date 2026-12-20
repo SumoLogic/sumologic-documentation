@@ -7,7 +7,7 @@ description: Learn how aggregating (group-by) functions work in Sumo Logic, incl
 
 Aggregating (group-by) functions evaluate messages and place them into groups. The `group` operator is used in conjunction with group-by functions.
 
-Only search results that have been aggregated using a group or aggregate operator can be placed on a dashboard panel. See [Chart Search Results](/docs/search/get-started-with-search/search-basics/chart-search-results) for information about charting.
+Only search results that have been aggregated using a group or aggregate operator can be placed on a dashboard panel. See [Chart search results](/docs/search/get-started-with-search/search-basics/chart-search-results) for information about charting.
 
 ## Overview
 
@@ -18,7 +18,7 @@ grouping_function by <fieldname>
 ```
 
 :::important
-The `withtime`, `most_recent`, and `least_recent` operators are not considered standalone operators; they are designed to only be used as an alternative to the [`first` and `last` operators](/docs/search/search-query-language/group-aggregate-operators/first-last) in auto refresh dashboards or any continuous query where first and last are not supported.
+The `withtime`, `most_recent`, and `least_recent` operators are not considered standalone operators; they are designed to be used only as an alternative to the [`first` and `last` operators](/docs/search/search-query-language/group-aggregate-operators/first-last) in auto refresh dashboards or any continuous query where `first` and `last` are not supported.
 :::
 
 By default, the ordering is not defined inside of groups created using a group-by expression. To order your results, use the [`sort`](/docs/search/search-query-language/search-operators/sort) operator.
@@ -42,7 +42,7 @@ For example, you cannot use:
 ... | avg(x + y) as average, sum(x+y) as total
 ```
 
-You would need to do that in two separate steps, such as:
+You need to do that in two separate steps, such as:
 
 ```sumo
 ... | x + y as z | avg(z) as average, sum(z) as total
@@ -54,7 +54,7 @@ In another example, you cannot use:
 avg(abs_latency)/1000/60 as avg_latency_min
 ```
 
-Instead, you'd need to use two separate lines:
+Instead, you need to use two separate lines:
 
 ```sumo
 avg(abs_latency_ms) as avg_latency_ms

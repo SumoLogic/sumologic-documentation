@@ -234,6 +234,18 @@ Subject matter expert guidance, best practices, and Sumo Logic-specific notes. R
 Links to training courses, certifications, and micro lessons.
 :::
 
+### Permissions callouts
+
+When readers need a specific role capability, role, or content permission to use a feature, state it in an `:::info` admonition titled `Required permissions`. Use this exact type and title, so that readers can spot access requirements on any page.
+
+```markdown
+:::info Required permissions
+To export search results, you need a [role](/docs/manage/users-roles) that grants you the Download Search Results capability.
+:::
+```
+
+Place the callout before the steps or content that need the permission. Keep unrelated information outside of it.
+
 ## Accessibility
 
 Sumo Logic documentation follows [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/) as its accessibility baseline.

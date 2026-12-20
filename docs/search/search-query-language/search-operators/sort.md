@@ -28,9 +28,9 @@ The `order` operator is synonymous with the `sort` operator. You can use them in
 ## Rules
 
 * Default sort order is descending.
-* Sorting is case sensitive with lower-case followed by upper-case.
+* Sorting is case-sensitive, with lowercase followed by uppercase.
 * To reverse the sort order to ascending, type a plus sign (+) before the field name you are sorting by. Alternatively, you can type **asc** after the field name.
-* To numerically sort, first [cast the field to a number](/docs/search/search-query-language/search-operators/manually-cast-data-string-number). Otherwise, the sort will be ordered as a text field.
+* To sort numerically, first [cast the field to a number](/docs/search/search-query-language/search-operators/manually-cast-data-string-number). Otherwise, the sort is ordered as a text field.
 
 ## Examples
 
@@ -66,4 +66,4 @@ which provides results like:
 
 <img src={useBaseUrl('img/reuse/query-search/sort_operator_example.png')} alt="Sort" style={{border: '1px solid gray'}} width="300" />
 
-For more information, see [Top](/docs/search/search-query-language/group-aggregate-operators/top) operator or [Limit](limit.md) operator.
+For more information, see the [top](/docs/search/search-query-language/group-aggregate-operators/top) operator or [limit](limit.md) operator.

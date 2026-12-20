@@ -28,20 +28,20 @@ Let's say that your product uses a variety of session IDs to track requests as t
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/trace_graphic.png')} alt="Trace graphic 4" width="800" />
 
-Imagine that an error happened at some point in the process, generating an error including "PROCESSING FAILED: webID=7F92. Starting from this information, we can use a trace operator in our query to following the chain of activity:
+Imagine that an error happened at some point in the process, generating an error including "PROCESSING FAILED: webID=7F92". Starting from this information, we can use a trace operator in our query to follow the chain of activity:
 
 ```sumo
 * | trace "ID=([0-9a-fA-F]{4})" "7F92" | where _raw matches "*ERROR*"
 ```
 
-This query tells trace how to identify the individual pieces of the chain, using the four-digit hexadecimal string following "ID=". Trace then scans incoming logs to connect the dots, building a chain based on IDs occurring together in the same log, starting from the value we supplied (7F92 in our example). So if trace observes a long, "Initiating requestID=082A for webID=7F92" it identifies the relationship between the webID we supplied with the requestID. Trace will continue to scan
+This query tells trace how to identify the individual pieces of the chain, using the four-digit hexadecimal string following "ID=". Trace then scans incoming logs to connect the dots, building a chain based on IDs occurring together in the same log, starting from the value we supplied (7F92 in our example). So if trace observes a log, "Initiating requestID=082A for webID=7F92" it identifies the relationship between the webID we supplied with the requestID. Trace continues to scan
 logs, building the chain of events. Log messages unrelated to these values are disregarded.
 
 ## Tracing forward and backward in time
 
-You can use a trace operator to trace events in the past or to track future events. In either case, a chain is built, finding links between log messages to determine activity based on whatever values you query. For our forward and backward trace operations, we're going to assume that a specific Windows computer has been compromised.
+You can use a trace operator to trace events in the past or to track future events. In either case, a chain is built, finding links between log messages to determine activity based on whatever values you query. For our forward and backward trace operations, we assume that a specific Windows computer has been compromised.
 
-We want to build a chain of events from the compromised host to try to determine the identity of the hacker. To do this, we will need to:
+We want to build a chain of events from the compromised host to try to determine the identity of the hacker. To do this, we need to:
 
 1. Identify the relevant login messages.
 1. Give the compromised host as the first value to match.

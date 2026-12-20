@@ -6,10 +6,10 @@ description: You can mark a saved search as a favorite on the Search page so it 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-On the Search page, you can mark a saved search as a favorite by clicking the star icon. When you save a search as a favorite, it will appear in the Library on the Favorites tab.
+On the **Search** page, you can mark a saved search as a favorite by clicking the star icon. When you save a search as a favorite, it appears in the **Library** on the **Favorites** tab.
 
 :::important
-A search must be saved to be marked as a favorite.
+You need to save a search before you can mark it as a favorite.
 :::
 
 There is a limit of 20 favorite items per user.
@@ -23,4 +23,4 @@ Mark a saved search as a favorite:
 
 1. Click the three-dot kebab icon and click **Favorite** from the provided options.<br/><img src={useBaseUrl('img/search/get-started-search/search-page/favorite-saved.png')} alt="Expanded JSON message" width="250"/>   
 
-    The saved search will now appear in the **Library** on the **Favorites** tab.
+    The saved search appears in the **Library** on the **Favorites** tab.
