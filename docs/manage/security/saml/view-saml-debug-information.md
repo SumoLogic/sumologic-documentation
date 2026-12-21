@@ -6,7 +6,7 @@ description: Learn how to use Debug Mode to troubleshoot SAML issues.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access the SAML page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **SAML**. You can also click the **Go To...** menu at the top of the screen and select **SAML**. 
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access the SAML page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **SAML**. You can also use the search bar at the top of the screen and enter **SAML**. 
  
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the SAML page, in the main Sumo Logic menu select **Administration > Security > SAML**. 
 
