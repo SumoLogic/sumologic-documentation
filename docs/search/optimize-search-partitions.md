@@ -85,7 +85,7 @@ The following example shows the routing expression for the three custom partitio
 <img src={useBaseUrl('img/search/optimize/routing-expression.png')} alt="Routing expression" width="700" />
 
 To [create a partition](/docs/manage/partitions/data-tiers/create-edit-partition/) named Dev:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Partitions**. You can also click the **Go To...** menu at the top of the screen and select **Partitions**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Partitions**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Partitions**. You can also use the search bar at the top of the screen and enter **Partitions**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Partitions**. 
 1. Click **Add Partition**.
 1. In the **Name** field, enter `Dev`.
 1. In the **Routing Expression** field enter `_sourceCategory=Dev`.
