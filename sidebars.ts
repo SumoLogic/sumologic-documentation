@@ -436,6 +436,7 @@ module.exports = {
                 'send-data/hosted-collectors/amazon-aws/aws-s3-source',
                 'send-data/hosted-collectors/amazon-aws/amazon-s3-audit-source',
                 'send-data/hosted-collectors/amazon-aws/aws-s3-scan-interval-sources',
+                'send-data/hosted-collectors/amazon-aws/log-file-discovery',
                 'send-data/hosted-collectors/amazon-aws/amazon-security-lake-source',
                 'send-data/hosted-collectors/amazon-aws/configure-your-aws-source-cloudformation',
                 'send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source',
