@@ -33,11 +33,14 @@ An ingest budget's capacity usage is logged in the Audit Index when the audit th
 
 ## Rules
 
+:::info Required permissions
+Ingest budgets require the Manage Ingest Budgets [role capability](/docs/manage/users-roles/roles/role-capabilities/#data-management).
+:::
+
 * There is a limit of 100 ingest budgets.
 * Bytes are calculated in base 2 (binary format, 1024 based).
 * Ingest Budgets do not affect [throttling](/docs/manage/ingestion-volume/log-ingestion/#log-throttling). 
 * [Traces](/docs/apm/traces) are not calculated and are not supported.
-* Ingest budgets require the Manage Ingest Budgets [role capability](/docs/manage/users-roles/roles/role-capabilities/#data-management).
 * Fields assigned with field extraction rules are not supported in the scope of an Ingest Budget.
 * `_budget` is a reserved keyword used by legacy ingest budgets. Do not use this reserved field when creating a new V2 ingest budget.
 * Data is not automatically recovered or ingested later once the capacity tracking is reset.

@@ -101,7 +101,7 @@ Once created, scheduled views are updated once per minute.
 
 The page has information about viewing information about the views/indexes configured for your organization.
 
-:::note
+:::info Required permissions
 Ensure you have **View Views** [role capability](/docs/manage/users-roles/roles/role-capabilities/) to view information about scheduled views.
 :::
 

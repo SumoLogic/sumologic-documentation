@@ -51,7 +51,11 @@ By default, everyone in your org can create custom agents. To control who can cr
 The setting is a toggle with two states:
 
 * **Off (default)**. Everyone in your org can create agents.
-* **On**. You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.
+* **On**. Only users with a specific capability can create a custom agent.
+
+  :::info Required permissions
+  You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.
+  :::
 
 #### Create a custom agent
 

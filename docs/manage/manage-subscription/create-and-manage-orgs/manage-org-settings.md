@@ -207,7 +207,9 @@ As an administrator, if you log out of a child organization with SSO enabled, th
 
 ### Enabling or disabling SSO
 
+:::info Required permissions
 Although anyone with the View Organizations role capability can access child organizations, only users with the [Manage Organizations role capability](/docs/manage/users-roles/roles/role-capabilities/#organizations) can enable or disable the SSO option.
+:::
 
 #### Enable SSO
 

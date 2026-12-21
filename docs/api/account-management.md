@@ -39,6 +39,6 @@ The Account Management API allows you to manage the custom subdomain for the URL
 
 :::
 
-:::note
+:::info Required permissions
 You do not require any capabilities to get overview of account status (/v1/account/status).
 :::
