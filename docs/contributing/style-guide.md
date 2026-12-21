@@ -240,7 +240,7 @@ When readers need a specific role capability, role, or content permission to use
 
 ```markdown
 :::info Required permissions
-To export search results, you need a [role](/docs/manage/users-roles) that grants you the Download Search Results capability.
+To export search results, you need a [role](/docs/manage/users-roles) that grants you the **Download Search Results** capability.
 :::
 ```
 

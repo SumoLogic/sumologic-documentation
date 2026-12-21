@@ -79,8 +79,9 @@ Click any connection row to open its panel for a detailed view and a list of too
     1. Click **Save**.
     The users and roles you add appear under **People with access**.<br/><img src={useBaseUrl('img/integrations/mcp-people-with-access.png')} alt="MCP people with access" style={{border: '1px solid gray'}} width="700" />
         :::info Required permissions
-        A connection with no access granted can be used only by users with the **Manage Integrations** permission. You need that permission to change access. You can set up access before you enable a server.
+        A connection with no access granted can be used only by users with the **Manage Integrations** permission. You need that permission to change access.
         :::
+        You can set up access before you enable a server.
 - **Make default**. Makes this connection the default and replaces the current default. The first connection you add is the default.
 - **Delete**. Deletes the connection. Review the confirmation message and click **Delete** to confirm the deletion.<br/><img src={useBaseUrl('img/integrations/delete-mcp.png')} alt="Delete MCP" style={{border: '1px solid gray'}} width="400" />
     - Deleting a connection removes the stored authorizations of its users. For per-user OAuth, the authorization of every user is revoked.
