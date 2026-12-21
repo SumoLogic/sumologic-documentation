@@ -2149,8 +2149,9 @@ module.exports = {
                       collapsed: true,
                       link: {type: 'doc', id: 'observability/aws/deploy-use-aws-observability/migration/cloudformation/index'},
                       items: [
-                        'observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-cloudformation',
-                        'observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-manual',
+                        'observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate',
+                        'observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate-zero-loss',
+                        'observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-manual',
                       ],
                     },
                     'observability/aws/deploy-use-aws-observability/migration/terraform/migration-strategy-v2x-to-v300-terraform',

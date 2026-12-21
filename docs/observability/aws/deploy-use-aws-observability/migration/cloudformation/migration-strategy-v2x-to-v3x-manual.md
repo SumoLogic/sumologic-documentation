@@ -1,5 +1,5 @@
 ---
-id: migration-strategy-v2x-to-v300-manual
+id: migration-strategy-v2x-to-v3x-manual
 title: Manually Migrate AWS Observability from v2.x to v3.0.0 using CloudFormation
 sidebar_label: Manual
 description: Step-by-step guide to manually migrate your AWS Observability CloudFormation stack from v2.x to v3.0.0.
@@ -22,7 +22,7 @@ This migration deletes your v2.x CloudFormation stack. Your Sumo Logic collector
 :::
 
 :::note
-- If you prefer an automated approach, see [Migrate AWS Observability from v2.x to v3.0.0 using the migration script](/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-cloudformation/).
+- If you prefer an automated approach, see [Migrate AWS Observability from v2.x to v3.0.0 using the migration script](/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate/).
 - Verify that Sumo Logic IPs are allowlisted in your AWS environment.
 :::
 
@@ -34,8 +34,8 @@ Before making any changes, create backups of the following resources:
 - **[Metric Rules](/docs/metrics/metric-rules-editor/)**. Record them from **Manage Data > Metrics > Metric Rules**.
 
 You will also need:
-- Your Sumo Logic **Access ID** and **Access Key** with the Administrator role. For more information, see [Access Keys](/docs/manage/security/access-keys/).
-- Your Sumo Logic **Org ID**, found at **Administration > Account > Org ID**.
+- Your Sumo Logic **Access ID** and **Access Key** with the Administrator role. To create them see [Access Keys](/docs/manage/security/access-keys/#create-an-access-key).
+- Your Sumo Logic **Org ID**, found at **Administration > Account Overview > Org ID**.
 - The **S3 bucket name(s)** used by your existing v2.x stack — you will need these when deploying v3.0.0.
 
 ## Step 1: Set RemoveOnDeleteStack to false
@@ -228,7 +228,7 @@ The v3.0.0 stack only creates a bucket policy when it creates a new bucket. Sinc
 Use this section if AWSO is deployed via a CloudFormation StackSet across multiple accounts and/or regions and you prefer not to use the automation script.
 
 :::note
-For the automated approach, see the [StackSet migration section in the automation guide](/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-cloudformation/#stackset-migrationmulti-regions-and-accounts).
+For the automated approach, see the [StackSet migration section in the automation guide](/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate/#stackset-migrationmulti-regions-and-accounts).
 :::
 
 ### Step 1: Set RemoveOnDeleteStack to false on all instances

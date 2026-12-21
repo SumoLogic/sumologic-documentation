@@ -6447,5 +6447,9 @@
   "/docs/get-started/ai-machine-learning": "/docs/dojo-ai",
   "/docs/api/mcp-server/mcp-server-client-setup": "/docs/dojo-ai/mcp-server/mcp-server-client-setup",
   "/docs/api/mcp-server/mobot-in-mcp-server": "/docs/dojo-ai/mcp-server/mobot-in-mcp-server",
-  "/docs/get-started/dojo-studio": "/docs/dojo-ai/dojo-studio"
+  "/docs/get-started/dojo-studio": "/docs/dojo-ai/dojo-studio",
+  "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-cloudformation": "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate",
+  "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-cloudformation": "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate",
+  "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v300-manual": "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-manual",
+  "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v310-automate-zero-loss": "/docs/observability/aws/deploy-use-aws-observability/migration/cloudformation/migration-strategy-v2x-to-v3x-automate-zero-loss"
 }
