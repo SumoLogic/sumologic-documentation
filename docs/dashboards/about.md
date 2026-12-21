@@ -70,7 +70,7 @@ To enable or disable this feature, you need to be an **Administrator** or a role
 
 This section shows how to turn off auto refresh or change its minimum interval for your dashboards. By default, auto refresh is enabled with a minimum interval of **30 seconds**. Follow these steps to change this configuration:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Uncheck the **Allow Auto-Refresh Configuration for all dashboards** checkbox to disable auto refresh.
 1. If the checkbox is selected, choose the minimum auto-refresh interval from the dropdown list. You can choose from 30 seconds to 1 day.
 
@@ -129,7 +129,7 @@ To enable or disable this feature, you need to be an **Administrator** or a role
 
 This section shows how to turn off auto run for your dashboard panels. Auto run is enabled by default. To disable it, follow these steps:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Uncheck the **Enable Auto-Run for all dashboards** checkbox.
 
 <img src={useBaseUrl('img/get-started/auto-run.png')} alt="Auto-Run" style={{border: '1px solid gray'}} width="600" />
