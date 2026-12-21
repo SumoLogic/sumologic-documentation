@@ -54,7 +54,7 @@ Recommendations fall into two operational areas, matching the **Category** you s
    - **Actions**. Click **Preview** to see the fix before applying it.
 1. Use the **Search recommendations** field or **Status** filter to narrow the list. You can also sort or filter by type, category, and impact.
 
-Dashboard layout optimization recommendations also surface directly on the affected dashboard: an optimization icon appears in the dashboard toolbar, and clicking it opens the same preview, with **Accept** and **Reject** controls, without leaving the page.
+Dashboard layout optimization recommendations also surface directly on the affected dashboard: an optimization icon appears in the dashboard toolbar, and clicking it opens the same preview, with **Accept** and **Reject** controls, without leaving the page. Dashboard layout optimization is generally available, even while the Recommendations page is in Extended Preview. Learn more about [dashboard layout optimization](/docs/dojo-ai/dashboard-layout-optimization).
 
 ## How recommendations are selected and ranked
 
