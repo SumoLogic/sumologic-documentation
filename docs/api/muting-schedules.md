@@ -32,8 +32,10 @@ The Muting Schedules Management API allows you to pause alert notifications from
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/mutingSchedulesLibraryManagement  |
 
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Alerting](/docs/manage/users-roles/roles/role-capabilities/#alerting) (all role capabilities)
+
+:::

@@ -10,6 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## Requirements for creating and managing orgs
 
+:::info Required permissions
 There are several [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#organizations) that are required to work with orgs:
 
 * **View Organizations**. This capability is required to view the Organizations UI.
@@ -17,6 +18,7 @@ There are several [role capabilities](/docs/manage/users-roles/roles/role-capabi
 * **Change Credits Allocation**. This capability is required to change the credits allocation and baselines for a child organization. 
 * **Create Trial Organizations**. This capability is required to create and provision trial organizations. 
 * **Upgrade Trial Organizations**. This capability is required to upgrade trial organizations. 
+:::
 
 ## Guides
 

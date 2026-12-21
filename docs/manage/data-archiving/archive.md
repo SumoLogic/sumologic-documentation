@@ -21,8 +21,11 @@ Every archived log message is tagged with the metadata fields specified by the
 ## Create an AWS archive destination
 
 :::note
-- You can also create and manage AWS archive destinations using the [Data Archiving Management API](/docs/api/data-archiving/), enabling automated destination setup at scale.
-- Creating an AWS archive destination, whether through the UI or the [Data Archiving Management API](/docs/api/data-archiving/), requires the [Manage S3 Data Forwarding](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability.
+You can also create and manage AWS archive destinations using the [Data Archiving Management API](/docs/api/data-archiving/), enabling automated destination setup at scale.
+:::
+
+:::info Required permissions
+Creating an AWS archive destination, whether through the UI or the [Data Archiving Management API](/docs/api/data-archiving/), requires the [Manage S3 Data Forwarding](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability.
 :::
 
 To create an AWS archive destination using the UI, follow the steps below:
@@ -128,7 +131,7 @@ You can ingest a specific time range of data from your archive at any time wit
 
 ### Create an AWS S3 archive source
 
-:::note
+:::info Required permissions
 You need the [Manage Collectors](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability to create an AWS S3 archive source.
 :::
 
@@ -166,7 +169,7 @@ To use JSON to create an AWS S3 archive source, reference our AWS Log source�
 
 ## Archive page
 
-:::important
+:::info Required permissions
 You need the [Manage Collectors or View Collectors](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability to manage or view archive.
 :::
 

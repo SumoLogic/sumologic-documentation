@@ -20,9 +20,12 @@ You can use Terraform to manage muting schedules with the [`sumologic_muting_sch
 :::
 
 ## Prerequisites
+
+:::info Required permissions
 Make sure you've enabled the [**View Muting Schedules**](/docs/manage/users-roles/roles/role-capabilities/#alerting) and [**Manage Muting Schedules**](/docs/manage/users-roles/roles/role-capabilities/#alerting) user permissions, which allow you to define and edit a muting schedule.
 
 If fine-grained permissions are enabled for your account, you'll need the **Manage Muting Schedules** and **Admin Monitors** capabilities. If not enabled, you'll need the **Manage Muting Schedules** and **Manage Monitors** capabilities.
+:::
 
 ## Set a muting schedule
 

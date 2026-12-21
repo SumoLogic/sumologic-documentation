@@ -5,7 +5,7 @@ description: Learn how to add a Scheduled View.
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-:::important
+:::info Required permissions
 To create a Scheduled View you must be an admin or have the Manage Scheduled Views [role capability](../users-roles/users/multi-account-access.md).
 :::
 

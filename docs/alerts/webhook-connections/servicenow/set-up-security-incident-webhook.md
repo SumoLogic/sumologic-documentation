@@ -24,7 +24,7 @@ To create security incidents, the ServiceNow plugin [Security Incidents Response
 
 ## Set up a ServiceNow connection
 
-:::note
+:::info Required permissions
 To configure a Webhook connection, you must have a Sumo Logic role that grants you the **Manage connections** capability.
 :::
 

@@ -7,7 +7,11 @@ description: Admin mode allows you to control the content for your organization 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-As a content administrator with the [Manage Content](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability, you can assume a super user role within Sumo Logic. When you need to manage the content for your organization, you can choose the content administrator role which will turn off your personal content in the library and allow you to see the entire Sumo Logic file tree. 
+As a content administrator, you can assume a super user role within Sumo Logic. When you need to manage the content for your organization, you can choose the content administrator role which will turn off your personal content in the library and allow you to see the entire Sumo Logic file tree. 
+
+:::info Required permissions
+You need the [Manage Content](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability to assume the content administrator role.
+:::
 
 In this mode, you can migrate content from one location to another, as well as highlight important content in the Admin Recommended folder. 
 

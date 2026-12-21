@@ -21,7 +21,11 @@ Before you share a dashboard with users external to your organization, you need 
 
 ## Enable the Sumo Logic policy
 
-In this step, you'll enable sharing dashboards outside your organization. You need admin privileges to enable the policy.
+In this step, you'll enable sharing dashboards outside your organization.
+
+:::info Required permissions
+You need admin privileges to enable the policy.
+:::
 
 1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies** <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**.
 1. Select the **Enable** checkbox for **Share Dashboards Outside of the Organization**.
@@ -29,18 +33,20 @@ In this step, you'll enable sharing dashboards outside your organization. You ne
 
 ## Verify your role allows external sharing
 
+:::info Required permissions
 You need specific role capabilities to share a dashboard with external users.
 
 * **Share Dashboards with the Allowlist.** Share dashboards with users only on the allowlist.
 * **Share Dashboards with the World.** Share dashboards with all external users.
 
 If you do not already have a role that grants you the required capability, an admin user can assign you one. See the [Assign Roles to Users](/docs/manage/users-roles/roles/add-remove-users-role) documentation. You can also create a new role. See the [Create a New Role](/docs/manage/users-roles/roles/create-manage-roles).
+:::
 
 ## Add external users to service allowlist
 
 If you want to share dashboards with specific external users, rather than the world, you need to enable the service allowlist and provide the list of IPs or CIDRs that can view dashboards without logging in. For instructions, see [Enable Dashboard Allowlist](/docs/manage/security/create-allowlist-ip-cidr-addresses).
 
-:::note
+:::info Required permissions
 Administrator privileges are required to enable the service allowlist.
 :::
 

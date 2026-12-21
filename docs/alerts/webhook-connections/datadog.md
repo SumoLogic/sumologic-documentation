@@ -16,7 +16,7 @@ payload refer to Datadog webhooks in their [API Help](https://docs.datadoghq.c
 
 Once you set up the webhook connection, you'll have the option to use it in a [Scheduled Search](schedule-searches-webhook-connections.md) or [Monitor](/docs/alerts/monitors).
 
-:::note
+:::info Required permissions
 You'll need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities) to create webhook connections.
 :::
 

@@ -38,7 +38,9 @@ Installation Tokens in your account are manageable on the Installation Tokens p
  
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Installation Tokens page, in the main Sumo Logic menu select **Administration > Security > Installation Tokens**.
 
+:::info Required permissions
 Managing Installation Tokens requires the **Manage Tokens** role capability.
+:::
 
 <img src={useBaseUrl('img/security/installation-tokens/installation-tokens-table.png')} alt="Installation Tokens tab" style={{border: '1px solid gray'}} width="800" />
 

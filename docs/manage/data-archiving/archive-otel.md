@@ -153,7 +153,7 @@ You can ingest a specific time range of data from your archive at any time wit
 
 ### Create an AWS S3 archive source
 
-:::note
+:::info Required permissions
 You need the [Manage Collectors](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability to create an AWS S3 archive source.
 :::
 
@@ -189,7 +189,7 @@ To use JSON to create an AWS S3 archive source, reference our AWS Log source�
 
 ## Archive page
 
-:::important
+:::info Required permissions
 You need the [Manage Collectors or View Collectors](/docs/manage/users-roles/roles/role-capabilities/#data-management) role capability to manage or view an archive.
 :::
 

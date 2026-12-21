@@ -118,7 +118,9 @@ Use the **Indicators** tab to view, search, and filter the individual indicators
 
 ### Role capabilities
 
+:::info Required permissions
 To view and manage [threat intelligence indicators](/docs/security/threat-intelligence/threat-intelligence-indicators/), a Cloud SIEM administrator must have the correct [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#threat-intel). 
+:::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu, select **Administration**, and then under **Users and Roles** select **Roles**. You can also click the **Go To...** menu at the top of the screen and select **Roles**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Administration > Users and Roles**. 
 1. Click the **Roles** tab.

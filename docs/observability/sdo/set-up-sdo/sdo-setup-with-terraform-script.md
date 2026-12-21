@@ -22,17 +22,21 @@ The Terraform script requires a set of parameters to be configured.
 ## Prerequisites
 Before setting up the SDO solution, you need to complete the following tasks:
 
+:::info Required permissions
+Make sure you have access to the Sumo Logic console. The user account associated with a Sumo Logic role needs the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+
+* Manage Field Extraction Rules
+* View Fields
+* View field Extraction Rules
+* Manage Collectors
+* View Collectors
+* Manage Fields
+* Manage Connections
+* Manage Content
+:::
+
 * Create or collect API Keys and credentials for Jira, GitHub, GitLab, Jenkins, Bitbucket, CircleCI, and Opsgenie with Webhook creation capabilities.
 * Get access to Jenkins with Manage Plugins permissions.
-* Make sure you have access to the Sumo Logic console. The user account associated with a Sumo Logic role needs the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
-  * Manage Field Extraction Rules
-  * View Fields
-  * View field Extraction Rules
-  * Manage Collectors
-  * View Collectors
-  * Manage Fields
-  * Manage Connections
-  * Manage Content
 * Create a [Sumo Logic access key and ID](/docs/manage/security/access-keys/) for the above user.
 
 ### Terraform script setup considerations

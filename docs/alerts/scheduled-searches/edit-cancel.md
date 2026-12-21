@@ -46,8 +46,8 @@ You have two options to resolve the issue:
 * You can duplicate the scheduled search and edit the copy.
 * If you have the **Change Data Access Level** role capability, you can change the data access level for the scheduled search. Note that, after the data access level for a scheduled search is changed, the search results will be different for users that run the search if their role search filter is more restrictive than the user who originally scheduled the search.
 
-:::note
-If you don’t have the **Change Data Access Level** capability, your Sumo Logic administrator will need to update your role to include it.
+:::info Required permissions
+If you do not have the **Change Data Access Level** capability, your Sumo Logic administrator will need to update your role to include it.
 :::
 
 <img src={useBaseUrl('img/alerts/cannot-edit-scheduled-search.png')} alt="Edit search" style={{border: '1px solid gray'}} width="400" />

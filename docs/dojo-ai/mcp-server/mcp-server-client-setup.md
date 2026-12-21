@@ -168,7 +168,9 @@ In Sumo Logic, open your profile menu and note the deployment in your URL. For e
 
 ### Create an OAuth client
 
+:::info Required permissions
 You need the Administrator role, or a role that can manage OAuth clients.
+:::
 
 1. Create an **Authorization Code** OAuth client. See [How to create an OAuth client](/docs/dojo-ai/mcp-server#how-to-create-an-oauth-client).
 1. For **Redirect URI**, add the callback URL that the DevOps Agent console shows in the **Configure allowed Callback URL** box on the **Authentication configuration** step. See [Register the Sumo Logic capability provider](#register-the-sumo-logic-capability-provider).

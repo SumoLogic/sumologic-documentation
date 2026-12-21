@@ -20,7 +20,7 @@ overlap of audited events. The Audit Event Index provides event logs in JSON on
 
 Before you can use the audit index, an administrator must enable it. When the audit index is enabled, Sumo Logic logs messages to it once every five minutes. Note that data does not backfill.
 
-:::note
+:::info Required permissions
 All users can access the data contained within the audit index, but only administrators can enable and disable auditing.
 :::
 

@@ -40,7 +40,11 @@ The Terraform script performs the following actions:
 
 ### Ensure account access
 
-1. Before you begin, make sure you have access to the Sumo Logic console. You'll need the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+1. Before you begin, make sure you have access to the Sumo Logic console.
+
+   :::info Required permissions
+   You'll need the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+
    * Manage field extraction rules
    * View Fields
    * View Field Extraction Rules
@@ -48,8 +52,10 @@ The Terraform script performs the following actions:
    * View Collectors
    * Manage Fields
    * Manage Connections
-   * Manage Content<br/>
+   * Manage Content
+
    If you want to deploy in the Admin Recommended folder, you may need the [Content Admin](/docs/manage/content-sharing/admin-mode) role.
+   :::
 1. Using instructions in [Access Keys](/docs/manage/security/access-keys), generate an access key and access ID for a user with the Manage Monitors role capability in Sumo Logic. To identify which deployment your Sumo Logic account is using, see [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security).
 1. Install [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 

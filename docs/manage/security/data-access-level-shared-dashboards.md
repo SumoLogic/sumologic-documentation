@@ -10,7 +10,7 @@ Setting this policy only affects dashboards that are created after the policy is
 
 For more information about data access levels for dashboards, see [Set the Data Access Level for a Dashboard](/docs/dashboards/set-data-access-level).
 
-:::note
+:::info Required permissions
 You must have a role that grants you the Manage Org Settings [capability](../users-roles/roles/role-capabilities.md) to enable the **Data Access Level for Shared Dashboards** security policy.
 :::
 

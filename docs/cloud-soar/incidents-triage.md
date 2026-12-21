@@ -178,7 +178,11 @@ In addition to that, it can also be used to express exact matching with the foll
 
 ### Add investigators
 
-Investigators are users who are involved in incidents and have access to perform operations on the incidents and view the incident data. To be able to add investigators to incidents, you must be assigned the **Manage Investigators** [Cloud SOAR role capability](/docs/manage/users-roles/roles/role-capabilities/#cloud-soar).
+Investigators are users who are involved in incidents and have access to perform operations on the incidents and view the incident data.
+
+:::info Required permissions
+To be able to add investigators to incidents, you must be assigned the **Manage Investigators** [Cloud SOAR role capability](/docs/manage/users-roles/roles/role-capabilities/#cloud-soar).
+:::
 
 To add investigators to incidents:
 
@@ -207,7 +211,7 @@ When you add an investigator to an incident, you select the [role assigned to th
 
 For example, an incident contains sensitive data in the notes section. If you want the investigators on the incident to be able to access the notes data, the investigators you assign to the incident must have the **Note > Access** Cloud SOAR role capability assigned to their role.
 
-:::note
+:::info Required permissions
 To allow users to access incidents without being added as investigators, assign them the **Incident > Access All Incidents** Cloud SOAR role capability. This privilege is useful for users who need to monitor all incidents.
 :::
 

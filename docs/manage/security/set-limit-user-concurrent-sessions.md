@@ -10,7 +10,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 To enhance the security of an account, an administrator can apply a limit to the number of concurrent sessions a user may have open to between 1 and 100. When a user attempts to authenticate to Sumo Logic and open a new session beyond the defined limit, the user will be automatically signed out of their oldest inactive session. 
 
+:::info Required permissions
 To configure this option, you must be a Sumo Logic administrator or have the [Manage Organization Settings](/docs/manage/users-roles/roles/role-capabilities/#security) role capability.
+:::
 
 To configure a concurrent sessions limit:
 

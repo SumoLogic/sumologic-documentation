@@ -133,7 +133,7 @@ To view the Account page, do the following:
 1. Log in to your account.
 1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Account** select **Account Overview**. You can also click the **Go To...** menu at the top of the screen and select **Account Overview**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Account Overview**. <br/>The Account Overview tab of the Account page is shown by default.
 
-:::note
+:::info Required permissions
 You must have a role that grants you the [Account Overview capability](/docs/manage/users-roles/roles/role-capabilities/#data-management) to view the Account Overview tab.
 :::
 

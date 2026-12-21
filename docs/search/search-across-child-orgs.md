@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 You can run a log search query in the selected child org under a parent org. All the results obtained from this search will have the data identified from the selected child org.
 
-:::info
+:::info Required permissions
 Only users with the Manage Organizations or View Organizations [role capability](/docs/manage/users-roles/roles/role-capabilities/#organizations) can search across child orgs. 
 :::
 
