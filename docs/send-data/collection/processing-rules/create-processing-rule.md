@@ -10,7 +10,7 @@ This document describes how to create a processing rule.
 
 You can add a processing rule to an existing source or create one when you configure a new source.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Click **Edit** next to a source. When configuring your new or existing source, click the **\+ Add Filter** or **\+ Add** **Action** text in the **Processing Rules** section.
    * A filter is either an allowlist or denylist rule.
    * An action is either a hash or mask rule.<br/><img src={useBaseUrl('img/collector/processing-rules/create-a-processing-rule/processing-rules.png')} alt="Processing rules" style={{border: '1px solid gray'}} width="300" />

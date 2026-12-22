@@ -34,7 +34,7 @@ Data Deletion Rules APIs let you request removal of ingested data from Sumo Logi
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/dataDeletionRules      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/dataDeletionRules  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -42,6 +42,8 @@ Data Deletion Rules APIs let you request removal of ingested data from Sumo Logi
    * Review Deletion Requests
    * Manage Deletion Requests
    * View Deletion Requests
+
+:::
 
 ## Additional information
 

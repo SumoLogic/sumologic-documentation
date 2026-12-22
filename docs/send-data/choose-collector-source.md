@@ -11,9 +11,9 @@ import Iframe from 'react-iframe';
 To send your data to Sumo Logic, you have a few options. We have two types of installed agents and offer a collector fully hosted by us.
 
 :::info
-You cannot delete the individual log lines once they are ingested and stored in the service. Hosted services are designed to protect logs from being changed because they are supposed to be immutable. However, data sets for a specific time range within a data partition can be deleted. If you need surgical removal of log lines from view, you can use the keyword searches as [Role Filters](/docs/manage/users-roles/roles/construct-search-filter-for-role/).
+Ingested log data is stored in the service and is not editable. If you ingest sensitive data by mistake, you can remove it from Sumo Logic using [deletion requests](/docs/manage/deletion-requests/). A deletion request deletes the data that matches your time range and filter from supported data sources, such as partitions and the default view. You can also manage deletion requests programmatically with the [Data Deletion Rules API](/docs/api/data-deletion-rules/). Deleted data cannot be recovered.
 
-An administrator can set up a role filter, but other administrators in the your environment with the appropriate rights can reverse it. Alternatively, the Sumo Logic engineering team can implement a role filter that is invisible and unchangeable by any users, including admins.
+If you only need to hide log lines from certain users rather than delete them, you can use keyword searches as [Role Filters](/docs/manage/users-roles/roles/construct-search-filter-for-role/). An administrator can set up a role filter, but other administrators in your environment with the appropriate rights can reverse it. Alternatively, the Sumo Logic engineering team can implement a role filter that is invisible and unchangeable by any users, including admins.
 :::
 
 ## Sumo Logic collectors

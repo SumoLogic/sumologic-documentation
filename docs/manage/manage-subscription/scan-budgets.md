@@ -22,7 +22,7 @@ You can use Terraform to provide a scan budget with the [`sumologic_scan_budget`
 |:--|:--|
 | Credits | Essentials (Flex) and Enterprise Suite |
 
-:::info
+:::info Required permissions
 For information on the roles required to view and manage scan budgets, refer to the [Usage Management](/docs/manage/users-roles/roles/role-capabilities/#usage-management) capabilities.
 :::
 
@@ -30,7 +30,7 @@ For information on the roles required to view and manage scan budgets, refer to 
 
 To create the query size limit using the **Advanced** configuration:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Scan Budget**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Administration**, and then under **Account**, select **Scan Budget**. You can also click the **Go To...** menu at the top of the screen and select **Scan Budget**.<br/><img src={useBaseUrl('/img/manage/account/scan-budget-advanced.png')} alt="Scan budget advanced" style={{border:'1px solid gray'}} width="800"/>
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Scan Budget**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Administration**, and then under **Account**, select **Scan Budget**. You can also use the search bar at the top of the screen and enter **Scan Budget**.<br/><img src={useBaseUrl('/img/manage/account/scan-budget-advanced.png')} alt="Scan budget advanced" style={{border:'1px solid gray'}} width="800"/>
 1. Click **+ Create Scan Budget**.
 1. **Scope**. Include or exclude the users and roles for whom the scan budget should apply.
     - **Request Source**. Select **All Sources** to apply the budget to all chargeable query types, or select **Filtered Request Sources** to scope it to specific sources, such as **Search API**, **AI Search (MCP)**, or **Mobot**.
@@ -63,7 +63,7 @@ It may take up to 5 minutes for a newly created budget to become active and enfo
 
 To view the selected scan budget:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Scan Budget**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Administration**, and then under **Account**, select **Scan Budget**. You can also click the **Go To...** menu at the top of the screen and select **Scan Budget**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Scan Budget**. <br/> [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Administration**, and then under **Account**, select **Scan Budget**. You can also use the search bar at the top of the screen and enter **Scan Budget**.
 1. Click the scan budget that you want to view.
 1. In the details section: <br/><img src={useBaseUrl('/img/manage/account/view-scan-budget.png')} alt="View scan budget" style={{border:'1px solid gray'}} width="400"/>
   - **Edit**. Click the **Edit** button to open the pane for editing. Edit the required fields and click on **Save**.

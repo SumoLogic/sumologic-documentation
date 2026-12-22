@@ -31,9 +31,11 @@ The Password Policy Management API allows you to manage the [password policy](/d
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/passwordPolicy      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/passwordPolicy  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Security](/docs/manage/users-roles/roles/role-capabilities/#security)
     * Manage Password Policy
+
+:::

@@ -4,23 +4,23 @@ title: Lookup Tables
 description: Use lookup tables in Sumo Logic to enrich your searches with external reference data for greater query flexibility and powerful log correlations.
 ---
 
-This guide has information about Lookup Tables. 
+This guide has information about lookup tables.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper">
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/lookup-tables/create-lookup-table')}><img src={useBaseUrl('img/icons/logs.png')} alt="Logs icon" width="40"/><h4>Create a Lookup Table</h4></a>
-  <p>Learn about Lookup Tables and how to create and manage them.</p>
+  <p>Learn about lookup tables and how to create and manage them.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/lookup-tables/manage-update-lookup-tables')}><img src={useBaseUrl('img/icons/logs.png')} alt="Logs icon" width="40"/><h4>Manage and Update Lookup Tables</h4></a>
-  <p>Learn how to update, export, and share Lookup Tables.</p>
+  <p>Learn how to update, export, and share lookup tables.</p>
   </div>
 </div>
 </div>

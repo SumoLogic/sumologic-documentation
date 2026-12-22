@@ -5,13 +5,13 @@ sidebar_label: isNaN, isInfinity
 ---
 
 
-The **isNaN** and **isInfinity** operators check a numeric string and return a boolean value.
+The **isNaN** and **isInfinity** operators check a numeric string and return a Boolean value.
 
 * **isNaN** returns `true` if the string value is not a number, `false` otherwise.
 * **isInfinity** returns `true` if the string value is a positive or negative infinity, `false` otherwise.
 
 :::note
-Null, empty, or blank strings will not return a result.
+Null, empty, or blank strings do not return a result.
 :::
 
 ## Syntax

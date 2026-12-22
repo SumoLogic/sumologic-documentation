@@ -56,8 +56,10 @@ A metric query consists of a metric, one or more filters, and optionally, one or
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/metricsQuery      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/metricsQuery  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Metrics](/docs/manage/users-roles/roles/role-capabilities/#metrics) (all role capabilities)
+
+:::

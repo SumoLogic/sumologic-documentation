@@ -6,7 +6,7 @@ description: Group by the keys of JSON or keyvalue logs.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The **LogReduce® Keys** operator allows you to quickly explore JSON or key-value formatted logs by schemas. If you have a large volume of JSON or key-value logs with different formats and aren't sure which ones you need to focus on, this operator can process them into their object schemas so you can review which ones are relevant to your needs.
+The **LogReduce® Keys** operator lets you quickly explore JSON or key-value formatted logs by schemas. If you have a large volume of JSON or key-value logs with different formats and are not sure which ones you need to focus on, this operator can process them into their object schemas so you can review which ones are relevant to your needs.
 
 The operator accepts JSON and key-value data separated by <code>&quot;=&quot;, &quot;:&quot;, &quot;=&gt;&quot;, &quot;-&gt;&quot;</code>. The keys are automatically parsed for you. 
 
@@ -14,7 +14,7 @@ The following table shows the fields that are returned in results.
 
 | `_signature_id` | `_schema` | `_count` |
 | :-- | :-- | :-- |
-| The unique hash value assigned to the schema.<br/><br/>Unstructured logs will have a value of 0000000000000000. | The schema of the log message.<br/><br/>Unstructured logs will have a value of unknown.	| The number of logs that have the related schema.<br/><br/>The field is a clickable link that opens a new window with a query that drills down to the logs from the related schema. |
+| The unique hash value assigned to the schema.<br/><br/>Unstructured logs have a value of 0000000000000000. | The schema of the log message.<br/><br/>Unstructured logs have a value of unknown.	| The number of logs that have the related schema.<br/><br/>The field is a clickable link that opens a new window with a query that drills down to the logs from the related schema. |
 
 With the provided results, you can:
 
@@ -42,10 +42,10 @@ Results can be returned in two ways:
 
 ## Limitations
 
-* When not specifying a field with the `field=` option, do not parse any fields. If you parse any fields, they'll be excluded from the schema in your results. 
+* When not specifying a field with the `field=` option, do not parse any fields. If you parse any fields, they are excluded from the schema in your results. 
 * A maximum of 100 keys are automatically parsed.
 * Keys in arrays are not supported.
-* The [Time Compare](/docs/search/time-compare) button will not work on LogReduce Keys results, you need to manually input the [`compare` operator](/docs/search/search-query-language/search-operators/compare) instead.
+* The [Time Compare](/docs/search/time-compare) button does not work on LogReduce Keys results. You need to manually input the [`compare` operator](/docs/search/search-query-language/search-operators/compare) instead.
 * Response fields `_signature_id`, `_schema`, and `_count` are not supported with [Dashboard filters](/docs/dashboards/filter-template-variables).
 
 ## _count link
@@ -53,7 +53,7 @@ Results can be returned in two ways:
 * Searches opened by clicking the link provided in the `_count` response field:
     * are run against [message time](/docs/search/get-started-with-search/search-basics/built-in-metadata).
     * can return different results due to variations in your data.
-* When provided in a Scheduled Search alert, the link from the `_count` response field is invalid and will not work.
+* When provided in a scheduled search alert, the link from the `_count` response field is invalid and does not work.
 
 ## Examples
 
@@ -82,7 +82,7 @@ Next, use [LogReduce Values to explore the schema based on specific keys](/doc
 
 ### AWS CloudTrail
 
-To get a summary of patterns in AWS CloudTrail logs that reference AccessDenied errors for AWS, you'd use a query such as the following:
+To get a summary of patterns in AWS CloudTrail logs that reference AccessDenied errors for AWS, you would use a query such as the following:
 
 ```sumo {13}
 _sourceCategory=*cloudtrail* *AccessDenied* 

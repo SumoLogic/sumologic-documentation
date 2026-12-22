@@ -212,7 +212,7 @@ For more information, see [Pin a Search](/docs/search/get-started-with-search/se
 
 ## Administrator tasks
 
-:::info
+:::info Required permissions
 You'll need Sumo Logic Administrator role privileges to perform most of these tasks.
 :::
 

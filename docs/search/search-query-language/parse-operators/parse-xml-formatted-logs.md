@@ -7,7 +7,7 @@ description: Use the XML operator to parse fields from XML logs using a subset o
 
 The **XML** operator uses a subset of the XPath 1.0 specification to provide a way for you to parse fields from XML logs. Using it, you can specify what to parse from an XML log using an XPath reference.
 
-Ingested XML files must be well-formed and valid in order to be parsed by the XML operator. If the XML is not valid, you will receive an error.
+Ingested XML files need to be well-formed and valid to be parsed by the XML operator. If the XML is not valid, you receive an error.
 
 ## Syntax
 
@@ -35,11 +35,11 @@ Ingested XML files must be well-formed and valid in order to be parsed by the XM
 
 ## XPath subset limitations
 
-The full XPath 1.0 specification is not supported. In order to increase performance, Sumo Logic supports a subset of the specification, including the following caveats:
+The full XPath 1.0 specification is not supported. To increase performance, Sumo Logic supports a subset of the specification, including the following caveats:
 
 **Namespace**
 
-The XML operator is not namespace aware. If you provide a namespace as the XPath expression a null value is returned.
+The XML operator is not namespace-aware. If you provide a namespace as the XPath expression, a null value is returned.
 
 **Forward only**
 
@@ -49,7 +49,7 @@ The XML operator only allows XML paths to go deeper into the tree. For example,
 
 **Full location paths**
 
-You must specify the full path to the elements you want to parse. This means that "self-or-descendant" expressions are not supported. For example, the following paths are not allowed:
+You need to specify the full path to the elements you want to parse. This means that "self-or-descendant" expressions are not supported. For example, the following paths are not allowed:
 
 `//af`
 
@@ -90,23 +90,23 @@ You can parse information using an XPath reference, such as the `first_name` el
 * | parse xml "/users/user/first_name/text()" as first_name
 ```
 
-The `text()` function will pull the text value of the element. The results would return a field named `first_name` with the value of `Sally`.
+The `text()` function pulls the text value of the element. The results return a field named `first_name` with the value of `Sally`.
 
-To parse the second `user` element in the array you'd use the following:
+To parse the second `user` element in the array you would use the following:
 
 ```sumo
 * | parse xml "/users/user[2]/first_name/text()" as first_name
 ```
 
-The results would return a field named `first_name` with a value of `Bob`.
+The results return a field named `first_name` with a value of `Bob`.
 
-To parse the last element in an array you'd use the following:
+To parse the last element in an array you would use the following:
 
 ```sumo
 * | parse xml "/users/user[last()]/first_name/text()" as first_name
 ```
 
-To parse an element based on an attribute, in this example where id="456", you'd use the following:
+To parse an element based on an attribute, in this example where id="456", you would use the following:
 
 ```sumo
 * | parse xml "/users/user[@id=456]/first_name/text()" as first_name"
@@ -114,21 +114,21 @@ To parse an element based on an attribute, in this example where id="456", you
 
 ### Parse attribute values
 
-To parse the `id` attribute you'd use the following:
+To parse the `id` attribute you would use the following:
 
 ```sumo
 * | parse xml "/users/user/@id" as id
 ```
 
-The results would return a field named `id` with a value of `123`.
+The results return a field named `id` with a value of `123`.
 
-To parse the `id` value from the second `user` element you'd use the following:
+To parse the `id` value from the second `user` element you would use the following:
 
 ```sumo
 * | parse xml "/users/user[2]/@id" as id
 ```
 
-To parse the `id` value from the last user in the list you'd use the following: 
+To parse the `id` value from the last user in the list you would use the following: 
 
 ```sumo
 * | parse xml "/users/user[last()]/@id" as id
@@ -136,7 +136,7 @@ To parse the `id` value from the last user in the list you'd use the following:�
 
 ### Parse multiple values
 
-To parse multiple element and attribute values from a single message into separate fields use a comma-separated list of Xpath expressions. For example, to parse the `first_name` element value and the `id` attribute from our example you'd use the following: 
+To parse multiple element and attribute values from a single message into separate fields use a comma-separated list of XPath expressions. For example, to parse the `first_name` element value and the `id` attribute from our example you would use the following: 
 
 ```sumo
 * | parse xml "/users/user/@id", "/users/user/first_name/text()" as id, first_name

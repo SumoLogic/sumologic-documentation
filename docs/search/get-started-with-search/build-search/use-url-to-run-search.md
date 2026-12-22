@@ -7,7 +7,7 @@ description: You can create a custom URL to launch a log search in Sumo Logic.
 You can create a custom URL to launch a log search in Sumo Logic.
 
 :::note
-The syntax in this article is for use in the [new UI](/docs/get-started/sumo-logic-ui/). For the [Classic UI](/docs/get-started/sumo-logic-ui-classic/), replace `log-search` in the URL syntax with `ui/#/search`.
+The syntax in this article is for use in the [New UI](/docs/get-started/sumo-logic-ui/). For the [Classic UI](/docs/get-started/sumo-logic-ui-classic/), replace `log-search` in the URL syntax with `ui/#/search`.
 :::
 
 ## Syntax
@@ -30,7 +30,7 @@ https://<endpoint>/log-search/create?query=<urlEncodedQuery>&parameters=<param1:
 
 ### Standard query URL
 
-Create a URL for the following log query, using a relative time range expression of `-10w` to `-1w`.:
+Create a URL for the following log query, using a relative time range expression of `-10w` to `-1w`:
 
 ```sumo
 test query | count by _source
@@ -43,13 +43,13 @@ https://service.sumologic.com/log-search/create?query=test%20query%20%7C%20count
 ```
 ### Templatized query URL
 
-Create a URL for the following log query, using a relative time range expression of `-60m` to `-30m`.:
+Create a URL for the following log query, using a relative time range expression of `-60m` to `-30m`:
 
 ```sumo
 {{app_name}} error | count
 ```
 
-Assuming that user selects `billing` app from the list of apps, the final query is :
+If a user selects the `billing` app from the list of apps, the final query is:
 
 ```sumo
 billing error | count

@@ -9,7 +9,7 @@ import MobotCallout from '../../reuse/mobot-callout.md';
 
 <MobotCallout/>
 
-The Sumo Logic Query Language can be used to create fields based on calculated expressions, such as:
+The Sumo Logic query language can be used to create fields based on calculated expressions, such as:
 
 ```sumo
 | 3 + 2 as val
@@ -17,17 +17,17 @@ The Sumo Logic Query Language can be used to create fields based on calculated e
 | 34 % 10 as remainder
 ```
 
-Expressions are created by literal values, field names, or search query language operators acting as functions, such as [`concat()`](/docs/search/search-query-language/search-operators/concat) or `pow()`. Fields created in this way appear in results as virtual columns with the same value on each row, and they can be used in where and other clauses.
+Expressions are created by literal values, field names, or search query language operators acting as functions, such as [`concat()`](/docs/search/search-query-language/search-operators/concat) or `pow()`. Fields created in this way appear in results as virtual columns with the same value on each row, and they can be used in `where` and other clauses.
 
 Expressions can be used to create fields that are Numeric, Boolean, or String values.
 
-## Numeric Expressions
+## Numeric expressions
 
 Numbers can be calculated using combinations of addition, subtraction, multiplication, division, modulo, and unary negation. Operators like "+" or "/" can be applied to numeric literals, numeric fields, operators that act as numeric functions (such as `abs()` or `pow()`), or nested numeric expressions. For more information about numeric functions, see [Math Expressions](/docs/search/search-query-language/math-expressions).
 
-## Numeric Literals
+## Numeric literals
 
-In our Query Language, a number, or numeric literal, is a set of digits containing no spaces, with an optional decimal point. Commas are not allowed, and leading and trailing zeros are ignored.  We also allow scientific notation using "e+" or "e-" to divide the number from the exponent. Here are some examples of simple numeric literals:
+In our query language, a number, or numeric literal, is a set of digits containing no spaces, with an optional decimal point. Commas are not allowed, and leading and trailing zeros are ignored.  We also allow scientific notation using "e+" or "e-" to divide the number from the exponent. Here are some examples of simple numeric literals:
 
 ```sumo
 | 537 as a
@@ -35,9 +35,9 @@ In our Query Language, a number, or numeric literal, is a set of digits contai
 | -42.300 as b
 ```
 
-It is worth noting that a leading "-" is a unary negation and is treated formally like a "+" or "/" operator.
+A leading "-" is a unary negation and is treated formally like a "+" or "/" operator.
 
-Numeric literals may optionally end with a suffix. There are two available types: size and time.
+Numeric literals can optionally end with a suffix. There are two available types: size and time.
 
 ## Size suffix 
 
@@ -51,7 +51,7 @@ This is a shorthand way to express scalar numeric values multiplied by common fa
 | sizeInKiB * (1Ki / 1Mi) as sizeInMiB
 ```
 
-The list of supported suffixes, and the factor by which they multiply the numeric value, is below. Suffixes are case-sensitive. Both SI-style (1000-based) and ISO/IEC 80000-style (1024-based) suffixes are supported.
+The list of supported suffixes, and the factor by which they multiply the numeric value, is in the following table. Suffixes are case-sensitive. Both SI-style (1000-based) and ISO/IEC 80000-style (1024-based) suffixes are supported.
 
 | Suffix | Factor      | Suffix | Factor       |
 |:------------|:------------------|:------------|:------------------|
@@ -90,7 +90,7 @@ The following time suffixes are supported:
 
 These suffixes are also supported in Cloud SIEM rules. See [Sumo Logic core platform literals supported in Cloud SIEM](/docs/cse/rules/cse-rules-syntax/#sumo-logic-core-platform-literals-supported-in-cloud-siem).
 
-## Arithmetic Operators
+## Arithmetic operators
 
 Numeric expressions are evaluated using the usual precedence rules: parentheses, multiplication, and division, then addition and subtraction. Equal precedence is evaluated left to right. Here are some examples:
 
@@ -113,11 +113,11 @@ Dates are not recognized. The string 2015-03-15 is not a date, it is 1,997. And 
 
 The modulus operator "%" produces the remainder of a division. For example, 44 % 10 = 4, because 44 / 10 is 4, remainder 1. 39 % 3 = 0 because 39 / 3 is 13 with no remainder. The expression n % 2 = 0 is true for all even numbers.
 
-Use the pow operator to calculate an exponent. The operator "^" is not recognized by the query language. To raise 2 to the power of 8, instead of writing 2^8, use: pow(2, 8). If the base is 10, you can use scientific notation: pow(10, 3) == 1.0e+3.
+Use the `pow` operator to calculate an exponent. The operator "^" is not recognized by the query language. To raise 2 to the power of 8, instead of writing 2^8, use: pow(2, 8). If the base is 10, you can use scientific notation: pow(10, 3) == 1.0e+3.
 
-## Boolean Expressions
+## Boolean expressions
 
-Boolean expressions, those that evaluate to true or false, can be assigned to fields as well. The words “true” and “false” act as if they were reserved. Use the "!" to mean boolean “not.” Examples:
+Boolean expressions, those that evaluate to true or false, can be assigned to fields as well. The words “true” and “false” act as if they were reserved. Use the "!" to mean Boolean “not.” Examples:
 
 ```sumo
 | true as yes
@@ -125,7 +125,7 @@ Boolean expressions, those that evaluate to true or false, can be assigned to fi
 | !false as a      // sets a to true
 ```
 
-### Comparison Operators
+### Comparison operators
 
 Comparison operators include equals ("=" or "=="), >", "\<", "\>=", "\<=", "\<\\>" (or "!=") and produce Boolean values. Examples:
 
@@ -136,9 +136,9 @@ Comparison operators include equals ("=" or "=="), >", "\<", "\>=", "\<=", "\<\\
 | !(2 == field) as value  // value is true if 'field' is not 2
 ```
 
-Remember that x = y is a Boolean expression, not an assignment. The expression is true if x equals y, and otherwise false. String comparisons are case sensitive. To assign the value of y to a variable named x, use this syntax: y as x.
+Remember that x = y is a Boolean expression, not an assignment. The expression is true if x equals y, and otherwise false. String comparisons are case-sensitive. To assign the value of y to a variable named x, use this syntax: y as x.
 
-## String Expressions and Quotes
+## String expressions and quotes
 
 Characters quoted with double quotes (not single quotes) are string literals. Use a backslash to escape double quotes in the string. Examples:
 

@@ -16,10 +16,10 @@ The `accum` operator calculates the cumulative sum of a field. It can be used to
 ## Rules
 
 * An alias for accum is optional. When an alias is not provided, `_accum` is the default alias.
-* Specified fields must contain numeric values.
-* If a row contains non-numeric values, that row will be skipped.
-* To add a query that includes an accum operator to a Dashboard, you
-    must add a group by function before the accum operator.
+* Specified fields need to contain numeric values.
+* If a row contains non-numeric values, that row is skipped.
+* To add a query that includes an accum operator to a dashboard, you
+    need to add a group by function before the accum operator.
 
 ## Examples
 

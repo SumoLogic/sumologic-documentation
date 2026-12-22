@@ -110,7 +110,11 @@ Your AWS credentials must have permissions to:
 
 #### Sumo Logic credentials
 
-You will need a Sumo Logic **Access ID** and **Access Key** with the Administrator role. To generate them, go to **Administration > Security > Access Keys**. For more information, see [Access Keys](/docs/manage/security/access-keys/).
+:::info Required permissions
+You will need a Sumo Logic **Access ID** and **Access Key** with the Administrator role.
+:::
+
+To generate them, go to **Administration > Security > Access Keys**. For more information, see [Access Keys](/docs/manage/security/access-keys/).
 
 You will also need your **Sumo Logic Org ID**, found at **Administration > Account > Org ID**.
 
@@ -486,7 +490,11 @@ Each member account must have the StackSet execution role (for example, `AWSCont
 
 #### Sumo Logic credentials
 
-You will need a Sumo Logic **Access ID** and **Access Key** with the Administrator role. To generate them, go to **Administration > Security > Access Keys**. For more information, see [Access Keys](/docs/manage/security/access-keys/).
+:::info Required permissions
+You will need a Sumo Logic **Access ID** and **Access Key** with the Administrator role.
+:::
+
+To generate them, go to **Administration > Security > Access Keys**. For more information, see [Access Keys](/docs/manage/security/access-keys/).
 
 You will also need your **Sumo Logic Org ID**, found at **Administration > Account > Org ID**.
 

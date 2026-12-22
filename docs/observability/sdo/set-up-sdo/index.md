@@ -16,15 +16,19 @@ Each set up and configuration method includes a list of prerequisites.
 
 These include:
 
+:::info Required permissions
+Make sure you have access to the Sumo Logic console and as a user that is associated with a Sumo Logic role that has the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+
+* Manage Field Extraction Rules
+* View Fields
+* View Field Extraction Rules
+* Manage Collectors
+* View Collectors
+* Manage Fields
+* Manage c\Connections
+* Manage Content
+:::
+
 * API keys/creds for Jira, GitHub, GitLab, Jenkins, Bitbucket, CircleCI, Opsgenie with Webhook creation capabilities. 
 * Access to Jenkins (manage plugins permissions)
-* Make sure you have access to the Sumo Logic console and as a user that is associated with a Sumo Logic role that has the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
-  * Manage Field Extraction Rules
-  * View Fields
-  * View Field Extraction Rules
-  * Manage Collectors
-  * View Collectors
-  * Manage Fields
-  * Manage c\Connections
-  * Manage Content
 * Create a [Sumo Logic access key and ID](/docs/manage/security/access-keys) for the above user.

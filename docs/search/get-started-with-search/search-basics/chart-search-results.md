@@ -9,30 +9,30 @@ In the **Aggregates** tab, in addition to the standard table view, you can view�
 
 Only search results that have been aggregated using a group or aggregate operator can be charted. See [Group or Aggregate Operators](/docs/search/search-query-language/group-aggregate-operators) for a list. 
 
-When charting aggregate results from a query, the grouping function defines the plotted values on the one axis, and the grouping operator determines the values on the other axis. For example, **group by `_sourceHost`** produces a bar or point for each host. If you're using
+When charting aggregate results from a query, the grouping function defines the plotted values on one axis, and the grouping operator determines the values on the other axis. For example, **group by `_sourceHost`** produces a bar or point for each host. If you're using
 multiple group-by functions, a separate bar or point represents each set of grouped results.
 
 ### Chart aggregate results
 
-Follow the below instructions to chart aggregate the results:
+To chart aggregate results:
 
 1. From a search, run an aggregate query.
 1. From the **Aggregates** tab, click a graph button on the **Aggregates** tab.
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/aggregates.png')} alt="aggregates" style={{border:'1px solid gray'}} width="800" />
 
-For this example, you can see a bar chart, but you can pick from any of the available charting options, see [Chart Panel Types](/docs/dashboards/panels) for details.
+For this example, you can see a bar chart, but you can pick any of the available charting options. See [Chart panel types](/docs/dashboards/panels) for details.
 
-### New Visualization
+### New visualization
 
-The **New Visualization** feature enables the new chart visualizations for your log search, allowing you customize each chart by modifying the available settings and providing a unified experience across the Sumo Logic platforms.
+The **New Visualization** feature enables the new chart visualizations for your log search, allowing you to customize each chart by modifying the available settings and providing a unified experience across the Sumo Logic platform.
 
-* **Data**. This section represents the data that has been used to plot the chart. Toggle the **Round data point** ON/OFF the round off to the value in tooltip.
-* **Visual Settings**. Allows you to further customize your chart. The other customizing properties include: [**Color Palette**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), [**Fill Opacity**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), [**Marker Type**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), and [**Dimensions**](/docs/dashboards/panels/modify-chart/#modifychart-axes) (x, y, and z).
+* **Data**. This section represents the data that has been used to plot the chart. Toggle **Round data point** on or off to round the value in the tooltip.
+* **Visual Settings**. Lets you further customize your chart. Other properties include: [**Color Palette**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), [**Fill Opacity**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), [**Marker Type**](/docs/dashboards/panels/modify-chart/#modifydisplay-settings), and [**Dimensions**](/docs/dashboards/panels/modify-chart/#modifychart-axes) (x, y, and z).
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/log-query-charts-properties-new.png')} alt="Log query charts properties new" style={{border:'1px solid black'}} width="800" />
 
-Charts will appear in **New Visualization** style by default. If you prefer to use the **Classic Visualization** UI, click the **Classic Visualizations** button, then in the popup window, click **Switch to Classic Visualizations** to proceed.  
+Charts appear in **New Visualization** style by default. If you prefer to use the **Classic Visualization** UI, click the **Classic Visualizations** button, then in the pop-up window, click **Switch to Classic Visualizations** to proceed.  
 
 <img src={useBaseUrl('img/search/get-started-search/search-basics/switch-to-classic-visualizations.png')} alt="Switch to classic visualizations" style={{border:'1px solid gray'}} width="400" />
 
@@ -53,4 +53,4 @@ _sourceCategory=concierge completed execution
 | sort by duration
 ```
 
-For details on casting your data to a string or numeric data type see [Casting Data to a Number or String](/docs/search/search-query-language/search-operators/manually-cast-data-string-number) for details.
+For details on casting your data to a string or numeric data type, see [Casting data to a number or string](/docs/search/search-query-language/search-operators/manually-cast-data-string-number).

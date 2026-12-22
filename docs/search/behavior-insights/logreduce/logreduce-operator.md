@@ -1,27 +1,27 @@
 ---
 id: logreduce-operator
 title: LogReduce Operator
-description: The LogReduce Operator allows you to quickly assess activity patterns for things like a range of devices or traffic on a website.
+description: The LogReduce Operator lets you quickly assess activity patterns for things like a range of devices or traffic on a website.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 :::important
-The summarize operator has been renamed the LogReduce operator, to match the **LogReduce** button on the **Messages** tab. Both operators will continue to work in search queries as synonyms for a limited time. We recommend that you rewrite saved queries replacing summarize with logreduce.
+The `summarize` operator has been renamed the `logreduce` operator, to match the **LogReduce** button on the **Messages** tab. Both operators continue to work in search queries as synonyms for a limited time. We recommend that you rewrite saved queries replacing `summarize` with `logreduce`.
 :::
 
-The LogReduce® algorithm uses fuzzy logic to group messages together based on string and pattern similarity. You can use the logreduce operator to quickly assess activity patterns for things like a range of devices or traffic on a website. Focus the LogReduce algorithm on an area of interest by defining that area in the keyword expression.
+The LogReduce® algorithm uses fuzzy logic to group messages together based on string and pattern similarity. You can use the `logreduce` operator to quickly assess activity patterns for things like a range of devices or traffic on a website. Focus the LogReduce algorithm on an area of interest by defining that area in the keyword expression.
 
 There are two ways to use the operator.
 
 * Use the **LogReduce** [button](#logreduce-button) displayed on the results table after running a search.
 * Manually add the operator to your query following its [syntax](#syntax).
 
-For information on how to interpret and influence the outcome of LogReduce results, see [Detecting Patterns with LogReduce](detect-patterns-with-logreduce.md) and [Influencing the LogReduce Outcome](influence-the-logreduce-outcome.md).
+For information on how to interpret and influence the outcome of LogReduce results, see [Detect Patterns with LogReduce](detect-patterns-with-logreduce.md) and [Influence the LogReduce Outcome](influence-the-logreduce-outcome.md).
 
 ### LogReduce button
 
-When you've already run a search query with non-aggregate results, you can use the **LogReduce** button in the **Messages** tab to automatically apply the LogReduce operator to the current results.
+When you have already run a search query with non-aggregate results, you can use the **LogReduce** button in the **Messages** tab to automatically apply the LogReduce operator to the current results.
 
 1. Run a search query with non-aggregate results.
 1. In the **Messages** tab, the **LogReduce** button displays. Click it to automatically apply the LogReduce operator to your results.<br/><img src={useBaseUrl('img/search/logreduce/logreduce-button.png')} alt="Button" style={{border: '1px solid gray'}} width="400" />
@@ -29,7 +29,7 @@ When you've already run a search query with non-aggregate results, you can use t
 
 ### Rules
 
-* The logreduce operator cannot be used with [group-by operators](/docs/search/search-query-language/group-aggregate-operators) such as "count by field".
+* The `logreduce` operator cannot be used with [group-by operators](/docs/search/search-query-language/group-aggregate-operators) such as "count by field".
 
 ### Syntax
 
@@ -44,12 +44,12 @@ When you've already run a search query with non-aggregate results, you can use t
 
 ### Details option
 
-Using the **details** option launches a new query adding a unique signature ID that allows you to view the logs grouped under that signature. The signature ID is not available to run this manually, you will need to use the web interface.
+Using the **details** option launches a new query adding a unique signature ID that lets you view the logs grouped under that signature. The signature ID is not available to run this manually, you need to use the web interface.
 
 After running a LogReduce operation, from the **Signatures** tab, you can view logs grouped together in a signature. To see the raw log data from signatures the operator provides the **details** option. You can view details in two ways:
 
 * Click the number in the **Count** column for a signature.
-* Check the checkboxes in the **Select** column for any number of signatures and click the **View Details** button on the top right of the table.
+* Check the check boxes in the **Select** column for any number of signatures and click the **View Details** button on the top right of the table.
 
 <img src={useBaseUrl('img/search/logreduce/logreduce-details-option.png')} alt="LogReduce details option" style={{border: '1px solid gray'}} width="800" />
 
@@ -63,7 +63,7 @@ Once a LogReduce query has run with the details operator, you cannot use that qu
 
 ### Optimize option
 
-LogReduce Optimize is a scaled-out version of LogReduce that groups logs by existing signatures. You need to prerun the LogReduce operator on new data sources to create its signatures. In many cases, the optimized version provides up to 10x speedup over classic LogReduce on datasets with hundreds of thousands of logs. The only caveat with the optimized version is that some LogReduce classic features are not supported. The table below compares classic LogReduce with its optimized version based on available features and performance:
+LogReduce Optimize is a scaled-out version of LogReduce that groups logs by existing signatures. You need to prerun the LogReduce operator on new data sources to create its signatures. In many cases, the optimized version provides up to 10x speedup over classic LogReduce on datasets with hundreds of thousands of logs. The only caveat with the optimized version is that some LogReduce classic features are not supported. The following table compares classic LogReduce with its optimized version based on available features and performance:
 
 | Features | LogReduce | LogReduce Optimize |
 | :-- | :-- | :-- |

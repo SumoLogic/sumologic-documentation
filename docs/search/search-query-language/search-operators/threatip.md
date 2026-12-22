@@ -13,13 +13,13 @@ Behind the scenes, the `threatip` operator [uses `sumo://threat/cs` in log searc
 You can also use the [`threatlookup`](/docs/search/search-query-language/search-operators/threatlookup/) search operator to search threat intelligence indicators.
 -->
 
-The only Indicators of Compromise (IOC) supported is IP address.
+The only indicator of compromise (IOC) supported is IP address.
 
 ## Syntax
 
 `threatip <ip_address_field>`
 
-#### Response Fields
+#### Response fields
 
 * actor
 * malicious_confidence

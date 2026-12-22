@@ -20,7 +20,7 @@ The following example returns `base64` with a value of `aGVsbG8gd29ybGQ=`:
 | base64Encode("hello world") as base64
 ```
 
-The Base64Encode function supports encoding non-ASCII characters in addition to ASCII. The following example returns `base64` with a value of `5LiWIOOCiOOBhOOBoQ==`:
+The `base64Encode` function supports encoding non-ASCII characters in addition to ASCII. The following example returns `base64` with a value of `5LiWIOOCiOOBhOOBoQ==`:
 
 ```sumo
 | base64encode("世 よいち") as base64

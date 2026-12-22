@@ -45,19 +45,19 @@ Use the **Automation** sidebar menu to access:
 
 ### Top menu
 
-This menu appears at the top of the screen:<br/><img src={useBaseUrl('img/get-started/sumo-logic-top-menu-bar-new.png')} alt="Top menu bar" style={{border: '1px solid gray'}} width="300"/>
+This menu appears at the top of the screen:<br/><img src={useBaseUrl('img/get-started/admin-config.png')} alt="Top navigation bar with the search bar, notifications, Ask Mobot button, theme toggle, Help, and user profile" style={{border: '1px solid gray'}} width="800"/>
 
 Use the top menu to access:
 
-* <img src={useBaseUrl('img/get-started/go-to-icon.png')} alt="Go To icon" style={{border: '1px solid gray'}} width="60"/> [**Go To...**](#go-to-menu) Launch Sumo Logic features, including for Cloud SOAR.
+* **Search bar**. Jump to Sumo Logic features, including for Cloud SOAR. For more information, see [Search bar](#search-bar).
 * <img src={useBaseUrl('img/get-started/help-icon.png')} alt="Help icon" style={{border: '1px solid gray'}} width="30"/> **Help**. Access links to documentation, support, community, release notes, and system status.
 * <img src={useBaseUrl('img/get-started/profile-icon-new.png')} alt="Profile icon" style={{border: '1px solid gray'}} width="30"/> **Profile**. View your notification and [preference](/docs/get-started/account-settings-preferences/) settings.
 
-### Go To... menu
+### Search bar
 
-The **Go To...** menu allows you to launch Sumo Logic features, including for Cloud SOAR. To access this menu, click <img src={useBaseUrl('img/get-started/go-to-icon.png')} alt="Go To icon" style={{border: '1px solid gray'}} width="50"/> on the [top menu](#top-menu-1). <br/><img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Go To menu bar" style={{border: '1px solid gray'}} width="500"/>
+Use the search bar at the top of the screen to jump to Sumo Logic features, including for Cloud SOAR. Click the search bar and enter the name of a page.<br/><img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Search bar open with a list of pages to jump to" style={{border: '1px solid gray'}} width="500"/>
 
-Use the **Go To...** menu to access these Cloud SOAR features:
+Use the search bar to access these Cloud SOAR features:
 * [**Bridge**](/docs/platform-services/automation-service/automation-service-bridge). Configure a bridge to run custom actions or integrations.
 * [**Entities**](/docs/cloud-soar/incidents-triage/#entities). Manage entities identified across incidents.
 * [**Fields**](/docs/cloud-soar/settings/#custom-fields). Customize fields to better suit your environment.

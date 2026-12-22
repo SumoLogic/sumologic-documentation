@@ -29,7 +29,7 @@ http://yourmainserver-city55555.org/functions/main.php?gk=Gk45MgHJhEYx8bPYvGfiWS
 
 ### Decode URLs from firewall logs
 
-Let's say you'd like to decode URLs connecting to your firewall. Running a query like:
+Let's say you would like to decode URLs connecting to your firewall. Running a query like:
 
 ```sumo
 http:

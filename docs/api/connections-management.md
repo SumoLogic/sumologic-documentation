@@ -31,10 +31,12 @@ Connections Management APIs let you set up connections to send alerts to third-p
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/connectionManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/connectionManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * View Connections
     * Manage Connections
+
+:::

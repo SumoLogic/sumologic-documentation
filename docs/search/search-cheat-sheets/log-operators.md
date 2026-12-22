@@ -7,7 +7,7 @@ description: The Search Operators cheat sheet provides a list of available Sumo 
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The Log Operators cheat sheet provides a list of available parsers, aggregators, search operators, and mathematical expressions with links to full details for each item. For a complete list of Sumo Logic Search operators, download the <a href={useBaseUrl('files/search-operators-cheat-sheet.pdf')} target="_blank">PDF version</a>.
+The Log Operators cheat sheet provides a list of available parsers, aggregators, search operators, and mathematical expressions with links to full details for each item. For a complete list of Sumo Logic search operators, download the <a href={useBaseUrl('files/search-operators-cheat-sheet.pdf')} target="_blank">PDF version</a>.
 
 The following tables provide a list of available Sumo Logic parsers, aggregators, search operators, and mathematical expressions.  
 
@@ -28,27 +28,27 @@ Sumo Logic provides a number of ways to [parse](/docs/search/search-query-langu
   </tr>
   <tr>
    <td>[parse regex](/docs/search/search-query-language/parse-operators/parse-variable-patterns-using-regex)</td>
-   <td>The parse regex operator (also called the extract operator) enables users comfortable with regular expression syntax to extract more complex data from log lines. Parse regex can be used, for example, to extract nested fields.</td>
+   <td>The parse regex operator (also called the extract operator) lets users comfortable with regular expression syntax extract more complex data from log lines. Parse regex can be used, for example, to extract nested fields.</td>
    <td><code>| parse regex field=url "[0-9A-Za-z-]+\.(?&lt;domain>[A-Za-z-]+\.(?:co\.uk|com|com\.au))/.*"</code></td>
   </tr>
   <tr>
    <td>[keyvalue](/docs/search/search-query-language/parse-operators/parse-keyvalue-formatted-logs)</td>
-   <td>Typically, log files contain information that follow a key-value pair structure. The keyvalue operator allows you to get values from a log message by specifying the key paired with each value.</td>
+   <td>Typically, log files contain information that follows a key-value pair structure. The keyvalue operator lets you get values from a log message by specifying the key paired with each value.</td>
    <td><code>| keyvalue "module", "thread"</code></td>
   </tr>
   <tr>
    <td>[csv](/docs/search/search-query-language/parse-operators/parse-csv-formatted-logs)</td>
-   <td>The csv operator allows you to parse Comma Separated Values (CSV) formatted log entries. It uses a comma as the default delimiter.csv operator allows you to parse Comma Separated Values (CSV) formatted log entries. It uses a comma as the default delimiter.</td>
+   <td>The csv operator lets you parse comma-separated values (CSV) formatted log entries. It uses a comma as the default delimiter.</td>
    <td><code>| csv_raw extract 1 as user, 2 as id, 3 as name</code></td>
   </tr>
   <tr>
    <td>[JSON](/docs/search/search-query-language/parse-operators/parse-json-formatted-logs)</td>
-   <td>The JSON operator is a search query language operator that allows you to extract values from JSON input. Because JSON supports both nested keys and arrays that contain ordered sequences of values, the Sumo Logic JSON operator allows you to extract single top-level fields, multiple fields, nested keys, and keys in arrays.</td>
+   <td>The JSON operator is a search query language operator that lets you extract values from JSON input. Because JSON supports both nested keys and arrays that contain ordered sequences of values, the Sumo Logic JSON operator lets you extract single top-level fields, multiple fields, nested keys, and keys in arrays.</td>
    <td><code>| parse "explainJsonPlan] *" as jsonobject <br/>| json field=jsonobject "sessionId"<br/>| json auto</code></td>
   </tr>
   <tr>
    <td>[split](/docs/search/search-query-language/parse-operators/parse-delimited-logs-using-split)</td>
-   <td>The split operator allows you to split strings into multiple strings, and parse delimited log entries, such as space-delimited formats.</td>
+   <td>The split operator lets you split strings into multiple strings, and parse delimited log entries, such as space-delimited formats.</td>
    <td>Full query example:<br/><code>_sourceCategory=colon<br/>| parse "] * *" as log_level, text<br/>| split text delim=':' extract 1 as user, 2 as account_id, 3 as session_id, 4 as result</code></td>
   </tr>
   <tr>
@@ -104,9 +104,9 @@ Instead, use separate steps:
   </tr>
   <tr>
    <td>[fillmissing](/docs/search/search-query-language/search-operators/fillmissing)</td>
-   <td>When you run a standard [group-by](/docs/search/search-query-language/group-aggregate-operators) query, Sumo Logic only returns non-empty groups in the results. For example, if you are grouping by timeslice, then only the timeslices that have data are returned.<br/>This operator allows you to specify groups to present in the output, even if those groups have no data.</td>
+   <td>When you run a standard [group-by](/docs/search/search-query-language/group-aggregate-operators) query, Sumo Logic only returns non-empty groups in the results. For example, if you are grouping by timeslice, then only the timeslices that have data are returned.<br/>This operator lets you specify groups to present in the output, even if those groups have no data.</td>
    <td></td>
-   <td>Not supported in Auto Refresh Dashboards or any continuous query.</td>
+   <td>Not supported in auto refresh dashboards or any continuous query.</td>
    <td><code>error<br/>| count by _sourceCategory<br/>| fillmissing values("backend", "database", "webapp") in _sourceCategory</code></td>
   </tr>
   <tr>
@@ -125,7 +125,7 @@ Instead, use separate steps:
   </tr>
   <tr>
    <td>[most_recent and least_recent](/docs/search/search-query-language/group-aggregate-operators/most-recent-least-recent)</td>
-   <td>The most_recent and least_recent operators, used with the withtime operator, allow you to order data from newest to oldest.</td>
+   <td>The most_recent and least_recent operators, used with the withtime operator, let you order data from newest to oldest.</td>
    <td>_most_recent<br/>_least_recent</td>
    <td></td>
    <td><code>*ip* OR *address*<br/>| parse regex "(?&lt;IP>\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})" <br/>| lookup latitude, longitude, country_code from geo://location on ip=IP <br/>| where !isNull(country_code) <br/>| withtime IP <br/>| most_recent(ip_withtime) by country_code </code></td>
@@ -153,9 +153,9 @@ Instead, use separate steps:
   </tr>
 </table>
 
-## Search Operators
+## Search operators
 
-This section provides detailed syntax, rules, and examples for Sumo Logic Operators, Expressions, and Search Language.
+This section provides detailed syntax, rules, and examples for Sumo Logic operators, expressions, and search language.
 
 <table>
   <tr>
@@ -169,12 +169,12 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[accum](/docs/search/search-query-language/search-operators/accum)</td>
    <td>The accum operator calculates the cumulative sum of a field. It can be used to find a count by a specific time interval, and can be used to find a total running count across all intervals.</td>
    <td>_accum</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>_sourceCategory=IIS (Wyatt OR Luke)<br/>| parse "[user=*]" as cs_username<br/>| timeslice by 1m<br/>| count as requests by _timeslice,cs_username<br/>| sort by _timeslice asc,cs_username<br/>| accum requests as running_total</code></td>
   </tr>
   <tr>
    <td>[asn lookup](/docs/search/search-query-language/search-operators/asn-lookup)</td>
-   <td>Sumo Logic can lookup an Autonomous System Number (ASN) and organization name by an IP address. Any IP addresses that do not have an ASN will return null values.</td>
+   <td>Sumo Logic can look up an Autonomous System Number (ASN) and organization name by an IP address. Any IP addresses that do not have an ASN return null values.</td>
    <td></td>
    <td></td>
 <td><code>_sourceCategory=stream "remote_ip="<br/>| parse regex "(?&lt;ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"<br/>| lookup organization, asn from asn://default on ip = ip</code></td>
@@ -183,19 +183,19 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[backshift](/docs/search/search-query-language/search-operators/backshift)</td>
    <td>The backshift operator compares values as they change over time. Backshift can be used with rollingstd, smooth, or any other operators whose results could be affected by spikes of data (where a spike could possibly throw off future results).</td>
    <td>_backshift</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>_sourceCategory=katta <br/>| timeslice by 1m <br/>| count by _timeslice,_sourcehost <br/>| sort + _timeslice <br/>| backshift _count,1 by _sourcehost</code></td>
   </tr>
   <tr>
    <td>[base64Decode](/docs/search/search-query-language/search-operators/base64decode)</td>
-   <td>The base64Decode operator takes a base64 string and converts it to an ASCII string.</td>
+   <td>The base64Decode operator takes a Base64 string and converts it to an ASCII string.</td>
    <td></td>
    <td></td>
    <td><code>| base64Decode("aHR0cDovL2NvZGVjLmFwYWNoZS5vcmcvY29tbW1vbnM=") as V</code></td>
   </tr>
   <tr>
    <td>[base64Encode](/docs/search/search-query-language/search-operators/base64encode)</td>
-   <td>The base64Encode operator takes an ASCII string and converts it to a base64 string.</td>
+   <td>The base64Encode operator takes an ASCII string and converts it to a Base64 string.</td>
    <td></td>
    <td></td>
    <td><code>| base64Encode("hello world") as base64</code></td>
@@ -209,21 +209,21 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[CIDR](/docs/search/search-query-language/search-operators/cidr)</td>
-   <td>The CIDR operator allows you to leverage Classless Inter-Domain Routing (CIDS) notations to analyze IP network traffic in order to narrow analysis to specific subnets. CIDR notations specify the routing prefix of IP addresses.</td>
+   <td>The CIDR operator lets you leverage Classless Inter-Domain Routing (CIDR) notations to analyze IP network traffic to narrow analysis to specific subnets. CIDR notations specify the routing prefix of IP addresses.</td>
    <td></td>
    <td></td>
    <td><code>(denied OR rejected AND _sourcecategory=firewall <br/>| parse "ip=*," as ip_address<br/>| where compareCIDRPrefix("10.10.1.32", ip_address, toInt(27)) <br/>| count by ip_address</code></td>
   </tr>
   <tr>
    <td>[concat](/docs/search/search-query-language/search-operators/concat)</td>
-   <td>The Concat operator allows you to concatenate or join multiple strings, numbers, and fields into a single user-defined field. It concatenates strings end-to-end and joins them into a new string that you define.</td>
+   <td>The concat operator lets you concatenate or join multiple strings, numbers, and fields into a single user-defined field. It concatenates strings end-to-end and joins them into a new string that you define.</td>
    <td></td>
-   <td>Not supported in Dashboards.</td>
+   <td>Not supported in dashboards.</td>
    <td><code>... | concat(octet1, ".", octet2, ".",octet3, ".",octet4) as ip_address</code></td>
   </tr>
   <tr>
    <td>[contains](/docs/search/search-query-language/search-operators/contains)</td>
-   <td>The contains operator compares string values of two [parsed](/docs/search/search-query-language/search-operators/contains) fields and returns a boolean result based on whether the second field's value exists in the first.</td>
+   <td>The contains operator compares string values of two [parsed](/docs/search/search-query-language/search-operators/contains) fields and returns a Boolean result based on whether the second field's value exists in the first.</td>
    <td></td>
    <td></td>
    <td><code>... | contains("hello world", "hello") as containing</code></td>
@@ -239,12 +239,12 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[diff](/docs/search/search-query-language/search-operators/diff)</td>
    <td>The diff operator calculates the rate of change in a field between consecutive rows. To produce results, diff requires that a specified field contain numeric data; any non-numerical values are removed from the search results.</td>
    <td>_diff</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>* | parse "bytes transmitted: '*'" as bytes<br/>| timeslice 1m<br/>| sum(bytes) as bytes by _timeslice<br/>| sort _timeslice<br/>| diff bytes as diff_bytes</code></td>
   </tr>
   <tr>
    <td>[fields](/docs/search/search-query-language/search-operators/fields)</td>
-   <td>The fields operator allows you to choose which fields are displayed in the results of a query. Use a fields operator to reduce the "clutter" of a search output that contains fields that aren't completely relevant to your query.</td>
+   <td>The fields operator lets you choose which fields are displayed in the results of a query. Use a fields operator to reduce the "clutter" of a search output that contains fields that are not completely relevant to your query.</td>
    <td></td>
    <td></td>
    <td><code>_sourceCategory=access_logs <br/>| parse "[status=*]" as status_code <br/>| fields method, status_code</code></td>
@@ -258,14 +258,14 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[format](/docs/search/search-query-language/search-operators/format)</td>
-   <td>The format operator allows you to format and combine data from fields in message logs—including numbers, strings, and dates—into a single user-defined string. This allows data in message logs, such as dates or currency amounts, to be formatted as human readable, when otherwise it would be hard to decipher.</td>
+   <td>The format operator lets you format and combine data from fields in message logs (including numbers, strings, and dates) into a single user-defined string. This allows data in message logs, such as dates or currency amounts, to be formatted as human readable, when otherwise it would be hard to decipher.</td>
    <td></td>
    <td></td>
    <td><code>error <br/>| parse "fiveMinuteRate=*," as rate <br/>| format("%s : %s","Five Minute Rate is" , rate) as formattedVal</code></td>
   </tr>
   <tr>
    <td>[formatDate](/docs/search/search-query-language/search-operators/formatdate)</td>
-   <td>The formatDate operator allows you to format dates in log files as a string in the format you require, such as US date formatting, European formatting, timestamps, etc.</td>
+   <td>The formatDate operator lets you format dates in log files as a string in the format you require, such as US date formatting, European formatting, and timestamps.</td>
    <td></td>
    <td></td>
    <td><code>* | formatDate(now(), "yyyy-MM-dd") as today</code></td>
@@ -300,14 +300,14 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[in](/docs/search/search-query-language/search-operators/in)</td>
-   <td>The In operator returns a Boolean value: true if the specified property is in the specified object, or false if it is not.</td>
+   <td>The in operator returns a Boolean value: true if the specified property is in the specified object, or false if it is not.</td>
    <td></td>
    <td></td>
    <td><code>| if (status_code in ("500", "501", "502", "503", "504", "505", "506", "401", "402", "403", "404"), "Error", "OK") as status_code_type</code></td>
   </tr>
   <tr>
    <td>[ipv4ToNumber](/docs/search/search-query-language/search-operators/ipv4tonumber)</td>
-   <td>The ipv4ToNumber operator allows you to convert an Internet Protocol version 4 (IPv4) IP address from the octet dot-decimal format to a decimal format. This decimal format makes it easier to compare one IP address to another, rather than relying on IP masking.</td>
+   <td>The ipv4ToNumber operator lets you convert an Internet Protocol version 4 (IPv4) IP address from the octet dot-decimal format to a decimal format. This decimal format makes it easier to compare one IP address to another, rather than relying on IP masking.</td>
    <td></td>
    <td></td>
    <td><code>_sourceCategory=service remote_ip<br/>| parse "[remote_ip=*]" as ip<br/>| ipv4ToNumber(ip) as num<br/>| fields ip, num</code></td>
@@ -321,7 +321,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[isEmpty](/docs/search/search-query-language/search-operators/isnull-isempty-isblank)</td>
-   <td>The isEmpty operator checks to see that a string contains text. Specifically, it checks to see whether a character sequence is empty ("") or null. It takes a single parameter and return a Boolean value: true if the variable is indeed empty, or false if the variable contains a value other than empty or null.</td>
+   <td>The isEmpty operator checks to see that a string contains text. Specifically, it checks to see whether a character sequence is empty ("") or null. It takes a single parameter and returns a Boolean value: true if the variable is indeed empty, or false if the variable contains a value other than empty or null.</td>
    <td></td>
    <td></td>
    <td><code>| if(isEmpty(src_ip),1,0) as null_ip_counts</code></td>
@@ -342,14 +342,14 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[isPrivateIP](/docs/search/search-query-language/search-operators/isprivateip)</td>
-   <td>The isPrivateIP operator checks if an IPv4 address is private and returns a boolean.</td>
+   <td>The isPrivateIP operator checks if an IPv4 address is private and returns a Boolean.</td>
    <td></td>
    <td></td>
    <td><code>| isPrivateIP(hostip)</code></td>
   </tr>
   <tr>
    <td>[isPublicIP](/docs/search/search-query-language/search-operators/ispublicip)</td>
-   <td>The isPublicIP operator checks if an IPv4 address is public and returns a boolean.</td>
+   <td>The isPublicIP operator checks if an IPv4 address is public and returns a Boolean.</td>
    <td></td>
    <td></td>
    <td><code>| isPublicIP("10.255.255.255") as isPublic</code></td>
@@ -363,9 +363,9 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[join](/docs/search/search-query-language/search-operators/join)</td>
-   <td>The join operator combines records of two or more data streams. Results are admitted on-the-fly to allow real time tables to be built. Values common to each table are then delivered as search results.</td>
+   <td>The join operator combines records of two or more data streams. Results are admitted on-the-fly to allow real-time tables to be built. Values common to each table are then delivered as search results.</td>
    <td></td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td>Full query example: <br/>
    <code>("starting stream from" OR "starting search")<br/>| join <br/>(parse "starting stream from *" AS a) AS T1, <br/>(parse "starting search * from parent stream *" AS b, c) AS T2 <br/>on T1.a = T2.c</code></td>
   </tr>
@@ -380,68 +380,68 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[limit](/docs/search/search-query-language/search-operators/limit)</td>
    <td>The limit operator reduces the number of raw messages or aggregate results returned. If you simply query for a particular term, for example "error" without using an aggregation operator such as group by, limit will reduce the number of raw messages returned. If you first use group-by or other aggregation operator, the limit operator will reduce the number of grouped results instead.</td>
    <td></td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| count by _sourceCategory<br/>| sort by _count<br/>| limit 5</code></td>
   </tr>
   <tr>
    <td>[logcompare](/docs/search/behavior-insights/logcompare)</td>
-   <td>The logcompare operator allows you to compare two sets of logs: baseline (historical) and target (current). To run a LogCompare operation, you can use the <strong>LogCompare</strong> button on the <strong>Messages</strong> tab to generate a properly formatted query.</td>
+   <td>The logcompare operator lets you compare two sets of logs: baseline (historical) and target (current). To run a LogCompare operation, you can use the <strong>LogCompare</strong> button on the <strong>Messages</strong> tab to generate a properly formatted query.</td>
    <td>_count<br/>_deltaPercentage<br/>_anomalyScore<br/>_isNew</td>
-   <td>Not supported in Dashboards.</td>
+   <td>Not supported in dashboards.</td>
    <td><code>| logcompare timeshift -24h</code></td>
   </tr>
   <tr>
    <td>[logexplain](/docs/search/behavior-insights/logexplain)</td>
-   <td>The logexplain operator allows you to compare sets of structured logs based on events you're interested in. Structured logs can be in JSON, CSV, key-value, or any structured format.</td>
+   <td>The logexplain operator lets you compare sets of structured logs based on events you are interested in. Structured logs can be in JSON, CSV, key-value, or any structured format.</td>
    <td>_explanation<br/>_relevance<br/>_test_coverage<br/>_control_coverage</td>
    <td>[Time Compare](/docs/search/time-compare) and the [compare operator](/docs/search/search-query-language/search-operators/compare) are not supported against LogExplain results.</td>
    <td><code>_sourceCategory=stream <br/>| if(_raw matches "error", 1, 0) as hasError<br/>| logexplain hasError == 1 on _sourceHost</code></td>
   </tr>
   <tr>
    <td>[logreduce](/docs/search/behavior-insights/logreduce)</td>
-   <td>The LogReduce® algorithm uses fuzzy logic to cluster messages together based on string and pattern similarity. Use the <strong>LogReduce</strong> button and operator to quickly assess activity patterns for things like a range of devices or traffic on a website. (Formerly Summarize.)</td>
+   <td>The LogReduce® algorithm uses fuzzy logic to cluster messages together based on string and pattern similarity. Use the <strong>LogReduce</strong> button and operator to quickly assess activity patterns for things like a range of devices or traffic on a website. (Formerly summarize.)</td>
    <td></td>
-   <td>Not supported in Dashboards.</td>
+   <td>Not supported in dashboards.</td>
    <td><code>| logreduce</code></td>
   </tr>
   <tr>
    <td>[logreduce keys](/docs/search/behavior-insights/logreduce/logreduce-keys)</td>
-   <td>The LogReduce Keys operator allows you to quickly explore JSON or key-value formatted logs by schemas.</td>
+   <td>The LogReduce Keys operator lets you quickly explore JSON or key-value formatted logs by schemas.</td>
    <td>_signature_id<br/>_schema<br/>_count</td>
    <td></td>
    <td><code>_sourcecategory="Labs/AWS/GuardDuty_V8"<br/>| json keys "region", "partition", "resource"<br/>| logreduce keys field=resource</code></td>
   </tr>
   <tr>
    <td>[logreduce values](/docs/search/behavior-insights/logreduce/logreduce-values)</td>
-   <td>The LogReduce Values operator allows you to quickly explore structured logs by known keys. Structured logs can be in JSON, CSV, key-value, or any structured format.</td>
+   <td>The LogReduce Values operator lets you quickly explore structured logs by known keys. Structured logs can be in JSON, CSV, key-value, or any structured format.</td>
    <td>_cluster_id<br/>_signature<br/>_count</td>
    <td></td>
    <td><code>_sourceCategory= *cloudtrail* errorCode<br/>| json field=_raw "eventSource" as eventSource<br/>| json field=_raw "eventName" as eventName<br/>| json field=_raw "errorCode" as errorCode<br/>| logreduce values on eventSource, eventName, errorCode</code></td>
   </tr>
   <tr>
    <td>[lookup](/docs/search/search-query-language/search-operators/lookup)</td>
-   <td>Using a lookup operator, you can map data in your log messages to meaningful information. For example, you could use a lookup operator to map "userID" to a real user's name. Or, you could use a lookup operator to find black-listed IP addresses.</td>
+   <td>Using a lookup operator, you can map data in your log messages to meaningful information. For example, you could use a lookup operator to map "userID" to a real user's name. Or, you could use a lookup operator to find denylisted IP addresses.</td>
    <td></td>
    <td></td>
    <td><code>| parse "name=*, phone number=*," as (name, phone)<br/>| count by name, phone<br/>//We recommend doing a lookup after an aggregation<br/>| lookup email from https://compay.com/userTable.csv on name=userName, phone=cell</code></td>
   </tr>
   <tr>
    <td>[luhn (credit card validator)](/docs/search/search-query-language/search-operators/luhn)</td>
-   <td>The Luhn operator uses Luhn’s algorithm to check message logs for strings of numbers that may be credit card numbers, and then validates them. It takes a string as an input, strips out all characters that are not numerals, and checks if the resulting string is a valid credit card number, returning true or false accordingly.</td>
+   <td>The luhn operator uses Luhn’s algorithm to check message logs for strings of numbers that may be credit card numbers, and then validates them. It takes a string as an input, strips out all characters that are not numerals, and checks if the resulting string is a valid credit card number, returning true or false accordingly.</td>
    <td></td>
    <td></td>
    <td><code>| parse regex "(?&lt;maybecc>\d{4}-\d{4}-\d{4}-\d{4})" nodrop<br/>| parse regex "(?&lt;maybecc>\d{4}\s\d{4}\s\d{4}\s\d{4})" nodrop<br/>| parse regex "(?&lt;maybecc>\d{16})" nodrop<br/>| if (luhn(maybecc), true, false) as valid</code></td>
   </tr>
   <tr>
    <td>[matches](/docs/search/search-query-language/search-operators/matches)</td>
-   <td>The matches operator can be used to match a string to a wildcard pattern or an RE2 compliant regex. The return of the operator is Boolean; the operator can be used with [where](/docs/search/search-query-language/search-operators/where) or [if](/docs/search/search-query-language/search-operators/if) expressions.</td>
+   <td>The matches operator can be used to match a string to a wildcard pattern or an RE2-compliant regex. The return of the operator is Boolean; the operator can be used with [where](/docs/search/search-query-language/search-operators/where) or [if](/docs/search/search-query-language/search-operators/if) expressions.</td>
    <td></td>
    <td></td>
    <td><code>| if (agent matches "*MSIE*","Internet Explorer","Other") as Browser<br/>| if (agent matches "*Firefox*","Firefox",Browser) as Browser</code></td>
   </tr>
   <tr>
    <td>[median](/docs/search/search-query-language/group-aggregate-operators/median)</td>
-   <td>In order to calculate the median value for a particular field, you can utilize the Percentile ([pct](/docs/search/search-query-language/group-aggregate-operators/pct-percentile)) operator with a percentile argument of 50.</td>
+   <td>To calculate the median value for a particular field, you can use the percentile ([pct](/docs/search/search-query-language/group-aggregate-operators/pct-percentile)) operator with a percentile argument of 50.</td>
    <td></td>
    <td></td>
    <td><code>| parse "value=*" as value<br/>| pct(value, 50) as median</code></td>
@@ -457,13 +457,13 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[now](/docs/search/search-query-language/search-operators/now)</td>
    <td>The now operator returns the current epoch time in milliseconds. It can be used with the [formatDate](/docs/search/search-query-language/search-operators/formatdate) operator to get the formatted current time.</td>
    <td></td>
-   <td>Can be used in Dashboard Panels, but the <code>now()</code> time presented in Live mode (the time the data is processed) doesn't match the search time, so the results are different.<br/>
+   <td>Can be used in dashboard panels, but the <code>now()</code> time presented in Live mode (the time the data is processed) does not match the search time, so the results are different.<br/>
    The results for search could be hours or days later than the time presented in Live mode.</td>
    <td><code>| now() as current_date</code></td>
   </tr>
   <tr>
    <td>[num](/docs/search/search-query-language/search-operators/num)</td>
-   <td>The num operator converts a field to a number. Using Num in a query is useful for sorting results by number instead of alphabetically, which is the default. You can also use double as the operator, as an alias equivalent, if you prefer.</td>
+   <td>The num operator converts a field to a number. Using num in a query is useful for sorting results by number instead of alphabetically, which is the default. You can also use double as the operator, as an alias equivalent, if you prefer.</td>
    <td></td>
    <td></td>
    <td><code>| parse "Execution duration: * s" as duration<br/>| num(duration)<br/>| sort by duration<br/></code></td>
@@ -478,14 +478,14 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[parseHex](/docs/search/search-query-language/parse-operators/parsehex)</td>
-   <td>The parseHex operator allows you to convert a hexadecimal string of 16 or fewer characters to a number.</td>
+   <td>The parseHex operator lets you convert a hexadecimal string of 16 or fewer characters to a number.</td>
    <td></td>
    <td></td>
    <td><code>| parseHex("12D230") as decimalValue</code></td>
   </tr>
   <tr>
    <td>[predict](/docs/search/search-query-language/search-operators/predict)</td>
-   <td>The predict operator uses a series of time stamped numerical values to predict future values. For example, you could use this operator to take your current disk space capacity numbers, and predict when your system might run out of disk space.</td>
+   <td>The predict operator uses a series of time-stamped numerical values to predict future values. For example, you could use this operator to take your current disk space capacity numbers, and predict when your system might run out of disk space.</td>
    <td>_&lt;agg field><br/>_&lt;agg field>_predicted<br/>_&lt;agg field>_error<br/>_&lt;agg field>_linear</td>
    <td></td>
    <td>Full query example:<br/>
@@ -493,7 +493,7 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[replace](/docs/search/search-query-language/search-operators/replace)</td>
-   <td>The replace operator allows you to replace all instances of a specified string with another string. You can specify the string to replace with a matching regex or literal text. You might use it to find all instances of a name and change it to a new name or to replace punctuation in a field with different punctuation. This operator is useful anytime you need to rename something.</td>
+   <td>The replace operator lets you replace all instances of a specified string with another string. You can specify the string to replace with a matching regex or literal text. You might use it to find all instances of a name and change it to a new name or to replace punctuation in a field with different punctuation. This operator is useful anytime you need to rename something.</td>
    <td></td>
    <td></td>
    <td><code>| replace(query, ".","->") as query</code></td>
@@ -502,54 +502,54 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[rollingstd](/docs/search/search-query-language/search-operators/rollingstd)</td>
    <td>The rollingstd (rolling standard) operator provides the rolling standard deviation of a field over a defined window. Rollingstd displays this value in a new column named _rollingstd.</td>
    <td>_rollingstd</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| rollingstd _count,1 by _sourcehost</code></td>
   </tr>
   <tr>
    <td>[save](/docs/search/search-query-language/search-operators/save)</td>
-   <td>Using the Save operator allows you to save the results of a query into the Sumo Logic file system. Later, you can use the lookup operator to access the saved data. The Save operator saves data in a simple format to a location you choose.</td>
+   <td>Using the save operator lets you save the results of a query into the Sumo Logic file system. Later, you can use the lookup operator to access the saved data. The save operator saves data in a simple format to a location you choose.</td>
    <td></td>
-   <td>Not supported in Dashboards.</td>
+   <td>Not supported in dashboards.</td>
    <td><code>| save /shared/lookups/daily_users</code></td>
   </tr>
   <tr>
    <td>[sessionize](/docs/search/search-query-language/search-operators/sessionize)</td>
-   <td>The sessionize operator allows you to use an extracted value from one log message (generated from one system) to find correlating values in log messages from other systems. After you run Sessionize, these related events are displayed on the same page. The thread of logs woven together is called a session.</td>
+   <td>The sessionize operator lets you use an extracted value from one log message (generated from one system) to find correlating values in log messages from other systems. After you run sessionize, these related events are displayed on the same page. The thread of logs woven together is called a session.</td>
    <td></td>
    <td>Not supported in auto refresh dashboards or any continuous query.</td>
    <td>Full query example:<br/><code>(SearchServiceImpl Creating Query) or (Stream SessionId using searchSessionId) or (Started search with sessionId)<br/>| sessionize "session: '*', streamSessionID: '*'" as (serviceSessionId, streamSessionId),<br/>"Stream SessionId=$streamSessionId using searchSessionId=* and rawSessionId=*" as (searchSessionId, rawSessionId),<br/>"Started search with sessionId: $searchSessionId, customerId: *, query: *" as (customerId, query)</code></td>
   </tr>
   <tr>
    <td>[smooth](/docs/search/search-query-language/search-operators/smooth)</td>
-   <td>The smooth operator calculates the rolling (or moving) average of a field, measuring the average of a value to "smooth" random variation. Smooth operator reveals trends in the data set you include in a query.</td>
+   <td>The smooth operator calculates the rolling (or moving) average of a field, measuring the average of a value to "smooth" random variation. The smooth operator reveals trends in the data set you include in a query.</td>
    <td>_smooth</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| smooth _count,1 by _sourcehost</code></td>
   </tr>
   <tr>
    <td>[sort](/docs/search/search-query-language/search-operators/sort)</td>
    <td>The sort operator orders aggregated search results. The default sort order is descending. Then you can use the [top](/docs/search/search-query-language/group-aggregate-operators/top) or [limit](/docs/search/search-query-language/search-operators/limit) operators to reduce the number of sorted results returned.</td>
    <td></td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| count as page_hits by _sourceHost<br/>| sort by page_hits asc</code></td>
   </tr>
   <tr>
    <td>[substring](/docs/search/search-query-language/search-operators/substring)</td>
-   <td>The substring operator allows you to specify an offset that will output only part of a string, referred to as a substring. You can use this operator to output just a part of a string instead of the whole string, for example, if you wanted to output an employee’s initials instead of their whole name.</td>
+   <td>The substring operator lets you specify an offset that outputs only part of a string, referred to as a substring. You can use this operator to output only a part of a string instead of the whole string, for example, if you wanted to output an employee’s initials instead of their whole name.</td>
    <td></td>
    <td></td>
    <td><code>| substring("Hello world!", 6)</code></td>
   </tr>
   <tr>
    <td>[timeslice](/docs/search/search-query-language/search-operators/timeslice)</td>
-   <td>The timeslice operator segregates data by time period, so you can create bucketed results based on a fixed width in time, for example, five minute periods. Timeslice also supports bucketing by a fixed number of buckets across the search results, for example, 150 buckets over the last 60 minutes. An alias for the timeslice field is optional. When an alias is not provided, a default _timeslice field is created.</td>
+   <td>The timeslice operator segregates data by time period, so you can create bucketed results based on a fixed width in time, for example, five-minute periods. Timeslice also supports bucketing by a fixed number of buckets across the search results, for example, 150 buckets over the last 60 minutes. An alias for the timeslice field is optional. When an alias is not provided, a default _timeslice field is created.</td>
    <td>_timeslice</td>
-   <td>Timeslices greater than 1 day cannot be used in Dashboard Live mode.</td>
+   <td>Timeslices greater than 1 day cannot be used in dashboard Live mode.</td>
    <td><code>| timeslice 1h<br/>//You can further aggregate your data by these time groupings<br/>| count by _timeslice</code></td>
   </tr>
   <tr>
    <td>[toLowerCase and toUpperCase](/docs/search/search-query-language/search-operators/tolowercase-touppercase)</td>
-   <td>As the name implies, the toLowerCase operator takes a string and converts it to all lower case letters. The toUpperCase operator takes a string and converts it to all upper case letters.</td>
+   <td>As the name implies, the toLowerCase operator takes a string and converts it to all lowercase letters. The toUpperCase operator takes a string and converts it to all uppercase letters.</td>
    <td></td>
    <td></td>
    <td><code>| toUpperCase(_sourceHost) as _sourceHost <br/>| where _sourceHost matches "*NITE*"</code></td>
@@ -565,33 +565,33 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
    <td>[top](/docs/search/search-query-language/group-aggregate-operators/top)</td>
    <td>Use the top operator with the sort operator, to reduce the number of sorted results returned.</td>
    <td></td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| top 5 _sourcecategory</code></td>
   </tr>
   <tr>
    <td>[total](/docs/search/search-query-language/search-operators/total)</td>
    <td>The total operator calculates the grand total of a field and injects that value into every row. It also supports grouping rows by a set of fields.</td>
    <td>_total</td>
-   <td>Can be used in Dashboard Panels, but in the search they must be included after the first <code>group-by</code> phrase.</td>
+   <td>Can be used in dashboard panels, but in the search they need to be included after the first <code>group-by</code> phrase.</td>
    <td><code>| total gbytes as total_memory</code></td>
   </tr>
   <tr>
    <td>[trace](/docs/search/search-query-language/search-operators/trace)</td>
-   <td>A trace operator acts as a highly sophisticated filter to connect the dots across different log messages. You can use any identifying value with a trace operator (such as a user ID, IP address, session ID, etc.) to retrieve a comprehensive set of activity associated to that original ID.</td>
+   <td>A trace operator acts as a highly sophisticated filter to connect the dots across different log messages. You can use any identifying value with a trace operator (such as a user ID, IP address, session ID, and so on) to retrieve a comprehensive set of activity associated with that original ID.</td>
    <td></td>
-   <td>Not supported in Auto Refresh Dashboards or any continuous query.</td>
+   <td>Not supported in auto refresh dashboards or any continuous query.</td>
    <td><code>| trace "ID=( [0-9a-fA-F] {4} )" "7F92"</code></td>
   </tr>
   <tr>
    <td>[transaction](/docs/search/search-query-language/transaction-analytics/transaction-operator)</td>
-   <td>The transaction operator is used to analyze related sequences of logs. No matter what type of data you're analyzing, from tracking web site sign ups, to e-commerce data, to watching system activity across a distributed system, the transaction operator can be used in a variety of use cases.</td>
+   <td>The transaction operator is used to analyze related sequences of logs. No matter what type of data you are analyzing, from tracking website sign-ups, to e-commerce data, to watching system activity across a distributed system, the transaction operator can be used in a variety of use cases.</td>
    <td>_start_time<br/>_end_time</td>
-   <td>Tables generated with unordered data can be added to Dashboards, but Flow Diagrams cannot be added to Dashboards.<br/>Transaction by flow cannot be used with Dashboards.</td>
+   <td>Tables generated with unordered data can be added to dashboards, but flow diagrams cannot be added to dashboards.<br/>Transaction by flow cannot be used with dashboards.</td>
    <td><code>| transaction on sessionid fringe=10m <br/>with "Starting session *" as init, <br/>with "Initiating countdown *" as countdown_start, <br/>with "Countdown reached *" as countdown_done, <br/>with "Launch *" as launch <br/>results by transaction</code></td>
   </tr>
   <tr>
    <td>[transactionize](/docs/search/search-query-language/transaction-analytics/transactionize-operator)</td>
-   <td>The transactionize operator groups logs that match on any fields you specify. Unlike other "group by" operators, where the logs in a group must match on all defined fields, transactionize just needs one field to match in order to assign logs to the same group.</td>
+   <td>The transactionize operator groups logs that match on any fields you specify. Unlike other "group by" operators, where the logs in a group need to match on all defined fields, transactionize only needs one field to match in order to assign logs to the same group.</td>
    <td>_group<br/>_group_duration<br/>_group_size<br/>_group_orphaned</td>
    <td></td>
    <td><code>| parse "[system=001] [sessionId=*]" as system1Id nodrop <br/>| parse "[system=002][sessionId=*]" as system2Id nodrop <br/>| parse "[system=003][sessionId=*]" as system3Id nodrop <br/>| parse "system=001 with sessionId=*" as system1Id nodrop <br/>| transactionize system1Id, system2Id, system3Id</code></td>
@@ -620,14 +620,14 @@ This section provides detailed syntax, rules, and examples for Sumo Logic Opera
   </tr>
   <tr>
    <td>[where](/docs/search/search-query-language/search-operators/where)</td>
-   <td>To filter results in a search query, use "where" as a conditional operator. The where operator must appear as a separate operator distinct from other operators, delimited by the pipe symbol ("|"). In other words, the following construct will not work and will generate a syntax error:</td>
+   <td>To filter results in a search query, use "where" as a conditional operator. The where operator needs to appear as a separate operator distinct from other operators, delimited by the pipe symbol ("|"). In other words, the following construct does not work and generates a syntax error:</td>
    <td></td>
    <td></td>
    <td><code>//We recommend placing inclusive filters before exclusive filters in query strings<br/>| where status_code matches "4*"<br/>| where !(status_code matches "2*")</code></td>
   </tr>
 </table>
 
-## Math Expressions
+## Math expressions
 
 You can use general mathematical expressions on numerical data extracted from log lines. For any mathematical or group-by function that implicitly requires integers, Sumo Logic casts the string data to a number for you.
 

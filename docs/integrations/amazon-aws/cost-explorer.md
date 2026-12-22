@@ -55,7 +55,7 @@ When you create an AWS Cost Explorer collector Source, you add it to an existing
 
 ## Field-in-Field schema
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also use the search bar at the top of the screen and enter **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
 1. Search for the **account** and **linkedaccount** field.
 1. If not present, create it. Learn how to [create and manage fields](/docs/manage/fields#manage-fields).
 
@@ -79,7 +79,7 @@ Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to [c
 
 To configure an AWS Cost Explorer Source:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.
 1. On the Collection page, click **Add Source** next to a hosted collector.
 1. Search for and select **AWS Cost Explorer**.<br/><img src={useBaseUrl('img/send-data/aws-cost-explorer-icon.png')} alt="AWS Cost Explorer icon" width="50" />
 1. Enter a **Name** for the Source in the Sumo Logic console. The **Description** is optional.<br/><img src={useBaseUrl('img/integrations/amazon-aws/cost-explorer-v2-1-1.png')} alt="AWS Cost Explorer source configuration" width="400" />

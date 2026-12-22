@@ -22,7 +22,7 @@ Create a new field containing the sum of the specified field for groups of the s
 ## Rules
 
 * An alias for total is optional. If no alias is given, **`_total`** is used by default.
-* Rows in which the specified field contains non-numeric values will be skipped.
+* Rows in which the specified field contains non-numeric values are skipped.
 * There is a limit of 100k messages that can be totaled. 
 
 ## Examples
@@ -40,9 +40,9 @@ produces results similar to:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/Total.png')} alt="Total" style={{border: '1px solid gray'}} width="400" />
 
-Note that the t_data value of 16,761,621,241.25455 is the sum of the data field in all rows, many of which are not visible  here.
+Note that the t_data value of 16,761,621,241.25455 is the sum of the data field in all rows, many of which are not visible here.
 
-This query produces only three results, illustrating that _total is simply the sum of ps:
+This query produces only three results, illustrating that _total is the sum of ps:
 
 ```sumo
 * | parse "BytesTotalPersec = \"*\"" as ps
@@ -62,11 +62,11 @@ To group rows by their message time and calculate different totals for each time
 | total data by _messagetime
 ```
 
-This query looks at the first 10 rows and creates a field called data in each. Rather than simply totaling data—which would be 10—this query groups the rows by their message time and provides the total for each group.
+This query looks at the first 10 rows and creates a field called data in each. Rather than totaling data—which would be 10—this query groups the rows by their message time and provides the total for each group.
 
 #### Calculate the running total of requests
 
-Say you'd like to find the running total of requests from certain users. Running a query similar to:
+Say you would like to find the running total of requests from certain users. Running a query similar to:
 
 ```sumo
 _sourceCategory=IIS (Wyatt OR Luke)

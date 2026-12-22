@@ -25,7 +25,9 @@ Role search filters affect the data that a viewer can see in the shared dashboar
 
 ## Set data access level
 
+:::info Required permissions
 The dashboard creator, or a user who has **Edit** or **Manage** permission, needs the **Change Data Access Level of Dashboards** role capability to change the data access level for the dashboard.
+:::
 
 To change the data access level for a dashboard:
 

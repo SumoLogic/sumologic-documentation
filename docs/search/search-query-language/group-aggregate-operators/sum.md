@@ -13,7 +13,7 @@ description: Use the sum operator in Sumo Logic to calculate the total value of 
 
 ## Rules
 
-* Creates field named **`_sum`**
+* Creates a field named **`_sum`**
 
 ## Example
 
@@ -25,16 +25,16 @@ Sample log message:
 
 `Aug 2 04:06:08 : host=10.1.1.124: local/ssl2 notice mcpd[3772]: filesize=20454: diskutilization=0.4 : 01070638:5: Pool member 172.31.51.22:0 monitor status down.`
 
-Example based on sample log message above:
+Example based on the preceding sample log message:
 
 ```sumo
 file*| parse "filesize=*" as filesize
 | sum (filesize) group _sourceHost
 ```
 
-Finds all messages that contain term **file\*** and parses out all that have a `filesize=value`. It will then extract the value of filesize and will add all those values per host where those log messages are generated.
+Finds all messages that contain the term **file\*** and parses out all that have a `filesize=value`. It then extracts the value of filesize and adds all those values per host where those log messages are generated.
 
-When you calculate the sum of more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `sum` fields. See this example:
+When you calculate the sum of more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `sum` fields. See this example:
 
 ```sumo
 _sourceCategory="OS/Windows"

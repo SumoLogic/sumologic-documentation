@@ -6,11 +6,11 @@ description: Group by the keys of JSON or keyvalue logs.
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The **LogExplain** operator allows you to compare sets of structured logs based on events you are interested in. Structured logs can be in JSON, CSV, key-value, or any structured format. Often logs relevant to troubleshooting and security insights are scattered among other logs that show the expected behavior and performance. These logs normally consist of different content, where it is helpful to see which values occur more often in events of interest versus normal operation logs. For example, events of interest often contain information relevant to persistent errors, excess load, and high latency.
+The **LogExplain** operator lets you compare sets of structured logs based on events you are interested in. Structured logs can be in JSON, CSV, key-value, or any structured format. Often logs relevant to troubleshooting and security insights are scattered among other logs that show the expected behavior and performance. These logs normally consist of different content, where it is helpful to see which values occur more often in events of interest versus normal operation logs. For example, events of interest often contain information relevant to persistent errors, excess load, and high latency.
 
-You will need to specify an event of interest as a conditional statement, this is called the Event Condition. You can specify a condition to compare against the event-of-interest condition, this is called the Against Condition. If no Against Condition is provided, LogExplain will generate the comparison data set based on the fields in your Event Condition.
+You need to specify an event of interest as a conditional statement. This is called the Event Condition. You can specify a condition to compare against the event-of-interest condition, which is called the Against Condition. If no Against Condition is provided, LogExplain generates the comparison data set based on the fields in your Event Condition.
 
-LogExplain will process your data against the specified conditions and create separate data sets to compare:
+LogExplain processes your data against the specified conditions and creates separate data sets to compare:
 
 * A control data set from normal operations data.
 * An event-of-interest data set.
@@ -28,11 +28,11 @@ The following table shows the fields that are returned in results.
 When test and control coverage are both 100%, the relevance is evaluated as 0.
 :::
 
-Explanations are displayed in descending order according to their relevancy. In order for an explanation to be shown, it must satisfy the following conditions:
+Explanations are displayed in descending order according to their relevancy. In order for an explanation to be shown, it needs to satisfy the following conditions:
 
-1. The test coverage must be greater than 5%.
-1. The relevance must be greater than 0.1. Joint key-value pairs with relevancy below 0.6 are not significant explanations.
-1. Less relevant explanations will only be shown if they contain at least one key-value pair that is not already included in a more relevant explanation.
+1. The test coverage needs to be greater than 5%.
+1. The relevance needs to be greater than 0.1. Joint key-value pairs with relevancy lower than 0.6 are not significant explanations.
+1. Less relevant explanations are only shown if they contain at least one key-value pair that is not already included in a more relevant explanation.
 
 With the provided results you can:
 
@@ -47,8 +47,8 @@ With the provided results you can:
 
 | Parameter | Description |
 | :-- | :-- |
-| `event_condition` | A boolean expression that defines the event of interest. |
-| `against_condition` | A boolean expression that defines the ideal comparison data set. If not provided the complement of `event_condition` is used. |
+| `event_condition` | A Boolean expression that defines the event of interest. |
+| `against_condition` | A Boolean expression that defines the ideal comparison data set. If not provided, the complement of `event_condition` is used. |
 | `fieldname` | A comma-separated list of fields to process against the conditions. |
 
 ### Limitations
@@ -57,12 +57,12 @@ With the provided results you can:
 * [Built-in metadata fields](/docs/search/get-started-with-search/search-basics/built-in-metadata) are not supported.
 * [Time Compare](/docs/search/time-compare) and the [`compare` operator](/docs/search/search-query-language/search-operators/compare) are not supported against LogExplain results.
 * Response fields `_explanation`, `_relevance`, `_test_coverage`,  and  `_control_coverage` are not supported with [Dashboard filters](/docs/dashboards/filter-template-variables).
-* If you reach the memory limit you can try to shorten the time range or the number of specified fields. When the memory limit is reached you will get partial results on a subset of your data.
+* If you reach the memory limit, you can try to shorten the time range or the number of specified fields. When the memory limit is reached, you get partial results on a subset of your data.
 
 ### Response links
 
-* Drill down searches opened by clicking the link provided from the `_test_coverage ` and `_control_coverage` fields are run against [message time](/docs/search/get-started-with-search/search-basics/built-in-metadata).
-* When provided in a Scheduled Search alert, the links from the `_test_coverage ` and `_control_coverage` fields are invalid and will not work.
+* Drill-down searches opened by clicking the link provided from the `_test_coverage ` and `_control_coverage` fields are run against [message time](/docs/search/get-started-with-search/search-basics/built-in-metadata).
+* When provided in a scheduled search alert, the links from the `_test_coverage ` and `_control_coverage` fields are invalid and do not work.
 
 ## Examples
 
@@ -76,7 +76,7 @@ _sourceCategory=stream 
 
 ### Access denied
 
-Having seen that there are a lot of `AccessDenied` errors, in the example below, we want to explain which combinations of `eventName`, `userName`, or AWS service (`invokedBy`) might be responsible for errorCode having a value of `AccessDenied` by comparing logs with `AccessDenied` errors against logs with other `errorCode`s. Values from `userName`s or `invokedBy`s might be candidates for further investigation. 
+Having seen that there are a lot of `AccessDenied` errors, in the following example, we want to explain which combinations of `eventName`, `userName`, or AWS service (`invokedBy`) might be responsible for `errorCode` having a value of `AccessDenied` by comparing logs with `AccessDenied` errors against logs with other `errorCode`s. Values from `userName`s or `invokedBy`s might be candidates for further investigation. 
 
 ```sumo
 _sourceCategory= *cloudtrail* errorCode
@@ -129,7 +129,7 @@ Results show the relevance of each explanation:
 
 <img src={useBaseUrl('img/search/behavior-insights/cloudtrail-example-logexplain.png')} alt="CloudTrail example with LogExplain" style={{border: '1px solid gray'}} width="800" />
 
-### Windows Credentials
+### Windows credentials
 
 As a SecOps user, I want to detect compromised user credentials for Windows machines. 
 
@@ -163,4 +163,4 @@ _sourceCategory=OS*Windows* eventid=4624 eventdata_logontype=10
 
 In an example dataset, this requires you to examine just 4 results, versus 773 in the worst case for time compare. The machines were not reported as significant in the `logexplain` algorithm, as they appeared at relatively the same frequency in both the baseline and comparison logs. Subjectively, the 4 users identified by `logexplain` were among the 150 results in the `time compare` query, sorted by percent increase in activity, so we believe our accuracy was at least as good as `time compare` with fewer results for the user to examine.
 
-One important difference for `logexplain` is that it is able to detect users who were very active 14 days ago but are no longer or less active recently. This is important as hackers may have left the network by the time SecOps chooses to run any of these queries. Time compare on the other hand, if sorted based on percent increase of activity, will force the user to examine all 773 user-machine combinations to get the full picture.
+One important difference for `logexplain` is that it is able to detect users who were very active 14 days ago but are no longer or less active recently. This is important as hackers may have left the network by the time SecOps chooses to run any of these queries. Time compare on the other hand, if sorted based on percent increase of activity, forces the user to examine all 773 user-machine combinations to get the full picture.

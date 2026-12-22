@@ -23,7 +23,7 @@ To collect remote Performance Monitor logs, you first need to configure a domai
 To configure a remote Windows Performance Monitor Log source:
 
 1. Complete the prerequisites to collecting remote events.
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the name of the Sumo Logic installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source** from the pop-up menu.
 1. Click **Windows Performance**. 
 1. Choose **Remote** for the **Type of Windows Performance Source**. 

@@ -50,7 +50,10 @@ Our Next-Gen apps, which simplify the management and maintenance of apps, are de
 
 What makes Next-Gen different from Classic apps?
 
-* Installation and updates must be performed by an administrator or a user with the **Manage Apps** role capability.
+:::info Required permissions
+Installation and updates must be performed by an administrator or a user with the **Manage Apps** role capability.
+:::
+
 * App icons will display a badge indicating if it's been installed within your org.
 * App icons will display a badge indicating if there's an app update available. The upgrade can then be applied with a single click.
 * App uninstallation and removal can be completed directly in the App Catalog, making it easy to clean up apps you no longer use.  

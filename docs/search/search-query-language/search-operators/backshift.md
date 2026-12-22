@@ -7,11 +7,11 @@ description: Use the backshift operator to compare how numeric values change ove
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `backshift` operator helps you compare values as they change over time. It simply shifts the data points it is given and returns them in your results in a new field.
+The `backshift` operator helps you compare values as they change over time. It shifts the data points it is given and returns them in your results in a new field.
 
 The backshift operator can be used with [rollingstd](/docs/search/search-query-language/search-operators/rollingstd), [smooth](/docs/search/search-query-language/search-operators/smooth), or any other operators whose results could be affected by spikes of data (where a spike could possibly throw off future results).
 
-It is important to note that `backshift` does not automatically add timeslices, nor does it do any sorting. You can manually add other operators in the query to add timeslices, for example, and any kind of sorting you'd like to include. To add time-series analysis, add `_timeslice | ... | sort + _timeslice` *before* the `backshift` operator in the query.
+Note that `backshift` does not automatically add time slices, nor does it do any sorting. You can manually add other operators in the query to add time slices, for example, and any kind of sorting you would like to include. To add time-series analysis, add `_timeslice | ... | sort + _timeslice` *before* the `backshift` operator in the query.
 
 ## Syntax
 
@@ -20,8 +20,8 @@ It is important to note that `backshift` does not automatically add timeslices, 
 ## Rules
 
 * An alias for `backshift` is optional. When an alias is not provided, `_backshift` is the default alias.
-* Specified fields must contain numeric values.
-* To add a query that includes a `backshift` operator to a dashboard, you must add a group by function before the `backshift` operator.
+* Specified fields need to contain numeric values.
+* To add a query that includes a `backshift` operator to a dashboard, you need to add a group by function before the `backshift` operator.
 * The default window length (`shift_length`) is 1.
 * The maximum window length is 1000.
 
@@ -51,7 +51,7 @@ Then you can visualize the results as an area chart.
 
 ### Compare consecutive time points using default shift_length
 
-Omit `shift_length` to use the default value of 1, comparing each timeslice to the immediately previous one:
+Omit `shift_length` to use the default value of 1, comparing each time slice to the immediately previous one:
 
 ```sumo
 _sourceCategory=Labs/Apache/Access
