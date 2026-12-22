@@ -20,13 +20,13 @@ overlap of audited events. The Audit Event Index provides event logs in JSON on
 
 Before you can use the audit index, an administrator must enable it. When the audit index is enabled, Sumo Logic logs messages to it once every five minutes. Note that data does not backfill.
 
-:::note
+:::info Required permissions
 All users can access the data contained within the audit index, but only administrators can enable and disable auditing.
 :::
 
 ## Enable the audit index
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
 1. Next to **Sumo Logic Auditing**, select the **Enable** checkbox.
 
 :::important

@@ -34,11 +34,13 @@ You can use Terraform to provide a token with the [`sumologic_token`](https://re
 
 Installation Tokens in your account are manageable on the Installation Tokens page. 
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Installation Tokens page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Installation Tokens**. You can also click the **Go To...** menu at the top of the screen and select **Installation Tokens**. 
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Installation Tokens page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Installation Tokens**. You can also use the search bar at the top of the screen and enter **Installation Tokens**. 
  
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Installation Tokens page, in the main Sumo Logic menu select **Administration > Security > Installation Tokens**.
 
+:::info Required permissions
 Managing Installation Tokens requires the **Manage Tokens** role capability.
+:::
 
 <img src={useBaseUrl('img/security/installation-tokens/installation-tokens-table.png')} alt="Installation Tokens tab" style={{border: '1px solid gray'}} width="800" />
 

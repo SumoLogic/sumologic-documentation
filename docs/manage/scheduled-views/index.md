@@ -6,6 +6,10 @@ description: Scheduled Views speed the search process for small and historical s
 
 Scheduled Views speed the search process for small and historical subsets of your data by functioning as a pre-aggregated/pre-compute index.
 
+:::info Required permissions
+Account Admins and users whose role grants the "Manage Scheduled Views" [role capability](../users-roles/roles/role-capabilities.md) can set up Scheduled Views.
+:::
+
 * Due to the way data is indexed not all operators are supported in Scheduled Views. See our [list of supported operators](scheduled-views-best-practices.md).
 * There is a limit of 500 Scheduled Views per account.
 * Scheduled View queries run once per minute.
@@ -16,7 +20,7 @@ Scheduled Views speed the search process for small and historical subsets of you
 * Scheduled Views can include historical data from as far back as the beginning of your retention period (say, 60 days or 90 days). Because historical data is included, Scheduled Views can help uncover long-term trends.
 * You can use Scheduled Views in Scheduled Searches, Dashboards, and ad hoc searches. Your Dashboards can include a large quantity of data without sacrificing performance. 
 * Scheduled Views are assigned to the **InternalCollector** index.
-* Account Admins and users whose role grants the "Manage Scheduled Views" [role capability](../users-roles/roles/role-capabilities.md) can set up Scheduled Views, but anyone in an organization can run searches against them. Other users' data access to a Scheduled View is governed by the search filters associated with their roles; they will only be able to see data to which their roles allow them access. For more information, see [Construct a Search Filter for a Role](../users-roles/roles/construct-search-filter-for-role.md).
+* Anyone in an organization can run searches against Scheduled Views. Other users' data access to a Scheduled View is governed by the search filters associated with their roles; they will only be able to see data to which their roles allow them access. For more information, see [Construct a Search Filter for a Role](../users-roles/roles/construct-search-filter-for-role.md).
 * For the Flex model, scan and storage charges apply to scheduled views. Storage usage for each view is based on the non-aggregated data ingested into that view over its retention period.
 * For the Tier model, scheduled views are only supported in the Continuous tier.
   - Aggregated scheduled views do not incur charges for storage, ingestion, or querying. Storage is always displayed as 0 bytes, regardless of the actual data size.

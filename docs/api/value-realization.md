@@ -31,7 +31,7 @@ The Value Realization APIs let you work with the data behind [Value Overview](/d
 | US1 | US East (N. Virginia) | us-east-1 | https://api.sumologic.com/docs/#tag/valueRealization |
 | US2 | US West (Oregon) | us-west-2 | https://api.us2.sumologic.com/docs/#tag/valueRealization |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -40,3 +40,5 @@ The Value Realization APIs let you work with the data behind [Value Overview](/d
     * Manage Value Overview
 
 To get time savings and assumptions, you need the **View Value Overview** role capability. To change assumptions, you need the **Manage Value Overview** role capability.
+
+:::

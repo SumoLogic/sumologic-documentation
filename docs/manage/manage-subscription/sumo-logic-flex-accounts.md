@@ -65,7 +65,7 @@ For the current list of features and limits by plan type, see the feature compar
 
 ## Account overview
 
-:::note
+:::info Required permissions
 - To view this tab, your role must include the [View Account Overview](/docs/manage/users-roles/roles/role-capabilities#data-management) role capability. 
 - To view, create, and manage the **Create Usage Alerts**, you must have the [Manage Monitors](/docs/manage/users-roles/roles/role-capabilities/#alerting) role capability.
 :::
@@ -73,7 +73,7 @@ For the current list of features and limits by plan type, see the feature compar
 The **Account Overview** tab provides a detailed view of your Sumo Logic account, including organization details, subscription type, contract periods, credit usage, live dashboards, and real-time alerts. Account owners can also reassign the Account Owner role from this page.
 
 To access the **Account Overview** tab:  
-* **[New UI](/docs/get-started/sumo-logic-ui)**. Navigate to **Administration > Account > Account Overview**, or select **Account Overview** from the **Go To...** menu.
+* **[New UI](/docs/get-started/sumo-logic-ui)**. Navigate to **Administration > Account > Account Overview**, or use the search bar at the top of the screen and enter **Account Overview**.
 * **[Classic UI](/docs/get-started/sumo-logic-ui-classic)**. Navigate to **Administration > Account > Account Overview**.  
 
 <img src={useBaseUrl('/img/manage/account/account-usage-fields-flex.png')} alt="flex-account-overview-credits" style={{border:'1px solid gray'}} width="800"/>  

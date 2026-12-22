@@ -9,9 +9,9 @@ import Iframe from 'react-iframe';
 
 Search templates can help you simplify searches for your users by giving them a few easy input choices. You can have search templates  replace any text in a query, including fields, keywords, and arguments to operators. You can also determine what type of information is valid such as text, strings, and keywords.
 
-Behind the scenes, selecting the parts of your query to use in the template is also pretty easy.  You can select which parts of your search should be available and click **Create Parameter**.
+Behind the scenes, selecting the parts of your query to use in the template is straightforward. You can select which parts of your search should be available and click **Create Parameter**.
 
-Search templates work with [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic). They are not supported with our newer [lookup tables](/docs/search/lookup-tables).
+Search templates work with [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic). They are not supported with [lookup tables](/docs/search/lookup-tables).
 
 :::training Micro Lesson
 
@@ -31,28 +31,28 @@ Watch this micro lesson to learn how to use search template parameters.
 
 :::
 
-## Create a general Search Template
+## Create a general search template
 
 From any query you create, or an existing one you manage, you can create a search template and specify parameters.
 
 1. Open your query.
-1. Highlight the field, argument, or operator you want to replace and click **Create a parameter** or **alt+v** if you want to use the keyboard shortcut.  <br/><img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/template-variable-selection.png')} alt="Template variable selection" style={{border: '1px solid gray'}} width="800" />
+1. Highlight the field, argument, or operator you want to replace and click **Create a parameter**, or press **Alt+V**.  <br/><img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/template-variable-selection.png')} alt="Template variable selection" style={{border: '1px solid gray'}} width="800" />
    :::note
    You can create a maximum of 10 parameters inside a search.
    :::
-1. From the **Manage Parameter Settings** dialog, provide the name, available values separated by commas, data type, and a brief description. There are four data types to choose, based on how you want to define a valid parameter:
+1. From the **Manage Parameter Settings** dialog, provide the name, available values separated by commas, data type, and a brief description. There are four data types to choose from, based on how you want to define a valid parameter:
    | Data Type | Description |
    | :-- | :-- |
    | Number | Numbers only. |
-   | String | Considers as a single phrase and will wrap in double-quotes. For example “system errors”. |
-   | Any | All characters. Best for substituting texts in paths. |
+   | String | Treated as a single phrase and wrapped in double quotes. For example “system errors”. |
+   | Any | All characters. Best for substituting text in paths. |
    | Keyword | Any Sumo Logic keyword. There are some performance benefits to using Sumo Logic keywords so this is a great option to choose if you can. |
 1. Optionally, you can set autocomplete values for your parameter by selecting **Set Values for Parameter**. Select a format:
-    1. For text entries, enter each value on a separate line. Do not use commas to separate values as they will be marked invalid. If the string needs a comma, use quotes in the text entry, such as “abc,xyz”.
-    1. For Label-Value pairs, copy paste the label-value pairs as comma-delimited lines. If you're using a Lookup make sure that you are using a valid [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic) file because the system will reject any lookup file path that it cannot validate.<br/><img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/label-value-pairs.png')} alt="Label value pairs" style={{border: '1px solid gray'}} width="500" />
+    1. For text entries, enter each value on a separate line. Do not use commas to separate values as they are marked invalid. If the string needs a comma, use quotes in the text entry, such as “abc,xyz”.
+    1. For Label-Value pairs, copy paste the label-value pairs as comma-delimited lines. If you're using a lookup, make sure that you are using a valid [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic) file because the system rejects any lookup file path that it cannot validate.<br/><img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/label-value-pairs.png')} alt="Label value pairs" style={{border: '1px solid gray'}} width="500" />
         1. Select the appropriate values for the field, such as user ID. 
-        1. Select values for the corresponding label, such as name. Both **Text** entries and **Label-value** pairs allow amaximum of 10,000 entries. A lookup file can have a maximum of 40,000 entries.
-    1. For a lookup file, you must enter a valid [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic) file that you have [saved](/docs/search/search-query-language/search-operators/save-classic). 
+        1. Select values for the corresponding label, such as name. Both **Text** entries and **Label-value** pairs allow a maximum of 10,000 entries. A lookup file can have a maximum of 40,000 entries.
+    1. For a lookup file, you need to enter a valid [lookup (classic)](/docs/search/search-query-language/search-operators/lookup-classic) file that you have [saved](/docs/search/search-query-language/search-operators/save-classic). 
         1. Under **Select a format**, select **Lookup**.
         1. Enter in a valid lookup file or select a shared lookup file from the dropdown. 
         1. Select values for the corresponding label, such as name. <br/><img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/autocomplete-values.png')} alt="Autocomplete values" style={{border: '1px solid gray'}} width="600" />
@@ -60,7 +60,7 @@ From any query you create, or an existing one you manage, you can create a searc
 1. Share your search with any new users by clicking **Share** underneath your query window.
 1. Grant **Edit** access to the users and roles that should use this search template.
 
-### Create a Search Template for customer IDs
+### Create a search template for customer IDs
 
 If you want to simplify a user search with a template, you can use label-value pairs to associate human-readable labels such as customer names with machine-understandable values, customer IDs. This association allows the user to search by a known category (customer name) instead of a more abstract and harder to memorize value such as a customer ID.
 
@@ -75,7 +75,7 @@ _sourceCategory=service "Successful login from UI"
 | count by latitude, longitude, user
 ```
 
-For example, your team could use this query to locate “time-travelers”, suspicious users who log in from two different geographical areas in an impossibly short amount of time, like New York and California within a timerange of the last 15 minutes. These users do not want to modify the query or look up user ids to user names. With parameters we can make a search template that will give your users the dropdowns they need quickly.
+For example, your team could use this query to locate “time-travelers”: suspicious users who log in from two different geographical areas in an impossibly short amount of time, like New York and California within a time range of the last 15 minutes. These users do not want to modify the query or look up user ids to user names. With parameters we can make a search template that will give your users the dropdowns they need quickly.
 
 First create parameters for `user_name` and `state` to eliminate the manual entries joeX and CA:
 
@@ -96,7 +96,7 @@ Next, specify the `user_name` parameter as a lookup that already has the associa
 1. Click **Save**.
 1. Share your search with any new users as needed.
 
-### Create a Search Template for timeslice
+### Create a search template for time slices
 
 Let’s take a simple query:
 
@@ -116,9 +116,9 @@ _sourceCategory=apache_error
 
 Make sure you specify the right data type for timeslice, Number. You do not want users to input a string.
 
-The parameter is now available for your users to modify as they want, with any input value for the timeslice. Given that our search is a 15 minute time range, values over 5 are probably not useful.
+The parameter is now available for your users to modify as they want, with any input value for the time slice. Given that our search is a 15-minute time range, values over 5 are probably not useful.
 
-Optional. To give your users even more flexibility letting them append seconds or minutes at the end of the time slice, make the timeslice parameter type **Any**. Users can then add values such as 15s or 5m, or even longer values of 1h, 1d, or 1w.
+Optional. To give your users even more flexibility by letting them append seconds or minutes at the end of the time slice, make the time slice parameter type **Any**. Users can then add values such as 15s or 5m, or even longer values of 1h, 1d, or 1w.
 
 ```sumo
 _sourceCategory=apache_error
@@ -128,26 +128,26 @@ _sourceCategory=apache_error
 
 <img src={useBaseUrl('img/search/get-started-search/build-search/search-templates/searchtemplates.png')} alt="Search Templates" style={{border: '1px solid gray'}} width="500" />
 
-**Save**. You now have a parameter for your search that allows users to just pick the timeslice from a list of values you feel is appropriate for the query.
+**Save**. You now have a parameter for your search that lets users pick the time slice from a list of values you feel is appropriate for the query.
 
 ## Rename a parameter
 
 If you need to rename a parameter, you can do that from the Manage Parameters Settings dialog.
 
 1. Click the details icon for the parameter setting and select **Manage Parameter Settings**.
-1. From the **Manage Parameter Settings** dialog, edit the Parameter Name field. You must specify a valid name with no spaces or special characters, except for underscores.
+1. From the **Manage Parameter Settings** dialog, edit the Parameter Name field. You need to specify a valid name with no spaces or special characters, except for underscores.
 1. Click **Save**.
 
-## Delete a Search Template
+## Delete a search template
 
 If you want to delete a search template, delete the existing parameters. When you delete the last remaining parameter, you will no longer see the template view.
 
 1. Select the details icon of your last parameter.
 1. Select **Delete Parameter**.
 
-When you delete a String parameter, the default value is substituted back into the query in double-quotes. For example “user_name”. If you did not specify a default value for this parameter, you must specify one now before re-running the query. You may also need to remove the quotes.
+When you delete a String parameter, the default value is substituted back into the query in double quotes. For example “user_name”. If you did not specify a default value for this parameter, you need to specify one before re-running the query. You may also need to remove the quotes.
 
-## Best Practices
+## Best practices
 
 The important thing to remember when using search templates is to carefully consider which parameters in your queries users need to change most.
 
@@ -155,8 +155,8 @@ Here are some of the best candidates for parameters in your search templates.
 
 ### Parameters
 
-* **Keyword**. Let your users supply keywords in the query. In the example below, we have created a parameter to specify the keyword for a given query. The parameter data type should be string or keyword.
-* **Value for Built in fields or FER fields.** Specify a value for built-in fields or FER fields. For example, let your users specify a `_sourceCategory` dynamically.
+* **Keyword**. Let your users supply keywords in the query. In this example, we have created a parameter to specify the keyword for a given query. The parameter data type should be string or keyword.
+* **Value for built-in fields or FER fields.** Specify a value for built-in fields or FER fields. For example, let your users specify a `_sourceCategory` dynamically.
 * **Arguments to an operator.** A parameter can be used to specify an argument to an operator. For example, you can use a parameter to specify a value to the timeslice operator. Make sure that the parameter data type corresponds with the operator argument supplied or the query will send an error to your users.
 
 ### Data types
@@ -166,4 +166,4 @@ There are some best practices for working with data types.
 * If you have a parameter in the search expression, then you should choose Keywords because it makes the queries run faster.
 * If you want to parameterize arguments to an operator then you should use the data types Any or Number, depending on what arguments the user needs to supply in the search.
 * If you want to parameterize numeric arguments to an operator such as timeslice then you should always use the Number data type because there is a check to validate the right data type is being used. The **Any** data type does not support any validation so people can use it in unsupported values.
-* If you want to parameterize a part of a path, for example, `/mysearch/{{parameter}}/k8s/api`, you must use the **Any** Input type.
+* If you want to parameterize a part of a path, for example, `/mysearch/{{parameter}}/k8s/api`, use the **Any** input type.

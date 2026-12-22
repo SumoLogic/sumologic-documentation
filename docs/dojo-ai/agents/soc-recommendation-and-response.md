@@ -39,8 +39,11 @@ When you click **Execute**, the action runs with your credentials and access in 
 
 ## Prerequisites
 
+:::info Required permissions
+SOC analysts have a role with the **Manage Integrations** [role capability](/docs/manage/users-roles/roles/role-capabilities/#automation-service), which is required to execute response actions.
+:::
+
 * Your org has a Cloud SIEM subscription with the SOC Analyst Agent enabled. See [Availability](/docs/dojo-ai/agents/soc-analyst-agent/#availability).
-* SOC analysts have a role with the **Manage Integrations** [role capability](/docs/manage/users-roles/roles/role-capabilities/#automation-service), which is required to execute response actions.
 * Executing recommended actions has been enabled for your org by your Sumo Logic representative.
 * Someone in your org has taken ownership of the agent in Dojo Studio.
 * For executable actions, the agent owner has enabled the corresponding integrations in Dojo Studio. See [Enable integrations for the agent](#enable-integrations-for-the-agent).

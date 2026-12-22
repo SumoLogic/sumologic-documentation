@@ -12,7 +12,7 @@ The **Dashboard** page lets you view log data from your Sumo Logic dashboards in
 
 You can create a dashboard at the child org level in two ways: with the following steps or directly from the [Log Search page](#log-search-page). To create a dashboard under a selected child org:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Dashboard**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Dashboards > New Dashboard**. You can also click the **Go To...** menu at the top of the screen and select **New Dashboard**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Dashboard**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Dashboards > New Dashboard**. You can also use the search bar at the top of the screen and enter **New Dashboard**.
 1. Select the **Dashboard** text box at the top of the window and enter a unique name for your new dashboard.
 1. From the **Select Org** dropdown, select the child org for the dashboard. You can select one or more child orgs.<br/><img src={useBaseUrl('/img/dashboards/create-dashboard/select-org-for-dashboard.png')} alt="Select org for dashboard" style={{border: '1px solid gray'}} width="800" />
 
@@ -62,7 +62,7 @@ To change the default child org:
 
 To create a dashboard from the [Log Search page](/docs/search/search-across-child-orgs/):
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Log Search** page.<br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Logs** > **Log Search**. You can also click the **Go To...** menu at the top of the screen and select **Log Search**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Log Search** page.<br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Logs** > **Log Search**. You can also use the search bar at the top of the screen and enter **Log Search**.
 1. Click the <img src={useBaseUrl('img/search/get-started-search/search-page/child-org-select-button.png')} alt="Child org select button" style={{border: '1px solid gray'}} width="30"/> button to select the child org you want to query. You can select one or more child orgs. <br/><img src={useBaseUrl('img/search/get-started-search/search-page/child-org-dropdown.png')} alt="Child org dropdown" style={{border: '1px solid gray'}} width="800"/>
 1. Enter the required query and click the search button to obtain the search results.
 1. From the Log Search page, after you run your aggregate query, click the **Add to Dashboard** button on the **Aggregates** tab.<br/><img src={useBaseUrl('/img/dashboards/create-dashboard/Add-to-dashboard-new-logs.png')} alt="Add to dashboard new logs" style={{border: '1px solid gray'}} width="700" />

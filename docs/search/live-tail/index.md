@@ -1,14 +1,14 @@
 ---
 slug: /search/live-tail
 title: Sumo Logic Live Tail
-description: Sumo Logic Live Tail allows you to see a real-time live feed of log events associated with a Source or Collector, which you can use as a tool for development and troubleshooting.
+description: Sumo Logic Live Tail lets you see a real-time live feed of log events associated with a source or collector, which you can use as a tool for development and troubleshooting.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-Sumo Logic Live Tail allows you to see a real-time live feed of log messages associated with a Source or Collector, which you can use as a tool for development and troubleshooting.
+Sumo Logic Live Tail lets you see a real-time live feed of log messages associated with a source or collector, which you can use as a tool for development and troubleshooting.
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper">
 <div className="box smallbox card">
@@ -26,7 +26,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/live-tail/live-tail-cli')}><img src={useBaseUrl('img/search/livetail/livetail.png')} alt="Live Tail icon" width="30"/><h4>Live Tail CLI</h4></a>
-  <p>Allows you to start and use a Live Tail session from the command line.</p>
+  <p>Lets you start and use a Live Tail session from the command line.</p>
   </div>
 </div>
 <div className="box smallbox card">

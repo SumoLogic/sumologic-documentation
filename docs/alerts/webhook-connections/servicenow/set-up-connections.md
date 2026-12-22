@@ -24,13 +24,15 @@ An incident is an unplanned interruption that has occurred in your business and 
 
 Before setting up ServiceNow integration, contact your ServiceNow account manager to make sure that your organization has a subscription for Event Management.
 
+:::info Required permissions
 To configure a Webhook connection, you must have a [Sumo Logic role](/docs/manage/users-roles/roles/create-manage-roles) that grants you the Manage connections capability.
+:::
 
 ## Set up a ServiceNow connection
 
 To set up a ServiceNow Webhook connection:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also use the search bar at the top of the screen and enter **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
 1. On the **Connections** page, click **+ Add**.
 1. For **Connection Type**, select **ServiceNow** from the dropdown.<br/><img src={useBaseUrl('img/connection-and-integration/serviceNow-dropdown.png')} alt="ServiceNow dropdown menu" style={{border: '1px solid gray'}} width="500" />
 1. In the **Connection Settings** dialog, enter:
@@ -84,7 +86,7 @@ With domain separation in ServiceNow, you can separate data, processes, and admi
 
 The first step for integrating ServiceNow with Sumo Logic is to configure one or more connections, which are HTTP endpoints that tell Sumo Logic where to send data. You can set up any number of connections, depending on your organization's needs.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also use the search bar at the top of the screen and enter **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
 1. On the **Connections** page, click **+ Add**.
 1. For **Connection Type**, select **ServiceNow (Legacy)** from the dropdown.<br/><img src={useBaseUrl('img/connection-and-integration/serviceNow-legacy-dropdown.png')} alt="ServiceNow Legacy dropdown menu" style={{border: '1px solid gray'}} width="500" />
 1. In the **Connection Settings** dialog, enter:
@@ -99,6 +101,6 @@ The first step for integrating ServiceNow with Sumo Logic is to configure one 
 
 Existing connections can be edited at any time.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also use the search bar at the top of the screen and enter **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
 1. Click **Edit** to the right of the name of the connection.
 1. Make any changes to the information, then click **Save**.

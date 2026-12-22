@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 This page provides an overview of the Sumo Logic **Collection** page UI, where you can manage all of your collectors and sources. 
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Collection page, In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. 
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Collection page, In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. 
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Collection page, in the main Sumo Logic menu select **Manage Data > Collection > Collection**. 
 
@@ -18,7 +18,9 @@ This page provides an overview of the Sumo Logic **Collection** page UI, where y
 
 ## Prerequisites
 
+:::info Required permissions
 You'll need the Manage or View Collectors [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to manage or view Collection.
+:::
 
 ## Collection page features
 

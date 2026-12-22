@@ -20,15 +20,15 @@ from log lines. 
 * The term "expression" is evaluated as a mathematical expression in the context of existing fields.
 * Parentheses can be used to group operations.
 * The ternary operator is supported so you can use `"condition ? value_if_true : value_if_false"`.
-* Supported mathematical operators `+, -, *, /, %`
+* Supported mathematical operators: `+, -, *, /, %`
 
 ## Examples
 
 * Boolean expression tests like: `disk > 0.8 ? 1 : 0 as overcapacity`
 * Math function calls like: `min((fps / 10 + 1) * 10, 70) as bucket`
-* Assuming x = 1, 2, then `ceil(sqrt(x*x + y*y)) as d` should result in d = 2.0
+* Assuming x = 1, 2, then `ceil(sqrt(x*x + y*y)) as d` results in d = 2.0
 
-## Java Math Class
+## Java Math class
 
 Sumo Logic does not officially support all of Java's Math class functions. 
 
@@ -42,11 +42,11 @@ The following example uses the `pow()` function:
 
 To reference Java's Math class functions, see Oracle's [Math](https://docs.oracle.com/javase/7/docs/api/java/lang/Math.html) documentation.
 
-## Guide Contents
+## Guide contents
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -130,7 +130,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/search-query-language/math-expressions/isnan-isinfinity')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>isNaN, isInfinity</h4></a>
-      <p>These operators check a numeric string and return a boolean value.</p>
+      <p>These operators check a numeric string and return a Boolean value.</p>
       </div>
     </div>
     <div className="box smallbox card">

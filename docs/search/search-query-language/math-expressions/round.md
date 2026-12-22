@@ -19,7 +19,7 @@ X is the value to round. Y is the number of decimal places to round to.
 * | round(1.549, 2) as a
 ```
 
-You can calculate the message volume for a specific Source Host using this query. You can use the round function to get the closest integer value of the volume.  
+You can calculate the message volume for a specific source host using this query. You can use the round function to get the closest integer value of the volume.  
 
 ```sumo
 _index=sumologic_volume

@@ -2,14 +2,14 @@
 id: now
 title: now Search Operator
 sidebar_label: now
-description: Use the now operator to return the current epoch time in milliseconds.Often used with the formatDate operator to get formatted current time.
+description: Use the now operator to return the current epoch time in milliseconds. Often used with the formatDate operator to get formatted current time.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `now` returns the current epoch time in milliseconds. It can be used with the formatDate operator to get the formatted current time.
+The `now` operator returns the current epoch time in milliseconds. It can be used with the formatDate operator to get the formatted current time.
 
-It is important to note that the Now operator outputs the exact time (down to the millisecond) each and every time it is executed. This means that if you use now with every message in a search, it will return slightly different results in every message, as messages are not all processed by your search at once.
+The `now` operator outputs the exact time (down to the millisecond) every time it is executed. This means that if you use now with every message in a search, it returns slightly different results in every message, as messages are not all processed by your search at once.
 
 ## Syntax
 
@@ -41,4 +41,4 @@ This returns the following results.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/Today.png')} alt="Today operator" style={{border: '1px solid gray'}} width="800" />
 
-For more examples, see [`formatDate`](formatdate.md) operator.
+For more examples, see the [`formatDate`](formatdate.md) operator.

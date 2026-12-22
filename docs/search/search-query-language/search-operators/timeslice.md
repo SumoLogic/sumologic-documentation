@@ -14,7 +14,7 @@ There are two primary use cases for this operator:
 * Group data into time-sliced buckets for aggregation analysis
 * Group data into time-sliced buckets for time-series visual analysis
 
-Let’s say you log each time a user successfully logs into your service, and you want to track how many logins per hour, on a daily basis. You can use the timeslice operator to group the data into one-hour segments, and view the data over a 24 hour period.
+Let’s say you log each time a user successfully logs into your service, and you want to track how many logins per hour, on a daily basis. You can use the timeslice operator to group the data into one-hour segments, and view the data over a 24-hour period.
 
 ## Syntax 
 
@@ -24,7 +24,7 @@ Let’s say you log each time a user successfully logs into your service, and yo
 
 Supported `<time_period>` values are weeks (`w`), days (`d`), hours (`h`), minutes (`m`), and seconds (`s`).
 
-To group data by (M) month you can use the formatDate operator to format _timeslice to a month format, like this:
+To group data by month (M) you can use the formatDate operator to format _timeslice to a month format, like this:
 
 ```sumo
 | timeslice 1d
@@ -35,13 +35,13 @@ To group data by (M) month you can use the formatDate operator to format _timesl
 
 ## Rules
 
-* An alias for the timeslice field is optional. If an alias is not provided, a default `_timeslice` field is created that marks the start of the timeslice in milliseconds.
-* Creates a field named `__timeslice_end` that marks the end of the timeslice in milliseconds.
-* The timeslice operator is commonly used in conjunction with the transpose operator. After you’ve timesliced the data into buckets, the transpose operator allows you to plot aggregated data in a time series.
-* The timeslice operator must be used with an aggregating operator such as **count by** or **group by**.
-* The number of buckets in your query is a target or maximum, not necessarily the exact number of buckets that will be returned. For example, if your query specifies 150 buckets, Sumo Logic will find a reasonable clock-aligned resolution to return approximately 150 buckets in the query results.
-* If you use timeslice with the compare or outlier operators, **do not** alias timeslice. They expect `_timeslice`.
-* If no time period or bucket is specified, it defaults to the time range of the Search.
+* An alias for the time slice field is optional. If an alias is not provided, a default `_timeslice` field is created that marks the start of the time slice in milliseconds.
+* Creates a field named `__timeslice_end` that marks the end of the time slice in milliseconds.
+* The `timeslice` operator is commonly used with the `transpose` operator. After you’ve timesliced the data into buckets, the transpose operator allows you to plot aggregated data in a time series.
+* The `timeslice` operator needs to be used with an aggregating operator such as **count by** or **group by**.
+* The number of buckets in your query is a target or maximum, not necessarily the exact number of buckets returned. For example, if your query specifies 150 buckets, Sumo Logic finds a reasonable clock-aligned resolution to return approximately 150 buckets in the query results.
+* If you use `timeslice` with the `compare` or `outlier` operators, **do not** alias `timeslice`. They expect `_timeslice`.
+* If no time period or bucket is specified, it defaults to the time range of the search.
 
 ## Examples
 
@@ -57,15 +57,15 @@ Successful logins per hour.
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/Timeslice-Aggregates.png')} alt="Aggregates" style={{border: '1px solid gray'}} width="400" />
 
-### Known Issue
+### Known issue
 
-There is a known issue with the timeslice operator and Daylight Savings Time (DST). When the clock moves forward, any timeslice operation that crosses the DST boundary is affected. For this reason, results may show more than one entry for that day.
+There is a known issue with the `timeslice` operator and daylight saving time (DST). When the clock moves forward, any `timeslice` operation that crosses the DST boundary is affected. For this reason, results may show more than one entry for that day.
 
-For example, in Australia, DST goes into effect on October 2nd for Spring. For that day, with a 1d timeslice, you would see two entries for the same day: one for 12 a.m. and another for 11 p.m.
+For example, in Australia, DST goes into effect on October 2 for spring. For that day, with a 1d time slice, you would see two entries for the same day: one for 12:00am and another for 11:00pm
 
-In another example, if you had a 4h timeslice, you would usually see results at 12 a.m., 4 a.m., 8 a.m., 12 p.m., etc. But when the DST happens, the result after 12 a.m. could be either 3 a.m. or 5 a.m., depending on Fall or Spring.
+In another example, if you had a 4h time slice, you would usually see results at 12:00am, 4:00am, 8:00am, 12:00pm, and so on. But when the DST happens, the result after 12:00am could be either 3:00am or 5:00am, depending on Fall or Spring.
 
-#### How does a timeslice affect a monitor?
+#### How does a time slice affect a monitor?
 
 <AlertsTimeslice/>
 
@@ -89,7 +89,7 @@ Fixed-size buckets of 1 minute each. The output field name is aliased to **`my_
 
 ### Example in queries
 
-This outputs a table in the Aggregates tab with columns `_count` and **`_timeslice`** with the timeslices spaced in 5 minute intervals:
+This outputs a table in the Aggregates tab with columns `_count` and **`_timeslice`** with the time slices spaced in 5-minute intervals:
 
 ```sumo
 * | timeslice 5m | count by _timeslice 
@@ -107,7 +107,7 @@ This outputs a table in the Aggregates tab with columns `_count`, `_sourceCate
 * | timeslice 10 buckets | count by _sourceCategory, _timeslice
 ```
 
-### Additional Examples
+### Additional examples
 
 **Example 1:** Checking the server distribution over time to make sure the load balancer is working properly.
 

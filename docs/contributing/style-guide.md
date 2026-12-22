@@ -234,6 +234,18 @@ Subject matter expert guidance, best practices, and Sumo Logic-specific notes. R
 Links to training courses, certifications, and micro lessons.
 :::
 
+### Permissions callouts
+
+When readers need a specific role capability, role, or content permission to use a feature, state it in an `:::info` admonition titled `Required permissions`. Use this exact type and title, so that readers can spot access requirements on any page.
+
+```markdown
+:::info Required permissions
+To export search results, you need a [role](/docs/manage/users-roles) that grants you the **Download Search Results** capability.
+:::
+```
+
+Place the callout before the steps or content that need the permission. Keep unrelated information outside of it.
+
 ## Accessibility
 
 Sumo Logic documentation follows [WCAG 2.1 AA](https://www.w3.org/TR/WCAG21/) as its accessibility baseline.
@@ -1176,7 +1188,7 @@ import ApiRoles from '../reuse/api-roles.md';
 <ApiRoles/>
 ```
 
-For example, `reuse/api-roles.md` is one sentence about required role capabilities. Around 50 API reference docs import it under their own `## Required role capabilities` heading, then follow it with the capabilities specific to that API.
+For example, `reuse/api-roles.md` is one sentence about required role capabilities. Around 50 API reference docs import it inside a `:::info Required permissions` admonition, then follow it with the capabilities specific to that API.
 
 Headings inside a reuse file do not show up in the right-side nav of the docs that import it. So keep any H2 or H3 heading in the importing doc, and put only the body (and any H4 or lower headings) in the reuse file.
 

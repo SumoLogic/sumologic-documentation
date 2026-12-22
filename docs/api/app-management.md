@@ -29,9 +29,11 @@ View and install Sumo Logic applications that deliver out-of-the-box dashboards,
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/appManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/appManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Apps
+
+:::

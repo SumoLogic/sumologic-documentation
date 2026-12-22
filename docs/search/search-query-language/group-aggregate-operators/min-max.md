@@ -17,7 +17,7 @@ Extracts the maximum value of the numerical field being evaluated within the tim
 
 ### Rules
 
-* Creates field named **`_max`**
+* Creates a field named **`_max`**
 
 ### Example
 
@@ -29,7 +29,7 @@ Extracts the maximum value of the numerical field being evaluated within the tim
 ... | max(request_received) as max_request_received, max(request_sent) as max_request_sent
 ```
 
-When you calculate the maximum value of more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `max` fields.
+When you calculate the maximum value of more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the `max` fields.
 
 See this example:
 
@@ -49,7 +49,7 @@ Extracts the minimum value of the numerical field being evaluated within the tim
 
 ### Rules
 
-* Creates field named `_min`
+* Creates a field named `_min`
 
 ### Example
 
@@ -61,7 +61,7 @@ Extracts the minimum value of the numerical field being evaluated within the tim
 ​... | min(request_received) as min_request_received, max(request_sent) as max_request_sent
 ```
 
-When you calculate the minimum value of more than one field, you must create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the min fields.
+When you calculate the minimum value of more than one field, you need to create an alias using the [`as` operator](/docs/search/search-query-language/search-operators/as) to rename the min fields.
 
 See this example:
 

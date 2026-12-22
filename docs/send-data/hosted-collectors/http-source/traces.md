@@ -25,7 +25,7 @@ See also: [RUM Traces Source](/docs/apm/real-user-monitoring/configure-data-coll
 
 To configure an HTTP Traces source:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Select **HTTP Traces**.<br/><img src={useBaseUrl('img/send-data/http-traces-icon.png')} alt="Select HTTP Traces" style={{border: '1px solid gray'}} width="100" />
 1. Enter a Name for the source. A description is optional.<br/><img src={useBaseUrl('img/send-data/traces-source-no-fields.png')} alt="Enter a Name for the Source" style={{border: '1px solid gray'}} width="600" />

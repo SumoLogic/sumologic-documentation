@@ -43,7 +43,7 @@ CIMD uses the [Authorization Code flow](#authorization-code-flow) behind the sce
 
 An administrator needs to enable CIMD for your organization before clients can use it.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Select the **Enable CIMD Clients** checkbox.
 1. (Optional) Select **Restrict to pre-registered clients only** to prevent Sumo Logic from automatically creating new CIMD clients. See [Restrict CIMD to pre-registered clients](#restrict-cimd-to-pre-registered-clients).<br/><img src={useBaseUrl('img/api/mcp/enable-cimd-policies.png')} alt="Policies page showing the Enable CIMD Clients and Restrict to pre-registered clients only checkboxes selected under OAuth Clients" style={{border: '1px solid gray'}} width="800" />
 1. Click **Save**.

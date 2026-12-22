@@ -51,7 +51,7 @@ Copy the **Assertion Consumer** URL from Sumo Logic, and then set it as both the
 
 ### Step 1: Copy the Assertion Consumer URL from Sumo Logic
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **SAML**. You can also click the **Go To...** menu at the top of the screen and select **SAML**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > SAML**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **SAML**. You can also use the search bar at the top of the screen and enter **SAML**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > SAML**.
 1. From the **Configuration List**, select the SAML configuration that your IdP uses.
 1. Copy the **Assertion Consumer** URL from the details pane. <br/><img src={useBaseUrl('img/security/config-list.png')} alt="Assertion Consumer URL in the SAML configuration details pane" style={{border: '1px solid gray'}} width="800" />
 

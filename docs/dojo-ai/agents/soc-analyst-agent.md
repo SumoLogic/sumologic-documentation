@@ -83,7 +83,7 @@ Parent and child orgs have AI features enabled by default. The parent org settin
 
 The SOC Analyst Agent runs in the background against all insights that flow into Cloud SIEM. After analysis, it renders a verdict about whether the insight requires investigation.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Insights**. You can also click **Go To...** at the top of the screen and select **Insights**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main menu, select **Cloud SIEM** and then click **Insights** at the top of the screen.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Insights**. You can also use the search bar at the top of the screen and enter **Insights**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main menu, select **Cloud SIEM** and then click **Insights** at the top of the screen.
 1. In the **Insights** page, note that the **AI Verdict** column shows the results of the AI analysis:<br/><img src={useBaseUrl('img/cse/insight-ai-verdict-column.png')} alt="Insight AI Verdict column" style={{border: '1px solid gray'}} width="800" />
    :::tip
    For an overview of the agent's activity, see the [Summary card](/docs/cse/get-started-with-cloud-siem/about-cse-insight-ui/#summary-card) at the top of the **Insights** page. It shows the number of AI investigations, the verdict breakdown, time to verdict, and agent coverage.
@@ -102,7 +102,7 @@ The SOC Analyst Agent runs in the background against all insights that flow into
 
 The **AI Investigation** tab in the details page of a Cloud SIEM insight is an artificial intelligence-generated analysis of the insight. Use the information on this tab to guide your investigation.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Insights**. You can also click **Go To...** at the top of the screen and select **Insights**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main menu, select **Cloud SIEM** and then click **Insights** at the top of the screen.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Insights**. You can also use the search bar at the top of the screen and enter **Insights**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main menu, select **Cloud SIEM** and then click **Insights** at the top of the screen.
 1. On the insights list page, click an insight's ID.
 1. The **AI Investigation** tab shows results of AI analysis:<br/><img src={useBaseUrl('img/cse/insight-ai-investigation-tab.png')} alt="AI Investigation tab of an insight showing the AI Verdict panel with the View Full Investigation Process link, the What Happened summary, and Recommended Actions" style={{border: '1px solid gray'}} width="700" />
    1. **AI Verdict**. The AI system's qualitative assessment of the insight (**Malicious**, **Suspicious**, or **Benign**), followed by a brief explanation of the reasoning behind the verdict.

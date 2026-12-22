@@ -13,8 +13,6 @@ import ApiRoles from '../reuse/api-roles.md';
 
 Roles determine the functions that users are able to perform in Sumo Logic. The Role Management API (V2) allows you to configure access on partitions and manage roles from HTTP endpoints.
 
-To manage roles, you must have an administrator role or your role must have been assigned the [Manage Users and Roles](/docs/manage/users-roles/) capability.
-
 ## Documentation
 
 <ApiIntro/>
@@ -73,8 +71,12 @@ For example, consider you are interested in querying upon audit logs with change
 | count by eventTime, eventName, actor, role_name, created_log_analytics_filter, created_audit_data_filter, updated_log_analytics_filter, updated_log_analytics_filter
 ```
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [User Management](/docs/manage/users-roles/roles/role-capabilities/#user-management) (all role capabilities)
+
+To manage roles, you must have an administrator role or your role must have been assigned the [Manage Users and Roles](/docs/manage/users-roles/) capability.
+
+:::

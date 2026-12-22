@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The `formatDate` operator allows you to format dates in log files as a string in the format you require, such as U.S. date formatting, European formatting, and timestamps. 
 
 :::note
-If you're looking to convert a date to a timestamp, use [`parseDate`](/docs/search/search-query-language/parse-operators/parsedate.md).
+If you want to convert a date to a timestamp, use [`parseDate`](/docs/search/search-query-language/parse-operators/parsedate.md).
 :::
 
 ## Syntax
@@ -19,7 +19,7 @@ If you're looking to convert a date to a timestamp, use [`parseDate`](/docs/sear
 
 ### Returns
 
-A date String, in US-style date format if no format is specified. The date is in the local timezone of the user if no timeZone is specified.
+A date String, in US-style date format if no format is specified. The date is in the local time zone of the user if no timeZone is specified.
 
 ### Parameters
 
@@ -100,7 +100,7 @@ Which produces results like this:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/search-operators/MessageAge.png')} alt="A screenshot of a Sumo Logic log query results table with columns for time, currenttime, messageage, messageageinminutes, messagedate, today, and message. The timestamps are in the format 'MM/DD/YYYY HH:MM.SSS -0700'" style={{border: '1px solid gray'}} width="800" />
 
-### Messages by Day of the Week
+### Messages by day of the week
 
 To get the day of the week from your logs, you can reference your log's timestamps, which are stored as the [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field `_messageTime`. You can also parse out any dates in your logs and use the [`formatDate`](formatdate.md) operator to get the day of the week.  
 
@@ -146,7 +146,7 @@ In the results, the **`_min`** and **`_max`** values are displayed as an epo
 
 * [`toLong`](/docs/search/search-query-language/search-operators/manually-cast-data-string-number) casts the data into a Long data type as milliseconds.
 
-Normally, to convert the epoch time into a date formatted string you'd do something like this:
+Normally, to convert the epoch time into a date formatted string you would do something like this:
 
 ```sumo
 * | formatDate(_messagetime, "``MM-dd-``yyyy`` HH:mm:ss") as myDate

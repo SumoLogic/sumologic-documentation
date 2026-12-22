@@ -112,7 +112,7 @@ This is a known issue regarding upgrading a Windows collector from versions 19.6
 
 1. Restart the Sumo Logic collector service.
 
-     1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+     1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
 
      1. Click **Upgrade Collectors**, and select the **Retry** option next to the failed collector.
 
@@ -183,11 +183,13 @@ Is it possible to delete data already collected into Sumo Logic? I've ingested 
 
 #### Answer
 
-Sumo Logic does not support the deletion of specific log messages. You can either delete the entire data ingested in a given time range and index or choose to hide the specific log message. Following is a explanation of these techniques:
-- To request data deletion from your account, you can send a request to [Sumo Logic Support](https://support.sumologic.com) through your account administrator. We will be able to delete all data within the specified time range for particular views/partitions that you have set up.
-- If you do not want to delete all the data in the specified time range, an alternative is hiding the selective messages. You can achieve this in one of the two available ways:
-    - Create Role filters that will hide the unwanted data so it is not searchable within the account. To do this, you can apply a role filter query string matching this data to the user roles for whom the unwanted data should not be visible.
-    - You can reach out to [Sumo Logic Support](https://support.sumologic.com) through your account administrator, who can help in applying filters across your account so that all users in your organization are not able to access the unwanted logs.
+Yes. You can use [deletion requests](/docs/manage/deletion-requests/) to remove ingested data from Sumo Logic, including data that matches a specific filter expression within a time range. You can also manage deletion requests programmatically with the [Data Deletion Rules API](/docs/api/data-deletion-rules/). Note the following:
+- Deleted data cannot be recovered.
+- The account owner must first enable log search data deletion, and users need the appropriate deletion request role capabilities.
+- Deletion requests have limits on scope and time range, and cannot delete data ingested before February 1, 2024. See [Deletion Requests](/docs/manage/deletion-requests/) for details.
+- If you require a certificate of destruction, [contact Sumo Logic Support](https://support.sumologic.com) instead.
+
+If you want to hide log messages from users rather than delete them, you can create [Role Filters](/docs/manage/users-roles/roles/construct-search-filter-for-role/) with a query string that matches the unwanted data, and apply them to the roles for whom the data should not be visible. You can also contact [Sumo Logic Support](https://support.sumologic.com) through your account administrator to apply filters across your account.
 
 It is also important to note that deleting data has no effect on the log ingestion rate that is displayed on the Accounts Page. Once data has been received by Sumo Logic it is counted against your account limits. However, on-demand charges are based on a daily average across the entire billing cycle and most daily spikes can be absorbed over a billing period. 
 
@@ -558,7 +560,7 @@ After installing a collector and configuring a source, your data should appear i
 
 You can view the total message volume (the volume of all collectors in your account) and the volume of data from each collector.
 
-[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Status**. You can also click the **Go To...** menu at the top of the screen and select **Status**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Status**.
+[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Status**. You can also use the search bar at the top of the screen and enter **Status**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Status**.
 
 As long as you see that some messages are present, your Sumo Logic account is up and running. 
 
@@ -597,7 +599,7 @@ When you configure a source, you can choose one of three timestamp options. Firs
 
 To view source settings:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
 1. Click **Edit** to the right of the source's name.
 1. Under **Advanced**, choose one of the following:
 

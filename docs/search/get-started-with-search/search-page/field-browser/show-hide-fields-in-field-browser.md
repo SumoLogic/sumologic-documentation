@@ -10,7 +10,7 @@ You can change the fields displayed in your search results in the Field Browser
 
 <img src={useBaseUrl('img/search/get-started-search/search-page/displayed-vs-hidden-fields.png')} alt="Displayed vs Hidden fields" style={{border: '1px solid gray'}} width="250" />
 
-Just clicking the checkbox changes the status of a field.
+Clicking the checkbox changes the status of a field.
 
 **To show or hide a field:**
 

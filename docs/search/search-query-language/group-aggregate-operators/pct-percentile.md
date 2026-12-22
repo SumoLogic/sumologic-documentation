@@ -9,7 +9,7 @@ The `pct` (percentile) operator finds the specified percentiles of a given field
 The operator works in two ways:
 
 * The operator returns exact percentiles at under 1,000 data points.
-* At over 1,000 data points, the pct operator automatically switches to the t-digest algorithm for approximate results. This approximation is more accurate near the extremes (such as 99th and 1st percentiles) and less accurate closer to the median.
+* At over 1,000 data points, the `pct` operator automatically switches to the t-digest algorithm for approximate results. This approximation is more accurate near the extremes (such as 99th and first percentiles) and less accurate closer to the median.
 
 The input to the operator is a percentile. For example:
 
@@ -26,8 +26,8 @@ The input to the operator is a percentile. For example:
 
 * Default alias field is named: `_<fieldname>_pct_<percentile>`
 * Separate multiple percentile arguments in one query with commas.
-* Multiple pct functions can be included in the same group-by aggregation.
-* The pct operator supports decimal percentiles.
+* Multiple `pct` functions can be included in the same group-by aggregation.
+* The `pct` operator supports decimal percentiles.
 
 ## Examples
 

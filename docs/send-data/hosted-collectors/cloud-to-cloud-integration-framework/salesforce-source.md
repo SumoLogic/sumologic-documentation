@@ -43,24 +43,23 @@ The Consumer Key and Consumer Secret API tokens from Salesforce are required to
    * Under **General User Permissions select**  **View Event Log Files** and **Run Reports**.
    * Under **Standard Object Permissions** select **Documents.**
    * Also if your Salesforce portal requires a single sign on, you need to bypass this user by unchecking the **Is Single Sign-On Enabled** setting in the profile under the **System Permissions** group.
-1. Create a Connected App in Salesforce to generate the “Consumer Key” (client_id) and “Consumer Secret” (client_secret) API tokens if these are not already available. To do so:
-   * Login to Salesforce.
-   * Go to **Setup > Platform Tools > Apps > App Manager**.
-   * Select **New Connected App**. Enter the following [Basic Information](https://help.salesforce.com/articleView?id=connected_app_create_basics.htm&type=5).
-     * **App Name**. Enter a name for your connected app name. For Example, Sumo Logic.
-     * **API Name**. It defaults to a version of the app name without spaces. Keep the default value. 
-     * **Contact Email**. Enter your email id.
-   * API (Enable OAuth Settings)
-     * Make sure **Enable OAuth Settings** is checked.
-     * Provide the **Callback URL**.
-     * Select **OAuth Scope**. Access and manage your data (API).
-     * Under API (**Enable OAuth Settings**), select **Enable Client Credentials Flow**.
+1. Create an External Client App in Salesforce to generate the “Consumer Key” (client_id) and “Consumer Secret” (client_secret) API tokens if these are not already available. To do so:
+   * Log in to Salesforce.
+   * Go to **Setup > Platform Tools > Apps > External Client Apps > External Client App Manager**.
+   * Click **New External Client App**. Enter the following [Basic Information](https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm&type=5).
+     * **External Client App Name**. Enter a name for your external client app. For example, Sumo Logic.
+     * **API Name**. It defaults to a version of the app name without spaces. Keep the default value.
+     * **Contact Email**. Enter your email address.
+     * **Distribution State**. Select **Local**.
+   * Under **API (Enable OAuth Settings)**:
+     * Select **Enable OAuth**.
+     * Provide the **Callback URL**.
+     * Under **Selected OAuth Scopes**, add **Manage user data via APIs (api)**.
+     * Under **Flow Enablement**, select **Enable Client Credentials Flow**.
      * When you understand the security risks, accept the warning (if prompted).
-     * Select **Save** and then **Continue**.
-     * After this step, you will get your Consumer Key ("client_id") and Consumer Secret ("client_secret"), which you will use to configure the Salesforce source.
-     * Find your connected app, click **Manage** ([learn more](https://help.salesforce.com/s/articleView?id=sf.connected_app_client_credentials_setup.htm&type=5)).
-     * Under **Client Credentials Flow**, for **Run As**, click **Search Button**, and find the user that you want to assign the client credentials flow. (For Enterprise Edition orgs, we recommend that you select an execution user who has the API Only User permission.)
-     * Save your changes.
+     * Click **Create**.
+   * On the **Policies** tab, click **Edit**. Under **OAuth Policies > OAuth Flows and External Client App Enhancements**, select **Enable Client Credentials Flow**. For **Run As (Username)**, find the user that you want to assign the client credentials flow. For Enterprise Edition orgs, we recommend that you select an execution user who has the API Only User permission. Save your changes.
+   * On the **Settings** tab, expand **OAuth Settings** and click **Consumer Key and Secret**. Copy the Consumer Key ("client_id") and Consumer Secret ("client_secret"), which you will use to configure the Salesforce source. ([Learn more](https://help.salesforce.com/s/articleView?id=xcloud.configure_external_client_app_oauth_settings.htm&type=5))
 
 ### Source configuration
 
@@ -68,7 +67,7 @@ When you create a Salesforce Source, you add it to a Sumo Logic hosted collect
 
 To configure a Salesforce source:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collectors page, find your hosted collector and click **Add Source**.
 1. Select **Salesforce**.
 1. Enter a **Name** for the source in the Sumo Logic console. The description is optional.
@@ -83,7 +82,7 @@ To configure a Salesforce source:
 1. **Build In Memory Lookup.** Keep this checked. This will resolve IDs to human-readable names.
 1. **API Collection.** Select the checkbox depending on the type of data that you wish to collect.
    * **Full EventLogFile Monitoring/Shield add-on.** Select the checkbox to collect full EventLogFile monitoring or if the Shield add-on is enabled.
-1. **Collection Should begin.** Select the time range for how far back you want this source to start collecting data from Salesforce. Options available are: Now, 24 hours ago.
+1. **Collection Should begin.** Select the time range for how far back you want this source to start collecting data from Salesforce. Options available are: Now, 24 Hours ago, 2 Days ago, 3 Days ago, 4 Days ago, 5 Days ago. This setting applies only to the first run of the source. After an outage, the source resumes from the last checkpoint and replays data from that point, so later runs do not use this setting.
     :::note
     <CollBegin/>
     :::
@@ -119,9 +118,9 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Mana
 | description | String | No | `null` | Type a description of the source. | `"Testing source"`
 | category | String | No | `null` | Type a category of the source. This value is assigned to the [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field `_sourceCategory`. See [best practices](/docs/send-data/best-practices) for details. | `"mySource/test"`
 | fields | JSON Object | No | `null` | JSON map of key-value fields (metadata) to apply to the Collector or Source. Use the boolean field _siemForward to enable forwarding to SIEM.|`{"_siemForward": false, "fieldA": "valueA"}` |
-| start_time | String | No | Now | Type the collection start time. Available options are Now, 24 Hours ago, 2 Days ago, 3 Days ago, 4 Days ago, 5 Days ago. |  |
-| client_id | String | True |`null` | Type in Consumer Key of the Connected App. |  |
-| client_secret | String | True | `null` | Type in Consumer Secret of the Connected App. |  |
+| start_time | String | No | Now | Type the collection start time. Applies only to the first run. After an outage, the source resumes from the last checkpoint and replays data from that point. Available options are Now, 24 Hours ago, 2 Days ago, 3 Days ago, 4 Days ago, 5 Days ago. |  |
+| client_id | String | True |`null` | Type in Consumer Key of the External Client App. |  |
+| client_secret | String | True | `null` | Type in Consumer Secret of the External Client App. |  |
 | inmemory_lookup | Boolean | False | True | Set to true to enable inmemory lookup or to false to disable it.|  |
 | collectAuditData | Boolean | No | True | Set to true to collect the audit events data.|  |
 | collectEventLogFileData | Boolean | No | True | Set to true to collect the event log files data.|  |

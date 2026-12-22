@@ -31,10 +31,12 @@ The [Health Events](/docs/manage/health-events) Management API allows you to vie
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/healthEvents      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/healthEvents  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Collectors
     * View Collectors
+
+:::

@@ -1,7 +1,7 @@
 ---
 slug: /search/behavior-insights
 title: Behavior Insights
-description: Gain behavioral insight of your environment using LogReduce operators.
+description: Gain behavioral insight into your environment using LogReduce operators.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -14,7 +14,7 @@ Behavior Insights encompasses three log search operators to accelerate insights,
 
 Modeled after our LogReduce® log summarization feature, the LogReduce Values and LogReduce Keys operators cluster logs based on their structure or pattern and activity content respectively.
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
