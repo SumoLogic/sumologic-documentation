@@ -36,7 +36,7 @@ To generate an API token:
 1. Click **Service Users**.
 1. Click **Actions** dropdown and select **Create New Service User**.
 1. Enter the information for the new service user.
-1. In **Role**, select **Admin**.
+1. In **Role**, select **Viewer**. The source only reads data.
 1. Click **Save**.
 1. Log in to the SentinelOne Management Console with the credentials of the new user.
 1. Navigate to **Settings > Users**.

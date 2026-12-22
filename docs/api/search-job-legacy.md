@@ -123,6 +123,35 @@ The histogram buckets correspond to the histogram display in the Sumo Logic inte
 
 Fields are not returned in the specified order and are all lowercase.
 
+#### Handle pending errors
+
+Treat the search job status response as the source of truth for what is happening with your query. Check `pendingErrors` each time you request the status, and stop the workflow if it contains any errors. Do not continue to request results.
+
+A search job can report a `state` of `DONE GATHERING RESULTS` and still have failed. For example, if the query references a lookup table that does not exist or that you do not have permission to access, the job finishes with zero results and puts the cause in `pendingErrors`:
+
+```json
+{
+   "warning":"",
+   "state":"DONE GATHERING RESULTS",
+   "histogramBuckets":[],
+   "messageCount":0,
+   "recordCount":0,
+   "pendingWarnings":[],
+   "pendingErrors":[
+      "Either the path path://\"/Library/Users/<username>/<lookup_table>\" does not exist or you don't have the right permissions. (520)"
+   ],
+   "usageDetails":{
+      "dataScannedInBytes":0
+   }
+}
+```
+
+If you only check `state`, `messageCount`, and `recordCount`, this response looks like a search that matched nothing. Use the following practices to avoid missing the failure:
+
+* Check `pendingErrors` on every status request, not only the last one. `pendingErrors` returns only the errors since your previous status request, so an error in one response does not repeat in the next.
+* If `pendingErrors` is not empty, stop polling, record the errors, and [delete the search job](#delete-a-search-job).
+* Do not request messages or records until the status shows no pending errors.
+
 </details>
 
 ---
