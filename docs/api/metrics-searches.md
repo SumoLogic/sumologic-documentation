@@ -1,7 +1,7 @@
 ---
 id: metrics-searches
 title: Metrics Search Management APIs
-sidebar_label: Metrics Searches
+sidebar_label: Metrics Searches V1
 description: Use Metrics Searches API endpoints to save metrics searches in your content library, organize them in a folder hierarchy, and share useful queries with users in your organization.
 ---
 

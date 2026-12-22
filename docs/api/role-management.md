@@ -1,7 +1,7 @@
 ---
 id: role-management
 title: Role Management APIs
-sidebar_label: Roles
+sidebar_label: Roles V1
 description: Role Management APIs allow you to manage roles from HTTP endpoints.
 ---
 
