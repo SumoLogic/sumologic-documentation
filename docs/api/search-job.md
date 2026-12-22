@@ -457,7 +457,7 @@ If you only check `state`, `messageCount`, and `recordCount`, this response look
 
 * Check `pendingErrors` on every status request, not only the last one. Errors are not cumulative, so an error returned in one status response does not appear in the next.
 * If `pendingErrors` is not empty, stop polling, record the errors, and [delete the search job](#delete-a-search-job).
-* Do not request messages or records until the status shows no pending errors. For aggregation queries, use `recordCount` in the status response to find out how many records are available before you page through them.
+* Do not request messages or records until the status shows no pending errors.
 
 </details>
 
