@@ -1,23 +1,17 @@
 ---
 id: getting-started
-title: Get Started with Sumo Logic APIs
-sidebar_label: Get started
-description: Find your API endpoint, create an access key, make your first request, and learn about status codes and rate limits.
+title: API Authentication, Endpoints, and Security
+sidebar_label: Authentication and Endpoints
+description: Authenticate and connect to Sumo Logic APIs. Learn how to set up access keys and find the right endpoint for your deployment region.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/security/security-and-compliance.png')} alt="Security and Compliance icon" width="40"/>
 
-This guide covers everything you need to make your first Sumo Logic API request: finding your endpoint, creating an access key, sending a request, and understanding status codes and rate limits.
+This guide describes API authentication and the Sumo Logic endpoints to use for your API client.
 
 Sumo Logic APIs follow Representational State Transfer (REST) patterns and are optimized for ease of use and consistency. Our interactive API docs have been developed with the [OpenAPI Specification](https://www.openapis.org/), unless otherwise stated. The API docs on this site serve as supplemental information.
-
-## What you'll need
-
-* A Sumo Logic account and a user with the [role capabilities](/docs/manage/users-roles/roles/role-capabilities) for the tasks you want to automate.
-* An [access ID and access key](/docs/manage/security/access-keys).
-* The API endpoint for your [deployment](#which-endpoint-should-i-use).
 
 ## Documentation
 
@@ -86,16 +80,6 @@ This would yield a Base64 encoded string `QWxhZGRpbjpPcGVuU2VzYW1l` that is used
 "Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l"
 ```
 
-
-## Make your first request
-
-After you find your [endpoint](#sumo-logic-endpoints-by-deployment-and-firewall-security) and create an [access key](/docs/manage/security/access-keys), list the collectors in your account:
-
-```bash
-curl -u "<accessId>:<accessKey>" -X GET "https://api.<deployment>.sumologic.com/api/v1/collectors?limit=10"
-```
-
-Add `| python3 -m json.tool` to the end of the command to format the JSON output. Replace `<deployment>` with your deployment code (for US1, use `https://api.sumologic.com/api/v1/collectors?limit=10`). A `200` response returns JSON describing your collectors. For any other status, see [Status codes](#status-codes) and [Troubleshooting](/docs/api/about-apis/troubleshooting).
 
 ## Sumo Logic endpoints by deployment and firewall security
 
@@ -168,7 +152,7 @@ Generic status codes that apply to all our APIs. See the [HTTP status code regis
 | 404              | notfound            | Requested resource could not be found.                                                                                                                                                 |
 | 405              | method.unsupported  | Unsupported method for URL.                                                                                                                                                            |
 | 415              | contenttype.invalid | Invalid content type.                                                                                                                                                                  |
-| 429              | rate.limit.exceeded | The request rate limit (four requests per second per user) or the concurrent request limit (10 per access key) was exceeded. See [Rate limiting](#rate-limiting). |
+| 429              | rate.limit.exceeded | The API request rate is higher than 4 request per second or in-flight API requests are higher than 10 request per second.                                                              |
 | 500              | internal.error      | Internal server error.                                                                                                                                                                 |
 | 503              | service.unavailable | Service is currently unavailable.                                                                                                                                                      |
 
@@ -177,7 +161,7 @@ Generic status codes that apply to all our APIs. See the [HTTP status code regis
 * A rate limit of four API requests per second (240 requests per minute) applies to all API calls from a user.
 * A rate limit of 10 concurrent requests to any API endpoint applies to an access key.
 
-If either limit is exceeded, a `429` status code with the error code `rate.limit.exceeded` is returned. Wait before retrying.
+If a rate is exceeded, a `rate limit exceeded 429` status code is returned.
 
 ## Versioning and conflict detection  
 

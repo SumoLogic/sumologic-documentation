@@ -1,4 +1,4 @@
-To get started with Sumo Logic APIs, see [Get Started with Sumo Logic APIs](/docs/api/about-apis/getting-started).
+To get started with Sumo Logic APIs, see [API Authentication, Endpoints, and Security](/docs/api/about-apis/getting-started).
 
 Our APIs are built with [OpenAPI](https://www.openapis.org/). You can generate client libraries in several languages and explore automated testing.
 
