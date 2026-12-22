@@ -10,7 +10,7 @@ The Collector Management API allows you to manage Collectors and Sources from an
 You cannot use the Source API to create Microsoft Office 365 sources, Google Audit sources, or any other sources that require OAuth-based authentication with another vendor.
 
 :::warning
-Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, refer to the documentation below.
+Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, see the documentation below.
 :::
 
 ## Rate limiting
@@ -77,7 +77,7 @@ This example gets a ready-to-go JSON configuration of the Sources of a Collector
 
 ```bash title="Sample request"
 curl -u '<accessId>:<accessKey>' -X GET \
-  https://api.sumologic.com/api/v1/collectors/25/sources?download=true
+  'https://api.sumologic.com/api/v1/collectors/25/sources?download=true'
 ```
 
 ```json title="Sample response"
@@ -157,7 +157,7 @@ This example gets a ready-to-go JSON configuration of a Source with a specified 
 
 ```bash title="Sample request"
 curl -u '<accessId>:<accessKey>' -X GET \
-  https://api.sumologic.com/api/v1/collectors/25/sources/101792472?download=true
+  'https://api.sumologic.com/api/v1/collectors/25/sources/101792472?download=true'
 ```
 
 ```json title="Sample response"

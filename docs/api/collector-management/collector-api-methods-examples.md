@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The Collector Management API gives you the ability to manage Collectors and Sources from HTTP endpoints. This topic describes the Collector API parameters, methods, and error codes.
 
 :::warning
-Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, refer to the documentation below.
+Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, see the documentation below.
 :::
 
 ## Prerequisites
@@ -38,7 +38,7 @@ import RateLimit from '../../reuse/api-rate-limit.md';
 
 <RateLimit/>
 
-## Response fields  
+## Response fields
 
 The following table lists the API response fields for installed and hosted Collectors.
 
@@ -58,7 +58,7 @@ The following table lists the API response fields for installed and hosted Colle
 | `lastSeenAlive` | Long | No |  | The last time the Sumo Logic service received an active heartbeat from the Collector, specified as milliseconds since epoch. | Transient |
 | `name` | String | Yes |  | Name of the Collector. It needs to be unique on your account. | Modifiable |
 | `sourceSyncMode` | String | No | UI | For installed Collectors, whether the Collector is using local source configuration management (using a `JSON` file), or cloud management (using the `UI`) | Modifiable<br/>To assign to `JSON`, [learn more](/docs/send-data/use-json-configure-sources/local-configuration-file-management/existing-collectors-and-sources). |
-| `timeZone` | String | No | Null | Time zone of the Collector. For a list of possible values, refer to the "TZ" column in [this Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). | Modifiable |
+| `timeZone` | String | No | Null | Time zone of the Collector. For a list of possible values, see the "TZ" column in [this Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). | Modifiable |
 | `targetCpu` | Long | No | Null | When CPU utilization exceeds this threshold, the Collector will slow down its rate of ingestion to lower its CPU utilization. Currently only Local and Remote File Sources are supported. The value needs to be expressed as a whole number percentage. The Collector will adjust resources to attempt to limit the CPU usage to at most 20%. For more information, see [Set the Collector CPU Usage Target](/docs/send-data/collection/set-collector-cpu-usage-target). | Modifiable |
 
 The following table lists additional response fields for Installed Collectors only.
@@ -70,9 +70,9 @@ The following table lists additional response fields for Installed Collectors on
 | `osArch` | | Yes | Architecture of the OS on which Collector is installed. | Not modifiable |
 | `osTime` | Long |Yes | Time that the Collector has been running, in milliseconds. | Not modifiable |
 
-## GET methods  
+## GET methods
 
-### Get a list of collectors   
+### Get a list of collectors
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors</code></summary>
@@ -92,7 +92,7 @@ In this example, setting `limit=10` limits the responses to 10.
 
 ```bash title="Sample request"
 curl -u '<accessId>:<accessKey>' -X GET \
-  https://api.sumologic.com/api/v1/collectors?limit=10
+  'https://api.sumologic.com/api/v1/collectors?limit=10'
 ```
 
 #### Responses
@@ -148,7 +148,7 @@ In this example, setting `aliveBeforeDays=10` returns a list of Installed Collec
 
 ```bash title="Sample request"
 curl -u '<accessId>:<accessKey>' -X GET \
-  https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10
+  'https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10'
 ```
 
 #### Responses
@@ -184,7 +184,7 @@ curl -u '<accessId>:<accessKey>' -X GET \
 
 ---
 
-### Get collector by ID  
+### Get collector by ID
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors/&#123;id&#125;</code></summary>
@@ -230,7 +230,7 @@ curl -u '<accessId>:<accessKey>' -X GET \
 
 ---
 
-### Get collector by name  
+### Get collector by name
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors/name/&#123;name&#125;</code></summary>
@@ -413,9 +413,9 @@ curl -u '<accessId>:<accessKey>' -X POST \
 
 ---
 
-## PUT methods  
+## PUT methods
 
-### Update a collector  
+### Update a collector
 
 <details>
 <summary><span className="api put">PUT</span><code>/collectors/&#123;id&#125;</code></summary>
@@ -517,7 +517,7 @@ curl -u '<accessId>:<accessKey>' -X PUT \
 
 ---
 
-## DELETE methods  
+## DELETE methods
 
 ### Delete collector by ID
 
@@ -567,7 +567,7 @@ In this example, setting `aliveBeforeDays=10` deletes all the Installed Collecto
 
 ```bash title="Sample request"
 curl -u '<accessId>:<accessKey>' -X DELETE \
-  https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10
+  'https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10'
 ```
 
 #### Responses

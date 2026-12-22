@@ -12,6 +12,8 @@ The legacy Search Job API requires session cookies to keep a search job alive be
 
 You need to enable cookies for subsequent requests to the search job. A 404 status (Page Not Found) on a follow-up request may be due to a cookie not accompanying the request.
 
+Before you begin, see the [prerequisites and required permissions](/docs/api/search-job/#prerequisites), [rate limits](/docs/api/search-job/#rate-limit-throttling), [process flow](/docs/api/search-job/#process-flow), and [error codes](/docs/api/search-job/#errors) for the Search Job APIs.
+
 ## Endpoints for API access
 
 Sumo Logic has deployments that are assigned depending on the geographic location and the date an account is created. For API access, you need to manually direct your API client to the correct Sumo Logic API URL.
@@ -35,7 +37,7 @@ An `HTTP 301 Moved error` suggests that the wrong endpoint was specified.
 <summary><span className="api get">GET</span><code>/v1/search/jobs/&#123;SEARCH_JOB_ID&#125;</code></summary>
 <p/>
 
-Use the search job ID to obtain the current status of a search job (step 4 in the process flow).
+Use the search job ID to obtain the current status of a search job (step 4 in the [process flow](/docs/api/search-job/#process-flow)).
 
 #### Parameters
 
@@ -131,7 +133,7 @@ Fields are not returned in the specified order and are all lowercase.
 <summary><span className="api get">GET</span><code>/v1/search/jobs/&#123;SEARCH_JOB_ID&#125;/messages?offset=&#123;OFFSET&#125;&limit=&#123;LIMIT&#125;</code></summary>
 <p/>
 
-The search job status informs the user about the number of found messages. The messages can be requested using a paging API call (step 6 in the process flow). Messages are always ordered by the latest `_messageTime` value.
+The search job status shows the number of found messages. The messages can be requested using a paging API call (step 6 in the [process flow](/docs/api/search-job/#process-flow)). Messages are always ordered by the latest `_messageTime` value.
 
 #### Parameters
 
@@ -307,7 +309,7 @@ The metadata fields `_sourceHost`, `_sourceName`, and `_sourceCategory`, which a
 <summary><span className="api get">GET</span><code>/v1/search/jobs/&#123;SEARCH_JOB_ID&#125;/records?offset=&#123;OFFSET&#125;&limit=&#123;LIMIT&#125;</code></summary>
 <p/>
 
-The search job status informs the user as to the number of produced records, if the query performs an aggregation. Those records can be requested using a paging API call (step 6 in the process flow), just as the message can be requested.
+The search job status shows the number of records produced when the query performs an aggregation. Those records can be requested using a paging API call (step 6 in the [process flow](/docs/api/search-job/#process-flow)), just as the messages can be requested.
 
 #### Parameters
 
@@ -490,12 +492,12 @@ curl -b cookies.txt -c cookies.txt -X DELETE \
 
 ---
 
-## Bash this search job
+## Run a search job with a Bash script
 
 You can use the following script to exercise the API.
 
 :::note
-Ensure that you send ACCESSID/ACCESSKEY pair even if cookies are sent for the Search Job APIs.
+Send the access ID and access key even if you also send cookies.
 :::
 
 ```bash
