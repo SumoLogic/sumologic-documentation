@@ -89,7 +89,7 @@ The following figure shows the process flow for search jobs.
 1. **Request.** You request a search job, giving the query and time range.
 2. **Response.** Sumo Logic responds with a job ID. If there’s a problem with the request, an error code is provided (see the list of error codes following the figure).
 3. **Request.** Use the job ID to request search status. This needs to be done at least every 20-30 seconds so the search session is not canceled due to inactivity.
-4. **Response.** Sumo Logic responds with job status. An error code (404) is returned if the request could not be completed. The status includes the current state of the search job (gathering results, done executing, etc.). It also includes the message and record counts based on how many results have already been found while executing the search. For non-aggregation queries, only the number of messages is reported. For aggregation queries, the number of records produced is also reported. The search job status provides access to an implicitly generated histogram of the distribution of found messages over the time range specified for the search job. During and after execution, the API can be used to request available messages and records in a paging fashion.
+4. **Response.** Sumo Logic responds with job status. An error code (404) is returned if the request could not be completed. The status includes the current state of the search job (gathering results, done executing, etc.). It also includes the message and record counts based on how many results have already been found while executing the search. For non-aggregation queries, only the number of messages is reported. For aggregation queries, the number of records produced is also reported. The search job status provides access to an implicitly generated histogram of the distribution of found messages over the time range specified for the search job. During and after execution, the API can be used to request available messages and records in a paging fashion. Check the `pendingErrors` value in every status response. If it contains any errors, stop and do not request results. See [Handle pending errors](#handle-pending-errors).
 5. **Request.** You request results. It’s not necessary for the search to be complete for the user to request results; the process works asynchronously. You can repeat the request as often as needed to keep seeing updated results, keeping in mind the rate limits. The Search Job API can return 100K messages per search.
 6. **Response.** Sumo Logic delivers JSON-formatted search results as requested. The API can deliver partial results that the user can start paging through, even as new results continue to come in. If there’s a problem with the results, an error code is provided (see the list of error codes following the figure).
 
@@ -431,6 +431,35 @@ The **histogramBuckets** value returns a list of histogram buckets. A histogram 
 The histogram buckets correspond to the histogram display in the Sumo Logic interactive analytics API. The histogram buckets are not cumulative. Because the status API will return only the new buckets discovered since the last status call, the buckets need to be remembered by the client, if they are to be used. A search job in the Sumo Logic backend will always execute a query by finding and processing matching messages starting at the end of the specified time range, and moving to the beginning. During this process, histogram buckets are discovered and returned.
 
 Fields are not returned in the specified order and are all lowercase.
+
+##### Handle pending errors
+
+Treat the search job status response as the source of truth for what is happening with your query. Check `pendingErrors` each time you request the status, and stop the workflow if it contains any errors. Do not continue to request results.
+
+A search job can report a `state` of `DONE GATHERING RESULTS` and still have failed. For example, if the query references a lookup table that does not exist or that you do not have permission to access, the job finishes with zero results and puts the cause in `pendingErrors`:
+
+```json
+{
+   "warning":"",
+   "state":"DONE GATHERING RESULTS",
+   "histogramBuckets":[],
+   "messageCount":0,
+   "recordCount":0,
+   "pendingWarnings":[],
+   "pendingErrors":[
+      "Either the path path://\"/Library/Users/<username>/<lookup_table>\" does not exist or you don't have the right permissions. (520)"
+   ],
+   "usageDetails":{
+      "dataScannedInBytes":0
+   }
+}
+```
+
+If you only check `state`, `messageCount`, and `recordCount`, this response looks like a search that matched nothing. Use the following practices to avoid missing the failure:
+
+* Check `pendingErrors` on every status request, not only the last one. `pendingErrors` returns only the errors since your previous status request, so an error in one response does not repeat in the next.
+* If `pendingErrors` is not empty, stop polling, record the errors, and [delete the search job](#delete-a-search-job).
+* Do not request messages or records until the status shows no pending errors.
 
 </details>
 
