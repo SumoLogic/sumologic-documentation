@@ -72,10 +72,8 @@ Enterprise Suite accounts are optimized to address the most advanced data insigh
 ## Legacy Credits features by plan type
 
 :::note
-The following table is a reference for legacy Credits packaging, including the Enterprise Operations and Enterprise Security plans. For the most current packaging and features for Essentials and Enterprise Suite, see the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
+The following table is a reference for legacy Credits packaging, including plans such as Enterprise Operations and Enterprise Security. For the most current packaging and features for Essentials and Enterprise Suite, see the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
 :::
-
-The following table provides a summary list of key features by legacy Credits package accounts.
 
 | Feature | Free | Trial | Essentials | Enterprise Operations | Enterprise Security | Enterprise Suite |
 |:-- | :-- | :-- | :-- | :-- | :-- | :-- |
