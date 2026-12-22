@@ -42,7 +42,7 @@ Ingest Budget Management V1 APIs have been removed and are no longer supported.
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/ingestBudgetManagementV2      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/ingestBudgetManagementV2  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -50,3 +50,5 @@ Ingest Budget Management V1 APIs have been removed and are no longer supported.
     * Manage Ingest Budgets
 
 To manage ingest budgets, you must have the **Manage Ingest Budgets** role capability. Enabling this will automatically enable the **Manage Collectors** capability. The Manage Collectors capability on its own permits the re-assignment of budgets to different Collectors, but not creating or deleting them. For more information, see [Ingest Budgets](/docs/manage/ingestion-volume/ingest-budgets).
+
+:::

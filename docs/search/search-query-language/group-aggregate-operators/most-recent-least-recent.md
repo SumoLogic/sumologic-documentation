@@ -6,11 +6,11 @@ sidebar_label: most_recent, least_recent
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `most_recent` and `least_recent` operators, used with the `withtime` operator, are aggregate operators that allow you to select the most recent or least recent value within a group.
+The `most_recent` and `least_recent` operators, used with the `withtime` operator, are aggregate operators that let you select the most recent or least recent value within a group.
 
 The `withtime` operator is given a field and creates a JSON object with the field's value and its timestamp in milliseconds. A field is created with the format `x_withtime` that appears as part of your search results. Then the `most_recent` and `least_recent` operators are used to order your data referencing the `x_withtime` field.
 
-The `withtime`, `most_recent`, and `least_recent` operators are not considered standalone operators; they are designed to only be used as an alternative to the [`first` and `last` operators](/docs/search/search-query-language/group-aggregate-operators/first-last) in auto refresh dashboards or any continuous query where first and last are not supported.
+The `withtime`, `most_recent`, and `least_recent` operators are not considered standalone operators; they are designed to be used only as an alternative to the [`first` and `last` operators](/docs/search/search-query-language/group-aggregate-operators/first-last) in auto refresh dashboards or any continuous query where `first` and `last` are not supported.
 
 ## Syntax
 
@@ -28,7 +28,7 @@ The field `status` is used in the following syntax expressions to represent an
 
 Find the most recent visitors to our site by IP.
 
-Say we would like to keep an eye on visitors that hit our site from different countries. This query will provide the most recent IP addresses based on the logline message time:
+Say we would like to keep an eye on visitors that hit our site from different countries. This query provides the most recent IP addresses based on the logline message time:
 
 ```sumo
 *ip* OR *address*

@@ -31,10 +31,12 @@ With the SLO Management API, you can monitor and set up alerts on KPIs for your 
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/slosLibraryManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/slosLibraryManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Reliability Management](/docs/manage/users-roles/roles/role-capabilities/#reliability-management)
     * Manage SLOs
     * View SLOs
+
+:::

@@ -24,7 +24,7 @@ In Sumo Logic, scheduled searches and monitors send alerts to other tools via we
 
 ## Create a Microsoft Teams Connection
 
-:::note
+:::info Required permissions
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities) to create webhook connections.
 :::
 

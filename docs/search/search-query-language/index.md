@@ -10,7 +10,7 @@ import MobotCallout from '../../reuse/mobot-callout.md';
 
 <MobotCallout/>
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -34,7 +34,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
    <div className="container">
    <a href={useBaseUrl('docs/search/search-query-language/field-expressions')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="icon showing magnifying glass hovering over a data symbol" width="40"/><h4>Field Expressions</h4></a>
-   <p>Overview of the expressions that create user-defined numeric, boolean, or string fields.</p>
+   <p>Overview of the expressions that create user-defined numeric, Boolean, or string fields.</p>
    </div>
 </div>
 <div className="box smallbox card">
@@ -58,7 +58,7 @@ In this section, we'll introduce the following concepts:
 
 Sumo Logic search query language syntax is written in the following styles.
 
-### Code Font
+### Code font
 
 Search syntax, queries, parameters, and filenames are displayed in `Regular Code Font`.
 
@@ -78,7 +78,7 @@ The optional arguments are `[field=<field_name>]` and the `[nodrop]` option.
 
 **One or more arguments:**
 
-* An argument that can be specified more than once has an ellipsis ... to indicate where you may add additional arguments.
+* An argument that can be specified more than once has an ellipsis ... to indicate where you can add additional arguments.
 
 Example:
 

@@ -30,9 +30,11 @@ Watch this micro lesson to learn about access keys.
 
 ## Prerequisites
 
+:::info Required permissions
 * You'll need the [**Create Access Keys** role capability](/docs/manage/users-roles/roles/role-capabilities#security) to create an access key.
 * You'll need the [**Manage Access Keys** capability](/docs/manage/users-roles/roles/role-capabilities#security) to manage access keys created by other users in your org.
 * Access keys use the permissions of the user running the key. The user utilizing an access key must have the [role capabilities](/docs/manage/users-roles/roles/role-capabilities) needed to execute the tasks the access key is needed for.
+:::
 
 ## Create an access key
 
@@ -71,7 +73,7 @@ If you are an administrator who needs to create an access key for system use (su
       Enter the domains in the [Origin format](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Origin) described in Mozilla help. The URL pattern must include the HTTPS protocol and a domain name. A port is optional.
       :::
    1. **Scopes**. For additional security, you can select scopes to give the key only the permissions you specify.
-      :::note
+      :::info Required permissions
       The user who will be utilizing the access key needs to have all the same [role capabilities](/docs/manage/users-roles/roles/role-capabilities) as the scopes on the access key. Otherwise, once the user views the access key details, the scopes will be displayed in red in the UI, with a message that the user does not have rights for those scopes.
       :::
       Select the scopes for the key:
@@ -89,7 +91,7 @@ All personal access keys created in the organization are displayed in the **Acce
 
 Unlike the [Personal Access Keys tab](#from-the-personal-access-keys-tab) (your own keys) or a [service account](#from-a-service-account) (a specific service account's keys), the **Access Keys** tab spans your entire organization: every personal and service account key created by anyone in your org. It's the central place to view and manage every key in the org, and administrators can also create new keys directly from here.
 
-:::note
+:::info Required permissions
 This tab is visible only to Administrators, or users with the [Manage Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities#security). Other users only see their own keys under [Personal Access Keys](#from-the-personal-access-keys-tab).
 :::
 
@@ -142,20 +144,24 @@ an Access-Control-Allow-Origin header.
 
 ### Organization access keys
 
+:::info Required permissions
 If you're an Administrator, or have the [Manage Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities#security), you can edit, deactivate, and delete any access keys created by other users in your organization.
+:::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Access Keys**. You can also click the **Go To...** menu at the top of the screen and select **Access Keys**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Access Keys**.
 1. Hover your mouse over an access key and click the three-dot kebab icon. This reveals the same modification options that appear in [Personal Access Keys](#personal-access-keys).
 
 ## Access key policies
 
+:::info Required permissions
 Administrators, or users with the **Manage Organization Settings** role capability, can configure org-wide defaults for when access keys are automatically deactivated or expire.
+:::
 
 ### Access keys deactivation policy
 
 By default, Sumo Logic automatically deactivates access keys that have not been used for 30 days or more. However, you can adjust the number of days before deactivation. This extra security measure ensures forgotten keys cannot be used later to access your account.
 
-:::note
+:::info Required permissions
 This section is visible only to Administrators, or users with the **Manage Organization Settings** role capability.
 :::
 
@@ -167,7 +173,7 @@ To configure the access keys deactivation policy:
 
 By default, access keys are set to never expire. However, you can use the **Access Keys Expiration** policy to set access keys to expire after a set time period. Automatically expiring keys ensures they don't remain in use past your company's access key rotation rules.
 
-:::note
+:::info Required permissions
 This section is visible only to Administrators, or users with the **Manage Organization Settings** role capability.
 :::
 

@@ -20,8 +20,10 @@ The [Cloud SIEM](/docs/cse) API allows you to create and manage Entities, Custom
 
 <CseTable/>
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Cloud SIEM](/docs/manage/users-roles/roles/role-capabilities/#cloud-siem) (all role capabilities)
+
+:::

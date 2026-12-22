@@ -226,7 +226,7 @@ To refine the table results, use the **Add a filter** section located above the 
 You can see the suggestions only if there are two or more responses for the same column or section. 
 :::
 
-:::important
+:::info Required permissions
 You need the **Manage Fields** [role capability](users-roles/roles/role-capabilities.md) to manage fields. 
 :::
 

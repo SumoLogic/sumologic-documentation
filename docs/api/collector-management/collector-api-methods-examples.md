@@ -13,7 +13,7 @@ Collector Management APIs are not yet built with OpenAPI specifications and ther
 
 ## Prerequisites
 
-:::info
+:::info Required permissions
 You need the [Manage or View Collectors role capability](/docs/manage/users-roles/roles/role-capabilities/#data-management) to manage or view Collection configurations.
 :::
 

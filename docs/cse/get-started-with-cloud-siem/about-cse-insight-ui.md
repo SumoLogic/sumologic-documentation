@@ -24,7 +24,7 @@ Cloud SIEM displays insights and the signals attached to them in the Cloud SIEM 
 
 ### Summary card
 
-:::info
+:::info Required permissions
 To see the Summary card, you need a role with the **View Value Overview** or **Manage Value Overview** [role capability](/docs/manage/users-roles/roles/role-capabilities/#usage-management). Users without either capability do not see the card.
 :::
 

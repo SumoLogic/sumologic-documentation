@@ -24,7 +24,10 @@ Use it to find the teams, services, and environments that ingest the most data, 
 Usage Attribution builds on the Data Volume Index. Before you use it:
 
 - Make sure the [Data Volume Index](/docs/manage/ingestion-volume/data-volume-index/) is enabled for your organization. Credits accounts need an administrator to turn on **Enable Granular Data Tracking**.
-- Make sure you have the [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#usage-management) you need. The **View Usage Management** capability lets you see the **Usage Attribution** tab and its data. The **Manage Usage Management** capability lets you change the configuration, such as custom tags and the lookup CSV. Contact your Sumo Logic administrator if you do not see the tab.
+
+:::info Required permissions
+Make sure you have the [role capabilities](/docs/manage/users-roles/roles/role-capabilities/#usage-management) you need. The **View Usage Management** capability lets you see the **Usage Attribution** tab and its data. The **Manage Usage Management** capability lets you change the configuration, such as custom tags and the lookup CSV. Contact your Sumo Logic administrator if you do not see the tab.
+:::
 
 :::note
 Usage Attribution data starts when the Data Volume Index is enabled. Sumo Logic does not rebuild historical data.

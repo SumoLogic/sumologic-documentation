@@ -38,8 +38,12 @@ Deletion requests do not reduce your storage credit usage. Storage billing is ba
 | View deletion requests only | **View Deletion Requests** or **Manage Deletion Requests** |
 | Approve or reject requests | **Review Deletion Requests** (automatically includes Manage and View) |
 
+:::info Required permissions
+By default, data deletion is disabled and can *only* be enabled by the account owner from the **Policies** page or through a Sumo Logic support ticket.
+:::
+
 :::note
-By default, data deletion is disabled and can *only* be enabled by the account owner from the **Policies** page or through a Sumo Logic support ticket. These enablement actions will be captured in the audit log. To enable the the log search data deletion, follow the below steps:
+These enablement actions will be captured in the audit log. To enable the the log search data deletion, follow the below steps:
 1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to **Administration > Security > Policies**.<br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account Security Settings**, select **Policies**.
 1. Select the **Enable Log Search Data Deletion** checkbox to allow users with the appropriate role capabilities to manage data deletion requests.<br/><img src={useBaseUrl('img/search/get-started-search/enable-deletion-request.png')} alt="enable deletion request" style={{border: '1px solid gray'}} width="400"/>
 :::
@@ -119,7 +123,7 @@ Once the deletion request is created, an email notification will be sent to the 
     - **Approve**. In the **Approve Deletion Request** pop-up, enter **Delete**, and then click **Delete Data**. This will permanently delete the data.<br/><img src={useBaseUrl('img/search/get-started-search/approve-deletion-request.png')} alt="Approve deletion requests pop-up" style={{border: '1px solid gray'}} width="400"/>
     - **Reject**. Enter the reason for rejection in the **Reject Deletion Request** pop-up to help the requester understand the reason for rejection and take any necessary actions, and click the **Reject Request** button.<br/><img src={useBaseUrl('img/search/get-started-search/reject-deletion-request.png')} alt="Reject deletion requests pop-up" style={{border: '1px solid gray'}} width="400"/>
 
-:::note
+:::info Required permissions
 By default, data deletion requests require approval from two of your org admins with the **Review Deletion Requests** capability. To change the number of required approvals, contact our [Support team](https://support.sumologic.com/support/s/).
 :::
 

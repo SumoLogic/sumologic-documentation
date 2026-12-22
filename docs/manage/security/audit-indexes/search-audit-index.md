@@ -28,8 +28,11 @@ To enable the Search Audit Index:
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
 1. Under **Sumo Logic Auditing**, select **Enable Search Audit Record**. <br/><img src={useBaseUrl('img/security/Search_Audit_Index_Enabled.png')} alt="Enable Search Audit Index Record checkbox" style={{border: '1px solid gray'}} width="600" />
 
+:::info Required permissions
+Users with a role that grants the [Manage Audit Data Feed](/docs/manage/users-roles/roles/role-capabilities#security) capability are allowed to enable the Search Audit Index.
+:::
+
 :::note
-* Users with a role that grants the [Manage Audit Data Feed](/docs/manage/users-roles/roles/role-capabilities#security) capability are allowed to enable the Search Audit Index.
 * Enabling the index will not count towards your data volume quota.
 * Logging to the index begins when the index is enabled.
 :::

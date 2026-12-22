@@ -19,7 +19,7 @@ We recommend you use the [`topk`](/docs/search/search-query-language/group-aggr
 
 ## Examples
 
-#### List the Top 5 source categories with errors
+#### List the top five source categories with errors
 
 Use the following query to list the top 5 source categories with errors, and get their count.
 
@@ -38,7 +38,7 @@ count explicit:
 error | top 5 _sourceCategory by count
 ```
 
-#### List the Top 10 source categories by message time
+#### List the top 10 source categories by message time
 
 This query lists the top 10 source categories by message time, without
 an explicit count.

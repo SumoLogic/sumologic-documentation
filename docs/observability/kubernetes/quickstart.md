@@ -41,9 +41,12 @@ As an alternative to this quickstart, you can use our in-product onboarding to a
 
 ## Prerequisites
 
+:::info Required permissions
+Ensure that your Sumo Logic account has the Manage Content and Manage Collector [role capabilities](/docs/manage/users-roles/roles/role-capabilities/).
+:::
+
 * You must have a Sumo Logic account. If you do not have one, [sign up for a free trial](/get-started/sign-up.md).
 * Obtain your Sumo Logic [Access ID and Access Key](/docs/manage/security/access-keys).
-* Ensure that your Sumo Logic account has the Manage Content and Manage Collector [role capabilities](/docs/manage/users-roles/roles/role-capabilities/).
 
 ### Supported versions
 

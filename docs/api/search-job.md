@@ -27,12 +27,14 @@ The Search Job API is available to Enterprise accounts.
 | Cloud Flex Legacy | Enterprise |
 | Sumo Logic Credits | Trial, Enterprise Operations, Enterprise Security, Enterprise Suite |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Security](/docs/manage/users-roles/roles/role-capabilities/#security)
     * Manage Access Keys
+
+:::
 
 :::note
 For an access key with a customized scope, make sure **Run Log Search** is added to the scope.

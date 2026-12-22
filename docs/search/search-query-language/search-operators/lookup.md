@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The `lookup` operator can return one or more fields from a lookup table hosted by Sumo Logic and add the fields to the log messages returned by your query. You create a lookup table using the lookup UI or the [Lookup API](/docs/api/lookup-tables). You can populate a lookup table by uploading a CSV file using the Lookup API, or by using the [`save` operator](/docs/search/search-query-language/search-operators/save) to save the results of a log query. 
 
-For information about lookup tables, see [Lookup Tables](/docs/search/lookup-tables/).
+For information about lookup tables, see [lookup tables](/docs/search/lookup-tables/).
 
 ## Rules and limitations
 
@@ -18,16 +18,16 @@ This section describes requirements and limitations for the `lookup` operator an
 ### Requirements 
 
 * The size limit for a lookup table is 100 MB.
-* The size limit for a lookup field value is less than 1024 Bytes.
+* The size limit for a lookup field value is less than 1,024 bytes.
 * The `lookup` operator matches event field names and values to lookup table field names and values in a case-insensitive manner. 
-* The columns you specify in the join condition for the lookup must be of the same data type. For example, if the event field on the left side of the join is an integer, the lookup field on the right side must also be integer. You can cast data to a string or numeric value. For more information, see [Casting Data to a Number or String](/docs/search/search-query-language/search-operators/manually-cast-data-string-number).
+* The columns you specify in the join condition for the lookup need to be of the same data type. For example, if the event field on the left side of the join is an integer, the lookup field on the right side also needs to be an integer. You can cast data to a string or numeric value. For more information, see [Casting data to a number or string](/docs/search/search-query-language/search-operators/manually-cast-data-string-number).
 
 ### CSV file requirements 
 
 These requirements apply to lookup tables that you upload in CSV format:
  
-* The CSV file must contain a header line.
-* The header line cannot use special characters. Any leading or trailing spaces in the header line will be trimmed.  
+* The CSV file needs to contain a header line.
+* The header line cannot use special characters. Any leading or trailing spaces in the header line are trimmed.  
 
 For example:
 
@@ -40,10 +40,10 @@ For example:
 
 ### How Sumo Logic processes malformed .csv files
 
-If your .csv file does not conform to the requirements described above, some or all of the rows in the table will not be indexed and saved, depending on the error encountered. Here’s how Sumo Logic handles different types or errors in lookup files:
+If your .csv file does not conform to the requirements described here, some or all of the rows in the table are not indexed and saved, depending on the error encountered. Here’s how Sumo Logic handles different types of errors in lookup files:
 
-* Data type mismatches. Sumo Logic will not index and store a row if any of its columns contain data whose type varies from the type defined for that column in the table schema. For example, if a field whose type is numeric contains a non-numeric string (“foo”), or a field whose type is boolean contains a non-boolean string ("blah") instead of "true" or "false".
-* Schema mismatches. Sumo Logic will not index and file any row in a file, if the schema of the .csv file does not match the schema of the lookup table. In this case, Sumo Logic will reject the entire file.  
+* Data type mismatches. Sumo Logic does not index and store a row if any of its columns contain data whose type varies from the type defined for that column in the table schema. For example, if a field whose type is numeric contains a non-numeric string (“foo”), or a field whose type is boolean contains a non-boolean string ("blah") instead of "true" or "false".
+* Schema mismatches. Sumo Logic does not index and file any row in a file, if the schema of the .csv file does not match the schema of the lookup table. In this case, Sumo Logic rejects the entire file.  
 * Overly large lookup file. Sumo Logic will not index and file any row in a lookup file if the file is too large or has too many rows. In this case, Sumo Logic will reject the entire file.  
 
 ### Dashboard limitation 
@@ -54,9 +54,9 @@ For example, say you are plotting the average price of a stock over the last 30 
 
 In live mode, `lookup` returns the real-time price and retains the previously looked up data points during the 30 day period.
 
-In an interactive search, `lookup` will only use the real-time stock price to plot over the past 30 days. In this case, you'd have to provide the previous stock prices for the past 30 days.
+In an interactive search, `lookup` only uses the real-time stock price to plot over the past 30 days. In this case, you would need to provide the previous stock prices for the past 30 days.
 
-In other words, in live mode, `lookup` will use and retain the lookup data at that point in time when it ran. Whereas `lookup` in an interactive search will only use the data that was available when it ran.
+In other words, in live mode, `lookup` uses and retains the lookup data at that point in time when it ran. Whereas `lookup` in an interactive search only uses the data that was available when it ran.
 
 ### Tables and primary keys
 
@@ -66,7 +66,7 @@ You can only perform a lookup using fields defined as primary keys. If the key c
 * `eventTime`
 * `_sourceCategory`
 
-your lookup query scope must include:
+your lookup query scope needs to include:
 
 ```sumo
 ... on srcDevice_ip=srcDevice_ip and eventTime=eventTime and _sourceCategory=sourceCategory
@@ -106,7 +106,7 @@ This lookup matches the `userEmail` field value from a log message with the `ema
 | lookup cell as c1 from path://"/Library/Users/myusername@sumologic.com/Suspicious Users" on userEmail=email
 ```
 
-In the example above, specifying an alias (the `as c1` part of the statement) is optional. Aliases are required only when a lookup returns multiple fields. 
+In the preceding example, specifying an alias (the `as c1` part of the statement) is optional. Aliases are required only when a lookup returns multiple fields. 
 
 :::note
 If you're using `lookup` to return a single field, you can place the `lookup` operator before a `where` clause, and within a `where` clause.
@@ -114,7 +114,7 @@ If you're using `lookup` to return a single field, you can place the `lookup` op
 
 ### Return multiple fields
 
-This lookup matches the `userEmail` field value from a log message  with the `email` field in the lookup table at the specified path, and if a match is found, returns the the value of two fields from the matching row: `cell1` and `cell2`, with the aliases `c1` and `c2`, respectively: 
+This lookup matches the `userEmail` field value from a log message  with the `email` field in the lookup table at the specified path, and if a match is found, returns the value of two fields from the matching row: `cell1` and `cell2`, with the aliases `c1` and `c2`, respectively: 
 
 ```sumo
 | lookup cell1 as c1, cell2 as c2 from path://"/Library/Users/myusername@sumologic.com/Suspicious Users" on userEmail=email
@@ -122,7 +122,7 @@ This lookup matches the `userEmail` field value from a log message  with the `e
 
 ### Return all fields in a row
 
-This lookup matches the `userID `field from a log message with the value of `ID` field in the specified lookup table, and returns all of the fields from the matching row.
+This lookup matches the `userID` field from a log message with the value of `ID` field in the specified lookup table, and returns all of the fields from the matching row.
 
 ```sumo
 | lookup * from path://"/Library/Users/myusername@sumologic.com/Users" on userID=id
@@ -149,7 +149,7 @@ where the `userPosition.csv` file includes the following:
 "5","Senior Engineer"
 ```
 
-In our example above, the first `lookup` finds the name, and the second finds the position.
+In our example, the first `lookup` finds the name, and the second finds the position.
 
 ### Handling null values
 

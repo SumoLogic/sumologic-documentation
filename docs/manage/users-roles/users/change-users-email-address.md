@@ -6,7 +6,9 @@ description: As a Sumo Logic Administrator, you can change a user’s email addr
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+:::info Required permissions
 As a Sumo Logic Administrator, you can change a user’s email address.
+:::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Users and Roles** select **Users**. You can also click the **Go To...** menu at the top of the screen and select **Users**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Users and Roles > Users**. <br/><img src={useBaseUrl('img/users-roles/user-options-menu.png')} alt="Users tab with kebab menu option highlighted" style={{border: '1px solid gray'}} width="700" />
 1. Hover over row for the user whose email you want to change and select **Change Email** from the three-dot kebab options menu.

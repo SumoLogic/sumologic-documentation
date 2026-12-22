@@ -31,7 +31,7 @@ The Content Permissions API allows you to share your folders, searches, and dash
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/contentPermissions      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/contentPermissions  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -41,3 +41,5 @@ The Content Permissions API allows you to share your folders, searches, and dash
 * [Security](/docs/manage/users-roles/roles/role-capabilities/#security)
     * Change Data Access Level
     * Manage Share Dashboards Outside of Organization
+
+:::

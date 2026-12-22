@@ -18,7 +18,7 @@ The Automation Service allows you to define and automate smart actions, includin
 
 You interact with the Automation Service through [automations in Cloud SIEM](/docs/cse/automation/automations-in-cloud-siem). The automations execute playbooks in the Automation Service. Playbooks  are composed of one or more actions with a workflow that could include parallel actions and logic steps. Actions are included with integrations. The Automation Service provides a number of integrations, actions, and playbooks that you can customize. You can also create your own.
 
-:::info
+:::info Required permissions
 Before you can create automations in Cloud SIEM, you must first [configure role capabilities](#configure-role-capabilities-for-cloud-siem-automation).
 :::
 
@@ -53,7 +53,7 @@ You can use Terraform to manage Cloud SIEM automation with the [`sumologic_cse_a
 
 An [automation in Cloud SIEM](/docs/cse/automation/automations-in-cloud-siem) runs a playbook in the Automation Service, which runs actions that are provided by integrations. This section shows you how to access each of these elements in the [Automation Service](/docs/platform-services/automation-service/). 
 
-:::info
+:::info Required permissions
 Before you can access the Automation Service from Cloud SIEM, you must first [configure role capabilities](#configure-role-capabilities-for-cloud-siem-automation).
 :::
 

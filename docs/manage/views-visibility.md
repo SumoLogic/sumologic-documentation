@@ -71,7 +71,7 @@ To explore data sources for a view:
 
 ## How to add a Scheduled View
 
-:::important
+:::info Required permissions
 To create a scheduled view, you must be an admin or have the Manage Views [role capability](/docs/manage/users-roles/roles/role-capabilities/).
 :::
 
@@ -101,7 +101,7 @@ Once created, scheduled views are updated once per minute.
 
 The page has information about viewing information about the views/indexes configured for your organization.
 
-:::note
+:::info Required permissions
 Ensure you have **View Views** [role capability](/docs/manage/users-roles/roles/role-capabilities/) to view information about scheduled views.
 :::
 

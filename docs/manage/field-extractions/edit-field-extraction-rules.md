@@ -4,7 +4,7 @@ title: Edit Field Extraction Rules
 description: You can change field extraction rules.
 ---
 
-:::important
+:::info Required permissions
 You need the **Manage field extraction rules** [role capability](../users-roles/roles/role-capabilities.md) to edit a field extraction rule. 
 :::
 

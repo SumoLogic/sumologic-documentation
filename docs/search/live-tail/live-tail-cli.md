@@ -1,16 +1,16 @@
 ---
 id: live-tail-cli
 title: Live Tail CLI
-description: The Live Tail Command Line Interface (CLI) is a standalone application that allows you to start and use a Live Tail session from the command line.
+description: The Live Tail Command Line Interface (CLI) is a standalone application that lets you start and use a Live Tail session from the command line.
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The Live Tail Command Line Interface (CLI) is a standalone application that allows you to start and use a Live Tail session from the command line.
+The Live Tail Command Line Interface (CLI) is a standalone application that lets you start and use a Live Tail session from the command line.
 
 The Live Tail CLI supports the following operating systems:
 
-* Mac OS 10.6, Snow Leopard or later, 64-bit
+* macOS 10.6, Snow Leopard or later, 64-bit
 * Windows XP or later, 64-bit
 * Linux, major distributions, 64-bit
 
@@ -18,17 +18,17 @@ The Live Tail CLI supports the following operating systems:
 
 The limitations for the Live Tail CLI are the same as the [Live Tail](about-live-tail.md) feature in Sumo Logic, with some exceptions:
 
-* You can tail logs ingested from Sources configured on Installed Collectors and from HTTP and Cloud Syslog Sources on Hosted Collectors.
+* You can tail logs ingested from sources configured on installed collectors and from HTTP and cloud syslog sources on hosted collectors.
   :::note
   Data ingested from Amazon S3 cannot be tailed because of restrictions from Amazon.
   :::
-* The Live Tail CLI session will expire after 30 minutes of inactivity. This is to provide the best performance possible. If a Live Tail session has expired, you can restart it at any time.
+* The Live Tail CLI session expires after 30 minutes of inactivity. This is to provide the best performance possible. If a Live Tail session has expired, you can restart it at any time.
 * `_view` and `_index` are not supported in Live Tail queries.
 
 ## Install and use the Live Tail CLI
 
 :::note
-The metadata field and filter must be enclosed in quotes.
+The metadata field and filter needs to be enclosed in quotes.
 :::
 
 1. Review the [README file](https://github.com/sumologic/livetail-cli). 
@@ -53,13 +53,13 @@ With the Live Tail CLI, just as with [Live Tail](about-live-tail.md) in Sumo L
 * `_source`
 * `_collector`
 
-You may search with keywords after providing at least one metadata field.
+You can search with keywords after providing at least one metadata field.
 
 #### Syntax
 
 `./livetail [<argument>] "<metadataField><metadataValue> <filter>]"`
 
-### Optional Arguments
+### Optional arguments
 
 The Live Tail CLI supports the following optional arguments:
 
@@ -72,7 +72,7 @@ The Live Tail CLI supports the following optional arguments:
 
 ## Examples
 
-Tail all logs from a given Source Host:
+Tail all logs from a given source host:
 
 ```bash
 ./livetail "_sourceHost=localhost"
@@ -90,7 +90,7 @@ Look for patterns:
 ./livetail "_sourceCategory=prod/my_app (publish* or delete*)"
 ```
 
-Pipe the output into commands such as grep, awk, sed, etc.
+Pipe the output into commands such as grep, awk, and sed.
 
 ```bash
 ./livetail "_sourceCategory=Apache/Access" | grep -i "rate limit exceeded"\> out.txt
@@ -102,12 +102,12 @@ When you start a Live Tail CLI session, it first checks the version of the Live 
 
 ### Major update
 
-If a major version update exists, you will see the error: `Incompatible version of Live Tail CLI. Please download the latest version from <link>.`
+If a major version update exists, you see the error: `Incompatible version of Live Tail CLI. Please download the latest version from <link>.`
 
-You must download the latest version before you can start a new Live Tail CLI session.
+You need to download the latest version before you can start a new Live Tail CLI session.
 
 ### Minor update
 
-If a minor version update exists, you will see the error: `A newer version of Live Tail CLI is available, but your current version will still function. If you'd like to download the latest version, go to <link>.`
+If a minor version update exists, you see the error: `A newer version of Live Tail CLI is available, but your current version will still function. If you'd like to download the latest version, go to <link>.`
 
-Although not required, downloading the latest version to start a new Live Tail will allow you to take advantage of the latest bug fixes and features.
+Although not required, downloading the latest version to start a new Live Tail lets you take advantage of the latest bug fixes and features.

@@ -158,7 +158,13 @@ After you’ve created tags for a monitor, these tags will be applied to future 
 
 This section describes permissions for monitor folders. This feature is not enabled by default in all accounts. To request access, contact Support.
 
-Access to folders that contain monitors is controlled by permissions. If you have the **Manage Monitors** role capability, you can grant one or more roles permissions to folders that you have created. If you have the **Admin Monitors** capability you can manage permission to all folders on the **Monitors** page. The permissions you can set are:
+Access to folders that contain monitors is controlled by permissions.
+
+:::info Required permissions
+If you have the **Manage Monitors** role capability, you can grant one or more roles permissions to folders that you have created. If you have the **Admin Monitors** capability you can manage permission to all folders on the **Monitors** page.
+:::
+
+The permissions you can set are:
 
 * **Read**. View-only access to monitors in the folder.
 * **Update**. Ability to edit monitors in the folder.

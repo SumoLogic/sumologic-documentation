@@ -9,7 +9,7 @@ import MobotCallout from '../../../reuse/mobot-callout.md';
 
 Search autocomplete enhances the query-building experience in Sumo Logic by providing real-time syntax suggestions, schema prompts, and partial query predictions on the **Search** page. These suggestions simplify query writing for users at all skill levels, making it easier to discover relevant fields, minimize errors, and write accurate, efficient queries. Suggestions comply with your [role-based access control](/docs/manage/users-roles/) restrictions.
 
-Search autocomplete is also supported in [Dashboards](/docs/dashboards), [Scheduled Searches](/docs/alerts/scheduled-searches), and on the **Manage > Users** page in the **New Role** dialog's **Query String** section.
+Search autocomplete is also supported in [dashboards](/docs/dashboards), [scheduled searches](/docs/alerts/scheduled-searches), and on the **Manage > Users** page in the **New Role** dialog's **Query String** section.
 
 <MobotCallout/>
 
@@ -25,19 +25,19 @@ Search autocomplete is also supported in [Dashboards](/docs/dashboards), [Schedu
 
 ### Token-by-token prediction and autocomplete
 
-Get real-time suggestions for query completion as you type, with token-by-token predictions that help you quickly finish your queries.
+Get real-time suggestions for query completion as you type, with token-by-token predictions that help you finish your queries faster.
 
 <img src={useBaseUrl('img/search/get-started-search/token-by-token-prediction-and-autocomplete.png')} style={{border: '1px solid gray'}} alt="Token by token prediction and autocomplete" width="400"/>
 
 * **Operator suggestions**. When typing the first letters of an operator, the system displays all matching operators related to those letters, helping you quickly find and select the appropriate one. For example, typing `co` might suggest `count`, `count_distinct`, `count_frequent`, `compare`, `compose`, or other related operators.
 * **Metadata key-value suggestions**. When you start typing a source expression (for example, `_sourceCategory=`), you are provided with relevant metadata key options to help autocomplete your query. Once you select a key, it displays the available values for that metadata. This includes built-in metadata fields as well as custom fields configured in your system.
-* **Clause suggestions**. When you start typing an operator, you are provided with the entire clause to complete the remaining portion. Clause suggestions are currently restricted to the `where`, `count`, `min`, `max`, `count_distinct`, `avg`, `first`, `last`, `stddev`, `sum`, `if`, `sort`, `limit`, `timeslice`, and `fields` operators.
+* **Clause suggestions**. When you start typing an operator, you are provided with the entire clause to complete the remaining portion. Clause suggestions are limited to the `where`, `count`, `min`, `max`, `count_distinct`, `avg`, `first`, `last`, `stddev`, `sum`, `if`, `sort`, `limit`, `timeslice`, and `fields` operators.
 
 Press the `Tab` key to accept a suggestion.
 
 ### Schema discovery and field suggestions
 
-Automatically receive suggestions for relevant [Sumo Logic fields](/docs/manage/fields) in structured data like JSON logs, making field discovery much easier. It also offers the names of Collectors, Sources, and Partitions, which are automatically configured in your system when you create them.
+Automatically receive suggestions for relevant [Sumo Logic fields](/docs/manage/fields) in structured data like JSON logs, making field discovery easier. It also offers the names of collectors, sources, and partitions, which are automatically configured in your system when you create them.
 
 <img src={useBaseUrl('img/search/get-started-search/schema-discovery-and-field-suggestion.png')} style={{border: '1px solid gray'}} alt="Schema discovery and field suggestion" width="400"/>
 
@@ -64,16 +64,16 @@ By default, search autocomplete is enabled.
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the top menu, select the person silhouette icon <img src={useBaseUrl('img/get-started/acct-pref.png')} alt="Account Preferences" style={{border: '1px solid gray'}} width="25"/> and then **Preferences**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select your username and then **Preferences**.
 1. Access your [Preferences](/docs/get-started/account-settings-preferences/#my-preferences).
-1. Under **My Preferences**, go to the **Log Search** section and check or uncheck **Show search autocomplete suggestions while typing** to turn suggestions on or off.<br/><img src={useBaseUrl('img/get-started/search-autocomplete.png')} alt="Log Search preferences with the Show search autocomplete suggestions while typing checkbox"style={{border: '1px solid gray'}} width="700"/>
+1. Under **My Preferences**, go to the **Log Search** section and select or clear **Show search autocomplete suggestions while typing** to turn suggestions on or off.<br/><img src={useBaseUrl('img/get-started/search-autocomplete.png')} alt="Log Search preferences with the Show search autocomplete suggestions while typing checkbox"style={{border: '1px solid gray'}} width="700"/>
 
 ### Keyboard shortcuts
 
 On a Mac, use `Option` in place of `Alt`.
 
-* `Alt + Space` or `Esc`. Open or close the suggestions dropdown.
-* `Alt + Esc`. Stop the dropdown from opening while you type, for the current session. To turn suggestions off permanently, use the **Show search autocomplete suggestions while typing** preference above.
+* `Alt + Space` or `Esc`. Open or close the suggestions.
+* `Alt + Esc`. Stop suggestions from opening while you type, for the current session. To turn suggestions off permanently, use the **Show search autocomplete suggestions while typing** preference.
 
-For how `Return` and `Shift + Return` behave in the query box, see [Typeahead suggestions](#typeahead-suggestions) below.
+For how `Return` and `Shift + Return` behave in the query box, see [Typeahead suggestions](#typeahead-suggestions).
 
 ### Typeahead suggestions
 
@@ -83,17 +83,17 @@ Under **My Preferences** > **Query Editing**, you can control how `Return` and `
 
 ## Limitations
 
-* Suggestions are predictive in nature and may not be comprehensive or completely accurate in every circumstance.
+* Suggestions are predictive in nature and may not be comprehensive or accurate in every circumstance.
 * Search autocomplete does not suggest all available Sumo Logic keywords, metadata terms, and search operators. For full details on what is supported, see [Search Operators](/docs/search/search-query-language/group-aggregate-operators).
-* Search autocomplete does not show Field Extraction Rules or values from HTTP headers.
+* Search autocomplete does not show field extraction rules or values from HTTP headers.
 
 ## Related AI-assisted search features
 
-Search autocomplete is a passive, built-in part of the query text box; it isn't presented as a standalone named feature in the UI. Do not confuse it with:
+Search autocomplete is a passive, built-in part of the query text box; it is not presented as a standalone named feature in the UI. Do not confuse it with:
 
 * [AI Parse Assist](/docs/search/search-query-language/parse-operators/parse-predictable-patterns-using-an-anchor#ai-parse-assist). A UI action you trigger from the right-click menu on selected log text to generate a `parse` statement.
 * [Mobot](/docs/dojo-ai/mobot). A conversational assistant that writes and runs entire queries from a plain-language question, rather than suggesting completions as you type.
 
 :::note
-This capability shipped in release notes as **Logs Query Assist** (Preview, November 2024) and **Query Assist** (full release, July 2025). It's documented here as Search Autocomplete to match the terminology used in the product UI.
+This capability shipped in release notes as **Logs Query Assist** (Preview, November 2024) and **Query Assist** (full release, July 2025). It's documented here as search autocomplete to match the terminology used in the product UI.
 :::

@@ -16,7 +16,7 @@ The `isNumeric` operator checks whether a string is a valid Java number. Valid 
 
 * Returns `true` if the string is a valid Java number.
 * Null and empty/blank strings will return `false`.
-* Non-hexadecimal strings beginning with a leading zero are treated as octal values. Thus the string `09` will return false, since `9` is not a valid octal value. However, numbers beginning with `0` are treated as a decimal.
+* Non-hexadecimal strings beginning with a leading zero are treated as octal values. Thus the string `09` returns false, since `9` is not a valid octal value. However, numbers beginning with `0` are treated as a decimal.
 
 ## Examples
 

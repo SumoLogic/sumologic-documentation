@@ -46,7 +46,7 @@ import Theme from '../../reuse/dark-light-theme.md';
 
 ## Access the Automation Service
 
-:::info
+:::info Required permissions
 Before you can access the Automation Service, you must first [configure role capabilities](#configure-role-capabilities).
 :::
 

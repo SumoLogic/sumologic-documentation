@@ -31,9 +31,11 @@ The Content Management API allows you to manage content in your organization’s
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/contentManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/contentManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Content
+
+:::

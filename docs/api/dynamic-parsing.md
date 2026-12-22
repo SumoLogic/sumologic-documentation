@@ -31,7 +31,7 @@ The Dynamic Parsing Management API allows you to configure Run Time Field Extrac
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/dynamicParsingRuleManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/dynamicParsingRuleManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -40,3 +40,5 @@ The Dynamic Parsing Management API allows you to configure Run Time Field Extrac
     * Manage Fields
     * View Field Extraction Rules
     * View Fields
+
+:::

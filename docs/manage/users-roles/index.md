@@ -14,7 +14,7 @@ These topics have information about creating and managing Sumo Logic roles and u
  
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Users and Roles page, in the main Sumo Logic menu select **Administration > Users and Roles**. 
 
-:::note
+:::info Required permissions
 To manage users and roles, you must have the Administrator role or your role must have been assigned the [Manage Users and Roles capability](/docs/manage/users-roles/roles/role-capabilities/#user-management).
 :::
 

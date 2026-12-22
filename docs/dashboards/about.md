@@ -62,7 +62,7 @@ Add [links between dashboards](/docs/dashboards/link-dashboards/) so you can mov
 
 **Auto Refresh** automatically updates dashboard panels with the latest data at a configured interval. Consider disabling it or increasing the minimum refresh interval when frequent updates are not required. For Flex customers, this helps reduce avoidable scan costs from unnecessary refreshes. For Tiered customers, it minimizes unnecessary panel reloads and helps improve dashboard performance.
 
-:::note
+:::info Required permissions
 To enable or disable this feature, you need to be an **Administrator** or a role with the [**Manage Dashboard Execution Controls**](/docs/manage/users-roles/roles/role-capabilities/#dashboards) capability.
 :::
 
@@ -121,7 +121,7 @@ To resume the panel:
 ### Auto run
 
 **Auto Run** lets you control whether dashboard panels run automatically or require manual execution. Use this when you want explicit control over dashboard execution. For example, you may want to open a dashboard with a fixed absolute time range or make several dashboard variable changes before loading data. Disabling auto run prevents unnecessary panel reloads after each change and helps Flex customers reduce avoidable scan costs.
-:::note
+:::info Required permissions
 To enable or disable this feature, you need to be an **Administrator** or a role with the [**Manage Dashboard Execution Controls**](/docs/manage/users-roles/roles/role-capabilities/#dashboards) capability.
 :::
 

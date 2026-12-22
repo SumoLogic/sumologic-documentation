@@ -36,7 +36,7 @@ You need:
 AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrator creates in Sumo Logic. See [Set up AWS DevOps Agent](#set-up-aws-devops-agent).
 
 :::info
-When you install the Sumo Logic plugin in Claude, select the deployment region that matches your Sumo Logic deployment. For example, if your org is in US2, you'd select US WEST (Oregon). The plugin will not work if you select a different region.
+When you install the Sumo Logic plugin in Claude, select the deployment region that matches your Sumo Logic deployment. For example, if your org is on US2, select US West (Oregon). If the regions don't match, the plugin can't connect to Sumo Logic.
 :::
 
 ## Choose a setup path
@@ -168,7 +168,9 @@ In Sumo Logic, open your profile menu and note the deployment in your URL. For e
 
 ### Create an OAuth client
 
+:::info Required permissions
 You need the Administrator role, or a role that can manage OAuth clients.
+:::
 
 1. Create an **Authorization Code** OAuth client. See [How to create an OAuth client](/docs/dojo-ai/mcp-server#how-to-create-an-oauth-client).
 1. For **Redirect URI**, add the callback URL that the DevOps Agent console shows in the **Configure allowed Callback URL** box on the **Authentication configuration** step. See [Register the Sumo Logic capability provider](#register-the-sumo-logic-capability-provider).

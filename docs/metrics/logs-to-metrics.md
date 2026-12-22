@@ -103,7 +103,7 @@ By default, only Sumo Logic admins can create Logs-to-Metrics rules. To enable t
 
 This section describes how to create a Logs-to-Metrics rule.
 
-:::note
+:::info Required permissions
 You must be a Sumo Logic admin to create a Logs-to-Metrics rule, or have a role with the **Manage Logs-to-Metrics** capability, as described in the previous section.
 :::
 

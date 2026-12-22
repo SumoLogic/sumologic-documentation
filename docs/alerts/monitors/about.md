@@ -22,7 +22,9 @@ Instead of configuring a monitor manually, describe what you want to track in [M
 
 ## Prerequisites
 
+:::info Required permissions
 To manage and/or view monitors, you'll need the **Manage** and **View Monitors** [role capabilities](/docs/manage/users-roles/roles/role-capabilities). [Learn more](/docs/alerts/monitors/settings/#monitor-folder-permissions) about controlling permissions at the monitor or folder level.
+:::
 
 ## Rules
 

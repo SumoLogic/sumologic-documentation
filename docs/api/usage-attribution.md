@@ -37,7 +37,7 @@ The Usage Attribution APIs allow you to manage the custom tags that [Usage Attri
 | US1 | US East (N. Virginia) | us-east-1 | https://api.sumologic.com/docs/#tag/granularUsage |
 | US2 | US West (Oregon) | us-west-2 | https://api.us2.sumologic.com/docs/#tag/granularUsage |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -46,3 +46,5 @@ The Usage Attribution APIs allow you to manage the custom tags that [Usage Attri
     * Manage Usage Management
 
 The **View Usage Management** capability lets you view the Usage Attribution configuration. The **Manage Usage Management** capability lets you change it. These are the same capabilities the Usage Attribution tab requires in the UI.
+
+:::

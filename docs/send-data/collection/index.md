@@ -18,7 +18,9 @@ This page provides an overview of the Sumo Logic **Collection** page UI, where y
 
 ## Prerequisites
 
+:::info Required permissions
 You'll need the Manage or View Collectors [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to manage or view Collection.
+:::
 
 ## Collection page features
 

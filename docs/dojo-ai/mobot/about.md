@@ -268,9 +268,12 @@ Or, from the query section, click **Open in Log Search**.<br/><img src={useBaseU
 
 ### Audit Mobot queries
 
+:::info Required permissions
+You need to be an account administrator.
+:::
+
 :::info Prerequisites
-* You need to be an account administrator.
-* The [search audit index](/docs/manage/security/audit-indexes/search-audit-index) needs to be enabled for your organization.
+The [search audit index](/docs/manage/security/audit-indexes/search-audit-index) needs to be enabled for your organization.
 :::
 
 Administrators can audit Mobot's actions using the [Audit Event Index](/docs/manage/security/audit-indexes/audit-event-index/), and the queries it generates using the [Search Audit Index](/docs/manage/security/audit-indexes/search-audit-index/).

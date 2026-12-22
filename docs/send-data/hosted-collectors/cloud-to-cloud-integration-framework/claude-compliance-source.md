@@ -21,6 +21,8 @@ The Compliance API enables enterprise customers to access structured local sessi
 :::info
 Anthropic is making changes to its Chats API that may affect chat data collection for Claude Compliance source **1.x.x** version starting **September 22, 2026**. If you are using Claude Compliance source **1.x.x**, you may experience an interruption in chat data collection after the changes take effect. To avoid any interruption, **upgrade your source to version 2.x.x before September 22, 2026**.
 
+In version **3.x.x**, **Collect Activities** collects activity logs only for the **Organization UUID** (`orgUUID`) configured in the source. If you collect activity data for multiple organizations with one source, create a separate Claude Compliance source for each organization, using that organization's UUID and API key, before you upgrade.
+
 For upgrade instructions, see [Cloud-to-Cloud Source Versions](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cloud-to-cloud-source-versions). For more information about the Anthropic API change, see [List Chats](https://platform.claude.com/docs/en/api/http/compliance/apps/chats/list).
 :::
 
@@ -157,6 +159,12 @@ This error can occur due to the following reasons:
 - **Valid API key, error persists**. If the API key is confirmed valid but the error still occurs, past investigations have traced this to an issue on the Anthropic endpoint side. In this case:
    - Restart the source and confirm whether it resumes working as expected.
    - If the error still persists after restarting, contact the Anthropic support team regarding this issue.
+
+### Transcript page read limit exceeded
+
+If the source encounters the `transcript_page_read_limit_exceeded` error, contact the Anthropic support team. The source already implements the approach Anthropic recommends for this error.
+
+For more information, see [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) in the Anthropic documentation.
 
 ## FAQ
 
