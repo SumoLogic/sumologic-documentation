@@ -66,7 +66,6 @@ The best practice for accessing the Sumo Logic APIs is to store and provide a se
 
 ```bash
 curl -b cookies.txt -c cookies.txt -u '<username>:<password>' -X GET https://api.sumologic.com/api/v1/collectors
-</password></username>
 ```
 
 ## API - 403 Error - This operation is not allowed for your account type
@@ -135,10 +134,10 @@ When running your command to get the results, simply add the following. Note the
 A full example command is as follows, note you must input your accessid and accesskey, as well as ensure the correct endpoint is set and set the search job ID given when creating the search job:
 
 ```bash
-curl -sS -b cookies.txt -c cookies.txt -H "Accept: application/json" --user ACCESSID:ACCESSKEY "https://api.sumologic.com/api/v1/sea...=0&limit=10000" | grep "\"_raw\":" | sed 's/^[ \t]*"_raw": "//g' | sed 's/",[ \t]*$//g' > results.txt
+curl -sS -b cookies.txt -c cookies.txt -H "Accept: application/json" --user ACCESSID:ACCESSKEY "https://api.sumologic.com/api/v1/search/jobs/<SEARCH_JOB_ID>/messages?offset=0&limit=10000" | grep "\"_raw\":" | sed 's/^[ \t]*"_raw": "//g' | sed 's/",[ \t]*$//g' > results.txt
 ```
 
-Now that the results on in the file **results.txt** you can use the **mjson.tool** on the file to make it easier to read as follows:
+Now that the results are in the file **results.txt** you can use the **mjson.tool** on the file to make it easier to read as follows:
 
 ```bash
 cat results.txt | python -mjson.tool >> results.json
