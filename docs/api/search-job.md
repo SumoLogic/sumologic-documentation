@@ -455,7 +455,7 @@ A search job can report a `state` of `DONE GATHERING RESULTS` and still have fai
 
 If you only check `state`, `messageCount`, and `recordCount`, this response looks like a search that matched nothing. Use the following practices to avoid missing the failure:
 
-* Check `pendingErrors` on every status request, not only the last one. Errors are not cumulative, so an error returned in one status response does not appear in the next.
+* Check `pendingErrors` on every status request, not only the last one. `pendingErrors` returns only the errors since your previous status request, so an error in one response does not repeat in the next.
 * If `pendingErrors` is not empty, stop polling, record the errors, and [delete the search job](#delete-a-search-job).
 * Do not request messages or records until the status shows no pending errors.
 
