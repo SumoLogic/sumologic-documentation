@@ -8,8 +8,6 @@ description: The Collector Management API gives you the ability to manage Collec
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ApiIntro from '../../reuse/api-intro.md';
 import ApiRoles from '../../reuse/api-roles.md';
-import DocCardList from '@theme/DocCardList';
-import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 
 <img src={useBaseUrl('img/icons/operations/data-collection.png')} alt="Data Collection icon" width="50"/>
 
@@ -19,15 +17,13 @@ The Collector Management API gives you the ability to manage Collectors and Sour
 Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, refer to the documentation below.
 :::
 
-## Installed Collector and Hosted Collector
+## Installed collector and hosted collector
 
-Collector Management APIs for Installed and Hosted collectors are not yet built with OpenAPI specifications and therefore are not included in our [Swagger documents](https://api.sumologic.com/docs/). For legacy installed collectors or sources, refer to our legacy [collectors](/docs/api/collector-management/collector-api-methods-examples/) or [sources](/docs/api/collector-management/source-api/) API documentation.
+For legacy installed collectors or sources, refer to our legacy [collectors](/docs/api/collector-management/collector-api-methods-examples/) or [sources](/docs/api/collector-management/source-api/) API documentation.
 
 ## OpenTelemetry Collector
 
 This API manages your OpenTelemetry collectors.
-
-## Documentation
 
 <ApiIntro/>
 
@@ -59,4 +55,23 @@ This API manages your OpenTelemetry collectors.
 
 In this section, we'll introduce the following concepts:
 
-<DocCardList items={useCurrentSidebarCategory().items}/>
+<div className="box-wrapper" markdown="1">
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/api/collector-management/collector-api-methods-examples')}><img src={useBaseUrl('img/icons/operations/data-collection.png')} alt="Data Collection icon" width="50"/><h4>Collector API Methods and Examples</h4></a>
+  <p>View, create, update, and delete Collectors.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/api/collector-management/source-api')}><img src={useBaseUrl('img/icons/operations/collect.png')} alt="Collect icon" width="50"/><h4>Source API Methods and Examples</h4></a>
+  <p>View, create, update, and delete the Sources on a Collector.</p>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/api/collector-management/upgrade-downgrade-collectors')}><img src={useBaseUrl('img/icons/operations/continuous-upgrades.png')} alt="Continuous Upgrades icon" width="50"/><h4>Upgrade or Downgrade Collectors</h4></a>
+  <p>Manage the software versions of your Installed Collectors.</p>
+  </div>
+</div>
+</div>
