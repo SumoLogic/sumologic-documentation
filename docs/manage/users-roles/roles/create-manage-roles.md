@@ -118,7 +118,7 @@ When you add or remove a role from a user, it can take about an hour for the RBA
 1. Click **Save** when you are done removing users from the role. 
 
 :::note
-Every user must have at least one role. If the role you are removing is the user's only role, the UI displays the error `Can't remove last role`. Assign the user another role first, and then remove this one.
+Every user needs at least one role. If the role you are removing is the user's only role, Sumo Logic displays the error `Can't remove last role`. Assign the user another role first, and then remove this one.
 :::
 
 :::important
