@@ -13,6 +13,8 @@ import ApiRoles from '../reuse/api-roles.md';
 
 Roles determine the functions that users are able to perform in Sumo Logic. The Role Management API (V2) allows you to configure access on partitions and manage roles from HTTP endpoints.
 
+For the V1 endpoints, see [Role Management APIs](/docs/api/role-management).
+
 ## Documentation
 
 <ApiIntro/>

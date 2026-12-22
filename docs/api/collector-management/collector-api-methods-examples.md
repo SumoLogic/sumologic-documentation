@@ -1,14 +1,15 @@
 ---
 id: collector-api-methods-examples
 title: Collector API Methods and Examples
+toc_max_heading_level: 3
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The Collector Management API gives you the ability to manage Collectors and Sources from HTTP endpoints.
+The Collector Management API gives you the ability to manage Collectors and Sources from HTTP endpoints. This topic describes the Collector API parameters, methods, and error codes.
 
 :::warning
-Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, refer to the documentation below.
+Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, see the documentation below.
 :::
 
 ## Prerequisites
@@ -31,160 +32,34 @@ import ApiEndpoints from '../../reuse/api-endpoints.md';
 
 <ApiEndpoints/>
 
-## Collector API methods and examples
-
-The Collector Management API allows you to manage Collectors and Sources from an HTTP endpoint. This topic describes the Collector API parameters, methods, and error codes.
-
 ## Rate limiting
 
 import RateLimit from '../../reuse/api-rate-limit.md';
 
 <RateLimit/>
 
-## Response fields  
+## Response fields
 
 The following table lists the API response fields for installed and hosted Collectors.
 
-<table>
-  <tr>
-   <td><strong>Parameter</strong></td>
-   <td><strong>Type</strong></td>
-   <td><strong>Required?</strong></td>
-   <td><strong>Default</strong></td>
-   <td><strong>Description</strong></td>
-   <td><strong>Access</strong></td>
-  </tr>
-  <tr>
-   <td>alive</td>
-   <td>Boolean</td>
-   <td>Yes</td>
-   <td></td>
-   <td>When a Collector is running, it sends Sumo Logic a heartbeat message every 15 seconds. If no heartbeat message is received after 30 minutes, this becomes <code>false</code>.</td>
-   <td>Transient</td>
-  </tr>
-  <tr>
-   <td>category</td>
-   <td>String</td>
-   <td>No</td>
-   <td>Null</td>
-   <td>The Category of the Collector, used as metadata when searching data.</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>collectorType</td>
-   <td>String</td>
-   <td></td>
-   <td></td>
-   <td>The Collector type: <code>Installable</code> or <code>Hosted</code></td>
-   <td>Not modifiable</td>
-  </tr>
-  <tr>
-   <td>collectorVersion</td>
-   <td>String</td>
-   <td>Yes</td>
-   <td></td>
-   <td>Version of the Collector software installed.</td>
-   <td>Transient</td>
-  </tr>
-  <tr>
-   <td>cutoffRelativeTime</td>
-   <td>String</td>
-   <td>No</td>
-   <td> </td>
-   <td>Can be specified instead of <code>cutoffTimestamp</code> to provide a relative offset with respect to the current time. Example: use <code>"-1h"</code>, <code>"-1d"</code>, or <code>"-1w"</code> to collect data that's less than one hour, one day, or one week old, respectively. (Note that if you set this property to a relative time that overlaps with data that was previously ingested on a source, it may result in duplicated data being ingested into Sumo Logic.)</td>
-   <td>Not modifiable</td>
-  </tr>
-  <tr>
-   <td>cutoffTimestamp</td>
-   <td>Long</td>
-   <td>No</td>
-   <td>0 (collects all data)</td>
-   <td>Only collect data from files with a modified date more recent than this timestamp, specified as milliseconds since epoch. (Note that if you set this property to a timestamp that overlaps with data that was previously ingested on a source, it may result in duplicated data being ingested into Sumo Logic.)</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>description</td>
-   <td>String</td>
-   <td>No</td>
-   <td>Null</td>
-   <td>Description of the Collector.</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>ephemeral</td>
-   <td>Boolean</td>
-   <td>Yes</td>
-   <td></td>
-   <td>When true, the collector will be deleted after 12 hours of inactivity. For more information, see [Setting a Collector as Ephemeral](/docs/send-data/installed-collectors/collector-installation-reference/set-collector-as-ephemeral).</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>fields</td>
-   <td>JSON Object</td>
-   <td>No</td>
-   <td> </td>
-   <td>JSON map of key-value [fields](/docs/manage/fields) (metadata) to apply to the Collector. To assign an [Ingest Budget](/docs/manage/ingestion-volume/ingest-budgets) to the Collector, use the field <code>_budget</code> with the Field Value of the Ingest Budget to assign. For example, if you have a budget with a Field Value of <code>Dev_20GB</code>, you would add:
-   <p><code>fields=_budget=Dev_20GB</code></p></td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>hostName</td>
-   <td>String</td>
-   <td>No</td>
-   <td>Null</td>
-   <td>Host name of the Collector. The hostname can be a maximum of 128 characters.</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>id</td>
-   <td>Long</td>
-   <td>Yes</td>
-   <td></td>
-   <td>Identifier</td>
-   <td>Not modifiable</td>
-  </tr>
-  <tr>
-   <td>lastSeenAlive</td>
-   <td>Long</td>
-   <td>No</td>
-   <td> </td>
-   <td>The last time the Sumo Logic service received an active heartbeat from the Collector, specified as milliseconds since epoch.</td>
-   <td>Transient</td>
-  </tr>
-  <tr>
-   <td>name</td>
-   <td>String</td>
-   <td>Yes</td>
-   <td> </td>
-   <td>Name of the Collector. It must be unique on your account.</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>sourceSyncMode</td>
-   <td>String</td>
-   <td>No</td>
-   <td>UI</td>
-   <td>For installed Collectors, whether the Collector is using local source configuration management (using a <code>JSON</code> file), or cloud management (using the <code>UI</code>)</td>
-   <td>Modifiable
-   <p>To assign to <code>JSON</code>, [learn more](/docs/send-data/use-json-configure-sources/local-configuration-file-management/existing-collectors-and-sources).</p></td>
-  </tr>
-  <tr>
-   <td>timeZone</td>
-   <td>String</td>
-   <td>No</td>
-   <td>Null</td>
-   <td>Time zone of the Collector. For a list of possible values, refer to the "TZ" column in <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">this Wikipedia article</a>.</td>
-   <td>Modifiable</td>
-  </tr>
-  <tr>
-   <td>targetCpu</td>
-   <td>Long</td>
-   <td>No</td>
-   <td>Null</td>
-   <td>When CPU utilization exceeds this threshold, the Collector will slow down its rate of ingestion to lower its CPU utilization. Currently only Local and Remote File Sources are supported. The value must be expressed as a whole number percentage. The Collector will adjust resources to attempt to limit the CPU usage to at most 20%. For more information, see [Set the Collector CPU Usage Target](/docs/send-data/collection/set-collector-cpu-usage-target).</td>
-   <td>Modifiable</td>
-  </tr>
-</table>
+| Parameter | Type | Required? | Default | Description | Access |
+|:--|:--|:--|:--|:--|:--|
+| `alive` | Boolean | Yes |  | When a Collector is running, it sends Sumo Logic a heartbeat message every 15 seconds. If no heartbeat message is received after 30 minutes, this becomes `false`. | Transient |
+| `category` | String | No | Null | The Category of the Collector, used as metadata when searching data. | Modifiable |
+| `collectorType` | String |  |  | The Collector type: `Installable` or `Hosted` | Not modifiable |
+| `collectorVersion` | String | Yes |  | Version of the Collector software installed. | Transient |
+| `cutoffRelativeTime` | String | No |  | Can be specified instead of `cutoffTimestamp` to provide a relative offset with respect to the current time. Example: use `"-1h"`, `"-1d"`, or `"-1w"` to collect data that's less than one hour, one day, or one week old, respectively. (Note that if you set this property to a relative time that overlaps with data that was previously ingested on a source, it may result in duplicated data being ingested into Sumo Logic.) | Not modifiable |
+| `cutoffTimestamp` | Long | No | 0 (collects all data) | Only collect data from files with a modified date more recent than this timestamp, specified as milliseconds since epoch. (Note that if you set this property to a timestamp that overlaps with data that was previously ingested on a source, it may result in duplicated data being ingested into Sumo Logic.) | Modifiable |
+| `description` | String | No | Null | Description of the Collector. | Modifiable |
+| `ephemeral` | Boolean | Yes |  | When true, the collector will be deleted after 12 hours of inactivity. For more information, see [Setting a Collector as Ephemeral](/docs/send-data/installed-collectors/collector-installation-reference/set-collector-as-ephemeral). | Modifiable |
+| `fields` | JSON Object | No |  | JSON map of key-value [fields](/docs/manage/fields) (metadata) to apply to the Collector. To assign an [Ingest Budget](/docs/manage/ingestion-volume/ingest-budgets) to the Collector, use the field `_budget` with the Field Value of the Ingest Budget to assign. For example, if you have a budget with a Field Value of `Dev_20GB`, you would add:<br/>`fields=_budget=Dev_20GB` | Modifiable |
+| `hostName` | String | No | Null | Host name of the Collector. The hostname can be a maximum of 128 characters. | Modifiable |
+| `id` | Long | Yes |  | Identifier | Not modifiable |
+| `lastSeenAlive` | Long | No |  | The last time the Sumo Logic service received an active heartbeat from the Collector, specified as milliseconds since epoch. | Transient |
+| `name` | String | Yes |  | Name of the Collector. It needs to be unique on your account. | Modifiable |
+| `sourceSyncMode` | String | No | UI | For installed Collectors, whether the Collector is using local source configuration management (using a `JSON` file), or cloud management (using the `UI`) | Modifiable<br/>To assign to `JSON`, [learn more](/docs/send-data/use-json-configure-sources/local-configuration-file-management/existing-collectors-and-sources). |
+| `timeZone` | String | No | Null | Time zone of the Collector. For a list of possible values, see the "TZ" column in [this Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). | Modifiable |
+| `targetCpu` | Long | No | Null | When CPU utilization exceeds this threshold, the Collector will slow down its rate of ingestion to lower its CPU utilization. Currently only Local and Remote File Sources are supported. The value needs to be expressed as a whole number percentage. The Collector will adjust resources to attempt to limit the CPU usage to at most 20%. For more information, see [Set the Collector CPU Usage Target](/docs/send-data/collection/set-collector-cpu-usage-target). | Modifiable |
 
 The following table lists additional response fields for Installed Collectors only.
 
@@ -195,9 +70,9 @@ The following table lists additional response fields for Installed Collectors on
 | `osArch` | | Yes | Architecture of the OS on which Collector is installed. | Not modifiable |
 | `osTime` | Long |Yes | Time that the Collector has been running, in milliseconds. | Not modifiable |
 
-## GET methods  
+## GET methods
 
-### Get a list of Collectors   
+### Get a list of collectors
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors</code></summary>
@@ -205,21 +80,24 @@ The following table lists additional response fields for Installed Collectors on
 
 Get a list of Collectors with an optional limit and offset.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `filter` | String | No | All Collectors | Filter the returned Collectors using one of the available filter types: `installed`, `hosted`, `dead`, or `alive`. |
 | `limit` | Integer | No | 1000 | Max number of Collectors to return. |
 | `offset` | Integer | No | 0 | Offset into the list of Collectors. |
 
-#### Example  
-
 In this example, setting `limit=10` limits the responses to 10.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors?limit=10
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  'https://api.sumologic.com/api/v1/collectors?limit=10'
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {  
    "collectors":[  
       {  
@@ -249,6 +127,7 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 </details>
 
 ---
+
 ### Get a list of offline collectors
 
 <details>
@@ -257,21 +136,24 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 Get a list of Installed Collectors last seen alive before a specified number of days, with an optional limit and offset.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `aliveBeforeDays` | Integer | No | 100 | Minimum number of days the Collectors have been offline. Must be at least 1 day. |
 | `limit` | Integer | No | 1000 | Max number of Collectors to return. |
 | `offset` | Integer | No | 0 | Offset into the list of Collectors. |
 
-#### Example
-
 In this example, setting `aliveBeforeDays=10` returns a list of Installed Collectors that have been offline for at least 10 days.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  'https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10'
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
   "collectors":[{
     "id":101622144,
@@ -301,7 +183,8 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 </details>
 
 ---
-### Get collector by ID  
+
+### Get collector by ID
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors/&#123;id&#125;</code></summary>
@@ -309,19 +192,22 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 Get the Collector with the specified Identifier.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `id` | Integer | Yes | NA | Unique identifier of the Collector. |
 
-#### Example  
-
 This example gets the Collector with an ID of 25.
 
-```sh title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors/25
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  https://api.sumologic.com/api/v1/collectors/25
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
   "collector":{
     "id":25,
@@ -343,11 +229,16 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 </details>
 
 ---
-### Get collector by name  
+
+### Get collector by name
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors/name/&#123;name&#125;</code></summary>
 <p/>
+
+Get the Collector with the specified name.
+
+#### Parameters
 
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
@@ -359,15 +250,16 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 * Spaces in names are supported when they are URL encoded. A space character URL encoded is `%20`. For example, a Collector named `Staging Area` would be encoded as `https://api.sumologic.com/api/v1/collectors/name/Staging%20Area`.
 * Names with a period `.` need to have a trailing forward slash `/` at the end of the request URL. For example, a Collector named `Staging.Area` should be provided as `https://api.sumologic.com/api/v1/collectors/name/Staging.Area/`.
 
-#### Example  
-
 This example gets the Collector with the name test.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors/name/test
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  https://api.sumologic.com/api/v1/collectors/name/test
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
   "collector":{
     "id":31,
@@ -388,6 +280,8 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 </details>
 
+---
+
 ### Get collectors overview
 
 <details>
@@ -396,15 +290,16 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 Get a list of Installed and Hosted collectors associated with your child orgs.
 
-#### Example 
-
 This example gets the list of Installed and Hosted collector count, offline or inactive collectors, and health check details associated with your child orgs.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors/overview
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  https://api.sumologic.com/api/v1/collectors/overview
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
     "installedCollectorsCount": 1533,
     "installedSourcesCount": 46936,
@@ -418,7 +313,9 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 </details>
 
-### Get OpenTelemetry collectors overview
+---
+
+### Get OpenTelemetry Collectors overview
 
 <details>
 <summary><span className="api get">GET</span><code>/v1/otCollectors/overview</code></summary>
@@ -426,15 +323,16 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collect
 
 Get an overview of OT Collectors and Source Templates for your account. Returns collector and source template counts, offline collector count, health incident totals, upgrade availability, and collectors with no linked source template.
 
-#### Example 
-
 This example gets an overview of OT Collectors and Source Templates.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/otCollectors/overview
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X GET \
+  https://api.sumologic.com/api/v1/otCollectors/overview
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
     "otCollectorsCount": 100,
     "sourceTemplatesCount": 100,
@@ -449,6 +347,8 @@ curl -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/otColle
 
 </details>
 
+---
+
 ## POST methods
 
 ### Create hosted collector
@@ -461,15 +361,16 @@ Use the POST method with a JSON file to create a new Hosted Collector. The requi
 
 This method can only be used to create Hosted Collectors. You must [install a Collector manually](/docs/send-data/installed-collectors/sources) to create an Installed Collector.
 
-#### Example
-
 This example creates a new Hosted Collector using the parameters in the JSON file.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X POST -H "Content-Type: application/json" -T hosted_collector.json https://api.sumologic.com/api/v1/collectors
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X POST \
+  -H "Content-Type: application/json" \
+  -T hosted_collector.json \
+  https://api.sumologic.com/api/v1/collectors
 ```
 
-```json title="Request JSON (hosted_collector.json)"
+```json title="Sample request JSON (hosted_collector.json)"
 {
   "collector":{
     "collectorType":"Hosted",
@@ -483,7 +384,9 @@ curl -u '<accessId>:<accessKey>' -X POST -H "Content-Type: application/json" -T 
 }
 ```
 
-```sh title="Response"
+#### Responses
+
+```json title="Sample response"
 {
   "collector":{
     "id":102087219,
@@ -503,13 +406,16 @@ curl -u '<accessId>:<accessKey>' -X POST -H "Content-Type: application/json" -T 
     "lastSeenAlive":1536618284387,
     "alive":true
   }
+}
 ```
 
 </details>
 
-## PUT methods  
+---
 
-### Update a collector  
+## PUT methods
+
+### Update a collector
 
 <details>
 <summary><span className="api put">PUT</span><code>/collectors/&#123;id&#125;</code></summary>
@@ -519,25 +425,22 @@ Use the PUT method with your JSON file to update an existing Collector. Availabl
 
 Updating a Collector also requires the "If-Match" header to be specified with the "ETag" provided in the headers of a previous GET request.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `id` | Integer | Yes | NA | ID of the Collector. |
-
-#### Example  
 
 This example changes the Collector to set the parameter "ephemeral" to true.
 
 First, use a GET request with the `-v` flag to obtain the "ETag" header value.
 
-Initial `GET` Request:
-
-```bash
-curl -v -u '<accessId>:<accessKey>' -X GET https://api.sumologic.com/api/v1/collectors/15
+```bash title="Sample initial GET request"
+curl -v -u '<accessId>:<accessKey>' -X GET \
+  https://api.sumologic.com/api/v1/collectors/15
 ```
 
-Initial `GET` Response:
-
-```sh
+```sh title="Sample initial GET response"
 < HTTP/1.1 200 OK
 < ETag: "f58d12c6986f80d6ca25ed8a3943daa9"
 ...
@@ -556,16 +459,21 @@ Initial `GET` Response:
     "lastSeenAlive":1471553974526,
     "alive":true
   }
+}
 * Connection #0 to host api.sumologic.com left intact
 ```
 
 Next, modify the Collector's JSON attributes as needed (in this example, setting `"ephemeral"` to `true`), and use a PUT request, passing the `ETag` value obtained above with the "If-Match" header.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X PUT -H "Content-Type: application/json" -H "If-Match: \"f58d12c6986f80d6ca25ed8a3943daa9\"" -T updated_collector.json https://api.sumologic.com/api/v1/collectors/15
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X PUT \
+  -H "Content-Type: application/json" \
+  -H "If-Match: \"f58d12c6986f80d6ca25ed8a3943daa9\"" \
+  -T updated_collector.json \
+  https://api.sumologic.com/api/v1/collectors/15
 ```
 
-```json title="Request JSON (updated_collector.json)"
+```json title="Sample request JSON (updated_collector.json)"
 {
  "collector":{
     "id":15,
@@ -584,7 +492,9 @@ curl -u '<accessId>:<accessKey>' -X PUT -H "Content-Type: application/json" -H "
 }
 ```
 
-```json title="Response"
+#### Responses
+
+```json title="Sample response"
 {
   "collector":{
     "id":15,
@@ -605,7 +515,9 @@ curl -u '<accessId>:<accessKey>' -X PUT -H "Content-Type: application/json" -H "
 
 </details>
 
-## DELETE methods  
+---
+
+## DELETE methods
 
 ### Delete collector by ID
 
@@ -615,21 +527,27 @@ curl -u '<accessId>:<accessKey>' -X PUT -H "Content-Type: application/json" -H "
 
 Use the DELETE method to delete an existing Collector.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `id` | Integer | Yes | NA | Unique identifier of the Collector. |
 
 This example deletes the Collector with ID 15.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X DELETE https://api.sumologic.com/api/v1/collectors/15
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X DELETE \
+  https://api.sumologic.com/api/v1/collectors/15
 ```
 
-Response: There will be no response body - only a `200 OK` response code.
+#### Responses
+
+There will be no response body, only a `200 OK` response code.
 
 </details>
 
 ---
+
 ### Delete offline collectors
 
 <details>
@@ -638,22 +556,29 @@ Response: There will be no response body - only a `200 OK` response code.
 
 Delete **Installed** Collectors last seen alive before a specified number of days.
 
+#### Parameters
+
 | Parameter | Type | Required? | Default | Description |
 |:--|:--|:--|:--|:--|
 | `aliveBeforeDays` | Integer | No | 100 | The minimum number of days the Collectors have been offline. Must be at least 1 day. |
 
 
-#### Example
-
 In this example, setting `aliveBeforeDays=10` deletes all the Installed Collectors that have been offline for at least 10 days.
 
-```bash title="Request"
-curl -u '<accessId>:<accessKey>' -X DELETE https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10
+```bash title="Sample request"
+curl -u '<accessId>:<accessKey>' -X DELETE \
+  'https://api.sumologic.com/api/v1/collectors/offline?aliveBeforeDays=10'
 ```
 
-Response: There will be no response body - only a `200 OK` response with the message `The delete task has been initiated`. To check the status, make GET requests and see if the Collectors have been deleted.
+#### Responses
 
-#### Error codes and messages  
+There will be no response body, only a `200 OK` response with the message `The delete task has been initiated`. To check the status, make GET requests and see if the Collectors have been deleted.
+
+</details>
+
+---
+
+## Error codes and messages
 
 | Code | Message |
 |:--|:--|
@@ -666,4 +591,4 @@ Response: There will be no response body - only a `200 OK` response with the mes
 | `InvalidCollector` | The specified Collector ID is invalid. |
 | `InvalidCollectorType` | Invalid Collector type for the requested operation. |
 
-</details>
+---

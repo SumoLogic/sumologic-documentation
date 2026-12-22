@@ -61,7 +61,7 @@ When you [create a monitor](/docs/alerts/monitors/create-monitor#timestamp), you
 
 ### Run a search by Searchable Time using Search Job API
 
-To create a search, refer to the [Search Job API Documentation](/docs/api/search-job/#create-a-search-job). The following parameter supports searchable time:
+To create a search, see the [Search Job API Documentation](/docs/api/search-job-legacy/#create-a-search-job). The following parameter supports searchable time:
  
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- | 
@@ -73,7 +73,7 @@ If both `runByReceiptTime` and `intervalTimeType` parameters are present the pre
 
 ### Create a dashboard with Searchable Time
 
-To create a dashboard, refer to the [Search Job API Documentation](/docs/api/dashboard/). The following parameter supports searchable time:
+To create a dashboard, see the [Search Job API Documentation](/docs/api/dashboard/). The following parameter supports searchable time:
 
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- | 
