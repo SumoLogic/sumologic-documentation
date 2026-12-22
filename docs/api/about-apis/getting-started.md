@@ -13,6 +13,12 @@ This guide covers everything you need to make your first Sumo Logic API request:
 
 Sumo Logic APIs follow Representational State Transfer (REST) patterns and are optimized for ease of use and consistency. Our interactive API docs have been developed with the [OpenAPI Specification](https://www.openapis.org/), unless otherwise stated. The API docs on this site serve as supplemental information.
 
+## What you'll need
+
+* A Sumo Logic account and a user with the [role capabilities](/docs/manage/users-roles/roles/role-capabilities) for the tasks you want to automate.
+* An [access ID and access key](/docs/manage/security/access-keys).
+* The API endpoint for your [deployment](#which-endpoint-should-i-use).
+
 ## Documentation
 
 To access our API documentation, navigate to the appropriate link based on your Sumo Logic deployment. If you're not sure, see [Which endpoint should I use?](#which-endpoint-should-i-use)
@@ -89,7 +95,7 @@ After you find your [endpoint](#sumo-logic-endpoints-by-deployment-and-firewall-
 curl -u "<accessId>:<accessKey>" -X GET "https://api.<deployment>.sumologic.com/api/v1/collectors?limit=10"
 ```
 
-Replace `<deployment>` with your deployment code (for US1, use `https://api.sumologic.com/api/v1/collectors?limit=10`). A `200` response returns JSON describing your collectors. For any other status, see [Status codes](#status-codes) and [Troubleshooting](/docs/api/about-apis/troubleshooting).
+Add `| python3 -m json.tool` to the end of the command to format the JSON output. Replace `<deployment>` with your deployment code (for US1, use `https://api.sumologic.com/api/v1/collectors?limit=10`). A `200` response returns JSON describing your collectors. For any other status, see [Status codes](#status-codes) and [Troubleshooting](/docs/api/about-apis/troubleshooting).
 
 ## Sumo Logic endpoints by deployment and firewall security
 
