@@ -10,11 +10,11 @@ import ApiEndpoints from '../reuse/api-endpoints.md';
 
 The legacy Search Job API requires session cookies to keep a search job alive between requests, and is slower than the [Search Job Management API](/docs/api/search-job/#search-job-management-api).
 
-You must enable cookies for subsequent requests to the search job. A 404 status (Page Not Found) on a follow-up request may be due to a cookie not accompanying the request.
+You need to enable cookies for subsequent requests to the search job. A 404 status (Page Not Found) on a follow-up request may be due to a cookie not accompanying the request.
 
 ## Endpoints for API access
 
-Sumo Logic has deployments that are assigned depending on the geographic location and the date an account is created. For API access, you must manually direct your API client to the correct Sumo Logic API URL.
+Sumo Logic has deployments that are assigned depending on the geographic location and the date an account is created. For API access, you need to manually direct your API client to the correct Sumo Logic API URL.
 
 See [Sumo Logic Endpoints](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security) for the list of the URLs.
 
@@ -428,7 +428,7 @@ The **createSearchJob.json** file looks like this:
 |:--|:--|:--|
 | `202` | Accepted | The search job has been successfully created. |
 | `400` | Bad Request | Generic request error by the client. |
-| `415` | Unsupported Media Type | Content-Type wasn't set to `application/json`. |
+| `415` | Unsupported Media Type | Content-Type was not set to `application/json`. |
 
 
 

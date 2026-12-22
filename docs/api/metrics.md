@@ -117,7 +117,7 @@ curl -u '<accessId>:<accessKey>' -X POST \
 |:--|:--|:--|
 | `200` | Success | The query has been successfully executed. |
 | `400` | Bad Request | Generic request error by the client. |
-| `415` | Unsupported Media Type | Content-Type wasn't set to `application/json`. |
+| `415` | Unsupported Media Type | Content-Type was not set to `application/json`. |
 
 **Query result**
 

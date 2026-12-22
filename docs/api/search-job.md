@@ -13,7 +13,7 @@ import ApiRoles from '../reuse/api-roles.md';
 
 The Search Job API provides third-party scripts and applications access to your log data through access key/access ID authentication. It's available in two versions:
 
-* **[Search Job Management API](#search-job-management-api)**. Built with OpenAPI specifications. Each request is addressed by the search job's `jobId` alone, so it doesn't require session cookies to keep a search job alive between requests. We recommend this version for new integrations.
+* **[Search Job Management API](#search-job-management-api)**. Built with OpenAPI specifications. Each request is addressed by the search job's `jobId` alone, so it does not require session cookies to keep a search job alive between requests. We recommend this version for new integrations.
 * **[Legacy Search Job API](/docs/api/search-job-legacy)**. The earlier version. Requires session cookies to keep a search job alive between requests, and is slower than the OpenAPI-based version.
 
 ## Prerequisites
@@ -142,7 +142,7 @@ The following figure shows the process flow for search jobs.
 
 ## Search Job Management API
 
-The Search Job Management API is built with OpenAPI specifications. Each request is addressed by the search job's `jobId` alone, so it doesn't require session cookies to keep a search job alive between requests.
+The Search Job Management API is built with OpenAPI specifications. Each request is addressed by the search job's `jobId` alone, so it does not require session cookies to keep a search job alive between requests.
 
 :::tip MSSP multi-org searches
 If you manage child organizations, you can run a search job across one, several, or all of them by setting `childOrgIds` or `includeAllChildOrgs` when you create the search job. This is the API equivalent of the multi-org search available in the Search UI. [Learn more](/docs/search/search-across-child-orgs/).

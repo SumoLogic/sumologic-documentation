@@ -56,10 +56,10 @@ The following table lists the API response fields for installed and hosted Colle
 | `hostName` | String | No | Null | Host name of the Collector. The hostname can be a maximum of 128 characters. | Modifiable |
 | `id` | Long | Yes |  | Identifier | Not modifiable |
 | `lastSeenAlive` | Long | No |  | The last time the Sumo Logic service received an active heartbeat from the Collector, specified as milliseconds since epoch. | Transient |
-| `name` | String | Yes |  | Name of the Collector. It must be unique on your account. | Modifiable |
+| `name` | String | Yes |  | Name of the Collector. It needs to be unique on your account. | Modifiable |
 | `sourceSyncMode` | String | No | UI | For installed Collectors, whether the Collector is using local source configuration management (using a `JSON` file), or cloud management (using the `UI`) | Modifiable<br/>To assign to `JSON`, [learn more](/docs/send-data/use-json-configure-sources/local-configuration-file-management/existing-collectors-and-sources). |
 | `timeZone` | String | No | Null | Time zone of the Collector. For a list of possible values, refer to the "TZ" column in [this Wikipedia article](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). | Modifiable |
-| `targetCpu` | Long | No | Null | When CPU utilization exceeds this threshold, the Collector will slow down its rate of ingestion to lower its CPU utilization. Currently only Local and Remote File Sources are supported. The value must be expressed as a whole number percentage. The Collector will adjust resources to attempt to limit the CPU usage to at most 20%. For more information, see [Set the Collector CPU Usage Target](/docs/send-data/collection/set-collector-cpu-usage-target). | Modifiable |
+| `targetCpu` | Long | No | Null | When CPU utilization exceeds this threshold, the Collector will slow down its rate of ingestion to lower its CPU utilization. Currently only Local and Remote File Sources are supported. The value needs to be expressed as a whole number percentage. The Collector will adjust resources to attempt to limit the CPU usage to at most 20%. For more information, see [Set the Collector CPU Usage Target](/docs/send-data/collection/set-collector-cpu-usage-target). | Modifiable |
 
 The following table lists additional response fields for Installed Collectors only.
 
@@ -574,7 +574,11 @@ curl -u '<accessId>:<accessKey>' -X DELETE \
 
 There will be no response body, only a `200 OK` response with the message `The delete task has been initiated`. To check the status, make GET requests and see if the Collectors have been deleted.
 
-#### Error codes and messages  
+</details>
+
+---
+
+## Error codes and messages
 
 | Code | Message |
 |:--|:--|
@@ -586,7 +590,5 @@ There will be no response body, only a `200 OK` response with the message `The d
 | `DuplicateResourceName` | A resource with the same name already exists. |
 | `InvalidCollector` | The specified Collector ID is invalid. |
 | `InvalidCollectorType` | Invalid Collector type for the requested operation. |
-
-</details>
 
 ---

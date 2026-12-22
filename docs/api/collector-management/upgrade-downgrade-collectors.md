@@ -58,8 +58,8 @@ curl -i -u "<accessId>:<accessKey>" -X GET \
 | Code | Text                   | Description            |
 |:---- |:---------------------- |:----------------------------------------------- |
 | `200`  | OK                     | Upgradable Collectors were retrieved and provided in the response payload. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.                             |
-| `400`  | Bad Request            | A parameter wasn't valid.                                                  |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.                             |
+| `400`  | Bad Request            | A parameter was not valid.                                                  |
 
 **Success result**
 
@@ -130,7 +130,7 @@ curl -i -u "<accessId>:<accessKey>" -X GET \
 | Code | Text                   | Description                                                      |
 |:---- |:---------------------- |:------------------------------ |
 | `200`  | OK                     | The build information has been returned in the response payload. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.                   |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.                   |
 
 **Success result**
 
@@ -196,7 +196,7 @@ curl -i -u "<accessId>:<accessKey>" -X GET \
 | Code | Text                   | Description        |
 |:---- |:---------------------- |:--------------------- |
 | `200`  | OK                     | The upgrade task status has been returned in the response. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.             |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.             |
 | `404`  | Not found              | The upgrade task ID was not found.                         |
 
 **Success result**
@@ -270,7 +270,7 @@ curl -i -u "<accessId>:<accessKey>" \
 |Code|Text                  |Description                                     |
 |:---|:---------------------|:-----------------------------------------------|
 |`202`|Accepted              |The upgrade task has been created successfully. |
-|`415`|Unsupported Media Type|`Content-Type` wasn't set to `application/json`.|
+|`415`|Unsupported Media Type|`Content-Type` was not set to `application/json`.|
 |`400`|Bad Request           |Generic request error by the client.            |
 
 **Success result**
@@ -283,7 +283,7 @@ A status code 400 will be returned with following error codes.
 
 |Code                     |Description        |
 |:------------------------|:-------|
-|`collector.invalid`        |The Collector ID was not provided, doesn't exist, or the user doesn't have permission to use it.|
+|`collector.invalid`        |The Collector ID was not provided, does not exist, or the user does not have permission to use it.|
 |`collector.type.invalid`   |The Collector is not an Installed Collector (it is a Hosted Collector).                         |
 |`collector.not.alive`      |The Collector is not running.                                                                   |
 |`collector.in.upgrading`   |The Collector is currently being upgraded.                                                      |
