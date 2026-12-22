@@ -164,6 +164,8 @@ This error can occur due to the following reasons:
 
 If the source encounters the `transcript_page_read_limit_exceeded` error, contact the Anthropic support team. The source already implements the approach Anthropic recommends for this error.
 
+By default, the source retrieves session messages in descending order. When this error occurs, Anthropic recommends retrieving the messages in ascending order instead, and the source follows that approach. As a result, the source may re-ingest the messages of the session that returned the error, so you may see duplicate data in Sumo Logic.
+
 For more information, see [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) in the Anthropic documentation.
 
 ## FAQ
