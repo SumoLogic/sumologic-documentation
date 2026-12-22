@@ -144,7 +144,7 @@ Your application emits OTel trace spans with `gen_ai.*` attributes, the spans ar
 
 ### Step 1: Create an OTLP/HTTP source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
 1. Select an existing hosted collector, or click **Add Collector** and then **Hosted Collector** to create one.
 1. Click **Add Source** next to the hosted collector.
 1. Select **OTLP/HTTP**.

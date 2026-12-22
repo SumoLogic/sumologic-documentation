@@ -23,7 +23,7 @@ The out-of-the-box playbooks are templates that you need to configure before the
 
 ## Install an out-of-the-box playbook from App Catalog
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the out-of-the-box playbooks, in the main Sumo Logic menu select **App Catalog > Playbook Templates**. You can also click the **Go To...** menu at the top of the screen and select **Playbook Templates**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu select **App Catalog > Playbook Templates**.<br/><img src={useBaseUrl('img/integrations/playbook-templates.png')} alt="playbook-templates" style={{border: '1px solid gray'}} width="700" />
+1. [**New UI**](/docs/get-started/sumo-logic-ui). To access the out-of-the-box playbooks, in the main Sumo Logic menu select **App Catalog > Playbook Templates**. You can also use the search bar at the top of the screen and enter **Playbook Templates**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu select **App Catalog > Playbook Templates**.<br/><img src={useBaseUrl('img/integrations/playbook-templates.png')} alt="playbook-templates" style={{border: '1px solid gray'}} width="700" />
 1. Select the playbook you want to install.
 1. Click **Add Playbook**.
 1. (Optional) Select the integrations you want to use with the playbook.

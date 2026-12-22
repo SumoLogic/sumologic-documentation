@@ -35,7 +35,7 @@ Usage Attribution data starts when the Data Volume Index is enabled. Sumo Logic 
 
 ## How to open Usage Attribution
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Account Overview**. You can also click the **Go To...** menu at the top of the screen and select **Account Overview**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration**, and then under **Account** select **Account Overview**. You can also use the search bar at the top of the screen and enter **Account Overview**.
 1. Click the **Usage Attribution** tab.
 
 ## Read the dashboard

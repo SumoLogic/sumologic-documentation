@@ -12,7 +12,7 @@ Integrations connect Sumo Logic to other tools. You can use them across playbook
 
 The Integrations tab in App Catalog is where you browse, review, and add integrations.
 
-To open the Integrations tab in the [new UI](/docs/get-started/sumo-logic-ui/), navigate to **App Catalog** and select **Integrations** in the main Sumo Logic menu. You can also click the **Go To...** menu at the top of the screen, search for **App Catalog**, and select **Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="Integrations tab in App Catalog" style={{border: '1px solid gray'}} width="700" />
+To open the Integrations tab in the [new UI](/docs/get-started/sumo-logic-ui/), navigate to **App Catalog** and select **Integrations** in the main Sumo Logic menu. You can also use the search bar at the top of the screen and enter **Integrations**.<br/><img src={useBaseUrl('img/integrations/integration-tab.png')} alt="Integrations tab in App Catalog" style={{border: '1px solid gray'}} width="700" />
 
 ## Inbound and outbound integrations
 

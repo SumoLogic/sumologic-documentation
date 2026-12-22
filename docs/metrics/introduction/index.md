@@ -88,7 +88,7 @@ For more information, see [About metrics rules](/docs/metrics/metric-rules-edito
 
 ## Metrics queries
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access Metrics Search, in the main Sumo Logic menu select **Metrics > Metrics Search**. You can also click the **Go To...** menu at the top of the screen and select **Metrics Search**. 
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access Metrics Search, in the main Sumo Logic menu select **Metrics > Metrics Search**. You can also use the search bar at the top of the screen and enter **Metrics Search**. 
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  To access Metrics Search, go to the **Home** screen and select **Metrics**. 
 

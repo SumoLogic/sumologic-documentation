@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 A **Signal** is generated when a rule’s conditions are met. The Signals page lists signals generated in the last 14 days by default, summarizing potential security threats. Each signal’s details page explains why it fired, the entity involved, its severity, and the records that triggered it. Not all signals indicate security incidents. For example, a user may legitimately log in from multiple devices or make several failed password attempts.
 
-[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Signals**. You can also click the Go To... menu at the top of the screen and select **Signals**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Click **Signals** at the top of the screen.
+[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Cloud SIEM > Signals**. You can also use the search bar at the top of the screen and enter **Signals**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Click **Signals** at the top of the screen.
 
 <img src={useBaseUrl('img/cse/intro-cloud-siem-signals.png')} alt="Signals" style={{border: '1px solid gray'}} width="800"/>
 

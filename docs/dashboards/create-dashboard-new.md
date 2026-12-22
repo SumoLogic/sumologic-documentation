@@ -41,7 +41,7 @@ When you rename a dashboard or add a panel to it, Sumo Logic automatically saves
 
 You can create a dashboard with the following steps or directly from the [Log Search page](#log-search-page) or [Metrics page](#metrics-page). You add panels and customized charts in later steps.
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Dashboard**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Dashboards > New Dashboard**. You can also click the **Go To...** menu at the top of the screen and select **New Dashboard**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Dashboard**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Dashboards > New Dashboard**. You can also use the search bar at the top of the screen and enter **New Dashboard**.
 1. Select the dashboard text box at the top of the window and enter a unique name for your new dashboard.
 
 import TerraformLink from '../reuse/terraform-link.md';

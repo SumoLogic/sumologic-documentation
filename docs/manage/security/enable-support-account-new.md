@@ -24,7 +24,7 @@ Remember to capture any content created by the Sumo Logic support users and assi
 To enable support account access to your organization for specific Sumo Logic support users:
 
 1. Work with your Sumo Logic support engineer or account representative to determine if you need to grant access to Sumo Logic support users. If access is needed, you must enable it on the **Policies** page.
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**. 
 1. Under **Support Account Access**, select the **Enable Support Account Access** checkbox. Now you are ready to accept account access requests from Sumo Logic support users.<br/><img src={useBaseUrl('img/security/enable-support-account-access-checkbox.png')} alt="Support Account Access checkbox" style={{border: '1px solid gray'}} width="500" />
 
    :::info Required permissions

@@ -188,7 +188,7 @@ You need the following [role capabilities](/docs/manage/users-roles/roles/role-c
 
 ## Create a pipeline
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management** > **Data Pipelines**. You can also click the **Go To...** menu at the top of the screen and select **Data Pipelines**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data** > **Data Pipelines**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management** > **Data Pipelines**. You can also use the search bar at the top of the screen and enter **Data Pipelines**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data** > **Data Pipelines**.
 1. The page shows the number of active pipelines, their health, and the overall data volume for the last 24 hours. Below that, it lists your pipelines in order. Click **Add Pipeline**.<br/><img src={useBaseUrl('img/manage/data-pipelines/pipelines-page.png')} alt="Data Pipelines page with the Add Pipeline button highlighted" style={{border: '1px solid gray'}} width="800"/>
 1. Enter a **Pipeline Name** and optionally a **Description**.
 1. Enter a **Routing Expression**. Select a **Key** and enter a **Value**, such as `prod/app/logs`. To match on keywords or combine conditions, such as `_sourceCategory=prod/abc/* AND _sourceHost=web01`, click **Switch to Advanced** and write the expression as a query.<br/><img src={useBaseUrl('img/manage/data-pipelines/add-pipeline-dialog.png')} alt="Add Pipeline dialog" style={{border: '1px solid gray'}} width="450"/>

@@ -14,7 +14,7 @@ Only users with the Manage Organizations or View Organizations [role capability]
 
 Follow these steps to perform a child org-level search:
 
-1. **New UI.** In the main Sumo Logic menu, select **Logs > Log Search**. You can also click the **Go To...** menu at the top of the screen and select **Log Search**.<br/>**Classic UI.** Go to the **Log Search** page.
+1. **New UI.** In the main Sumo Logic menu, select **Logs > Log Search**. You can also use the search bar at the top of the screen and enter **Log Search**.<br/>**Classic UI.** Go to the **Log Search** page.
 1. Click the <img src={useBaseUrl('img/search/get-started-search/search-page/child-org-select-button.png')} alt="Child org select button" style={{border: '1px solid gray'}} width="30"/> button to select the child org where you want to query. You can either select one child org or multiple child orgs.<br/><img src={useBaseUrl('img/search/get-started-search/search-page/child-org-dropdown.png')} alt="Child org dropdown" style={{border: '1px solid gray'}} width="800"/>
 1. Enter the required query and click the search button to obtain the search results.
     :::note

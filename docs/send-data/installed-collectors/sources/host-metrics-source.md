@@ -35,7 +35,7 @@ A host metric source running on an installed collector on an Amazon EC2 instance
 
 ## Manually Configure a Host Metrics source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.  
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.  
 1. Find the name of the installed collector to which you'd like to add a source. Click **Add** and then choose **Add Source**.<br/><img src={useBaseUrl('img/send-data/add-source2.png')} alt="Add Source button" style={{border: '1px solid gray'}} width="800" />
 1. Select **Host Metrics** as the source type.<br/><img src={useBaseUrl('img/send-data/host-metrics-icon.png')} alt="Host Metrics tile" style={{border: '1px solid gray'}} width="600" />
 1. Set the following:

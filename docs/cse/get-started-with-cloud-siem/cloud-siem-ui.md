@@ -70,18 +70,18 @@ Use the **Cloud SIEM** sidebar menu to access:
 
 #### Top menu
 
-This menu appears at the top of the screen:<br/><img src={useBaseUrl('img/get-started/sumo-logic-top-menu-bar-new.png')} alt="Top menu bar" style={{border: '1px solid gray'}} width="300"/>
+This menu appears at the top of the screen:<br/><img src={useBaseUrl('img/get-started/admin-config.png')} alt="Top navigation bar with the search bar, notifications, Ask Mobot button, theme toggle, Help, and user profile" style={{border: '1px solid gray'}} width="800"/>
 
 Use the top menu to access:
-* <a href="#go-to-menu"><img src={useBaseUrl('img/get-started/go-to-icon.png')} alt="Go To icon" style={{border: '1px solid gray'}} width="60"/> **Go To...**</a> Launch Sumo Logic features, including for Cloud SIEM.
+* **Search bar**. Jump to Sumo Logic features, including for Cloud SIEM. For more information, see [Search bar](#search-bar).
 * <img src={useBaseUrl('img/get-started/help-icon.png')} alt="Help icon" style={{border: '1px solid gray'}} width="30"/> **Help**. Access links to documentation, support, community, release notes, and system status.
 * <img src={useBaseUrl('img/get-started/profile-icon-new.png')} alt="Profile icon" style={{border: '1px solid gray'}} width="30"/> **Profile**. View your notification and [preference](/docs/get-started/account-settings-preferences/) settings.
 
-#### Go To... menu
+#### Search bar
 
-The **Go To...** menu allows you to launch Sumo Logic features, including for Cloud SIEM. To access this menu, click <img src={useBaseUrl('img/get-started/go-to-icon.png')} alt="Go To icon" style={{border: '1px solid gray'}} width="50"/> on the top menu. <br/><img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Go To menu bar" style={{border: '1px solid gray'}} width="500"/>
+Use the search bar at the top of the screen to jump to Sumo Logic features, including for Cloud SIEM. Click the search bar and enter the name of a page.<br/><img src={useBaseUrl('img/get-started/go-to-menu.png')} alt="Search bar open with a list of pages to jump to" style={{border: '1px solid gray'}} width="500"/>
 
-Use the **Go To...** menu to access these Cloud SIEM features:
+Use the search bar to access these Cloud SIEM features:
 * [**Actions**](/docs/cse/administration/create-cse-actions/). Create actions to issue a notification to another service when certain events occur in Cloud SIEM.
 * [**Context Actions**](/docs/cse/administration/create-cse-context-actions/). Create actions that a Cloud SIEM analyst can use to query an external system for information about an entity, IOC, or data encountered in a record.
 * [**Criticality**](/docs/cse/records-signals-entities-insights/entity-criticality/). Adjust the severity of signals for specific entities based on some risk factor or other consideration.

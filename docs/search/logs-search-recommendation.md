@@ -42,7 +42,7 @@ Suggestions are scoped to your organization's macros and respect your role-based
 
 ## Use Logs Search Recommendation
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Logs** > **Log Search**. You can also click the **Go To...** menu at the top of the screen and select **Log Search**.<br/>
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Logs** > **Log Search**. You can also use the search bar at the top of the screen and enter **Log Search**.<br/>
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Log Search** page.
 1. Begin typing your query in the query editor.
 1. When part of your expression matches an existing macro, the <img src={useBaseUrl('img/search/log-search-recommendations.png')} alt="Macro recommendations button" width="25" /> button appears near the query editor.<br/><img src={useBaseUrl('img/search/log-search-recommendations-lightbulb.png')} alt="Macro recommendations button" style={{border: '1px solid gray'}} width="800" />
