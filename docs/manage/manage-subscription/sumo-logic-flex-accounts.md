@@ -61,7 +61,7 @@ Enterprise Suite Flex accounts are optimized to address the most advanced data i
 
 ## How do features compare by plan type?​
 
-For the current list of features and limits by plan type, see the feature comparison on the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
+For current Essentials and Enterprise Suite features and limits, see the feature comparison on the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
 
 ## Account overview
 
