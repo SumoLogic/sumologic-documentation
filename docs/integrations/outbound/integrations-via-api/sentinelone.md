@@ -57,7 +57,7 @@ import IntegrationTimeout from '../../../reuse/automation-service/integration-ti
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/misc/sentinelone-configuration.png')} style={{border:'1px solid gray'}} alt="SentinelOne configuration" width="400"/>
 
 :::note
-If you use the [SentinelOne Mgmt API source](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/sentinelone-mgmt-api-source/) to collect data, its token only needs read access. Actions that create or change objects in SentinelOne, such as containment actions and denylist updates, need a separate token with permissions for those actions. Create a second token for the integration, and enter it and your SentinelOne API URL when you configure the integration.
+The [SentinelOne Mgmt API source](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/sentinelone-mgmt-api-source/) token only needs read access. Actions that create or change objects in SentinelOne, such as containment actions and denylist updates, need a separate token with permissions for those actions.
 :::
 
 For information about SentinelOne, see [SentinelOne documentation](https://www.sentinelone.com/resources/).
