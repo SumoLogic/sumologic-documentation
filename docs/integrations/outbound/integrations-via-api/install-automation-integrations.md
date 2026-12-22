@@ -41,7 +41,7 @@ Click the icon to open the integration's page in the App Catalog, where you can 
 
 If the installed integration version differs from the version in the App Catalog, you can upgrade to the latest version.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Integrations**. You can also click the **Go To...** menu at the top of the screen and select **Integrations**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Integrations**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Integrations**. You can also use the search bar at the top of the screen and enter **Integrations**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Integrations**.
 1. In the Integrations section, open the installed integration in code mode to view the version. <br/><img src={useBaseUrl('img/cloud-soar/integration-code-mode.png')} style={{border:'1px solid gray'}} alt="Integration code mode" width="300"/>
 1. Navigate to **App Catalog > Integrations** in the main Sumo Logic menu and select the same integration. Click **Upgrade**. <br/><img src={useBaseUrl('img/cloud-soar/integration-update-version.png')} alt="Integration update version" style={{border:'1px solid gray'}} width="300"/>
 1. Once the integration is upgraded, go back to **Automation > Integrations** in the main Sumo Logic menu to verify if the version of that integration upgraded. <br/><img src={useBaseUrl('img/cloud-soar/integration-update-complete.png')} style={{border:'1px solid gray'}} alt="Integration update complete" width="300"/>

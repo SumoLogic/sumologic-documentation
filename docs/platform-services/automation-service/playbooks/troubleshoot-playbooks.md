@@ -114,7 +114,7 @@ When playbooks run, you can view the outcome for either a single playbook or for
 
 ### View executions of a single playbook
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Playbooks**. You can also click the **Go To...** menu at the top of the screen and select **Playbooks**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Playbooks**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Playbooks**. You can also use the search bar at the top of the screen and enter **Playbooks**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Playbooks**.
 1. Select a playbook.
 1. Click the kebab button in the upper-right corner of the UI.
 1. Select **View Executions**. <br/><img src={useBaseUrl('img/platform-services/automation-service/playbook-executions-view-executions.png')} alt="View Executions menu option" style={{border:'1px solid gray'}} width="800"/>
@@ -133,7 +133,7 @@ When playbooks run, you can view the outcome for either a single playbook or for
 
 You can view executions of all playbooks on the **Playbook Executions** screen. The page shows the playbook names, run status, and start time and end time.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Playbook Executions**. You can also click the **Go To...** menu at the top of the screen and select **Playbook Execution**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Playbook Executions**.<br/><img src={useBaseUrl('img/platform-services/automation-service/playbook-executions.png')} alt="Playbook executions screen" style={{border: '1px solid gray'}} width="800"/>
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Automation > Playbook Executions**. You can also use the search bar at the top of the screen and enter **Playbook Execution**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic).  In the main Sumo Logic menu, select **Automation > Playbook Executions**.<br/><img src={useBaseUrl('img/platform-services/automation-service/playbook-executions.png')} alt="Playbook executions screen" style={{border: '1px solid gray'}} width="800"/>
 1. To find playbook executions:
    1. Enter commands like the following in the search bar at the top of the screen:
       * Type a word from the name of a playbook (for example, `VirusTotal`). Executions of all playbooks with that word in their name are displayed.

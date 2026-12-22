@@ -12,7 +12,7 @@ This topic describes the Cloud SIEM UI for working with insights. 
 
 ## Insights list page
 
-[**New UI**](/docs/get-started/sumo-logic-ui). To open the insights page, in the main Sumo Logic menu select **Cloud SIEM > Insights**. You can also click **Go To...** at the top of the screen and select **Insights**.
+[**New UI**](/docs/get-started/sumo-logic-ui). To open the insights page, in the main Sumo Logic menu select **Cloud SIEM > Insights**. You can also use the search bar at the top of the screen and enter **Insights**.
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To open the insights page, click **Insights** at the top of the screen. 
  

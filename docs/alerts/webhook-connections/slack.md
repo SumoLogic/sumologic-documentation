@@ -21,7 +21,7 @@ Once you set up the webhook connection, you'll have the option to use it in a�
 You need the **Manage connections** [role capability](/docs/manage/users-roles/roles/role-capabilities.md) to create webhook connections.
 :::
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also click the **Go To...** menu at the top of the screen and select **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Monitoring > Connections**. You can also use the search bar at the top of the screen and enter **Connections**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Monitoring > Connections**. 
 1. On the **Connections** page, click **+ Add**.
 1. For **Connection Type**, select **Slack** from the dropdown.<br/><img src={useBaseUrl('img/connection-and-integration/slack-dropdown.png')} alt="Slack dropdown menu" style={{border: '1px solid gray'}} width="500" />
 1. In the **Connection Settings** dialog, enter:

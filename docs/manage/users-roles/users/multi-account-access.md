@@ -62,7 +62,7 @@ As an administrator using SAML, if you have users that need to view and switch t
 
 Sumo Logic multi-account users may have access to organizations that use different [Password Policies](/docs/manage/security/set-password-policy/). With multi-account, the password policy data from different organizations are centralized.
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Password Policy page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Password Policy**. You can also click the **Go To...** menu at the top of the screen and select **Password Policy**.
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access the Password Policy page, in the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Password Policy**. You can also use the search bar at the top of the screen and enter **Password Policy**.
  
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Password Policy page, in the main Sumo Logic menu select **Administration > Security > Password Policy**. 
 

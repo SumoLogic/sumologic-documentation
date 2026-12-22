@@ -16,7 +16,7 @@ The simplest way to confirm that a source is online, connected to Sumo Logic, a
 
 To view source status in the Collectors tab:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Scroll to the name of the collector hosting the Script source.
 1. Check to see the icon next to the source. A green icon indicates that the source is connected to Sumo Logic and that it's generating/collecting log data. A red icon that the source is either not connected to Sumo Logic, or that there is an issue with the script that is preventing data from being collected.
 

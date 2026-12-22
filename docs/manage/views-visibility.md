@@ -53,7 +53,7 @@ The **Views** page tracks three types of data sources:
 
 ## How to access the Views page
 
-[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, then under **Logs**, select **Views**. You can also click the **Go To...** menu at the top of the screen and select **Views**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**.<br/><img src={useBaseUrl('/img/views/views-page.png')} style={{border: '1px solid gray'}} alt="views-page" width="800"/>
+[**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, then under **Logs**, select **Views**. You can also use the search bar at the top of the screen and enter **Views**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**.<br/><img src={useBaseUrl('/img/views/views-page.png')} style={{border: '1px solid gray'}} alt="views-page" width="800"/>
 
 :::note
 The page opens with **Scheduled Views** selected as the default data source.
@@ -77,7 +77,7 @@ To create a scheduled view, you must be an admin or have the Manage Views [role 
 
 For scheduled view query requirements, see [Scheduled Views Best Practices and Examples](/docs/manage/scheduled-views/scheduled-views-best-practices/).
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the top menu select **Configuration**, and then under **Logs** select **Scheduled Views**. You can also click the **Go To...** menu at the top of the screen and select **Scheduled Views**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the top menu select **Configuration**, and then under **Logs** select **Scheduled Views**. You can also use the search bar at the top of the screen and enter **Scheduled Views**.
 1. Click **+ Add View**. <br/><img src={useBaseUrl('/img/views/view-page-add-new.png')} alt="view-page" style={{border:'1px solid gray'}} width="800"/>
 1. Enter the following fields to create the scheduled view:
     1. **Name**. Enter a name for the view. You will use this name in queries to search the view, so use a name that is descriptive and easy to remember. Names can contain alphanumeric characters; underscores (`_`) are the only special characters allowed.
@@ -105,7 +105,7 @@ The page has information about viewing information about the views/indexes confi
 Ensure you have **View Views** [role capability](/docs/manage/users-roles/roles/role-capabilities/) to view information about scheduled views.
 :::
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the top menu select **Configuration**, and then under **Logs** select **Views**. You can also click the **Go To...** menu at the top of the screen and select **Views**.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Views**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the top menu select **Configuration**, and then under **Logs** select **Views**. You can also use the search bar at the top of the screen and enter **Views**.
     * **Add a Filter**. To refine the table results, use the **Add a filter** section located above the table. *AND* logic is applied when filtering between different sections, while *OR* logic is applied when filtering within the same section. The filter options are similar to the functionality available in the previous **Scheduled Views** page. You can use the filter bar to narrow results by view name, data source type, or other available attributes.
     * **Status**. Indicates whether the view is currently Completed, Failed, Not Started, Filling, or Paused.
     * **View Name**. The name assigned to the view.

@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 To view details about an OpenTelemetry Collector:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Collection** select **OpenTelemetry Collector**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collector**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collector**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/opentelemetry-collection-page.png')} alt="opentelemetry-collection-page" style={{border:'1px solid gray'}} />
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Collection** select **OpenTelemetry Collector**. You can also use the search bar at the top of the screen and enter **OpenTelemetry Collector**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collector**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/opentelemetry-collection-page.png')} alt="opentelemetry-collection-page" style={{border:'1px solid gray'}} />
     - **Name**. Name of the OpenTelemetry Collector.
     - **Health**. Displays the collector's health status.
     - **Operating System**. Displays the operating system where the collector is installed.
@@ -109,6 +109,6 @@ Follow the steps below to filter OpenTelemetry collectors that have a newer vers
 Sumo Logic evaluates all alive OpenTelemetry Collectors and emits a dedicated health event whenever a collector has no data ingestion (logs, metrics, or traces) for a configured period.
 
 Follow the steps below to enable this feature:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration** > **Account Security Settings** > **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account Security Settings > Policies**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/health-events-for-no-data.png')} alt="health-events-for-no-data" style={{border:'1px solid gray'}} />
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration** > **Account Security Settings** > **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account Security Settings > Policies**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/health-events-for-no-data.png')} alt="health-events-for-no-data" style={{border:'1px solid gray'}} />
 1. Check the **Enable OpenTelemetry Collector Health Events for No Data** box.
 1. Click the **Trigger health event in** dropdown to select an inactivity threshold. This detection is enabled by default with a 24-hour inactivity threshold. You can adjust the threshold from 1 to 24 hours.
