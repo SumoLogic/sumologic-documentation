@@ -115,7 +115,7 @@ curl -b cookies.txt -c cookies.txt -H 'Content-type: application/json' -H 'Accep
 curl -v --trace-ascii - -b cookies.txt -c cookies.txt -H 'Accept: application/json' --user <ACCESSID>:<ACCESSKEY> https://api.sumologic.com/api/v1/search/jobs/<SEARCH_JOB_ID>
 ```
 
-The [Search Job API documentation](/docs/api/search-job) provides an example of how to use the API (and does specify that cookies are to be supplied). Better error messaging around this type of error is under review and should be provided in a future release.
+The [Legacy Search Job API documentation](/docs/api/search-job-legacy) provides an example of how to use the API (and does specify that cookies are to be supplied). Better error messaging around this type of error is under review and should be provided in a future release.
 
 
 ## Search Job API results into formatted JSON file
