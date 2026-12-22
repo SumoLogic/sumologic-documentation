@@ -228,7 +228,6 @@ Sumo Logic records DojoAI credit usage as `AICreditUsageInfo` events. Each event
 `percentageused` resets to 0 at the start of each DojoAI credit block, for example every 30 days.
 :::
 
-:::
 
 <!-- TODO DOCS-2086: Add the validated sample query here once Purav Kansara confirms it against live AICreditUsageInfo events in prod. Do not publish an unvalidated query. -->
 
