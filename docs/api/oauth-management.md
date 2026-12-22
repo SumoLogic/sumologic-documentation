@@ -1,7 +1,7 @@
 ---
 id: oauth-management
 title: OAuth Management APIs
-sidebar_label: OAuth Management
+sidebar_label: OAuth
 description: Use the OAuth Management API (Public Preview) to create and update OAuth clients, rotate client secrets, list available scopes, and revoke user consents.
 keywords:
   - oauth client
