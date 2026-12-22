@@ -2,7 +2,7 @@
 id: oauth-management
 title: OAuth Management APIs
 sidebar_label: OAuth
-description: Use the OAuth Management API (Public Preview) to create and update OAuth clients, rotate client secrets, list available scopes, and revoke user consents.
+description: Use the OAuth Management API to create and update OAuth clients, rotate client secrets, list available scopes, and revoke user consents.
 keywords:
   - oauth client
   - client secret
@@ -13,19 +13,9 @@ keywords:
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ApiIntro from '../reuse/api-intro.md';
 
-<head>
-<meta name="robots" content="noindex" />
-</head>
-
-<p><a href={useBaseUrl('docs/preview')}><span className="preview-public">Public Preview</span></a></p>
-
 <img src={useBaseUrl('img/icons/security/security.png')} alt="Security icon" width="50"/>
 
 The OAuth Management API allows you to manage the OAuth clients in your organization programmatically, for example to provision clients from a script or to rotate client secrets on a schedule. To learn how OAuth works in Sumo Logic, including authentication flows and how permissions are calculated, see [OAuth Client Setup](/docs/manage/security/oauth).
-
-:::info
-This feature is in Public Preview. To participate, contact your Sumo Logic account representative. During Preview, endpoints can change in ways that are not backward compatible.
-:::
 
 ## Documentation
 
