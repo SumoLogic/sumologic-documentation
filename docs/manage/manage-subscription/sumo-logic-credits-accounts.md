@@ -214,7 +214,7 @@ If you purchase additional credits mid-subscription at a different burn rate, Su
 The **Account Overview** tab shows your [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits) usage next to your platform credit usage, so you can see how much of your monthly DojoAI credit allotment each agent uses.
 
 :::note
-DojoAI credit visibility in **Account Overview** is available for single organizations only. Support for multi-org accounts will follow in a later release.
+DojoAI credit visibility in **Account Overview** is available for single org users only. Support for multi-org accounts will follow in a later release.
 :::
 
 If DojoAI Credits is enabled for your organization, the **Dojo AI Credits** and **Platform Credits** buttons appear above the credit panels. Click **Dojo AI Credits** to view DojoAI credit usage, and click **Platform Credits** to return to your platform credit usage.
