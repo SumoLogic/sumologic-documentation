@@ -210,6 +210,41 @@ DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usa
 
 To size a credit pool, contact your Sumo Logic account team.
 
+#### Monitor DojoAI credit usage
+
+DojoAI does not include a built-in alert or call to action for credit usage. To get notified about your usage, create a [monitor](/docs/alerts/monitors/create-monitor/) or a [scheduled search](/docs/alerts/scheduled-searches/schedule-search/) on the DojoAI credit usage events in the [System Event Index](/docs/manage/security/audit-indexes/system-event-index/).
+
+##### DojoAI credit usage events
+
+Sumo Logic records DojoAI credit usage as `AICreditUsageInfo` events. Each event includes the following fields:
+
+* `orgid`. Your organization ID.
+* `totalcredits`. The total credits in the current DojoAI credit block.
+* `creditsused`. The credits used so far in the current credit block.
+* `creditsremaining`. The credits left in the current credit block.
+* `percentageused`. The percentage of credits used in the current credit block.
+
+:::note
+- `percentageused` resets to 0 at the start of each DojoAI credit block, for example every 30 days.
+- `AICreditUsageInfo` is a separate event from `CreditUsageInfo`, which tracks Platform credit usage. Existing credit usage monitors do not trigger on DojoAI usage, and you do not need to change them.
+:::
+
+
+<!-- TODO DOCS-2086: Add the validated sample query here once Purav Kansara confirms it against live AICreditUsageInfo events in prod. Do not publish an unvalidated query. -->
+
+##### Set up an alert
+
+Choose the option that fits how you want to be notified.
+
+* **Monitor**. Use a monitor to send a Warning or Critical alert to channels such as email, Slack, or a webhook. Create a [monitor](/docs/alerts/monitors/create-monitor/) with the sample query, and set the trigger condition on `percentageused`. For example, send a Warning at 80 and a Critical at 90.
+* **Scheduled search**. Use a scheduled search to run the query on a schedule and send the results to an email address or a webhook. [Schedule the search](/docs/alerts/scheduled-searches/schedule-search/) and set the alert condition on `percentageused`.
+
+Change the following values to fit your needs:
+
+* **Threshold**. The `percentageused` value that triggers the alert.
+* **Time range and frequency**. How far back the search looks and how often it runs. Because usage resets each credit block, use a time range that covers your credit block.
+* **Notification channel**. Where Sumo Logic sends the alert.
+
 ## Common AI terms
 
 * **Agent**. Software that perceives its environment, makes decisions, and takes actions toward a goal. Examples in Sumo Logic include the SOC Analyst Agent and the Root Cause Agent.
