@@ -15,9 +15,9 @@ keywords:
 
 Mobot is an AI-powered conversational assistant integrated into the Sumo Logic Log Analytics Platform. It enables natural language log analysis and how-to answers, helping you extract actionable insights from logs and learn the platform without switching tools. Mobot does not process or share your log data with any third party.
 
-### Do I need to select an agent or mode?
+### Do I need to select an agent?
 
-No. Mobot determines whether your prompt is a log data question or a how-to question and responds accordingly. You interact with a single conversational interface.
+Not to get started. The label next to the send button shows which agent answers your next question. The Personal Assistant handles log analysis and how-to questions in one conversation. To work with a team agent, such as the SOC Analyst Agent or Root Cause Agent, click **Switch agent** and select it. Mobot keeps your selected agent for the conversation and does not switch automatically.
 
 ### Is there a limit to how many prompts I can send?
 
