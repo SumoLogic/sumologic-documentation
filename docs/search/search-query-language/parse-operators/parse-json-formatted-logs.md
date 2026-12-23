@@ -203,6 +203,59 @@ The result would look like this:
 
 <img src={useBaseUrl('img/search/searchquerylanguage/parse-operators/parse-json-formatted-logs/MaxOutput.png')} alt="Results for a query for Type for a CreationTime and ID" style={{border: '1px solid gray'}} width="500" />
 
+## Advanced JSONPath examples
+
+The JSON operator supports more than direct key lookups. You can use functions, filters, and array slices in a JSONPath expression to pull specific values out of arrays. The following examples use AWS CloudTrail logs, where the `resources` key holds an array of objects.
+
+Extract the array into a field first, then run further `json` operations against that field using `field=`.
+
+### Use functions
+
+Functions such as `length()` and `last()` operate on an array. Use `@` to refer to the current array.
+
+```sql
+_sourceCategory=*cloudtrail* DynamoDB
+| json "resources"
+| json field=resources "@.length()" as array_length
+| where array_length > 1
+| json field=resources "@.last()" as last_item
+```
+
+This query counts the items in `resources`, keeps only messages with more than one item, and then extracts the last item.
+
+To find messages where an array is empty, filter on a length of `0`:
+
+```sql
+_sourceCategory=*cloudtrail* DynamoDB
+| json "resources" nodrop
+| json field=resources "@.length()" as array_length nodrop
+| where array_length = 0
+```
+
+### Filter array elements
+
+Use a filter expression, `[?(...)]`, to return only the array elements that match a condition.
+
+```sql
+_sourceCategory=*cloudtrail* DynamoDB
+| json "resources"
+| json field=resources "[?(@.type == 'AWS::DynamoDB::Stream')]" as filter_stream_element_only
+```
+
+This query returns only the elements where `type` equals `AWS::DynamoDB::Stream`.
+
+### Select a range of elements
+
+Use the array slice operator, `[start:end]`, to return a range of elements. A negative number counts from the end of the array.
+
+```sql
+_sourceCategory=*cloudtrail* DynamoDB
+| json "resources"
+| json field=resources "[-1:]" as the_last_element
+```
+
+This query returns the last element of the array.
+
 ## JSON auto option
 
 Use the **json auto** option in a query to automatically detect JSON objects in logs and extract the key/value pairs without the need to specify fields in a parse statement. After the query runs, you can use the Field Browser to choose the fields you would like to display. You can also operate on the extracted fields later in the query.
