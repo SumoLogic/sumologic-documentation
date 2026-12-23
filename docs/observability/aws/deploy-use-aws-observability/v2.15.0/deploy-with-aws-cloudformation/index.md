@@ -126,7 +126,7 @@ If you are collecting AWS CloudTrail logs from multiple AWS accounts into a comm
 
 :::tip
 - If you provide the name of an existing S3 bucket for CloudTrail logs, this template creates the SNS topic and the Sumo Logic CloudTrail Source, but it does **not** automatically add an S3 Event Notification to that existing bucket. Without this notification, Sumo Logic can only discover new files by periodically scanning the bucket, which can delay CloudTrail log ingestion.
-- To enable low-latency ingestion, manually create an S3 Event Notification on the existing bucket that points to the SNS topic created by this deployment. For instructions, see [Set up SNS in AWS](/docs/send-data/hosted-collectors/amazon-aws/log-file-discovery/#set-up-sns-manually).
+- To enable low-latency ingestion, manually create an S3 Event Notification on the existing bucket that points to the SNS topic created by this deployment. For instructions, see [Send bucket notifications to the SNS topic](/docs/send-data/hosted-collectors/amazon-aws/log-file-discovery/#step-4-send-bucket-notifications-to-the-sns-topic-sns-only).
 - This step is only required when you supply an existing bucket. If you leave the bucket name blank and let the template create a new one, the event notification is configured automatically.
 :::
 
