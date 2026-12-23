@@ -96,7 +96,7 @@ _collector="HTTP Source for GCP Pub/Sub" logName methodName principalEmail reque
 
 This section describes the Sumo Logic pipeline for ingesting logs from Google Cloud Platform (GCP) services, and provides instructions for collecting logs from Google Cloud Audit.
 
-### Collection Process for GCP Services
+### Collection process for GCP services
 
 The key components in the collection process for GCP services are Google Logs Export, Google Cloud Pub/Sub, and Sumo Logic’s Google Cloud Platform (GCP) source running on a hosted collector.
 
@@ -128,14 +128,14 @@ However, this is not recommended since you cannot define specific Source Categor
 
 This Source will be a Google Pub/Sub-only Source, which means that it will only be usable for log data formatted as data coming from Google Pub/Sub.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. Select an existing Hosted Collector upon which to add the Source. If you do not already have a Collector you'd like to use, create one, using the instructions on [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
-3. Click **Add Source** next to the Hosted Collector and click **Google Cloud Platform**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+2. Select an existing hosted collector upon which to add the Source. If you do not already have a Collector you'd like to use, create one, using the instructions on [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+3. Click **Add Source** next to the hosted collector and click **Google Cloud Platform**.
 4. Enter a **Name** to display for the Source. A **Description** is optional.<br/><img src={useBaseUrl('img/integrations/google/google_cloud_platform_2022.png')} alt="Google integrations" />
-5. **Source Host** (Optional). The Source Host value is tagged to each log and stored in a searchable [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field called _sourceHost. Avoid using spaces so you do not have to quote them in [keyword search expressions](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md). This can be a maximum of 128 characters.
-6. **Source Category** (Optional). The Source Category value is tagged to each log and stored in a searchable [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field called `_sourceCategory`. See our [Best Practices: Good Source Category, Bad Source Category](/docs/send-data/best-practices). Avoid using spaces so you do not have to quote them in [keyword search expressions](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md). This can be a maximum of 1,024 characters.
+5. **Source Host** (Optional). The Source Host value is tagged to each log and stored in a searchable [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field called _sourceHost. Avoid using spaces so you do not need to quote them in [keyword search expressions](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md). This can be a maximum of 128 characters.
+6. **Source Category** (Optional). The Source Category value is tagged to each log and stored in a searchable [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) field called `_sourceCategory`. See our [Best Practices: Good Source Category, Bad Source Category](/docs/send-data/best-practices). Avoid using spaces so you do not need to quote them in [keyword search expressions](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md). This can be a maximum of 1,024 characters.
 7. **Fields**. Click the **+Add Field** link to add custom log metadata [Fields](/docs/manage/fields), then define the fields you want to associate. Each field needs a name (key) and value. Look for one of the following icons and act accordingly:
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema. Proceed to the next step.
 8. **Advanced Options for Logs**.<br/><img src={useBaseUrl('img/integrations/google/GCP-advanced-options-Jan-22.png')} alt="Google integrations" />
    * **Timestamp Parsing**. This option is selected by default. If it's deselected, no timestamp information is parsed at all.
@@ -145,7 +145,7 @@ This Source will be a Google Pub/Sub-only Source, which means that it will only 
 10. When you are finished configuring the Source, click **Save**.
 
 
-### Configure a Pub/Sub Topic for GCP
+### Configure a Pub/Sub topic for GCP
 
 You need to configure a Pub/Sub Topic in GCP and add a subscription to the Source URL that belongs to the Sumo Logic Google Cloud Platform Source you created. Once you configure the Pub/Sub, you can export data from Google Logging to the Pub/Sub. For example, you can export Google App Engine logs, as described on [Collect Logs for Google App Engine](/docs/integrations/google/app-engine#collecting-logs-for-the-google-app-engine-app).
 
@@ -173,12 +173,12 @@ We recommend the following:
 
 
 
-## Create Topic and Subscription with Pub/Sub in Google Cloud
+## Create topic and subscription with Pub/Sub in Google Cloud
 
 1. From Google Cloud console’s main navigation, choose Pub/Sub.
 2. Click Create Topic.<br/><img src={useBaseUrl('img/integrations/google/create-topic.png')} alt="Google integrations" />
 3. Set the topic name. For example, “pub-audit-logs”, click **Create Topic**.<br/><img src={useBaseUrl('img/integrations/google/create-topic1.png')} alt="Google integrations" />
-4. From the Topics dashboard, click on the Pub/Sub menu and select the newly created topic.<br/><img src={useBaseUrl('img/integrations/google/create-topic2.png')} alt="Google integrations" />
+4. From the Topics dashboard, click the Pub/Sub menu and select the newly created topic.<br/><img src={useBaseUrl('img/integrations/google/create-topic2.png')} alt="Google integrations" />
 5. Select Create Subscription. <br/><img src={useBaseUrl('img/integrations/google/create-topic3.png')} alt="Google integrations" />
 6. Set the subscription name.
 7. Set **Push** as the delivery type.
@@ -186,7 +186,7 @@ We recommend the following:
 9. Click Create.
 
 
-### Create export of Cloud Audit logs from Google Logging
+### Create export of Cloud Audit logs from Google logging
 
 In this step, you export logs to the Pub/Sub topic you created in the previous step.
 
@@ -238,7 +238,7 @@ See the overview of audit activities including resource creation and deletion, o
 **Top 10 Users**. See the top 10 users by messages in the last 24 hours on a column chart.
 
 
-### Network and Security
+### Network and security
 
 See the details of network and security operations including the authorization failures, and firewall changes.
 
@@ -284,7 +284,7 @@ See the details of operations including the actions, requested services, created
 
 ### Users
 
-See the details of user activities including the location, top users, creations and deletions.
+See the details of user activities including the location, top users, creations, and deletions.
 
 <img src={useBaseUrl('img/integrations/google/Google-Cloud-Audit-Users.png')} alt="Google Cloud Audit dashboards" />
 
@@ -300,13 +300,13 @@ See the details of user activities including the location, top users, creations 
 
 **Recent User Activity**. See the details of user activities in the last three hours including the timestamp, user, project, method, severity, and operations.
 
-## Upgrade/Downgrade the Google Cloud Audit app (Optional)
+## Upgrade/Downgrade the Google Cloud Audit app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Audit app (Optional)
+## Uninstalling the Google Cloud Audit app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

@@ -108,6 +108,8 @@ Complementary to the [cause](/docs/cse/schema/schema-attributes) field, this fi
 
 True or false showing whether or not an action or event recorded in a log was successful. This field is either defined as a constant or based on a lookup in a mapping.
 
+Network traffic control events are an exception. For devices that allow or deny traffic, such as firewalls, proxies, and web application firewalls, `success` reflects whether the traffic was permitted to complete, not whether the device enforced its policy. Allowed traffic has `success` set to `true` and a `normalizedAction` of `allow`. Denied, blocked, dropped, or reset traffic has `success` set to `false` and a `normalizedAction` of `deny`. For an example, see [Firewall Denied Traffic](#firewall-denied-traffic).
+
 ## normalizedSeverity
 
 Severity score on a scale of 0 to 10 with 0 being informational and 10 being critical. This is defined either explicitly per mapping or by a lookup to normalize a vendor specific severity level. Certain normalized threat rules will use normalizedSeverity to pass a dynamic severity into the signal.

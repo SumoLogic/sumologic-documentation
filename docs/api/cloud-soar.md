@@ -20,8 +20,10 @@ The Cloud SOAR APIs allow you to manage incidents, triage, and other Cloud SOAR 
 
 <CloudSoarApi/>
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Cloud SOAR](/docs/manage/users-roles/roles/role-capabilities/#cloud-soar) (all role capabilities)
+
+:::

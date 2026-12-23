@@ -5,7 +5,7 @@ sidebar_label: join
 description: Use the join operator to combine records from two or more data streams based on common field values.
 ---
 
-The `join` operator combines records of two or more data streams. Results are admitted on-the-fly to allow real time tables to be built. Values common to each table are then delivered as search results. The `join` operator in Sumo Logic works much like an [inner SQL join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join).
+The `join` operator combines records of two or more data streams. Results are admitted on-the-fly to allow real-time tables to be built. Values common to each table are then delivered as search results. The `join` operator in Sumo Logic works much like an [inner SQL join](https://en.wikipedia.org/wiki/Join_(SQL)#Inner_join).
 
 ## Syntax
 
@@ -36,22 +36,22 @@ on t1.a = t2.c
 
 ## Rules
 
-* Two or more tables must be created for a query.
-* The join expression can not specify a [keyword search expression](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md) (scope), if provided it is ignored.
-* Data must be present in the time range you choose for the query.
-* Join can be used in Dashboard Panels, but in the query they must be included after the first `group-by` phrase.
+* You need to create two or more tables for a query.
+* The join expression cannot specify a [keyword search expression](/docs/search/get-started-with-search/build-search/keyword-search-expressions.md) (scope), if provided, it is ignored.
+* Data needs to be present in the time range you choose for the query.
+* Join can be used in dashboard panels, but in the query it needs to be included after the first `group-by` phrase.
 * [Subqueries](/docs/search/subqueries) are supported, and can include aggregate operators.
 
 ### Limitations
 
-* There is a limit of 50,000 messages input in total, which is enforced as 25,000 per table for a join operation between two tables. If you go over this limit, you will receive an error message. 
+* There is a limit of 50,000 messages input in total, which is enforced as 25,000 per table for a join operation between two tables. If you go over this limit, you receive an error message. 
 * There is a limit of 10 million messages output in total, as it is possible to have more output messages than input messages from the two tables you may be performing a *join* on. If you go over this limit, you will receive the following error message: 
 
     `The number of output messages exceeds 10,000,000. Please refine your search or shorten the time range to reduce the number of output messages.`
 
 * Only conjunctive conditions (AND) are allowed. Using NOT or OR conditions is not supported.
 * The join operator uses sliding windows to store candidates for joins in order to prevent unbounded memory usage when joining between two large relations. Because of this, the result of the join could be incomplete and inconsistent from run-to-run.
-* The following conditions are not currently supported in the ON clause:
+* The following conditions are not supported in the ON clause:
 
     ```
     t1.a = 3
@@ -62,9 +62,9 @@ on t1.a = t2.c
 
 ## Examples
 
-### Running a Join operator query
+### Running a join operator query
 
-For this example, run a Join query on two tables using logs that look like:
+For this example, run a join query on two tables using logs that look like:
 
 ```
 starting stream from stream-2454
@@ -96,7 +96,7 @@ returns results similar to:
 
 ### Performance
 
-The join operator can consume significant processing time. Selectivity reduces the number of log messages that must be considered. To improve join operator performance, place the parse operators toward the start of the query expression, bringing the search anchors to the front of the search scope, as in this example:
+The join operator can consume significant processing time. Selectivity reduces the number of log messages that need to be considered. To improve join operator performance, place the parse operators toward the start of the query expression, bringing the search anchors to the front of the search scope, as in this example:
 
 ```sumo
 ("starting stream from" OR "starting search") | join
@@ -105,7 +105,7 @@ The join operator can consume significant processing time. Selectivity reduces t
 on t1.a = t2.c...
 ```
 
-### Using Join with a Diff operator
+### Using join with a diff operator
 
 Let’s say our logs look something like:
 
@@ -138,7 +138,7 @@ Produces results similar to:
 | 23456  | 20130513 | 23456  | 200    |
 | 23456  | 20130513 | 23456  | 20     |
 
-Adding a Diff operator, such as:
+Adding a diff operator, such as:
 
 ```sumo
 * | join
@@ -192,7 +192,7 @@ Assume you have a Join query, such as:
 on t1.a = t2.c
 ```
 
-After the Join statement, to use the T1.a and the T2.b fields in subsequent clauses, you'd instead refer to them as T1_a and T1_b. For example, to use the [fields operator](fields.md) to single out the T1.a and T2.b values, use the following query:
+After the join statement, to use the T1.a and the T2.b fields in subsequent clauses, you would instead refer to them as T1_a and T1_b. For example, to use the [fields operator](fields.md) to single out the T1.a and T2.b values, use the following query:
 
 ```sumo
 * | join

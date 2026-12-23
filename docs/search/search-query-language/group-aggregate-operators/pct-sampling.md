@@ -7,10 +7,10 @@ sidebar_label: pct_sampling
 
 The percent sampling function, `pct_sampling`, finds the percentile of a given field. Multiple `pct_sampling` functions can be included in one query.
 
-The `pct_sampling` function will return an approximate result for searches that produce large volumes of data.
+The `pct_sampling` function returns an approximate result for searches that produce large volumes of data.
 
 :::note
-To find the percentile, the function uses a sample of 1,000 messages. This may cause results to be slightly different for different queries when you may expect the results to be the same. 
+To find the percentile, the function uses a sample of 1,000 messages. This can cause results to be slightly different for different queries when you might expect the results to be the same. 
 :::
 
 ## Syntax
@@ -45,7 +45,7 @@ file*
 
 Running this query creates fields named `_filesize_pct_75` and `_filesize_pct_95`.
 
-A query can also take more multiple percent arguments, such as:
+A query can also take multiple percent arguments, such as:
 ```sumo
 | pct_sampling(q1_delay, 10, 20, 30, 40, 50, 60, 70, 80, 90)
 ```

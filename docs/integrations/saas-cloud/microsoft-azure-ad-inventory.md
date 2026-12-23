@@ -165,15 +165,15 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Users Overview
+### Users overview
 
 The **Microsoft Azure AD Inventory - Users Overview** dashboard provides a comprehensive security-focused view of user activities and demographics within your Azure AD environment. It tracks metrics such as office locations, job titles, preferred languages, and recent sign-in activity. By highlighting inactive users and displaying recent successful and unsuccessful sign-in attempts, the dashboard helps security teams identify potential unauthorized access, monitor user behavior, and enforce compliance with security policies. This tool is essential for maintaining a secure and well-governed Azure AD environment. <br/> <img src={useBaseUrl('img/integrations/saas-cloud/Microsoft-Azure-AD-Inventory-User-Overview.png')} alt="Microsoft Azure AD Inventory - Users Overview" />
 
-### Devices Overview
+### Devices overview
 
 The **Microsoft Azure AD Inventory - Devices Overview** dashboard offers a detailed analysis of your organization's device landscape, providing insights into total devices and categorizes devices by manufacturer, ownership, management type and many more. The dashboard highlights the top enrollment types and groups type and operating systems, enabling effective management and security monitoring devices by Profile of your device fleet. <br/> <img src={useBaseUrl('img/integrations/saas-cloud/Microsoft-Azure-AD-Inventory-Devices-Overview.png')} alt="Microsoft Azure AD Inventory - Devices Overview" />
 
-### Device Risk and Compliance
+### Device risk and compliance
 
 The **Microsoft Azure AD Inventory - Device Risk and Compliance** dashboard offers a detailed analysis of your organization's device risks, providing insights into non-compliant devices, and managed devices to monitor compliance and management status. It identifies rooted devices for security risks and then shows the trend of non-compliant and rooted devices over the time period to help enhance security and device management.<br/> <img src={useBaseUrl('img/integrations/saas-cloud/Microsoft-Azure-AD-Inventory-Device-Risk-And-Compliance.png')} alt="Microsoft Azure AD Inventory - Device Risk and Compliance" />
 
@@ -195,13 +195,13 @@ The Sumo Logic app for Microsoft Azure AD Inventory includes a comprehensive set
 | `Microsoft Azure AD Inventory - Device Not Managed` | This alert is fired if a device is not managed, flagging potential risks from unmonitored devices.|Critical | Count > 0 | 
 | `Microsoft Azure AD Inventory - Device Not Rooted` | This alert is fired if a device is not rooted, ensuring that all devices maintain security controls. | Critical | Count > 0 | 
 
-## Upgrading the Microsoft Azure AD Inventory app (Optional)
+## Upgrading the Microsoft Azure AD Inventory app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Azure AD Inventory app (Optional)
+## Uninstalling the Microsoft Azure AD Inventory app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -209,4 +209,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Azure AD Automation Service Integration](/docs/integrations/automation-integrations/azure-ad/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Azure AD Automation Service Integration](/docs/integrations/outbound/integrations-via-api/azure-ad/) to automate response actions directly from Cloud SOAR playbooks.

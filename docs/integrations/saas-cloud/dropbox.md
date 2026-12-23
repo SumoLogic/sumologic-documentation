@@ -152,25 +152,25 @@ The **Dropbox - Overview** dashboard provides valuable insights on the activitie
 
 Moreover, the dashboard provides an overview of all events related to internal and external sharing within the team, including the sharing of files and folders with external domains. Overall, this dashboard offers comprehensive information about the team's activity and facilitates efficient monitoring of various important events.<br/><img src={useBaseUrl('img/integrations/saas-cloud/dropbox-overview.png')} alt="Dropbox - Overview dashboard" width="900"/>
 
-### File Statistics
+### File statistics
 
 The **Dropbox - File Statistics** dashboard offers visibility into team members' file operations, including the most frequent file operations, geolocations of file operations, linked apps, and user activity. Additionally, it displays recent file operations along with associated assets.<br/><img src={useBaseUrl('img/integrations/saas-cloud/dropbox-file-statistics.png')} alt="Dropbox - File Statistics dashboard" width="900"/>
 
-### Logins, Devices & Sessions
+### Logins, devices & sessions
 
 The **Dropbox - Logins, Devices & Sessions** dashboard provides visibility into login geolocations, including risky countries, and displays a table view of successful device links. It also presents the distribution of team-linked and user-linked apps. Additionally, the dashboard lists users with frequent device IP changes and frequent failed login attempts to monitor for potential breaches.<br/><img src={useBaseUrl('img/integrations/saas-cloud/dropbox-logins-devices-sessions.png')} alt="Dropbox - Logins, Devices & Sessions dashboard" width="900"/>
 
-### Team Admin Actions
+### Team admin actions
 
 The **Dropbox - Team Admin Actions** dashboard displays the most frequent actions performed by administrators and provides a table view of the top active admins along with their respective countries. It also shows all recent admin activities for easy monitoring.<br/><img src={useBaseUrl('img/integrations/saas-cloud/dropbox-team-admin-actions.png')} alt="Dropbox - Team Admin Actions dashboard" width="900"/>
 
-## Upgrade/Downgrade the Dropbox app (Optional)
+## Upgrade/Downgrade the Dropbox app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Dropbox app (Optional)
+## Uninstalling the Dropbox app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -178,4 +178,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Dropbox Automation Service Integration](/docs/integrations/automation-integrations/dropbox/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Dropbox Automation Service Integration](/docs/integrations/outbound/integrations-via-api/dropbox/) to automate response actions directly from Cloud SOAR playbooks.

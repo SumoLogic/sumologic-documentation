@@ -28,8 +28,8 @@ The DocuSign provides a secure endpoint to receive customer event data from the
 
 **Prerequisites**
 
-To collect event data from the DocuSign Monitor, you must meet the following criteria:
-* **Administrator access to an organization**. To call the DocuSign Monitor endpoint, you must impersonate a user with administrator access to your organization.
+To collect event data from the DocuSign Monitor, you need to meet the following criteria:
+* **Administrator access to an organization**. To call the DocuSign Monitor endpoint, you need to impersonate a user with administrator access to your organization.
 * **Enable DocuSign Monitor**. [Enable DocuSign Monitor](https://developers.docusign.com/docs/monitor-api/how-to/enable-monitor/) for your organization to call the endpoint.
 * **Integration Key**. An integration key identifies your integration and links to its configuration values. [Create an integration key](https://developers.docusign.com/platform/configure-app/#how-to-get-an-integration-key)
 * **Redirect Uri**. The redirect URI is the URI (URL) to which DocuSign will redirect the browser after authentication. [Set a redirect URI](https://developers.docusign.com/platform/configure-app/#how-to-set-a-redirect-uri)
@@ -49,18 +49,18 @@ You'll need to provide your DocuSign User ID while creating the [DocuSign Cloud-
 
 #### App
 
-You must first create an app to get integration key and configure RSA Key Pair and Redirect URI. This key is required to get access token which will be used to authenticate DocuSign API. To create an app follow the steps below:
+You need to first create an app to get integration key and configure RSA Key Pair and Redirect URI. This key is required to get access token which will be used to authenticate DocuSign API. To create an app follow the steps below:
 
 1. Sign in to your **DocuSign** account.
 2. Go to the **My Apps & Keys** page. <br/> <img src={useBaseUrl('img/send-data/docusign-home.png')} alt="<docusign-home.png>" width="600" />
 3. Navigate to **ADD APP AND INTEGRATION KEY**. <br/> <img src={useBaseUrl('img/send-data/docusign-add-app-integration-key.png')} alt="<docusign-add-app-integration-key.png>" width="700" />
-4. Enter value for **App Name** in a dialog box, and click on **CREATE APP**. <br/> <img src={useBaseUrl('img/send-data/docusign-create-app.png')} alt="<docusign-create-app.png>" width="400" />
+4. Enter value for **App Name** in a dialog box, and click **CREATE APP**. <br/> <img src={useBaseUrl('img/send-data/docusign-create-app.png')} alt="<docusign-create-app.png>" width="400" />
 5. After creating your app, you'll be redirected to the app configuration page. Copy **Integration Key**. <br/> <img src={useBaseUrl('img/send-data/docusign-integration-key.png')} alt="<docusign-integration-key.png>" width="700" />
   :::note
   You'll need to provide your integration key while requesting [application consent](#app-consent) and creating the [DocuSign Cloud-to-Cloud Source](#setup).
   :::
 6. Leave **Authentication** settings as default as shown in below image. <br/> <img src={useBaseUrl('img/send-data/docusign-authetication.png')} alt="<docusign-integration-key.png>" width="400" />
-7. Click on **GENERATE RSA** under **Service Integration** to create new private and public key pair. <br/> <img src={useBaseUrl('img/send-data/docusign-generate-rsa.png')} alt="<docusign-generate-rsa.png>" width="450" />
+7. Click **GENERATE RSA** under **Service Integration** to create new private and public key pair. <br/> <img src={useBaseUrl('img/send-data/docusign-generate-rsa.png')} alt="<docusign-generate-rsa.png>" width="450" />
 8. Copy **Private Key** from dialog and close the dialog. <br/> <img src={useBaseUrl('img/send-data/docusign-private-key.png')} alt="<docusign-private-key.png>" width="400" />  
   :::note
   You'll need to provide RSA private key while creating the [DocuSign Cloud-to-Cloud Source](#setup).
@@ -71,7 +71,7 @@ You must first create an app to get integration key and configure RSA Key Pair a
   :::
 10. Click **SAVE** to finish new app configuration.
 
-#### App Consent
+#### App consent
 
 Once your app is created, you need consent to make API calls. To request application consent, follow the steps below:
 1. Copy the below URL based on your account environment in the browser and press enter. Replace **INTEGRATION_KEY** and **REDIRECT_URI** with the values you copied in steps 5 and 9 of the [App](#app) section, respectively.
@@ -81,22 +81,22 @@ Once your app is created, you need consent to make API calls. To request applica
 
 ### Source configuration
 
-When you create a DocuSign Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a DocuSign source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure the DocuSign source:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. On the Collectors page, click **Add Source** next to a Hosted Collector.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+2. On the Collectors page, find your hosted collector and click **Add Source**.
 3. Search for and select **DocuSign**.
-4. Enter a **Name** to display for the Source in the Sumo Logic web application. The description is optional.
-5. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+4. Enter a **Name** to display for the source in the Sumo Logic web application. The description is optional.
+5. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 6. (Optional) **Fields**. Click the **+Add Field** link to define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema it is ignored, known as dropped.
 7. In **DocuSign Environment**, choose the environment of your DocuSign account.
 8. In **User ID**, enter the User ID of your account. See [User ID](#user-id) section to help find your User ID.
 9. In **Integration Key**, enter the integration key you generated. See step 5 of [App](#app) section.
 10. In **RSA Private Key**, enter the rsa private key you generated. See step 8 of [App](#app) section.
-11. When you are finished configuring the Source, click **Save**.
+11. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the DocuSign source, consider installing the Sumo Logic app for [DocuSign](/docs/integrations/saas-cloud/docusign/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -116,7 +116,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -145,5 +145,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

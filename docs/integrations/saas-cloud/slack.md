@@ -291,7 +291,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Bots.png')} alt="Slack dashboards" />
 
-### App Overview
+### App overview
 The **Slack - App Overview** dashboard summarizes application activity across Slack, including installations, uninstalls, scope expansions, and approval statuses. It identifies high-risk or unapproved apps and highlights top-installed and unapproved user apps.  
 Use this dashboard to:
 * Track app installation and uninstallation trends across users.
@@ -300,7 +300,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-App-Overview.png')} alt="Slack dashboards" />
 
-### Audit Overview
+### Audit overview
 The **Slack - Audit Overview** dashboard provides visibility into every audited event across devices, browsers, and geographic locations. It details user actions, targets, and actor types to help identify unusual activity or compliance issues.  
 Use this dashboard to:
 * Review all audited events across users and workspaces.
@@ -309,7 +309,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Audit-Overview.png')} alt="Slack dashboards" />
 
-### Channel Audit
+### Channel audit
 The **Slack - Channel Audit** dashboard tracks the creation, deletion, and usage of channels, including activity distribution by privacy and category. It identifies the most active channels, creators, and guest participants.  
 Use this dashboard to:
 * Monitor overall channel creation and deletion activity.
@@ -318,7 +318,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Channel-Audit.png')} alt="Slack dashboards" />
 
-### Files Overview
+### Files overview
 The **Slack - Files Overview** dashboard monitors file events, including uploads, shares, deletions, and blocked downloads. It also tracks malicious file events and common file types shared across workspaces.  
 Use this dashboard to:
 * Detect unusual or potentially malicious file activity.
@@ -327,7 +327,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Files-Overview.png')} alt="Slack dashboards" />
 
-### User Authentication and Security
+### User authentication and security
 The **Slack - User Authentication and Security** dashboard displays all login and logout events, including successes and failures. It also tracks SAML configuration changes and access attempts from embargoed regions.  
 Use this dashboard to:
 * Monitor login success, failure, and logout patterns.
@@ -336,7 +336,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-User-Authentication-and-Security.png')} alt="Slack dashboards" />
 
-### User Overview
+### User overview
 The **Slack - User Overview** dashboard provides insight into user lifecycles and activity across the environment. It displays counts of total, deactivated, admin, and guest users, and tracks activity by workspace and enterprise.  
 Use this dashboard to:
 * Monitor active, inactive, and administrative users.
@@ -345,7 +345,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-User-Overview.png')} alt="Slack dashboards" />
 
-### Workspace Overview
+### Workspace overview
 The **Slack - Workspace Overview** dashboard presents key metrics and changes related to workspace lifecycle and configuration. It shows creation, deletion, migration, billing, and retention events as well as geographic audits.  
 Use this dashboard to:
 * Assess workspace creation and deletion trends.
@@ -354,7 +354,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Workspace-Overview.png')} alt="Slack dashboards" />
 
-### Workspace Security Overview
+### Workspace security overview
 The **Slack - Workspace Security Overview** dashboard tracks critical workspace-level security activities, including SSO and 2FA setting changes, embargoed access locations, and permission updates.  
 Use this dashboard to:
 * Monitor configuration changes affecting workspace security.
@@ -363,7 +363,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Workspace-Security-Overview.png')} alt="Slack dashboards" />
 
-### Access Overview
+### Access overview
 The **Slack - Access Overview** dashboard analyzes how users connect to Slack—by device, platform, browser, or ISP—and visualizes usage trends and geographic access points.  
 Use this dashboard to:
 * Monitor where and how users access Slack.
@@ -372,7 +372,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Access-Overview.png')} alt="Slack dashboards" />
 
-### Access Security Overview
+### Access security overview
 The **Slack - Access Security Overview** dashboard highlights security threats tied to Slack access. It categorizes threats by actor, location, and confidence level, while tracking suspicious cross-device or embargoed logins.  
 Use this dashboard to:
 * Identify access-related threats and their sources.
@@ -381,7 +381,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Access-Security-Overview.png')} alt="Slack dashboards" />
 
-### Public Channels
+### Public channels
 The **Slack - Public Channels** dashboard tracks engagement and file activity within public channels. It identifies active and inactive channels and highlights those with the most attachments and shared files.  
 Use this dashboard to:
 * Monitor overall public channel activity and participation.
@@ -390,7 +390,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Slack-Public-Channels.png')} alt="Slack dashboards" />
 
-### Public Messages
+### Public messages
 The **Slack - Public Messages** dashboard provides visibility into message and file-sharing activity within public channels. It includes statistics on message volumes, attachments, and file types, along with detailed message and file metadata.  
 Use this dashboard to:
 * Track message and attachment activity across public channels.
@@ -416,13 +416,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Slack - Multiple Device Access Activity Detected` | This alert is triggered when a Slack user account is accessed from multiple devices within a short time window, suggesting possible credential sharing or account compromise. | Count > 0 | Count < = 0 |
 | `Slack - Repeated Failed Login or Logout Activity Detected` | This alert is triggered when repeated failed login or logout attempts occur on a Slack user account, indicating potential brute-force or credential-stuffing attacks. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Slack app (Optional)
+## Upgrade/Downgrade the Slack app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Slack app (Optional)
+## Uninstalling the Slack app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -430,4 +430,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Slack Automation Service Integration](/docs/integrations/automation-integrations/slack/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Slack Automation Service Integration](/docs/integrations/outbound/integrations-via-api/slack/) to automate response actions directly from Cloud SOAR playbooks.

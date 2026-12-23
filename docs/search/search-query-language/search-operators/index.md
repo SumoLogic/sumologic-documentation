@@ -12,7 +12,7 @@ Search operators process data in meaningful ways and provide logic to queries. T
 
 <MobotCallout/>
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper">
 <div className="box smallbox card">
@@ -54,7 +54,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/search-query-language/search-operators/bin')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>bin</h4></a>
-  <p>The `bin` operator assigns output results to user defined bins.</p>
+  <p>The `bin` operator assigns output results to user-defined bins.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -84,7 +84,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/search-query-language/search-operators/contains')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>contains</h4></a>
-  <p>The `contains` operator compares string values of two parsed fields and returns a boolean result based on whether the second field's value exists in the first.</p>
+  <p>The `contains` operator compares string values of two parsed fields and returns a Boolean result based on whether the second field's value exists in the first.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -192,7 +192,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/search-query-language/search-operators/isnull-isempty-isblank')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>isNull, isEmpty, isBlank</h4></a>
-      <p>The `isNull` operator checks a string and returns a boolean value, `isEmpty` if a string contains no characters, and `isBlank` if a string contains no characters, is only whitespace, and is null.</p>
+      <p>The `isNull` operator checks a string and returns a Boolean value, `isEmpty` if a string contains no characters, and `isBlank` if a string contains no characters, is only whitespace, and is null.</p>
       </div>
     </div>
     <div className="box smallbox card">
@@ -204,7 +204,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/search-query-language/search-operators/isprivateip')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>isPrivateIP</h4></a>
-      <p>The `isPrivateIP` operator checks if an IPv4 address is private and returns a boolean.</p>
+      <p>The `isPrivateIP` operator checks if an IPv4 address is private and returns a Boolean.</p>
       </div>
     </div>
     <div className="box smallbox card">
@@ -258,7 +258,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/search-query-language/search-operators/lookup')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>lookup</h4></a>
-      <p>The `lookup` operator returns one or more fields from a lookup table hosted by Sumo Logic and add the fields to the log messages returned by your query.</p>
+      <p>The `lookup` operator returns one or more fields from a lookup table hosted by Sumo Logic and adds the fields to the log messages returned by your query.</p>
       </div>
     </div>
         <div className="box smallbox card">
@@ -270,7 +270,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/lookupcontains')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>lookupContains</h4></a>
-          <p>Use the `lookupContains` operator to determine whether a key exists in a lookup table. It will return a boolean value.</p>
+          <p>Use the `lookupContains` operator to determine whether a key exists in a lookup table. It returns a Boolean value.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -312,7 +312,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/predict')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>predict</h4></a>
-          <p>The `predict` operator ses a series of time-stamped numerical values to predict future values.</p>
+          <p>The `predict` operator uses a series of time-stamped numerical values to predict future values.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -348,13 +348,13 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/save')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>save</h4></a>
-          <p>The `save` operator allows you to save the results of a query to a lookup table you've already created.</p>
+          <p>The `save` operator allows you to save the results of a query to a lookup table you have already created.</p>
           </div>
         </div>
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/save-classic')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>save (Classic)</h4></a>
-          <p>The `save` (classic) operator works with the classic Lookup Tables feature.</p>
+          <p>The `save` (classic) operator works with the classic lookup tables feature.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -408,19 +408,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/tolowercase-touppercase')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>toLowerCase, toUpperCase</h4></a>
-          <p>The `toLowerCase` operator takes a string and converts it to all lower case letters.</p>
-          </div>
-        </div>
-        <div className="box smallbox card">
-          <div className="container">
-          <a href={useBaseUrl('docs/search/search-query-language/search-operators/top')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>top</h4></a>
-          <p>Use the `top` operator with the sort operator to reduce the number of sorted results returned.</p>
-          </div>
-        </div>
-        <div className="box smallbox card">
-          <div className="container">
-          <a href={useBaseUrl('docs/search/search-query-language/search-operators/topk')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>topk</h4></a>
-          <p>The `topk` operator allows you to select the top values from fields and group them by fields.</p>
+          <p>The `toLowerCase` operator takes a string and converts it to all lowercase letters.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -432,7 +420,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/tourl')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>tourl</h4></a>
-          <p>The `tourl` operator provides you the ability to assign a short name that describes the URL.</p>
+          <p>The `tourl` operator lets you assign a short name that describes the URL.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -444,7 +432,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/transpose')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>transpose</h4></a>
-          <p>Similar to a Pivot Table in Excel, the `transpose` operator allows you to take a list and turn it into a table in the Aggregates tab.</p>
+          <p>Similar to a pivot table in Excel, the `transpose` operator allows you to take a list and turn it into a table in the Aggregates tab.</p>
           </div>
         </div>
         <div className="box smallbox card">
@@ -468,7 +456,7 @@ In this section, we'll introduce the following concepts:
         <div className="box smallbox card">
           <div className="container">
           <a href={useBaseUrl('docs/search/search-query-language/search-operators/where')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="40"/><h4>where()</h4></a>
-          <p>The `where` operator allows you to filter results based on a boolean expression.</p>
+          <p>The `where` operator allows you to filter results based on a Boolean expression.</p>
           </div>
         </div>
 </div>

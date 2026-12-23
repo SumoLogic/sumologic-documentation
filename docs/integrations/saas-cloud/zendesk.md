@@ -106,13 +106,13 @@ The Zendesk Monitors serve as a security tool, concentrating on observing essent
 | `Zendesk - Audits from Risky Locations` | This alert is triggered when audit events, such as user actions or configuration changes are performed from geographical locations identified as high-risk. These risky locations may correlate with regions known for cyberattacks or unauthorized activity, making it crucial to investigate these events for potential security risks. | Critical | Count > 0 | 
 | `Zendesk - Impossible Login Events` | This alert notifies you of login attempts that are classified as *impossible*. This could mean logins from multiple geographically distant locations within a short time frame or logins from suspicious devices. Impossible login events often signal a compromise in account security, warranting immediate investigation to ensure no unauthorized access has occurred | Critical | Count > 0|
 
-## Upgrading the Zendesk app (Optional)
+## Upgrading the Zendesk app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Zendesk app (Optional)
+## Uninstalling the Zendesk app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -120,4 +120,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Zendesk Automation Service Integration](/docs/integrations/automation-integrations/zendesk/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Zendesk Automation Service Integration](/docs/integrations/outbound/integrations-via-api/zendesk/) to automate response actions directly from Cloud SOAR playbooks.

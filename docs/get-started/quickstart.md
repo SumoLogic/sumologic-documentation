@@ -30,6 +30,7 @@ import SumoAcademy from '../reuse/sumo-logic-academy.md';
 * **Self-paced**:
     * [Fundamentals Self-Paced](https://learn.sumologic.com/fundamentals-self-paced)
     * [Micro lessons](https://www.sumologic.com/learn/training?_certifications=fundamentals#section-5)
+    * [Hands on with Mobot and DojoAI](https://learn.sumologic.com/hands-on-with-mobot-and-dojo-ai)
 * **Instructor-led virtual classes**: 
     * [Certifications: Fundamentals](https://www.sumologic.com/learn/training?_certifications=fundamentals#section-2)
     * [Welcome Webinar Resources](https://learn.sumologic.com/welcome-webinar-resources) (To access, first sign in to our [learning portal](/docs/get-started/training-certification-faq/#how-do-i-access-the-learning-portal).)
@@ -109,7 +110,7 @@ OpenTelemetry is our preferred collector unless you're configuring security data
 #### Installed and Hosted Collector
 
 1. Sign in to Sumo Logic.
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the search bar at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Select **Add Collector**.<br/><img src={useBaseUrl('img/get-started/WTS_Collector_page.png')} alt="Add Collector" />
 1. Choose from our [Hosted Collector](/docs/send-data/hosted-collectors) (web-hosted) or [Installed Collector](/docs/send-data/installed-collectors) (locally installed on your machine).
 
@@ -132,6 +133,8 @@ Once your data is available in Sumo Logic, you and your colleagues can search yo
 
 You can start a log search, metrics search, or live tail from the Sumo Logic Home page by clicking the respective icon. For walkthrough instructions on how to create a query and parse the messages, see [About Search Basics](/docs/search/get-started-with-search/search-basics/about-search-basics/).
 
+You can also ask [Mobot](/docs/dojo-ai/mobot) about your log data in plain language, without writing a query. To open it, click the **Ask Mobot** tile on the Home page.
+
 ## Step 3: Monitor and troubleshoot your environment
 
 Not sure how to use your data to monitor and and troubleshoot your environment? Sumo Logic offers a variety of Apps with predefined queries and visualizations that help you get up and running quickly.
@@ -147,6 +150,10 @@ You can **browse our library of available apps** by selecting **App Catalog**, t
 You can **view your data with predefined searches and dashboards** that facilitate monitoring and troubleshooting. For more information, see [Get Started with Metrics](/docs/metrics/introduction/get-started-metrics/).
 
 <img src={useBaseUrl('img/get-started/WTS_View-Dashboards.png')} alt="View dashboards" style={{border: '1px solid gray'}} width="800" />
+
+### Mobot and DojoAI agents
+
+You can [create a logs monitor with Mobot](/docs/alerts/monitors/create-monitor-with-mobot) by describing it in plain language. For monitor alerts, the [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) investigates the problem, and you can review its findings on the alert's **AI Investigation** tab.
 
 ## Step 4: Share your findings with your team
 

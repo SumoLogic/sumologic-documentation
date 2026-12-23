@@ -78,7 +78,7 @@ Learn how to use the Metrics Browser to build metric queries.
 
 To build a query with Metrics Browser:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Metrics > Metrics Search**. You can also click the **Go To...** menu at the top of the screen and select **Metrics Search**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Metrics**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Metrics > Metrics Search**. You can also use the search bar at the top of the screen and enter **Metrics Search**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Metrics**. 
 1. The Metrics Search page opens. Click the **Browser** button.<img src={useBaseUrl('img/metrics/metrics-browser-button.png')} alt="Browser button" style={{border: '1px solid gray'}} width="800" /><br/>The **Metrics Browser** dropdown displays the available metrics and filters, with the top values for each. <img src={useBaseUrl('img/metrics/metrics-browser-dropdown.png')} alt="Metrics Browser dropdown" style={{border: '1px solid gray'}} width="800" />
 1. Select **metric** in the left menu. Then select a metric value from the provided list of top values, or use the search bar. <img src={useBaseUrl('img/metrics/metrics-browser-select-a-metric.png')} alt="Select a metric in Metrics Browser" style={{border: '1px solid gray'}} width="800" /><br/>When you select a metric value, it is added to the **Metric** part of your query.<img src={useBaseUrl('img/metrics/metrics-browser-metric-field-filled-in.png')} alt="Metric filled in" style={{border: '1px solid gray'}} width="800" />
 1. Select a filter from the left panel or use the search bar to locate one. When you choose a filter, only the values relevant to the selected metric are displayed. Next, select a value from the list of available values, or use the search bar to quickly find a specific value.<img src={useBaseUrl('img/metrics/metrics-browser-select-a-filter.png')} alt="Select a filter" style={{border: '1px solid gray'}} width="800" /><br/>When you select a filter value, it is added to the **Filters** part of your query. <br/><img src={useBaseUrl('img/metrics/metrics-browser-filter-field-filled-in.png')} alt="Filter filled in" style={{border: '1px solid gray'}} width="800" />
@@ -90,7 +90,7 @@ For a single metrics query row, Sumo Logic limits the number of input time serie
 
 ## Create a metric query
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Metrics > Metrics Search**. You can also click the **Go To...** menu at the top of the screen and select **Metrics Search**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Metrics**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Metrics > Metrics Search**. You can also use the search bar at the top of the screen and enter **Metrics Search**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Metrics**. 
 1. The Metrics Search page opens. Click the **Metric** field. A list of metrics appears. You can scroll through the list, or begin typing to dynamically narrow the list. Click the desired metric.
 
     <img src={useBaseUrl('img/metrics/click-in-metrici-area.png')} alt="Select metric" style={{border: '1px solid gray'}} width="800" />

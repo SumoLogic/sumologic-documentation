@@ -162,6 +162,35 @@ jobs:
           printf '%s\0' "${FILES[@]}" | xargs -0 codespell \
             --skip="*.svg,*.js,*.map,*.css,*.scss" \
             --ignore-words-list="aks,atleast,cros,ddress,delink,fiel,ist,nd,ot,pullrequest,ser,shttp,wast,fo,seldomly,delt,cruzer,plack,secur,te,nginx,Nginx,notin"
+  check-screenshots:
+    name: screenshot guidance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install pillow numpy --quiet
+      # Style guide "Don't" examples (img/contributing/*-no.*) are bad on purpose, so skip them.
+      - name: Check added and changed screenshots
+        shell: bash
+        run: |
+          FILES=()
+          while IFS= read -r -d '' file; do
+            FILES+=("$file")
+          done < <(
+            git diff --name-only --diff-filter=AM -z origin/main...HEAD -- static/img |
+            grep -ziE '\.(png|jpe?g|webp)$' |
+            grep -zvE '^static/img/contributing/[^/]*-no\.(png|jpe?g|webp)$' || true
+          )
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "No added or changed images; skipping."
+            exit 0
+          fi
+          python3 .github/scripts/check_screenshots.py --strict "${FILES[@]}"
   check-merge-window:
     name: merge window
     runs-on: ubuntu-latest

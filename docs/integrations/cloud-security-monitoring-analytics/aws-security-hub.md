@@ -11,11 +11,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 The Sumo Logic AWS Security Hub app is designed to extract key findings from the AWS Security Hub, which is designed to centrally view and manage security alerts and automate security checks. The additional level of analysis within these dashboards surfaces the most relevant findings and takes a focused approach to improve overall security posture. Finding types and severity levels act as leading indicators for security engineers to go into security incidents with the most relevant technical details to address active threats.
 
-## Collecting Findings
+## Collecting findings
 
 To set up Collection, follow the instructions provided at [Collect findings for the AWS Security Hub App](/docs/integrations/amazon-aws/security-hub.md).
 
-## Installing the AWS Security Hub App
+## Installing the AWS Security Hub app
 
 Now that you've set up ingested and collected findings for AWS Security Hub, you can install the Sumo Logic App for AWS Security Hub and use the preconfigured searches and [Dashboards](#viewing-aws-security-hub-dashboards) that provide insight into your data.
 
@@ -35,7 +35,7 @@ See the overview of Security Hub findings broken down by severity. Filters are a
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/AWS-Security-Hub-Security-Monitoring-Overview.png')} alt="AWS Security Hub dashboards" />
 
 
-#### Findings Summary
+#### Findings summary
 
 **All Security Findings**. See the count of total findings of the last 24 hours by default or the dashboard time window setting.
 
@@ -44,7 +44,7 @@ See the overview of Security Hub findings broken down by severity. Filters are a
 **Last 20 Findings**. Provides a table detailing the 20 most recent findings.
 
 
-#### Critical, High, Medium, Low Severity Findings
+#### Critical, high, medium, low severity findings
 
 All panels for Critical, High, Medium, and Low Severity findings are the same. The only difference is filtering based on the listed severity level.
 
@@ -62,7 +62,7 @@ See the overview of Security Hub findings broken down by compliance status. Filt
 <img src={useBaseUrl('img/integrations/cloud-security-monitoring-analytics/AWS-Security-Hub-Security-Analytics-Compliance.png')} alt="AWS Security Hub dashboards" />
 
 
-#### Findings Summary
+#### Findings summary
 
 **All Compliance Findings**. See the count of total findings of the last 24 hours by default or the dashboard time window setting.
 
@@ -71,7 +71,7 @@ See the overview of Security Hub findings broken down by compliance status. Filt
 **Last 20 Compliance Findings**. Provides a table detailing the 20 most recent findings.
 
 
-#### Failed, Warning, Not Available, Success, and Passed Findings.  
+#### Failed, warning, not available, success, and passed findings.  
 
 All panels for each section of findings are the same. The only difference is filtering based on the compliance status.
 

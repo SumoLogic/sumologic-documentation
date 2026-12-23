@@ -11,7 +11,7 @@ Amazon Security Lake source provides a web services interface that can be used t
 
 This makes AWS log setup relatively easy. In addition, the data available from various AWS services is in the OCSF format, making it simple to parse and correlate across different sources.
 
-## Configure Amazon Security Lake Setup
+## Configure Amazon Security Lake setup
 
 ### Step 1. Grant Sumo Logic access to Amazon Security Lake console
 
@@ -43,37 +43,37 @@ To create a subscriber in Amazon Security Lake Console, follow the steps below:
    * **Subscription endpoint**. Add the sample endpoint value for now as follows: https://collectors.sumologic.com. Note that this value will be edited in later steps.
    * **HTTPS key name** (Optional). Name of the server certificate that is used to authenticate the subscriber's connection to the AWS Security Lake.
    * **HTTPS key value**(Optional). Actual value or password associated with the key. <br/><img src={useBaseUrl('img/send-data/notifications.png')} alt="Notifications" width="800"/>
-1. You can either choose to create a new service role and use it, if you haven't created one before, or you can opt to use an existing service role and select the appropriate role name. <br/> <img src={useBaseUrl('img/send-data/servicerole.png')} alt="Service role" width="800"/>
+1. You can either choose to create a new service role and use it, if you have not created one before, or you can opt to use an existing service role and select the appropriate role name. <br/> <img src={useBaseUrl('img/send-data/servicerole.png')} alt="Service role" width="800"/>
 1. Click **Create**. A new subscriber will be created.
 1. Navigate to the Subscribers tab on the left and select the recently created Subscriber.
 1. Copy and secure the AWS Role ID of the subscriber, you'll need it in later steps. <br/> <img src={useBaseUrl('img/send-data/aws-role-id.png')} alt="AWS role ID" width="600"/>
 
-You're all set to add a new Amazon Security Lake Source to your Sumo Logic account.
+You're all set to add a new Amazon Security Lake source to your Sumo Logic account.
 
-### Step 3. Create Amazon Security Lake Source in Sumo Logic
+### Step 3. Create Amazon Security Lake source in Sumo Logic
 
-When you create an Amazon Security Lake source, you add it to a Hosted Collector. Before creating the source, identify the Hosted Collector you want to use from the existing ones or create a new Hosted Collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an Amazon Security Lake source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use from the existing ones or create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To create an Amazon Security Lake Source, follow the steps below:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the **Collectors page** click **Add Source** next to a Hosted Collector.
-1. Select an existing Hosted Collector or the one you have just created.
+To create an Amazon Security Lake source, follow the steps below:
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. On the **Collectors page** find your hosted collector and click **Add Source**.
+1. Select an existing hosted collector or the one you have just created.
 1. Select **Amazon Security Lake**. <br/><img src={useBaseUrl('img/send-data/aws-security-lake.png')} alt="AWS Security Lake" width="900"/>
 1. Enter a name for the new **Source**. The **Description** is optional.
 1. In the **Source Category**, enter any string to tag the output collected from this distinct source. (Category metadata is stored in a searchable field called **_sourceCategory**).
 7. In **Fields**. Click the **+Add Field** link to add custom log metadata fields.
 8. Enter the required fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a checkmark shows up when a field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point shows up when the field doesn't exist or is disabled in the **Fields table schema**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point shows up when the field does not exist or is disabled in the **Fields table schema**.
     :::important
     In this case, an option to automatically add or enable the nonexistent fields to the **Fields table schema** is provided. If a field is sent to Sumo Logic that does not exist in the **Fields table schema** or is disabled, it will be ignored and known as dropped field.
     :::
 1. In **Role ARN**: Paste the AWS Role ID from your Amazon Security Lake console, see above [Step 2.11](#step-2-set-up-subscriber-in-amazon-security-lake-console).<br/><img src={useBaseUrl('img/send-data/role-arn-id.png')} alt="Role ARN ID" width="400"/>
 1. Click **Save**. A pop-up will appear with the subscription endpoint. <br/> <img src={useBaseUrl('img/send-data/subscription-endpoint.png')} alt="Subscription endpoint" width="400"/>
     :::note
-    Remember to copy and secure the subscription endpoint. If you closed the window and could not copy the URL, do not worry. Click on the **Edit** button under the list of sources and copy the URL.
+    Remember to copy and secure the subscription endpoint. If you closed the window and could not copy the URL, do not worry. Click the **Edit** button under the list of sources and copy the URL.
     :::
-1. Optional: You can create any **Processing Rules** that you want for the Source. For more information, see [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
+1. Optional: You can create any **Processing Rules** that you want for the source. For more information, see [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
 
 The next step is to update your Amazon Security Lake subscriber to fill in the subscriber endpoint on the Subscribers page.
 

@@ -9,7 +9,7 @@ import CodeBlock from '@theme/CodeBlock';
 import ForwardToSiem from '/docs/reuse/forward-to-siem.md';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-With our Universal Connector cloud source, you can collect log data from vendor APIs with a modular configuration. This source lets Sumo Logic expand configuration modules over time, improving compatibility with vendor APIs, while acknowledging that complex APIs will still require a dedicated cloud source and won't be compatible with this source.
+With our Universal Connector cloud source, you can collect log data from vendor APIs with a modular configuration. This source lets Sumo Logic expand configuration modules over time, improving compatibility with vendor APIs, while acknowledging that complex APIs will still require a dedicated cloud source and will not be compatible with this source.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Follow the sections below to gather the required vendor information and set up t
 You need to gather various information from the third-party vendor to configure log data collection from their API using this source. Our goal is to support common ways to expose API functionality to retrieve log data, but we recognize we cannot support every feature. We recommend gathering all of the requirements listed below.
 
 :::info
-If you can't configure the source to support your vendor API, you can request that we add features to support it or build a dedicated source integration, if needed.
+If you cannot configure the source to support your vendor API, you can request that we add features to support it or build a dedicated source integration, if needed.
 :::
 
 1. Locate the vendor's API docs describing the API.
@@ -38,18 +38,18 @@ If you can't configure the source to support your vendor API, you can request th
 
 ## Source configuration
 
-When you create a Universal Connector Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use, or create a new one. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Universal Connector source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use, or create a new one. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection**, select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection**, select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Universal Connector**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Parser path**. If **Forward to SIEM** option is selected, provide a [parser path](https://github.com/SumoLogic/cloud-siem-content-catalog/blob/master/parsers/README.md).
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and value.
    - <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   - <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but doesn't exist in the Fields schema, it's ignored (dropped).
+   - <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but does not exist in the Fields schema, it's ignored (dropped).
 1. **Configuration Sections**. Expand each section to learn more about the available configuration options.
 <details>
   <summary>Authentication Configuration</summary>
@@ -63,7 +63,7 @@ Basic is the default value. Select this authentication option if the vendor API 
 - **Basic HTTP Username**. Enter the Username to access the vendor API.
 - **Basic HTTP Password**. Enter the Password to access the vendor API.
 
-#### API Key
+#### API key
 
 Select this authentication option if the vendor API requires a static API key.
 
@@ -80,15 +80,15 @@ Select this authentication option if the vendor API requires bearer authenticati
 
 - **Bearer Token**. Your secret API key credentials.
 
-#### OAuth 2.0 Client Credentials
+#### OAuth 2.0 client credentials
 
-Select this authentication option if the vendor API allows [OAuth 2 Client Credentials Grant Type](https://oauth.net/2/grant-types/client-credentials/) as a form of authentication. Please be aware that this is specifically for APIs that support the `Client Credentials` grant type and NOT any other form of OAuth grant type.
+Select this authentication option if the vendor API allows [OAuth 2 Client Credentials Grant Type](https://oauth.net/2/grant-types/client-credentials/) as a form of authentication. Be aware that this is specifically for APIs that support the `Client Credentials` grant type and NOT any other form of OAuth grant type.
 
-You must provide your API `Client ID`, `Client Secret`, and the `OAuth Token URL` as required fields.
+You need to provide your API `Client ID`, `Client Secret`, and the `OAuth Token URL` as required fields.
 
 Optionally, if the vendor API requires it, you can provide one or more `Scopes` and additional HTTP request parameters when we request the token at the `OAuth Token URL`. Refer to the vendor's API docs to obtain the token URL and any other scope information the vendor requires.
 
-#### No Auth
+#### No auth
 
 Select this authentication option if the vendor API does not require authentication.
 
@@ -123,7 +123,7 @@ Invalid examples:
 - `http://acme.org/api/v1/auditLogs` Insecure HTTP protocol not allowed
 - `https://acme.org/api/v1/auditLogs?limit=100` Do not include URL parameters
 
-#### Request Headers
+#### Request headers
 
 Include any HTTP request headers the vendor API requires. The key names are static text, but you can use our [variables feature](#dynamic-values-variables) to make the values dynamic.
 
@@ -133,7 +133,7 @@ Include any HTTP request headers the vendor API requires. The key names are stat
 | `Accept-Encoding`  | `gzip`                       |
 | `User-Agent`       | `Vendor Required Agent Name` |
 
-#### Request Parameters
+#### Request parameters
 
 Include any URL query parameters the vendor API requires. The key names are static text, but you can use our [variables feature](#dynamic-values-variables) to make the values dynamic.
 
@@ -146,7 +146,7 @@ Include any URL query parameters the vendor API requires. The key names are stat
 Examples URL-encoded:
 `?limit=100&since=2024-02-01T08:15:00Z&until=2024-02-01T08:20:00Z`
 
-#### Request Body
+#### Request body
 
 This is optional and only used if the HTTP `POST` method is configured above. Use this field to include any information in the HTTP request body. The data included in this field can access our [dynamic values](#dynamic-values-variables).
 
@@ -157,7 +157,7 @@ This is optional and only used if the HTTP `POST` method is configured above. Us
   <div>
   The source needs a way to keep track of its progress to prevent data loss and duplication. Select the progression type and configure the details.
 
-#### Time Window
+#### Time window
 
 The source will provide start and end timestamps for you to [dynamically](#dynamic-values-variables) use in your HTTP request. The window will only move forward if no errors are raised when collecting logs from the vendor API for the current window.
 
@@ -184,13 +184,13 @@ Use this option when the vendor API returns a JSON document with an array of log
 
 The source follows the [JSON Path standard defined here](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html).
 
-**Logs JPath**. Provide the JSON Path to the array of individual logs you want to ingest into Sumo Logic, starting at the root of the JSON response. This path must point to an array.
+**Logs JPath**. Provide the JSON Path to the array of individual logs you want to ingest into Sumo Logic, starting at the root of the JSON response. This path needs to point to an array.
 
 **Timestamp JPath**. Provide the JPath to the log timestamp, starting within an individual log. The source will use the current time if this field is not populated.
 
 **Timestamp Format**. Provide the timestamp format the logs use in the Go programming language format. [See our time formatting section for more details](#timestamp-formatting).
 
-**Time Value Regex (Optional)**. Use this field only when you need to extract the timestamp from a wrapper format. Provide a regular expression that extracts the timestamp value from a log entry when the timestamp is embedded within a complex string format. This expression must include at least one capture group. If you define multiple capture groups, only the first capture group will be used. Ensure the regular expression is valid, as invalid expressions will cause the source to return a `failed to validate data processor configs` error.
+**Time Value Regex (Optional)**. Use this field only when you need to extract the timestamp from a wrapper format. Provide a regular expression that extracts the timestamp value from a log entry when the timestamp is embedded within a complex string format. This expression needs to include at least one capture group. If you define multiple capture groups, only the first capture group will be used. Ensure the regular expression is valid, as invalid expressions will cause the source to return a `failed to validate data processor configs` error.
 
 **JSON with JPath Examples**
 
@@ -280,24 +280,24 @@ The source follows the [JSON Path standard defined here](https://www.ietf.org/ar
   <div>
   Select how the source should handle pagination.
 
-#### RFC 8288 Link Headers
+#### RFC 8288 link headers
 
 Use this type of pagination if the vendor API provides a next URL in the response in the format `<URL>; rel="next"` outlined in [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288). Choose where in the vendor API response to provide this next link.
 
 **Headers**. The source will scan all `Link` HTTP response headers from the vendor API and find the next URL in the described format.
 
-**Body**. The source expects a JSON response body, and you must provide the **Next Page URL JPath** as part of this configuration, pointing the source to the location of the next link. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
+**Body**. The source expects a JSON response body, and you need to provide the **Next Page URL JPath** as part of this configuration, pointing the source to the location of the next link. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
-#### Continuation Token
+#### Continuation token
 
 Use this type of pagination if the vendor API provides a continuation token in the header or the response body. This pagination continues until the API returns an empty string for the continuation token. Choose whether the vendor API uses the continuation token in the HTTP request **Headers** or **Parameters**, and customize the key names if needed.
 
 **Headers**. The source will search the vendor API response headers for a provided key to locate the continuation token.
 
-**Body**. The source expects a JSON response body, and you must provide the **Next Page Continuation Token JPath** as part of this configuration, directing the source to the continuation token's location. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
+**Body**. The source expects a JSON response body, and you need to provide the **Next Page Continuation Token JPath** as part of this configuration, directing the source to the continuation token's location. [JPath](https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html) is the standard the source uses.
 
 
-#### Numeric Offset
+#### Numeric offset
 
 Use this type of pagination if the vendor API uses a numeric limit and offset value to paginate through the data. This pagination will keep paginating (increasing the offset) until the API returns fewer results than the limit value. You can use the limit/offset key names in the HTTP request **Headers** or **Parameters**, and you can customize the key names if needed.
 
@@ -308,7 +308,7 @@ Here is an example of pagination using the values as parameters:
 1. `api/v1/events?offset=200&limit=100`
 1. `api/v1/events?offset=300&limit=100`
 
-#### Page Based
+#### Page based
 
 Use this type of pagination if the vendor API uses a numeric pageSize and pageNumber to paginate through the data. This pagination continues (by increasing the pageNumber) until the API returns fewer results than the pageSize. You can use the pageSize/pageNumber key names in the HTTP request **Headers** or **Parameters**, and customize the key names if required. You can also specify the initial pageNumber supported by the vendor.
 
@@ -318,7 +318,7 @@ Here is an example of pagination using values as parameters:
 1. `api/v1/events?pageNumber=2&pageSize=100`
 1. `api/v1/events?pageNumber=3&pageSize=100`
 
-#### GraphQL Cursor
+#### GraphQL cursor
 
 Use this type of pagination if the vendor API returns a **cursor** (an opaque string) in each response to identify the next page, and a **boolean flag** indicating whether more pages exist. This pattern is common in GraphQL APIs — many follow the [Relay cursor pagination specification](https://relay.dev/graphql/connections.htm), but the field names for the boolean and cursor vary by API.
 
@@ -377,8 +377,8 @@ The client automatically handles HTTP 429 responses that include the [Retry-Afte
 
   </div>
 </details>
-10. (Optional) **Polling Interval**. Set how frequently to poll for new data. It must be between 5 minutes and 48 hours
-11. When you are finished configuring the Source, click **Save**.
+10. (Optional) **Polling Interval**. Set how frequently to poll for new data. It needs to be between 5 minutes and 48 hours
+11. When you are finished configuring the source, click **Save**.
 
 ## JSON schema
 
@@ -481,7 +481,7 @@ Here are some syntax examples calling functions with and without arguments:
 
 ### WindowStartUTC
 
-This variable returns the `start timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific timezone.
+This variable returns the `start timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific time zone.
 
 This function requires a timestamp format as a single argument. See the [Timestamp formatting](#timestamp-formatting) section for more information on formatting the timestamp.
 
@@ -500,7 +500,7 @@ This function requires a timestamp format as a single argument. See the [Timesta
 
 ### WindowStartLocation
 
-This variable is the same as [WindowStartUTC](#windowstartutc) except it has an additional argument to specify the timezone location.
+This variable is the same as [WindowStartUTC](#windowstartutc) except it has an additional argument to specify the time zone location.
 
 :::sumo[Best Practice]
 We strongly recommend using `WindowStartUTC` instead of `WindowStartLocation`. Most vendors support and expect UTC timestamps when using their APIs.
@@ -523,7 +523,7 @@ Refer to the [TZ identifier](https://en.wikipedia.org/wiki/List_of_tz_database_t
 
 ### WindowEndUTC
 
-This variable returns the `end timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific timezone.
+This variable returns the `end timestamp` of the source window when the source is configured to use the `Time Window` progression. The timestamp always uses `UTC` and never adjusts for a specific time zone.
 
 This variable requires a timestamp format as a single argument. Refer to the [Timestamp formatting](#timestamp-formatting) section for more information on formatting the timestamp.
 
@@ -546,7 +546,7 @@ This variable requires a timestamp format as a single argument. Refer to the [Ti
 
 ### WindowEndLocation
 
-This variable is the same as [WindowEndUTC](#windowendutc) except it has an additional argument to specify the timezone location.
+This variable is the same as [WindowEndUTC](#windowendutc) except it has an additional argument to specify the time zone location.
 
 :::sumo[Best Practice]
 We strongly recommend using `WindowEndUTC` instead of `WindowEndLocation`. Most vendors support and expect UTC timestamps when using their APIs.
@@ -640,7 +640,7 @@ These errors indicate that the endpoint configuration is not set up correctly. V
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::
 
 ### What if I want to query multiple HTTP endpoints?
@@ -653,7 +653,7 @@ No, this source only collects the data. You can use the Sumo Logic platform feat
 If you leave the time parsing configuration blank, it will cause the source to use current time for the collected logs. Be sure to configure the HTTP response log ingestion configuration section to ensure time parsing is correctly handled. The source will enter an error health status if time parsing is configured and is unsuccessful.
 
 :::note
-By default, this source supports up to *512 MB* of memory in a single API response. For higher limits or additional requirements, contact Sumo Logic Support.
+By default, this source supports up to *512MB* of memory in a single API response. For higher limits or additional requirements, contact Sumo Logic Support.
 :::
 
 ## Additional resources

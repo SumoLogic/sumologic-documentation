@@ -76,7 +76,7 @@ This section walks you through the process of installing Sumo Logic scripts for 
 To install and configure the Sumo Logic scripts, do the following:
 
 1. On the server, host, or VM, create a directory in which to put the Sumo Logic scripts from [Sumo Logic Scripts](https://github.com/SumoLogic/sumologic-vmware/tree/master/vsphere) for VMware. We recommend that you name the directory **/var/log/vmware* or something similar.
-2. Download the Sumo Logic VMware scripts from [here](https://s3.amazonaws.com/appdevstore/VMWare/sumo-vsphere-ulm.zip), into the directory you just created.
+2. Download the Sumo Logic VMware scripts from the [download page](https://s3.amazonaws.com/appdevstore/VMWare/sumo-vsphere-ulm.zip), into the directory you just created.
 3. Install [python](https://www.python.org/) version 3.9, or later.
 4. Install libraries required by the Python script by running the following command : 
 ```bash
@@ -84,16 +84,16 @@ pip install -r requirements.txt
 ``` 
 
 :::note
- You can change the [pyvmomi](https://pypi.org/project/pyvmomi/) version in **requirement.txt** based on the compatible vSphere version from [here](https://github.com/vmware/pyvmomi?tab=readme-ov-file#compatibility-policy).
+ You can change the [pyvmomi](https://pypi.org/project/pyvmomi/) version in **requirement.txt** based on the compatible vSphere version from the [pyvmomi compatibility policy](https://github.com/vmware/pyvmomi?tab=readme-ov-file#compatibility-policy).
 :::
 
 5. Verify that the user account that will run the Sumo Logic VMware scripts has full read/write/execute permissions for the directories where the scripts will be placed. Without adequate permissions (read/write/execute) for the directories in which the script files reside, unexpected script errors will occur.
 6. Edit the **cron_vcenter_events.sh** script, changing the `SCRIPT_PATH` variable to reflect the **absolute path** where the script resides. If you have multiple vCenter servers, create a new line for each one.
 
 
-### Step 2: Set up the Sumo Logic Installed Collector
+### Step 2: Set up the Sumo Logic installed collector
 
-Our Installed Collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
+Our installed collector is a Java agent that receives logs and metrics from its Sources and then encrypts, compresses, and sends the data to the Sumo Logic service. The Collector runs as a service and starts automatically after installing or rebooting.
 
 See [Installed Collectors](/docs/send-data/installed-collectors) for installation instructions.
 
@@ -183,7 +183,7 @@ For a file source, configure a local or remote file source in one of the followi
 You can also add a wildcard to the path like /var/log/vmware/output/*evt.out for sending only the script-generated files.
 :::
 * **For a syslog source**, configure the syslog source as follows:
-  1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+  1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
   1. Click **Add Source**.
   2. Select **Syslog** for the Source type.
   3. Enter a **Name** to display for this Source. Source name metadata is stored in a searchable field called `_sourceName`.
@@ -329,10 +329,10 @@ The `-pE` flag is used to specify whether the password is encrypted or not. The 
 ### Troubleshooting
 
 * The scripts need read and write access to the directory to generate logs and maintain timestamps.
-* Python must be installed, as the scripts use Python.
+* Python needs to be installed, as the scripts use Python.
 * Scripts generate logs that can be reviewed if problems arise.
 * The logs are generated for each run under the configured working directory.
-* The scripts must connect to a vCenter server and _not_ an ESXi server, as many of the APIs are not supported on ESXi servers.
+* The scripts need to connect to a vCenter server and _not_ an ESXi server, as many of the APIs are not supported on ESXi servers.
 * If the collector is not running but the script is, the metrics and events will be lost. In such a case, once the collector is running again, update the timestamps in the files `.timelog_events` and `.timelog_metrics` to the required start time. This will allow you to retrieve the old data. After the script retrieves the old data, it continues with normal processing.
 * vSphere pyvmomi sdk throws Parse Exception for some [events](https://github.com/vmware/pyvmomi/issues/746).
     * If you face any issues like these, remove the corresponding event from the events list in the file vmware_constants.py.
@@ -445,17 +445,17 @@ The **VMware - CPU** dashboard tracks the CPU consumed by the virtual machines a
 Use this dashboard to:
 * Monitor spikes in CPU activity. Frequent spikes in CPU activity for a VM without any load may signify issues with the VM configurations.
 * Track CPU idle time.
-* Monitor VM wait time, the time a VM was ready to perform some action but wasn't able to because of CPU unavailability. This can help determine the CPU needs of the infrastructure.
+* Monitor VM wait time, the time a VM was ready to perform some action but was not able to because of CPU unavailability. This can help determine the CPU needs of the infrastructure.
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/VMware-CPU.png')} alt="VMware dashboards" />
 
-## Upgrade/Downgrade the VMware app (Optional)
+## Upgrade/Downgrade the VMware app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the VMware app (Optional)
+## Uninstalling the VMware app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

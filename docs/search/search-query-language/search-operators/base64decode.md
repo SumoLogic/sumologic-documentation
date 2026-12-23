@@ -5,7 +5,7 @@ sidebar_label: base64Decode
 description: Use the base64Decode operator to convert base64-encoded strings into readable ASCII or non-ASCII text in your log data.
 ---
 
-The `base64Decode` operator takes a base64 string and converts it to ASCII or non-ASCII string. Input must be a valid base64 string. Invalid input is returned unaltered.
+The `base64Decode` operator takes a base64 string and converts it to an ASCII or non-ASCII string. Input needs to be a valid base64 string. Invalid input is returned unaltered.
 
 ## Syntax
 
@@ -44,7 +44,7 @@ The following returns `V` with a value of `This is a test string`:
 
 ### Decode a non-ASCII base64 string
 
-The base64Decode function supports decoding non-ASCII characters in addition to ASCII. The following returns `V` with a value of `ありがと ございます`:
+The `base64Decode` function supports decoding non-ASCII characters in addition to ASCII. The following returns `V` with a value of `ありがと ございます`:
 
 ```sumo
 | base64Decode("44GC44KK44GM44GoIOOBlOOBluOBhOOBvuOBmQ==") as V

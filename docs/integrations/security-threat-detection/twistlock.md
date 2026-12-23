@@ -37,8 +37,8 @@ This section provides instructions for configuring log collection for the Sumo L
 
 In this step you configure an installed collector with a Syslog source that will act as Syslog server to receive logs and events from Twistlock.
 
-1. Configure an [Installed Collector for each Twistlock Console instance](/docs/send-data/installed-collectors).
-2. Add a [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) to the Installed Collector, and specify the following:
+1. Configure an [installed collector for each Twistlock Console instance](/docs/send-data/installed-collectors).
+2. Add a [Syslog Source](/docs/send-data/installed-collectors/sources/syslog-source) to the installed collector, and specify the following:
    1. **Name**. (Required) A name is required.
    2. **Description.** Optional.
    3. **Protocol**. UDP or TCP.  Choose the protocol you configured in Twistlock Console for Syslog forwarding.
@@ -141,7 +141,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/twistlock-scans.png')} alt="Twistlock Dashboard" />
 
-### Detected Vulnerabilities
+### Detected vulnerabilities
 
 The **Twistlock - Detected Vulnerabilities** dashboard provides detailed information on detected vulnerabilities in the registry, image, and host.
 
@@ -155,7 +155,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/twistlock-detected-vulnernabilities.png')} alt="Twistlock Dashboard" />
 
-### CVE Status
+### CVE status
 
 The **Twistlock - CVE Status** dashboard combines high-level views of common vulnerabilities and exposures (CVE) along with detailed information. Panels display at-a-glance views for host, image, and registry scans, and available fixes.
 
@@ -165,7 +165,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/twistlock-cve-status-dashboard.png')} alt="Twistlock Dashboard" />
 
-### Compliance Violations
+### Compliance violations
 
 The **Twistlock - Compliance Violations** dashboard provides detailed information on system-wide compliance violations, organized according to the severity of violation, description of violation, and rules triggered by the violation.
 
@@ -176,7 +176,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/twistlock-compliance-violations-dashboard.png')} alt="Twistlock Dashboard" />
 
-### Defender Incidents
+### Defender incidents
 
 The **Twistlock - Defender Incidents** dashboard combines high-level and detailed information for defender incidents, which are logical groupings of events related by context that reveal known attack patterns, defender incidents, and process activity.
 
@@ -230,7 +230,7 @@ Use this dashboard to:
 * Monitor scan events and their results.
 * Identify and remediate the most vulnerable hosts, images, and compliance violations.
 
-### Detected Vulnerabilities
+### Detected vulnerabilities
 
 The **Twistlock - Detected Vulnerabilities** dashboard provides detailed information on detected vulnerabilities in the registry, image, and host.
 
@@ -241,7 +241,7 @@ Use this dashboard to:
 * Identify top rules triggered by Twistlock to understand how to optimize or add new rules going forward.
 * Use "Twistlock - CVE Status" dashboard to work on a specific host, image, and registry, based on Twistlock's recommendation.
 
-### CVE Status
+### CVE status
 
 The **Twistlock - CVE Status** dashboard combines high-level views of common vulnerabilities and exposures (CVE) along with detailed information. Panels display at-a-glance views for host, image, and registry scans, and available fixes.
 
@@ -251,7 +251,7 @@ Use this dashboard to:
 * Quickly identify, prioritize, and remediate CVE’s in your environment, for which documented fixes are available.
 * Monitor trends of vulnerabilities detected within the last 2 days.
 
-### Compliance Violations
+### Compliance violations
 
 The **Twistlock - Compliance Violations** dashboard provides detailed information on system-wide compliance violations, organized according to the severity of violation, description of violation, and rules triggered by the violation.
 
@@ -262,7 +262,7 @@ Use this dashboard to:
 * Identify Twistlock rules that trigger violations and optimize them as needed.
 * Monitor compliance finding. These finding messages are generated as a byproduct of container scans, image scans, host scans, and registry scans.
 
-### Defender Incidents
+### Defender incidents
 
 The **Twistlock - Defender Incidents** dashboard combines high-level and detailed information for defender incidents, which are logical groupings of events related by context that reveal known attack patterns, defender incidents, and process activity.
 
@@ -285,13 +285,13 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/security-threat-detection/twistlock-runtime.png')} alt="Twistlock Dashboard" />
 
 
-## Upgrade/Downgrade the Twistlock/Twistlock Classic app (Optional)
+## Upgrade/Downgrade the Twistlock/Twistlock Classic app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Twistlock/Twistlock Classic app (Optional)
+## Uninstalling the Twistlock/Twistlock Classic app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

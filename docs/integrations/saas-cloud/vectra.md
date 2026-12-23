@@ -209,13 +209,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 |:--|:--|:--|:--|
 | `Critical Threat Detections` | This alert is triggered when one or more threat detections with a threat score above 70 are identified. These detections indicate the most severe security risks and necessitate immediate investigation and remediation to prevent potential compromise or damage. | Critical | Count > 0 |
 
-## Upgrading/Downgrading the Vectra app (Optional)
+## Upgrading/Downgrading the Vectra app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Vectra app (Optional)
+## Uninstalling the Vectra app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -223,4 +223,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Vectra Automation Service Integration](/docs/integrations/automation-integrations/vectra/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Vectra Automation Service Integration](/docs/integrations/outbound/integrations-via-api/vectra/) to automate response actions directly from Cloud SOAR playbooks.

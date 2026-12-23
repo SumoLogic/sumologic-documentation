@@ -12,11 +12,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/pan6.png')} alt="Palo Alto icon" width="100"/>
 
-The Palo Alto Cortex XDR Source provides a secure endpoint to receive alerts from the [Get Alerts Incident Management API](https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR-REST-API/Cortex-XDR-API-Overview). It securely stores the required authentication, scheduling, and state tracking information.
+The Palo Alto Cortex XDR source provides a secure endpoint to receive alerts from the [Get Alerts Incident Management API](https://docs-cortex.paloaltonetworks.com/r/Cortex-XDR-REST-API/Cortex-XDR-API-Overview). It securely stores the required authentication, scheduling, and state tracking information.
 
-By using the Cortex XDR Source Integration, you can easily access and analyze data from multiple sources, enabling you to quickly identify and respond to potential threats. This Source offers you with a centralized view of security events, allowing you to correlate data from various sources and gain deeper insights into security incidents.
+By using the Cortex XDR Source Integration, you can access and analyze data from multiple sources, enabling you to quickly identify and respond to potential threats. This source offers you with a centralized view of security events, allowing you to correlate data from various sources and gain deeper insights into security incidents.
 
-The Cortex XDR Source Integration is a valuable Source for security teams that want to enhance their threat detection capabilities and streamline their incident response process. It helps you to effectively monitor your security posture, identify threats in real-time, and respond quickly to potential attacks.
+The Cortex XDR Source Integration is a valuable source for security teams that want to enhance their threat detection capabilities and streamline their incident response process. It helps you to effectively monitor your security posture, identify threats in real-time, and respond quickly to potential attacks.
 
 ## Data collected
 
@@ -36,7 +36,7 @@ In this configuration, you will set up a Cortex XDR source account and configure
 To authenticate to the Cortex XDR APIs, follow the steps below:
 1. Access the [Cortex XDR application](https://sumologic-partner.xdr.us.paloaltonetworks.com/).
 1. Enter your login credentials, including your email ID and password, to log in. You will be directed to the application dashboard. <br/> <img src={useBaseUrl('img/send-data/palo-login.png')} alt="Palo Alto login" width="600" />
-1. On the left-hand panel of the dashboard, locate the **Settings** option and click on it. Then select **Configurations**.<br/> <img src={useBaseUrl('img/send-data/cortex-settings-configuration.png')} alt="Cortex settings configuration" width="600" />
+1. On the left-hand panel of the dashboard, locate the **Settings** option and click it. Then select **Configurations**.<br/> <img src={useBaseUrl('img/send-data/cortex-settings-configuration.png')} alt="Cortex settings configuration" width="600" />
 1. In the **Configurations** panel, navigate to the **Integrations** option and select **API keys**.<br/> <img src={useBaseUrl('img/send-data/cortex-select-api-key.png')} alt="Cortex select API key" width="600" />
 1. Click <img src={useBaseUrl('img/send-data/cortex-new-key-button.png')} alt="Cortex new key button" width="100" /> button to add a new API key.
 1. You will be directed to a page to generate the key. Fill in the required information, then click **Save**.<img src={useBaseUrl('img/send-data/generate-api-key.png')} alt="Generate API key" width="400" />
@@ -54,7 +54,7 @@ To authenticate to the Cortex XDR APIs, follow the steps below:
 #### Getting Cortex XDR FQDN
 
 1. Once you have obtained the API key and ID, the next step is to retrieve your FQDN.
-1. Navigate to the API Keys page where you can view all the APIs you have created. Right-click on the API ID you have generated and select **View Examples** from the options that appear. From the API keys page, you can see all the APIs created. Right click on the API ID you have generated, click **View Examples** from the options that appear. <br/> <img src={useBaseUrl('img/send-data/cortex-fqdn.png')} alt="Cortex FQDN" width="500" />
+1. Navigate to the API Keys page where you can view all the APIs you have created. Right-click the API ID you have generated and select **View Examples** from the options that appear. From the API keys page, you can see all the APIs created. Right click the API ID you have generated, click **View Examples** from the options that appear. <br/> <img src={useBaseUrl('img/send-data/cortex-fqdn.png')} alt="Cortex FQDN" width="500" />
 1. The API Example window will appear, and your FQDN can be found in the Curl example that starts from `sumologic-partner.xdr.us.paloaltonetworks.com`<br/> <img src={useBaseUrl('img/send-data/fqdn-name.png')} alt="FQDN name" width="900" />
 
 :::note
@@ -63,27 +63,27 @@ To learn more about the Cordex XDR APIs, refer to the [Get Started with Cortex 
 
 ### Source configuration
 
-When you create a Palo Alto Cortex XDR Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Palo Alto Cortex XDR source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Palo Alto Cortex XDR Source:
+To configure a Palo Alto Cortex XDR source:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collectors page, click **Add Source** next to a Hosted Collector.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. On the Collectors page, find your hosted collector and click **Add Source**.
 1. Select **Palo Alto Cortex XDR**.
-1. Enter a **Name** to display for the Source in the Sumo Logic web application. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** to display for the source in the Sumo Logic web application. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. **Forward to SIEM**. Check the checkbox to forward your data to [Cloud SIEM](/docs/cse/). <br/><ForwardToSiem/>
 1. (Optional) **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **API Key**. Enter the API Key that you generated and secured in step 7 of the [API Key](#getting-cortex-xdr-api-key) section.
 1. **API ID**. Enter the API ID that you generated and secured in step 2 of the [API ID](#getting-cortex-xdr-api-id) section.
 1. **Tenant FQDN**. Enter the FQDN that you obtained when you generated the API Key and API ID, as explained in the [FQDN](#getting-cortex-xdr-fqdn) section. The FQDN is a unique host and domain name associated with each tenant.
 1. **Ingest Associated Events**. It enables the ingestion of all events associated with an alert as a separate set of log lines. Each alert will have all events ingested as individual log lines, each enriched with the original alert ID.
 1. **Duplicate Alerts for each alert host IP**. It simplifies the analysis of incoming alerts by flattening the host IP field and generating a duplicate alert for each unique host IP. The duplicates are identical except for the flattened host IP field, making it easier to work with the alerts and create rules or searches to detect potential security threats.
 1. **Ingested Incident Events**. It allows the ingestion of all events associated with an alert as individual log lines, each with the original alert ID enrichment.
-1. **Polling Interval**. It is set for 600 seconds by default, you can adjust it based on your needs. This sets how often the Source checks for new data.
-1. When you are finished configuring the Source, click **Submit**.
+1. **Polling Interval**. It is set for 600 seconds by default, you can adjust it based on your needs. This sets how often the source checks for new data.
+1. When you are finished configuring the source, click **Submit**.
 
 :::note
 - To ensure accurate and effective display of all alerts, we recommend enabling duplicate alerts for each alert host IP. This prevents any host IP array flattening.
@@ -109,7 +109,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Ma
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 The following table shows the **config** parameters for a Palo Alto Cortex XDR Source.
 
@@ -142,5 +142,5 @@ https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/c2c/
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

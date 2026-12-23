@@ -52,7 +52,7 @@ Check for required fields and proper formatting:
 **For release notes:**
 * [ ] `hide_table_of_contents: true` present
 * [ ] `image` uses standard Sumo Logic preview URL
-* [ ] `keywords` present (unless Collector type)
+* [ ] `keywords`, if present, are 3-5 terms naming what the note covers
 
 ### Step 4: Check content structure
 
@@ -104,6 +104,8 @@ Check for required fields and proper formatting:
 * [ ] Image width specified (recommended: 800px for screenshots)
 * [ ] useBaseUrl used for local images
 * [ ] Proper import statement if using useBaseUrl
+* [ ] Each new or revised screenshot follows the [Screenshots](https://www.sumologic.com/help/docs/contributing/style-guide/#screenshots) guidance: it clarifies a complex step, expected result, or hard-to-find UI element; it is not decorative, not for a simple instruction, and not the sole source of the information; cropped tightly to the relevant UI, with empty or irrelevant middle space cropped out; width is 800px or less; sensitive information is masked
+* [ ] Outdated or redundant screenshots on the page are removed or replaced
 
 ### Step 6: Check style guide adherence
 
@@ -271,7 +273,7 @@ After presenting the audit report, ask the user if they would like Claude to:
 **Cloud SOAR:**
 * Date format: "Month DD, YYYY" (zero-padded)
 * Content Release vs Application Update format
-* Keywords: automation service, cloud soar, soar
+* Keywords: 3-5 terms from the release content
 
 **Service:**
 * Title format: "{Feature} ({Category})"

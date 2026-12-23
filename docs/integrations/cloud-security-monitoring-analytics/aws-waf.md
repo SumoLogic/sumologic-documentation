@@ -71,7 +71,7 @@ _sourceCategory=aws/waf  BLOCK
 
 To configure Collection for AWS WAF App, follow the instructions from [Collecting Logs for the AWS WAF App](/docs/integrations/amazon-aws/waf#collecting-logs-for-the-aws-waf-app).
 
-## Installing the AWS WAF Security Analytics App
+## Installing the AWS WAF Security Analytics app
 
 Now that you have set up collection for AWS WAF, install the Sumo Logic App for AWS WAF to use the pre-configured searches and dashboards.
 
@@ -155,13 +155,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS WAF - High Volume of Blocked Requests from Single IP` | This alert is triggered when a single source IP generates more than 5 blocked requests within a 5-minute window, indicating active scanning, brute-force, or a persistent attack. | Count > 0 | Count < = 0 |
 | `AWS WAF - High Volume of Blocked Requests to Single URI` | This alert is triggered when a single URI receives more than 5 blocked requests within a 5-minute window, indicating targeted exploitation attempts such as vulnerability probing against a specific endpoint. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the AWS WAF Security Analytics app (Optional)
+## Upgrade/Downgrade the AWS WAF Security Analytics app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the AWS WAF Security Analytics app (Optional)
+## Uninstalling the AWS WAF Security Analytics app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -169,4 +169,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [AWS WAF Automation Service Integration](/docs/integrations/automation-integrations/aws-waf/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [AWS WAF Automation Service Integration](/docs/integrations/outbound/integrations-via-api/aws-waf/) to automate response actions directly from Cloud SOAR playbooks.

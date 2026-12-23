@@ -143,12 +143,12 @@ _sourceCategory=docker  ("\"status\":\"create\"" or "\"status\":\"start\"")  id 
 ```
 
 
-## Collecting Data from Docker Containers
+## Collecting data from Docker containers
 
 There are several ways you can use Sumo Logic with Docker:
 * Use Sumo Logic Collector's Docker sources for logs and stats. With this option, you can deploy a containers collector, or use an installed collector:
     * Containerized collector — Run a Docker container with a Sumo Logic collector and the Sumo Logic Docker log and Docker stats sources on each Docker host. This approach enables you to collect Docker container logs, events, and stats, and supports the Sumo Logic app for Docker. This approach is good if you prefer to deploy the collector in a container. For more information, see [https://github.com/SumoLogic/sumologic-collector-docker](https://github.com/SumoLogic/sumologic-collector-docker).
-    * Installed Collector with Docker log and stats Sources—Collect data from Docker using an installed collector and Sumo Logic’s Docker log source and Docker stats source. This approach enables you to collect Docker container logs, events, and stats, and supports the Sumo Logic app for Docker.  For more information, see [Collecting Logs and Stats from Docker](#collecting-logs-and-metrics-from-docker).
+    * installed collector with Docker log and stats Sources—Collect data from Docker using an installed collector and Sumo Logic’s Docker log source and Docker stats source. This approach enables you to collect Docker container logs, events, and stats, and supports the Sumo Logic app for Docker.  For more information, see [Collecting Logs and Stats from Docker](#collecting-logs-and-metrics-from-docker).
 * Use Sumo Logic Docker logging driver plugin—Use the Sumo Logic logging driver plugin to send Docker container logs to Sumo Logic. Once your log data is in Sumo Logic, you can use the Sumo Logic web app to search and analyze your log data. This is a good option if you do not want to run a collector on your Docker hosts. The plugin is Sumo-supported. For more information, see  [https://github.com/SumoLogic/sumologic-docker-logging-driver](https://github.com/SumoLogic/sumologic-docker-logging-driver).
 
 Sumo Logic’s Docker logs source and Docker stats source use the Docker Engine API to gather the following data from Docker:
@@ -172,7 +172,7 @@ Windows operating systems are not supported.
 
 ### Prerequisites
 
-* The containers you’re going to monitor must use either the `json-file` or the `journald` driver. For more information, see [Configure Logging Drivers](https://docs.docker.com/engine/admin/logging/overview/) in Docker help.
+* The containers you’re going to monitor need to use either the `json-file` or the `journald` driver. For more information, see [Configure Logging Drivers](https://docs.docker.com/engine/admin/logging/overview/) in Docker help.
 * The Docker Log Source uses timestamps from logs to track collection. You need to ensure your log format has a [well-defined timestamp](/docs/send-data/reference-information/time-reference) so the Source can detect it properly. If there are issues with timestamp detection and the Docker container is restarted the Source will reingest all log data since there are no timestamps to track.
 
 
@@ -190,7 +190,7 @@ Follow the instructions for the operating system of the host where you will inst
 
 ### Step 3: Configure Docker log source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>
 2. Navigate to the collector you installed on the Docker host, and select **Add > Add Source**.
 3. Select **Docker Logs**. The Docker Logs page appears.
 4. Configure the source fields:
@@ -234,7 +234,7 @@ Follow the instructions for the operating system of the host where you will inst
 
 ### Step 4: Add a Docker stats source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Navigate to the collector you installed on the Docker host, and select **Add > Add Source**.
 3. Select **Docker Stats**, then for Content Type select **Logs (JSON)** to collect data as JSON logs.
 4. Configure the following source fields:
@@ -282,7 +282,7 @@ At this point, Sumo Logic should be receiving Docker data. For an example of log
 For information about the dashboards provided by the Sumo Logic app for Docker, see [Docker app Dashboards](#viewing-docker-ce-dashboards).
 
 
-## Defining Container Filters  
+## Defining container filters  
 
 In the **Container Filter** field, you can enter a comma-separated list of one or more of the following types of filters:
 * A specific container name, for example, `my-container`
@@ -312,7 +312,7 @@ Where:
 
 The table below defines the types of variables you can use.
 
-Docker engine events log data doesn't support the tagging with metadata.
+Docker engine events log data does not support the tagging with metadata.
 
 ---
 **Namespace/VAR_TYPE**: `container`<br/>
@@ -390,7 +390,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Container Actions.** Displays the number of Container actions in a stacked column chart on a timeline for the last seven days.
 
 
-### CPU Performance
+### CPU performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_cpu_performance.png')} alt="Docker CE dashboards" />
 
@@ -405,7 +405,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Throttled Time (Second) by Container.** Shows the throttled time per second by Container on a line chart on a timeline for the last 15 minutes.
 
 
-### Memory Performance
+### Memory performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_memory_performance.png')} alt="Docker CE dashboards" />
 
@@ -422,7 +422,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 **Swap Size by Container.** Provides details on the swap size by Container in an area chart on a timeline for the last hour.
 
 
-### Network Performance
+### Network performance
 
 <img src={useBaseUrl('img/integrations/containers-orchestration/docker_app_network_performance.png')} alt="Docker CE dashboards" />
 
@@ -440,13 +440,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Receive Errors by Container.** Displays the number of received errors by container in a bar chart for the last hour.
 
-## Upgrade/Downgrade the Docker CE app (Optional)
+## Upgrade/Downgrade the Docker CE app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Docker CE app (Optional)
+## Uninstalling the Docker CE app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

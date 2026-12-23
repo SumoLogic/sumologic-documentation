@@ -76,9 +76,9 @@ _sourceCategory=salesforce EVENT_TYPE REPORT_ID_DERIVED Report
 
 Before you begin setting up log collection, review the required prerequisites and process overview described in the following sections. Installing the Sumo Logic App for Salesforce requires the following:
 
-* Your Salesforce subscription must include the [Salesforce Event Monitoring](https://www.salesforce.com/form/pdf/platform-event-monitoring.jsp) add-on, which is required to obtain all of the data presented in the app dashboards. The add-on enables access to all event types in the Salesforce EventLogFile, the LoginEvent object, Transaction Security, and the Event Monitoring Analytics App. For more information, see [Get Started with Event Monitoring](https://trailhead.salesforce.com/en/modules/event_monitoring/units/event_monitoring_intro) and [Enable Event Monitoring](https://help.salesforce.com/articleView?id=Enabling-Event-Monitoring&language=en_US&type=1).
+* Your Salesforce subscription needs to include the [Salesforce Event Monitoring](https://www.salesforce.com/form/pdf/platform-event-monitoring.jsp) add-on, which is required to obtain all of the data presented in the app dashboards. The add-on enables access to all event types in the Salesforce EventLogFile, the LoginEvent object, Transaction Security, and the Event Monitoring Analytics App. For more information, see [Get Started with Event Monitoring](https://trailhead.salesforce.com/en/modules/event_monitoring/units/event_monitoring_intro) and [Enable Event Monitoring](https://help.salesforce.com/articleView?id=Enabling-Event-Monitoring&language=en_US&type=1).
 * You will need a user with the permissions API Enabled and View Event Log Files (or View All Data). For assistance, you may need to contact your Salesforce administrator. (See Salesforce Configuration for steps.)
-* Your system must run JRE 7. If you do not meet this requirement, you may see an exception similar to:
+* Your system needs to run JRE 7. If you do not meet this requirement, you may see an exception similar to:
   ```bash
   Exception in thread "main" java.lang.UnsupportedClassVersionError: \
   com/sumologic/content/tools/apiclient/SumoJanus : Unsupported major.minor version 51.0
@@ -135,7 +135,7 @@ Together, these widgets offer clear visibility into Salesforce activity to suppo
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Overview.png')} alt="SalesForce dashboards" />
 
 
-### APEX Overview
+### APEX overview
 
 The **Salesforce – APEX Overview** dashboard provides comprehensive visibility into Apex activity, performance, and request patterns within your Salesforce environment. It helps teams monitor execution health, detect performance bottlenecks, and identify potentially risky or abnormal behavior.
 
@@ -150,7 +150,7 @@ Together, these insights support proactive performance monitoring, security anal
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-APEX-Overview.png')} alt="SalesForce dashboards" />
 
 
-### API Overview
+### API overview
 
 The **Salesforce – API Overview** dashboard provides end-to-end visibility into API activity, performance, and request patterns across your Salesforce environment. It helps monitor API usage, detect failures, and identify unusual access behavior.
 
@@ -163,7 +163,7 @@ Together, these insights strengthen API monitoring, performance optimization, an
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-API-Overview.png')} alt="SalesForce dashboards" />
 
 
-### Login Activity
+### Login activity
 
 The **Salesforce – Login Activity** dashboard provides comprehensive visibility into user authentication activity across your Salesforce environment. It helps monitor login behavior, detect suspicious access attempts, and identify potential security risks.
 
@@ -176,7 +176,7 @@ Detailed login logs at the bottom of the dashboard support quick investigation a
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Logins-Activity.png')} alt="SalesForce dashboards" />
 
 
-### Report Performance
+### Report performance
 
 The **Salesforce – Report Performance** dashboard provides visibility into report execution activity, performance metrics, and usage patterns across your Salesforce environment. It helps teams monitor report efficiency, identify failures, and detect performance bottlenecks.
 
@@ -189,7 +189,7 @@ Detailed tables showcasing Top Slowest Reports, Most Viewed Reports, Active Repo
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-Report-Performance.png')} alt="SalesForce dashboards" />
 
 
-### Setup Audit Activity
+### Setup audit activity
 
 The **Salesforce – Setup Audit Activity** dashboard provides comprehensive visibility into administrative and configuration changes within your Salesforce environment. It helps security and compliance teams monitor system modifications, track sensitive changes, and detect potentially unauthorized administrative actions.
 
@@ -215,7 +215,7 @@ Detailed activity logs support investigation and auditing of recent dashboard vi
 <img src={useBaseUrl('img/integrations/saas-cloud/Salesforce-User-Activity-Content.png')} alt="SalesForce dashboards" />
 
 
-### User Agents
+### User agents
 
 The **Salesforce – User Agents** dashboard provides visibility into the platforms, browsers, and API types used to access your Salesforce environment. It helps monitor user access patterns, detect unusual login behavior, and identify potential security risks.
 
@@ -241,13 +241,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Consecutive Failed Login` | This alert triggers when multiple consecutive failed login attempts are detected for a user account. This helps you monitor potential unauthorised access attempts and identify suspicious activity, such as brute-force attacks, enabling faster response to potential security threats. | Critical | Count > 0|
 | `Large Size File Transfer Activity Detected` | This alert is triggered when a large volume of file transfer activity is detected(>500MB) over the network by the client. You can also adjust the "threshold" as per your requirement. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Salesforce app (Optional)
+## Upgrade/Downgrade the Salesforce app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Salesforce app (Optional)
+## Uninstalling the Salesforce app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -255,4 +255,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Salesforce Automation Service Integration](/docs/integrations/automation-integrations/salesforce/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Salesforce Automation Service Integration](/docs/integrations/outbound/integrations-via-api/salesforce/) to automate response actions directly from Cloud SOAR playbooks.

@@ -48,6 +48,23 @@ Get to know the Root Cause Agent through our video, "Root Cause Agent".
 
 Investigations start in one of two ways. You can start one on demand from an alert's sidebar or details page, or you can use triggers in [Dojo Studio](#configure-the-agent-in-dojo-studio) to start them automatically. The agent runs one investigation per alert.
 
+:::training Micro Lesson
+Learn how to run and review an investigation in our video, "Using Root Cause Agent".
+
+<Iframe url="https://fast.wistia.net/embed/iframe/4rvgriqri3?web_component=true&seo=true&videoFoam=false"
+  width="854px"
+  height="480px"
+  title="Micro Lesson: Using Root Cause Agent Video"
+  id="wistiaVideoInvestigate"
+  className="video-container"
+  display="initial"
+  position="relative"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+/>
+
+:::
+
 Follow these steps to start an investigation on demand.
 
 1. From your left navigation, click **Alerts**.

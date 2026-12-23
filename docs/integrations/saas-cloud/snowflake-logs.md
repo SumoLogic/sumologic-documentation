@@ -225,13 +225,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Snowflake Logs - Data Transfer Limitation` | This alert is triggered when more than 1GB data transfer occurs in single session. | Critical | Count > 0 | 
 | `Snowflake Logs - Logins from Embargoed Geo Locations` | This alert is triggered when logins are detected from sanctioned or embargoed regions, helping you to maintain adherence to legal and regulatory standards. | Critical | Count > 0|
 
-## Upgrade/Downgrade the Snowflake Logs app (Optional)
+## Upgrade/Downgrade the Snowflake Logs app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Snowflake Logs app (Optional)
+## Uninstalling the Snowflake Logs app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

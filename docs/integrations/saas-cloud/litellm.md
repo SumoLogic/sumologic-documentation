@@ -51,20 +51,20 @@ Before setting up the LiteLLM app, ensure the following:
 * **LiteLLM Prometheus metrics** are enabled in your LiteLLM configuration.
 * **Sumo Logic Installation Token** for registering the OTel Collector.
 
-## Collection Setup
+## Collection setup
 
 import ConfigAppInstall from '../../reuse/apps/opentelemetry/config-app-install.md';
 
 <ConfigAppInstall/>
 
-### Step 1: Set up OpenTelemetry Collector
+### Step 1: Set up OpenTelemetry collector
 
 import SetupColl from '../../reuse/apps/opentelemetry/set-up-collector.md';
 
 <SetupColl/>
 
 :::note
-Please select **locally managed collector** option while creating new OpenTelemetry collector.
+Select **locally managed collector** option while creating new OpenTelemetry collector.
 :::
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Kafka-OpenTelemetry/Kafka-Collector.png' style={{border:'1px solid gray'}} alt="Collector" />
@@ -73,7 +73,7 @@ Please select **locally managed collector** option while creating new OpenTeleme
 
 In this step, you'll configure LiteLLM for logs and metrics collection.
 
-#### 1. LiteLLM Configuration
+#### 1. LiteLLM configuration
 
 Add the following to your LiteLLM proxy configuration file (`/app/config.yaml` or your equivalent `litellm-config.yaml` path):
 
@@ -97,17 +97,17 @@ Set the following environment variable:
 
 | Variable | Required | Description |
 |:--|:--|:--|
-| `PROMETHEUS_MULTIPROC_DIR` | Yes | Directory for Prometheus multiprocess metric aggregation. Set to `/prometheus_multiproc`. The directory must exist before LiteLLM starts. Required when running LiteLLM with multiple workers. |
+| `PROMETHEUS_MULTIPROC_DIR` | Yes | Directory for Prometheus multiprocess metric aggregation. Set to `/prometheus_multiproc`. The directory needs to exist before LiteLLM starts. Required when running LiteLLM with multiple workers. |
 
 ---
 
-#### 2. Logs Collection
+#### 2. Logs collection
 
 LiteLLM sends logs directly to Sumo Logic via HTTP using the `sumologic` callback.
 
 **Create HTTP Logs and Metrics Source in Sumo Logic**
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
 1. Click **Add Collector**.
 1. Click **Hosted Collector**.
 1. Provide a **Name** for the Collector. **Description** is optional.
@@ -115,7 +115,7 @@ LiteLLM sends logs directly to Sumo Logic via HTTP using the `sumologic` callbac
 1. Click the **+Add Field** link in the **Fields** section. Add any fields you want to associate with this Collector; each field needs a name (key) and value.
 1. **Time Zone**. Set the default time zone when it is not extracted from the log timestamp.
 1. Review your input and click **Save**.
-1. In the Collectors page, click **Add Source** next to the Hosted Collector you just created.
+1. In the Collectors page, click **Add Source** next to the hosted collector you just created.
 1. Select **HTTP Logs & Metrics**.
 1. Enter a **Name** to display for the Source. **Description** is optional.
 1. **Source Category**. Enter a value such as `litellm/logs`. This value is stored in the `_sourceCategory` metadata field.
@@ -142,7 +142,7 @@ environment_variables:
 
 ---
 
-#### 3. Metrics Collection
+#### 3. Metrics collection
 
 LiteLLM exposes Prometheus metrics at `/metrics/`, which are scraped by the OpenTelemetry Collector and forwarded to Sumo Logic.
 
@@ -566,85 +566,85 @@ You can use template variables to drill down and examine the data on a granular 
 
 Most Next-Gen apps allow you to provide the scope at the installation time and are comprised of a key (`_sourceCategory` by default) and a default value for this key. Based on your input, the app dashboards will be parameterized with a dashboard variable, allowing you to change the dataset queried by all panels. This eliminates the need to create multiple copies of the same dashboard with different queries.
 
-### Metrics Overview
+### Metrics overview
 
 The **LiteLLM - Metrics Overview** dashboard provides high-level visibility into LiteLLM operational metrics and system health including total request volume, success rates, concurrent requests, request distribution across models and teams, and error rates.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Metrics-Overview.png" alt="LiteLLM - Metrics Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Logs Overview
+### Logs overview
 
 The **LiteLLM - Logs Overview** dashboard provides high-level KPIs, business metrics, cost tracking, and usage patterns across all LiteLLM deployments including requests, success rates, costs, models, users, teams, and tags.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Logs-Overview.png" alt="LiteLLM - Logs Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Latency and Performance
+### Latency and performance
 
 The **LiteLLM - Latency and Performance** dashboard provides comprehensive monitoring of response times and throughput metrics for LiteLLM including request latency percentiles (p50, p95, p99), time to first token (TTFT), streaming performance, and token throughput rates.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Latency-and-Performance.png" alt="LiteLLM - Latency and Performance" style={{border: '1px solid gray'}} width="800" />
 
-### Performance and Cache
+### Performance and cache
 
 The **LiteLLM - Performance and Cache** dashboard provides comprehensive performance monitoring for LiteLLM including response times, token throughput, streaming performance, LiteLLM overhead tracking, cache analytics, vector store latency, and MCP tool performance for SRE and platform engineers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Performance-and-Cache.png" alt="LiteLLM - Performance and Cache" style={{border: '1px solid gray'}} width="800" />
 
-### Budget and Rate Limits
+### Budget and rate limits
 
 The **LiteLLM - Budget and Rate Limits** dashboard provides comprehensive monitoring of budget utilization and rate limiting controls for LiteLLM including budget spent, remaining budget across teams, rate limit configurations, and token usage patterns.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Budget-and-Rate-Limits.png" alt="LiteLLM - Budget and Rate Limits" style={{border: '1px solid gray'}} width="800" />
 
-### Tokens and Cost
+### Tokens and cost
 
 The **LiteLLM - Tokens and Cost** dashboard provides detailed analysis of token consumption and associated costs for LiteLLM including total tokens consumed, cost per request, token distribution across prompt and completion tokens, and cost trends over time.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Tokens-and-Cost.png" alt="LiteLLM - Tokens and Cost" style={{border: '1px solid gray'}} width="800" />
 
-### Tag Analysis
+### Tag analysis
 
 The **LiteLLM - Tag Analysis** dashboard provides comprehensive cost tracking for LiteLLM including LLM costs, MCP tool costs, prompt version comparison, tag-based attribution, batch operations, end-user costs, budget monitoring, and cache savings analysis.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Tag-Analysis.png" alt="LiteLLM - Tag Analysis" style={{border: '1px solid gray'}} width="800" />
 
-### Deployment and Fallback Health
+### Deployment and fallback health
 
 The **LiteLLM - Deployment and Fallback Health** dashboard provides visibility into model deployment health and fallback mechanism performance for LiteLLM including deployment success rates, fallback trigger frequency, health check statuses, and deployment availability metrics.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Deployment-and-Fallback-Health.png" alt="LiteLLM - Deployment and Fallback Health" style={{border: '1px solid gray'}} width="800" />
 
-### Infrastructure and Callbacks
+### Infrastructure and callbacks
 
 The **LiteLLM - Infrastructure and Callbacks** dashboard provides detailed insights into infrastructure performance and callback system operations for LiteLLM including database connection pool health, callback success rates, queue depths, and system resource consumption.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Infrastructure-and-Callbacks.png" alt="LiteLLM - Infrastructure and Callbacks" style={{border: '1px solid gray'}} width="800" />
 
-### User and Route Visibility
+### User and route visibility
 
 The **LiteLLM - User and Route Visibility** dashboard provides comprehensive insights into user activity and API route usage patterns for LiteLLM including active users, user request volumes, route-specific request distribution, and user authentication patterns.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-User-and-Route-Visibility.png" alt="LiteLLM - User and Route Visibility" style={{border: '1px solid gray'}} width="800" />
 
-### Error Analysis and Debugging
+### Error analysis and debugging
 
 The **LiteLLM - Error Analysis and Debugging** dashboard provides comprehensive error tracking and debugging for LiteLLM including error rates, trace IDs for distributed tracing, cost failure debugging, end-user error patterns, IP-based network analysis, and detailed failure investigation.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Error-Analysis-and-Debugging.png" alt="LiteLLM - Error Analysis and Debugging" style={{border: '1px solid gray'}} width="800" />
 
-### Security and Compliance
+### Security and compliance
 
-The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking & PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
+The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking and PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Security-and-Compliance.png" alt="LiteLLM - Security and Compliance" style={{border: '1px solid gray'}} width="800" />
 
-### MCP Overview
+### MCP overview
 
-The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management & A/B testing, vector store & RAG performance, and request tags classification for ML engineers and feature developers.
+The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management and A/B testing, vector store and RAG performance, and request tags classification for ML engineers and feature developers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-MCP-Overview.png" alt="LiteLLM - MCP Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Vector Overview
+### Vector overview
 
 The **LiteLLM - Vector Overview** dashboard provides comprehensive monitoring of vector store and RAG operations for LiteLLM including vector search performance, embedding latency, query success rates, and retrieval analytics.
 

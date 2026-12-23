@@ -167,7 +167,7 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 </div>
 <div className="box smallbox card">
   <div className="container">
-    <a href={useBaseUrl('docs/api/metrics-searches-v2')}><img src={useBaseUrl('img/icons/metrics.png')} alt="Metrics icon" width="50"/><h4>Metrics Searches V2</h4></a>      
+    <a href={useBaseUrl('docs/api/metrics-searches-v2')}><img src={useBaseUrl('img/icons/metrics.png')} alt="Metrics icon" width="50"/><h4>Metrics Searches</h4></a>      
   </div>
 </div>
 <div className="box smallbox card">
@@ -183,6 +183,11 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/api/muting-schedules')}><img src={useBaseUrl('img/icons/alerts.png')} alt="Alerts icon" width="50"/><h4>Muting Schedules</h4></a>    
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
+  <a href={useBaseUrl('docs/api/oauth-management')}><img src={useBaseUrl('img/icons/security/security.png')} alt="Security icon" width="50"/><h4>OAuth Management</h4></a>
   </div>
 </div>
 <div className="box smallbox card">
@@ -212,12 +217,7 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 </div>
 <div className="box smallbox card">
   <div className="container">
-  <a href={useBaseUrl('docs/api/role-management')}><img src={useBaseUrl('img/icons/operations/role-based-access.png')} alt="Role Based Access icon" width="50"/><h4>Roles</h4></a>  
-  </div>
-</div>
-<div className="box smallbox card">
-  <div className="container">
-  <a href={useBaseUrl('docs/api/role-management-v2')}><img src={useBaseUrl('img/icons/operations/role-based-access.png')} alt="Role Based Access icon" width="50"/><h4>Roles v2</h4></a>  
+  <a href={useBaseUrl('docs/api/role-management-v2')}><img src={useBaseUrl('img/icons/operations/role-based-access.png')} alt="Role Based Access icon" width="50"/><h4>Roles</h4></a>  
   </div>
 </div>
 <div className="box smallbox card">

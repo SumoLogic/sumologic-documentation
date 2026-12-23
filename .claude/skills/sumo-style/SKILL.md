@@ -79,14 +79,31 @@ id: page-slug          # required for content pages; kebab-case, short
 title: Page Title      # required; Title Case; max 60 chars for SEO; include keywords
 sidebar_label: Label   # optional; what appears in sidebar nav
 description: One or two sentences for search engines. 140–160 characters. Plain text only — no backticks or Markdown. Do not start with "This page" or "This doc."
-keywords:              # optional but recommended
-  - keyword1
-  - keyword2
+keywords:              # optional; 3-5 terms, 1-2 words each
+  - feature or technology name
+  - alternate name or acronym, or another specific term
+  - related concept
 ---
 ```
 
 - **Use `slug:`** instead of `id:` for index/hub pages that need a custom URL path.
 - **Use `id:`** for all regular content pages.
+
+### Keywords
+
+Keywords are optional. When you add them:
+
+- **Use 3-5 terms, one or two words each.** For example: `SAML`, `throttling`, `client credentials`.
+- **Name what the page covers:** the specific feature, technology, vendor, or protocol. Include both an acronym and its spelled-out name when readers use both (`SSO`, `single sign-on`).
+- **Skip terms shared by many pages**, such as `apps`, `ui`, or `authentication`. They don't tell this page apart.
+
+```yaml
+# Page on authenticating a source with OAuth
+keywords:
+  - oauth
+  - token
+  - client credentials
+```
 
 ## Emphasis
 
@@ -161,6 +178,15 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 - **Always include descriptive `alt` text.**
 - **Store images in `/static/img/`.**
 
+### Screenshots
+
+Minimize screenshots. The goal is the right visual support at the right time, not the most screenshots. When writing or editing a doc, evaluate every screenshot and remove ones that are outdated or redundant.
+
+- **Include a screenshot** to orient readers in an unfamiliar or complex UI, show the expected result or required settings at the end of a complex procedure, draw attention to a specific area, or distinguish similar-looking UI elements.
+- **Skip a screenshot** when text explains the step clearly, the UI changes often, the visual focus is unclear, it is only decorative, it would be the sole source of the information (readers, search engines, and AI assistants rely on text), or the content is localized.
+- **Crop tightly** around the relevant part of the UI, so unrelated UI changes do not force a retake. Crop out empty or irrelevant space in the middle and join the remaining parts.
+- **Never wider than 800px.** Mask sensitive information such as usernames, email addresses, and IP addresses.
+
 ## Reusable snippets
 
 Shared content lives in `/docs/reuse/`. Import with:
@@ -228,7 +254,7 @@ Every post filename must start with `YYYY-MM-DD-`. Docusaurus takes the publish 
 - Copy frontmatter from a recent post in the same folder. Two fields matter for every release note:
   - `hide_table_of_contents: true` — renders the note clean and full-width.
   - `image` — used by the RSS feed and social card. Use a screenshot from the note if it has one, otherwise the Sumo Logic logo: `https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg`
-- Add `keywords` when they aid discoverability.
+- Add `keywords` when they aid discoverability, per [Keywords](#keywords).
 
 ### Per-folder conventions
 

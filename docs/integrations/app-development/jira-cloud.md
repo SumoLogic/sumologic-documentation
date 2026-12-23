@@ -60,32 +60,32 @@ _sourceCategory="jira_cloud" *issue*
 ```
 
 
-## Collecting logs for the Jira Cloud App
+## Collecting logs for the Jira Cloud app
 
 This section provides instructions for configuring log collection for the Jira Cloud App.
 
 Configuring log collection consists of the following tasks:
-* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A Hosted Collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not have to monitor whether changes have occurred
+* **Configuring a Hosted Collector in Sumo Logic to receive Jira Cloud Events:** A hosted collector is installed to receive the Webhooks from Jira. The Webhooks configuration helps to notify the app or web application when certain events occur in Jira. Using the Webhooks the remote applications do not need to monitor whether changes have occurred
 * **Registering a Webhook in Jira Cloud:** Webhooks are registered in Jira for various events by Jira administration console or Jira REST API methods. These Webhooks can be used as an alert to the remote application when the issues are updated or sprints are started.
 
-For more information, please see the [documentation](https://developer.atlassian.com/server/jira/platform/webhooks/) for Webhooks in Jira Cloud.
+For more information, see the [documentation](https://developer.atlassian.com/server/jira/platform/webhooks/) for Webhooks in Jira Cloud.
 
 
-### Step 1: Configure Hosted Collector to Receive Webhooks
+### Step 1: Configure hosted collector to receive webhooks
 
 In this step, you create a host collector to receive Webhooks from Jira and set up an HTTP source on it.
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
 2. Configure an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the hosted collector.
     * For **Source Category**, specify `jira_cloud/events`.
     * Make a note of the HTTP address for the source. You will supply it when you configure a Jira Webhook in the next step.
 
 
-### Step 2: Register Webhook in Jira
+### Step 2: Register webhook in Jira
 
 Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjiracloud/managing-webhooks-776636231.html) in Jira help to register a Webhook for the following events:
 
 
-#### Issue Related Events
+#### Issue related events
 
 * Issue
     * created
@@ -110,7 +110,7 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
     * deleted
 
 
-#### Project-related Events
+#### Project-related events
 
 * Version
     * released
@@ -126,7 +126,7 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
     * deleted
 
 
-#### User-Related Events
+#### User-Related events
 
 * User
     * created
@@ -134,7 +134,7 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
     * updated
 
 
-#### Jira Configuration Related Events
+#### Jira configuration related events
 
 * Features status change (enabled/disabled)
     * voting
@@ -147,7 +147,7 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
     * time tracking provider
 
 
-#### Jira Software Related Events
+#### Jira software related events
 
 * Board
     * created
@@ -155,7 +155,7 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
     * updated
     * configuration changed
 
-#### Sprint Events
+#### Sprint events
 
 * Sprint
     * created
@@ -167,32 +167,32 @@ Follow the instructions on [Webhooks](https://confluence.atlassian.com/adminjira
 When you configure the Webhook, enter the URL for the HTTP source you created in [Step 2](#step-2-register-webhook-in-jira) as the endpoint for the Webhook.
 
 
-## Installing the Jira Cloud App
+## Installing the Jira Cloud app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing Jira Cloud Dashboards
+## Viewing Jira Cloud dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Issue Overview
+### Issue overview
 
 The **Jira Cloud - Issue Overview** dashboard provides users with a high-level view of activities such as issues created, closed, reopened, and in progress.
 
 Use this dashboard to:
 
-* Understand how issues are being created, closed and reopened.
+* Understand how issues are being created, closed, and reopened.
 * Quickly identify issue types, components, and projects that need the most attention.
 * Identify how work in progress could affect your development and delivery lifecycle.
 
 <img src={useBaseUrl('img/integrations/app-development/Jira_Cloud_Issue_Overview.png')} alt="jira cloud" />
 
 
-### Issue Details
+### Issue details
 
 The **Jira Cloud - Issue Details** dashboard provides a visual overview of issues in Jira. The analytics help you visually examine critical information related to issues created compared to issues closed. The panels also provide details on open and closed issues, issue assignments and escalations. a list of issues escalated, unassigned, or reopened, and the average time is taken to close issues.
 
@@ -203,7 +203,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Jira_Cloud_Issue_Details.png')} alt="jira cloud" />
 
-### Recent Issues Changes
+### Recent issues changes
 
 The **Jira Cloud - Recent Issues Changes** dashboard tracks the recent progress of Jira issues. The panels provide information about the type of issue, the timestamp when it was created, issue status, category, assignee, and issue summary.
 
@@ -214,7 +214,7 @@ Following drill down, filters are available: Components, Project Name, Status, L
 
 <img src={useBaseUrl('img/integrations/app-development/Jira_Cloud_Recent_Issue_Changes.png')} alt="jira cloud" />
 
-### Sprint Events
+### Sprint events
 
 The **Jira Cloud - Sprint Events** dashboard provides an at-a-glance view of sprint events. The panels also provide tabular representations of all sprint events spread over a week, sprints created, sprints started, and sprints closed.
 
@@ -225,7 +225,7 @@ Use this dashboard to:
 
 
 
-### User Events
+### User events
 
 The **Jira Cloud - User Events** dashboard provides an overview of user profiles. The analytics allow you to closely monitor the unusual activity related to users created, updated, and deleted.
 
@@ -237,4 +237,4 @@ Use this dashboard to:
 
 ## Additional resources
 
-- Use the [Atlassian Jira Cloud Automation Service Integration](/docs/integrations/automation-integrations/atlassian-jira-cloud/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Atlassian Jira Cloud Automation Service Integration](/docs/integrations/outbound/integrations-via-api/atlassian-jira-cloud/) to automate response actions directly from Cloud SOAR playbooks.

@@ -19,7 +19,9 @@ Claude provides advanced AI solutions for enterprises, offering secure, complian
 The Compliance API enables enterprise customers to access structured local session logs, chat logs, activity events, and metadata to support auditing, compliance, and security requirements.
 
 :::info
-Anthropic is making changes to its Chats API that may affect chat data collection for Claude Compliance Source **1.x.x** version starting **September 22, 2026**. If you are using Claude Compliance Source **1.x.x**, you may experience an interruption in chat data collection after the changes take effect. To avoid any interruption, **upgrade your source to version 2.x.x before September 22, 2026**.
+Anthropic is making changes to its Chats API that may affect chat data collection for Claude Compliance source **1.x.x** version starting **September 22, 2026**. If you are using Claude Compliance source **1.x.x**, you may experience an interruption in chat data collection after the changes take effect. To avoid any interruption, **upgrade your source to version 2.x.x before September 22, 2026**.
+
+In version **3.x.x**, **Collect Activities** collects activity logs only for the **Organization UUID** (`orgUUID`) configured in the source. If you collect activity data for multiple organizations with one source, create a separate Claude Compliance source for each organization, using that organization's UUID and API key, before you upgrade.
 
 For upgrade instructions, see [Cloud-to-Cloud Source Versions](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cloud-to-cloud-source-versions). For more information about the Anthropic API change, see [List Chats](https://platform.claude.com/docs/en/api/http/compliance/apps/chats/list).
 :::
@@ -38,13 +40,13 @@ For upgrade instructions, see [Cloud-to-Cloud Source Versions](/docs/send-data/h
 
 You are required to provide the **Organization UUID** and **API Key** to configure the Claude Compliance source.
 
-#### Steps to get Organization UUID
+#### Steps to get organization UUID
 
 1. Log in to [claude.ai](https://claude.ai).
 1. Navigate to **Settings** > **Account**.
 1. Collect your **Organization UUID** from the Account details section.
 
-#### Steps to generate API Key
+#### Steps to generate API key
 
 Keys are created in the **Compliance access keys** section of **Data Management Settings**.
 1. Click **Create key** to name your key.
@@ -63,17 +65,17 @@ If you do not see the Compliance access keys section, it means that either you a
 This source can collect chat messages, activity logs, and local session messages. You can enable or disable each data type independently using the **Data Collection** settings described in the configuration steps below.
 :::
 
-When you create a Claude Compliance Source, you add it to a Hosted Collector. Before creating the source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create a Claude Compliance source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-To configure a Claude Compliance Source, follow the steps below:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+To configure a Claude Compliance source, follow the steps below:
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Claude Compliance**.
-1. Enter a **Name** for the Source. The description is optional.
-1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. The description is optional.
+1. (Optional) For **Source Category**, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. (Optional) **Fields**. Click the **+Add** button to define the fields you want to associate. Each field needs a name (key) and a value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema, it is ignored, known as dropped.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic that does not exist in the Fields schema, it is ignored, known as dropped.
 1. **Organization UUID**. Enter the Organization UUID collected from the [Claude Console](#vendor-configuration).
 1. **API Key**. Enter the API Key generated from the [Claude Console](#vendor-configuration).
 1. **Polling Interval**. The polling interval is set for 5 minutes by default and can be configured to a maximum of 24 hours. You can adjust it based on your needs. This sets how often the source checks for new data.
@@ -82,7 +84,7 @@ To configure a Claude Compliance Source, follow the steps below:
    * **Collect Activities**. Collects compliance activity events covering authentication, chat, file, project, administrative, and platform actions. For the full list of activity types, see [Query the Activity Feed](https://platform.claude.com/docs/en/api/compliance/activities/list) in the Claude documentation.
    * **Collect Local Session Messages**. Collects transcripts from local product surfaces such as Claude Code, Cowork, and others, using the [Local Session Messages](https://platform.claude.com/docs/en/api/http/compliance/apps/sessions/local/messages/list) API.
 1. **Processing Rules**. Configure any desired filters, such as allowlist, denylist, hash, or mask, as described in [Create a Processing Rule](/docs/send-data/collection/processing-rules/create-processing-rule).
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
 :::info
 After configuring the Claude Compliance source, consider installing the Sumo Logic app for [Claude Compliance](/docs/integrations/saas-cloud/claude-compliance/) to visualize and analyze the collected data using prebuilt dashboards and monitor alerts.
@@ -98,7 +100,7 @@ Sources can be configured using UTF-8 encoded JSON files with the Collector Mana
 | sourceType | String | `"Universal"` | Yes | Type of source. |
 | config | JSON Object | [Configuration object](#configuration-object) | Yes | Source type specific values. |
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:--|:--|:--|:--|:--|:--|
@@ -158,8 +160,16 @@ This error can occur due to the following reasons:
    - Restart the source and confirm whether it resumes working as expected.
    - If the error still persists after restarting, contact the Anthropic support team regarding this issue.
 
+### Transcript page read limit exceeded
+
+If the source encounters the `transcript_page_read_limit_exceeded` error, it switches from retrieving session messages in descending order (the default) to ascending order, as Anthropic recommends. Because the source reads the session again, you may see duplicate messages from that session in Sumo Logic.
+
+If the error persists, contact the Anthropic support team.
+
+For more information, see [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) in the Anthropic documentation.
+
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

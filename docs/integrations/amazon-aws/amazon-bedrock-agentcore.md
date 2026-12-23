@@ -301,20 +301,20 @@ When you configure the source:
 
 ### Collecting Amazon Bedrock AgentCore CloudTrail logs
 
-1. Add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md) to your Hosted Collector.
+1. Add an [AWS CloudTrail Source](/docs/send-data/hosted-collectors/amazon-aws/aws-cloudtrail-source.md) to your hosted collector.
    * **Name**. Enter a name to display the new Source.
    * **Description**. Enter an optional description.
    * **S3 Region**. Select the Amazon Region for your **Amazon Bedrock AgentCore** S3 bucket.
    * **Bucket Name**. Enter the exact name of your **Amazon Bedrock AgentCore** S3 bucket.
-   * **Path Expression**. Enter the string that matches the S3 objects you'd like to collect. You can use a wildcard (*) in this string. (DO NOT use a leading forward slash. See [Amazon Path Expressions](/docs/send-data/hosted-collectors/amazon-aws/amazon-path-expressions)). The S3 bucket name is not part of the path. Don't include the bucket name when you are setting the Path Expression.
+   * **Path Expression**. Enter the string that matches the S3 objects you'd like to collect. You can use a wildcard (*) in this string. (DO NOT use a leading forward slash. See [Amazon Path Expressions](/docs/send-data/hosted-collectors/amazon-aws/amazon-path-expressions)). The S3 bucket name is not part of the path. Do not include the bucket name when you are setting the Path Expression.
    * **Source Category**. Enter `aws/observability/cloudtrail/logs`.
    * **Fields**. Add an **account** field and assign it a value that is a friendly name/alias to your AWS account from which you are collecting logs. Logs can be queried via the "account field".
-   * **Access Key ID and Secret Access Key**. Enter your Amazon [Access Key ID and Secret Access Key](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html). Learn how to use Role-based access to AWS [here](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
-   * **Log File Discovery** > **Scan Interval**. Use the default of 5 minutes. Alternatively, enter the frequency. Sumo Logic will scan your S3 bucket for new data. Learn how to configure **Log File Discovery** [here](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
-   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+   * **Access Key ID and Secret Access Key**. Enter your Amazon [Access Key ID and Secret Access Key](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSGettingStartedGuide/AWSCredentials.html). Learn how to [use role-based access to AWS](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
+   * **Log File Discovery** > **Scan Interval**. Use the default of 5 minutes. Alternatively, enter the frequency. Sumo Logic will scan your S3 bucket for new data. Learn how to [configure **Log File Discovery**](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
+   * **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
    * **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
    * **Timestamp Format.** Select **Automatically detect the format**.
-   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+   * **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 2. Click **Save**.
 
 ### Collecting Amazon Bedrock AgentCore CloudWatch logs
@@ -345,7 +345,7 @@ While configuring the CloudWatch log source, the following fields can be added t
 
 ### Configure fields in field schema
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Logs** select **Fields**. You can also use the search bar at the top of the screen and enter **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**.
 1. Search for the following fields:
    - `region`
    - `accountid`
@@ -353,13 +353,13 @@ While configuring the CloudWatch log source, the following fields can be added t
    - `agentcore_resource_id`
    - `agentcore_resource_type`
 
-1. If not present, create them. Learn how to create and manage fields [here](/docs/manage/fields#manage-fields).
+1. If not present, create them. Learn how to [create and manage fields](/docs/manage/fields#manage-fields).
 
-### Configure Field Extraction Rule(s)
+### Configure field extraction rule(s)
 
-Create Field Extraction Rules for Amazon Bedrock AgentCore logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
+Create Field Extraction Rules for Amazon Bedrock AgentCore logs. Learn how to [create a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
-#### CloudTrail Logs FER
+#### CloudTrail logs FER
 
 ```sql
 Rule Name: AwsObservabilityBedrockAgentcoreCloudTrailLogsFER
@@ -395,7 +395,7 @@ if(!isEmpty(identityId_req), "identity", ""))))))) as agentcore_resource_type
 | fields accountid, region, namespace, agentcore_resource_type, agentcore_resource_id
 ```
 
-#### CloudWatch Logs FER
+#### CloudWatch logs FER
 
 ```sql
 Rule Name: AwsObservabilityBedrockAgentCoreCloudWatchLogsFER
@@ -496,7 +496,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Overview.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Runtime Logs
+### Runtime logs
 
 The **Amazon Bedrock AgentCore - Runtime Logs** dashboard provides detailed insights into agent runtime execution by analyzing CloudWatch APPLICATION_LOGS and USAGE_LOGS. It tracks agent invocations, session activities, error patterns, and performance metrics at the runtime level.
 
@@ -510,7 +510,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Runtime-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Memory Logs
+### Memory logs
 
 The **Amazon Bedrock AgentCore - Memory Logs** dashboard provides detailed insights into memory operations by analyzing CloudWatch APPLICATION_LOGS. It tracks memory event creation, retrieval, consolidation, and extraction processes at the session and namespace level.
 
@@ -525,7 +525,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Memory-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
 
-### Gateway Logs
+### Gateway logs
 
 The **Amazon Bedrock AgentCore - Gateway Logs** dashboard provides detailed insights into gateway operations by analyzing CloudWatch APPLICATION_LOGS. It tracks MCP (Model Context Protocol) operations, tool invocations, gateway errors, and search activities.
 
@@ -568,7 +568,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Built-in-Tools-Code-Interpreter-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### CloudTrail Audit
+### CloudTrail audit
 
 The **Amazon Bedrock AgentCore - CloudTrail Audit** dashboard provides comprehensive visibility into CloudTrail audit events for all AgentCore API operations. It tracks user activities, API calls, authentication events, and error patterns across agent, memory, gateway, and identity resources.
 
@@ -582,7 +582,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-Agentcore-Cloudtrail-Audit.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Runtime Metrics
+### Runtime metrics
 
 The **Amazon Bedrock AgentCore - Runtime Metrics** dashboard provides CloudWatch metrics for agent runtime performance, resource utilization, and operational health. It complements the Runtime Logs dashboard with quantitative metrics data.
 
@@ -596,7 +596,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Runtime-Metrics.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Memory Metrics
+### Memory metrics
 
 The **Amazon Bedrock AgentCore - Memory Metrics** dashboard provides CloudWatch metrics for memory service performance, operation counts, and error rates. It complements the Memory Logs dashboard with quantitative metrics data.
 
@@ -610,7 +610,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Memory-Metrics.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Gateway Metrics
+### Gateway metrics
 
 The **Amazon Bedrock AgentCore - Gateway Metrics** dashboard provides CloudWatch metrics for gateway performance, latency, and operational health. It complements the Gateway Logs dashboard with quantitative metrics data.
 
@@ -653,7 +653,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/amazon-aws/Amazon-Bedrock-AgentCore-Built-in-Tools-Code-Interpreter-Logs.png')} alt="Amazon Bedrock AgentCore dashboard" style={{border: '1px solid gray'}} />
 
-### Identity Metrics
+### Identity metrics
 
 The **Amazon Bedrock AgentCore - Identity Metrics** dashboard provides CloudWatch metrics for workload identity operations, credential provider activities, and token fetch operations. It tracks identity-related performance, errors, and usage patterns.
 
@@ -673,7 +673,7 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 
 <CreateMonitors/>
 
-### Amazon Bedrock AgentCore Alerts
+### Amazon Bedrock AgentCore alerts
 
 | Name | Description | Alert Condition | Recover Condition |
 |:--|:--|:--|:--|
@@ -683,13 +683,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Amazon Bedrock AgentCore - High System Errors` | Detects abnormally high system errors across AgentCore components indicating infrastructure failures or service degradation that directly impact operations. System errors are non-user-caused and suggest platform instability requiring immediate investigation. | Count > = 50 | Count < 50 |
 | `Amazon Bedrock AgentCore - Throttling Events Detected` | Detects throttling across AgentCore operations indicating quota exhaustion or capacity constraints. Sustained throttling degrades user experience and signals need for capacity scaling before complete service degradation. | Count > = 20 | Count < 20 |
 
-## Upgrade/Downgrade the Amazon Bedrock AgentCore app (Optional)
+## Upgrade/Downgrade the Amazon Bedrock AgentCore app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon Bedrock AgentCore app (Optional)
+## Uninstalling the Amazon Bedrock AgentCore app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

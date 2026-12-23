@@ -9,7 +9,7 @@ import MobotCallout from '../../../reuse/mobot-callout.md';
 
 <MobotCallout/>
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -21,7 +21,7 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/search-query-language/group-aggregate-operators/avg')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="35"/><h4>avg</h4></a>
-  <p>Calculates the avg value of a numerical field being evaluated.</p>
+  <p>Calculates the average value of a numerical field being evaluated.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -76,6 +76,18 @@ In this section, we'll introduce the following concepts:
       <div className="container">
       <a href={useBaseUrl('docs/search/search-query-language/group-aggregate-operators/sum')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="35"/><h4>sum</h4></a>
       <p>Adds values of a numerical field being evaluated within a time range.</p>
+      </div>
+    </div>
+    <div className="box smallbox card">
+      <div className="container">
+      <a href={useBaseUrl('docs/search/search-query-language/group-aggregate-operators/top')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="35"/><h4>top</h4></a>
+      <p>Use the `top` operator with the sort operator to reduce the number of sorted results returned.</p>
+      </div>
+    </div>
+    <div className="box smallbox card">
+      <div className="container">
+      <a href={useBaseUrl('docs/search/search-query-language/group-aggregate-operators/topk')}><img src={useBaseUrl('img/icons/operations/queries.png')} alt="Queries icon" width="35"/><h4>topk</h4></a>
+      <p>The `topk` operator lets you select the top values from fields and group them by fields.</p>
       </div>
     </div>
     <div className="box smallbox card">

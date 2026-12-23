@@ -19,7 +19,7 @@ For more information on how to specify a CRON expression, see [CRON Reference](#
 Use a [CRON Expression Generator](https://www.freeformatter.com/cron-expression-generator-quartz.html) to generate a Quartz CRON expression with an easy to use online interface.
 :::
 
-## CRON Reference 
+## CRON reference 
 
 Cron expressions are comprised of six required fields (seconds, minutes, hours, day of the month, month, day of the week) and one optional field (year) separated by white space:
 
@@ -46,15 +46,15 @@ There are several special characters that are used to specify values:
 | L | The last day of a month or week. | `L` means the last day of the month. If used in the day of week field by itself, it means` 7` or `SAT`. If used in the day of week field after another value, it means the last \[day\] of the month; for example` 6L` means the last Friday of the month. You can also specify an offset from the last day of the month; `L-3` means the third to last day of the month. Make sure not to use `L` to specify lists or ranges of values. |
 | W | The weekday (Mon-Fri) nearest the specified day. | Specifying `15W` means the CRON job will fire on the nearest weekday to the 15th of the month. If the 15th is a Saturday, the trigger fires on Friday the 14th. If the 15th is a Sunday, the trigger fires on Monday the 16th. W can only be specified when the day of month is a single day (not a range or list of days). |
 
-### CRON Examples
+### CRON examples
 
 These are examples of CRON expressions.
 
-* A run frequency of 12:00 PM (noon) every day: `0 0 12 * * ?`
-* A run frequency of 11:00 PM every weekday night: `0 0 23 ? * MON-FRI`
-* A run frequency of 10:15 AM every day:` 0 15 10 * * ?`
-* A run frequency of 10:15 AM every Monday, Tuesday, Wednesday, Thursday and Friday: `0 15 10 ? * MON-FRI`
-* A run frequency of 12:00 PM (noon) every first day of the month: `0 0 12 1 1/1 ? *`
-* A run frequency of every hour between 8:00 AM and 5:00 PM Monday-Friday: `0 0 8-17 ? * MON-FRI`
+* A run frequency of 12:00pm (noon) every day: `0 0 12 * * ?`
+* A run frequency of 11:00pm every weekday night: `0 0 23 ? * MON-FRI`
+* A run frequency of 10:15am every day:` 0 15 10 * * ?`
+* A run frequency of 10:15am every Monday, Tuesday, Wednesday, Thursday, and Friday: `0 15 10 ? * MON-FRI`
+* A run frequency of 12:00pm (noon) every first day of the month: `0 0 12 1 1/1 ? *`
+* A run frequency of every hour between 8:00am and 5:00pm Monday-Friday: `0 0 8-17 ? * MON-FRI`
 
 

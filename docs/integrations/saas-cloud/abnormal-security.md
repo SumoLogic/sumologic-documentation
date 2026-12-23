@@ -187,13 +187,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Multiple Threat Detections on Single Attacked Party` | This alert is triggered when a single party has multiple threat detections within a specific timeframe. It allows you to quickly identify end users with a high concentration of threat activity, enabling swift action to contain and remediate potential infections. | Critical | Count > 0 |
 | `Threat With High Score Detected` | This alert is triggered when Abnormal Security detects a threat with a high attack score. It indicates a high-impact threat that requires immediate investigation and remediation to prevent potential exploitation or data compromise. | Critical | Count > 0 |
 
-## Upgrade/Downgrade the Abnormal Security app (Optional)
+## Upgrade/Downgrade the Abnormal Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Abnormal Security app (Optional)
+## Uninstalling the Abnormal Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -201,4 +201,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Abnormal Security Automation Service Integration](/docs/integrations/automation-integrations/abnormal-security/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Abnormal Security Automation Service Integration](/docs/integrations/outbound/integrations-via-api/abnormal-security/) to automate response actions directly from Cloud SOAR playbooks.

@@ -38,12 +38,15 @@ The **Skills** page lists the skills available to the agent, along with each ski
 
 ## Who can manage skills
 
+:::info Required permissions
 Adding, changing, or deleting a skill requires the Administrator role or Manage access to the agent. This is the same access you need to edit the agent's other settings. For the SOC Analyst Agent, the Manage SOC Analyst Settings (`cseManageSocAnalystSettings`) role capability also works.
+:::
 
 ## Skill limits
 
 * **Length**. A skill can be up to 12,000 characters.
 * **Scoped to the agent**. A skill belongs to the agent you add it to, and only that agent can use it. To use the same skill in more than one agent, add it to each agent. The Sumo Logic Core skill is the exception, because it is available to all agents.
+* **Number of skills**. Each agent can have up to 50 skills.
 
 ## What skills do not do
 
@@ -129,7 +132,7 @@ A skill can be up to 12,000 characters, and skills belong to a single agent. See
 
 ### What is the difference between knowledge and skills?
 
-Knowledge is what the agent looks up, such as facts, patterns, and runbooks, and the agent cites the entries it uses. A skill is a procedure the agent carries out, and the agent uses it when it is relevant to the investigation. Skills can point to knowledge, so facts such as VPN ranges stay in one place. See [Skills](/docs/dojo-ai/configure-agents/skills).
+Knowledge is what the agent looks up, such as facts, patterns, and runbooks, and the agent cites the entries it uses. A skill is a procedure the agent carries out, and the agent uses it when it is relevant to the investigation. Skills can point to knowledge, so facts such as VPN ranges stay in one place.
 
 ## Additional resources
 

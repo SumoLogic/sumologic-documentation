@@ -21,6 +21,8 @@ This feature is in Public Preview. To participate, contact your Sumo Logic accou
 
 Use Metrics Search Management APIs V2 to save metrics searches in the content library, organize them in a folder hierarchy, and list metrics searches under your personal folder.
 
+For the V1 endpoints, see [Metrics Search Management APIs](/docs/api/metrics-searches).
+
 ## Documentation
 
 <ApiIntro/>
@@ -39,8 +41,10 @@ Use Metrics Search Management APIs V2 to save metrics searches in the content li
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/metricsSearchesManagementV2      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/metricsSearchesManagementV2  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Metrics](/docs/manage/users-roles/roles/role-capabilities/#metrics) (all role capabilities)
+
+:::

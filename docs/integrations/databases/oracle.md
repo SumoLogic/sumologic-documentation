@@ -22,15 +22,15 @@ This app is tested with the following Oracle versions:
 * Listener Logs
 * Audit Logs
 
-## Collect Logs and Metrics for the Oracle app
+## Collect logs and metrics for the Oracle app
 
 This section provides instructions for configuring logs and metrics collection for the Sumo Logic app for the Oracle.
 
-### Configure Oracle Logs and Metrics Collection  
+### Configure Oracle logs and metrics collection  
 
 Sumo Logic supports the collection of logs and metrics data from Oracle in both Kubernetes and non-Kubernetes environments.
 
-Click on the appropriate links based on the environment where your Oracle clusters are hosted.
+Click the appropriate links based on the environment where your Oracle clusters are hosted.
 
 <Tabs
   groupId="k8s-nonk8s"
@@ -46,17 +46,17 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
 
 <br/><img src={useBaseUrl('img/integrations/databases/oracle2.png')} alt="oracle" />
 
-The first service in the metrics pipeline is Telegraf. Telegraf collects metrics from Oracle. Note that we’re running Telegraf in each pod we want to collect metrics from as a sidecar deployment: i.e. Telegraf runs in the same pod as the containers it monitors. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/exec) to obtain metrics. (For simplicity, the diagram doesn’t show the input plugins.) The injection of the Telegraf sidecar container is done by the Telegraf Operator.
+The first service in the metrics pipeline is Telegraf. Telegraf collects metrics from Oracle. Note that we’re running Telegraf in each pod we want to collect metrics from as a sidecar deployment: that is, Telegraf runs in the same pod as the containers it monitors. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/exec) to obtain metrics. (For simplicity, the diagram doesn’t show the input plugins.) The injection of the Telegraf sidecar container is done by the Telegraf Operator.
 
 Prometheus pulls metrics from Telegraf and sends them to [Sumo Logic Distribution for OpenTelemetry Collector](https://github.com/SumoLogic/sumologic-otel-collector) which enriches metadata and sends metrics to Sumo Logic.
 
 In the logs pipeline, Sumo Logic Distribution for OpenTelemetry Collector collects logs written to standard out and forwards them to another instance of Sumo Logic Distribution for OpenTelemetry Collector, which enriches metadata and sends logs to Sumo Logic.
 
 :::note Prerequisites
-It’s assumed that you are using the latest helm chart version. If not, upgrade using the instructions [here](/docs/send-data/kubernetes).
+It’s assumed that you are using the latest helm chart version. If not, upgrade using the [Kubernetes collection instructions](/docs/send-data/kubernetes).
 :::
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 This section explains how to collect Oracle metrics from a Kubernetes environment.
 
@@ -64,7 +64,7 @@ In Kubernetes environments, we use the Telegraf Operator, which is packaged with
 
 **Step 1. Configure Oracle pod to send metrics to Sumo Logic**
 
-We use custom Python script which sends Oracle metrics into Sumo Logic as mentioned [here](https://github.com/SumoLogic/sumologic-integrations/tree/main/Oracle#step-4-create-a-script-to-gather-oracle-rdbms-metrics). There are two methods to execute the script in pod:
+We use custom Python script which sends Oracle metrics into Sumo Logic as mentioned in [Create a script to gather Oracle metrics](https://github.com/SumoLogic/sumologic-integrations/tree/main/Oracle#step-4-create-a-script-to-gather-oracle-rdbms-metrics). There are two methods to execute the script in pod:
 
 1. Use [Config Map to execute the script.](https://github.com/kubernetes/kubernetes/issues/71356#issuecomment-441169334)
 2. Modify existing dockerfile and update the Pod definition:
@@ -114,11 +114,11 @@ annotations:
 
 * If you haven’t defined a cluster in Oracle, enter `default` for `db_cluster`.
 * Enter values for the parameters marked `ENV_TO_BE_CHANGED` in the snippet above:
-   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf exec Input plugin. Please refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Oracle input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
+   * `telegraf.influxdata.com/inputs`. This contains the required configuration for the Telegraf exec Input plugin. Refer[ to this doc](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/redis) for more information on configuring the Oracle input plugin for Telegraf. Note: As telegraf will be run as a sidecar the host should always be localhost.
    * In the input plugins section:
       * **commands** - The [exec](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/exec) plugin executes all the commands in parallel on every interval and parses metrics from their output in any one of the accepted [Input Data Formats](https://github.com/influxdata/telegraf/blob/master/docs/DATA_FORMATS_INPUT.md).
    * In the tags section `[inputs.exec.tags]`:
-      * `environment`. This is the deployment environment where the Oracle cluster identified by the value of **servers** resides. For example: dev, prod or qa. While this value is optional we highly recommend setting it.
+      * `environment`. This is the deployment environment where the Oracle cluster identified by the value of **servers** resides. For example: dev, prod, or qa. While this value is optional we highly recommend setting it.
       * `db_cluster`. Enter a name to identify this Oracle cluster. This cluster name will be shown in the Sumo Logic dashboards.  
       * `db_cluster_address`. Enter the cluster hostname or ip address that is used by the application to connect to the database. It could also be the load balancer or proxy endpoint.
       * `db_cluster_port`. Enter the database port. If not provided, a default port will be used.
@@ -145,7 +145,7 @@ Sumo Logic Kubernetes collection will automatically start collecting metrics fro
 
 Verify metrics in Sumo Logic.
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section explains the steps to collect Oracle logs from a Kubernetes environment.
 
@@ -214,7 +214,7 @@ annotations:
 </TabItem>
 <TabItem value="non-k8s">
 
-Sumo Logic uses the Telegraf operator for Oracle metric collection and the [Installed Collector](/docs/send-data/installed-collectors) for collecting Oracle logs. The diagram below illustrates the components of the Oracle collection in a non-Kubernetes environment. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain Oracle metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Oracle are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<br/><img src={useBaseUrl('img/integrations/databases/oracle1.png')} alt="oracle" />
+Sumo Logic uses the Telegraf operator for Oracle metric collection and the [installed collector](/docs/send-data/installed-collectors) for collecting Oracle logs. The diagram below illustrates the components of the Oracle collection in a non-Kubernetes environment. Telegraf uses the [exec input plugin](https://github.com/influxdata/telegraf/tree/master/plugins/inputs/sqlserver) to obtain Oracle metrics and the Sumo Logic output plugin to send the metrics to Sumo Logic. Logs from Oracle are collected by a [Local File Source](/docs/send-data/installed-collectors/sources/local-file-source).<br/><img src={useBaseUrl('img/integrations/databases/oracle1.png')} alt="oracle" />
 
 The process to set up collection for Oracle data is done through the following steps:
 
@@ -224,13 +224,13 @@ The process to set up collection for Oracle data is done through the following s
     3. Configure three Local log file Sources.
     4. Set Up Oracle Performance Metrics Script
 2. Configure Metrics Collection
-    1. Configure a Hosted Collector
+    1. Configure a hosted collector
     2. Configure an HTTP Logs and Metrics Source
     3. Install Telegraf
     4. Configure, and start Telegraf
 
 
-#### Configure Logs Collection
+#### Configure logs collection
 
 This section provides instructions for configuring log collection for Oracle running on a non-Kubernetes environment.
 
@@ -305,12 +305,12 @@ The instructions for setting up the Oracle performance metrics script vary by op
 * For Windows, see [Set Up Oracle Performance Metrics Script on Windows](/docs/integrations/databases/oracle/#windows)
 
 
-#### Configure Metrics Collection
+#### Configure metrics collection
 
 1. **Set up a Sumo Logic HTTP Source**.
-   1. Configure a Hosted Collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
+   1. Configure a hosted collector for Metrics. To create a new Sumo Logic hosted collector, perform the steps in the [Configure a hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector) documentation.
 2. **Configure an HTTP Logs & Metrics source**.
-   1. On the created Hosted Collector on the Collection Management screen, select Add Source.
+   1. On the created hosted collector on the Collection Management screen, select Add Source.
    2. Select **HTTP Logs & Metrics**.
       1. **Name** (Required). Enter a name for the source.
       2. **Description** (Optional).
@@ -383,7 +383,7 @@ At this point, Telegraf should start collecting the Oracle metrics and forward t
 </Tabs>
 
 
-## Performance Metrics Script Setup
+## Performance metrics script setup
 
 This section describes how to set up the performance metrics script on Linux and Windows for the Oracle app.
 
@@ -471,7 +471,7 @@ In this step, you install Python 3.7.10 for Linux.
    You should see a message like this: `pip 20.2.2 from /usr/lib/python3.7/site-packages/pip (python 3.7)`.
 
 
-#### Install Oracle Instant Client on Linux 64bit OS
+#### Install Oracle instant client on Linux 64bit OS
 
 1. Install Oracle Instant Client packages.
   ```bash
@@ -516,7 +516,7 @@ In this step, you'll set up `cx_Oracle`, an open-source Python interface to Orac
    cx-Oracle (7.3.0)
    ```
 
-#### Set up and Configure Performance Metrics Script
+#### Set up and configure performance metrics script
 
 In this step, you set up the performance metrics script.
 
@@ -560,9 +560,9 @@ The script first tries to read the password from the config file, if the passwor
 $ python3 oracle-perf-monitor.py
 ```
 
-#### Configure the Sumo Logic Script Source
+#### Configure the Sumo Logic script source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Find the name of the installed collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
 3. Select **Script** for the Source type. Collectors using version 19.245-4 and later do not allow Script Sources to run by default. To allow Script Sources, you need to set the Collector parameter `enableScriptSource` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties) to true and [restart](/docs/send-data/collection/start-stop-collector-using-scripts) the Collector.
    1. For **Name** enter any name you like, for instance, Oracle Server Script
@@ -602,7 +602,7 @@ C:\Users\Administrator>python3 --version
 
 You should see this response: `Python 3.7.10`.
 
-#### Install Oracle Instant Client for Windows 64bit  
+#### Install Oracle instant client for Windows 64bit  
 
 1. Download and setup Oracle Instant Client for Win 64bit.
    * http://www.oracle.com/technetwork/topics/winx64soft-089540.html
@@ -652,7 +652,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
-#### Set up and Configure Performance Metrics Script
+#### Set up and configure performance metrics script
 
 In this step, you set up the performance metrics script.
 
@@ -696,10 +696,10 @@ The script first tries to read password from the config file, if the password is
 oracle_script/sumooracle>python3 oracle-perf-monitor.py
 ```
 
-#### Configure the Sumo Logic Script Source
+#### Configure the Sumo Logic script source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-2. Find the name of the Installed Collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+2. Find the name of the installed collector to which you'd like to add a Source. Click **Add**. Then choose **Add Source** from the pop-up menu.
 3. Select **Script** for the Source type. Collectors using version 19.245-4 and later do not allow Script Sources to run by default. To allow Script Sources you need to set the Collector parameter `enableScriptSource` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties) to true and [restart](/docs/send-data/collection/start-stop-collector-using-scripts) the Collector.
     * For **Name** enter any name you like, for instance, **Oracle Server Script**.
     * The **Description** is optional.
@@ -736,7 +736,7 @@ Additionally, if you are using Oracle in the Kubernetes environment, the followi
 
 For information on setting up fields, see [Fields](/docs/manage/fields).
 
-## Viewing Oracle Dashboards
+## Viewing Oracle dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -780,7 +780,7 @@ See an overview of Oracle listener process activity, including successful DB con
 **Top User Program Name**.  A table that shows the top 20 programs that initiated connections over the previous 24 hours.
 
 
-### Alert Analysis
+### Alert analysis
 
 See information about Oracle errors, including counts of various error types, ORA messages, oracle instance state, and other data derived from the Oracle Alert log.
 
@@ -818,7 +818,7 @@ See information about Oracle errors, including counts of various error types, OR
 
 **Instance Shutdown Complete**. A table that lists when shutdowns of database instances were initiated during the previous three days.
 
-### Listener Troubleshooting
+### Listener troubleshooting
 
 See details of Oracle listener process activity, including database connections by host and application, connection failures, command execution status and trends, and other data derived from the Oracle Listener log.
 
@@ -840,7 +840,7 @@ See details of Oracle listener process activity, including database connections 
 
 **SID or Service Name Detailed Breakup**. A table that shows the count of connections performed with sid or service name, by userhost, clienthost, and databaseuser.
 
-### Security Monitoring
+### Security monitoring
 
 See information about database connections established by privileged users, connection attempts from public IP addresses, attempts to execute unauthorized commands, and events that associated with potentially inappropriate activities as derived from Oracle Listener and Alert Logs.  
 
@@ -866,7 +866,7 @@ See information about database connections established by privileged users, conn
 
 **Failed DB Connections by Privileged Users**. A table that provides information about failed database connections from privileged user accounts, such as root and administrator, over the previous 24 hours.
 
-### Sys Audit Log
+### Sys audit log
 
 See information derived from the syslog audit trail, including successful and failed activities, and top usage by client, database user, and privileges used.
 
@@ -942,7 +942,7 @@ See information derived from the XML audit trail about user management, role man
 
 **TCL Activity Trend**.  A stacked column chart that shows the count of DML actions by action type per one hour timeslice over the last 7 days.
 
-### Monitor Performance by DB Script
+### Monitor performance by DB script
 
 See database usage information obtained by the Oracle script source, including tablespace and datafile utilization; recent active connections; wait times; and recent jobs.
 
@@ -966,15 +966,15 @@ See database usage information obtained by the Oracle script source, including t
 
 **Recent Jobs in the database**. A table of information about recent database jobs, including when each job ran, low long it ran, and when it will next run.
 
-### Wait Events
+### Wait events
 
 Every wait event belongs to a class of wait events. The following list describes each of the wait classes.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Wait-Class.png')} alt="Oracle dashboards" />
 
-### Wait Class
+### Wait class
 
-All the wait events are grouped under wait classes and here are the most important wait classes you must know: Administrative, Application, Commit, Concurrency, Configuration, Idle, Network, Other, System I/O, User I/O.
+All the wait events are grouped under wait classes and here are the most important wait classes you need to know: Administrative, Application, Commit, Concurrency, Configuration, Idle, Network, Other, System I/O, User I/O.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Wait-Events.png')} alt="Oracle dashboards" />
 
@@ -991,25 +991,25 @@ The Oracle - Tablespaces dashboard provides an at-a-glance view of the tablespac
 <img src={useBaseUrl('img/integrations/databases/Oracle-Tablespaces.png')} alt="Oracle dashboards" />
 
 
-### System Global Area
+### System global area
 
 The Oracle - System Global Area dashboard provides an at-a-glance view of a group of shared memory structures, known as SGA components, that contain data and control information for one Oracle Database instance.
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-System-Global-Area.png')} alt="Oracle dashboards" />
 
-### Response Time
+### Response time
 
 The Oracle - Response dashboard performance statistics such as database CPU Time, Wait Time Ratio, Response time, Soft Parse Radio, and Execute
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Response-Time.png')} alt="Oracle dashboards" />
 
-### Resource Utilization
+### Resource utilization
 
 The Oracle - Resource Utilization dashboard performance statistics such as Limit, OS load, CPU, Cursors, PGA, Physical, I/O and VM
 
 <img src={useBaseUrl('img/integrations/databases/Oracle-Resource-Utilization.png')} alt="Oracle dashboards" />
 
-### Parallel Execution
+### Parallel execution
 
 The **Oracle - Parallel Execution** dashboard performance statistics such as Sessions, DDL statements parallelized, PX downgraded, Background services
 

@@ -39,7 +39,7 @@ Kickstart Data is preloaded in all new Sumo Logic Trial accounts to help you exp
 Kickstart Data is streamed continuously throughout your trial. As a result, the total volume of sample data will grow daily unless you manually stop the collector.
 
 :::note
-In some cases, the Kickstart collector may remain active beyond the 7-day period originally expected. To stop ingestion entirely, you must delete the collector manually.
+In some cases, the Kickstart collector may remain active beyond the 7-day period originally expected. To stop ingestion entirely, you need to delete the collector manually.
 :::
 
 ### How to manage or remove Kickstart Data
@@ -50,7 +50,7 @@ If you want to prevent Kickstart Data from continuing to ingest or appearing in 
 
 To stop new Kickstart Data from being ingested every 6 hours:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection**, select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection**, select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Locate the collector named `sample_otel_astronomy_shop`.
 1. Delete the collector.
 
@@ -78,5 +78,5 @@ If you need Kickstart Data to be fully removed from your account for compliance 
 ## FAQ
 
 :::info
-Click [here](/docs/c2c/info) for more information about Cloud-to-Cloud sources.
+Learn more about [Cloud-to-Cloud sources](/docs/c2c/info).
 :::

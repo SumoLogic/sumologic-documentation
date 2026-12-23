@@ -31,8 +31,10 @@ The Dashboard Management APIs allow you to create, retrieve, update, and delete 
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/dashboardManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/dashboardManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Dashboards](/docs/manage/users-roles/roles/role-capabilities/#dashboards) (all capabilities)
+
+:::

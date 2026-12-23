@@ -35,7 +35,9 @@ This guide provides an overview of Sumo Logic Reliability Management using Servi
 
 ## Prerequisites
 
+:::info Required permissions
 To work with SLOs, you need the following Sumo Logic [role capabilities](/docs/manage/users-roles/roles/role-capabilities/): View SLOs (`viewSlos`) and Manage SLOs (`manageSlos permissions`).
+:::
 
 
 ## Terminology
@@ -126,7 +128,7 @@ SLO data is retained for 800 days. It is retained separately, regardless of unde
 
 ## Accessing SLOs
 
-[**New UI**](/docs/get-started/sumo-logic-ui/). To access SLOs, in the main Sumo Logic menu select **Monitoring > SLOs**. You can also click the **Go To...** menu at the top of the screen and select **SLOs**.
+[**New UI**](/docs/get-started/sumo-logic-ui/). To access SLOs, in the main Sumo Logic menu select **Monitoring > SLOs**. You can also use the search bar at the top of the screen and enter **SLOs**.
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access SLOs, in the main Sumo Logic menu select **Manage Data > Monitoring > SLOs**.
 

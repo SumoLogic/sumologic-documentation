@@ -297,18 +297,18 @@ Follow the below steps for setting up the webhook integration between Snyk and S
 
 ### Step 1: Setting up the collection in Sumo Logic platform
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Create a new Hosted Collector. For instructions, refer to [Create a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
-1. On the Collectors page, click **Add Source** next to a Hosted Collector.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. Create a new hosted collector. For instructions, refer to [Create a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. On the Collectors page, click **Add Source** next to a hosted collector.
 1. Search for and select **HTTP Logs & Metrics**.
 1. Configure the HTTP Logs and Metrics source, refer to [Configure an HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics/#configure-an-httplogs-and-metrics-source). For example, set the **Source Category** to `webhook/snyk` for the Snyk webhook.
 1. Once configured, save the endpoint URL for future reference.
 
-### Step 2: Register the Webhook with Snyk
+### Step 2: Register the webhook with Snyk
 
 1. [Create the Snyk Webhook](https://docs.snyk.io/snyk-api/using-specific-snyk-apis/webhooks-apis/guides-to-webhooks/how-to-use-snyk-webhooks-to-connect-snyk-to-slack-with-aws-lambda/set-up-the-snyk-webhook) using the [Create a webhook API](https://docs.snyk.io/snyk-api/reference/webhooks-v1#org-orgid-webhooks). The API requires that you provide the Snyk Organization ID, the Snyk authentication token, the public URL for your Lambda function, and the value of your Lambda secret environment variable.
     - **SNYK-ORG-ID**. The Snyk organization ID is required to list projects. Ensure that the `API_KEY` has access to this organization.
-    - **SNYK-TOKEN**. Locate your personal API token in your SNYK account settings. Click on **Show** in the key field, then copy the API key.
+    - **SNYK-TOKEN**. Locate your personal API token in your SNYK account settings. Click **Show** in the key field, then copy the API key.
     - **TARGET-WEBHOOK-URL (URL)**. Use the endpoint URL of the Sumo Logic configured HTTP Source.
     - **SECRET**. Generate a random, high-entropy string for the secret. This string should be exclusive to Snyk and your webhook transport-consuming code and should not be repurposed for any other use.
 1. Execute the following `curl` command to register the webhook for Snyk with Sumo Logic:
@@ -359,13 +359,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Snyk - Malicious Package Detected` | This alert is triggered when when a malicious package is detected in the records. | Critical | Count > 0 |
 | `Snyk - High Priority Vulnerability Detected` | This alert is triggered when one or more high-priority vulnerabilities are detected, indicating significant security risks that require immediate attention. | Critical | Count > 0 |
 
-## Upgrading/Downgrading the Snyk app (Optional)
+## Upgrading/Downgrading the Snyk app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Snyk app (Optional)
+## Uninstalling the Snyk app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -373,4 +373,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Snyk Automation Service Integration](/docs/integrations/automation-integrations/snyk/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Snyk Automation Service Integration](/docs/integrations/outbound/integrations-via-api/snyk/) to automate response actions directly from Cloud SOAR playbooks.

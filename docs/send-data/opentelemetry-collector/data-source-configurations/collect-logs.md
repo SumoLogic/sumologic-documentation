@@ -10,7 +10,7 @@ The Sumo Logic Distribution for OpenTelemetry Collector provides various receive
 * [Collecting logs from local files](#collecting-logs-from-local-files)
   * [Parsing JSON logs](#parsing-json-logs)
 * [Collecting logs from Windows Event Log](#collecting-logs-from-windows-event-log)
-  * [Collecting Application, Security and System channels](#collecting-application-security-and-system-channels)
+  * [Collecting Application, Security, and System channels](#collecting-application-security-and-system-channels)
   * [Collect from Custom channels (PowerShell, Sysmon)](#collect-from-custom-channels-powershell-sysmon)
 * [Collecting logs from Syslog](#collecting-logs-from-syslog)
   * [Parsing Syslog logs into structured logs](#parsing-syslog-logs-into-structured-logs)
@@ -89,7 +89,7 @@ Following configuration demonstrates:
 Configuration details:
 
 * **receivers**:
-  * `filelog/custom_files:` Unique name defined for the filelog receiver. You can add multiple filelog receivers as `filelog/2`, `filelog/prod` etc.
+  * `filelog/custom_files:` Unique name defined for the filelog receiver. You can add multiple filelog receivers as `filelog/2`, `filelog/prod`, and so on.
     * `include` Lets the Filelog receiver know where the log files are placed. Make sure that the collector has permissions to read the files; otherwise, the logs will not be collected.
     * `include_file_path_resolved: true` Adds a `log.file.path_resolved` attribute to the logs that contain the whole path of the file.
     * `storage: file_storage` Prevents the receiver from reading the same data over and over again on each otelcol restart. The `file_storage` extension is defined in the default `/etc/otelcol-sumo/sumologic.yaml` file.
@@ -168,11 +168,11 @@ service:
 
 Windows Log Event Receiver reads and parses logs from windows event log API to collect local events as you see on Windows Event Viewer.
 
-### Collecting Application, Security and System channels
+### Collecting application, security and system channels
 
 Following configuration demonstrates:
 
-* **Collect**: Collect Application, Security and System channels.
+* **Collect**: Collect Application, Security, and System channels.
 * **Transform**: Set `_sourceCategory` field to `windows_event_log_prod`.
 * **Export**: Send data to authenticated Sumo Logic organization.
 
@@ -338,7 +338,7 @@ service:
         - sumologic
 ```
 
-1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, e.g. `local_syslog.yaml`.
+1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, for example, `local_syslog.yaml`.
 2. Paste the above content to `local_syslog.yaml`
 3. Restart collector with following command:
    ```bash title="Linux"
@@ -352,7 +352,7 @@ service:
 
 For more details, see the [Syslog receiver][syslog_receiver_docs].
 
-### Collecting Syslog logs in format compatible with Sumo Logic Installed Collector
+### Collecting Syslog logs in format compatible with Sumo Logic installed collector
 
 To collect Syslog logs in format compatible with the Sumo Logic Installed Collector, use the [TCP Log][tcp_log_receiver_docs] or [UDP Log][udp_log_receiver_docs] receiver.
 
@@ -394,7 +394,7 @@ service:
         - sumologic
 ```
 
-1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, e.g. `tcp_udp_log.yaml`.
+1. Create a file in folder `/etc/otelcol-sumo/conf.d` with name for your choice, for example, `tcp_udp_log.yaml`.
 2. Paste the above content to `tcp_udp_log.yaml`
 3. Restart collector with following command:
    ```bash title="Linux"
@@ -410,7 +410,7 @@ For more details, see the [TCP Log][tcp_log_receiver_docs] or [UDP Log][udp_log_
 
 ## Collecting logs from SQL databases
 
-The [SQL Query receiver][sqlquery_receiver_docs] retrieves logs from SQL databases, including MySQL, Oracle and PostgreSQL. See below for configuration for a specific database engine.
+The [SQL Query receiver][sqlquery_receiver_docs] retrieves logs from SQL databases, including MySQL, Oracle, and PostgreSQL. See below for configuration for a specific database engine.
 
 :::note
 This section describes the configuration to collect logs stored in DB tables using queries. If you intend to monitor database applications availability, performance, and resource utilization of MySQL database clusters, visit [Database Monitoring](/docs/integrations/databases) and find the database of your choice.
@@ -560,7 +560,7 @@ service:
 ```
 With this configuration, the SQL Query receiver will run the SQL query `SELECT [UserID], [FirstName], [LastName], [Email], [DateOfBirth], CONCAT([FirstName], ' ', [LastName], ',', [Email], ',', [DateOfBirth]) AS [ConcatenatedColumn] FROM [master].[dbo].[Users]` every 30 seconds and create a log record out of each result row, using the value from the `ConcatenatedColumn` column as the body of the log.
 
-### Troubleshooting the SQL Query receiver
+### Troubleshooting the SQL query receiver
 
 If you can see the following logs from the collector after applying the configuration:
 
@@ -581,7 +581,7 @@ The Monitoring Job Receiver can be configured to execute a script or command on 
 When available, prefer purpose-built receivers like `sqlquery` to monitoring jobs receiver. The below example is about monitoring job configuration that runs SQL queries using the `psql` tool for demonstration purposes as it is well understood.
 :::
 
-This configuration configures the controller to execute the `psql` command and collects the output text as logs. See the [Monitoring Job Receiver documentation][monitoring_job_receiver_docs] for configuration specifics including advanced output processing with features like multi-line log detection, timestamp, and field parsing.
+This configuration configures the controller to execute the `psql` command and collects the output text as logs. See the [Monitoring Job Receiver documentation][monitoring_job_receiver_docs] for configuration specifics including advanced output processing with features like multiline log detection, timestamp, and field parsing.
 
 ```yaml
 receivers:

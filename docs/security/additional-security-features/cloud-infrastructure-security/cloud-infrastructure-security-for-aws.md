@@ -129,6 +129,21 @@ This section describes prerequisites and guidelines for deploying Sumo Logic’s
 
 ### Prerequisites
 
+:::info Required permissions
+Make sure you have a Sumo Logic role that has the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+
+* Data Management
+   * View Collectors
+   * Manage Collectors
+   * Manage Content
+   * Manage Apps
+* Security
+   * Create access keys
+* Alerting
+   * View Monitors
+   * Manage Monitors
+:::
+
 * **AWS data**. You must have access to data from the following AWS products, since Cloud Infrastructure Security for AWS uses data from these sources in its dashboards:
    * [Amazon CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-getting-started.html)
    * [Amazon GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings.html)
@@ -136,17 +151,6 @@ This section describes prerequisites and guidelines for deploying Sumo Logic’s
    * [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html)
    * [AWS Web Application Firewall (WAF)](https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html)
 * **Sumo Logic console**. Make sure you have access to the [Sumo Logic console](/docs/get-started/sumo-logic-ui/).
-* **Role capabilities**. Make sure you have a Sumo Logic role that has the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
-  * Data Management
-     * View Collectors
-     * Manage Collectors
-     * Manage Content
-     * Manage Apps
-  * Security
-     * Create access keys
-  * Alerting
-     * View Monitors
-     * Manage Monitors
 * **Sumo Logic Access ID and Key**. When you deploy the solution, you’ll need to supply a Sumo Logic [Access ID and Access Key](/docs/manage/security/access-keys/), which enable you to use Sumo Logic APIs. Make sure you have the role capabilities listed above before generating the Access ID and Key.
 * **AWS credentials**. To deploy the solution, you will need to log onto the [AWS Console](https://console.aws.amazon.com/console). For the CloudFormation template deployment, your AWS role must have the permissions described by [this JSON file](https://sumologic-appdev-aws-sam-apps.s3.amazonaws.com/AWSCISCFTemplatePermissions.json). As necessary, you may add JSON text to an existing or a new policy associated with an AWS IAM role as described in the [AWS documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-create-and-attach-iam-policy.html). You can set this up during installation. For more information, see [Create new source: Check AWS role permission](#create-new-source-check-aws-role-permission).
 * **Monitors**. The Cloud Infrastructure Security for AWS solution comes with pre-packaged alerts in the form of Sumo Logic Monitors. To learn more about their capabilities, visit the [Monitors](/docs/alerts/monitors/) page.

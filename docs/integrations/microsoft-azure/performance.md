@@ -121,24 +121,24 @@ _sourceCategory=OS/Windows "Win32_PerfFormattedData_PerfOS_Processor" "_Total"
 
 This section provides instructions for configuring log collection for the Windows Performance app, as well as example log files and queries.
 
-### Configure a Collector and Source
+### Configure a collector and source
 
-To collect logs for the Windows Performance app, you will need to configure an Installed Collector, and either a Local or Remote Windows Performance Monitor Log Source.
+To collect logs for the Windows Performance app, you will need to configure an installed collector, and either a Local or Remote Windows Performance Monitor Log Source.
 
 To collect logs for the Windows Performance App, do the following:
-1. Install a collector as described in [Installed Collector](/docs/send-data/installed-collectors).
+1. Install a collector as described in [installed collector](/docs/send-data/installed-collectors).
 2. Configure a Windows Performance Source, choosing the one appropriate for on your environment:
     * [Local Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/local-windows-performance-monitor-log-source).
     * [Remote Windows Performance Monitor Log Source](/docs/send-data/installed-collectors/sources/remote-windows-performance-monitor-log-source).
 
-### Add a Custom Query to the Windows Performance Source
+### Add a custom query to the Windows Performance source
 
 To complete the configuration, you'll need to edit each Windows Performance Source (you are using to collect logs) to add a custom query.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Find the Collector and the Windows Performance Source.
 3. For the **Source**, click **Edit**.
-4. Under **Perfmon Queries** select the check boxes for these queries:
+4. Under **Perfmon Queries** select the checkboxes for these queries:
     * CPU
     * Physical Disk
     * Memory
@@ -160,7 +160,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Windows Performance Overview
+### Windows Performance overview
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Windows-Performance/Windows-Performance-Overview.png')} alt="Windows Performance Overview" />
 
@@ -250,13 +250,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Windows Performance - High Network Errors` | This alert is triggered when combined outbound and inbound packet errors exceed 100 per host within a 5-minute window. This may indicate a network adapter issue or network degradation. | Count > 0 | Count &lt;= 0 |
 | `Windows Performance - High Disk Utilization` | This alert is triggered when average disk idle time falls below 20% on a host (meaning 80%+ disk utilization). This may indicate disk saturation affecting system performance. | Count > 0 | Count &lt;= 0 |
 
-## Upgrade/Downgrade the Windows Performance app (Optional)
+## Upgrade/Downgrade the Windows Performance app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Windows Performance app (Optional)
+## Uninstalling the Windows Performance app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

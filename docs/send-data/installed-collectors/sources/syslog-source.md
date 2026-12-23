@@ -6,43 +6,43 @@ description: Learn how to configure a Syslog source to collect system and applic
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-A Syslog Source operates like a syslog server listening on the designated port to receive syslog messages. You set your hosts or syslog-enabled devices to send syslog data to the same port you specify when you configure the Syslog Source.   
+A Syslog source operates like a syslog server listening on the designated port to receive syslog messages. You set your hosts or syslog-enabled devices to send syslog data to the same port you specify when you configure the Syslog source.   
 
-For multiple syslog collections, set up a separate Source for each and set a separate port number for each.
+For multiple syslog collections, set up a separate source for each and set a separate port number for each.
 
 :::note
-If you are already running a syslog server, you can either switch to using a Syslog Source as your syslog server (recommended) or you can output the existing syslog server data to a local file, and then set up a Local or Remote File Source to collect the file.
+If you are already running a syslog server, you can either switch to using a Syslog source as your syslog server (recommended) or you can output the existing syslog server data to a local file, and then set up a Local or Remote File source to collect the file.
 :::
 
-If you are editing a Source, metadata changes are reflected going forward. Metadata for previously collected log data will not be retroactively changed.
+If you are editing a source, metadata changes are reflected going forward. Metadata for previously collected log data will not be retroactively changed.
 
-## Configure a Syslog Source
+## Configure a Syslog source
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Find the Installed Collector to which you'd like to add the Syslog Source. Click **Add** and then choose **Add Source** from the pop-up menu.
-1. Select **Syslog** for the Source type. <br/><img src={useBaseUrl('img/send-data/syslog-source.png')} alt="Syslog source" style={{border: '1px solid gray'}} width="600" />
-1. **Name.** Enter the name you'd like to display for the new Source. **Description** is optional. The Source's name is stored as the metadata field `_sourceCategory`.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. Find the Sumo Logic installed collector to which you'd like to add the Syslog Source. Click **Add** and then choose **Add Source** from the pop-up menu.
+1. Select **Syslog** for the source type. <br/><img src={useBaseUrl('img/send-data/syslog-source.png')} alt="Syslog source" style={{border: '1px solid gray'}} width="600" />
+1. **Name.** Enter the name you'd like to display for the new source. **Description** is optional. The source's name is stored as the metadata field `_sourceCategory`.
 1. **Protocol.** Select the protocol that your syslog-enabled devices are currently using to send syslog data, UDP or TCP. For more information, see [Choosing TCP or UDP](syslog-source.md).
-1. **Port.** Enter the port number for the Source to listen to. If the collector runs as root (default), use 514. Otherwise, consider 1514 or 5140. Make sure the devices are sending to the same port.
-1. **Source Category.** Enter a string to tag the collected messages with the searchable metadata field `_sourceCategory`. For example, enter **firewall** to tag all collected messages in a field called `_sourceCategory`. Enter *`_sourceCategory=firewall`* in the Search field to return results from this Source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories).
+1. **Port.** Enter the port number for the source to listen to. If the collector runs as root (default), use 514. Otherwise, consider 1514 or 5140. Make sure the devices are sending to the same port.
+1. **Source Category.** Enter a string to tag the collected messages with the searchable metadata field `_sourceCategory`. For example, enter **firewall** to tag all collected messages in a field called `_sourceCategory`. Enter *`_sourceCategory=firewall`* in the Search field to return results from this source. For more information, see [Metadata Naming Conventions](/docs/send-data/reference-information/metadata-naming-conventions.md) and our [Best Practices: Good and Bad Source Categories](/docs/send-data/best-practices#good-and-bad-source-categories).
 1. **Fields.** Click the **+Add Field** link to define the fields you want to associate; each field needs a name (key) and value. <br/>
      * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-     * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+     * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
      :::note
      If you have [Cloud SIEM](/docs/cse) installed and you want to forward log data to Cloud SIEM, click the **+Add Field** link and add a field whose name is `_siemForward` and value is *true*. This will ensure all logs for this source are forwarded to Cloud SIEM.
      :::
 1. Set any of the following under **Advanced**:
    * **Enable Timestamp Parsing.** This option is selected by default. If it's deselected, no timestamp information is parsed at all.
-   * **Time Zone.** There are two options for Time Zone. You can use the time zone present in your log files, and then choose an option in case time zone information is missing from a log message. Or, you can have Sumo Logic completely disregard any time zone information present in logs by forcing a time zone. It's very important to have the proper time zone set, no matter which option you choose. If the time zone of logs cannot be determined, Sumo Logic assigns logs UTC; if the rest of your logs are from another time zone your search results will be affected.
-   * **Timestamp Format.** By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a Source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference) for more information.
+   * **Time Zone.** There are two options for Time Zone. You can use the time zone present in your log files, and then choose an option in case time zone information is missing from a log message. Or, you can have Sumo Logic completely disregard any time zone information present in logs by forcing a time zone. It's important to have the proper time zone set, no matter which option you choose. If the time zone of logs cannot be determined, Sumo Logic assigns logs UTC; if the rest of your logs are from another time zone your search results will be affected.
+   * **Timestamp Format.** By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference) for more information.
 1. Create any processing rules you'd like for the new Source.
-1. When you are finished configuring the Source, click **Save**.
+1. When you are finished configuring the source, click **Save**.
 
-You can return to this dialog and edit the settings for the Source at any time.
+You can return to this dialog and edit the settings for the source at any time.
 
 ## Configure forwarding to a Syslog Source
 
-In addition to configuring the Syslog Source on an Installed Collector to receive syslog data from hosts in your environment, you must also configure those hosts to send the syslog data to the Source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
+In addition to configuring the Syslog source on an installed collector to receive syslog data from hosts in your environment, you need to also configure those hosts to send the syslog data to the source. The process for doing so depends on the syslog agent on your operating system. MacOS and Linux each have a built-in syslog agent. Windows does not include a syslog agent, but a number of third-party syslog agents for Windows are available.  
 
 You configure a syslog agent by editing its configuration file. For the built-in syslog agent on LInux and MacOS, the configuration file is typically `/etc/syslog.conf`. If you use a different syslog implementation, the name of the configuration file may be different.
 
@@ -59,7 +59,7 @@ In the syslog configuration file, `facility.level` and `action` must be separat
   * `facility` is the syslog message facility, which identifies the type of software that generated the message. Default syslog message facilities are – `auth`, `authpriv`, `daemon`, `cron`, `ftp`, `lpr`, `kern`, `mail`, `news`, `syslog`, `user`, and `local0` – `local7`.
   * `level` indicates message severity:  `emerg`, `alert`,  `crit`,  `err`,  `warn`,  `notice`, `info`, or `debug`. The syslog agent will send messages with the specified severity level and higher. For example, if you specified `auth.crit`, you would get messages from the authorization system whose severity is `emerg`, `alert`, and `crit`. If you want to get messages of certain severity only, prefix the severity with an equals sign, for example `auth.=crit`
 
-* `action` specifies what to do with the messages. There are a variety of types of actions you can specify. For the purpose of this procedure, you’ll use `action` to specify the address of the collector where you configured the Syslog Source. To send messages via UDP, use this format: `@IP_address`. To send messages via TCP, use this format: `@@IP_address`. If you have configured the Sumo Logic Source to list on a port other than 514, specify the port as well, like this: `@IP_address:port`.
+* `action` specifies what to do with the messages. There are a variety of types of actions you can specify. For the purpose of this procedure, you’ll use `action` to specify the address of the collector where you configured the Syslog source. To send messages via UDP, use this format: `@IP_address`. To send messages via TCP, use this format: `@@IP_address`. If you have configured the Sumo Logic source to list on a port other than 514, specify the port as well, like this: `@IP_address:port`.
 
 ## Examples
 
@@ -97,7 +97,7 @@ UDP is a streaming protocol that makes no guarantees of delivery, and as such, l
 
 Per RFC 5426, the collector by default supports UDP messages up to 2048 bytes. To increase the UDP message length limit to the maximum datagram size (65k) you can modify the [collector.properties](/docs/send-data/installed-collectors/collector-installation-reference/collector-properties.md) file.
 
-First, stop the Collector service, then add the following configuration to `collector/config/collector.properties` and start the collector:
+First, stop the collector service, then add the following configuration to `collector/config/collector.properties` and start the collector:
 
 ```
 collector.syslog.udp.readBufferSize = 65535
@@ -105,19 +105,19 @@ collector.syslog.udp.readBufferSize = 65535
 
 ## Specify the network interface
 
-When configuring a Syslog Source on a computer that has more than one network interface you can specify which network interface the Collector should bind to. This option is set in the `collector.properties` file.
+When configuring a Syslog source on a computer that has more than one network interface you can specify which network interface the collector should bind to. This option is set in the `collector.properties` file.
 
 To specify the network interface:
 
-1. Configure the Syslog Source.
+1. Configure the Syslog source.
 1. Navigate to `collector/config/collector.properties`. Open the file in a text editor.
 1. Add `syslog.hostname=your_host_name` where `your_host_name` identifies the network interface you'd like to use.
 1. Save and close the file.
-1. [Restart](/docs/send-data/collection/start-stop-collector-using-scripts.md) the Collector.
+1. [Restart](/docs/send-data/collection/start-stop-collector-using-scripts.md) the collector.
 
-## TLS Syslog Data
+## TLS Syslog data
 
-The Collector does not support receiving TLS syslog data directly with a Syslog Source. You need to set up an intermediary service to receive the TLS data and then forward the plain text to the Syslog Source. An alternative to using syslog-ng or rsyslog for this is to use **stunnel**. As described on [https://www.stunnel.org](https://www.stunnel.org/), "Stunnel is a proxy designed to add TLS encryption functionality to existing clients and servers without any changes in the programs' code."
+The collector does not support receiving TLS syslog data directly with a Syslog source. You need to set up an intermediary service to receive the TLS data and then forward the plain text to the Syslog source. An alternative to using syslog-ng or rsyslog for this is to use **stunnel**. As described on [https://www.stunnel.org](https://www.stunnel.org/), "Stunnel is a proxy designed to add TLS encryption functionality to existing clients and servers without any changes in the programs' code."
 
 Download from https://www.stunnel.org/downloads.html. Or, on CentOS/RedHat, you can run the following command to install stunnel:
 
@@ -144,10 +144,10 @@ accept = 1543
 connect = 1514
 ```
 
-In this example, we're listening for incoming TLS connections on the host port 1543/TCP ("accept = 1543"). Then this forwards the plain text data to port 1514/TCP, ("connect = 1514") or the port defined in the Collector Syslog config, via the loop back.
+In this example, we're listening for incoming TLS connections on the host port 1543/TCP ("accept = 1543"). Then this forwards the plain text data to port 1514/TCP, ("connect = 1514") or the port defined in the collector Syslog config, via the loop back.
 
 :::note
-* Your Collector Syslog source must be configured to listen over TCP for this proxy to work correctly.
+* Your collector Syslog source must be configured to listen over TCP for this proxy to work correctly.
 * The example uses `sslVersion = TLSv1.2` Check that your SSL version works properly.
 :::
 
@@ -162,7 +162,7 @@ To force the JVM to default to IPv4, you can add an optional Java parameter to t
     ```
     wrapper.java.additional.3=-Djava.net.preferIPv4Stack=true
     ```
-1. Restart the Collector, use: `./collector restart`.
+1. Restart the collector, use: `./collector restart`.
 
 Alternatively, you can turn off IPv6 completely using these steps:
 
@@ -182,7 +182,7 @@ Alternatively, you can turn off IPv6 completely using these steps:
     sysctl -p.
     ```
 
-## Troubleshooting Syslog Sources
+## Troubleshooting Syslog sources
 
 If data is not being ingested into your syslog source, you may need to add firewall rules to allow inbound traffic on the port that the collector is listening on. 
 
@@ -190,7 +190,7 @@ These steps can help identify the problem:
 
 1. **Use netstat to verify that Sumo Logic is listening on the port.** Once the Syslog source is configured, verify on the collector host that there is a listen process on the configured port in the output of "netstat -nap". If there is no Sumo Logic process listening on the configured protocol (TCP/UDP) and port, it could be that the Sumo Logic process could not bind to the port because another process was using the port. In this case, a collector log message will indicate that the Sumo Logic process failed to bind to the port.
 
-1. **Push test messages using *netcat*.** Use netcat to push data to the port using a chat session. Netcat is a networking utility with a simple interface that you can use to read and write from TCP and UDP sockets. Netcat is not included by default; you can download it [here](https://nmap.org/ncat).
+1. **Push test messages using *netcat*.** Use netcat to push data to the port using a chat session. Netcat is a networking utility with a simple interface that you can use to read and write from TCP and UDP sockets. Netcat is not included by default; you can download it from the [Ncat website](https://nmap.org/ncat).
 
     Sample commands to set up the client are shown below. If you are running the command on the host where the collector runs, replace `"<ip_address>"` with `"localhost"`.
 
@@ -226,9 +226,9 @@ These steps can help identify the problem:
 
 1. **Verify ingestion of test messages and check for timestamp issues**: Check the Sumo Logic **Search** page to make sure that the data pushed in the chat interface is available. 
 
-    If the messages are available in the Sumo Logic Search page, that indicates that the Syslog Source is working as expected. In this case, the problem might be that data is not reaching the Syslog-configured port from the original Syslog clients or from a load balancer.
+    If the messages are available in the Sumo Logic Search page, that indicates that the Syslog source is working as expected. In this case, the problem might be that data is not reaching the Syslog-configured port from the original Syslog clients or from a load balancer.
 
-    Also, check the **Use Receipt Time** box next to the **Start** button on the Search page. The Syslog source is configured to use UTC time by default. Because your test messages do not have a timestamp, Sumo Logic will interpret the logs as UTC, and the search won't include the results in the default Last 15 Minute timeframe.
+    Also, check the **Use Receipt Time** box next to the **Start** button on the Search page. The Syslog source is configured to use UTC time by default. Because your test messages do not have a timestamp, Sumo Logic will interpret the logs as UTC, and the search will not include the results in the default Last 15 Minute timeframe.
 
 1. **Check for firewall issues if test messages are ingested but not data from the Source.** If ncat data pushed from the local host where the collector runs is ingested, but ncat data pushed from a remote host is not ingested, that could mean that a firewall rule is blocking the external data from being received on the host (or sometimes is received on the host but not by the process) where the collector is running. You may need to add firewall rules (or remove firewall exceptions, as the case may be) to allow inbound traffic on the port where the collector is listening.
 

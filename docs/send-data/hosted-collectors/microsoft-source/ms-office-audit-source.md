@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/office_365_48.png')} alt="Office 365 48 icon" width="40"/>
 
-## Office 365 Audit Log Workload types
+## Office 365 audit log workload types
 
 :::note
 [Office 365 Germany](https://docs.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-germany) is a new, differentiated option to the Office 365 services currently available in Europe, and is not supported by Sumo Logic as an audit source for collection at this time.
@@ -24,14 +24,14 @@ content types to track and monitor usage of Microsoft Office 365.
  * **Office 365 General Logs.** Includes all workloads not included in other content types.
  * **Office 365 DLP Event Logs.** Data loss prevention (DLP) policy logs to identify, monitor, and automatically protect sensitive information across Office 365.
 
-A single Office 365 Audit Source is limited to collecting audit logs of a single content type. If you want to collect logs from more than one of the available content types, you can create an individual Source for each content type under the same Hosted Collector.
+A single Office 365 Audit source is limited to collecting audit logs of a single content type. If you want to collect logs from more than one of the available content types, you can create an individual source for each content type under the same Hosted Collector.
 
-You can use the same metadata across all of the Office 365 Audit Sources, or you can vary the metadata per Source.
+You can use the same metadata across all of the Office 365 Audit sources, or you can vary the metadata per source.
 
-Create only one Source for a given workload type. If you create an additional Source with the same workload type, none of the Sources with that workload type will work.
+Create only one source for a given workload type. If you create an additional source with the same workload type, none of the sources with that workload type will work.
 
 :::important
-Audit log data can contain sensitive information. When you configure any audit log Source, make sure that you implement the appropriate RBAC permissions to limit access to the content as needed. 
+Audit log data can contain sensitive information. When you configure any audit log source, make sure that you implement the appropriate RBAC permissions to limit access to the content as needed. 
 :::
 
 ## Prerequisites
@@ -39,13 +39,13 @@ Audit log data can contain sensitive information. When you configure any audit l
  * Enable unified auditing for your Office 365 organization. To enable, see https://docs.microsoft.com/en-us/office365/securitycompliance/turn-audit-log-search-on-or-off
  * [Office 365 admin roles](#office-365-admin-roles)
  * [Enable Exchange Audit Logging](#enable-exchange-audit-logging)
- * Authentication must be with a new Office 365 Audit Source, we do not support re-authenticating existing sources.
+ * Authentication must be with a new Office 365 Audit source, we do not support re-authenticating existing sources.
 
 ## Office 365 admin roles
 
 Office 365 comes with a set of admin roles that you can assign to users in your organization. Each admin role maps to common business functions and gives people in your organization permissions to do specific tasks in the Office 365 admin center. 
 
-When you configure a Microsoft Office 365 Audit Source in Sumo Logic, you will need to authenticate with Microsoft using standard OAuth v2. The user who authenticates must have Microsoft Office 365 admin rights for the content that is being audited. For the sake of the principle of least privilege (PoLP), the authenticating account should have the minimum necessary permissions while still enabling appropriate access. The appropriate role depends on the Office 365 edition you use and your security policies.
+When you configure a Microsoft Office 365 Audit source in Sumo Logic, you will need to authenticate with Microsoft using standard OAuth v2. The user who authenticates must have Microsoft Office 365 admin rights for the content that is being audited. For the sake of the principle of least privilege (PoLP), the authenticating account should have the minimum necessary permissions while still enabling appropriate access. The appropriate role depends on the Office 365 edition you use and your security policies.
 
 Using the **Global Reader** role is recommended to reduce security risks, as it provides read-only access:
 
@@ -71,11 +71,11 @@ The variety and range of configurations in Office 365 environments preclude exha
 
 ## Enable Exchange Audit Logging
 
-Before you can configure a Sumo Logic Microsoft Office 365 Audit Source for Exchange log data, enable Exchange Audit Logging within your Office 365 tenant by following the steps at https://technet.microsoft.com/library/dn879651.aspx.
+Before you can configure a Sumo Logic Microsoft Office 365 Audit source for Exchange log data, enable Exchange Audit Logging within your Office 365 tenant by following the steps at https://technet.microsoft.com/library/dn879651.aspx.
 
 ## Microsoft APIs
 
-The Sumo Logic Microsoft Office 365 Audit Source uses Webhook based integration with the Microsoft Office 365 Management Activity API. For more information on the API, see [Office 365 Management Activity API reference](https://msdn.microsoft.com/EN-US/library/office/mt227394.aspx).
+The Sumo Logic Microsoft Office 365 Audit source uses Webhook based integration with the Microsoft Office 365 Management Activity API. For more information on the API, see [Office 365 Management Activity API reference](https://msdn.microsoft.com/EN-US/library/office/mt227394.aspx).
 
 For information on the format of the audit log data that is returned,
 see [Office 365 Management Activity API Schema](https://msdn.microsoft.com/EN-US/library/office/mt607130.aspx).
@@ -88,7 +88,7 @@ Each log file from Microsoft contains one or more log messages formatted as a JS
 
 ### Vendor configuration
 
-The Microsoft Office 365 Audit Source requires you to provide **Tenant Id**, **Client Id**, and **Client Secret** while configuring. To obtain these values, follow the below steps:
+The Microsoft Office 365 Audit source requires you to provide **Tenant Id**, **Client Id**, and **Client Secret** while configuring. To obtain these values, follow the below steps:
 
 #### Step 1: Register a new application
 
@@ -131,28 +131,28 @@ The permissions should now appear as **Granted for `tenant`**.
 
 ### Source configuration
 
-You must configure a separate Source for each Office 365 application you want to collect logs for. These can all be configured on the same Hosted Collector. 
+You need to configure a separate source for each Office 365 application you want to collect logs for. These can all be configured on the same Hosted Collector. 
 
 :::important
 During the configuration, you will need to authenticate to Microsoft using standard OAuth v2. The user who authenticates must have Microsoft Office 365 admin rights for the content that is being audited. Refer to the API references in this article for additional information on Microsoft admin rights.
 :::
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Click **Add Source** next to a Hosted Collector. If you dont already have a hosted collector, see [Set Up a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) for instructions on setting up a new Hosted Collector.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. Find your Sumo Logic hosted collector and click **Add Source**. If you dont already have a hosted collector, see [Set Up a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector) for instructions on setting up a new Hosted Collector.
 1. Select **Office 365 Audit**. 
-1. Enter a name to identify the Source. **Description** is optional.
+1. Enter a name to identify the source. **Description** is optional.
 1. For **O365 Region**, select the region that corresponds to your Microsoft 365 or Office 365 subscription plan, the supported regions are Commercial, GCC, and GCC High. See [Activity API operations](https://docs.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference#activity-api-operations) for more details.
    :::note
-   Source creation will fail if an incorrect **O365 Region** is selected. You cannot change the **O365 Region** setting on an existing Source.
+   Source creation will fail if an incorrect **O365 Region** is selected. You cannot change the **O365 Region** setting on an existing source.
    :::
-1. For **Content Type**, select the type of log to collect. If you want to collect from additional content types, create additional instances of this Source type.
-1. For **Source Category**, enter any string to tag the output collected from this Source. (Category metadata is stored in a searchable field called `_sourceCategory`.) This is an important part of limiting access to this content using RBAC. Recommended Source Category naming conventions:
+1. For **Content Type**, select the type of log to collect. If you want to collect from additional content types, create additional instances of this source type.
+1. For **Source Category**, enter any string to tag the output collected from this source. (Category metadata is stored in a searchable field called `_sourceCategory`.) This is an important part of limiting access to this content using RBAC. Recommended Source Category naming conventions:
    * For SharePoint: **O365/SharePoint**
    * For Exchange: **O365/Exchange**
    * For Azure: **O365/Azure**
 1. **Fields.** Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
    :::note
    If you have [Cloud SIEM](/docs/cse) installed and you want to forward log data to Cloud SIEM, click the **+Add Field** link and add a field whose name is `_siemForward` and value is *true*. This will ensure all logs for this source are forwarded to Cloud SIEM.
    :::
@@ -165,12 +165,12 @@ During the configuration, you will need to authenticate to Microsoft using sta
       :::note
       Sumo Logic never receives your Microsoft Office 365 credentials.
       :::
-1. [Create any Processing Rules](/docs/send-data/collection/processing-rules/create-processing-rule) you'd like for the new Source.
-1. When you are finished configuring the Source, click **Save**.
+1. [Create any Processing Rules](/docs/send-data/collection/processing-rules/create-processing-rule) you'd like for the new source.
+1. When you are finished configuring the source, click **Save**.
 
-## Audit Index events
+## Audit index events
 
-The Microsoft Office 365 Audit Source has events logged in the Sumo Logic Audit Index for the following:
+The Microsoft Office 365 Audit source has events logged in the Sumo Logic Audit Index for the following:
 
  * Source registration success with Microsoft
  * Failure to read back content from Microsoft
@@ -181,7 +181,7 @@ To search for these events use the Audit Index.
 
 ## JSON schema
 
-### Configuration Object
+### Configuration object
 
 | Parameter | Type | Required | Default | Description | Example |
 |:---|:---|:---|:---|:---|:---|
@@ -201,22 +201,22 @@ To search for these events use the Audit Index.
 https://github.com/SumoLogic/sumologic-documentation/blob/main/static/files/hosted-collectors/ms-office-audit/example.json
 ```
 
-## Known Issues
+## Known issues
 
 Refer to the following MSDN article for known issues, and notes: https://msdn.microsoft.com/EN-US/library/office/mt227394.aspx
 
 Here are a few important items:   
 
-* (From Microsoft) “When a subscription is created, it can take up to 12 hours for the first content blobs to become available for that subscription.”  We have found that data starts to arrive at Sumo Logic much sooner than this, but please wait this long before contacting Support.
+* (From Microsoft) “When a subscription is created, it can take up to 12 hours for the first content blobs to become available for that subscription.”  We have found that data starts to arrive at Sumo Logic much sooner than this, but wait this long before contacting Support.
 * (From Microsoft) “The content blobs are created by collecting and aggregating actions and events across multiple servers and data centers. As a result of this distributed process, the actions and events contained in the content blobs will not necessarily appear in the order in which they occurred. One content blob can contain actions and events that occurred prior to the actions and events contained in an earlier content blob. We are working to decrease the latency between the occurrence of actions and events and their availability within a content blob, but we cannot guarantee that they appear sequentially.”
-* There can be a significant delay between when an event occurs in O365, and when an audit log is available from Microsoft.  We receive the log files as soon as they are made available to us. The latency for log line available varies between content types, and from our observation, is not consistent. This is not within Sumo Logic’s control.  You may monitor this latency by querying the difference between the event time stamp and the receipt time stamp (when we processed the log message).
+* There can be a significant delay between when an event occurs in O365, and when an audit log is available from Microsoft.  We receive the log files as soon as they are made available to us. The latency for log line available varies between content types, and from our observation, is not consistent. This is not within Sumo Logic’s control.  You may monitor this latency by querying the difference between the event timestamp and the receipt timestamp (when we processed the log message).
 
 ## OAuth 2.0 access token and subscription expiration
 
-### Access Tokens
+### Access tokens
 
-An access token is granted by a third party service, such as Microsoft Office 365, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Office 365 Audit Source.
+An access token is granted by a third party service, such as Microsoft Office 365, to Sumo Logic for accessing audit log APIs required for collecting audit events. Access tokens are stored encrypted and have a short expiration time of several hours. Sumo Logic automatically updates them before they expire to prevent data loss. Successful and failed token-update events are logged in the Audit Index. If the request fails Sumo Logic will continue to try to update a token for about a week. After several failures, we recommend recreating the Office 365 Audit source.
 
-### Subscription Watchpoints
+### Subscription watchpoints
 
 A subscription is a channel established with the third party service to receive notification events. Similar to access tokens, subscriptions are valid only before the expiration time. Before a subscription expires, Sumo Logic invalidates the current subscription and obtains a new subscription. In the event of failure to update a subscription, an entry is logged in the Audit Index.

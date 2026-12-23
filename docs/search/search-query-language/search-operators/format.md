@@ -7,25 +7,25 @@ description: Use the format operator to format and combine data from parsed fiel
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `format` operator allows you to format and combine data from parsed fields. Numbers, strings, and dates can be formatted into a user-defined string. This allows data in logs, such as dates or currency amounts, to be formatted as human readable, when otherwise it would be hard to decipher.
+The `format` operator allows you to format and combine data from parsed fields. Numbers, strings, and dates can be formatted into a user-defined string. This allows data in logs, such as dates or currency amounts, to be formatted as human-readable, when otherwise it would be hard to decipher.
 
-The [`concat`](concat.md) operator is a simpler version of the Format operator, and may be used instead for simpler use cases.
+The [`concat`](concat.md) operator is a simpler version of the `format` operator, and may be used instead for simpler use cases.
 
 ## Syntax
 
 `format(<formatSpecifier>, <field1>[, <field2>, <field3>, ...]) as <field>`
 
-The Sumo Logic Format operator supports all Java String.format syntax, as defined in [Oracle's Formatter](https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html#syntax).
+The Sumo Logic `format` operator supports all Java String.format syntax, as defined in [Oracle's Formatter](https://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html#syntax).
 
 ## Rules
 
-* The first argument to the Format operator must be a format specifier, which is a string.
-* You must define a name for the new field to use Format. There is no default alias.
+* The first argument to the `format` operator needs to be a format specifier, which is a string.
+* You need to define a name for the new field to use `format`. There is no default alias.
 * The operator allows up to 16 input fields to format. To use more than 16 inputs, you can combine operators.
-* AND and OR are not supported
-* If a field is null or incompatible, an error will be thrown.
-* Use the Format operator after the aggregate.
-* You must convert your data type to numeric before converting to hexadecimal, or your data will be dropped.
+* AND and OR are not supported.
+* If a field is null or incompatible, an error is thrown.
+* Use the `format` operator after the aggregate.
+* You need to convert your data type to numeric before converting to hexadecimal, or your data is dropped.
 
 ## Examples
 
@@ -82,7 +82,7 @@ Use this format specifier to convert strings to uppercase:
 
 ### Convert numeric data to hexadecimal
 
-For example, to convert a field, collectorId, to 16 character uppercase hexadecimal:
+For example, to convert a field, collectorId, to 16-character uppercase hexadecimal:
 
 ```sumo
 | parse “*-*-*” “as year, month, day

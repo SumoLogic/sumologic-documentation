@@ -14,7 +14,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Instructions tell an agent how your team works, such as escalation paths, conventions, and what to avoid. The agent follows your instructions on every run. Sumo Logic also gives each agent built-in instructions, including safety guardrails. These are always applied and are not shown or editable.
 
-:::note
+:::info Required permissions
 Account administrators and users with manage access to the agent can add instructions.
 :::
 
@@ -25,8 +25,6 @@ To add instructions:
 1. **Save** your changes.
 
 <img src={useBaseUrl('img/dojo-ai/dojo-studio/instructions.png')} alt="Instructions page showing the Additional instructions text box with a sample rule" style={{border: '1px solid gray'}} width="800" />
-
-For guidance on writing instructions and for full samples, see [Write effective instructions](/docs/dojo-ai/configure-agents/instructions#write-effective-instructions) and [Sample instructions](/docs/dojo-ai/configure-agents/instructions#sample-instructions).
 
 ## Instructions and knowledge
 
@@ -46,8 +44,6 @@ The following are examples of instructions:
 
 * "Put the recommended next step first in every summary, and write it in plain language."
 * "If the likely cause is a third-party service, recommend opening a vendor ticket instead of escalating to the internal on-call engineer."
-
-For full samples you can copy and adapt, see [Sample instructions](/docs/dojo-ai/configure-agents/instructions#sample-instructions).
 
 ## Sample instructions
 

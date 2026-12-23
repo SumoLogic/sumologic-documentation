@@ -7,7 +7,7 @@ description: Learn how to upload data from your Heroku app directly to the Sumo 
 
 
 
-You can upload data from your Heroku app directly to Sumo Logic by pointing a [Heroku log drain](https://devcenter.heroku.com/articles/log-drains) to the URL for an HTTP Source. The log drain forwards batches of data directly to the HTTP Source.
+You can upload data from your Heroku app directly to Sumo Logic by pointing a [Heroku log drain](https://devcenter.heroku.com/articles/log-drains) to the URL for an HTTP source. The log drain forwards batches of data directly to the HTTP source.
 
 First perform the following prerequisites:
 
@@ -49,7 +49,7 @@ You can determine the drain identifier by running the heroku drains command for
 
 Then, define an FER in Sumo Logic.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Field Extraction Rules**. You can also click the **Go To...** menu at the top of the screen and select **Field Extraction Rules**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Field Extraction Rules**.  
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Field Extraction Rules**. You can also use the search bar at the top of the screen and enter **Field Extraction Rules**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Field Extraction Rules**.  
 1. **Rule Name**. Enter a name for the FER.
 1. **Scope**. Specify the _sourceCategory defined for the source to which you will be forwarding Heroku application logs. For example, if the _sourceCategory is "heroku", enter:
 
@@ -74,13 +74,13 @@ Then, define an FER in Sumo Logic.
 
 HTTP based integration with Heroku Logplex works well for single-line, non-ordered log messages.
 
-The Sumo Logic HTTP Source provides full access to multi-line message capabilities. However, the manner in which Logplex treats multi-line messages before they are sent to Sumo Logic significantly limits the effectiveness of our multi-line capabilities.
+The Sumo Logic HTTP source provides full access to multiline message capabilities. However, the manner in which Logplex treats multiline messages before they are sent to Sumo Logic significantly limits the effectiveness of our multiline capabilities.
 
 The most commonly affected use case is when stack traces are sent through Logplex. Stack traces span multiple lines, by contrast with single-line custom application logs. The messages are handled as follows:
 
-* When a multi-line log message is sent to the Logplex system, each line is treated as a separate message.
+* When a multiline log message is sent to the Logplex system, each line is treated as a separate message.
 * Each line is prefixed with a Heroku specific string. The string contains an integer indicating how many bytes are in the log line, followed by a syslog-style prefix that contains the timestamp, priority, and the Heroku component that generated the log line.
-* Logplex does not guarantee that the ordering of messages remains intact, because the queue is unordered. When a multi-line stack trace enters Logplex, it is not guaranteed to come out in the same sequence.
+* Logplex does not guarantee that the ordering of messages remains intact, because the queue is unordered. When a multiline stack trace enters Logplex, it is not guaranteed to come out in the same sequence.
 
 Given this behavior, the following issues can arise.
 
@@ -88,7 +88,7 @@ Given this behavior, the following issues can arise.
 * When using the Logplex HTTP log drain, log lines are bundled up into a series of HTTPS POST bodies. It is possible that the multiple lines of a stack trace could get split across POST bodies, and the HTTP POST actions could get load balanced across different Sumo Logic API hosts.
 
 Either of the following options can help address these ordering issues
-for multi-line messages.
+for multiline messages.
 
-* You can create multi-line RegEx boundaries that work around the prefixing of each line. However, when interleaving, reordering, or load balancing occurs, it is possible for the multi-line RegEx to fail.
+* You can create multiline RegEx boundaries that work around the prefixing of each line. However, when interleaving, reordering, or load balancing occurs, it is possible for the multiline RegEx to fail.
 * You can use an application logging library combined with a Sumo Logic appender, thereby bypassing the Logplex infrastructure. An example of such a library is Log4J with the Sumo Logic Log4J appender. When using this approach, the log lines are sent directly to Sumo Logic, retaining their original formatting. See the Sumo Logic GitHub page for a list of Sumo Logic sponsored appenders.

@@ -20,11 +20,11 @@ Sumo Logic analyzes the following required types of logs for more efficient moni
 
 There are two types of events of interest from Bitbucket to Sumo Logic: Bitbucket and Deploy events. This section provides an example of Bitbucket Events and Deploy Events log messages.
 
-### Bitbucket Events
+### Bitbucket events
 
 **Bitbucket Events** send the event request to the server URL for the Webhook whenever that event occurs.
 
-#### Available Repository events
+#### Available repository events
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Push">Push</a>
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Fork">Fork</a>
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Updated">Updated</a>
@@ -32,7 +32,7 @@ There are two types of events of interest from Bitbucket to Sumo Logic: Bitbucke
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Buildstatuscreated">Build status created</a>
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Buildstatusupdated">Build status updated</a>
 
-#### Available Issue events
+#### Available issue events
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Created">Created</a>
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Updated.1">Updated</a>
 * <a href="https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-Commentcreated">Comment created</a>
@@ -98,14 +98,14 @@ _sourceCategory="bitbucket" production  deploymentEnvironment pipe_result_link d
 ```
 
 
-## Collecting logs for Bitbucket App
+## Collecting logs for Bitbucket app
 
 This section provides instructions for configuring log collection for the Bitbucket App. Configuring log collection consists of the following tasks:
 
-### Step 1: Configure Hosted Collector to Receive Bitbucket events
+### Step 1: Configure hosted collector to receive Bitbucket events
 
-In this step, you configure a Hosted Collector to receive Webhook Events from Bitbucket and set up an HTTP source on it.
-1. Configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
+In this step, you configure a hosted collector to receive Webhook Events from Bitbucket and set up an HTTP source on it.
+1. Configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector), or select an existing hosted collector for the HTTP source.
 2. Configure an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics) on the hosted collector.
     * For Source Category, specify `bitbucket/events`.
     * Click **+Add Field** and provide the following:
@@ -113,19 +113,19 @@ In this step, you configure a Hosted Collector to receive Webhook Events from Bi
         * **Value.** `true`
     * Click **Save** and make note of the HTTP address for the source. You will supply it when you configure a Jira Webhook in the next step.<br/><img src={useBaseUrl('img/integrations/app-development/bitbucket1.png')} alt="Bitbucket" />
 
-### Step 2: Adding a Webhook in Bitbucket
+### Step 2: Adding a webhook in Bitbucket
 
 1. From Bitbucket, open the repository where you want to add the Webhook.
 2. Click the **Settings** link on the left side.
 3. From the links on the **Settings** page, click the **Webhooks** link.
 4. Click the **Add Webhook** button to create a Webhook for the repository. The **Add New Webhook** page appears.<br/><img src={useBaseUrl('img/integrations/app-development/Collect_Log_BB.png')} alt="Bitbucket" />
 5. Enter a **Title** with a short description.
-6. Enter Sumo Logic Http source **URL**, you configured this in [Configure Hosted Collector to Receive Bitbucket events](#step-1-configure-hosted-collector-to-receive-bitbucket-events).
-7. Click on **Status** to make it **Active**.
-8. **Triggers** - Click on Choose from a full list of triggers, and choose all triggers under Repository, Issue and Pull Request.
+6. Enter Sumo Logic Http source **URL**, you configured this in [Configure hosted collector to Receive Bitbucket events](#step-1-configure-hosted-collector-to-receive-bitbucket-events).
+7. Click **Status** to make it **Active**.
+8. **Triggers** - Click Choose from a full list of triggers, and choose all triggers under Repository, Issue and Pull Request.
 9. Click **Save**
 
-### Step 3: Configure the Bitbucket CI/CD Pipeline to Collect Deploy Events
+### Step 3: Configure the Bitbucket CI/CD pipeline to collect deploy events
 
 A Bitbucket pipe needs to be configured to send code deploy status to Sumo Logic. Add the following pipe code to the step section of your deployment part of the `bitbucket-pipelines.yml` file. Replace `SUMOLOGIC_HTTP_URL` with HTTP Source URL configured in Step 1.
 
@@ -144,13 +144,13 @@ For reference: This is how the [bitbucket-pipelines.yml](https://bitbucket.org/a
 
 To properly identify the event type for incoming events (for example, repo:push events), Sumo Logic automatically adds the [X-Event-Key](https://confluence.atlassian.com/bitbucket/event-payloads-740262817.html#EventPayloads-HTTPheaders) event type to the [Fields](/docs/manage/fields) during app installation.
 
-## Installing the Bitbucket App
+## Installing the Bitbucket app
 
 import AppInstall2 from '../../reuse/apps/app-install-v2.md';
 
 <AppInstall2/>
 
-## Viewing Bitbucket Dashboards
+## Viewing Bitbucket dashboards
 
 import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
@@ -199,7 +199,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/app-development/Bitbucket_Issues.png')} alt="bitbucket" />
 
-### Pull Requests
+### Pull requests
 
 The **Bitbucket - Pull Request** dashboard gives a view of pull requests opened, merged, and declined as well as average time taken to close the pull request by repository and by reviewers.
 

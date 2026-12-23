@@ -58,10 +58,10 @@ The Cisco Umbrella app offers logging to Amazon S3 as it has the ability to uplo
 
 Collection from a Cisco-managed S3 bucket has the following limitations:
 
-* AWS versioned APIs are not supported. The **Use AWS versioned APIs** setting on the Source must be disabled.
+* AWS versioned APIs are not supported. The **Use AWS versioned APIs** setting on the source needs to be disabled.
 * S3 Event Notifications Integration is not supported, so you cannot use an SNS subscription endpoint.
-* Access must be provided with an Access ID and Key. Role-based access is not supported.
-* Use a prefix in the path expression so it doesn't point to the root directory.
+* You need to provide access with an Access ID and Key. Role-based access is not supported.
+* Use a prefix in the path expression so it does not point to the root directory.
 * Ensure that your path expression ends in `/*`. Otherwise, you will get a ListBucket error. For example:
   * Bucket Name: `cisco-managed-us-east-1`
   * Path Expression: `987654321_12e34c..../*`
@@ -83,7 +83,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Admin Activities
+### Admin activities
 
 **Cisco Umbrella - Admin Activities**. This dashboard displays snapshots of changes made to Umbrella's settings by the admin. By using the dashboard's filters, you can easily sort through the data based on key fields such as action.<br/><img src={useBaseUrl('img/integrations/saas-cloud/cisco-umbrella-admin.png')} alt="cisco umbrella admin" width="750"/>
 
@@ -114,13 +114,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cisco Umbrella - Proxy File Blocked` | This alert is triggered when Cisco Umbrella proxy blocks or quarantines a file transfer. A blocked or quarantined file action indicates a direct malware delivery attempt was stopped at the proxy layer. | Count > 0 | Count < = 0 |
 | `Cisco Umbrella - High Volume Proxy Blocks per Identity` | This alert is triggered when a single identity has more than 5 requests blocked by the Cisco Umbrella proxy within 5 minutes. High-volume proxy blocks for a single identity may indicate repeated policy violations or automated scanning activity. | Count > 5 | Count < = 5 |
 
-## Upgrade/Downgrade the Cisco Umbrella app (Optional)
+## Upgrade/Downgrade the Cisco Umbrella app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cisco Umbrella app (Optional)
+## Uninstalling the Cisco Umbrella app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

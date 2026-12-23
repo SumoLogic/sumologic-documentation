@@ -250,73 +250,73 @@ The **JumpCloud Directory Insights - Overview** dashboard provides a comprehensi
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Overview.png')} alt="JumpCloud Directory Insights - Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Security Overview
+### Security overview
 
 The **JumpCloud Directory Insights - Security Overview** dashboard focuses on security-related events, emphasizing failed login attempts, account lockouts, and privilege escalations. It provides geographic insights into authentication activities, helping you to detect suspicious login locations. This dashboard also tracks high-risk events such as MFA failures and unauthorized access attempts to enhance security monitoring. Analyzing login behaviors and access trends, it helps security teams identify potential threats and enforce compliance policies.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Security-Overview.png')} alt="JumpCloud Directory Insights - Security Overview" style={{border: '1px solid gray'}} width="800" />
 
-### Password Manager Events
+### Password manager events
 
 The **JumpCloud Directory Insights - Password Manager Events** dashboard provides visibility into password manager activity, including user behavior, authentication outcomes, and event type trends. It highlights geographic access patterns, failed event counts, and detailed operation summaries to support credential security monitoring. The dashboard helps teams detect suspicious vault access and investigate password-related anomalies quickly.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Password-Manager-Events.png')} alt="JumpCloud Directory Insights - Password Manager Events" style={{border: '1px solid gray'}} width="800" />
 
-### Directory Events
+### Directory events
 
 The **JumpCloud Directory Insights - Directory Events** dashboard provides insight into directory-related activity such as user actions, event types, and authentication outcomes. It surfaces MFA and status distributions, geographic patterns, and event trends to help identify risky or unusual behavior. Detailed event summaries support rapid investigation of directory changes and access anomalies.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Directory-Events.png')} alt="JumpCloud Directory Insights - Directory Events" style={{border: '1px solid gray'}} width="800" />
 
-### SSO and Radius Events
+### SSO and Radius events
 
 The **JumpCloud Directory Insights - SSO and Radius Events** dashboard provides unified visibility into SSO and RADIUS authentication activity. It tracks application access, IdP-initiated behavior, MFA and auth-type distributions, user activity, and regional access patterns. With dedicated summaries and trend panels for both services, the dashboard helps teams identify authentication failures and security gaps quickly.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-SSO-and-Radius-Events.png')} alt="JumpCloud Directory Insights - SSO and Radius Events" style={{border: '1px solid gray'}} width="800" />
 
-### System Events
+### System events
 
 The **JumpCloud Directory Insights - System Events** dashboard provides monitoring of system-level login and host activity across JumpCloud-managed endpoints. It highlights event and status distributions, top users and hosts, geo location patterns, and temporal trends to reveal suspicious access behavior. Detailed event summaries and failure metrics support investigations into unauthorized access and brute-force activity.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-System-Events.png')} alt="JumpCloud Directory Insights - System Events" style={{border: '1px solid gray'}} width="800" />
 
-### Software and Report Events
+### Software and report events
 
 The **JumpCloud Directory Insights - Software and Report Events** dashboard provides comprehensive monitoring of software and report activity, including event type distributions, trend analysis, and failure tracking. It highlights geographic access patterns and detailed operational summaries to help teams validate software-related changes and reporting workflows. This dashboard supports rapid investigation of anomalous software or report events.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Software-and-Report-Events.png')} alt="JumpCloud Directory Insights - Software and Report Events" style={{border: '1px solid gray'}} width="800" />
 
-### LDAP Events
+### LDAP events
 
 The **JumpCloud Directory Insights - LDAP Events** dashboard provides focused monitoring of LDAP authentication and bind activity across users, methods, and outcomes. It highlights failed event patterns, source geo location, ASN organization trends, and event type distributions to detect suspicious directory access behavior. The dashboard also includes detailed summaries and time-series views to support credential abuse investigations.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-LDAP-Events.png')} alt="JumpCloud Directory Insights - LDAP Events" style={{border: '1px solid gray'}} width="800" />
 
-### SaaS and Asset Events
+### SaaS and asset events
 
 The **JumpCloud Directory Insights - SaaS and Asset Events** dashboard provides visibility into SaaS application and asset management activity across your environment. It tracks event distributions, time-based trends, and geo-location patterns for both service domains, along with total and failed event metrics. Detailed SaaS and asset summaries help analysts investigate configuration changes and potential misuse.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-SaaS-and-Asset-Events.png')} alt="JumpCloud Directory Insights - SaaS and Asset Events" style={{border: '1px solid gray'}} width="800" />
 
-### GenAI and AIGW Events
+### GenAI and AIGW events
 
 The **JumpCloud Directory Insights - GenAI and AIGW Events** dashboard delivers visibility into GenAI assistant and AI Gateway activity, including usage volume, event type distributions, and top users. It highlights service-level trends, authentication method patterns, and region-based behavior to support operational and security monitoring. Detailed summaries help teams investigate AI interaction anomalies and risk-related events efficiently.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-GenAI-and-AIGW-Events.png')} alt="JumpCloud Directory Insights - GenAI and AIGW Events" style={{border: '1px solid gray'}} width="800" />
 
-### Access Events
+### Access events
 
 The **JumpCloud Directory Insights - Access Events** dashboard provides visibility into access management activity, including event volume, success and failure outcomes, and top active users. It highlights event and resource type distributions, geographic activity patterns, and time-based trends to help teams detect anomalous access behavior. The dashboard also includes detailed event summaries for faster triage and investigation.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Access-Events.png')} alt="JumpCloud Directory Insights - Access Events" style={{border: '1px solid gray'}} width="800" />
 
-### Alerts and Notifications Events
+### Alerts and notifications events
 
 The **JumpCloud Directory Insights - Alerts and Notifications Events** dashboard provides comprehensive visibility into alert lifecycle and notification channel activity. It tracks alert creation and status changes, severity trends, notification event patterns, and event status distributions over time. With detailed summary tables and trend views, the dashboard helps security teams validate alerting posture and investigate response workflow changes.
 
 <img src={useBaseUrl('https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/JumpCloud+Directory+Insights/JumpCloud-Directory-Insights-Alerts-and-Notifications-Events.png')} alt="JumpCloud Directory Insights - Alerts and Notifications Events" style={{border: '1px solid gray'}} width="800" />
 
-### MDM Events
+### MDM events
 
 The **JumpCloud Directory Insights - MDM Events** dashboard provides end-to-end visibility into mobile device management activity, including command execution, request types, status outcomes, and device counts. It surfaces MDM-type distributions, event trends, and failure indicators to help teams assess fleet health and operational reliability. Detailed event summaries support troubleshooting of enrollment and command anomalies.
 
@@ -339,13 +339,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `JumpCloud Directory Insights - Unsuccessful Logins` | This alert is triggered when credentials are misconfigured or when brute-force attacks and credential stuffing are detected. Review source IPs and lock accounts if suspicious activity is confirmed. | Critical | Count > 5 |
 | `JumpCloud Directory Insights - Unsuccessful SSOs` | This alert is triggered by misconfigurations in identity providers or malicious attempts to bypass SSO. Check SSO logs to identify the cause or any threats. | Critical | Count > 1 |
 
-## Upgrade/Downgrade the JumpCloud Directory Insights app (Optional)
+## Upgrade/Downgrade the JumpCloud Directory Insights app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the JumpCloud Directory Insights app (Optional)
+## Uninstalling the JumpCloud Directory Insights app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

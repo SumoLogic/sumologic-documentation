@@ -16,7 +16,7 @@ This feature is in Public Preview. It is available to all customers, but it may 
 
 Integrations connect an agent to third-party systems, so the agent can access data and tools outside Sumo Logic. The **Integrations** page lists all the installed integrations available in the App Catalog, including both API and MCP integrations. Integrations are set per agent, so connect them separately for each agent that needs them.
 
-:::note
+:::info Required permissions
 Only the agent's owner can connect integrations. Other users with manage access can edit the agent's other settings but cannot add integrations. To connect an integration when you are not the owner, [change ownership](/docs/dojo-ai/configure-agents/access#change-the-owner) first. Changing ownership disconnects the agent's existing integrations.
 :::
 

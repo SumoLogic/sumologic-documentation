@@ -20,10 +20,6 @@ Custom agents are in public preview.
 
 Like the Sumo Logic-provided agents, a custom agent has its own instructions, knowledge, memories, skills, integrations, tasks, permissions, and sharing settings. Unlike them, you can also edit its name, description, and avatar.
 
-## Use a custom agent
-
-To talk to a custom agent, open Mobot, then select the agent from the dropdown menu. The menu lists the agents you have access to, including custom agents. Learn more in [Mobot](/docs/dojo-ai/mobot).
-
 ## When to create a custom agent
 
 Create a custom agent when a team, business unit, or customer environment needs an agent dedicated to its own domain and access boundaries.
@@ -39,12 +35,16 @@ A custom agent is a good fit when:
 
 ## Roles and permissions
 
-By default, everyone in your org can create custom agents. To control who can create them, an administrator can turn on the **Dojo AI role-based access** setting in **Administration** > **Feature Management**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
+By default, everyone in your org can create custom agents. To control who can create them, an administrator can turn on the **Dojo AI role-based access** setting in **Administration** > **Account** > **Feature Management**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/feature-management.png')} alt="Feature Management page with the Dojo AI role-based access feature enabled" style={{border: '1px solid gray'}} width="800" />
 
 The setting is a toggle with two states:
 
 * **Off (default)**. Everyone in your org can create agents.
-* **On**. You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
+* **On**. Only users with a specific capability can create a custom agent.<br/><img src={useBaseUrl('img/dojo-ai/dojo-studio/administer-dojo-ai-role.png')} alt="Create New Role panel with the Administer Dojo AI capability selected under Dojo AI" style={{border: '1px solid gray'}} width="548" />
+
+  :::info Required permissions
+  You need the **Administer Dojo AI** capability to create a custom agent. You can find it under **Users and Roles** > **DojoAI**.
+  :::
 
 ## Create a custom agent
 
@@ -53,6 +53,10 @@ The setting is a toggle with two states:
 1. Click **Create**.
 
 After you create the agent, set up its context and access and add a task. See [How an agent works](/docs/dojo-ai/dojo-studio#how-an-agent-works).
+
+## Use a custom agent
+
+To talk to a custom agent, open Mobot, then select the agent from the dropdown menu. The menu lists the agents you have access to, including custom agents. Learn more in [Mobot](/docs/dojo-ai/mobot).
 
 ## Examples of custom agents
 
@@ -84,7 +88,7 @@ By default, everyone in your org can. An administrator can limit it to users wit
 
 ### How do I talk to a custom agent?
 
-Open Mobot anywhere in the Sumo Logic UI and select the custom agent from the agent selector dropdown menu. You see agents you own or that have been [shared](/docs/dojo-ai/configure-agents/access#sharing) with you.
+Open Mobot anywhere in the Sumo Logic UI and select the custom agent from the dropdown menu. You see agents you own or that have been [shared](/docs/dojo-ai/configure-agents/access#sharing) with you.
 
 ## Additional resources
 

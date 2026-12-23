@@ -35,8 +35,8 @@ Here’s a summary of how logs and metrics from Azure services get into Sumo Log
 
 1. Azure services send monitoring data (logs and metrics) to Azure Monitor.
 1. Azure Monitor streams the logs to a logs event hub and metrics to a metrics event hub.
-1. In case of metrics data flow pipeline, on receipt of data from Azure Monitor, an event hub with metrics data triggers an Azure function to send the metrics data onto an HTTP source configured on a hosted collector in the Sumo Logic cloud.
-1. In case of logs data flow pipeline, user configures Azure Event Hubs Source for Logs
+1. In case of metrics data flow pipeline, on receipt of data from Azure Monitor, an event hub with metrics data triggers an Azure function to send the metrics data onto an HTTP source configured on a Sumo Logic hosted collector in the Sumo Logic cloud.
+1. In case of logs data flow pipeline, user configures Azure Event Hubs source for Logs
  in Sumo Logic, after creating the source, Event Hubs consumers (hosted by Sumo Logic) connect to partitions using the user provided authentication information, and starts consuming from an event hub.
 
 
@@ -57,7 +57,7 @@ The Azure-Sumo Logic pipelines for Azure log and metric collection use event hub
 
 ### Logs
 
-You need to create a Event Hub namespace and Event Hub instance in Azure in the same region as the resource being monitored, configures a Shared Access Policy to the newly created Event Hub instance which is then used to configure a Azure Event Hubs Source to a Hosted Collector. Then, you can start pushing your monitoring data from Azure Monitor into Event Hub (created manually) by configuring Diagnostic Settings on your azure resource.
+You need to create a Event Hub namespace and Event Hub instance in Azure in the same region as the resource being monitored, configures a Shared Access Policy to the newly created Event Hub instance which is then used to configure a Azure Event Hubs source to a hosted collector. Then, you can start pushing your monitoring data from Azure Monitor into Event Hub (created manually) by configuring Diagnostic Settings on your azure resource.
 
 For detailed instructions, refer [Azure Event Hubs Source for Logs](/docs/send-data/collect-from-other-data-sources/azure-monitoring/ms-azure-event-hubs-source).
 
@@ -70,6 +70,6 @@ For detailed instructions, refer [Collect Metrics from Azure Monitor](collect-me
 
 For information about Azure pricing, see [Event Hubs pricing](https://azure.microsoft.com/en-us/pricing/details/event-hubs/) and [Block Blob pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/).
 
-## Azure Integration FAQs
+## Azure integration FAQs
 
 For answers to frequently asked questions about integrating Azure into an enterprise environment using ARM (Azure Resource Manager) architecture, see [Azure Integration with ARM FAQ](/docs/send-data/collect-from-other-data-sources/azure-monitoring/arm-integration-faq).

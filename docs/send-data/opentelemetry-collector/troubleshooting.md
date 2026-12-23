@@ -10,17 +10,17 @@ import TabItem from '@theme/TabItem';
 
 This document contains common troubleshooting scenarios and frequently asked questions about the Sumo Logic OpenTelemetry Collector.
 
-## About the Sumo Logic OTel Collector
+## About the Sumo Logic OTel collector
 
 #### What's the difference between OpenTelemetry and the Sumo Logic Distribution for OpenTelemetry?
 
-[**OpenTelemetry**](https://opentelemetry.io/) is a state-of-the-art open standard for collecting all kinds of observability data. Using a single common standard, it can flexibly collect logs, metrics, and tracing data. It is open source and freely available to download and hack on. It comes out of the box with support for the most popular integrations and makes it very easy to implement new ones if your use case isn’t already covered (it probably is!).
+[**OpenTelemetry**](https://opentelemetry.io/) is a state-of-the-art open standard for collecting all kinds of observability data. Using a single common standard, it can flexibly collect logs, metrics, and tracing data. It is open source and freely available to download and hack on. It comes out of the box with support for the most popular integrations and makes it easy to implement new ones if your use case is not already covered (it probably is!).
 
 The **Sumo Logic Distribution for OpenTelemetry** is a custom build of the OpenTelemetry collector that's optimized for interacting with Sumo Logic’s API. It supports everything the standard collector does, but has some additional extensions for Sumo Logic.
 
-#### How is the Sumo Logic OpenTelemetry Collector different from the Installed Collector? Which one should I use?
+#### How is the Sumo Logic OpenTelemetry Collector different from the installed collector? Which one should I use?
 
-You can compare the OpenTelemetry and Installed Collector [here](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/comparison.md) to decide which one is right for you.
+You can [compare the OpenTelemetry and installed collector](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/comparison.md) to decide which one is right for you.
 
 #### What OS versions does the Sumo Logic OpenTelemetry Collector support?
 
@@ -45,7 +45,7 @@ The OpenTelemetry Collector uses the [OTLP protocol](https://github.com/open-tel
 
 By default, the OpenTelemetry Collector will flush data either every second or every time it accumulates 1024 data points, whichever comes first. These default values can be modified by adjusting the configuration settings of the collector.
 
-#### What is the size of the Sumo Logic OpenTelemetry Collector cache? Under what conditions does the Collector cache the data? How does caching work for the OpenTelemetry Collector?
+#### What is the size of the Sumo Logic OpenTelemetry Collector cache? Under what conditions does the collector cache the data? How does caching work for the OpenTelemetry Collector?
 
 The default cache size for the Sumo Logic OpenTelemetry Collector is 5000 batches, each containing up to 1024 data points. The actual on-disk size of the cache depends on the size of the data points, but it's typically around 700 bytes per data point.
 
@@ -127,7 +127,7 @@ Get-EventLog -LogName Application -Newest 100 -Source OtelcolSumo |  Select-Obje
 If desired, you can change the collector's logging level and have the collector's logs be sent to Sumo Logic for analysis and troubleshooting. To do this, you'll need add the following to your collector's configuration (located in `/etc/otelcol-sumo/conf.d`):
 1. Create a new logging file in the `/var/log` directory. For example: `/var/log/otelcol.log`. Make sure this file has read and write permissions for the collector.
 2. Add the `telemetry` service to the collector config, and set the logging `level` (default = INFO) and `output_paths` parameters accordingly. See example config below.
-3. Add a fileog receiver to read from the output_paths that you've specified previously (i.e., `/var/log/otelcol.log`). This is the where the collectors log files are written.
+3. Add a fileog receiver to read from the output_paths that you've specified previously (that is, `/var/log/otelcol.log`). This is the where the collectors log files are written.
 4. Make sure that you update your service pipelines to include this receiver so you can send them to Sumo Logic.
    
 See the example configuration below, which sets the log level to `DEBUG`, the log output path to `/var/log/otelcol.log`, and has a filelog receiver to read the logs:
@@ -224,18 +224,18 @@ You can find more information on customizing the collector's telemetry in the Op
 :::
 
 
-## Known Issues
+## Known issues
 
 ### Changes to collector properties are not applied
 
-After running the collector for the first time, changes to collector properties (e.g., collector description, category, fields) are not applied.
+After running the collector for the first time, changes to collector properties (for example, collector description, category, fields) are not applied.
 
 To work around this, you need to delete the existing collector registration and register the collector again. To do this, you need to do two things:
 
 1. Delete the local collector registration file in `~/.sumologic-otel-collector/` and wait for 10 minutes for the collector to get offline.
 1. Remove the collector in Sumo Logic UI.
    1. Sign in to Sumo Logic platform.
-   1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+   1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
    1. Find your collector.
 
 After that, the collector will register on the next run.
@@ -276,7 +276,7 @@ If the collector fails to register with an HTTP `429` response (`ot-collector-re
 Too many collector registrations with clobber=true for collector name '<name>'. This usually indicates multiple machines are attempting to register with the same collector name simultaneously. Use unique collector names per machine or disable clobber.
 ```
 
-This rate limit applies to OpenTelemetry collectors only, not installed collectors. Registration is rejected after about 50 registration attempts with `extensions.sumologic.clobber` set to `true` and the same collector name within an hour. A common cause is multiple machines that share a collector name, each deleting the other's collector when it registers.
+This rate limit applies to OpenTelemetry collectors only, not Sumo Logic installed collectors. Registration is rejected after about 50 registration attempts with `extensions.sumologic.clobber` set to `true` and the same collector name within an hour. A common cause is multiple machines that share a collector name, each deleting the other's collector when it registers.
 
 To resolve this:
 

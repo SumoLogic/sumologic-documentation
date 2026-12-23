@@ -81,9 +81,9 @@ account=dev namespace=aws/dynamodb region=us-east-1 "\"eventSource\":\"dynamodb.
 
 ## Collect logs and metrics for Amazon DynamoDB
 
-### Configure Hosted Collector
+### Configure hosted collector
 
-When you create an AWS Source, you'll need to identify the Hosted Collector you want to use or create a new Hosted Collector. Once you create an AWS Source, associate it with a Hosted Collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
+When you create an AWS Source, you'll need to identify the hosted collector you want to use or create a new hosted collector. Once you create an AWS Source, associate it with a hosted collector. For instructions, see [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 ### Collect Amazon DynamoDB CloudWatch metrics
 
@@ -136,7 +136,7 @@ Scope (Specific Data):
 _sourceCategory=aws/observability/cloudtrail/logs
 ```
 
-#### Parse Expression
+#### Parse expression
 
 Enter a parse expression to create an “account” field that maps to the alias you set for each sub-account. For example, if you used the `“dev”` alias for an AWS account with ID `"528560886094"` and the `“prod”` alias for an AWS account with ID `"567680881046"`, your parse expression would look like this:
 ```sumo
@@ -166,7 +166,7 @@ As part of the app installation process, the following **content** will be creat
 - `namespace` Namespace for Amazon DynamoDB Service is AWS/DynamoDB.
 - `tablename` DynamoDB table name.
 
-#### Field Extraction Rule(s)
+#### Field extraction rule(s)
 
 The FER **AwsObservabilityDynamoDBCloudTrailLogsFER** to extract fields `region`, `namespace`, `tablename`, and `accountid` will be created as a part of app installation.
 
@@ -192,7 +192,7 @@ Use this dashboard to:
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSDynamoDB/1.-AWS-DynamoDB-Overview.png' alt="AWS DynamoDB - Overview" style={{border: '1px solid gray'}} width="800" />
 
 
-### Capacity Planning
+### Capacity planning
 
 The **AWS DynamoDB - Capacity Planning** dashboard provides insights for DynamoDB read and writes capacity across account allotments, consumed percentages, throttle events, and requests.
 
@@ -203,7 +203,7 @@ Use this dashboard to:
 
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSDynamoDB/1.-AWS-DynamoDB-Capacity-Planning.png' alt="AWS DynamoDB - Capacity Planning" style={{border: '1px solid gray'}} width="800" />
 
-### Latency and Errors
+### Latency and errors
 
 **AWS DynamoDB - Latency and Errors** dashboard provides insights across your infrastructure for DynamoDB errors and latency including failed requests, and latency.
 
@@ -225,7 +225,7 @@ Use this dashboard to:
 * Quickly identify the top DynamoDB related errors
 <img src='https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/AWSDynamoDB/3.-AWS-DynamoDB-Events.png' alt="AWS DynamoDB - Events" style={{border: '1px solid gray'}} width="800" />
 
-### Threat Intel
+### Threat intel
 
 The **AWS DynamoDB - Threat Intel** dashboard provides insights across your infrastructure for malicious requests to DynamoDB tables.
 
@@ -255,13 +255,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `AWS DynamoDB - System Errors` | This alert fires when we detect system errors for a DynamoDB table is high (>10) for a time interval of 5 minutes. | Count > 10 | Count < = 10 |
 | `AWS DynamoDB - High Request Latency` | This alert fires when we detect that the average successful request latency for a DynamoDB table is high (>20ms) for a time interval of 5 minutes. High latency indicates potential issues such as hot partitions, oversized items, or degraded table performance. | Count > 20 | Count < = 20 |
 
-## Upgrade/Downgrade the Amazon DynamoDB app (Optional)
+## Upgrade/Downgrade the Amazon DynamoDB app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Amazon DynamoDB app (Optional)
+## Uninstalling the Amazon DynamoDB app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -269,4 +269,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [AWS DynamoDB Automation Service Integration](/docs/integrations/automation-integrations/aws-dynamodb/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [AWS DynamoDB Automation Service Integration](/docs/integrations/outbound/integrations-via-api/aws-dynamodb/) to automate response actions directly from Cloud SOAR playbooks.

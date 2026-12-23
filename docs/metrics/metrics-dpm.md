@@ -22,7 +22,7 @@ While you can also see metrics ingestion breakdown in the [**Metrics** dashboard
  
 ## View Metrics Data Ingestion
 
-[**New UI**](/docs/get-started/sumo-logic-ui). To access the Metrics Data Ingestion page, in the Sumo Logic main menu select **Administration**, and then under **Account** select **Metrics Data Ingestion**. You can also click the **Go To...** menu at the top of the screen and select **Metrics Data Ingestion**. 
+[**New UI**](/docs/get-started/sumo-logic-ui). To access the Metrics Data Ingestion page, in the Sumo Logic main menu select **Administration**, and then under **Account** select **Metrics Data Ingestion**. You can also use the search bar at the top of the screen and enter **Metrics Data Ingestion**. 
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To access the Metrics Data Ingestion page, in the main Sumo Logic menu select **Administration > Account > Metrics Data Ingestion**. <br/>
 

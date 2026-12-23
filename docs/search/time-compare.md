@@ -7,11 +7,11 @@ title: Time Compare
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 
-## Time Compare Button
+## Time Compare button
 
 The **Time Compare** button becomes available in the **Aggregates** tab when you run an aggregate search, and allows you to run a compare operation automatically from your search results.
 
-The Time Compare button uses the [`compare`](#compare-operator) operator automatically in a query with a click. The `compare` operator allows you to compare current search results with data from a past time period for aggregate searches. Compare can only be used in aggregate searches that use operators like `avg`, `count`, `pct`, or `sum`. For more information, see [Group or Aggregate Operators](/docs/search/search-query-language/group-aggregate-operators).
+The **Time Compare** button uses the [`compare`](#compare-operator) operator automatically in a query with a click. The `compare` operator allows you to compare current search results with data from a past time period for aggregate searches. Compare can only be used in aggregate searches that use operators like `avg`, `count`, `pct`, or `sum`. For more information, see [Group or Aggregate Operators](/docs/search/search-query-language/group-aggregate-operators).
 
 You can use Time Compare to:
 
@@ -26,7 +26,7 @@ Use the compare operator in the following ways:
 * Compare with multiple time periods in the past.
 * Compare with an aggregate over multiple time periods in the past.
 
-By default, results are displayed in the **Aggregates** tab on the search page in a table. Each column of the output table contains results from one of the specified queries. The first column is the field being grouped by which contains results from the present time (or the time range specified in the time range field). Additional columns are suffixed by the timeshift (the period shifted back in time) of the queries. From here, you can select a chart type to display results visually.
+By default, results are displayed in the **Aggregates** tab on the **Search** page in a table. Each column of the output table contains results from one of the specified queries. The first column is the field being grouped by which contains results from the present time (or the time range specified in the time range field). Additional columns are suffixed by the time shift (the period shifted back in time) of the queries. From here, you can select a chart type to display results visually.
 
 For example, if you were doing a comparison with yesterday, when you use the compare operator after the count operator, the aggregation table results will display the column names `_count` and `_count_1d`.
 
@@ -34,11 +34,11 @@ You can also customize the prefix for a query by specifying an alias. See the [A
 
 ### Default Time Compare
 
-Click the **Time Compare** button to run the default timeshift comparison of 1 day. Or select another timeshift comparison from the menu.
+Click the **Time Compare** button to run the default time shift comparison of one day. Or select another time shift comparison from the menu.
 
 <img src={useBaseUrl('img/search/timecompare/time-compare-UI-option-aug-24-2021.png')} alt="Time Compare button" width="400"/>
 
-The comparison results appear in a new column titled with the timeshift.
+The comparison results appear in a new column titled with the time shift.
 
 <img src={useBaseUrl('img/search/timecompare/timecompare-results-aug-24-2021.png')} alt="Time compare results" width="400"/>
 
@@ -46,17 +46,17 @@ The comparison results appear in a new column titled with the timeshift.
 
 To create a custom Time Compare, select **Custom** from the menu, then make your selections in the Custom Time Compare query builder dialog.
 
-You can retrieve time-shifted data up to the last 40 days. We do not support going back further in time.
+You can retrieve time-shifted data up to the last 40 days. Earlier data is not supported.
 
 <img src={useBaseUrl('img/search/timecompare/CustomTimeCompare.png')} alt="Customtimecompare" width="400"/>
 
-1. Compare this query to a `[number] [hour, day, week]` historical timeshift.
+1. Compare this query to a `[number] [hour, day, week]` historical time shift.
 1. With `[number]` time period(s). If the number is bigger than 0:
 1. Using `[Individual, Average, Min, or Max]` historical results.
-    * Individual - displays each time comparison separately, for example, on a different line.
-    * Average - takes the average of your historical comparisons.
-    * Min - takes the minimum of your historical comparisons.
-    * Max - takes the maximum of your historical comparisons.
+    * **Individual**. Displays each time comparison separately, for example, on a different line.
+    * **Average**. Takes the average of your historical comparisons.
+    * **Min**. Takes the minimum of your historical comparisons.
+    * **Max**. Takes the maximum of your historical comparisons.
 1. Click **Run**.
 
 For example, if you wanted to compare the behavior of backfill errors on continuous queries over the last seven days, use the following query:
@@ -68,7 +68,7 @@ backfill error
 ```
 
 :::note
-Do not alias `timeslice`, as we will use the `compare` operator.
+Do not alias `timeslice`, because you'll use the `compare` operator.
 :::
 
 Then, from the **Time Compare** button, select **Custom**, and set the **Custom Time Compare** dialog settings to:
@@ -83,18 +83,18 @@ For more compare operator examples, see [Examples](./time-compare.md).
 
 ## Compare vs. LogCompare
 
-The [`compare`](/docs/search/search-query-language/search-operators/compare) and [`logcompare`](/docs/search/behavior-insights/logcompare) operators are very similar in syntax and functionality, but they handle different types of data:
+The [`compare`](/docs/search/search-query-language/search-operators/compare) and [`logcompare`](/docs/search/behavior-insights/logcompare) operators are similar in syntax and functionality, but they handle different types of data:
 
-* `compare` is used for aggregated numeric data (such as: for analyzing results from a [group by](/docs/search/search-query-language/group-aggregate-operators) query or a query with aggregation operators such as count, sum, and avg).
+* `compare` is used for aggregated numeric data (such as analyzing results from a [group by](/docs/search/search-query-language/group-aggregate-operators) query or a query with aggregation operators such as count, sum, and avg).
 * `logcompare` is used for log signature counts (used right after the first pipe).
 
-## Compare Operator
+## Compare operator
 
 The `compare` operator allows you to compare current search results with data from a past time period for aggregate searches. Compare can only be used in aggregate searches that use operators like avg, count, pct, or sum. For complete details, refer to [Group](/docs/search/search-query-language/group-aggregate-operators). It will also work with `outlier`, `timeslice`, and `transpose`. If you want to use compare with timeslice, do not alias timeslice.
 
 ### Syntax
 
-#### Single Comparison
+#### Single comparison
 
 Compare the present results with a single time period in the past. To make the comparison, specify the time interval you want to go back, in the form of number and time granularity:
 
@@ -118,7 +118,7 @@ In another example, this query returns data from the present along with results
 ... | compare timeshift 1w
 ```
 
-#### Multiple Comparison
+#### Multiple comparisons
 
 Compare the present results with multiple time periods in the past. The first parameter specifies the time interval between the present query and the most recent comparison point. The second parameter specifies how many comparison points to create.
 
@@ -126,7 +126,7 @@ Compare the present results with multiple time periods in the past. The first pa
 ... | compare timeshift <number><time granularity> <number of timeshifts>
 ```
 
-The following query returns results from the present, along with results from every day of the past week. The first parameter, 1d, specifies the interval between the points of comparison, and the second parameter, 7, specifies the number of comparisons.
+The following query returns results from the present, along with results from every day of the past week. The first parameter, `1d`, specifies the interval between the points of comparison, and the second parameter, `7`, specifies the number of comparisons.
 
 ```sumo
 ... | compare timeshift 1d 7
@@ -142,7 +142,7 @@ The following query returns result from the present with results from the same 
 ... | compare timeshift 1w 3
 ```
 
-#### Aggregate Comparison
+#### Aggregate comparison
 
 Aggregate the results from multiple past time periods using an aggregation operator (`avg`, `min`, or `max`).
 
@@ -193,7 +193,7 @@ For example:
 
 ### Rules
 
-* The `compare` operator must follow a group by aggregate operator, such as: `count`, `min`, `max`, or `sum`.
+* The `compare` operator needs to follow a group by aggregate operator, such as `count`, `min`, `max`, or `sum`.
 * If you want to use `timeslice` with `compare`, do not alias `timeslice`.
 
 ### Limitations
@@ -220,7 +220,7 @@ For example:
     ... | compare timeshift 1d 7 as last_week, timeshift 1d 7 avg as last_week
     ```
 
-* Real-time queries using time compare need to have at least three timeslices within its time range. For example, if the time range is 10 minutes, your timeslices need to be no longer than 3 minutes so that there are at least three of them.
+* Real-time queries using time compare need to have at least three time slices within its time range. For example, if the time range is 10 minutes, your time slices need to be no longer than 3 minutes so that there are at least three of them.
 * Compare is not supported in [Scheduled Views](/docs/manage/scheduled-views).
 * Compare can only be used once in a search query.
 
@@ -243,7 +243,7 @@ The query returns results from both today and two days ago, with each day in its
 
 Create a line chart to visualize the results.
 
-<img src={useBaseUrl('img/search/timecompare/count-2dLineChart.png')} alt="Count 2d Lin Chart>" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/search/timecompare/count-2dLineChart.png')} alt="Count 2d line chart" style={{border: '1px solid gray'}} width="800" />
 
 Using the multiple comparison feature, you can compare the number of logs against every ten minutes of the past hour:
 
@@ -260,7 +260,7 @@ Each 10-minute period produces its own column in the output table:
 
 Create a line chart to visualize the results.  
 
-<img src={useBaseUrl('img/search/timecompare/TenMinuteLIneChart.png')} alt="Ten Minute LIne Chart" style={{border: '1px solid gray'}} width="800" />
+<img src={useBaseUrl('img/search/timecompare/TenMinuteLIneChart.png')} alt="Ten minute line chart" style={{border: '1px solid gray'}} width="800" />
 
 Alternatively, you can compare against the average of all the ten minute periods:
 
@@ -296,7 +296,7 @@ These results would create a line chart such as the following.
 
 <img src={useBaseUrl('img/search/timecompare/DelayLineChart.png')} alt="Delay Line Chart" style={{border: '1px solid gray'}} width="800" />
 
-### Compare after a Transpose operation
+### Compare after a transpose operation
 
 You can use the `compare` operator after a transpose operation, such as the following:
 
@@ -308,7 +308,7 @@ _sourceCategory=analytics
 | compare with timeshift 15m
 ```
 
-## Create an Email Alert
+## Create an email alert
 
 You can use the `compare` operator to create scheduled search email alerts.
 
@@ -334,4 +334,4 @@ You can then use this query to build the scheduled search email alert.
 1. Enter the email address you want the alert email to go to.
 1. Click **Save**.
 
-You will now be notified if there is a spike in login failure.  
+You'll be notified if there is a spike in login failures.  

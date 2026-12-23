@@ -61,7 +61,7 @@ If the prompt says only "update the authentication page", make the content chang
 - [ ] Page answers exactly one question and is self-contained
 - [ ] H2/H3 headings are statement-style (no question marks) or "How to" task statements
 - [ ] FAQ section with 3–8 distinct, self-contained Q&As
-- [ ] `keywords` present in frontmatter
+- [ ] `keywords`, if used, are 3-5 terms specific to the page
 
 ## Frontmatter Template (SEO + GEO optimized)
  
@@ -74,8 +74,8 @@ title: How to [Task] with Sumo Logic            # [SEO: Part A.2] [GEO: Principl
 sidebar_label: Short Nav Label
 description: One sentence, 140-160 characters, answering the page question.   # [SEO: Part A.3] [GEO: Principle 1]
 keywords:                                        # [GEO: Principle 5]
-  - Sumo Logic
   - feature or product name
+  - alternate name or acronym, or another specific term
   - capability term
 ---
 ```
@@ -86,7 +86,7 @@ When generating optimized frontmatter, add `# [SEO: …]` or `# [GEO: …]` inli
  
 - `title` is phrased as a "How to" task statement (or a What/Why/Which question for concept pages) and matches the H1 (generated from frontmatter). Use "How to X", not "How do I X".
 - `description` is one sentence describing what the feature does and what problem it solves.
-- `keywords` include: the integrated product name, Sumo Logic, and 2–3 capability terms (for example: security, monitoring, logs).
+- `keywords` include: the integrated product name, its alias or acronym, and 2–3 capability terms (for example: `okta`, `sso`, `audit logs`).
 - **Never change `id` or `slug` on an existing page** unless the prompt explicitly asks. Changing either changes the URL, breaks inbound links, and can drop existing rankings. If a URL change is truly needed, add a redirect and flag it for human review.
 ---
  
@@ -248,9 +248,9 @@ Every major page ends with a structured FAQ block. These are the highest-value c
 
 ### Principle 5 — Structured metadata and schema markup
  
-Add `keywords` to every major documentation page. This is the signal layer AI crawlers read before rendering the page. See the [Frontmatter Template](#frontmatter-template-seo--geo-optimized) above for the full pattern. Per-page JSON-LD schema injection requires a swizzled `@theme/DocItem/Metadata` component that does not yet exist in this repo — scope Principle 5 to `keywords` only until that infrastructure is built.
+`keywords` are optional. When you add them, use 3-5 terms that name the page's specific feature or technology. See the [Frontmatter Template](#frontmatter-template-seo--geo-optimized) above for the full pattern. Per-page JSON-LD schema injection requires a swizzled `@theme/DocItem/Metadata` component that does not yet exist in this repo, so scope Principle 5 to `keywords` only until that infrastructure is built.
  
-Note: `keywords` is a weak signal for Google ranking. It is kept for GEO and internal consistency. Do not spend effort tuning it for Google, and do not stuff it.
+Note: keep the terms accurate and specific, and do not stuff the field.
  
  
 ### AEO patterns

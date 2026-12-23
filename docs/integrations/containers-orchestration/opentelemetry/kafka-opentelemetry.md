@@ -28,14 +28,14 @@ This app has been tested with following Kafka versions:
 This app includes [built-in monitors](#kafka-alerts). For details on creating custom monitors, refer to [Create monitors for Kafka app](#create-monitors-for-kafka-app).
 :::
 
-## Log types and Metrics
+## Log types and metrics
 
 The Sumo Logic app for Kafka uses:
 
 - Kafka app supports the default logs format.
 - For a list of metrics that are collected and used by the app, refer to the [Kafka Metrics](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/receiver/kafkametricsreceiver/documentation.md).
 
-## Fields Creation in Sumo Logic for Kafka
+## Fields creation in Sumo Logic for Kafka
 
 Following are the [Fields](/docs/manage/fields/) which will be created as part of Kafka app installation, if not already present.
 
@@ -154,7 +154,7 @@ This is a sample metrics query from the **Partition by Topics** panel in the **K
 sumo.datasource=kafka  metric=kafka.topic.partitions messaging.cluster.name={{messaging.cluster.name}} | sum by messaging.cluster.name,topic
 ```
 
-## Viewing Kafka Dashboards
+## Viewing Kafka dashboards
 
 All dashboards have a set of filters that you can apply to the entire dashboard. Use these filters to drill down and examine the data to a granular level.
 - You can change the time range for a dashboard or panel by selecting a predefined interval from a drop-down list, choosing a recently used time range, or specifying custom dates and times. [Learn more](/docs/dashboards/set-custom-time-ranges/).

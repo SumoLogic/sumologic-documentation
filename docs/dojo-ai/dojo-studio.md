@@ -17,7 +17,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Dojo Studio is the part of Sumo Logic Dojo AI where you create, configure, and manage the AI agents that work as teammates on your team. To open it, go to **Dojo AI** > **Studio**. Each agent runs the tasks you give it, such as investigating observability alerts and Cloud SIEM Insights. Sumo Logic provides two agents, the SOC Analyst Agent and the Root Cause Agent, and you can also create your own [custom agent](/docs/dojo-ai/configure-agents/custom-agents), which is in public preview.
 
-DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), these capabilities are unavailable until it's turned back on.
+DojoAI is on by default. If an administrator has turned off **AI features** in [Feature Management](/docs/dojo-ai/about/#feature-management), Dojo Studio and all agents are unavailable until it's turned back on. Your agent settings are preserved while it's off.
 
 In Dojo Studio, you set up each agent's identity, context, access, and operations. Tune how it works with your own instructions, knowledge, and integrations, and add tasks as its responsibilities grow.
 
@@ -112,8 +112,40 @@ The SOC Analyst Agent settings you previously managed in Cloud SIEM are moving t
 
 * **SOC Analyst Settings link**. Clicking **SOC Analyst Settings** on the **Insights** page now takes you to the SOC Analyst Agent in Dojo Studio.
 * **Triggers, volume, and overage**. Your current settings migrate to [Tasks](/docs/dojo-ai/configure-agents/tasks) and [Volume and overage](/docs/dojo-ai/configure-agents/tasks#volume-and-overage).
-* **Enable or disable the agent**. The SOC Analyst Agent toggle in **Feature Management** moves to the **Enabled** setting in [General settings](#general-settings).
+* **Enable or disable the agent**. The separate **SOC Analyst Agent** toggle in **Feature Management** is gone. Turn the agent on or off with the **Enabled** setting in [General settings](#general-settings). The agent is available only while **AI features** is on. If you had turned off the SOC Analyst Agent before, it stays off.
 * **Permissions**. Users with the Administrator role or the Manage SOC Analyst Settings capability get Manage access to the SOC Analyst Agent in Dojo Studio. By default, all users with the View CSE capability get Use access.
+
+## Free tier and limits
+
+Dojo Studio is free. You can create, configure, and share agents at no charge. Agent usage is governed by limits based on the task type, and each agent has configuration limits.
+
+### Agent usage by task type
+
+| Task type | What counts as usage | How it is governed |
+|:--|:--|:--|
+| Investigations | Alerts and Cloud SIEM Insights that an agent investigates, whether automatically or manually. | A daily allowance, with overage drawing from your credit pool. See [Volume and overage](/docs/dojo-ai/configure-agents/tasks#volume-and-overage). |
+| Prompts | Prompts you send to agents in Mobot. | Daily free prompts, or the shared DojoAI Credits pool. See [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits). |
+
+### Agent configuration limits
+
+| Item | Limit |
+|:--|:--|
+| Custom agents per org | 1,000 |
+| Knowledge sources per agent | 50 |
+| Skills per agent | 50 |
+| Tasks per agent | 10 |
+| Integrations per agent | No limit |
+| Size of one knowledge file | 10 MB |
+
+## FAQ
+
+### Is Dojo Studio free?
+
+Yes. Creating and configuring agents in Dojo Studio is free. Agent usage, such as investigations and prompts, is governed by limits. See [Free tier and limits](#free-tier-and-limits).
+
+### How many custom agents can I create?
+
+Your org can have up to 1,000 custom agents. Each agent can have up to 50 knowledge sources, 50 skills, and 10 tasks, and there is no limit on integrations. See [Agent configuration limits](#agent-configuration-limits).
 
 ## Additional resources
 

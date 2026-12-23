@@ -62,7 +62,7 @@ Add [links between dashboards](/docs/dashboards/link-dashboards/) so you can mov
 
 **Auto Refresh** automatically updates dashboard panels with the latest data at a configured interval. Consider disabling it or increasing the minimum refresh interval when frequent updates are not required. For Flex customers, this helps reduce avoidable scan costs from unnecessary refreshes. For Tiered customers, it minimizes unnecessary panel reloads and helps improve dashboard performance.
 
-:::note
+:::info Required permissions
 To enable or disable this feature, you need to be an **Administrator** or a role with the [**Manage Dashboard Execution Controls**](/docs/manage/users-roles/roles/role-capabilities/#dashboards) capability.
 :::
 
@@ -70,7 +70,7 @@ To enable or disable this feature, you need to be an **Administrator** or a role
 
 This section shows how to turn off auto refresh or change its minimum interval for your dashboards. By default, auto refresh is enabled with a minimum interval of **30 seconds**. Follow these steps to change this configuration:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Uncheck the **Allow Auto-Refresh Configuration for all dashboards** checkbox to disable auto refresh.
 1. If the checkbox is selected, choose the minimum auto-refresh interval from the dropdown list. You can choose from 30 seconds to 1 day.
 
@@ -121,7 +121,7 @@ To resume the panel:
 ### Auto run
 
 **Auto Run** lets you control whether dashboard panels run automatically or require manual execution. Use this when you want explicit control over dashboard execution. For example, you may want to open a dashboard with a fixed absolute time range or make several dashboard variable changes before loading data. Disabling auto run prevents unnecessary panel reloads after each change and helps Flex customers reduce avoidable scan costs.
-:::note
+:::info Required permissions
 To enable or disable this feature, you need to be an **Administrator** or a role with the [**Manage Dashboard Execution Controls**](/docs/manage/users-roles/roles/role-capabilities/#dashboards) capability.
 :::
 
@@ -129,7 +129,7 @@ To enable or disable this feature, you need to be an **Administrator** or a role
 
 This section shows how to turn off auto run for your dashboard panels. Auto run is enabled by default. To disable it, follow these steps:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Uncheck the **Enable Auto-Run for all dashboards** checkbox.
 
 <img src={useBaseUrl('img/get-started/auto-run.png')} alt="Auto-Run" style={{border: '1px solid gray'}} width="600" />

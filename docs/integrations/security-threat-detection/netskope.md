@@ -137,7 +137,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Application Overview
+### Application overview
 
 The **Netskope - Application Overview** dashboard provides a high-level view of user activity, user geographic location by source IP, total sessions, applications used, distribution and activity of applications, and application trends over time.
 
@@ -147,7 +147,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Overview.png')} alt="netskope dashboards" />
 
-### Application Users
+### Application users
 
 The **Netskope - Application Users** dashboard provides a high-level view of application events, total sessions, user activity, and geographic location by source IP and destination IP. This dashboard also shows visual breakdowns of distributions by operating system, browser, device, and user activity.
 
@@ -157,7 +157,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Users.png')} alt="netskope dashboards" />
 
-### Application Details
+### Application details
 
 The **Netskope - Application Details** dashboard provides a high-level view of data for unique applications used, as well as top applications by alerts, bytes, and average page duration. This dashboard also provides a visual breakdown of applications by category, devices by user access, and network usage over time.
 
@@ -167,7 +167,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Application_Detail.png')} alt="netskope dashboards" />
 
-### Alert Overview
+### Alert overview
 
 The **Netskope - Alert Overview** dashboard provides a high-level view of your alert data by type, geographic location of source IPs, total and top alerts, alerts by user, recent alerts, and alert trends over time.
 
@@ -177,7 +177,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Alert_Overview.png')} alt="netskope dashboards" />
 
-### Alert Details
+### Alert details
 
 The **Netskope - Alert Details** dashboard provides a visual presentation of alert analytics, including the geographic locations of suspicious source and destination IPs, a time comparison of alerts, alert outlier trends over time, alerts by application, and recent alerts with a poor cloud confidence level.
 
@@ -187,7 +187,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Alert_Details.png')} alt="netskope dashboards" />
 
-### Data Loss Prevention
+### Data loss prevention
 
 The **Netskope - Data Loss Prevention** dashboard provides a high-level view of data loss prevention (DLP) analytics, including incidents by policy over time, incidents by severity and application, incidents by operating system (OS), and browser. This dashboard also shows data on DLP rules, top profiles, incident count, and users affected.
 
@@ -199,7 +199,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Data_Loss_Prevention.png')} alt="netskope dashboards" />
 
-### Compromised Credentials
+### Compromised credentials
 
 The **Netskope - Compromised Credentials** dashboard provides easily accessible analytics on compromised credentials, including the number of users with compromised credentials, a breach count, and top breaches, and source info. This dashboard also provides data on recent compromised credentials, apps used by users after a credentials breach, and user activities after a credentials breach.
 
@@ -230,13 +230,13 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Anomalies.png')} alt="netskope dashboards" />
 
-### Admin Audit & Compliance
+### Admin audit & compliance
 
 The **Netskope - Admin Audit & Compliance** dashboard provides visibility into administrative operations within Netskope, including audit log events, admin user activity, severity levels, configuration changes, and compliance-relevant operations with week-over-week trending.
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Netskope_Admin_Audit_and_Compliance.png')} alt="netskope dashboards" />
 
-### Watchlist & Insider Threat
+### Watchlist & insider threat
 
 The **Netskope - Watchlist & Insider Threat** dashboard provides visibility into watchlist-triggered events, insider threat indicators, risky user behaviors, including file sharing, uploads, and data exfiltration patterns. Monitors watched users, applications, activities, object types, and geographic locations.
 
@@ -258,13 +258,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Netskope - High Severity DLP Policy Violation` | This alert is triggered when a high-severity DLP rule violation is detected, indicating potential exposure of sensitive data through cloud applications and requiring immediate investigation. | Count > 0 | Count < = 0 |
 | `Netskope - Malware Detected` | This alert is triggered when Netskope detects malware activity, capturing details such as malware name, type, severity, affected user, file, and source IP to support rapid incident response. | Count > 0 | Count < = 0 |
 
-## Upgrade/Downgrade the Netskope app (Optional)
+## Upgrade/Downgrade the Netskope app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Netskope app (Optional)
+## Uninstalling the Netskope app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -272,4 +272,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Netskope Automation Service Integration](/docs/integrations/automation-integrations/netskope/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Netskope Automation Service Integration](/docs/integrations/outbound/integrations-via-api/netskope/) to automate response actions directly from Cloud SOAR playbooks.

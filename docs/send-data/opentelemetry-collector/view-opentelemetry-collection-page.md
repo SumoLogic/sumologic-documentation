@@ -10,7 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 To view details about an OpenTelemetry Collector:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Collection** select **OpenTelemetry Collector**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collector**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collector**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/opentelemetry-collection-page.png')} alt="opentelemetry-collection-page" style={{border:'1px solid gray'}} />
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Data Management**, and then under **Collection** select **OpenTelemetry Collector**. You can also use the search bar at the top of the screen and enter **OpenTelemetry Collector**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collector**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/opentelemetry-collection-page.png')} alt="opentelemetry-collection-page" style={{border:'1px solid gray'}} />
     - **Name**. Name of the OpenTelemetry Collector.
     - **Health**. Displays the collector's health status.
     - **Operating System**. Displays the operating system where the collector is installed.
@@ -24,26 +24,26 @@ To view details about an OpenTelemetry Collector:
         The dashed line indicates there was no data ingestion in the last hour.
         :::
     - **Last Modified**. Timestamp when the collector was last modified.
-1. Click on the desired collector.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-collector-details.png')} alt="OpenTelemetry collection details page" style={{border:'1px solid gray'}} width="400"/>
+1. Click the desired collector.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-collector-details.png')} alt="OpenTelemetry collection details page" style={{border:'1px solid gray'}} width="400"/>
     - **Basic Info**
         - **Name**. Name of the OpenTelemetry Collector. To edit the collector name, refer to the [Collector Name](/docs/send-data/opentelemetry-collector/remote-management/source-templates/manage-source-templates/#collector-name).
         - **Collector Version**. The collector version used to create the collector.
         - **Source Templates**. Displays the number of source templates. 
         - **Health**. Displays the collector's health status.
-        - **Time Zone**. Displays the selected time zone or the default timezone (`(UTC) Etc/UTC`).
+        - **Time Zone**. Displays the selected time zone or the default time zone (`(UTC) Etc/UTC`).
         - **Collector Tags**. Displays the tags linked to the selected collector, which helps with searching for and managing the collector. To add or edit the tags, refer to the [Collector Tags](/docs/send-data/opentelemetry-collector/remote-management/source-templates/manage-source-templates/#collector-tags).
         - **Data Ingested**. Displays the histogram showing data ingested (logs, metrics, and traces) in the last hour. This histogram timeline reflects the data ingestion timestamp as closely as possible, but minor variations may occur.
             :::note
             If there is a mismatch between the log count in the histogram and the log search, switch the log search timestamp to *receiptTime* for accurate results. 
             :::
         - **System Information**. Displays the operating system, OS version, IP Address, and hostname of the user who created the collector.
-        - **Audit Logs**. Records the collector changes. Click on **View Details** to view the changes.
+        - **Audit Logs**. Records the collector changes. Click **View Details** to view the changes.
         - **Collector ID**. Unique ID for the selected collector.
         - **Last Modified**. Timestamp when the collector was last modified.
         - **Created**. Timestamp when the collector was created.
     - **Source Templates**. Displays all source configurations linked to the collector.
 
-## Status Overview
+## Status overview
 
 The **Status Overview** panels provide a centralized, high-level health view of OpenTelemetry collectors. Each panel displays the count of collectors affected by its specific condition and includes a **View Collectors** button to filter and display the corresponding collectors.
 <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/status-overview.png')} alt="status-overview" style={{border:'1px solid gray'}} />
@@ -68,7 +68,7 @@ To configure a source template, see [Create a new source template](/docs/send-da
 
 Filters help you quickly narrow down OpenTelemetry collectors by criteria such as **Collector Type**, **Collector Tag**, **Status**, and **Upgrade Available**, so you can efficiently locate the most relevant collectors without manually browsing the entire catalog, saving time and effort.<br/><img src={useBaseUrl('img/send-data/add-a-filter-otel-collector.png')} alt="filter-otel-collectors" style={{border:'1px solid gray'}} />
 
-### Collector Type
+### Collector type
 
 Follow the steps below to filter OpenTelemetry collectors based on their type:
 
@@ -78,7 +78,7 @@ Follow the steps below to filter OpenTelemetry collectors based on their type:
    - Remotely Managed
 1. Based on the selected collector type, you can view a list of either locally managed collectors or remotely managed collectors.<br/><img src={useBaseUrl('img/send-data/collectors-with-selected-type.png')} alt="Collectors with selected type" style={{border:'1px solid gray'}} />
 
-### Collector Tag
+### Collector tag
 
 Follow the steps below to filter OpenTelemetry collectors based on the collector tags:
 
@@ -97,7 +97,7 @@ Follow the steps below to filter OpenTelemetry collectors based on their status:
    - Stopped
 1. Based on the selected status, you can view a list of either alive collectors or stopped collectors.<br/><img src={useBaseUrl('img/send-data/otel-collectors-with-selected-status-filter.png')} alt="OpenTelemetry collectors with selected status filter" style={{border:'1px solid gray'}} />
 
-### Upgrade Available
+### Upgrade available
 
 Follow the steps below to filter OpenTelemetry collectors that have a newer version available to upgrade:
 
@@ -109,6 +109,6 @@ Follow the steps below to filter OpenTelemetry collectors that have a newer vers
 Sumo Logic evaluates all alive OpenTelemetry Collectors and emits a dedicated health event whenever a collector has no data ingestion (logs, metrics, or traces) for a configured period.
 
 Follow the steps below to enable this feature:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration** > **Account Security Settings** > **Policies**. You can also click the **Go To...** menu at the top of the screen and select **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account Security Settings > Policies**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/health-events-for-no-data.png')} alt="health-events-for-no-data" style={{border:'1px solid gray'}} />
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Administration** > **Account Security Settings** > **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account Security Settings > Policies**. <br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/health-events-for-no-data.png')} alt="health-events-for-no-data" style={{border:'1px solid gray'}} />
 1. Check the **Enable OpenTelemetry Collector Health Events for No Data** box.
 1. Click the **Trigger health event in** dropdown to select an inactivity threshold. This detection is enabled by default with a 24-hour inactivity threshold. You can adjust the threshold from 1 to 24 hours.

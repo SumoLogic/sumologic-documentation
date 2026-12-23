@@ -31,9 +31,9 @@ We use OpenTelemetry collector to gather the following data from Puppet:
 - **Puppet Server Access logs**. For more information about the logs location, see [Puppet Server Logs](https://puppet.com/docs/puppetserver/5.3/config_file_logbackxml.html).
 - Puppet Reports. Puppet generates reports in YAML format. SumoLogic supports report format 10. This is the format of reports output by Puppet versions 5.5.3 and newer. It is backward compatible with report format 9 (in Puppet versions 5.5.0 to 5.5.2). For more information about the puppet reports, see [Puppet Reports](https://puppet.com/docs/puppet/5.5/format_report.html).
 
-The default Puppet Server Access log file is: `/var/log/puppetlabs/puppetserver/puppetserver-access.log`. If your Puppet Server Access logs are located elsewhere, please note the path this will be used later while app installation.
+The default Puppet Server Access log file is: `/var/log/puppetlabs/puppetserver/puppetserver-access.log`. If your Puppet Server Access logs are located elsewhere, note the path this will be used later while app installation.
 
-Puppet reports are in YAML format. They must be converted into JSON format before Sumo Logic ingests them. You can convert the YAML files using the Sumo-provided shell script below:
+Puppet reports are in YAML format. They need to be converted into JSON format before Sumo Logic ingests them. You can convert the YAML files using the Sumo-provided shell script below:
 
 ```json
 MaxFileSize=20
@@ -108,12 +108,12 @@ echo "Conversion Completed. End Time: $(date)" >> "$log_file_name"
 
 Copy this script to `/opt/puppetlabs/server/data/puppetserver/reports` with the name `puppetReport.sh`. If Puppet is installed in a different location, copy the script to the correct path.
 
-Configure a cron job to trigger the python script using crontab. Frequency of this job can be set following the instructions from [here](https://www.python-engineer.com/posts/cron-jobs-for-python/#crontab). Here is the command which needs to be configured as part of cron to trigger the script:
+Configure a cron job to trigger the python script using crontab. Frequency of this job can be set following the instructions in [Cron jobs for Python](https://www.python-engineer.com/posts/cron-jobs-for-python/#crontab). Here is the command which needs to be configured as part of cron to trigger the script:
 ```sh
 <frequency_expression> /opt/puppetlabs/server/data/puppetserver/reports/puppetReport.sh
 ```
 
-Please modify the location of the `puppetReport.sh` if required in the above command. The execution of the script above will generate a log file named `puppet_rpt_conversion.log`. The path to this log file needs to be provided during the app installation.
+Modify the location of the `puppetReport.sh` if required in the above command. The execution of the script above will generate a log file named `puppet_rpt_conversion.log`. The path to this log file needs to be provided during the app installation.
 
 import LogsCollectionPrereqisites from '../../../reuse/apps/logs-collection-prereqisites.md';
 
@@ -155,7 +155,7 @@ In this step, you will configure the yaml required for Puppet collection.
 
 Path of the log file configured to capture puppet access logs and puppet report are needed to be given here. Refer to the Prerequisites section of this document.
 
-Click on the **Download YAML File** button to get the yaml file.
+Click the **Download YAML File** button to get the yaml file.
 
 import CollectorVersionNote from '../../../reuse/apps/opentelemetry/collector-version-note.md';
 
@@ -267,17 +267,17 @@ This sample query is from the **Puppet - Overview** dashboard > **Node Requests 
 ```
 
 
-## Viewing Puppet Dashboards
+## Viewing Puppet dashboards
 
 ### Overview
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Overview.png' alt="Overview" />
 
-### Error Analysis: Puppet Server and Node Error Analysis
+### Error analysis: Puppet server and node error analysis
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Error-Analysis.png' alt="Error Analysis" />
 
-### Node Puppet Runs Analysis: Puppet Node Runs Analysis
+### Node Puppet runs analysis: Puppet node runs analysis
 
 <img src='https://sumologic-app-data-v2.s3.amazonaws.com/dashboards/Puppet-OpenTelemetry/Puppet-Node-Puppet-Runs-Analysis.png' alt="Node Puppet Runs Analysis" />
 

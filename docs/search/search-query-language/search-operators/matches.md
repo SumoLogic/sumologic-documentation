@@ -7,9 +7,9 @@ description: Use the matches operator to match a string against a wildcard patte
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `matches` operator can be used to match a string to a wildcard pattern or an RE2-compliant regex. The operator returns a boolean value; the operator can be used with the `where` or `if` operators.
+The `matches` operator can be used to match a string to a wildcard pattern or an RE2-compliant regex. The operator returns a Boolean value; the operator can be used with the `where` or `if` operators.
 
-You can use `matches` in Dashboard Panels and in conjunction with other operators to build robust queries.
+You can use `matches` in dashboard panels and in conjunction with other operators to build queries.
 
 ## Syntax
 
@@ -32,7 +32,7 @@ The string expression is case-sensitive and can be provided as a field.
 ## Rules
 
 * Patterns use asterisks `*` as wildcards.
-* Regex must be [RE2-compliant](https://github.com/google/re2/wiki/Syntax).
+* Regex needs to be [RE2-compliant](https://github.com/google/re2/wiki/Syntax).
 
 ## Examples
 
@@ -50,7 +50,7 @@ A query can use this regex with the `matches` operator with a `where` or `if` o
 | where ip matches /12\.1[34][1-5]\.12\.12[3-7]/
 ```
 
-With an `if` operator, you can return an additional boolean field, in this example the new field will be named `ip_group` and will have a value of `1` when the `ip` matched the regex:
+With an `if` operator, you can return an additional Boolean field, in this example, the new field will be named `ip_group` and will have a value of `1` when the `ip` matched the regex:
 
 ```sumo
 | if(ip matches /12\.1[34][1-5]\.12\.12[3-7]/, 1,0) as ip_group
@@ -58,7 +58,7 @@ With an `if` operator, you can return an additional boolean field, in this exam
 
 ### Identifying the browsers and operating systems used to access your website
 
-Running a query containing a `matches` operator on Apache Access logs can show you the breakdown of the devices and browsers that are accessing your site. You can then create a Dashboard with this query. We have used a `transpose` operator in this query to allow us to name the axis of our column chart.
+Running a query containing a `matches` operator on Apache Access logs can show you the breakdown of the devices and browsers that are accessing your site. You can then create a dashboard with this query. We have used a `transpose` operator in this query to allow us to name the axis of our column chart.
 
 Running a search like:
 

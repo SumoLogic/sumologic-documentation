@@ -21,7 +21,7 @@ Tracing APIs give you the ability to browse and execute queries for traces and s
 
 ## Documentation   
 
-Documentation for OpenAPI built APIs is hosted on each deployment. Sumo Logic has several deployments that are assigned depending on the geographic location and the date an account is created. See [how to determine which endpoint to use](/docs/api/about-apis/getting-started#which-endpoint-should-i-should-use) if you are unsure.
+Documentation for OpenAPI built APIs is hosted on each deployment. Sumo Logic has several deployments that are assigned depending on the geographic location and the date an account is created. See [how to determine which endpoint to use](/docs/api/about-apis/getting-started#which-endpoint-should-i-use) if you are unsure.
 
 Select the documentation link for your deployment:
 
@@ -39,13 +39,15 @@ Select the documentation link for your deployment:
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/spanAnalytics      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/spanAnalytics  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Download Search Results
     * View Collectors
+
+:::
 
 ## Endpoints for API access  
 

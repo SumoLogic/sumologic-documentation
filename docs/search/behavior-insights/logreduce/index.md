@@ -14,7 +14,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 The LogReduce® algorithm uses fuzzy logic to cluster messages together based on string and pattern similarity. LogReduce is a machine learning feature that distills thousands of log lines into patterns. Use the LogReduce button and operator to quickly assess activity patterns for things like a range of devices or traffic on a website.
 
 :::important
-The `summarize` operator has been renamed to `logreduce` to match the **LogReduce** button on the **Messages** tab. Both operators will continue to work in search queries as synonyms for a limited time. We recommend that you rewrite saved queries replacing summarize with LogReduce.
+The `summarize` operator has been renamed to `logreduce` to match the **LogReduce** button on the **Messages** tab. Both operators continue to work in search queries as synonyms for a limited time. We recommend that you rewrite saved queries replacing `summarize` with `logreduce`.
 :::
 
 :::training Micro Lesson
@@ -35,13 +35,13 @@ Watch our video on LogReduce. 
 
 :::
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/behavior-insights/logreduce/logreduce-operator')}><img src={useBaseUrl('img/icons/search.png')} alt="Search icon" width="35"/><h4>LogReduce Operator</h4></a>
-  <p>Allows you to quickly assess activity patterns for things like a range of devices or traffic on a website.</p>
+  <p>Lets you quickly assess activity patterns for things like a range of devices or traffic on a website.</p>
   </div>
 </div>
 <div className="box smallbox card">

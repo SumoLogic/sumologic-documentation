@@ -199,14 +199,14 @@ _sourceCategory=security_evident
 
 This page demonstrates how to configure log collection for the Evident.io ESP App, and provides an example log message and query.
 
-### Step 1. Add a Sumo Logic Collector and Source
+### Step 1. Add a Sumo Logic collector and source
 
-1. In Sumo Logic, configure a [Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. In Sumo Logic, configure a [hosted collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 2. Configure an [HTTP Source](/docs/send-data/hosted-collectors/http-source/logs-metrics).
     1. **Name.** Enter Evident.io SNS Integration.  
     2. **Source Category.** Enter security_evident.
 3. In the **Advanced** section, configure:
-    1. **Enable Timestamp Parsing.** Activate the check box Extract timestamp information from log files.
+    1. **Enable Timestamp Parsing.** Activate the checkbox Extract timestamp information from log files.
     1. **Time Zone.** Select Ignore time zone from log file, and select (UTC) Etc/UTC
 4. **Processing Rules.** Create the following [Mask Rule](/docs/send-data/collection/processing-rules/mask-rules):
     1. **Name.** Enable proper timestamp parsing.
@@ -220,18 +220,18 @@ This page demonstrates how to configure log collection for the Evident.io ESP Ap
 6. Click **Save**.
 7. Copy the HTTP Source Address URL and use it in the following section.
 
-### Step 2. Configure an Evident.io Integration with Amazon SNS
+### Step 2. Configure an Evident.io integration with Amazon SNS
 
 To configure an Evident.IO Integration with Amazon SNS:
 
 1. In Evident.io, [add an Integration](http://docs.evident.io/#to-add-an-integration).
 2. Enable an [Amazon SNS integration](http://docs.evident.io/#amazon-sns).
 
-### Step 3. Subscribe to SNS Notifications
+### Step 3. Subscribe to SNS notifications
 
-Once the Hosted Collector and HTTP Source are configured, subscribe your Hosted Collector to the topic collecting data from Evident.io.
+Once the hosted collector and HTTP Source are configured, subscribe your hosted collector to the topic collecting data from Evident.io.
 
-If this is a new SNS topic, first subscribe an email address to it to make sure the path from ESP to the SNS topic works correctly before subscribing the Hosted Collector.
+If this is a new SNS topic, first subscribe an email address to it to make sure the path from ESP to the SNS topic works correctly before subscribing the hosted collector.
 
 1. In the **AWS Management Console**, go to **SNS > Topics**, and find the topic you created in Configure an Evident.IO Integration with Amazon SNS.
 2. Select the checkbox for the topic.
@@ -247,7 +247,7 @@ For example, use the query: `_sourceCategory=security_evident SubscribeURL`
 10. Under **Amazon SNS > Actions**, select **Confirm a subscription**.
 11. Paste the `SubscribeURL` into the field **Subscription confirmation URL**, and click **Confirm subscription**.
 
-### Step 4. Enable Raw Message Delivery
+### Step 4. Enable raw message delivery
 
 Enable Raw Message Delivery for the topic.
 
@@ -256,7 +256,7 @@ For details, see [http://docs.aws.amazon.com/sns/latest/dg/large-payload-raw-mes
 1. Select the AWS Topic.
 2. Click **Other subscription actions**.
 3. Click **Edit subscription attributes**.
-4. Select the **Raw message delivery** check box.
+4. Select the **Raw message delivery** checkbox.
 5. Click **Set subscription attributes.**
 
 ## Installing the Evident.io ESP app
@@ -287,7 +287,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Total Risks over Time.** Shows a trendline of all alerts over the last 14 days in a stacked area chart.
 
-### Detailed Risks
+### Detailed risks
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/Evident.ioESP_DetailedRisks_Dashboard.png')} alt="Evident.io ESP dashboards" />
 
@@ -303,13 +303,13 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 **Risks by Account.** Displays the total number of risks by account name over the last 24 hours in a column chart.
 
-## Upgrade/Downgrade the Evident.io ESP app (Optional)
+## Upgrade/Downgrade the Evident.io ESP app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Evident.io ESP app (Optional)
+## Uninstalling the Evident.io ESP app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

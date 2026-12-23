@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/saas-cloud/zoom.png')} alt="Zoom icon" width="50"/><br/>
 
-Zoom HTTP Source is an endpoint for receiving Webhook events that are grouped into the following core event types:
+Zoom HTTP source is an endpoint for receiving Webhook events that are grouped into the following core event types:
 - Meeting Events
 - Webinar Events
 - Recording Events
@@ -22,11 +22,11 @@ This section shows you how to configure Webhooks to collect events from Zoom. Fo
 
 ## Prerequisites
 
-When you create a Zoom Source, you add it to a Hosted Collector. Before creating the Source, identify the Hosted Collector you want to use or create a new Hosted Collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
+When you create a Zoom source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector/).
 
 Some Webhook events may not be available based on the plan type. Refer to the Prerequisite section for each Webhook event type on this [Zoom page](https://developers.zoom.us/docs/api/rest/reference/zoom-api/events/#operation/meeting.created) for account-created event types.
 
-## Setup and Configuration
+## Setup and configuration
 
 Follow the below steps to get the required fields for user configuration:
 1. Sign in to [Zoom Marketplace](https://marketplace.zoom.us/).
@@ -41,33 +41,33 @@ Follow the below steps to get the required fields for user configuration:
 1. Click **Continue** to copy the **Secret Token** value. <br/><img src={useBaseUrl('img/send-data/secret-token.png')} alt="Secret token" width="500"/>
 1. Keep this window open and configure the Zoom source on Sumo Logic.
 
-## Create Zoom Source
+## Create Zoom source
 
-To configure a Zoom Source:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+To configure a Zoom source:
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Select **Zoom**. <br/> <img src={useBaseUrl('img/integrations/saas-cloud/zoom.png')} alt="Zoom icon" width="60"/>
-1. Enter a **Name** for the Source. A description is optional. <br/><img src={useBaseUrl('img/send-data/zoom-configuration-settings.png')} alt="Zoom configuration settings" width="400"/>
-1. (Optional) For **Source Host** and **Source Category**, enter any string to tag the output collected from the source. These are [built-in metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) fields that allow you to organize your data.For Source Category, enter any string to tag the output collected from the Source. Category metadata is stored in a searchable field called `_sourceCategory`.
+1. Enter a **Name** for the source. A description is optional. <br/><img src={useBaseUrl('img/send-data/zoom-configuration-settings.png')} alt="Zoom configuration settings" width="400"/>
+1. (Optional) For **Source Host** and **Source Category**, enter any string to tag the output collected from the source. These are [built-in metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) fields that allow you to organize your data.For Source Category, enter any string to tag the output collected from the source. Category metadata is stored in a searchable field called `_sourceCategory`.
 1. **Fields**. Click the **+Add Field** link to define the fields you want to associate, each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="Green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="Orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but is not present or enabled in the schema, it’s ignored and marked as **Dropped**.
 1. **Zoom Secret Token**. Enter the Zoom secret token from the Zoom Marketplace platform.
 1. Set any of the following under **Advanced Options for Logs**: <br/><img src={useBaseUrl('img/send-data/advanced-options.png')} alt="Zoom advanced options" width="400"/>
     * **Timestamp Parsing**. This option is selected by default. If it's deselected, no timestamp information is parsed at all.
-        * **Time Zone**. There are two options for Time Zone. You can use the time zone present in your log files, and then choose an option in case time zone information is missing from a log message. Or, you can have Sumo Logic completely disregard any time zone information present in logs by forcing a time zone. It's very important to have the proper time zone set, no matter which option you choose. If the time zone of logs cannot be determined, Sumo Logic assigns logs UTC; if the rest of your logs are from another time zone your search results will be affected.
-        * **Timestamp Format**. By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a Source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference/) time-reference for more information.
+        * **Time Zone**. There are two options for Time Zone. You can use the time zone present in your log files, and then choose an option in case time zone information is missing from a log message. Or, you can have Sumo Logic completely disregard any time zone information present in logs by forcing a time zone. It's important to have the proper time zone set, no matter which option you choose. If the time zone of logs cannot be determined, Sumo Logic assigns logs UTC; if the rest of your logs are from another time zone your search results will be affected.
+        * **Timestamp Format**. By default, Sumo Logic will automatically detect the timestamp format of your logs. However, you can manually specify a timestamp format for a source. See [Timestamps, Time Zones, Time Ranges, and Date Formats](/docs/send-data/reference-information/time-reference/) time-reference for more information.
     * **Multiline Processing.** See [Collecting Multiline Logs](/docs/send-data/reference-information/collect-multiline-logs) for details on multiline processing and its options. Check this option if you're working with multiline messages (for example, log4J messages or exception stack traces). De-select this option if you want to avoid unnecessary processing when collecting single-message-per-line files such as a Linux `system.log`.
         * **Infer Message Boundaries.**
-            * **Detect Automatically.** By default, the Source is configured to automatically detect which lines belong to the same message.  
-            * **Add Boundary Regex.** You can provide a Regular Expression to detect the entire first line of multi-line messages. The expression must match the **entire first line of each log message** within the file.
+            * **Detect Automatically.** By default, the source is configured to automatically detect which lines belong to the same message.  
+            * **Add Boundary Regex.** You can provide a Regular Expression to detect the entire first line of multiline messages. The expression needs to match the **entire first line of each log message** within the file.
             * **One Message Per Request.** Select this option if you'll be sending a single message with each HTTP request.
-1. [Create any Processing Rules](/docs/send-data/collection/processing-rules/create-processing-rule.md) you'd like for the Zoom HTTP Source. <br/><img src={useBaseUrl('img/send-data/processing-rules.png')} alt="Processing rules" width="400"/>
-1. When you are finished configuring the Source, click **Save**.
+1. [Create any Processing Rules](/docs/send-data/collection/processing-rules/create-processing-rule.md) you'd like for the Zoom HTTP source. <br/><img src={useBaseUrl('img/send-data/processing-rules.png')} alt="Processing rules" width="400"/>
+1. When you are finished configuring the source, click **Save**.
 1. Copy the HTTP source address.
-    * If you need to access the Source's URL again, click **Show URL**.<br/><img src={useBaseUrl('/img/send-data/show-url-zoom.png')} alt="Show URL" width="800"/>
+    * If you need to access the source's URL again, click **Show URL**.<br/><img src={useBaseUrl('/img/send-data/show-url-zoom.png')} alt="Show URL" width="800"/>
 
-## Enable Events Subscriptions
+## Enable events subscriptions
 
 1. Go back to the Zoom Marketplace page that you left open in [step 1](#setup-and-configuration).
 1. Enable **Event Subscriptions**. <br/><img src={useBaseUrl('img/send-data/events-subscriptions.png')} alt="Events subscriptions" width="550"/>
@@ -76,7 +76,7 @@ To configure a Zoom Source:
    * **Event notification endpoint URL.** Provide the Sumo Logic endpoint URL copied after creating the Zoom source .
 1. Click **Add events** and subscribe to all the Webhook Events.
 1. Click **Done** and validate the endpoint by clicking on the **Validate** button.
-1. Once Validated, click on **Save**.
+1. Once Validated, click **Save**.
     :::note
     You may face ingestion issues if you use more than one subscription per webhook.
     :::

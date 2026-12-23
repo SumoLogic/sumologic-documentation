@@ -13,13 +13,13 @@ After you have added an [HTTP Logs and Metrics Source](/docs/send-data/hosted-c
 
 ## Metrics units requirements
 
-Metrics you upload to an HTTP source must be in seconds or milliseconds. Metrics in microseconds are not supported.
+Metrics you upload to an HTTP source needs to be in seconds or milliseconds. Metrics in microseconds are not supported.
 
 ## Content-Type headers for metrics
 
-The table below lists the types of metrics you can upload to an HTTP Source and Content-Type header you must use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
+The table below lists the types of metrics you can upload to an HTTP source and Content-Type header you need to use when uploading metrics of each type. If you omit the Content-Type header, or set a value not listed below, the HTTP payload will be ingested as log data. 
 
-You must specify the Content-Type header value exactly as shown in the table below. If a Content-Type header value contains any extra text other than one of the Content-Type values below, Sumo Logic ignores the extraneous text. (Some metric frameworks append or prepend extra text in Content-Type headers.)
+You need to specify the Content-Type header value exactly as shown in the table below. If a Content-Type header value contains any extra text other than one of the Content-Type values below, Sumo Logic ignores the extraneous text. (Some metric frameworks append or prepend extra text in Content-Type headers.)
 
 So, Sumo Logic will treat a `Content-Type` value of `application/vnd.sumologic.graphite; charset=utf8` as `application/vnd.sumologic.graphite`.
 
@@ -62,7 +62,7 @@ cluster=prod node=lb-1 metric=memory ip=2.2.3.4  team=infra 32250 1501753040
 ```
 
 :::note
-In the Carbon 2.0 format, you must put two spaces after the intrinsic tags.
+In the Carbon 2.0 format, you need to put two spaces after the intrinsic tags.
 :::
 
 **Content-Type: application/vnd.sumologic.prometheus**
@@ -78,7 +78,7 @@ net_conntrack_dialer_conn_failed_total{dialer_name="default",reason="unknown"} 3
 
 ## Supported HTTP headers
 
-The table below lists parameter you can specify in HTTP headers when sending data to an HTTP Source. The settings will apply to all messages in the request. For Source Name, Host, and Category, the header value will override any default value already specified for the Source and/or Collector.
+The table below lists parameter you can specify in HTTP headers when sending data to an HTTP source. The settings will apply to all messages in the request. For Source Name, Host, and Category, the header value will override any default value already specified for the source and/or collector.
 
 :::note
 Overridden metadata field values are not returned with [Search Autocomplete](/docs/search/get-started-with-search/search-basics/search-autocomplete).
@@ -155,7 +155,7 @@ URL with auth header:
 curl -v -X POST -H 'Content-Type:application/vnd.sumologic.prometheus' -H "x-sumo-token: [TokenString]" -T [local_file_name] http://collectors.sumologic.com/receiver/v1/http
 ```
 
-## Prometheus Metrics Not Accepted by Sumo Logic
+## Prometheus metrics not accepted by Sumo Logic
 
 By design, Sumo Logic does not ingest Prometheus comments. Sumo Logic also rejects Prometheus metrics that do not conform to the Prometheus metric format. This page lists the conditions that will cause Sumo Logic to reject Prometheus metrics
 
@@ -177,7 +177,7 @@ Sumo Logic does not ingest the comment lines uploaded with Prometheus metrics. C
 
 ### Missing comma in label list
 
-The Prometheus format requires that label key-value pairs be comma-separated. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that label key-value pairs be comma-separated. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**
 
@@ -193,7 +193,7 @@ go_gc_duration_seconds{quantile="0.5". abc = "def"} 7.7711e-05 1530708470
 
 ### Missing quotes around label values 
 
-The Prometheus format requires that metric label values be enclosed in quotes. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that metric label values be enclosed in quotes. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**  
 
@@ -209,7 +209,7 @@ go_gc_duration_seconds{abc = def} 7.7711e-05 1530708470
 
 ### Missing equals sign in a label key-value pair
 
-The Prometheus format requires that metric label key-value pairs be defined in `key=value` form. If they aren’t, Sumo Logic will not ingest the metric.   
+The Prometheus format requires that metric label key-value pairs be defined in `key=value` form. If they are not, Sumo Logic will not ingest the metric.   
 
 **Correct:**  
 

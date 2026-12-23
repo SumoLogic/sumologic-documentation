@@ -214,13 +214,13 @@ The VMware Workspace ONE monitors act as a security tool that focuses on trackin
 | `Non-Compliance Devices` | This alert is triggered when devices do not meet compliance standards as indicated by the `compliance_status` field. It ensures that devices adhere to organizational policies and regulatory requirements. | Critical | Count > 0|
 | `Roaming Devices from Embargoed Countries` | This alert is triggered when devices are identified roaming in restricted or embargoed regions. It helps mitigate risks linked to unauthorized device movement in high-risk areas. | Critical | Count > 0|
 
-## Upgrading/Downgrading the VMware Workspace ONE app (Optional)
+## Upgrading/Downgrading the VMware Workspace ONE app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the VMware Workspace ONE app (Optional)
+## Uninstalling the VMware Workspace ONE app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -228,4 +228,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [VMware Workspace ONE Automation Service Integration](/docs/integrations/automation-integrations/vmware-workspace-one/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [VMware Workspace ONE Automation Service Integration](/docs/integrations/outbound/integrations-via-api/vmware-workspace-one/) to automate response actions directly from Cloud SOAR playbooks.

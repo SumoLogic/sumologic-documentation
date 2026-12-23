@@ -33,7 +33,7 @@ In the Infrequent Data Tier and Flex, you pay per query, based on the amount of 
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#operation/getLogSearchEstimatedUsageByMeteringType      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#operation/getLogSearchEstimatedUsageByMeteringType  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -41,3 +41,5 @@ In the Infrequent Data Tier and Flex, you pay per query, based on the amount of 
     * Download Search Results
     * Manage Data Volume Feed
     * View Collectors
+
+:::

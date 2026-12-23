@@ -35,12 +35,16 @@ You need:
 
 AWS DevOps Agent does not use CIMD. It needs an OAuth client that an administrator creates in Sumo Logic. See [Set up AWS DevOps Agent](#set-up-aws-devops-agent).
 
+:::info
+When you install the Sumo Logic plugin in Claude, select the deployment region that matches your Sumo Logic deployment. For example, if your org is on US2, select US West (Oregon). If the regions don't match, the plugin can't connect to Sumo Logic.
+:::
+
 ## Choose a setup path
 
 | Client | Setup path | Plugin or connector |
 | :----- | :--------- | :------------------ |
-| GitHub Copilot (VS Code and CLI) | [Plugin](#set-up-github-copilot) | `sumo-logic` |
-| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | `sumologic-mcp` |
+| GitHub Copilot (VS Code and CLI) | [Plugin](#set-up-github-copilot) | [`sumo-logic`](https://awesome-copilot.github.com/plugin/sumo-logic/) |
+| Claude Code and Claude Cowork | [Plugin](#set-up-claude-code-and-claude-cowork) | [`sumologic-mcp`](https://claude.ai/customize/plugins/id/2d1243a7-5235-48bc-a354-7a518f0d4129%40anthropic-plugin-directory) plugin or [Sumo Logic connector](https://claude.ai/directory/sumo-logic) |
 | Kiro | [Power](#set-up-kiro) | Sumo Logic power |
 | AWS DevOps Agent | [Capability provider](#set-up-aws-devops-agent) | Sumo Logic capability provider |
 | Cursor, Codex, ChatGPT, and other MCP clients | [Manual setup](#set-up-other-clients) | None. Plugins for Cursor and Codex are coming soon. |
@@ -75,6 +79,8 @@ To invoke the investigation skill directly, use `/sumo-investigator`, for exampl
 
 ### Install the Claude plugin
 
+You can install the [`sumologic-mcp` plugin](https://claude.ai/customize/plugins/id/2d1243a7-5235-48bc-a354-7a518f0d4129%40anthropic-plugin-directory) from the Claude plugin directory, or add the [Sumo Logic connector](https://claude.ai/directory/sumo-logic) from the Claude connector directory. The following steps use the plugin.
+
 - **Claude Code**. Run `/plugin`, search for `sumologic-mcp`, and install it.
 - **Claude Cowork**. Select **Customize** > **Plugins** > **Discover**, search for `sumologic-mcp`, and add it.
 
@@ -103,8 +109,6 @@ If you cannot use the plugin, register the MCP server directly. Replace `<MCP-se
    To register it for the current directory only, use `--scope project` instead.
 1. Launch Claude Code, run `/mcp`, and select **sumo-logic** > **Authenticate**.
 1. Install the [sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill) so Claude Code can route investigative questions.
-
-For more detail, see [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli).
 
 </details>
 
@@ -164,7 +168,9 @@ In Sumo Logic, open your profile menu and note the deployment in your URL. For e
 
 ### Create an OAuth client
 
+:::info Required permissions
 You need the Administrator role, or a role that can manage OAuth clients.
+:::
 
 1. Create an **Authorization Code** OAuth client. See [How to create an OAuth client](/docs/dojo-ai/mcp-server#how-to-create-an-oauth-client).
 1. For **Redirect URI**, add the callback URL that the DevOps Agent console shows in the **Configure allowed Callback URL** box on the **Authentication configuration** step. See [Register the Sumo Logic capability provider](#register-the-sumo-logic-capability-provider).
@@ -214,8 +220,8 @@ DevOps Agent then shows the tools that are available from the Sumo Logic MCP ser
 
 For a client without a Sumo Logic plugin, such as Cursor, Codex, or ChatGPT, connect to the MCP server manually and install the skill file yourself:
 
-1. Register the MCP server in your client. See [How to configure the MCP server in Claude Code CLI](/docs/dojo-ai/mcp-server#how-to-configure-the-mcp-server-in-claude-code-cli) for an example, and use the [endpoint for your deployment](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
-1. Download and install the sumo-investigator skill. See [Improve investigations with the sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill).
+1. Register the MCP server in your client, using the [endpoint for your deployment](/docs/dojo-ai/mcp-server#mcp-server-endpoints).
+1. Install the sumo-investigator skill from the [sumologic-ai-plugins repository](https://github.com/SumoLogic/sumologic-ai-plugins/tree/main/skills/sumo-investigator). See [Improve investigations with the sumo-investigator skill](/docs/dojo-ai/mcp-server#improve-investigations-with-the-sumo-investigator-skill) for steps.
 
 If your client does not support CIMD, see [How to set up MCP without CIMD](/docs/dojo-ai/mcp-server#how-to-set-up-mcp-without-cimd).
 

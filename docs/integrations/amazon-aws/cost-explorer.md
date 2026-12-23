@@ -49,18 +49,18 @@ account={{account}} region CostUsd CostType StartDate EndDate MetricType Granula
 | limit 10
 ```
 
-## Create a AWS Cost Explorer Collector Source
+## Create a AWS Cost Explorer collector source
 
 When you create an AWS Cost Explorer collector Source, you add it to an existing Sumo Logic hosted collector. Before creating the Source, you'll need to add a Field-in-Field Schema, Field Extraction Rules, and [identify or create the hosted collector you want to use](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
-## Field-in-Field Schema
+## Field-in-Field schema
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also click the **Go To...** menu at the top of the screen and select **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Data Management**, and then under **Logs** select **Fields**. You can also use the search bar at the top of the screen and enter **Fields**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Logs > Fields**. 
 1. Search for the **account** and **linkedaccount** field.
-1. If not present, create it. Learn how to create and manage fields [here](/docs/manage/fields#manage-fields).
+1. If not present, create it. Learn how to [create and manage fields](/docs/manage/fields#manage-fields).
 
-## Field Extraction Rules
-Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to create a Field Extraction Rule [here](/docs/manage/field-extractions/create-field-extraction-rule).
+## Field extraction rules
+Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to [create a Field Extraction Rule](/docs/manage/field-extractions/create-field-extraction-rule).
 
 * **Rule Name:** AWSCostExplorerFER
 * **Applied at:** Ingest Time
@@ -75,18 +75,18 @@ Create a Field Extraction Rule (FER) for AWS Cost Explorer Logs. Learn how to cr
   | if (LinkedAccount = "987654321",  "infraprod", LinkedAccount ) as LinkedAccount
   ```
 
-## Configure an AWS Cost Explorer Source
+## Configure an AWS Cost Explorer source
 
 To configure an AWS Cost Explorer Source:
 
-1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.
-1. On the Collection page, click **Add Source** next to a Hosted Collector.
+1. [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. <br/>[**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.
+1. On the Collection page, click **Add Source** next to a hosted collector.
 1. Search for and select **AWS Cost Explorer**.<br/><img src={useBaseUrl('img/send-data/aws-cost-explorer-icon.png')} alt="AWS Cost Explorer icon" width="50" />
 1. Enter a **Name** for the Source in the Sumo Logic console. The **Description** is optional.<br/><img src={useBaseUrl('img/integrations/amazon-aws/cost-explorer-v2-1-1.png')} alt="AWS Cost Explorer source configuration" width="400" />
 1. (Optional) For **Source Category**, enter any string to tag the output collected from the Source. Category [metadata](/docs/search/get-started-with-search/search-basics/built-in-metadata) is stored in a searchable field called `_sourceCategory`.
 1. For [Fields](/docs/manage/fields), click the **+Add** link to add custom log metadata. Define the fields you want to associate. Each field needs a name (key) and value.
    * <img src={useBaseUrl('img/reuse/green-check-circle.png')} alt="green check circle" width="20"/> A green circle with a check mark is shown when the field exists and is enabled in the Fields table schema.
-   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field doesn't exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.<br/><br/>It is preferable to add an **account** field (for the dashboards) and assign it a friendly name to identify the corresponding AWS account.<br/><img src={useBaseUrl('img/send-data/accountField.png')} alt="Account field configuration" style={{border: '1px solid gray'}} width="400" />
+   * <img src={useBaseUrl('img/reuse/orange-exclamation-point.png')} alt="orange exclamation point" width="20"/> An orange triangle with an exclamation point is shown when the field does not exist, or is disabled in the Fields table schema. In this case, you'll see an option to automatically add or enable the nonexistent fields to the Fields table schema. If a field is sent to Sumo Logic but isn’t present or enabled in the schema, it’s ignored and marked as **Dropped**.<br/><br/>It is preferable to add an **account** field (for the dashboards) and assign it a friendly name to identify the corresponding AWS account.<br/><img src={useBaseUrl('img/send-data/accountField.png')} alt="Account field configuration" style={{border: '1px solid gray'}} width="400" />
 1. For the **AWS Access Key** and **AWS Secret Key**, provide the IAM User access key and secret key you want to use to authenticate collection requests. Make sure your IAM user has the following IAM policy attached with it.
    ```json
    {
@@ -119,7 +119,7 @@ To configure an AWS Cost Explorer Source:
 1. Add **[Processing Rules](/docs/send-data/collection/processing-rules)**.
 1. Click **Submit** when complete.
 
-## Installing the AWS Cost Explorer App
+## Installing the AWS Cost Explorer app
 
 Now that you have set up a collection for AWS Cost Explorer, install the Sumo Logic App to use the pre-configured dashboards that provide visibility into your environment for real-time analysis of overall usage.
 
@@ -127,7 +127,7 @@ import AppInstall from '../../reuse/apps/app-install.md';
 
 <AppInstall/>
 
-## Viewing AWS Cost Explorer Dashboards
+## Viewing AWS Cost Explorer dashboards
 
 This section provides examples and descriptions for each of the AWS Cost Explorer pre-configured dashboards.
 

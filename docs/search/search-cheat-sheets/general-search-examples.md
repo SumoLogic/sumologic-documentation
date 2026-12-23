@@ -14,7 +14,7 @@ Chrome/16.0.912.75 Safari/535.7"
 Host: raw_hosted_apps Name: /usr/sumo/collector-16.1-5/logs/reporter.log Category: apache
 ```
 
-## Keyword Expressions
+## Keyword expressions
 
 Look for failed attempts to su or sudo to root.
 
@@ -38,7 +38,7 @@ auth* AND (fail* OR error?) NOT _sourceCategory=routers
 For more information, see [Keyword Search Expressions](../get-started-with-search/build-search/keyword-search-expressions.md).
 :::
 
-## Parse, Count, and Top operators
+## Parse, count, and top operators
 
 Extract `"from"` and `"to"` fields. For example, if a raw event contains "From: Jane To: John", then from=Jane and to=John.
 
@@ -59,7 +59,7 @@ _sourceCategory=apache 
 | parse "GET * " as url
 ```
 
-Identify traffic from Source Category `apache` and extract the source addresses, message sizes, and the URLs visited.
+Identify traffic from source category `apache` and extract the source addresses, message sizes, and the URLs visited.
 
 ```sumo
 _sourceCategory=apache
@@ -68,7 +68,7 @@ _sourceCategory=apache
 | parse "GET * " as url
 ```
 
-For the Source Category `apache`, calculate the total number of bytes transferred to each source IP address.
+For the source category `apache`, calculate the total number of bytes transferred to each source IP address.
 
 ```sumo
 _sourceCategory=apache 
@@ -77,7 +77,7 @@ _sourceCategory=apache 
 | count, sum(size) by src_IP
 ```
 
-For the Source Category `apache`, calculate the average size of all successful HTTP responses.
+For the source category `apache`, calculate the average size of all successful HTTP responses.
 
 ```sumo
 _sourceCategory=apache 
@@ -85,7 +85,7 @@ _sourceCategory=apache 
 | avg(size)
 ```
 
-For the Source Category `apache`, extract src, size, and URL even if the size field is missing from the log message (`nodrop`).
+For the source category `apache`, extract src, size, and URL even if the size field is missing from the log message (`nodrop`).
 
 ```sumo
 _sourceCategory=apache 
@@ -148,12 +148,12 @@ _sourceCategory=apache 
 ```
 
 :::sumo More Info
-For more information, see [Parsing](/docs/search/search-query-language/parse-operators), [Count](/docs/search/search-query-language/group-aggregate-operators/count-count-distinct-and-count-frequent), and [Top](/docs/search/search-query-language/search-operators/top).
+For more information, see [Parsing](/docs/search/search-query-language/parse-operators), [Count](/docs/search/search-query-language/group-aggregate-operators/count-count-distinct-and-count-frequent), and [Top](/docs/search/search-query-language/group-aggregate-operators/top).
 :::
 
-## Timeslice and Transpose
+## Timeslice and transpose
 
-For the Source Category `apache`, count by `status_code` and [`timeslice`](/docs/search/search-query-language/search-operators/timeslice) of 1 hour.
+For the source category `apache`, count by `status_code` and [`timeslice`](/docs/search/search-query-language/search-operators/timeslice) of 1 hour.
 
 ```sumo
 _sourceCategory=apache*
@@ -162,7 +162,7 @@ _sourceCategory=apache*
 | count by _timeslice, status_code
 ```
 
-For the Source Category `apache`, count by `status_code` and `timeslice` of 1 hour, transpose status_code to column.
+For the source category `apache`, count by `status_code` and `timeslice` of 1 hour, transpose status_code to column.
 
 ```sumo
 _sourceCategory=apache*
@@ -172,7 +172,7 @@ _sourceCategory=apache*
 | transpose row _timeslice column status_code
 ```
 
-For the Source Category `apache`, count by `status_code` and `timeslice` into 5 buckets over search result.
+For the source category `apache`, count by `status_code` and `timeslice` into 5 buckets over search result.
 
 ```sumo
 _sourceCategory=apache*
@@ -181,7 +181,7 @@ _sourceCategory=apache*
 | count by _timeslice, status_code
 ```
 
-For the Source Category `Apache/Access`, count messages by status code categories, grouping all 200s, 300s, 400s, and 500s together.
+For the source category `Apache/Access`, count messages by status code categories, grouping all 200s, 300s, 400s, and 500s together.
 
 ```sumo
 _sourceCategory=Apache/Access
@@ -194,7 +194,7 @@ _sourceCategory=Apache/Access
 | count(*), sum(resp_200) as tot_200, sum(resp_300) as tot_300, sum(resp_400) as tot_400, sum(resp_500) as tot_500, sum(resp_others) as tot_others by _timeslice
 ```
 
-Or, alternately, you can use:
+Alternatively, you can use:
 
 ```sumo
 _sourceCategory=Apache/Access
@@ -213,7 +213,7 @@ For more information, see [`timeslice` operator](/docs/search/search-query-lang
 
 ## Conditional operators
 
-For the Source Category `apache`, find all messages with a client error status code (`40*`):
+For the source category `apache`, find all messages with a client error status code (`40*`):
 
 ```sumo
 _sourceCategory=apache*
@@ -221,7 +221,7 @@ _sourceCategory=apache*
 | where status_code matches "40*"
 ```
 
-For the Source Category `apache`, count hits by browser:
+For the source category `apache`, count hits by browser:
 
 ```sumo
 _sourceCategory=Apache/Access
@@ -247,7 +247,7 @@ Identify all URLs that contain the subdirectory "Courses" in the path.
 | where url matches "*Courses*"
 ```
 
-Find version numbers that match numeric values 2, 3 or 1. Use the num operator to change the string into a number.
+Find version numbers that match numeric values 2, 3, or 1. Use the `num` operator to change the string into a number.
 
 ```sumo
 * | parse "Version=*." as number | num(number)
@@ -273,7 +273,7 @@ For more information, see [LogReduce](/docs/search/behavior-insights/logreduce).
 
 ## Add metadata fields
 
-For any query, you can increase specificity by adding metadata fields to the keyword expression. Metadata fields include `_sourceCategory`, `_sourceHost` , and `_sourceName`.
+For any query, you can increase specificity by adding metadata fields to the keyword expression. Metadata fields include `_sourceCategory`, `_sourceHost`, and `_sourceName`.
 
 Edit Source metadata in the **Collection** tab.
 

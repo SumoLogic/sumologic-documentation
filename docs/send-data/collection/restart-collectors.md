@@ -25,7 +25,7 @@ This document explains how to initiate a request to restart an Installed Collec
 * When you confirm and click the Proceed button to restart a Collector do not refresh the web page. Refreshes could result in:
   * missing status notifications such as error and success. The status request is only made by the initial session of the browser.
   * the restart not initiating. In this case, you will have to request the restart again.
-* A **timeout error** notification doesn't indicate the restart failed. It may still be processing the restart and needs more time.
+* A **timeout error** notification does not indicate the restart failed. It may still be processing the restart and needs more time.
 * You cannot request restarts within five minutes of one another.
 * Requires version 19.375-4.
 
@@ -40,11 +40,11 @@ You cannot restart a Collector if:
 * The Collector is not running or [offline](/docs/send-data/installed-collectors).
 * The requesting user does not have the necessary privileges to perform a restart. 
 
-## Restart a Collector
+## Restart a collector
 
 To restart your Installed Collector in the Sumo Logic platform:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the Installed Collector and click the information icon on the right of the row.
 1. The **API usage information** popup is displayed. Click the **Restart Collector** button on the bottom left.<br/><img src={useBaseUrl('img/collector/restart-collector-button.png')} alt="Restart collector button" style={{border: '1px solid gray'}} width="500" />
 1. Click **Confirm** to send the restart request.<br/><img src={useBaseUrl('img/collector/restart-confirmation.png')} alt="Restart confirmation" style={{border: '1px solid gray'}} width="400" />
@@ -63,7 +63,7 @@ _index=sumologic_audit_events _sourceCategory=collection
 
 Installed Collectors store log events in its installation directory under the '**/logs**' directory. These logs are useful when troubleshooting collector issues.
 
-### Restart Complete Event Log
+### Restart complete event log
 
 ```json
 {
@@ -91,7 +91,7 @@ Installed Collectors store log events in its installation directory under the '*
 }
 ```
 
-### Restart Request Event Log
+### Restart request event log
 
 ```json
 {

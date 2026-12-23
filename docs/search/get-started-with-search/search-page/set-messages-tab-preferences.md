@@ -21,9 +21,9 @@ To set Messages tab preferences, do the following:
     * **Show Metadata Fields.** When selected, metadata field names are displayed below each log message.<br/><img src={useBaseUrl('img/search/get-started-search/search-page/metadata-fields.png')} alt="Metadata fields in messages tab" style={{border: '1px solid gray'}} width="800" />
     * **Show URI-decoded format.** By default, UTF characters in JSON are automatically decoded. Toggle this off if you want to intentionally include these when viewing JSON log messages in the UI.
     * **Dictionary Term Highlighting.** When selected, the terms "error" and "exception" are displayed in red text.
-    * **Recent Messages First / Oldest Messages First.** By default, **Recent Messages First** is selected, but if you'd prefer to view oldest log messages at the top of the Messages pane, select **Oldest Messages First**.
+    * **Recent Messages First / Oldest Messages First.** By default, **Recent Messages First** is selected, but if you'd prefer to view oldest log messages at the top of the **Messages** tab, select **Oldest Messages First**.
     * **View 25 messages per page.** The default is to show 25 log messages per **Page** in the **Messages** tab. You can set this at 15 to 500.
-    * **Save as Default View.** Click to save your choices. They will apply to all new log search tabs you open.
+    * **Save as Default View.** Click to save your choices. They apply to all new log search tabs you open.
 
 ## Export message fields
 

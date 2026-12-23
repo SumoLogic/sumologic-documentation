@@ -13,6 +13,8 @@ keywords:
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+Tasks decide when an agent runs. This page explains how to add, edit, and delete tasks, and how to track volume and overage for the SOC Analyst Agent.
+
 ## Tasks
 
 Tasks are the jobs an agent runs. Each task has its own instructions and trigger. Sumo Logic provides two built-in tasks, **Investigate new alerts** and **Triage new Insights**, and manages them for you. The **Tasks** page lists each task with its trigger, when it last ran, whether it is enabled, and when it was last updated.

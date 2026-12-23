@@ -26,14 +26,14 @@ To collect CloudPassage Halo logs for Sumo Logic you need to configure:
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage2.png')} alt="cloudpassage" />
 
 
-### Sumo Logic Collector Configuration
+### Sumo Logic collector configuration
 
 If this is the first time you are creating an HTTPS collector, review how to create an [HTTP source](/docs/send-data/hosted-collectors/http-source/logs-metrics). Then, follow the instructions on how to [create a collector](#create-the-collector).
 
 
 #### Create the collector
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 2. Click **Hosted Collector.**
 3. In **Add Hosted Collector** enter:
    * **Name.** Halo_Lambda_Ingestor.
@@ -69,7 +69,7 @@ To set up CloudPassage Halo, do the following:
 2. Follow the instructions on how to create a [read-only API key](https://library.cloudpassage.com/help/working-with-groups#api-keys) for the app.
 
 
-### AWS Configuration
+### AWS configuration
 
 If this is the first time you are using the SQS, it is strongly recommended to go through [Quick start with SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html) first.
 
@@ -139,11 +139,11 @@ Sample policy: Be sure to use the proper permission level.
     }]
 }
 ```
-15. Let’s test the Lambda code. Click on **Test** and then **Save** and test to start the code.
+15. Let’s test the Lambda code. Click **Test** and then **Save** and test to start the code.
 16. If it is configured properly, it should create the SQS queue for you.  And the outcome should look something similar to below.  Result should show you the time in Zulu format and Log Output should include [create_queue].
 17. If you check the SQS dashboard, you will see the new queue, **last_time_scan**, has been created for you automatically.
 18. Let's create a trigger for our Lambda code. I want this code to run every 5 minutes. Select Triggers from the tab. Then click **Add trigger**.
-19. Then click on the blank square to bring out the pulldown menu.  Select **CloudWatch Events - Schedule**.
+19. Then click the blank square to bring out the pulldown menu.  Select **CloudWatch Events - Schedule**.
 20. Fill in the information and make sure you set the **Schedule expression** as **rate(5 minutes)**.
 21. A successfully configured trigger will have a success message and appear similar to the trigger below.
 22. You are done for the first Lambda code! You can follow the same steps to configure **Lambda for Halo_metrics_to_SumoLogic**.
@@ -171,13 +171,13 @@ View counts of key information for you system as well as top and bottom 10 proce
 * **Number of User Accounts**. Number of user accounts found from each and every workloads managed by Halo (Single Number Panel with 15min time range.
 * **Number of SWs.** Number of SW packages found from each and every workloads managed by Halo (Single Number Panel with 15min time range)
 * **Halo Related Security Events and Metrics.** This is a line graphs for Halo related events and metrics from the account (Line graph with running average with 24hrs time range)
-* **Top 10 Linux Processes / Bottom 10 Linux Processes.** Top & Bottom 10 Linux processes found from the workloads managed by Halo (Table panel with 7min time range)
-* **Top 10 Windows Services / Bottom 10 Windows Services**. Top & Bottom 10 Windows services found from the workloads managed by Halo (Table panel with 7min time range
-* **Top 10 SW Vulnerabilities / Bottom 10 SW Vulnerabilities.** Top & Bottom 10 software vulnerabilities found from the workloads managed by Halo (Table panel with 7min time range)
+* **Top 10 Linux Processes / Bottom 10 Linux Processes.** Top and Bottom 10 Linux processes found from the workloads managed by Halo (Table panel with 7min time range)
+* **Top 10 Windows Services / Bottom 10 Windows Services**. Top and Bottom 10 Windows services found from the workloads managed by Halo (Table panel with 7min time range
+* **Top 10 SW Vulnerabilities / Bottom 10 SW Vulnerabilities.** Top and Bottom 10 software vulnerabilities found from the workloads managed by Halo (Table panel with 7min time range)
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage_overview_dashboard.png')} alt="cloudpassage dashboards" />
 
-### Critical Events
+### Critical events
 
 View critical issues for the last 24 hours, outliers for the critical issues threshold during that time, and compare today's critical issues and outliers with the previous day.
 
@@ -187,13 +187,13 @@ View critical issues for the last 24 hours, outliers for the critical issues thr
 
 <img src={useBaseUrl('img/integrations/security-threat-detection/CloudPassage_CriticalEvents_Dashboard.png')} alt="cloudpassage dashboards" />
 
-## Upgrade/Downgrade the CloudPassage Halo app (Optional)
+## Upgrade/Downgrade the CloudPassage Halo app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the CloudPassage Halo app (Optional)
+## Uninstalling the CloudPassage Halo app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

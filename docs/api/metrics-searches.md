@@ -1,7 +1,7 @@
 ---
 id: metrics-searches
 title: Metrics Search Management APIs
-sidebar_label: Metrics Searches
+sidebar_label: Metrics Searches V1
 description: Use Metrics Searches API endpoints to save metrics searches in your content library, organize them in a folder hierarchy, and share useful queries with users in your organization.
 ---
 
@@ -37,8 +37,10 @@ Use Metrics Search Management APIs to save metrics searches in your content libr
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/metricsSearchesManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/metricsSearchesManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Metrics](/docs/manage/users-roles/roles/role-capabilities/#metrics) (all role capabilities)
+
+:::

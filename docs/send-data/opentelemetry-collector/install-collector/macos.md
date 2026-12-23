@@ -13,14 +13,14 @@ import TabItem from '@theme/TabItem';
 
 Follow the steps in this topic to install or uninstall an OpenTelemetry Collector on macOS. See [OpenTelemetry Collector](/docs/send-data/opentelemetry-collector) for information on other operating systems.
 
-## System Requirements​
+## System requirements​
 
 The Sumo Logic OpenTelemetry Collector is supported on both amd64 and arm64 architectures.
 
 Minimal resource requirements are the following:
 
-* 200 MB of disk space
-* 64 MB of RAM
+* 200MB of disk space
+* 64MB of RAM
 
 Versions Supported
 
@@ -34,23 +34,23 @@ You can install our OpenTelemetry Collector using one of the following methods:
 * [Install script](#install-script)
 * [Manual step-by-step installation](#manual-step-by-step-installation)
 
-### UI Installation
+### UI installation
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **OpenTelemetry Collection**. You can also click the **Go To...** menu at the top of the screen and select **OpenTelemetry Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **OpenTelemetry Collection**. You can also use the search bar at the top of the screen and enter **OpenTelemetry Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > OpenTelemetry Collection**. 
 1. On the OpenTelemetry Collection page, click **Add Collector**.
 1. On the left panel, select **macOS** as the platform.<br/> <img src={useBaseUrl('img/send-data/opentelemetry-collector/otel-macos.png')} alt="macOS terminal" style={{border: '1px solid gray'}} width="900"/>
 1. Select/create installation token and customize your tags.
-1. Select the **Time Zone**. By default, the timezone is set to `(UTC) Etc/UTC`.
+1. Select the **Time Zone**. By default, the time zone is set to `(UTC) Etc/UTC`.
 1. (Optional) In the **Collector Settings**, select the **Ephemeral** checkbox to auto-delete your collector after 12 hours, and select the **Locally Manage Collector** checkbox if you want to configure, maintain, and monitor your collector locally.
 1. Copy the command and execute it in your system terminal where the collector needs to be installed.<br/><img src={useBaseUrl('img/send-data/opentelemetry-collector/macos-install-command.png')} alt="execute command in terminal" />
 1. Wait for the installation process to complete, then click **Next** to proceed.
 1. On the next screen, you will see a list of available Source Templates. Select the required Source Template and proceed with the data configuration.
 
-If you choose to close this Source template creation screen, you can navigate back. [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Source Template**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Manage Data > Collection > Source Template**. 
+If you choose to close this source template creation screen, you can navigate back. [**New UI**](/docs/get-started/sumo-logic-ui/). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Source Template**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). In the main Sumo Logic menu, select **Manage Data > Collection > Source Template**. 
 
 ### Install Script
 
-#### Get the Installation token
+#### Get the installation token
 
 Get your [installation token](/docs/manage/security/installation-tokens) (if you do not have it already) and assign it to an environment variable:
 
@@ -82,7 +82,7 @@ It will perform the following operations:
 * Get [static configuration](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/examples/sumologic.yaml) and place it as `/etc/otelcol-sumo/sumologic.yaml`
 * Create user configuration directory (`/etc/otelcol-sumo/conf.d`) with `common.yaml` file which will contain installation token
 
-#### Script Options
+#### Script options
 
 The following arguments can be passed to the script:
 
@@ -107,7 +107,7 @@ The following env variables can be used along with script:
 |:-------------------------------|:-------------------|
 | `SUMOLOGIC_INSTALLATION_TOKEN` | Installation token |
 
-### Manual step-by-step Installation
+### Manual step-by-step installation
 
 #### Step 1. Download the binary
 
@@ -140,14 +140,14 @@ curl -sLo otelcol-sumo "https://github.com/SumoLogic/sumologic-otel-collector/re
 
 #### Step 2. Move the binary to your `PATH` environment
 
-Move the downloaded binary into a directory from your `PATH` environment so that it can be used by simply invoking `otelcol-sumo`.
+Move the downloaded binary into a directory from your `PATH` environment so that it can be used by invoking `otelcol-sumo`.
 
 ```bash
 chmod +x otelcol-sumo
 sudo mv otelcol-sumo /usr/local/bin/otelcol-sumo
 ```
 
-#### Step 3. Verify the Installation
+#### Step 3. Verify the installation
 
 To verify installation, run the OpenTelemetry Collector.
 
@@ -155,7 +155,7 @@ To verify installation, run the OpenTelemetry Collector.
 otelcol-sumo --version
 ```
 
-#### Step 4. Running Binary
+#### Step 4. Running binary
 
 As for now, we do not support installation of OpenTelemetry Collector as service for macOS. It needs to be run manually.
 
@@ -167,7 +167,7 @@ sudo otelcol-sumo --config=/etc/otelcol-sumo/sumologic.yaml --config "glob:/etc/
 
 This section describes common OpenTelemetry customizations.
 
-#### Using Proxy
+#### Using proxy
 
 Exporters leverage the HTTP communication and respect the following proxy environment variables:
 
@@ -175,7 +175,7 @@ Exporters leverage the HTTP communication and respect the following proxy enviro
 * `HTTPS_PROXY`
 * `NO_PROXY`
 
-You can either export proxy environment variables locally, e.g.
+You can either export proxy environment variables locally, for example:
 
 ```bash
 export FTP_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
@@ -183,7 +183,7 @@ export HTTP_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 export HTTPS_PROXY=<PROXY-ADDRESS>:<PROXY-PORT>
 ```
 
-or make them available globally for all users, e.g.
+or make them available globally for all users, for example:
 
 ```bash
 tee -a /etc/profile << END
@@ -229,7 +229,7 @@ sudo rm -rf /var/cache/otelcol-sumo
 
 ### Manual step-by-step installation
 
-If you installed the Collector manually, simply remove the binary from the directory you have placed it in:
+If you installed the Collector manually, remove the binary from the directory you have placed it in:
 
 ```bash
 sudo rm /usr/local/bin/otelcol-sumo
@@ -239,22 +239,22 @@ sudo rm /usr/local/bin/otelcol-sumo
 
 ### Upgrade OpenTelemetry Collector
 
-First, you have to upgrade the Collector's version. The way you should do it, depends on how you installed it.
+First, you need to upgrade the Collector's version. The way you should do it, depends on how you installed it.
 
 #### Install script
 
-Running install script will simply upgrade collector to the latest version:
+Running install script will upgrade collector to the latest version:
 
 ```bash
 sudo curl -sL https://download-otel.sumologic.com/latest/download/install.sh | sudo bash
 ```
 
 :::note
-You'll need to restart the collector process manually in order to apply changes.
+You'll need to restart the collector process manually to apply changes.
 :::
 
 :::note
-For running multiple collectors on the same host, you must configure each collector to use a unique credentials directory. To do this, set the `collector_credentials_directory` field in the Sumo Logic extension configuration to a different directory for each collector. This ensures that collectors do not share the same credentials. For more details, refer to the [Sumo Logic extension documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.137.0/extension/sumologicextension).
+For running multiple collectors on the same host, you need to configure each collector to use a unique credentials directory. To do this, set the `collector_credentials_directory` field in the Sumo Logic extension configuration to a different directory for each collector. This ensures that collectors do not share the same credentials. For more details, refer to the [Sumo Logic extension documentation](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.137.0/extension/sumologicextension).
 :::
 
 #### Manual step-by-step installation
@@ -270,7 +270,7 @@ After an upgrade, you should make sure that your config for OpenTelemetry Collec
 
 To see changes in upstream OpenTelemetry components, refer to the [core changelog](https://github.com/open-telemetry/opentelemetry-collector/releases) and [contrib changelog](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases).
 
-List of breaking changes specific to Sumo Logic Distribution of OpenTelemetry Collector can be found [here](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/upgrading.md).
+List of breaking changes specific to Sumo Logic Distribution of OpenTelemetry Collector can be found in the [upgrade guide](https://github.com/SumoLogic/sumologic-otel-collector/blob/main/docs/upgrading.md).
 
 ## Troubleshooting
 

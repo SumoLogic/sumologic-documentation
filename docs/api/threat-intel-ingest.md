@@ -41,10 +41,12 @@ For more information about threat intelligence, see [About Sumo Logic Threat Int
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/threatIntelIngest      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/threatIntelIngest  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Threat Intel](/docs/manage/users-roles/roles/role-capabilities/#threat-intel)
    * View Threat Intel Data Store
    * Manage Threat Intel Data Store
+
+:::

@@ -524,13 +524,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Critical Threats` | This alert is triggered when critical threat detections are logged in the environment, indicating potential active attacks or malicious behavior. It serves as an early warning system for high-severity incidents requiring immediate investigation and response. | Count > 0 | Critical |
 | `Critical Vulnerabilities` | This alert is triggered when critical vulnerabilities, such as unpatched software or exposed components, are detected that pose a significant risk to cloud infrastructure. It allows analysts to prioritize remediation efforts on the most impactful security weaknesses. | Count > 0 | Critical |
 
-## Upgrade/Downgrade the Google Cloud Security Command Center app (Optional)
+## Upgrade/Downgrade the Google Cloud Security Command Center app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Google Cloud Security Command Center app (Optional)
+## Uninstalling the Google Cloud Security Command Center app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 

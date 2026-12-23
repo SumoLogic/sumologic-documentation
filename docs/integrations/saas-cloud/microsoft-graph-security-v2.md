@@ -221,7 +221,7 @@ import ViewDashboards from '../../reuse/apps/view-dashboards.md';
 
 <ViewDashboards/>
 
-### Alerts Overview
+### Alerts overview
 
 The **Microsoft Graph Security - Alerts Overview** dashboard lets you analyze security threats and take proactive measures to safeguard your organization. The dashboard includes a variety of widgets, including the total alerts, the alerts by status, the alerts by classification, the alerts by source and detection sources, the alerts by determination, the top analyst, the geo location of alerts, and the top alert categories.
 
@@ -229,7 +229,7 @@ The top users associated with the alerts widget help you pinpoint and address po
 
 <img src={useBaseUrl('/img/integrations/saas-cloud/Microsoft-Graph-Security-Alerts-Overview-v2.png')} alt="Microsoft Graph Security Alerts Overview" />
 
-### Alerts Security Overview
+### Alerts Security overview
 
 The **Microsoft Graph Security - Alerts Security Overview** dashboard allows you to have a high-level overview of the security posture of the organization. The dashboards include a variety of widgets including high-severity alerts. The geo-location widget highlights alerts from embargoed locations, making it easier to identify and respond to potential threats from specific locations. The severity and trend widgets provide a detailed overview of the frequency and severity of alerts over time, allowing you to take proactive measures to mitigate risks.
 
@@ -251,13 +251,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Microsoft Graph Security - High Severity Alerts` | This alert is triggered when a high-severity threat is detected, allowing you to promptly monitor and respond to potentially harmful events that may compromise endpoint security. It ensures critical incidents are prioritised for swift investigation and mitigation. | Critical | Count > 0|
 | `Microsoft Graph Security - Embargoed Device` | This alert is triggered when a single device generates multiple alerts, indicating potentially malicious behaviour. It helps you identify high-risk devices, monitor suspicious activity more effectively, and take swift action to prevent further compromise. | Critical | Count > 5 |
 
-## Upgrade/Downgrade the Microsoft Graph Security app (Optional)
+## Upgrade/Downgrade the Microsoft Graph Security app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Microsoft Graph Security app (Optional)
+## Uninstalling the Microsoft Graph Security app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -265,4 +265,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Microsoft Graph Security Automation Service Integration](/docs/integrations/automation-integrations/microsoft-graph-security/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Microsoft Graph Security Automation Service Integration](/docs/integrations/outbound/integrations-via-api/microsoft-graph-security/) to automate response actions directly from Cloud SOAR playbooks.

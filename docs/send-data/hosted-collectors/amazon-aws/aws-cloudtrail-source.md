@@ -10,10 +10,10 @@ import Iframe from 'react-iframe';
 
 <img src={useBaseUrl('img/send-data/cloudtrail-source.png')} alt="CloudTrail Source icon" width="50"/>
 
-AWS CloudTrail records API calls made to AWS. This includes calls made using the AWS Management Console, AWS SDKs, command line tools, and higher-level AWS services. Add an AWS CloudTrail Source to upload these messages to Sumo Logic. The AWS CloudTrail Source automatically parses the logs prior to upload.
+AWS CloudTrail records API calls made to AWS. This includes calls made using the AWS Management Console, AWS SDKs, command line tools, and higher-level AWS services. Add an AWS CloudTrail source to upload these messages to Sumo Logic. The AWS CloudTrail source automatically parses the logs prior to upload.
 
 :::important
-You need to know where your CloudTrail log files are stored so you can provide the path to the AWS CloudTrail Source. Refer to AWS Documentation for [finding your CloudTrail log files](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-find-log-files.html).
+You need to know where your CloudTrail log files are stored so you can provide the path to the AWS CloudTrail source. Refer to AWS Documentation for [finding your CloudTrail log files](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-find-log-files.html).
 :::
 
 :::training Tutorial
@@ -40,13 +40,13 @@ You can use Terraform to provide an AWS CloudTrail source with the [`sumologic_c
 <TerraformLink/>
 :::
 
-### Configure an AWS CloudTrail Source
+### Configure an AWS CloudTrail source
 
 1. [Configure CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-add-a-trail-using-the-console.html) in your AWS account. This will create an S3 bucket for you if you so choose.
 1. [Grant Sumo Logic access](grant-access-aws-product.md) to an Amazon S3 bucket created or used above.
 1. Confirm that logs are being delivered to the Amazon S3 bucket.
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
-1. Select the hosted Collector for which you want to add the Source, and click **Add Source**. To create a new hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. Select the hosted collector for which you want to add the source, and click **Add Source**. To create a new Sumo Logic hosted collector, see [Configure a Hosted Collector](/docs/send-data/hosted-collectors/configure-hosted-collector).
 1. Select **AWS CloudTrail**.
 1. The page refreshes. <br/><img src={useBaseUrl('img/cse/cloudtrail-source.png')} alt="CloudTrail source" style={{border: '1px solid gray'}} width="600" />
 1. **Name**. Enter a name for the source. 
@@ -58,17 +58,17 @@ You can use Terraform to provide an AWS CloudTrail source with the [`sumologic_c
 1. **AWS Access**. For AWS Access you have two Access Method options. Select **Role-based access** or **Key access** based on the AWS authentication you are providing. Role-based access is preferred. Note that Sumo Logic access to AWS (instructions are provided above in step 1)  is a prerequisite for role-based access
     * **Role-based access**. Enter the Role ARN that was provided by AWS after creating the role. <br/><img src={useBaseUrl('img/cse/role-arn.png')} alt="Role ARN" style={{border: '1px solid gray'}} width="600" />
     * **Key access**. Enter the Access Key ID and Secret Access Key. See [AWS Access Key ID](https://docs.aws.amazon.com/STS/latest/UsingSTS/UsingTokens.html#RequestWithSTS) and [AWS Secret Access Key](https://aws.amazon.com/iam/) for details.
-1. **Log File Discovery -> Scan Interval**. Use the default of 5 minutes. Alternately, enter the frequency. Sumo Logic will scan your S3 bucket for new data. Learn how to configure **Log File Discovery** [here](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
-10. **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** check box.
+1. **Log File Discovery -> Scan Interval**. Use the default of 5 minutes. Alternately, enter the frequency. Sumo Logic will scan your S3 bucket for new data. Learn how to configure **Log File Discovery** in [AWS sources](/docs/send-data/hosted-collectors/amazon-aws/aws-sources).
+10. **Enable Timestamp Parsing**. Select the **Extract timestamp information from log file entries** checkbox.
 11. **Time Zone**. Select **Ignore time zone from the log file and instead use**, and select **UTC** from the dropdown.
 12. **Timestamp Format.** Select **Automatically detect the format**.
-13. **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** check box, and select **Infer Boundaries**.
+13. **Enable Multiline Processing**. Select the **Detect messages spanning multiple lines** checkbox, and select **Infer Boundaries**.
 1. Click **SAVE**.
-1. **Optional:** Install the Sumo Logic App for AWS CloudTrail.
+1. **Optional:** Install the Sumo Logic app for AWS CloudTrail.
 
 ## CloudTrail log objects
 
-CloudTrail log objects are generated by AWS as a single JSON **Records** array containing a series of event objects. The AWS CloudTrail Source automatically applies boundary and timestamp processing rules to pull the individual **event** objects from the CloudTrail **Records** array as separate log messages within Sumo Logic.
+CloudTrail log objects are generated by AWS as a single JSON **Records** array containing a series of event objects. The AWS CloudTrail source automatically applies boundary and timestamp processing rules to pull the individual **event** objects from the CloudTrail **Records** array as separate log messages within Sumo Logic.
 
 The following is an example of an AWS CloudTrail file object:
 
@@ -203,6 +203,6 @@ CloudTrail events as seen in Sumo Logic:
 
 <img src={useBaseUrl('img/send-data/cloudtrail_events.png')} alt="CloudTrail events" style={{border: '1px solid gray'}} width="800" />
 
-## AWS Sources
+## AWS sources
 
 See [AWS Sources](aws-sources.md) for more information.

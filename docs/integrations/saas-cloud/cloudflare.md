@@ -9,14 +9,14 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/integrations/saas-cloud/cloudflare.png')} alt="Cloudflare icon" width="50"/>
 
-This application has been developed and is supported by Cloudflare. In case of technical questions, please review the technical [documentation](https://developers.cloudflare.com/logs/) for Cloudflare logs or email [analytics@cloudflare.com](mailto:analytics@cloudflare.com).
+This application has been developed and is supported by Cloudflare. In case of technical questions, review the technical [documentation](https://developers.cloudflare.com/logs/) for Cloudflare logs or email [analytics@cloudflare.com](mailto:analytics@cloudflare.com).
 
 The Cloudflare App provides a set of dashboards that make analyzing Cloudflare logs easy, helping you to understand events and trends from your websites and applications on the Cloudflare network. Logs are gathered from all 160+ Cloudflare data centers in near real-time and can be combined with other data sources, such as your origin data, to provide unique insights and help you improve the performance and security of your websites and applications.
 
 
 ## Log types
 
-The Cloudflare App uses HTTP request logs in JSON format gathered from all of the 160+ Cloudflare data centers. By default, timestamps are returned as Unix nanosecond integers. We recommend using the RFC 3339 format for sending logs to Sumo Logic. For a description of the fields available in the logs see link [here](https://developers.cloudflare.com/logs/logpull-api/#fields).
+The Cloudflare App uses HTTP request logs in JSON format gathered from all of the 160+ Cloudflare data centers. By default, timestamps are returned as Unix nanosecond integers. We recommend using the RFC 3339 format for sending logs to Sumo Logic. For a description of the fields available in the logs, see the [Cloudflare Logpull API documentation](https://developers.cloudflare.com/logs/logpull-api/#fields).
 
 
 ### Sample log messages
@@ -52,7 +52,7 @@ client_request_uri, origin_response_status, edge_response_status, origin_ip, cli
 
 ## Collecting logs for Cloudflare
 
-This section shows you how to set up a Hosted Collector and specify a Sumo Logic Source.
+This section shows you how to set up a hosted collector and specify a Sumo Logic Source.
 
 To send Cloudflare logs to Sumo Logic directly, you can follow the steps outlined below, or follow the guide in the Cloudflare documentation ([Enable Logpush to Sumo Logic](https://developers.cloudflare.com/logs/get-started/enable-destinations/sumo-logic/)).
 
@@ -60,13 +60,13 @@ To send Cloudflare logs to Sumo Logic directly, you can follow the steps outline
 The Sumo Logic Cloudflare app works exclusively with **zone-scoped datasets**. For more information, refer to the [log fields](https://developers.cloudflare.com/logs/reference/log-fields/zone/) in the Cloudflare documentation.
 :::
 
-Cloudflare Logpush supports pushing logs directly to Sumo Logic via the Cloudflare dashboard or via API. Cloudflare can send logs to a Hosted Collector with HTTP Logs and Metrics as the source. Once you have set up a collector, you simply provide the HTTP Source Address (a unique URL) to which logs can be posted.
+Cloudflare Logpush supports pushing logs directly to Sumo Logic via the Cloudflare dashboard or via API. Cloudflare can send logs to a hosted collector with HTTP Logs and Metrics as the source. Once you have set up a collector, you simply provide the HTTP Source Address (a unique URL) to which logs can be posted.
 
 Ensure Log Share permissions are enabled in Cloudflare before attempting to read or configure a Logpush job. For more information, refer to the [Roles](https://developers.cloudflare.com/fundamentals/account-and-billing/members/roles/#roles) section in the Cloudflare documentation.
 
-### Configure a Hosted Collector
+### Configure a hosted collector
 
-1. Follow the instructions to [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector) in Sumo Logic to start collecting logs.
+1. Follow the instructions to [Configure a hosted collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector) in Sumo Logic to start collecting logs.
 2. Follow the instructions to [Configure an HTTP Logs and Metrics Source](/docs/send-data/hosted-collectors/http-source/logs-metrics#configure-an-httplogs-and-metrics-source).
 3. Optional: To forward logs to Cloud SIEM, click **+Add Field** with the key `_parser` and value `/Parsers/System/Cloudflare/Cloudflare Logpush`
 4. Click **Advanced**, if the settings are not already shown.
@@ -77,7 +77,7 @@ Ensure Log Share permissions are enabled in Cloudflare before attempting to read
 7. Enter a sample log message in the Test Timestamp Parsing dialog, such as the following, and then click **Test**: **"EdgeStartTimestamp":"2022-12-19T23:38:10Z"**. A dialog confirming that your timestamp format matched should appear.
 8. Click **Done** and then click **Save** to save the timestamp parsing to the source.
 
-### Configure Logpush to Sumo Logic via the Cloudflare Dashboard
+### Configure Logpush to Sumo Logic via the Cloudflare dashboard
 
 To enable the Cloudflare Logpush service:
 1. Log in to the Cloudflare dashboard.
@@ -87,7 +87,7 @@ To enable the Cloudflare Logpush service:
 5. Select the dataset you want to push to a storage service.
 6. Select the data fields to include in your logs. Add or remove fields later by modifying your settings in **Logs > Logpush**.
 7. Select **Sumo Logic**.
-8. Enter or select the HTTP Source Address. Note that the same collector can be used for multiple Logpush jobs, but each job must have a dedicated source.
+8. Enter or select the HTTP Source Address. Note that the same collector can be used for multiple Logpush jobs, but each job needs to have a dedicated source.
 9. Click **Validate access**.
 10. Enter the Ownership token (included in a file or log Cloudflare sends to your provider) and click **Prove ownership**. To find the ownership token, click the **Open** button in the Overview tab of the ownership challenge file.
 11. Click **Save** and **Start Pushing** to finish enabling Logpush.
@@ -132,7 +132,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_-_Reliability.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Overview)
+### Security (overview)
 
 The **Cloudflare - Security (Overview)** dashboard provides insights on threats to your websites and applications, including number of threats stopped, threats over time, top threat countries, and more.
 
@@ -153,7 +153,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Security_WAF.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Rate Limiting)
+### Security (rate limiting)
 
 The **Cloudflare - Security (Rate Limiting)** dashboard provides insights on rate limiting protection against denial-of-service attacks, brute-force login attempts, and other types of abusive behavior targeted at your websites and applications.
 
@@ -164,7 +164,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_Security-RateLimiting.png')} alt="Cloudflare dashboards" />
 
 
-### Security (Bot Management)
+### Security (bot management)
 
 The **Cloudflare - Security (Bot Management)** dashboard reliably detects and mitigates bad bots to prevent credential stuffing, spam registration, content scraping, click fraud, inventory hoarding, and other malicious activities.
 
@@ -176,7 +176,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare_Security_Bot_Management.png')} alt="Cloudflare dashboards" />
 
-### Performance (Requests, Bandwidth, Cache)
+### Performance (requests, bandwidth, cache)
 
 The **Cloudflare - Performance (Requests, Bandwidth, Cache)** dashboard identifies and addresses performance issues and caching misconfigurations. Metrics include total vs. cached bandwidth, saved bandwidth, total requests, cache ratio, top uncached requests, and more.
 
@@ -186,7 +186,7 @@ Use this dashboard to:
 
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Performance_Requests.png')} alt="Cloudflare dashboards" />
 
-### Performance (Hostname, Content Type, Request Methods, Connection Type)
+### Performance (hostname, content type, request methods, connection type)
 
 The **Cloudflare - Performance (Hostname, Content Type, Request Methods, Connection Type)** dashboard provides insights into your most popular hostnames, most requested content types, breakdown of request methods, and connection type.
 
@@ -197,7 +197,7 @@ Use this dashboard to:
 <img src={useBaseUrl('img/integrations/saas-cloud/Cloudflare-Performance_Hostname.png')} alt="Cloudflare dashboards" />
 
 
-### Performance (Static vs. Dynamic Content)
+### Performance (static vs. dynamic content)
 
 The **Cloudflare - Performance (Static vs. Dynamic Content)** dashboard provides insights into the performance of your static and dynamic content, including slowest URLs.
 
@@ -225,13 +225,13 @@ import CreateMonitors from '../../reuse/apps/create-monitors.md';
 | `Cloudflare - Rate Limiting Rules Triggered` | This alert is triggered when Cloudflare rate limiting blocks requests, indicating a client is sending excessive requests due to possible abuse, credential stuffing, or scraping. | Critical | Count > 0 |
 | `Cloudflare - WAF High Rule Trigger Rate` | This alert is triggered when a large number of WAF rule hits are detected, indicating a web application attack such as SQL injection, XSS, or path traversal attempts. | Critical | Count ≥ 50 |
 
-## Upgrade/Downgrade the Cloudflare app (Optional)
+## Upgrade/Downgrade the Cloudflare app (optional)
 
 import AppUpdate from '../../reuse/apps/app-update.md';
 
 <AppUpdate/>
 
-## Uninstalling the Cloudflare app (Optional)
+## Uninstalling the Cloudflare app (optional)
 
 import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
@@ -239,4 +239,4 @@ import AppUninstall from '../../reuse/apps/app-uninstall.md';
 
 ## Additional resources
 
-- Use the [Cloudflare Automation Service Integration](/docs/integrations/automation-integrations/cloudflare/) to automate response actions directly from Cloud SOAR playbooks.
+- Use the [Cloudflare Automation Service Integration](/docs/integrations/outbound/integrations-via-api/cloudflare/) to automate response actions directly from Cloud SOAR playbooks.
