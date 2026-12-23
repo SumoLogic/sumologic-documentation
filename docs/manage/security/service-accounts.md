@@ -5,6 +5,7 @@ description: Service accounts allow you to create access keys that can be used i
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import AddServiceAccountAccessKeySteps from '../../reuse/add-service-account-access-key-steps.md';
 
 A service account allows you to create [access keys](/docs/manage/security/access-keys/) for processes that run Sumo Logic APIs. You can use a service account to create multiple access keys. Because access keys in a service account are not tied to an individual user, they can continue to be used even if the creator’s user account is deactivated or deleted. Service accounts are an ideal way to ensure continuity of operation for critical services.
 
@@ -46,15 +47,9 @@ To configure a service account, you must first create the account and then add a
 
 ### Add an access key to a service account
 
-<!--- repeats /docs/manage/security/access-keys/#from-a-service-account -->
-
 After you have created a service account, add access keys to the service account. The access keys are tied to the service account. When you create an access key for a service account, ensure that the scope of the key is restricted to only the rights needed for the key.
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Service Accounts**. You can also use the search bar at the top of the screen and enter **Service Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Service Accounts**.
-1. Select a service account.
-1. Click **Add Access Key**.<br/><img src={useBaseUrl('/img/security/service-account-details.png')} alt="Add Access Key button on service account details pane" style={{border: '1px solid gray'}} width="300"/>
-1. The **Add New Access Key** window appears. Add the access key information, including scopes. Follow the steps to add an access key as described in [Create an access key](/docs/manage/security/access-keys/#create-an-access-key).
-1. You can add multiple access keys to the service account.
+<AddServiceAccountAccessKeySteps/>
 
 :::note
 Any access keys you add on a service account appear on the [**Access Keys** tab](/docs/manage/security/access-keys/#manage-keys-across-your-organization).

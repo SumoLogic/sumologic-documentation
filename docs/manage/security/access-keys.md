@@ -5,6 +5,9 @@ description: Create and manage Sumo Logic access keys used to register new colle
 ---
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Iframe from 'react-iframe';
+import AddServiceAccountAccessKeySteps from '../../reuse/add-service-account-access-key-steps.md';
+
+<!-- fix claude-compressed screenshots-->
 
 In Sumo Logic, you'll need an access key to:
 
@@ -31,9 +34,9 @@ Watch this micro lesson to learn about access keys.
 ## Prerequisites
 
 :::info Required permissions
-- To create personal access keys, you need the [**Create Access Keys** role capability](/docs/manage/users-roles/roles/role-capabilities#security).
-- To create access keys for service accounts, you need to be an administrator.
-- To manage access keys created by other users in your organization, you need the [**Manage Access Keys** capability](/docs/manage/users-roles/roles/role-capabilities#security).
+* To create personal access keys, you need the [**Create Access Keys** role capability](/docs/manage/users-roles/roles/role-capabilities#security).
+* To create access keys for service accounts, you need to be an administrator.
+* To manage access keys created by other users in your organization, you need the [**Manage Access Keys** capability](/docs/manage/users-roles/roles/role-capabilities#security).
 :::
 
 <span id="personal-and-service-account-keys" className="anchor" />
@@ -73,7 +76,7 @@ Watch this micro lesson to learn how to create access keys.
 ### Create a personal access key
 
 :::tip
-If you are an administrator who needs to create an access key for system use (such as for API scripts, third party integrations, or infrastructure as code), we recommend you create the access key on a [service account](#create-a-service-account-access-key).
+If you are an administrator who needs to create an access key for system use (such as for API scripts, third-party integrations, or infrastructure as code), we recommend you create the access key on a [service account](#create-a-service-account-access-key).
 :::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the top menu, select the person silhouette icon <img src={useBaseUrl('img/get-started/acct-pref.png')} alt="Account Preferences" width="25"/> and then select **Personal Access Keys**.<br/><img src={useBaseUrl('/img/security/personal-access-keys-nav.png')} alt="User menu with Personal Access Keys selected." style={{border: '1px solid gray'}} width="800"/><br/>You can also use the search bar at the top of the screen and enter **Personal Access Keys**.<br/><img src={useBaseUrl('/img/security/access-key-nav.png')} alt="Search bar results listing the Access Keys page under Account Security Settings and the Personal Access Keys page under Profile." style={{border: '1px solid gray'}} width="800"/><br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select your username and then **Preferences > Personal Access Keys**.
@@ -88,7 +91,7 @@ If you are an administrator who needs to create an access key for system use (su
        * **Default**. Grants the access key all permissions assigned to your roles.<br/><img src={useBaseUrl('/img/security/access-key-scopes.png')} alt="Access key scopes" style={{border: '1px solid gray'}} width="500"/>
        * **Custom**. Restricts the key to the **View** and **Manage** permissions you select from the available categories.<br/><img src={useBaseUrl('/img/security/custom-scopes-detail.png')} alt="Custom scopes detail" style={{border: '1px solid gray'}} width="500"/>
       :::info Required permissions
-      The user who will be utilizing the access key needs to have all the same [role capabilities](/docs/manage/users-roles/roles/role-capabilities) as the scopes on the access key. Otherwise, once the user views the access key details, the scopes will be displayed in red in the UI, with a message that the user does not have rights for those scopes.
+      Your roles need to include the [capabilities](/docs/manage/users-roles/roles/role-capabilities) required by the selected scopes. If your roles do not support a scope, Sumo Logic displays it in red when you view the access key details.
       :::
    1. Click **Save** to generate the key.
 1. Copy the generated access ID and access key, store them in a secure location, and then click **Done**.
@@ -102,15 +105,9 @@ If you're an org administrator, you can also create your own personal access key
 
 ### Create a service account access key
 
-Administrators can create access keys on a service account for use in scripts or automation. For more information, see [Service Accounts](/docs/manage/security/service-accounts).
+Administrators can create service account access keys for scripts, integrations, and automated workflows. If you do not have a service account for your workflow, [create a service account](/docs/manage/security/service-accounts/#create-a-service-account) first.
 
-:::info Required permissions
-The **Service accounts** tab is visible only to Administrators.
-:::
-
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Service Accounts**. You can also use the search bar at the top of the screen and enter **Service Accounts**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Service Accounts**.
-1. Select a service account.
-1. Click **Add Access Key** and [configure the access key settings](#configure-access-key-settings).
+<AddServiceAccountAccessKeySteps/>
 
 <span id="edit-deactivateactivate-rotate-or-delete-access-keys" className="anchor" />
 
@@ -124,7 +121,7 @@ You can manage access keys in the UI, as described below, or programmatically wi
 ### Manage your personal access keys
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the top menu, select the person silhouette icon <img src={useBaseUrl('img/get-started/acct-pref.png')} alt="Account Preferences" width="25"/> and then select **Personal Access Keys**.<br/><img src={useBaseUrl('/img/security/personal-access-keys-nav.png')} alt="User menu with Personal Access Keys selected." style={{border: '1px solid gray'}} width="800"/><br/>You can also use the search bar at the top of the screen and enter **Personal Access Keys**.<br/><img src={useBaseUrl('/img/security/access-key-nav.png')} alt="Search bar results listing the Access Keys page under Account Security Settings and the Personal Access Keys page under Profile." style={{border: '1px solid gray'}} width="800"/><br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select your username and then **Preferences > Personal Access Keys**.
-1. Hover your mouse over an access key and click the three-dot kebab icon to reveal the Edit, Deactivate/Activate, Rotate, and Delete modification options:<br/><img src={useBaseUrl('/img/security/my-access-keys1.png')} alt="Personal Access Keys tab displaying a list of access keys with options to deactivate/activate, edit, rotate, or delete them." style={{border: '1px solid gray'}} width="800"/>
+1. Hover over an access key and click the three-dot menu to view the available actions.<br/><img src={useBaseUrl('/img/security/my-access-keys1.png')} alt="Personal Access Keys tab displaying a list of access keys with options to deactivate/activate, edit, rotate, or delete them." style={{border: '1px solid gray'}} width="800"/>
 
 <span id="organization-access-keys" className="anchor" />
 <span id="from-the-access-keys-tab" className="anchor" />
@@ -135,26 +132,28 @@ You can manage access keys in the UI, as described below, or programmatically wi
 The **Access Keys** tab displays all personal access keys and service account keys created in your organization. The **Created By** column shows who created each key.
 
 :::info Required permissions
-This tab is visible only to Administrators, or users with the [Manage Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities#security), who can edit, deactivate, and delete access keys created by other users. Other users only see their own keys under [Personal Access Keys](#manage-your-personal-access-keys).
+The **Access Keys** tab is available to administrators and users with the [**Manage Access Keys** role capability](/docs/manage/users-roles/roles/role-capabilities#security). Other users can manage their own keys from the [**Personal Access Keys** tab](#manage-your-personal-access-keys).
 :::
 
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Access Keys**. You can also use the search bar at the top of the screen and enter **Access Keys**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Access Keys**.<br/><img src={useBaseUrl('/img/security/access-key-security-page.png')} alt="Sumo Logic interface showing a list of access keys with options to add a new access key, search access keys, and statuses of existing keys." style={{border: '1px solid gray'}} width="700"/>
-1. Hover your mouse over an access key and click the three-dot menu to view the available actions.
+1. Hover over an access key and click the three-dot menu to view the available actions.
+
+<!-- fix above screenshot-->
 
 ### Edit an access key
 
-From the access key's three-dot menu, select Edit to update the list of allowed CORS domains. For more information, see [CORS support](#cors-support).
+From the access key's three-dot menu, select **Edit** to update the list of allowed CORS domains. For more information, see [CORS support](#cors-support).
 
 ### Deactivate or activate an access key
 
 Deactivating an access key temporarily prevents its use while retaining its credentials. You can reactivate the key at any time.
-- Select **Deactivate** to temporarily disable an access key.
-- Select **Activate** to restore access using the existing credentials.
+* Select **Deactivate** to temporarily disable an access key.
+* Select **Activate** to restore access using the existing credentials.
 
-By default, Sumo Logic will deactivate an access key if it has gone unused for more than 30 days, though the [access keys deactivation policy](#access-keys-deactivation-policy) can be updated by a Sumo Logic administrator. You can reactivate a key at any time to begin using it again.
+Sumo Logic also deactivates unused access keys according to your organization's [access keys deactivation policy](#access-keys-deactivation-policy).
 
 :::note
-After an access key is deactivated, there can be a brief period of time during which a previous successful authentication remains cached and a subsequent API request using the deactivated key will succeed. This could occur if the access key was used to authenticate within 15 minutes prior to the key being deactivated.
+If an access key authenticated a request within 15 minutes before deactivation, cached authentication may briefly allow subsequent API requests to succeed.
 :::
 
 ### Rotate an access key
@@ -170,7 +169,7 @@ The previous credentials remain valid for only five minutes after rotation.
 1. Update all applications, scripts, and integrations that use the previous credentials.
 1. Verify that they authenticate successfully.
 
-Rotate access keys in accordance with your company's rules. By default, access keys are set to never expire after creation or rotation, though the [access keys expiration policy](#access-keys-expiration-policy) can be updated by a Sumo Logic administrator. An access key's expiration date appears in the **Expires At** column.
+Rotate access keys according to your organization's security requirements. To see when a key expires, check the **Expires At** column. For more information, see [Access keys expiration policy](#access-keys-expiration-policy).
 
 ### Delete an access key
 
@@ -202,17 +201,19 @@ To configure the access keys deactivation policy:
 
 By default, access keys are set to never expire. However, you can use the **Access Keys Expiration** policy to set access keys to expire after a set time period. Automatically expiring keys ensures they don't remain in use past your company's access key rotation rules.
 
-An access key's expiration date appears in the **Expires At** column on the **Access Keys** tab. You can sort by this column to see when you must rotate keys. See [Rotate an access key](#rotate-an-access-key). Rotating an access key resets its expiration date according to the number of days in the policy.
+On the **Access Keys** tab, sort by **Expires At** to see which keys to rotate first. [Rotating a key](#rotate-an-access-key) resets its expiration date based on the current policy.
 
-To configure the access keys expiration policy:
+:::warning
+Changing the expiration policy resets the expiration date for **all access keys** in your organization. For example, if you select 90 days, all keys expire 90 days from the date of the change.
+:::
+
+To configure the access keys expiration policy, follow these steps.
 1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu select **Administration**, and then under **Account Security Settings** select **Policies**. You can also use the search bar at the top of the screen and enter **Policies**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Security > Policies**.
 1. Under the **Access Keys Expiration** section, select a value from the **Expiration** dropdown. <br/><img src={useBaseUrl('img/security/access-key-expiration-policy.png')} alt="Access keys expiration settings in Sumo Logic, allowing automatic expiration of API access keys after a specified number of days." style={{border: '1px solid gray'}} width="500"/>
 
-:::warning
-If you change your access keys expiration policy, all access keys inherit the new policy, and the expiration date for all access keys is reset. For example, if you change the policy to 90 days, then the expiration date is reset on all access keys to 90 days from the date the policy was changed.
-:::
+<span id="audit-logging-for-access-key-activity" className="anchor" />
 
-## Audit logging for access key activity
+## Audit access key activity
 
 Access key events are recorded in the Audit Event Index. To search for access key events, run this query:
 
