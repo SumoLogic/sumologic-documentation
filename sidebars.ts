@@ -3376,13 +3376,13 @@ integrations: [
       items: [
         {
           type: 'category',
-          label: 'About Sumo Logic APIs',
+          label: 'Getting Started',
           collapsible: true,
           collapsed: true,
           link: {type: 'doc', id: 'api/about-apis/index'},
           items: [
-            'api/about-apis/intro-to-apis',
-            'api/about-apis/getting-started',
+            'api/about-apis/api-tutorial',
+            'api/about-apis/authentication-and-endpoints',
             'api/about-apis/terraform-with-sumo-logic',
             'api/about-apis/troubleshooting',
           ],

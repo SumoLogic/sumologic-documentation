@@ -208,7 +208,7 @@ As previously communicated to impacted customers, effective as of April 30, 2025
 
 Historical data will not be migrated to other deployments.
 
-**Reminder**: If you're still referencing the India endpoint, please update your integrations. For supported alternatives, see the [endpoint guide](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).
+**Reminder**: If you're still referencing the India endpoint, please update your integrations. For supported alternatives, see the [endpoint guide](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).
 
 For help, contact [Support](https://support.sumologic.com/).
 ```

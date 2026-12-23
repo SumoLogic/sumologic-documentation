@@ -89,7 +89,7 @@ To deploy the lifecycle events template:
 
    | Parameter | Description |
    |:--|:--|
-   | **Sumo Logic Deployment Name** | Your Sumo Logic deployment. Enter one of: `au`, `ca`, `ch`, `de`, `eu`, `fed`, `jp`, `kr`, `us1`, or `us2`. See [Sumo Logic Endpoints and Firewall Security](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security). |
+   | **Sumo Logic Deployment Name** | Your Sumo Logic deployment. Enter one of: `au`, `ca`, `ch`, `de`, `eu`, `fed`, `jp`, `kr`, `us1`, or `us2`. See [Sumo Logic Endpoints and Firewall Security](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security). |
    | **Sumo Logic Access ID** | Your Sumo Logic Access ID. See [Access Keys](/docs/manage/security/access-keys/) to create one. |
    | **Sumo Logic Access Key** | Your Sumo Logic Access Key. |
    | **Sumo Logic Organization ID** | Found on the **Account Overview** page in the Sumo Logic UI. Used for IAM role configuration in Sumo Logic AWS Sources. See [Account Settings and Preferences](/docs/get-started/account-settings-preferences/). |

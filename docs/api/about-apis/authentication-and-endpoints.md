@@ -1,6 +1,6 @@
 ---
-id: getting-started
-title: API Authentication, Endpoints, and Security
+id: authentication-and-endpoints
+title: API Authentication, Endpoints, and Limits
 sidebar_label: Authentication and Endpoints
 description: Authenticate and connect to Sumo Logic APIs. Learn how to set up access keys and find the right endpoint for your deployment region.
 ---
@@ -8,6 +8,8 @@ description: Authenticate and connect to Sumo Logic APIs. Learn how to set up ac
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/security/security-and-compliance.png')} alt="Security and Compliance icon" width="40"/>
+
+To follow a step-by-step walkthrough instead, see the [API tutorial](/docs/api/about-apis/api-tutorial).
 
 This guide describes API authentication and the Sumo Logic endpoints to use for your API client.
 
@@ -36,6 +38,7 @@ To access our API documentation, navigate to the appropriate link based on your 
 Sumo Logic supports the following options for API authentication:
 * Access ID and access key
 * Base64-encoded access id and access key
+* OAuth 2.0 access token
 
 See [Access Keys](/docs/manage/security/access-keys) to learn how to generate an access key. Make sure to copy the key you create, because it is displayed only once.
 
@@ -79,6 +82,16 @@ This would yield a Base64 encoded string `QWxhZGRpbjpPcGVuU2VzYW1l` that is used
 ```
 "Authorization: Basic QWxhZGRpbjpPcGVuU2VzYW1l"
 ```
+
+### OAuth
+
+You can authenticate with an OAuth 2.0 access token, which works with all Sumo Logic APIs. Send the token in the `Authorization` header:
+
+```bash
+curl -H "Authorization: Bearer <access-token>" -X GET <API Endpoint>
+```
+
+To create an OAuth client and get a token, see [OAuth Client Setup](/docs/manage/security/oauth). To manage OAuth clients with the API, see [OAuth Management APIs](/docs/api/oauth-management).
 
 
 ## Sumo Logic endpoints by deployment and firewall security
@@ -171,6 +184,50 @@ Subsequent updates (`PUT` requests) to that entity must provide the value of the
 
 Clients must be prepared to handle such failures if they anticipate concurrent updates to the entities. Additionally, the value of the `ETag` header may be provided in an `If-None-Match` header in future `GET` requests for caching purposes.
 
+
+## Asynchronous requests
+
+Some API requests take too long to return results right away. These endpoints respond immediately with a job identifier, and the job runs in the background. Many of them follow this pattern:
+
+1. Start the job. The response returns a job identifier.
+1. Poll the status endpoint with the job identifier until the status is `Success` or `Failed`.
+1. If the API has a result endpoint, use it to get the results of a successful job.
+
+A status response looks like this:
+
+```json
+{
+  "status": "InProgress",
+  "statusMessage": null,
+  "error": null
+}
+```
+
+| Status | Description |
+|:--|:--|
+| `InProgress` | The job is still running. |
+| `Success` | The job succeeded. The `statusMessage` field might have more information. |
+| `Failed` | The job failed. The `error` field has more information. |
+
+For example, to export a folder with the identifier `0000000006A2E86F` on the US1 deployment:
+
+1. Start the export job. The response returns a job identifier, such as `{"id": "C03E086C137F38B4"}`.
+   ```bash
+   curl -u "<accessId>:<accessKey>" -X POST https://api.sumologic.com/api/v2/content/0000000006A2E86F/export
+   ```
+1. Check the job status.
+   ```bash
+   curl -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v2/content/0000000006A2E86F/export/C03E086C137F38B4/status
+   ```
+1. When the status is `Success`, get the result.
+   ```bash
+   curl -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v2/content/0000000006A2E86F/export/C03E086C137F38B4/result
+   ```
+
+Some APIs use their own process and status values:
+
+* **Search jobs**. See [Search Job API](/docs/api/search-job).
+* **Collector upgrades and downgrades**. See [Get upgrade task status](/docs/api/collector-management/upgrade-downgrade-collectors/#get-upgrade-task-status).
 
 ## Sumo Logic alerts from static IP addresses
 
