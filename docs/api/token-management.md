@@ -31,9 +31,11 @@ The Tokens Management API allows you to manage [Installation Tokens](/docs/manag
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/tokensLibraryManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/tokensLibraryManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Data Management](/docs/manage/users-roles/roles/role-capabilities/#data-management)
     * Manage Tokens
+
+:::

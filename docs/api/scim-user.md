@@ -31,9 +31,10 @@ The SCIM User Management API allows you to provision users to Sumo Logic from [S
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/scimUserManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/scimUserManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [User Management](/docs/manage/users-roles/roles/role-capabilities/#user-management) (all role capabilities)
 
+:::

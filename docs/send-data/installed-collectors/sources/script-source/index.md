@@ -37,7 +37,7 @@ Data from `stdout` and `stderror` streams are collected.
 To configure a Script source:
 
 1. Collectors using version 19.245-4 and later do not allow Script sources to run by default. To allow Script sources you need to set the collector parameter `enableScriptSource=true` in [user.properties](/docs/send-data/installed-collectors/collector-installation-reference/user-properties.md)  and restart the collector.
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. Find the name of the Sumo Logic installed collector to which you'd like to add a source. Click **Add...** then choose **Add Source** from the pop-up menu.
 1. Select **Script** for the source type.
 1. Enter a **Name** to display for the new source. Description is optional. Source name metadata is stored in a searchable field called `_sourceCategory`.

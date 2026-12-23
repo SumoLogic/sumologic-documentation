@@ -34,7 +34,7 @@ Watch this micro lesson to learn more about rules.
 
 ## Rules list view
 
-[**New UI**](/docs/get-started/sumo-logic-ui). To view rules, in the main Sumo Logic menu select **Cloud SIEM > Rules**. You can also click the **Go To...** menu at the top of the screen and select **Rules**. 
+[**New UI**](/docs/get-started/sumo-logic-ui). To view rules, in the main Sumo Logic menu select **Cloud SIEM > Rules**. You can also use the search bar at the top of the screen and enter **Rules**. 
 
 [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To view rules, in the top menu select **Content > Rules**. 
 
@@ -180,7 +180,7 @@ Use this feature when you want to expand your detection coverage quickly without
 
 ### Browse available rules
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). To view rules, in the main Sumo Logic menu select **Cloud SIEM > Rules**. You can also click the **Go To...** menu at the top of the screen and select **Rules**. <br/> [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To view rules, in the top menu select **Content > Rules**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). To view rules, in the main Sumo Logic menu select **Cloud SIEM > Rules**. You can also use the search bar at the top of the screen and enter **Rules**. <br/> [**Classic UI**](/docs/get-started/sumo-logic-ui-classic). To view rules, in the top menu select **Content > Rules**.
 2. Click **Browse Available Community/Sigma Rules** at the top right of the page. The **Available Community/Sigma Rules** page opens.<br/><img src={useBaseUrl('img/cse/available-sigma-rules.png')} alt="Available Community/Sigma Rules page" style={{border: '1px solid gray'}} width="800"/>
 
 The page lists every rule in the library, 20 rules per page, sorted by name. Select one or more rules to import using the checkboxes, or select the checkbox in the header row to select all rules on the current page.

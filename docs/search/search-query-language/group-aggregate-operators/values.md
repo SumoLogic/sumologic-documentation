@@ -6,18 +6,18 @@ sidebar_label: values
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `values` operator provides all the distinct values of a field. This allows you to quickly identify and understand all the values a field has in your data. Additionally, you have the option to group by other fields of interest.
+The `values` operator provides all the distinct values of a field. This lets you quickly identify and understand all the values a field has in your data. Additionally, you have the option to group by other fields of interest.
 
 ## Syntax
 
 `values(<field>) [by <group_by_fields>] [as <field_name>]`
 
-### Response Field
+### Response field
 
-The response field separates each value with a new line character and places them in lexicographical order as follows:
+The response field separates each value with a newline character and places them in lexicographical order as follows:
 
 * Numbers before letters
-* Numbers sorted in ascending based on the value of the first digit
+* Numbers sorted in ascending order based on the value of the first digit
 * Letters sorted in alphabetical order
 * Uppercase before lowercase letters
 
@@ -32,7 +32,7 @@ This is an example of a response field with IP addresses:
 
 ## Examples
 
-### Operational Analytics
+### Operational analytics
 
 To identify all IP addresses by region:
 
@@ -70,7 +70,7 @@ _sc=org-service “login”
 | where count_distinct > 1
 ```
 
-### Security Analytics
+### Security analytics
 
 To know if my services have interacted with any known IOC threats.
 

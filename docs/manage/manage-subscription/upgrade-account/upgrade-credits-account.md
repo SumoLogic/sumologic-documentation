@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 This page explains how to upgrade a Free or Trial Sumo Logic account to Essentials and adjust existing Essentials plans.
 
-:::note
+:::info Required permissions
 You must be an account *administrator* to upgrade your Sumo Logic plan.
 :::
 
@@ -30,7 +30,7 @@ Sumo Logic Credit is a unit of measure used to flexibly pay for any products (fo
 
 Follow the below steps to upgrade from a Free or Trial Credits account to an Essentials plan:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Account** select **Manage Plan**. You can also click the **Go To...** menu at the top of the screen and select **Manage Plan**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Manage Plan**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui/). In the main Sumo Logic menu select **Administration**, and then under **Account** select **Manage Plan**. You can also use the search bar at the top of the screen and enter **Manage Plan**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Administration > Account > Manage Plan**. 
 1. Click **Upgrade** in the Essentials card to upgrade your plan to Essentials.<br/><img src={useBaseUrl('img/manage/subscriptions/upgrade-free-to-essentials-credits.png')} alt="Upgrade free to essentials credits" style={{border: '1px solid gray'}} width="800" />
     :::note
     Contact the Sumo Logic sales team if you want to upgrade your plan to Enterprise Suite, and for any additional services.

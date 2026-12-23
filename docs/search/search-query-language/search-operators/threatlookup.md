@@ -24,7 +24,7 @@ Where:
 
 ### Response fields
 
-Query responses return the following [normalized indicator](/docs/security/threat-intelligence/upload-formats/#normalized-json-format) fields, which will all be null if no matching record is found:
+Query responses return the following [normalized indicator](/docs/security/threat-intelligence/upload-formats/#normalized-json-format) fields, which are all null if no matching record is found:
 * `actors`
 * `confidence`
 * `fields`
@@ -99,7 +99,7 @@ Timestamps for the following response fields return results as an integer becaus
 * `_threatlookup.valid_until`
 * `_threatlookup.updated`
 
-To convert the timestamp results to a readable output, you must format it in the search itself with [`formatDate`](/docs/search/search-query-language/search-operators/formatdate). For example:
+To convert the timestamp results to a readable output, you need to format it in the search itself with [`formatDate`](/docs/search/search-query-language/search-operators/formatdate). For example:
 
 ```sumo
 _index=sec_record*
@@ -129,7 +129,7 @@ You cannot use the cat search operator with the `SumoLogic_ThreatIntel` source.
 
 ## Returned results
 
-The `threatlookup` operator returns one result row for each input indicator, even if there is no threat intel match. In such cases, the normalized threatlookup fields (for example, `_threatlookup.source`, `_threatlookup.confidence`, etc.) will be `null`.
+The `threatlookup` operator returns one result row for each input indicator, even if there is no threat intel match. In such cases, the normalized threatlookup fields (for example, `_threatlookup.source`, `_threatlookup.confidence`, and so on) are `null`.
 
 For example, let's say you have this log message:
 <br/>`198.51.100.7 - - [02/Dec/2025:08:40:01 +0000] "GET /admin/login.php HTTP/1.1" 404 250 "-" "Mozilla/5.0"`
@@ -140,7 +140,7 @@ When you run this query:
 | threatlookup singleIndicator client_ip
 ```
 
-One result row would be returned, containing `_threatlookup.*` fields as null if `198.51.100.7` is not in your threat intel sources. Otherwise, `threatlookup` fields would get enriched accordingly.
+One result row is returned, containing `_threatlookup.*` fields as null if `198.51.100.7` is not in your threat intel sources. Otherwise, `threatlookup` fields are enriched accordingly.
 
 ### Exclude rows without threat intel matches
 

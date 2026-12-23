@@ -79,14 +79,31 @@ id: page-slug          # required for content pages; kebab-case, short
 title: Page Title      # required; Title Case; max 60 chars for SEO; include keywords
 sidebar_label: Label   # optional; what appears in sidebar nav
 description: One or two sentences for search engines. 140–160 characters. Plain text only — no backticks or Markdown. Do not start with "This page" or "This doc."
-keywords:              # optional but recommended
-  - keyword1
-  - keyword2
+keywords:              # optional; 3-5 terms, 1-2 words each
+  - feature or technology name
+  - alternate name or acronym, or another specific term
+  - related concept
 ---
 ```
 
 - **Use `slug:`** instead of `id:` for index/hub pages that need a custom URL path.
 - **Use `id:`** for all regular content pages.
+
+### Keywords
+
+Keywords are optional. When you add them:
+
+- **Use 3-5 terms, one or two words each.** For example: `SAML`, `throttling`, `client credentials`.
+- **Name what the page covers:** the specific feature, technology, vendor, or protocol. Include both an acronym and its spelled-out name when readers use both (`SSO`, `single sign-on`).
+- **Skip terms shared by many pages**, such as `apps`, `ui`, or `authentication`. They don't tell this page apart.
+
+```yaml
+# Page on authenticating a source with OAuth
+keywords:
+  - oauth
+  - token
+  - client credentials
+```
 
 ## Emphasis
 
@@ -237,7 +254,7 @@ Every post filename must start with `YYYY-MM-DD-`. Docusaurus takes the publish 
 - Copy frontmatter from a recent post in the same folder. Two fields matter for every release note:
   - `hide_table_of_contents: true` — renders the note clean and full-width.
   - `image` — used by the RSS feed and social card. Use a screenshot from the note if it has one, otherwise the Sumo Logic logo: `https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg`
-- Add `keywords` when they aid discoverability.
+- Add `keywords` when they aid discoverability, per [Keywords](#keywords).
 
 ### Per-folder conventions
 

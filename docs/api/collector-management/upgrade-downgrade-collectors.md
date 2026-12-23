@@ -2,12 +2,13 @@
 id: upgrade-downgrade-collectors
 title: Upgrade or Downgrade Collectors Using the API
 sidebar_label: Upgrade or Downgrade Collectors
+toc_max_heading_level: 3
 ---
 
 View and manage the software versions of your Installed Collectors through HTTP endpoints. Use these HTTP endpoints to upgrade or downgrade Collectors. We recommend you follow our [best practices](/docs/send-data/collection/upgrade-collectors#collector-upgrade-best-practices) when you upgrade your Collectors.
 
 :::warning
-Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, refer to the below documentation.
+Collector Management APIs are not yet built with OpenAPI specifications and therefore not included in our [Swagger docs](https://api.sumologic.com/docs/). Instead, see the documentation below.
 :::
 
 The upgrade may automatically be done in increments. In this case, you may experience longer upgrade times.
@@ -20,23 +21,24 @@ If an upgrade task does not complete successfully after 30 minutes, it will auto
 
 ## GET methods
 
-### Get upgradable Collectors
+### Get upgradable collectors
 
 <details>
-<summary><span className="api get">GET</span><code>collectors/upgrades/collectors</code></summary>
+<summary><span className="api get">GET</span><code>/collectors/upgrades/collectors</code></summary>
 <p/>
 
 Sends a request to get Collectors you can upgrade.
 
-**Request Headers**
+#### Parameters
+
+**Request headers**
 
 | Key          | Value              |
 |:------------ |:------------------ |
 | Content-Type | `application/json` |
 | Accept       | `application/json` |
 
-
-**Query Parameters**
+**Query parameters**
 
 | Parameter | Type   | Required | Default        | Description                                |
 |:--------- |:------ |:-------- |:-------------- |:------------------------------- |
@@ -44,24 +46,24 @@ Sends a request to get Collectors you can upgrade.
 | `offset`    | Int    | No       | 0              | Offset into the list of Collectors.                                                             |
 | `limit`     | Int    | No       | 50             | Maximum number of Collectors to return.                                                         |
 
+```bash title="Sample request"
+curl -i -u "<accessId>:<accessKey>" -X GET \
+  https://api.sumologic.com/api/v1/collectors/upgrades/collectors
+```
 
-**Status Code**
+#### Responses
+
+**Status code**
 
 | Code | Text                   | Description            |
 |:---- |:---------------------- |:----------------------------------------------- |
 | `200`  | OK                     | Upgradable Collectors were retrieved and provided in the response payload. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.                             |
-| `400`  | Bad Request            | A parameter wasn't valid.                                                  |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.                             |
+| `400`  | Bad Request            | A parameter was not valid.                                                  |
 
-**Success Result**
+**Success result**
 
 A JSON document containing the upgradable collectors.
-
-**Sample Session**
-
-```bash title="Sample request"
-curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/collectors/upgrades/collectors
-```
 
 ```json title="Sample response"
 {
@@ -90,35 +92,47 @@ curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/coll
     ]
 }
 ```
+
 </details>
 
 ---
+
 ### Get available builds
 
 <details>
 <summary><span className="api get">GET</span><code>/collectors/upgrades/targets</code></summary>
 <p/>
 
-**Request Headers**
+Get the Collector builds you can upgrade or downgrade to.
+
+#### Parameters
+
+**Request headers**
 
 | Key          | Value              |
 |:------------ |:------------------ |
 | Content-Type | `application/json` |
 | Accept       | `application/json` |
 
-**Query Parameters**
+**Query parameters**
 
 None
 
-**Status Code**
+```bash title="Sample request"
+curl -i -u "<accessId>:<accessKey>" -X GET \
+  https://api.sumologic.com/api/v1/collectors/upgrades/targets
+```
+
+#### Responses
+
+**Status code**
 
 | Code | Text                   | Description                                                      |
 |:---- |:---------------------- |:------------------------------ |
 | `200`  | OK                     | The build information has been returned in the response payload. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.                   |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.                   |
 
-
-**Success Result**
+**Success result**
 
 A JSON document containing the versions of collector builds, which includes the following fields.
 
@@ -126,12 +140,6 @@ A JSON document containing the versions of collector builds, which includes the 
 | :-------| :--------|:------------------------------ |
 | `version` | string    | Version of the collector build.  |
 | `latest`  | boolean   | Whether it's the latest version. |
-
-#### Examples
-
-```bash title="Sample request"
-curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/collectors/upgrades/targets
-```
 
 ```json title="Sample response"
 {
@@ -148,9 +156,11 @@ curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/coll
  ]
 }
 ```
+
 </details>
 
 ---
+
 ### Get upgrade task status
 
 <details>
@@ -159,30 +169,37 @@ curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/coll
 
 After obtaining the upgrade job ID, you can obtain the status of the upgrade task from the status endpoint.
 
-**Request Headers**
+#### Parameters
+
+**Request headers**
 
 | Key          | Value              |
 | :----------- | :----------------- |
 | Content-Type | `application/json` |
 | Accept       | `application/json` |
 
-
-**Query Parameters**
+**Query parameters**
 
 | Parameter     | Type | Required | Description                    |
 |:------------- |:---- |:-------- |:------------------------------ |
 | `upgradeTaskID` | Long | Yes      | Task ID from the upgrade task. |
 
+```bash title="Sample request"
+curl -i -u "<accessId>:<accessKey>" -X GET \
+  https://api.sumologic.com/api/v1/collectors/upgrades/12345
+```
 
-**Status Code**
+#### Responses
+
+**Status code**
 
 | Code | Text                   | Description        |
 |:---- |:---------------------- |:--------------------- |
 | `200`  | OK                     | The upgrade task status has been returned in the response. |
-| `415`  | Unsupported Media Type | Content-Type wasn't set to `application/json`.             |
+| `415`  | Unsupported Media Type | Content-Type was not set to `application/json`.             |
 | `404`  | Not found              | The upgrade task ID was not found.                         |
 
-**Success Result**
+**Success result**
 
 A success result generates a JSON document containing the upgrade task status, including the following fields.
 
@@ -191,14 +208,8 @@ A success result generates a JSON document containing the upgrade task status, i
 |`collectorId`  |Collector ID of this upgrade task (long).           |
 |`toVersion`    |Target version of this upgrade task (string).         |
 |`requestedTime`|UNIX timestamp when the upgrade task is requested (long).  |
-|status    | Status code for the upgrade task (integer):<br/>0 - not started<br/>1 - pending, the upgrade is issued awaiting a response from the Collector.<br/>2 - succeeded<br/>3 - failed<br/>6 - Progressing, the upgrade is running on the Collector.|
+|`status`       | Status code for the upgrade task (integer):<br/>0 - not started<br/>1 - pending, the upgrade is issued awaiting a response from the Collector.<br/>2 - succeeded<br/>3 - failed<br/>6 - Progressing, the upgrade is running on the Collector.|
 |`message`      |Any additional message, normally a failed reason (string).   |
-
-**Sample session**
-
-```bash title="Sample request"
-curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/collectors/upgrades/12345
-```
 
 ```json title="Sample response"
 {
@@ -212,9 +223,12 @@ curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/coll
     }
 }
 ```
+
 </details>
 
-## POST Methods
+---
+
+## POST methods
 
 ### Create an upgrade or downgrade task
 
@@ -222,54 +236,58 @@ curl -i -u "<accessId>:<accessKey>" -X GET https://api.sumologic.com/api/v1/coll
 <summary><span className="api post">POST</span><code>/collectors/upgrades</code></summary>
 <p/>
 
-**Request Headers**
+#### Parameters
+
+**Request headers**
 
 |Key         |Value             |
 |:-----------|:-----------------|
 |Content-Type|`application/json`|
 |Accept      |`application/json`|
 
-**Query Parameters**
+**Query parameters**
 
 None
 
-**JSON Payload Parameters**
+**JSON payload parameters**
 
 |Parameter  |Type  |Required|Default       |Description                                                                                    |
 |:----------|:-----|:-------|:-------------|:----------------------------------------------------------------------------------------------|
 |collectorId|Long  |Yes     |              |Identifier of the Collector to upgrade (or downgrade).                                         |
 |toVersion  |String|No      |Latest version|Collector build to upgrade (or downgrade) to. If not specified, upgrades to the latest version.|
 
-**Status Code**
+```bash title="Sample request"
+curl -i -u "<accessId>:<accessKey>" \
+  -H "Content-Type: application/json" -X POST \
+  -d '{"collectorId":100000000,"toVersion":"19.152-1"}' \
+  https://api.sumologic.com/api/v1/collectors/upgrades
+```
+
+#### Responses
+
+**Status code**
 
 |Code|Text                  |Description                                     |
 |:---|:---------------------|:-----------------------------------------------|
-|202 |Accepted              |The upgrade task has been created successfully. |
-|415 |Unsupported Media Type|`Content-Type` wasn't set to `application/json`.|
-|400 |Bad Request           |Generic request error by the client.            |
+|`202`|Accepted              |The upgrade task has been created successfully. |
+|`415`|Unsupported Media Type|`Content-Type` was not set to `application/json`.|
+|`400`|Bad Request           |Generic request error by the client.            |
 
-**Success Result**
+**Success result**
 
 With success, a JSON document is returned containing the ID and link of the newly created upgrade task. This is an opaque string to use for following upgrade status checking API.
 
-**Error Result**
+**Error result**
 
 A status code 400 will be returned with following error codes.
 
 |Code                     |Description        |
 |:------------------------|:-------|
-|collector.invalid        |The Collector ID was not provided, doesn't exist, or the user doesn't have permission to use it.|
-|collector.type.invalid   |The Collector is not an Installed Collector (it is a Hosted Collector).                         |
-|collector.not.alive      |The Collector is not running.                                                                   |
-|collector.in.upgrading   |The Collector is currently being upgraded.                                                      |
-|collector.version.invalid|The upgrade version was not provided, or the version is not valid.                              |
-
-**Sample Session**
-
-```bash title="Sample request"
-curl -i -u "<accessId>:<accessKey>" -H "Content-Type: application/json" -X POST -d '{"collectorId":100000000,"toVersion":"19.152-1"}'
-https://api.sumologic.com/api/v1/collectors/upgrades
-```
+|`collector.invalid`        |The Collector ID was not provided, does not exist, or the user does not have permission to use it.|
+|`collector.type.invalid`   |The Collector is not an Installed Collector (it is a Hosted Collector).                         |
+|`collector.not.alive`      |The Collector is not running.                                                                   |
+|`collector.in.upgrading`   |The Collector is currently being upgraded.                                                      |
+|`collector.version.invalid`|The upgrade version was not provided, or the version is not valid.                              |
 
 ```json title="Sample response"
 {
@@ -282,3 +300,5 @@ https://api.sumologic.com/api/v1/collectors/upgrades
 ```
 
 </details>
+
+---

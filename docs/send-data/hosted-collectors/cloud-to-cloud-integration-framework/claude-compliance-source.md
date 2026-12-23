@@ -21,6 +21,8 @@ The Compliance API enables enterprise customers to access structured local sessi
 :::info
 Anthropic is making changes to its Chats API that may affect chat data collection for Claude Compliance source **1.x.x** version starting **September 22, 2026**. If you are using Claude Compliance source **1.x.x**, you may experience an interruption in chat data collection after the changes take effect. To avoid any interruption, **upgrade your source to version 2.x.x before September 22, 2026**.
 
+In version **3.x.x**, **Collect Activities** collects activity logs only for the **Organization UUID** (`orgUUID`) configured in the source. If you collect activity data for multiple organizations with one source, create a separate Claude Compliance source for each organization, using that organization's UUID and API key, before you upgrade.
+
 For upgrade instructions, see [Cloud-to-Cloud Source Versions](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/cloud-to-cloud-source-versions). For more information about the Anthropic API change, see [List Chats](https://platform.claude.com/docs/en/api/http/compliance/apps/chats/list).
 :::
 
@@ -66,7 +68,7 @@ This source can collect chat messages, activity logs, and local session messages
 When you create a Claude Compliance source, you add it to a Sumo Logic hosted collector. Before creating the source, identify the hosted collector you want to use or create a new hosted collector. For instructions, see [Configure a Hosted Collector and Source](/docs/send-data/hosted-collectors/configure-hosted-collector).
 
 To configure a Claude Compliance source, follow the steps below:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu, select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**.
 1. On the Collection page, find your hosted collector and click **Add Source**.
 1. Search for and select **Claude Compliance**.
 1. Enter a **Name** for the source. The description is optional.
@@ -157,6 +159,14 @@ This error can occur due to the following reasons:
 - **Valid API key, error persists**. If the API key is confirmed valid but the error still occurs, past investigations have traced this to an issue on the Anthropic endpoint side. In this case:
    - Restart the source and confirm whether it resumes working as expected.
    - If the error still persists after restarting, contact the Anthropic support team regarding this issue.
+
+### Transcript page read limit exceeded
+
+If the source encounters the `transcript_page_read_limit_exceeded` error, it switches from retrieving session messages in descending order (the default) to ascending order, as Anthropic recommends. Because the source reads the session again, you may see duplicate messages from that session in Sumo Logic.
+
+If the error persists, contact the Anthropic support team.
+
+For more information, see [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) in the Anthropic documentation.
 
 ## FAQ
 

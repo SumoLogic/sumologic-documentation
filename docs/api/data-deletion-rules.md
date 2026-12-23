@@ -14,7 +14,7 @@ import ApiRoles from '../reuse/api-roles.md';
 
 <img src={useBaseUrl('img/icons/dashboards.png')} alt="Dashboards icon" width="50"/>
 
-Data Deletion Rules APIs let you request removal of ingested data from Sumo Logic, helping you quickly address inadvertently ingested sensitive data.
+Data Deletion Rules APIs let you request removal of ingested data from Sumo Logic, helping you quickly address inadvertently ingested sensitive data. For more information, see [Deletion Requests](/docs/manage/deletion-requests/).
 
 ## Documentation
 
@@ -34,7 +34,7 @@ Data Deletion Rules APIs let you request removal of ingested data from Sumo Logi
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/dataDeletionRules      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/dataDeletionRules  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
@@ -43,6 +43,4 @@ Data Deletion Rules APIs let you request removal of ingested data from Sumo Logi
    * Manage Deletion Requests
    * View Deletion Requests
 
-## Additional information
-
-* [Deletion Requests](/docs/manage/deletion-requests/)
+:::

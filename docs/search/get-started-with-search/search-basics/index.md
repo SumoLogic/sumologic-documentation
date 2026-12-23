@@ -8,7 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Sumo Logic search syntax uses logical and familiar operators allowing you to create ad hoc queries quickly and efficiently.
 
-In this section, we'll introduce the following concepts:
+This guide covers the following topics:
 
 <div className="box-wrapper" >
 <div className="box smallbox card">
@@ -20,13 +20,13 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/built-in-metadata')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>Built-in Metadata</h4></a>
-  <p>Metadata tags are attached to your log messages at ingest, which is quite useful when you're searching log data.</p>
+  <p>Metadata tags are attached to your log messages at ingest, which is useful when you're searching log data.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/chart-search-results')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>Chart Search Results</h4></a>
-  <p>In the Aggregates tab, you can view search results as a chart, such as a bar or column chart.</p>
+  <p>In the **Aggregates** tab, you can view search results as a chart, such as a bar or column chart.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -44,13 +44,13 @@ In this section, we'll introduce the following concepts:
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/pause-cancel-search')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>Pause or Cancel a Search</h4></a>
-  <p>When a search is in progress, the options to Cancel or Pause the search appear.</p>
+  <p>When a search is in progress, the options to cancel or pause the search appear.</p>
   </div>
 </div>
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/quick-search-collectors-sources')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>Quick Search for Collectors and Sources</h4></a>
-  <p>Quickly start a search for a Collector, Source, or Source Category from the Manage Collection page.</p>
+  <p>Quickly start a search for a collector, source, or source category from the **Manage Collection** page.</p>
   </div>
 </div>
 <div className="box smallbox card">
@@ -68,7 +68,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/search-autocomplete')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>Search Autocomplete</h4></a>
-      <p>The search autocomplete dropdown dialog offers suggestions to make query writing easier.</p>
+      <p>The search autocomplete dialog offers suggestions to make query writing easier.</p>
       </div>
     </div>
     <div className="box smallbox card">
@@ -104,7 +104,7 @@ In this section, we'll introduce the following concepts:
     <div className="box smallbox card">
       <div className="container">
       <a href={useBaseUrl('docs/search/get-started-with-search/search-basics/view-search-results-json-logs')}><img src={useBaseUrl('img/icons/operations/advanced-search.png')} alt="Advanced Search icon" width="40"/><h4>View Search Results for JSON Logs</h4></a>
-      <p>If your search results contain JSON logs, you can show or hide JSON format from the Messages tab.</p>
+      <p>If your search results contain JSON logs, you can show or hide JSON format from the **Messages** tab.</p>
       </div>
     </div>
     <div className="box smallbox card">

@@ -7,7 +7,7 @@ description: Use the isPublicIP operator to check if an IPv4 address is a public
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-The `isPublicIP` operator checks if an IPv4 address is public and returns a boolean.
+The `isPublicIP` operator checks if an IPv4 address is public and returns a Boolean.
 
 ## Syntax
 

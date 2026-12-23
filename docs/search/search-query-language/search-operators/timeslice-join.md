@@ -17,7 +17,7 @@ You can reference the table's `_timeslice` field to use in your group by operati
 
 ## Examples
 
-### Join stream events by timeslice
+### Join stream events by time slice
 
 If your table is named *errors*, your field would be `errors__timeslice`. (Notice that the name contains two underscores.)
 

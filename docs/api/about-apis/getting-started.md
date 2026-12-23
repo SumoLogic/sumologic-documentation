@@ -15,7 +15,7 @@ Sumo Logic APIs follow Representational State Transfer (REST) patterns and are o
 
 ## Documentation
 
-To access our API documentation, navigate to the appropriate link based on your Sumo Logic deployment. If you're not sure, see [Which endpoint should I use?](#which-endpoint-should-i-should-use)
+To access our API documentation, navigate to the appropriate link based on your Sumo Logic deployment. If you're not sure, see [Which endpoint should I use?](#which-endpoint-should-i-use)
 
 | Region code | Region name | AWS region | API endpoint |
 |:----|:----|:---|:-----|
@@ -39,7 +39,7 @@ Sumo Logic supports the following options for API authentication:
 
 See [Access Keys](/docs/manage/security/access-keys) to learn how to generate an access key. Make sure to copy the key you create, because it is displayed only once.
 
-:::info
+:::info Required permissions
 Because access keys use the permissions of the user running the key, ensure that the user utilizing a key has the [role capabilities](/docs/manage/users-roles/roles/role-capabilities) needed to execute the tasks the key is needed for.
 :::
 
@@ -107,7 +107,7 @@ Sumo Logic redirects your browser to the correct login URL and also redirects Co
 
 </div>
 
-### Which endpoint should I should use?
+### Which endpoint should I use?
 
 To determine which endpoint you should use, you'll need to find your account's deployment pod, which is located in the Sumo Logic URL you use. If you see `us2`, that means you're running on the US2 pod. If you see `eu`, `jp`, `de`, `ca`, `kr`, `ch`, `esc`, or `au`, you're on one of those pods. The only exception is the US1 pod, which uses `service.sumologic.com`.
 
@@ -127,7 +127,7 @@ For collection to work, your firewall must allow outbound traffic to Sumo Logic.
    *.sumologic.com
    ```
    * By default, the Collector contacts `collectors.sumologic.com` before it is redirected to a deployment-specific endpoint such as `collectors.us2.sumologic.com` and `endpoint[N].collection.[deploymentID].[sumologic.com]`.
-* If your firewall doesn’t allow DNS entries, you must allowlist all of the IP addresses for your deployment region. The addresses to allowlist depend on your Sumo Logic deployment.
+* If your firewall does not allow DNS entries, you need to allowlist all of the IP addresses for your deployment region. The addresses to allowlist depend on your Sumo Logic deployment.
    * To determine the IP addresses that require allowlisting, download the JSON object provided by Amazon Web Services (AWS). Amazon advises that this file will change several times a week. For details on how the file is updated, its usage, its syntax, and how to download the JSON file, see [AWS IP Address Ranges](https://docs.aws.amazon.com/general/latest/gr/aws-ip-ranges.html).
 
 ### FedRAMP deployment
@@ -148,7 +148,7 @@ Generic status codes that apply to all our APIs. See the [HTTP status code regis
 |:------------------|:---------------------|:-------------------------------------|
 | 301              | moved               | The requested resource SHOULD be accessed through returned URI in Location Header. See [troubleshooting](/docs/api/about-apis/troubleshooting) for details.                                       |
 | 401              | unauthorized        | Credential could not be verified.                                                                                                                                                      |
-| 403              | forbidden           | This operation is not allowed for your account type or the user doesn't have the role capability to perform this action. See [troubleshooting](/docs/api/about-apis/troubleshooting) for details. |
+| 403              | forbidden           | This operation is not allowed for your account type or the user does not have the role capability to perform this action. See [troubleshooting](/docs/api/about-apis/troubleshooting) for details. |
 | 404              | notfound            | Requested resource could not be found.                                                                                                                                                 |
 | 405              | method.unsupported  | Unsupported method for URL.                                                                                                                                                            |
 | 415              | contenttype.invalid | Invalid content type.                                                                                                                                                                  |

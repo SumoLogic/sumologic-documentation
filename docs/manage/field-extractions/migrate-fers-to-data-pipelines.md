@@ -28,7 +28,10 @@ FERs run first, and pipelines add processing on top of them. Fields parsed by a 
 
 ## Before you begin
 
-- You need the **Manage Data Pipelines** role capability. To disable the FER afterward, you also need the **Manage field extraction rules** capability. See [Prerequisites](/docs/manage/data-pipelines/#prerequisites).
+:::info Required permissions
+You need the **Manage Data Pipelines** role capability. To disable the FER afterward, you also need the **Manage field extraction rules** capability. See [Prerequisites](/docs/manage/data-pipelines/#prerequisites).
+:::
+
 - Have sample log messages for each FER you plan to migrate.
 
 ## Migration steps

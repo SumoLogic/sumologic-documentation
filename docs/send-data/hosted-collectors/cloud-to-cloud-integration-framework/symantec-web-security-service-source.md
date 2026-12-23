@@ -53,7 +53,7 @@ When you create a Symantec Web Security Service source, you add it to a Sumo Lo
 
 To configure a Symantec Web Security Service source:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collectors page, find your hosted collector and click **Add Source**.
 1. Select **Symantec Web Security Service**.<br/><img src={useBaseUrl('img/send-data/symantec-source-icon.png')} alt="Symantec source icon" style={{border: '1px solid gray'}} width="100" />
 1. Enter a **Name** to display for the source in the Sumo Logic web application. The description is optional.<br/><img src={useBaseUrl('img/send-data/Symantec-WSS.png')} alt="Symantec WSS version 1.2.3" style={{border: '1px solid gray'}} width="400" />

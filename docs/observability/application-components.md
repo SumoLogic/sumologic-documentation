@@ -40,7 +40,11 @@ The Terraform script performs the following actions:
 
 ### Ensure account access
 
-1. Before you begin, make sure you have access to the Sumo Logic console. You'll need the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+1. Before you begin, make sure you have access to the Sumo Logic console.
+
+   :::info Required permissions
+   You'll need the following [role capabilities](/docs/manage/users-roles/roles/role-capabilities/):
+
    * Manage field extraction rules
    * View Fields
    * View Field Extraction Rules
@@ -48,8 +52,10 @@ The Terraform script performs the following actions:
    * View Collectors
    * Manage Fields
    * Manage Connections
-   * Manage Content<br/>
+   * Manage Content
+
    If you want to deploy in the Admin Recommended folder, you may need the [Content Admin](/docs/manage/content-sharing/admin-mode) role.
+   :::
 1. Using instructions in [Access Keys](/docs/manage/security/access-keys), generate an access key and access ID for a user with the Manage Monitors role capability in Sumo Logic. To identify which deployment your Sumo Logic account is using, see [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/getting-started#sumo-logic-endpoints-by-deployment-and-firewall-security).
 1. Install [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
@@ -259,7 +265,7 @@ This section shows how to use the [monitoring dashboards](/docs/dashboards/explo
 ### Navigate Application Components view
 
 To open the Application Components view:
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Observability**, and then under **Application Monitoring**, select **Applications**. You can also click the **Go To...** menu at the top of the screen and select **Applications**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Explore**.
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the main Sumo Logic menu, select **Observability**, and then under **Application Monitoring**, select **Applications**. You can also use the search bar at the top of the screen and enter **Applications**. <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). Go to the **Home** screen and select **Explore**.
 1. In the upper-left corner of the screen, select **Application Components View** from the dropdown menu. An expandable list of your AWS environment hierarchy appears in the panel.
 1. Select an environment to view a list of its components.
 **Application Components - Environments Overview** appears on the right. This dashboard provides insights into the CRUD activities and monitor errors of each of the components in that environment.

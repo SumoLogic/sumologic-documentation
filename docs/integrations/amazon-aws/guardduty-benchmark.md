@@ -31,7 +31,7 @@ The Sumo Logic App for GuardDuty requires the Amazon GuardDuty findings to be se
 If you have already Amazon GuardDuty data flowing into Sumo Logic, you can skip the steps in this section and [install the Amazon GuardDuty Benchmark App](#configuring-log-collection-and-deploying-the-app) from the Sumo Logic App Catalog.
 :::
 
-:::note
+:::info Required permissions
 These tasks require the Manage Collectors and Manage Access Keys [role capabilities](/docs/manage/users-roles/roles/role-capabilities).
 :::
 

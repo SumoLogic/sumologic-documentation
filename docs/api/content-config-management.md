@@ -31,8 +31,10 @@ With the Content and Configuration Management (C3M) APIs, a Managed Security Ser
 | US1 | US East (N. Virginia)  | us-east-1      | https://api.sumologic.com/docs/#tag/contentConfigManagement      |
 | US2 | US West (Oregon)       | us-west-2      | https://api.us2.sumologic.com/docs/#tag/contentConfigManagement  |
 
-## Required role capabilities
+:::info Required permissions
 
 <ApiRoles/>
 
 * [Manage Organizations](/docs/manage/users-roles/roles/role-capabilities/#organizations)
+
+:::

@@ -52,7 +52,7 @@ Check for required fields and proper formatting:
 **For release notes:**
 * [ ] `hide_table_of_contents: true` present
 * [ ] `image` uses standard Sumo Logic preview URL
-* [ ] `keywords` present (unless Collector type)
+* [ ] `keywords`, if present, are 3-5 terms naming what the note covers
 
 ### Step 4: Check content structure
 
@@ -273,7 +273,7 @@ After presenting the audit report, ask the user if they would like Claude to:
 **Cloud SOAR:**
 * Date format: "Month DD, YYYY" (zero-padded)
 * Content Release vs Application Update format
-* Keywords: automation service, cloud soar, soar
+* Keywords: 3-5 terms from the release content
 
 **Service:**
 * Title format: "{Feature} ({Category})"

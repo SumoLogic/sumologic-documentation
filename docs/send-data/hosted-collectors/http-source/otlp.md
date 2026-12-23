@@ -22,7 +22,7 @@ As indicated in the [tracing quickstart prerequisites](/docs/apm/traces/quicksta
 
 To configure an OTLP/HTTP source:
 
-1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also click the **Go To...** menu at the top of the screen and select **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
+1. [**New UI**](/docs/get-started/sumo-logic-ui). In the Sumo Logic main menu select **Data Management**, and then under **Data Collection** select **Collection**. You can also use the search bar at the top of the screen and enter **Collection**.  <br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic). In the main Sumo Logic menu, select **Manage Data > Collection > Collection**. 
 1. On the Collection page, find your Sumo Logic hosted collector and click **Add Source**.
 1. Select **OTLP/HTTP**. <br/> <img src={useBaseUrl('img/send-data/OTLP-HTTP-source-icon.png')} alt="OTLP:HTTP source icon" width="100"/>
 1. Enter a **Name** for the source. A description is optional. <br/><img src={useBaseUrl('img/send-data/OTLP-HTTP-basic-configuration-settings.png')} alt="OTLP:HTTP basic configuration settings" style={{border: '1px solid gray'}} width="400" />

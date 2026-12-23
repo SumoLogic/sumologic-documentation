@@ -235,7 +235,11 @@ See [Getting Help and Contacts](/docs/get-started/help) for full information.
 
 ### Admin: Manage data collection, data settings, and alerts
 
-Sumo Logic Administrators (Admins) are responsible for managing data collection, data settings, and alert monitoring for their organization. You must have Sumo Logic Admin role privileges to perform these tasks.
+Sumo Logic Administrators (Admins) are responsible for managing data collection, data settings, and alert monitoring for their organization.
+
+:::info Required permissions
+You must have Sumo Logic Admin role privileges to perform these tasks.
+:::
 
 To manage data in Sumo Logic, do the following:
 
@@ -248,7 +252,11 @@ To manage data in Sumo Logic, do the following:
 
 ### Admin: Manage accounts, users, and security
 
-Sumo Logic administrators (admins) manage user accounts, user roles, and security. You must have Sumo Logic Admin role privileges to perform these tasks.
+Sumo Logic administrators (admins) manage user accounts, user roles, and security.
+
+:::info Required permissions
+You must have Sumo Logic Admin role privileges to perform these tasks.
+:::
 
 To administer Sumo Logic accounts, users, and security, do the following:
 

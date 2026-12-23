@@ -15,10 +15,10 @@ The `substring` operator allows you to specify an offset that will output only p
 
 ## Rules
 
-* The `startOffset` must be a non-negative integer and less than the length of the sourceString.
-* The `endOffset` must be a non-negative integer that is equal to or greater than startOffset.
-* If the `endOffset` is not specified, the substring is taken from the startOffset until the very end of the sourceString.
-* The `endOffset` may be equal to or greater than the length of the sourceString, but it would behave the same as if the user did not specify an endOffset.
+* The `startOffset` needs to be a non-negative integer and less than the length of the sourceString.
+* The `endOffset` needs to be a non-negative integer that is equal to or greater than startOffset.
+* If the `endOffset` is not specified, the substring is taken from the startOffset until the end of the sourceString.
+* The `endOffset` may be equal to or greater than the length of the sourceString, but it would behave the same as if you did not specify an endOffset.
 
 ## Example
 
@@ -54,7 +54,7 @@ This query would output only the year from the string dateTimeString:
 
 ### Get an employee’s initials from their first name and last name
 
-Use the following query to extract an employee’s initials from substrings firstName and lastName, then transform the letters to uppercase and Concat them as "initials":
+Use the following query to extract an employee’s initials from substrings firstName and lastName, then transform the letters to uppercase and concatenate them as "initials":
 
 ```sumo
 | substring(firstName, 0, 1) as x
@@ -62,9 +62,9 @@ Use the following query to extract an employee’s initials from substrings firs
 | toUpperCase(concat(x, y)) as initials
 ```
 
-### Invalid Examples
+### Invalid examples
 
-These are examples of queries that will not work with the Substring Operator:
+These are examples of queries that will not work with the `substring` operator:
 
 This query will not work because the startOffset is negative:
 
