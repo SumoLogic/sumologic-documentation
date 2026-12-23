@@ -955,6 +955,7 @@ module.exports = {
       ]
     },
     'manage/data-pipelines',
+    'manage/data-masking',
     {
       type: 'category',
       label: 'Partitions',
@@ -3413,6 +3414,7 @@ integrations: [
         'api/dashboard',
         'api/data-archiving',
         'api/data-deletion-rules',
+        'api/data-masking',
         'api/dynamic-parsing',
         'api/field-extraction-rules',
         'api/field-management',
