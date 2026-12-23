@@ -187,6 +187,11 @@ To connect with other Sumo Logic users, post feedback, or ask a question, visit 
 </div>
 <div className="box smallbox card">
   <div className="container">
+  <a href={useBaseUrl('docs/api/oauth-management')}><img src={useBaseUrl('img/icons/security/security.png')} alt="Security icon" width="50"/><h4>OAuth Management</h4></a>
+  </div>
+</div>
+<div className="box smallbox card">
+  <div className="container">
   <a href={useBaseUrl('docs/api/organizations-management')}><img src={useBaseUrl('img/icons/manage.png')} alt="Manage icon" width="50"/><h4>Organizations</h4></a>
   </div>
 </div>
