@@ -139,9 +139,9 @@ After the Root Cause Agent investigates an alert, it generates contextually appr
 
 [Dojo Studio](/docs/dojo-ai/dojo-studio/) is where you customize how the Root Cause Agent works in your organization. To open its settings, click **DojoAI** > **Studio** > **Root Cause Agent**. You can configure the following.
 
-* **Tasks**. Add a task to give the agent extra instructions when it investigates an alert, or set a trigger that controls which alerts start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/dojo-studio/#add-a-task).
-* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/dojo-studio/#skills).
-* **Instructions and knowledge**. Tell the agent how your team works and give it reference material, such as runbooks. Learn more about [instructions](/docs/dojo-ai/dojo-studio/#instructions) and [knowledge](/docs/dojo-ai/dojo-studio/#knowledge).
+* **Tasks**. Add a task to give the agent extra instructions when it investigates an alert, or set a trigger that controls which alerts start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/configure-agents/tasks#add-a-task).
+* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/configure-agents/skills).
+* **Instructions and knowledge**. Tell the agent how your team works and give it reference material, such as runbooks. Learn more about [instructions](/docs/dojo-ai/configure-agents/instructions) and [knowledge](/docs/dojo-ai/configure-agents/knowledge).
 
 ## Permissions and data access
 

@@ -57,7 +57,7 @@ Sumo Logic's AI capabilities show up in several places in the product. Use this 
 | Create a monitor, dashboard panel, playbook, or Cloud SIEM rule from a prompt | The monitor, dashboard, playbook, or rule page, which opens Mobot | [Create a monitor with Mobot](/docs/alerts/monitors/create-monitor-with-mobot), [Create a panel with Mobot](/docs/dashboards/create-panel-with-mobot), [Create playbooks with Mobot](/docs/platform-services/automation-service/playbooks/create-playbooks-with-mobot), [Create rules with Mobot](/docs/cse/rules/create-rules-with-mobot) |
 | Review an agent's verdict on a Cloud SIEM insight, and continue the investigation in Mobot | The insight's **AI Investigation** tab | [SOC Analyst Agent](/docs/dojo-ai/agents/soc-analyst-agent) |
 | Review a root cause investigation for a monitor alert | The alert's **AI Investigation** tab | [Root Cause Agent](/docs/dojo-ai/agents/root-cause-agent) |
-| Teach an agent my team's facts, patterns, and practices | **Dojo AI** > **Studio** | [Knowledge in Dojo Studio](/docs/dojo-ai/dojo-studio#knowledge) |
+| Teach an agent my team's facts, patterns, and practices | **Dojo AI** > **Studio** | [Knowledge in Dojo Studio](/docs/dojo-ai/configure-agents/knowledge) |
 | See how much time Mobot and the agents save my team | **Administration** > **Account Overview** > **Value Overview** tab | [Value Overview](/docs/manage/manage-subscription/value-overview) |
 | Turn AI features on or off, or audit AI activity | **Administration** > **Account** > **Feature Management** | [Feature Management](/docs/dojo-ai/about/#feature-management) |
 | Connect Claude Code, GitHub Copilot, or another AI client to my data | Your AI client | [MCP server](/docs/dojo-ai/mcp-server) |
@@ -120,7 +120,7 @@ Administrators configure DojoAI in two places: [Dojo Studio](#dojo-studio) for e
 
 * **General**. The agent's name, description, and status.
 * **Instructions**. Guidance that tells the agent how to work.
-* **Knowledge**. The facts, patterns, and practices your team relies on, such as your environment, runbooks, and past incidents. See [Knowledge](/docs/dojo-ai/dojo-studio#knowledge).
+* **Knowledge**. The facts, patterns, and practices your team relies on, such as your environment, runbooks, and past incidents. See [Knowledge](/docs/dojo-ai/configure-agents/knowledge).
 * **Memories**. Context the agent keeps from earlier work.
 * **Skills**. Reusable capabilities the agent can apply.
 * **Permissions** and **Sharing**. Who can view, use, and manage the agent.
@@ -182,7 +182,7 @@ If either toggle was on, **AI features** is on. If you had turned off the **SOC 
 
 DojoAI is enabled at the organization level. You cannot turn it on or off for individual users. All AI interactions enforce user-level permissions, so no one can access data or run platform actions they aren't authorized to perform manually.
 
-To limit who can use DojoAI by role, turn on **Dojo AI role-based access**. Roles then need the **View Dojo AI** capability to use DojoAI and the **Administer Dojo AI** capability to create a custom agent. The Administrator role always keeps every DojoAI capability. When the setting is off, every user can use DojoAI and create agents. See [Dojo Studio](/docs/dojo-ai/dojo-studio#custom-agents).
+To limit who can use DojoAI by role, turn on **Dojo AI role-based access**. Roles then need the **View Dojo AI** capability to use DojoAI and the **Administer Dojo AI** capability to create a custom agent. The Administrator role always keeps every DojoAI capability. When the setting is off, every user can use DojoAI and create agents. See [Dojo Studio](/docs/dojo-ai/configure-agents/custom-agents).
 
 #### Audit DojoAI usage
 
