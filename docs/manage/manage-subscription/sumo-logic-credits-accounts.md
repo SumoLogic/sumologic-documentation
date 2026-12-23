@@ -208,3 +208,36 @@ Promotional credits graphs display the rate of consumption for allocated promoti
 ### Credit blocks
 
 If you purchase additional credits mid-subscription at a different burn rate, Sumo Logic creates a separate credit block for the new credits so your existing credits keep burning at their original rate instead of being repriced. Older credit blocks are consumed before newer ones.
+
+### DojoAI credits
+
+The **Account Overview** tab shows your [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits) usage next to your platform credit usage, so you can see how much of your monthly DojoAI credit allotment each agent uses.
+
+:::note
+DojoAI credit visibility in **Account Overview** is available for single organizations only. Support for multi-org accounts will follow in a later release.
+:::
+
+If DojoAI Credits is enabled for your organization, the **Dojo AI Credits** and **Platform Credits** buttons appear above the credit panels. Click **Dojo AI Credits** to view DojoAI credit usage, and click **Platform Credits** to return to your platform credit usage.
+
+<img src={useBaseUrl('img/manage/account/dojo-ai-credits-usage.png')} alt="Dojo AI Credits view in Account Overview showing credit usage for the current cycle and a chart of AI agent usage by day" style={{border:'1px solid gray'}} width="800"/>
+
+#### Dojo Credit Usage panel
+
+This panel shows your credit-cycle details:
+
+* **Credits used this cycle**. Credits used and the percentage of your allotment used, with the start and end dates of the current cycle. A cycle is a 30-day credit period. It is monthly, but it can start on any date, not only the first day of the month.
+* **Credits remaining**. Credits left in the cycle and the percentage remaining. The total credits in your allotment appear at the right end of the bar.
+* **Credits reset date**. The date your credits reset for the next cycle.
+
+If you use more credits than your monthly allotment, agents keep running and the extra usage counts as overage.
+
+#### Details of AI Agent Usage panel
+
+This panel shows how the agents used your credits in the selected period:
+
+* **AI Agents**. Select or clear agents to show them in the chart. Mobot, SOC, and RCA appear in this list.
+* **Usage table**. Lists Mobot, SOC, and RCA. For each selected agent, shows credits used, percentage of credits used, units (for example, prompts), and the week-over-week change in usage.
+* **Credit baseline**. The dotted line on the chart. It shows the average number of credits you can use per day, week, or month, based on your contract.
+* **View By**. Change the chart interval, such as day.
+* **Column**. Change the chart type.
+* **Download Report**. Download DojoAI credit usage across agents.

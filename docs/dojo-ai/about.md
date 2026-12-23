@@ -208,7 +208,7 @@ DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usa
 * **Overage**. Agents keep running if you exceed the monthly allocation.
 * **Daily free prompts**. You can keep the daily free Mobot prompts instead of using a credit pool.
 
-To size a credit pool, contact your Sumo Logic account team.
+To size a credit pool, contact your Sumo Logic account team. To monitor usage by agent, see [DojoAI credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#dojoai-credits) in Account Overview (Credits accounts, single organizations only).
 
 ## Common AI terms
 
