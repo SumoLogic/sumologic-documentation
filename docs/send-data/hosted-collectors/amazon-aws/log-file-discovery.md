@@ -141,7 +141,7 @@ The following steps use the Amazon SNS console. You can use [CloudFormation](#se
 
 ## Verify the setup
 
-After new objects are added to the bucket, **Log File Discovery** in the Sumo Logic Source shows a green check with the message "Sumo Logic has received an AWS validation request at this endpoint."
+After new objects are added to the bucket, **Log File Discovery** in the Sumo Logic source shows a green check with the message "Sumo Logic has received an AWS validation request at this endpoint."
 
 ## Use SNS with one bucket and multiple Sources
 
