@@ -101,9 +101,12 @@ Following are some common problems that can occur with playbooks:
 * **HTTPS connection pool issues** <br/>There are no available connections at the vendor, usually indicative of a vendor API health issue.
 * **A required field is empty that the action is looking for** <br/>A field has not been properly passed from a previous action, or a field was unintentionally left blank that the action requires.
 * **Permission denied** <br/>The API key is incorrect on the [integration resource](/docs/platform-services/automation-service/about-automation-service/#configure-the-connection-for-an-integration-resource), or the account running the playbook has invalid credentials or insufficient permissions.
+* **A playbook is paused and does not seem to be progressing** <br/>The playbook may be at a [wait node](/docs/platform-services/automation-service/playbooks/create-playbooks/#add-a-wait-node-to-a-playbook), which pauses the playbook for a set time, or at a [user choice node](/docs/platform-services/automation-service/playbooks/create-playbooks/#add-a-user-choice-node-to-a-playbook), which pauses until a user responds. A playbook waiting at a wait node shows a countdown on the node and resumes automatically. The wait is a minimum, so the playbook can resume shortly after the configured time. A playbook waiting at a user choice node has the status **Waiting user interaction**.
+* **Saving or publishing fails with "Consecutive sleep nodes are not allowed"** <br/>The playbook has two [wait nodes](/docs/platform-services/automation-service/playbooks/create-playbooks/#wait-node-restrictions) connected back to back. Remove one of the wait nodes, or place another node between them.
 * **You have exceeded the actions limit** <br/>The number of actions that your organization can run per hour is limited to a certain threshold. Any actions that are launched beyond this [actions limit](/docs/platform-services/automation-service/about-automation-service/#actions-limit) will not run. You might exceed the limit if:
     * There are alert surges. <br/>
     * The playbook is not optimized properly and actions are stuck in a loop.
+    * Playbooks run many wait nodes. Each [wait node](/docs/platform-services/automation-service/playbooks/create-playbooks/#wait-node-restrictions) that runs counts as one action.
     * There are Cartesian flag issues (too many nested elements to process as part of the returned API result).
 
 ## Playbook executions
@@ -111,6 +114,10 @@ Following are some common problems that can occur with playbooks:
 When playbooks run, you can view the outcome for either a single playbook or for all playbooks:
 * [View executions of a single playbook](#view-executions-of-a-single-playbook)
 * [View executions of all playbooks](#view-executions-of-all-playbooks)
+
+:::note
+If a playbook has a [wait node](/docs/platform-services/automation-service/playbooks/create-playbooks/#add-a-wait-node-to-a-playbook), the node result in the execution details shows how long the playbook waited (`slept_seconds`) and a message. If you stop a playbook with **Kill Playbook** while it is waiting at a wait node, the playbook ends and does not resume.
+:::
 
 ### View executions of a single playbook
 
