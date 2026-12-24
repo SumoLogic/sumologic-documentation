@@ -283,8 +283,8 @@ Existing playbooks are not affected by the wait node.
 #### How a wait node runs
 
 When the playbook reaches a wait node, it pauses. After the configured time passes, the playbook resumes automatically from the next node.
-* While the playbook waits, the node on the canvas shows a countdown of the remaining time.<br/><img src={useBaseUrl('img/cse/wait-note-countdown.png')} style={{border:'1px solid gray'}} alt="Add node button" width="800"/>
-* The node result on the playbook execution page shows how long the playbook waited (`slept_seconds`) and a message.<br/><img src={useBaseUrl('img/cse/wait-note-countdown-complete.png')} style={{border:'1px solid gray'}} alt="Add node button" width="800"/>
+* While the playbook waits, the node on the canvas shows a countdown of the remaining time.<br/><img src={useBaseUrl('img/cse/wait-node-countdown.png')} style={{border:'1px solid gray'}} alt="Wait node countdown on the playbook canvas" width="800"/>
+* The node result on the playbook execution page shows how long the playbook waited (`slept_seconds`) and a message.<br/><img src={useBaseUrl('img/cse/wait-node-countdown-complete.png')} style={{border:'1px solid gray'}} alt="Wait node execution result showing how long the playbook waited" width="800"/>
 * The wait time is a minimum. The playbook pauses for at least the configured time and resumes shortly after it elapses. The exact moment can vary slightly.
 * A wait node pauses only the branch it is on. Other branches of the playbook keep running.
 * If you stop a running playbook while it is waiting, the playbook ends and does not resume. See [Playbook executions](/docs/platform-services/automation-service/playbooks/troubleshoot-playbooks/#playbook-executions).
