@@ -125,7 +125,7 @@ To access the **Account Overview** tab:
 
 [Data Tiers](/docs/manage/partitions/data-tiers) are available with Enterprise Suite packages, allowing you to optimize analytics by segmenting data into Continuous, Frequent, and Infrequent tiers. For more details, contact your Sumo Logic account manager.  
 
-<img src={useBaseUrl('/img/manage/account/account-usage-fields.png')} alt="account-overview-credits" style={{border:'1px solid gray'}} width="800"/>  
+<img src={useBaseUrl('/img/manage/account/account-overview-platform-credits.png')} alt="Platform Credits view in Account Overview showing core credit usage, usage forecast, and details of credit usage" style={{border:'1px solid gray'}} width="800"/>  
 
 
 ### Key features  
@@ -219,7 +219,7 @@ DojoAI credit visibility in **Account Overview** is available for single org use
 
 If DojoAI Credits is enabled for your organization, the **Dojo AI Credits** and **Platform Credits** buttons appear above the credit panels. Click **Dojo AI Credits** to view DojoAI credit usage, and click **Platform Credits** to return to your platform credit usage.
 
-<img src={useBaseUrl('img/manage/account/dojo-ai-credits-usage.png')} alt="Dojo AI Credits view in Account Overview showing credit usage for the current cycle and a chart of AI agent usage by day" style={{border:'1px solid gray'}} width="800"/>
+<img src={useBaseUrl('img/manage/account/dojo-ai-credits-usage.png')} alt="DojoAI Credits view in Account Overview showing credit usage for the current cycle and a chart of AI agent usage by day" style={{border:'1px solid gray'}} width="800"/>
 
 #### Dojo Credit Usage panel
 
@@ -235,8 +235,8 @@ If you use more credits than your monthly allotment, agents keep running and the
 
 This panel shows how the agents used your credits in the selected period:
 
-* **AI Agents**. Select or clear agents to show them in the chart. Mobot, SOC, and RCA appear in this list.
-* **Usage table**. Lists Mobot, SOC, and RCA. For each selected agent, shows credits used, percentage of credits used, units (for example, prompts), and the week-over-week change in usage.
+* **AI Agents**. Select or clear agents to show them in the chart. The list includes **SOC Analyst Agent**, **Mobot Prompts**, and **RCA Investigation**.
+* **Usage table**. For each agent, shows credits used, percentage of credits used, units (such as prompts or investigations), and the week-over-week change in usage.
 * **Credit baseline**. The dotted line on the chart. It shows the average number of credits you can use per day, week, or month, based on your contract.
 * **View By**. Change the chart interval, such as day.
 * **Column**. Change the chart type.
