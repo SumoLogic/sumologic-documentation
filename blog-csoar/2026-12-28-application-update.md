@@ -1,5 +1,5 @@
 ---
-title: January 12, 2027 - Application Update
+title: December 28, 2026 - Application Update
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
@@ -10,10 +10,6 @@ keywords:
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
-
-## December release
-
-The following updates were made in December 2026.
 
 ### Playbooks
 
