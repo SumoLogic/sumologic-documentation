@@ -55,6 +55,7 @@ See the following sections to learn how to add the following node types:
    * [**Task**](#add-a-task-node-to-a-playbook). Assign a task to an individual.
    * [**User Choice**](#add-a-user-choice-node-to-a-playbook). Pause playbook execution until a user selects an option.
    * [**Filter**](#add-a-filter-node-to-a-playbook). Filter results from the preceding action.
+   * [**Wait**](#add-a-wait-node-to-a-playbook). Pause playbook execution for a set amount of time, then continue automatically.
 
 ### Add an action node to a playbook
 
@@ -248,6 +249,55 @@ A filter node filters results from the preceding action based on the condition y
    <CartesianProduct/>
    :::
 1. Click **Create**.
+
+### Add a wait node to a playbook
+
+A wait node pauses the playbook for a set amount of time, then continues with the next node. Use a wait node when a step needs time to finish before the playbook moves on. For example:
+* **Data is not ready yet.** Logs may not be indexed, or enrichment and triage results may not be populated, when the playbook reaches the next node.
+* **Rate limits.** Space out calls to a third-party service that limits how often it can be called.
+* **Settling time.** Give a system time to finish an action, such as isolating a host or applying a policy, before you check the result.
+* **Score calculation.** Allow time for a confidence or risk score to be calculated before the playbook acts on it.
+
+To add a wait node to a playbook:
+1. Either [create a new playbook](#create-a-new-playbook) as described above, or edit an existing playbook.
+1. Hover your mouse over the node after which you want the pause and click the **+** button that appears. <br/><img src={useBaseUrl('img/platform-services/automation-service/add-node-button.png')} style={{border:'1px solid gray'}} alt="Add node button" width="200"/><br/>
+1. The **Add node** dialog displays.<br/><img src={useBaseUrl('img/cse/automations-add-node.png')} style={{border:'1px solid gray'}} alt="Add node" width="400"/>
+1. Select **Wait**. The wait node configuration dialog displays.
+1. Configure the wait time:
+   * **Duration**. Enter a whole number.
+   * **Unit**. Select **seconds** or **minutes**.
+
+   The total wait time needs to be between 1 second and 15 minutes. The save button is disabled until the duration is valid.
+1. Save the node.
+1. Connect the wait node to the next node, as you would with any other node.
+1. Save and publish the playbook.
+
+<!-- TODO (DOCS-2089): Add a screenshot of the wait node configuration dialog from the release-ready UI, and confirm the field and button labels in the steps above. -->
+
+:::note
+Existing playbooks are not affected by the wait node.
+:::
+
+#### How a wait node runs
+
+When the playbook reaches a wait node, it pauses. After the configured time passes, the playbook resumes automatically from the next node.
+* While the playbook waits, the node on the canvas shows a countdown of the remaining time.
+* The node result on the playbook execution page shows how long the playbook waited (`slept_seconds`) and a message.
+* The wait time is a minimum. The playbook pauses for at least the configured time and resumes shortly after it elapses. The exact moment can vary slightly.
+* A wait node pauses only the branch it is on. Other branches of the playbook keep running.
+* If you stop a running playbook while it is waiting, the playbook ends and does not resume. See [Playbook executions](/docs/platform-services/automation-service/playbooks/troubleshoot-playbooks/#playbook-executions).
+
+#### Wait node examples
+
+* **Wait for enrichment to finish.** A playbook sends an IP address to a reputation service that populates its results slowly. Add a wait node of 30 seconds after the enrichment action and before the condition node that evaluates the score, so the condition node has results to evaluate.
+* **Give a containment action time to take effect.** A playbook isolates a host, then checks whether the host is still reachable. Add a wait node of 2 minutes between the containment action and the check, so the check runs after the isolation has been applied.
+
+#### Wait node restrictions
+
+* The duration needs to be between 1 second and 15 minutes.
+* You cannot place two wait nodes back to back. When you add a node after a wait node, **Wait** is not in the node list, and the editor does not let you connect one wait node directly to another. If a playbook with consecutive wait nodes is saved or published by another route, it fails with the error "Consecutive sleep nodes are not allowed."
+* Each wait node that runs counts as one action against your organization's [actions limit](/docs/platform-services/automation-service/about-automation-service/#actions-limit).
+* A wait node pauses for a fixed duration only. It cannot wait for a condition or a time of day. To pause until a person responds, use a [user choice node](#add-a-user-choice-node-to-a-playbook).
 
 ## Action types
 
