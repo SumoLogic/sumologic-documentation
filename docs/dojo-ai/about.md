@@ -230,7 +230,17 @@ Sumo Logic records DojoAI credit usage as `AICreditUsageInfo` events. Each event
 :::
 
 
-<!-- TODO DOCS-2086: Add the validated sample query here once Purav Kansara confirms it against live AICreditUsageInfo events in prod. Do not publish an unvalidated query. -->
+##### Sample query
+
+Use the following query to return the highest `percentageused` value for each organization, along with its credit totals:
+
+```sql
+_index="sumologic_system_events"
+| where (eventname = "AICreditUsageInfo")
+| max(percentageused) as percentageused by orgid,totalcredits,creditsused,creditsremaining
+```
+
+The query filters the System Event Index for `AICreditUsageInfo` events and groups the results by `orgid`, `totalcredits`, `creditsused`, and `creditsremaining`. Use the `percentageused` column as the trigger condition for a monitor or scheduled search.
 
 ##### Set up an alert
 
