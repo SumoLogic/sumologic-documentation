@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 ***Version: 1.6.0  
 Updated: December 29, 2026***
 
-Interact with filters, mail messages, and attachments in Google Mail.
+Interact with filters, mail messages, and attachments in [Google Mail](https://developers.google.com/workspace/gmail/api/guides).
 
 ## Actions
 
