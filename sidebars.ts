@@ -3438,6 +3438,7 @@ integrations: [
         'api/metrics-transformation-rules',
         'api/monitors-management',
         'api/muting-schedules',
+        'api/oauth-management',
         'api/organizations-management',
         'api/parsers-library-management',
         'api/partition-management',

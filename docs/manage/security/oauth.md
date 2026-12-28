@@ -17,6 +17,8 @@ Sumo Logic supports two OAuth 2.0 authentication flows:
 | [Authorization Code](#authorization-code-flow) | User-facing applications with browser-based login | Simple (UI-based) | Automatic |
 | [Client Credentials](#client-credentials-flow) | Service-to-service authentication, automated workflows | Moderate (API-based) | Manual or automatic |
 
+To manage OAuth clients, scopes, and consents programmatically, see the [OAuth Management APIs (Public Preview)](/docs/api/oauth-management).
+
 
 ## Prerequisites
 

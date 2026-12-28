@@ -14,6 +14,7 @@ keywords:
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
 
 This is the editorial style guide for Sumo Logic documentation. Use it to keep docs consistent in voice, tone, terminology, and formatting, whether you're on the Docs Team or contributing from outside.
 
@@ -238,11 +239,11 @@ Links to training courses, certifications, and micro lessons.
 
 When readers need a specific role capability, role, or content permission to use a feature, state it in an `:::info` admonition titled `Required permissions`. Use this exact type and title, so that readers can spot access requirements on any page.
 
-```markdown
-:::info Required permissions
+<CodeBlock language="markdown">
+  {`:::info Required permissions
 To export search results, you need a [role](/docs/manage/users-roles) that grants you the **Download Search Results** capability.
-:::
-```
+:::`}
+</CodeBlock>
 
 Place the callout before the steps or content that need the permission. Keep unrelated information outside of it.
 
