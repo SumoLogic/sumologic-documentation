@@ -29,7 +29,7 @@ The agent has the following skills:
 
 - **Performance**
   - **Query optimization**. Identifies inefficient, resource-heavy searches and suggests rewritten queries for faster results and lower compute load.
-  - **Dashboard layout optimization**. Highlights slow-loading or bloated dashboards and provides structural fixes to speed up page load times during critical investigations.
+  - **Dashboard layout optimization**. Highlights slow-loading or bloated dashboards and provides structural fixes to speed up page load times during critical investigations. Learn more about [dashboard layout optimization](/docs/dojo-ai/dashboard-layout-optimization).
 - **Reliability**
   - **Data source gaps**. Scans your telemetry environment to pinpoint missing sources, ensuring complete observability across critical infrastructure and services.
 

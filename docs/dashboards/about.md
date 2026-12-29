@@ -34,6 +34,10 @@ Show logs and metrics together in one panel. Learn how to [overlay logs and metr
 
 Use [template variables](/docs/dashboards/filter-template-variables/) across log and metric panels to control exactly what is inserted into your queries. They give you greater control over filter values, data type, and acceptable input.
 
+### Optimize dashboard layout with DojoAI
+
+DojoAI can flag slow-loading dashboards and recommend layout changes that speed up page load times. You can preview, accept, or reject a recommendation without leaving the dashboard. Learn more about [dashboard layout optimization](/docs/dojo-ai/dashboard-layout-optimization).
+
 ### Build panels inside a dashboard
 
 Build panels directly in a dashboard instead of adding them from the Search or Metrics pages.
