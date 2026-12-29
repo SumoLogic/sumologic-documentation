@@ -202,13 +202,13 @@ Log searches that Mobot runs on your behalf are also tracked in the [Search Audi
 
 ### DojoAI Credits
 
-DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usage. It replaces per-user daily prompt limits. Mobot prompts and SOC Analyst Agent investigated insights draw from the pool.
+DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usage. It replaces per-user daily prompt limits. Mobot prompts, SOC Analyst Agent investigated insights, and Root Cause Agent investigations draw from the pool.
 
 * **Alerts**. You're notified when usage reaches 80%, 90%, and 100% of the pool.
 * **Overage**. Agents keep running if you exceed the monthly allocation.
 * **Daily free prompts**. You can keep the daily free Mobot prompts instead of using a credit pool.
 
-To size a credit pool, contact your Sumo Logic account team.
+To size a credit pool, contact your Sumo Logic account team. To monitor usage by agent, see [DojoAI credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#dojoai-credits) in **Account Overview** (single-organization Credits accounts only).
 
 ## Common AI terms
 
