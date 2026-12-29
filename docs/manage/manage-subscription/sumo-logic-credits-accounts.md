@@ -214,7 +214,7 @@ If you purchase additional credits mid-subscription at a different burn rate, Su
 The **Account Overview** tab shows your [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits) usage next to your platform credit usage, so you can see how much of your monthly DojoAI credit allotment each agent uses.
 
 :::note
-DojoAI credit visibility in **Account Overview** is available for single org users only. Support for multi-org accounts will follow in a later release.
+DojoAI credit visibility in **Account Overview** is available for single-organization accounts only.
 :::
 
 If DojoAI Credits is enabled for your organization, the **Dojo AI Credits** and **Platform Credits** buttons appear above the credit panels. Click **Dojo AI Credits** to view DojoAI credit usage, and click **Platform Credits** to return to your platform credit usage.
@@ -227,7 +227,7 @@ This panel shows your credit-cycle details:
 
 * **Credits used this cycle**. Credits used and the percentage of your allotment used, with the start and end dates of the current cycle. A cycle is a 30-day credit period. It is monthly, but it can start on any date, not only the first day of the month.
 * **Credits remaining**. Credits left in the cycle and the percentage remaining. The total credits in your allotment appear at the right end of the bar.
-* **Credits reset date**. The date your credits reset for the next cycle.
+* **Credits reset on**. The date your credits reset for the next cycle.
 
 If you use more credits than your monthly allotment, agents keep running and the extra usage counts as overage.
 
@@ -239,5 +239,6 @@ This panel shows how the agents used your credits in the selected period:
 * **Usage table**. For each agent, shows credits used, percentage of credits used, units (such as prompts or investigations), and the week-over-week change in usage.
 * **Credit baseline**. The dotted line on the chart. It shows the average number of credits you can use per day, week, or month, based on your contract.
 * **View By**. Change the chart interval, such as day.
-* **Column**. Change the chart type.
+* **Date range picker**. Select the period shown in the chart and usage table.
+* **Column**. Select the chart type from this dropdown.
 * **Download Report**. Download DojoAI credit usage across agents.
