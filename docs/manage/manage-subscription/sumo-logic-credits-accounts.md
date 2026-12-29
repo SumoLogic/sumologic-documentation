@@ -211,7 +211,7 @@ If you purchase additional credits mid-subscription at a different burn rate, Su
 
 ### DojoAI credits
 
-The **Account Overview** tab shows your [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits) usage next to your platform credit usage, so you can see how much of your monthly DojoAI credit allotment each agent uses.
+The **Account Overview** tab shows your [DojoAI Credits](/docs/dojo-ai/about/#dojoai-credits) usage next to your platform credit usage, so you can see how much of your DojoAI credit allotment each agent uses.
 
 :::note
 DojoAI credit visibility in **Account Overview** is available for single-organization accounts only.
@@ -225,11 +225,11 @@ If DojoAI Credits is enabled for your organization, the **Dojo AI Credits** and 
 
 This panel shows your credit-cycle details:
 
-* **Credits used this cycle**. Credits used and the percentage of your allotment used, with the start and end dates of the current cycle. A cycle is a 30-day credit period. It is monthly, but it can start on any date, not only the first day of the month.
+* **Credits used this cycle**. Credits used and the percentage of your allotment used, with the start and end dates of the current cycle. A cycle is a 30-day credit period that can start on any date. It is configurable based on your requirements.
 * **Credits remaining**. Credits left in the cycle and the percentage remaining. The total credits in your allotment appear at the right end of the bar.
 * **Credits reset on**. The date your credits reset for the next cycle.
 
-If you use more credits than your monthly allotment, agents keep running and the extra usage counts as overage.
+If you use more credits than your allotment, agents keep running and the extra usage counts as overage.
 
 #### Details of AI Agent Usage panel
 
@@ -237,7 +237,6 @@ This panel shows how the agents used your credits in the selected period:
 
 * **AI Agents**. Select or clear agents to show them in the chart. The list includes **SOC Analyst Agent**, **Mobot Prompts**, and **RCA Investigation**.
 * **Usage table**. For each agent, shows credits used, percentage of credits used, units (such as prompts or investigations), and the week-over-week change in usage.
-* **Credit baseline**. The dotted line on the chart. It shows the average number of credits you can use per day, week, or month, based on your contract.
 * **View By**. Change the chart interval, such as day.
 * **Date range picker**. Select the period shown in the chart and usage table.
 * **Column**. Select the chart type from this dropdown.
