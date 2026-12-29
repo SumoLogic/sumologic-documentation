@@ -212,7 +212,7 @@ To size a credit pool, contact your Sumo Logic account team. To monitor usage by
 
 ### Monitor DojoAI credit usage
 
-Besides the built-in notifications, DojoAI does not include an alert with thresholds you choose. To get notified at your own thresholds, create a [monitor](/docs/alerts/monitors/create-monitor/) or a [scheduled search](/docs/alerts/scheduled-searches/schedule-search/) on the DojoAI credit usage events in the [System Event Index](/docs/manage/security/audit-indexes/system-event-index/).
+Besides the built-in notifications, DojoAI does not include an alert with thresholds you choose. To get notified at your own thresholds, create a [monitor](/docs/alerts/monitors/create-monitor/) or a [scheduled search](/docs/alerts/scheduled-searches/schedule-search/) on the DojoAI credit usage events in the [System Event Index](/docs/manage/security/audit-indexes/system-event-index/). To view usage by agent instead, see [DojoAI credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#dojoai-credits) in **Account Overview**.
 
 #### DojoAI credit usage events
 
