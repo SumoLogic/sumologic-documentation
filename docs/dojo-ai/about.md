@@ -204,11 +204,55 @@ Log searches that Mobot runs on your behalf are also tracked in the [Search Audi
 
 DojoAI Credits is a shared, organization-wide monthly credit pool for DojoAI usage. It replaces per-user daily prompt limits. Mobot prompts, SOC Analyst Agent investigated insights, and Root Cause Agent investigations draw from the pool.
 
-* **Alerts**. You're notified when usage reaches 80%, 90%, and 100% of the pool.
+* **Alerts**. You're notified when usage reaches 80%, 90%, and 100% of the pool. To set your own thresholds, see [Monitor DojoAI credit usage](#monitor-dojoai-credit-usage).
 * **Overage**. Agents keep running if you exceed the monthly allocation.
 * **Daily free prompts**. You can keep the daily free Mobot prompts instead of using a credit pool.
 
 To size a credit pool, contact your Sumo Logic account team. To monitor usage by agent, see [DojoAI credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#dojoai-credits) in **Account Overview** (single-organization Credits accounts only).
+
+### Monitor DojoAI credit usage
+
+Besides the built-in notifications, DojoAI does not include an alert with thresholds you choose. To get notified at your own thresholds, create a [monitor](/docs/alerts/monitors/create-monitor/) or a [scheduled search](/docs/alerts/scheduled-searches/schedule-search/) on the DojoAI credit usage events in the [System Event Index](/docs/manage/security/audit-indexes/system-event-index/). To view usage by agent instead, see [DojoAI credits](/docs/manage/manage-subscription/sumo-logic-credits-accounts/#dojoai-credits) in **Account Overview**.
+
+#### DojoAI credit usage events
+
+Sumo Logic records DojoAI credit usage as `AICreditUsageInfo` events. Each event includes the following fields:
+
+* `orgid`. Your organization ID.
+* `totalcredits`. The total credits in the current DojoAI credit cycle.
+* `creditsused`. The credits used so far in the current credit cycle.
+* `creditsremaining`. The credits left in the current credit cycle.
+* `percentageused`. The percentage of credits used in the current credit cycle.
+
+:::note
+- `percentageused` resets to 0 at the start of each DojoAI credit cycle, which is 30 days by default.
+- `AICreditUsageInfo` is a separate event from `CreditUsageInfo`, which tracks Platform credit usage. Existing credit usage monitors do not trigger on DojoAI usage, and you do not need to change them.
+:::
+
+#### Sample query
+
+Use the following query to return the highest `percentageused` value for each organization, along with its credit totals:
+
+```sql
+_index="sumologic_system_events"
+| where (eventname = "AICreditUsageInfo")
+| max(percentageused) as percentageused by orgid,totalcredits,creditsused,creditsremaining
+```
+
+The query filters the System Event Index for `AICreditUsageInfo` events and groups the results by `orgid`, `totalcredits`, `creditsused`, and `creditsremaining`. Use the `percentageused` column as the trigger condition for a monitor or scheduled search.
+
+#### Set up an alert
+
+Choose the option that fits how you want to be notified.
+
+* **Monitor**. Use a monitor to send a Warning or Critical alert to channels such as email, Slack, or a webhook. Create a [monitor](/docs/alerts/monitors/create-monitor/) with the sample query, and set the trigger condition on `percentageused`. For example, send a Warning at 80 and a Critical at 90.
+* **Scheduled search**. Use a scheduled search to run the query on a schedule and send the results to an email address or a webhook. [Schedule the search](/docs/alerts/scheduled-searches/schedule-search/) and set the alert condition on `percentageused`.
+
+Change the following values to fit your needs:
+
+* **Threshold**. The `percentageused` value that triggers the alert.
+* **Time range and frequency**. How far back the search looks and how often it runs. `percentageused` is cumulative within a credit cycle, so a short time range is enough for a monitor, which supports up to 24 hours. For a scheduled search, use a time range that covers your credit cycle.
+* **Notification channel**. Where Sumo Logic sends the alert.
 
 ## Common AI terms
 

@@ -58,6 +58,8 @@ _index=sumologic_system_events _sourceCategory=alerts
 | [Monitors](/docs/alerts/monitors) | `monitors` |
 | [Tracing Ingest](/docs/apm/traces/tracing-ingest) | `tracingIngest` |
 
+The System Event Index also records DojoAI credit usage as `AICreditUsageInfo` events. To get notified as your usage grows, see [Monitor DojoAI credit usage](/docs/dojo-ai/about/#monitor-dojoai-credit-usage).
+
 When performing create, update, and delete requests through Sumo Logic APIs, you can find the API accessID within the operator field of your related System Event Index messages.
 
 ## Metadata assignment
