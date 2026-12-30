@@ -5,15 +5,10 @@ resource "sumologic_cloud_to_cloud_source" "1password_source" {
   }
   config = jsonencode({
     "name" : "1Pass",
-    "base_url" : "events.1password.com",
-    "supported_apis" : [
-      "itemUsage",
-      "sign-in"
-    ],
-    "api_token" : "********",
-    "fields" : {
-      "_siemForward" : true
-    }
+    "requestEndpoint" : "api.1password.com",
+    "clientId" : "<oauth-client-id>",
+    "clientSecret" : "********",
+    "pollingIntervalAuditEventsMin" : 5
   })
 
 }
