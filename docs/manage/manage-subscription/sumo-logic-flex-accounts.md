@@ -57,11 +57,11 @@ For details on upgrading to an Essentials plan or higher, see [Upgrade a Sumo Lo
 
 Enterprise Suite Flex accounts are optimized to address the most advanced data insight challenges. Enterprise Suite accounts include all of Sumo Logic’s industry-leading capabilities.
 
-[Ingest Budgets](/docs/manage/ingestion-volume/ingest-budgets), which are only available for Enterprise Suite Flex accounts, control the capacity of daily log ingestion volume sent to Sumo Logic from collectors. For tips on how to monitor and limit the data you're sending to Sumo Logic, see [Log Ingestion](/docs/manage/ingestion-volume/log-ingestion/).
+[Ingest Budgets](/docs/manage/ingestion-volume/ingest-budgets), which are available for Essentials and Enterprise Suite Flex accounts, control the capacity of daily log ingestion volume sent to Sumo Logic from collectors. For tips on how to monitor and limit the data you're sending to Sumo Logic, see [Log Ingestion](/docs/manage/ingestion-volume/log-ingestion/).
 
-## How do features compare by plan type?​
+## How do features compare by plan type?
 
-For current Essentials and Enterprise Suite features and limits, see the feature comparison on the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
+For current Essentials and Enterprise Suite features and limits, see the feature comparison on the [Sumo Logic pricing page](https://www.sumologic.com/pricing). The pricing page does not cover Free or Trial accounts. See the [Free](#free) and [Trial](#trial) sections for their details.
 
 ## Account overview
 

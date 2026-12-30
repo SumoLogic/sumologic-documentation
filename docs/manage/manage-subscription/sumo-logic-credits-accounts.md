@@ -69,10 +69,10 @@ Enterprise Security accounts include advanced security capabilities. Enterprise
 
 Enterprise Suite accounts are optimized to address the most advanced data insight challenges. Enterprise Suite accounts include all of Sumo Logic’s industry-leading capabilities including Sumo Logic’s Tiered Analytics.
 
-## Legacy Credits features by plan type
+## Credits features by plan type
 
 :::note
-The following table is a reference for legacy Credits packaging, including plans such as Enterprise Operations and Enterprise Security. For the most current packaging and features for Essentials and Enterprise Suite, see the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
+The following table is a reference for Credits packaging, including plans such as Enterprise Operations and Enterprise Security. For the most current packaging and features for Essentials and Enterprise Suite, see the [Sumo Logic pricing page](https://www.sumologic.com/pricing).
 :::
 
 | Feature | Free | Trial | Essentials | Enterprise Operations | Enterprise Security | Enterprise Suite |
