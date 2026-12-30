@@ -63,6 +63,23 @@ Enterprise Suite Flex accounts are optimized to address the most advanced data i
 
 For current Essentials and Enterprise Suite features and limits, see the feature comparison on the [Sumo Logic pricing page](https://www.sumologic.com/pricing). The pricing page does not cover Free or Trial accounts. See the [Free](#free) and [Trial](#trial) sections for their details.
 
+The pricing page does not itemize the following features. This table lists their availability by Flex plan type.
+
+| Feature | Free | Trial | Essentials | Enterprise Suite Flex |
+|:--|:--|:--|:--|:--|
+| Anomaly Rules |  |  |  | &#10003; |
+| Audit Index | &#10003; | &#10003; | &#10003; | &#10003; |
+| Cloud Infrastructure Security |  | &#10003; |  | &#10003; |
+| Collector Management API | &#10003; | &#10003; | &#10003; | &#10003; |
+| Data Forwarding |  | &#10003; | &#10003; | &#10003; |
+| Data Volume Index |  | &#10003; | &#10003; | &#10003; |
+| Field Extraction | &#10003; | &#10003; | &#10003; | &#10003; |
+| Organization Usage Limits | &#10003; | &#10003; | &#10003; | &#10003; |
+| Partitions | &#10003; | &#10003; | &#10003; | &#10003; |
+| Scan Budget |  |  |  | &#10003; |
+| Scheduled Views | &#10003; | &#10003; | &#10003; | &#10003; |
+| User and Role APIs | &#10003; | &#10003; | &#10003; | &#10003; |
+
 ## Account overview
 
 :::info Required permissions
