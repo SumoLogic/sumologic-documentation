@@ -214,9 +214,9 @@ If you investigate an insight by conversing with the SOC Analyst Agent or the Ro
 
 You manage SOC Analyst Agent settings in [Dojo Studio](/docs/dojo-ai/dojo-studio/). Select **DojoAI** > **Studio** > **SOC Analyst Agent** > **Settings**. You can configure the following.
 
-* **Tasks**. Add a task to give the agent extra instructions when it triages an insight, or set a trigger that controls which insights start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/dojo-studio/#add-a-task).
-* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/dojo-studio/#skills).
-* **Instructions and knowledge**. Tell the agent how your team works and give it reference material. Learn more about [instructions](/docs/dojo-ai/dojo-studio/#instructions) and [knowledge](/docs/dojo-ai/dojo-studio/#knowledge).
+* **Tasks**. Add a task to give the agent extra instructions when it triages an insight, or set a trigger that controls which insights start an automatic investigation. Learn how to [add a task](/docs/dojo-ai/configure-agents/tasks#add-a-task).
+* **Skills**. Add custom skills, which are procedures the agent uses when they are relevant to an investigation. Learn more about [skills](/docs/dojo-ai/configure-agents/skills).
+* **Instructions and knowledge**. Tell the agent how your team works and give it reference material. Learn more about [instructions](/docs/dojo-ai/configure-agents/instructions) and [knowledge](/docs/dojo-ai/configure-agents/knowledge).
 * **Volume and overage**. Control how many insights the agent investigates.
 
 For details, see [SOC Analyst settings in Dojo Studio](/docs/dojo-ai/dojo-studio/#soc-analyst-settings-in-dojo-studio).
@@ -245,7 +245,7 @@ Yes. Analysts can override verdicts and flag feedback within the UI. These actio
 
 ### Does the agent learn from past investigations?
 
-Yes, through memories and knowledge. The SOC Analyst Agent does not retrain its model, but it starts learning automatically from its runs and feedback with [Memory](/docs/dojo-ai/dojo-studio#memories). To turn Memory on or off, go to **DojoAI** > **Studio** > **SOC Analyst Agent** > **General**. Administrators can also give the agent persistent [Agent Knowledge](/docs/dojo-ai/dojo-studio#knowledge) about your environment, operational workflows, and past incidents, and the agent applies that knowledge to every investigation until someone updates or removes it.
+Yes, through memories and knowledge. The SOC Analyst Agent does not retrain its model, but it starts learning automatically from its runs and feedback with [Memory](/docs/dojo-ai/configure-agents/memories). To turn Memory on or off, go to **DojoAI** > **Studio** > **SOC Analyst Agent** > **General**. Administrators can also give the agent persistent [Agent Knowledge](/docs/dojo-ai/configure-agents/knowledge) about your environment, operational workflows, and past incidents, and the agent applies that knowledge to every investigation until someone updates or removes it.
 
 ### How does investigation rate limiting work?
 
@@ -328,7 +328,7 @@ Cloud SIEM groups related signals for the same entity into insights, so analysts
 ## Additional resources
 
 * [Sumo Logic | DojoAI](https://www.sumologic.com/solutions/dojo-ai). Learn about DojoAI, Sumo Logic's multi-agent AI platform, and the other specialized agents alongside the SOC Analyst Agent.
-* [Agent Knowledge for SOC Analyst Agent](/docs/dojo-ai/dojo-studio#knowledge). Teach SOC Analyst Agent your environment, operational workflows, and past incidents so its investigations reflect how your team works.
+* [Agent Knowledge for SOC Analyst Agent](/docs/dojo-ai/configure-agents/knowledge). Teach SOC Analyst Agent your environment, operational workflows, and past incidents so its investigations reflect how your team works.
 * [Value Overview](/docs/manage/manage-subscription/value-overview). See the estimated time the agent saves your team.
 * [AI and Machine Learning with Sumo Logic](/docs/dojo-ai). See how the SOC Analyst Agent fits alongside Mobot, the Sumo Logic MCP server, and Sumo Logic's classical machine learning capabilities.
 * [The SOC Analyst Agent: Bring an agentic approach to work with your SOC team](https://www.sumologic.com/blog/soc-analyst-agent-for-soc-team)
