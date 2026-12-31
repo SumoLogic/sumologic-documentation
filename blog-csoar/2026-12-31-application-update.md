@@ -1,5 +1,5 @@
 ---
-title: December 28, 2026 - Application Update
+title: December 31, 2026 - Application Update
 hide_table_of_contents: true
 image: https://assets-www.sumologic.com/company-logos/_800x418_crop_center-center_82_none/SumoLogic_Preview_600x600.jpg?mtime=1617040082
 keywords:
@@ -15,9 +15,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 #### Wait node
 
-You can now add a wait node to a playbook to pause execution for a set amount of time. Configure a duration in seconds or minutes, up to a maximum of 15 minutes. When the time passes, the playbook resumes automatically from the next node.
+You can now add a wait node to a playbook to pause execution for a set amount of time. Enter a wait time in minutes, seconds, or both, up to a maximum of 15 minutes. When the time passes, the playbook resumes automatically from the next node. [Learn more](/docs/platform-services/automation-service/playbooks/create-playbooks/#add-a-wait-node-to-a-playbook).
 * **Give actions time to finish**. Pause a playbook so enrichment, indexing, or containment actions can complete before the next step runs.
 * **See the wait in progress**. While a playbook waits, the node shows a countdown of the remaining time, and the execution results show how long the playbook waited.
 * **Stop a waiting playbook**. Stopping a playbook while it waits ends it. It does not resume.
-
-For details, see [Add a wait node to a playbook](/docs/platform-services/automation-service/playbooks/create-playbooks/#add-a-wait-node-to-a-playbook).

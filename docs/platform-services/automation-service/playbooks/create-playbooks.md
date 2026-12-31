@@ -263,18 +263,11 @@ To add a wait node to a playbook:
 1. Hover your mouse over the node after which you want the pause and click the **+** button that appears. <br/><img src={useBaseUrl('img/platform-services/automation-service/add-node-button.png')} style={{border:'1px solid gray'}} alt="Add node button" width="200"/><br/>
 1. The **Add node** dialog displays.<br/><img src={useBaseUrl('img/cse/automations-add-node.png')} style={{border:'1px solid gray'}} alt="Add node" width="250"/>
 1. Select **Wait**. The wait node configuration dialog displays.<br/><img src={useBaseUrl('img/cse/wait-node-configuration-dialog.png')} alt="Wait node configuration dialog" style={{border:'1px solid gray'}} width="500"/>
-1. Configure the wait time:
-   * **Duration**. Enter a whole number.
-   * **Unit**. Select **seconds** or **minutes**.
-   :::note
-   The total wait time needs to be between 1 second and 15 minutes. The save button is disabled until the duration is valid.
-   :::
+1. In **Wait time**, enter a value in **Minutes**, **Seconds**, or both. The total needs to be between 1 second and 15 minutes.
 1. **Save** the node.
 1. Connect the wait node to the next node, as you would with any other node.
-1. (Optional) Run a test to check a playbook before using it in an automation. See, [Test a playbook](/docs/platform-services/automation-service/playbooks/troubleshoot-playbooks/#test-a-playbook).
+1. (Optional) Run a test to check the playbook before using it in an automation. See [Test a playbook](/docs/platform-services/automation-service/playbooks/troubleshoot-playbooks/#test-a-playbook).
 1. Save and publish the playbook.
-
-<!-- TODO (DOCS-2089): Add a screenshot of the wait node configuration dialog from the release-ready UI, and confirm the field and button labels in the steps above. -->
 
 :::note
 Existing playbooks are not affected by the wait node.
@@ -284,7 +277,7 @@ Existing playbooks are not affected by the wait node.
 
 When the playbook reaches a wait node, it pauses. After the configured time passes, the playbook resumes automatically from the next node.
 * While the playbook waits, the node on the canvas shows a countdown of the remaining time.<br/><img src={useBaseUrl('img/cse/wait-node-countdown.png')} style={{border:'1px solid gray'}} alt="Wait node countdown on the playbook canvas" width="800"/>
-* The node result on the playbook execution page shows how long the playbook waited (`slept_seconds`) and a message.<br/><img src={useBaseUrl('img/cse/wait-node-countdown-complete.png')} style={{border:'1px solid gray'}} alt="Wait node execution result showing how long the playbook waited" width="800"/>
+* The node result on the playbook execution page shows how long the playbook waited (`slept_seconds`) and a message.
 * The wait time is a minimum. The playbook pauses for at least the configured time and resumes shortly after it elapses. The exact moment can vary slightly.
 * A wait node pauses only the branch it is on. Other branches of the playbook keep running.
 * If you stop a running playbook while it is waiting, the playbook ends and does not resume. See [Playbook executions](/docs/platform-services/automation-service/playbooks/troubleshoot-playbooks/#playbook-executions).
