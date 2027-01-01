@@ -75,11 +75,8 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 | Manage Share Dashboards Outside Organization | [Share a dashboard](/docs/dashboards/share-dashboard-outside-org/) with users who do not have Sumo Logic access. | `shareDashboardOutsideOrg` |
 | Manage Organization Settings | Configure concurrent session limits and the Data Access Level for Shared Dashboards security policy. | `manageOrgSettings` |
 |Change Data Access Level|Change the [data access level](/docs/dashboards/set-data-access-level/) of dashboards or scheduled searches. | `changeDataAccessLevel` |
-
-<!-- Private Preview features to be added to Security (DOCS-1615)
-| Manage Data Masking Rules | Create, update, enable, disable, or delete [data masking rules](/docs/manage/data-masking). (Private Preview) | `manageDataMaskingRules` |
-| View Unmasked Data | View log data in its original, unmasked form when [data masking rules](/docs/manage/data-masking) are active. Users without this capability see masked data. (Private Preview) | `viewUnmaskedData` |
--->
+| Manage Data Masking Rules | Create, update, enable, disable, or delete [data masking rules](/docs/manage/data-masking). | `manageDataMaskingRules` |
+| View Unmasked Data | View log data in its original, unmasked form when [data masking rules](/docs/manage/data-masking) are active. Users without this capability see masked data. | `viewUnmaskedData` |
 
 ## Dashboards
 
@@ -169,14 +166,6 @@ If you use the [createRoleV2 API](https://api.sumologic.com/docs/#operation/crea
 | :-- | :-- | :-- |
 | Manage Macros | Manage [macros](/docs/manage/macro/). |  |
 
-
-<!-- beta feature
-## Data Masking
-
-| Capability | Description | <ApiCreateRole/> |
-| :-- | :-- | :-- |
-| View Unmasked Data | ? | ? |
--->
 
 ## Organizations
 
