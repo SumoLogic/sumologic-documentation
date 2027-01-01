@@ -1617,6 +1617,14 @@ html[data-theme='dark'] .card:hover {
   max-width: var(--ifm-container-width);
 }
 
+// Docs pages: use the full width next to the sidebar instead of the 1140px
+// centered cap above, which leaves a blank band on wide screens.
+[class*='docMainContainer'] > .container {
+  max-width: 100%;
+  margin: 0;
+  padding-left: 3rem; // breathing room between the sidebar and the article
+}
+
 .container-landpage, .container-reverse {
   padding: 1rem;
   margin: 3%;
