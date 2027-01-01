@@ -1,13 +1,15 @@
 ---
-id: intro-to-apis
-title: Introduction to Sumo Logic APIs
-sidebar_label: Intro to APIs
+id: api-tutorial
+title: Sumo Logic API Tutorial for Beginners
+sidebar_label: Beginner tutorial
 description: Learn how to get started with the Sumo Logic APIs
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/operations/advanced-certificates.png')} alt="Advanced Certificates icon" width="50"/>
+
+This is a step-by-step tutorial. To look up endpoints, authentication methods, status codes, or rate limits, see [Authentication and Endpoints](/docs/api/about-apis/authentication-and-endpoints).
 
 Sumo Logic has a host of useful APIs across all products that let you access data and perform actions without using the Sumo Logic UI. API calls can be used for to gather data, automate processes, and create custom reports.
 
@@ -21,32 +23,15 @@ In this article, you'll learn how to:
 
 ## Create an access key
 
-To use the Sumo Logic APIs you need a [Sumo Logic access ID and access key](/docs/manage/security/access-keys/).
+To use the Sumo Logic APIs, you need an access ID and access key. Create a personal access key by following [From the Personal Access Keys tab](/docs/manage/security/access-keys/#from-the-personal-access-keys-tab), then copy both the access ID and access key. You use them in the rest of this tutorial.
 
-:::info Required permissions
-To create an access key, you need to log in to the main Sumo Logic web interface with a Sumo Logic user account that has the [Create Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities/#security).
-:::
-
-In this section, we'll walk you through creating a personal access key that you can use to access the API in the subsequent sections.
-
-1. In the main Sumo Logic menu, select your user name and then **Preferences > Personal Access Keys**.
-1. On the **Personal Access Keys** tab, click **+Add Access Key** in the upper right.<br/><img src={useBaseUrl('img/api/create-access-key.png')} alt="Create access key" style={{border: '1px solid gray'}} width="800" /> 
-1. Fill in a name for the **Access Key** on the following window.<br/><img src={useBaseUrl('img/api/add-access-key-dialog.png')} alt="Add access key" style={{border: '1px solid gray'}} width="500" /><br/>Note that the access key has the same privileges as the user creating the key. In other words, if your user account is not able to access certain products or areas of functionality in the Sumo Logic web site, you are not be able to access those functions through the API either.<br/><br/>You can reduce the privileges available to the access key by using the **Scopes** section to select a subset of the user account privileges to grant to the access key for API use. To do so, click **Custom** and select the desired set of **View** and **Manage** privileges from the list of user permissions given.
-1. Click **Save** when finished.
-1. On the following popup screen after clicking **Save**, your access ID and access key are displayed. These will not be available again once this screen is closed, so make sure you copy both the ID and key to another text file for reference before closing the popup. If you miss copying either the access values, find your access key in the list, delete it, and then recreate it.<br/><img src={useBaseUrl('img/api/access-key-success.png')} alt="Access key success" style={{border: '1px solid gray'}} width="700" />  
-
-A user with the [Manage Access Keys role capability](/docs/manage/users-roles/roles/role-capabilities/#security) can create and manage access keys for other users in your organization. As an administrator, you can use the general **Access Keys** page instead of the **Personal Access Keys** page.
-
-1. [**New UI**](/docs/get-started/sumo-logic-ui/). In main Sumo Logic menu select **Administration**, then under **Account Security Settings** select **Access Keys**. You can also use the search bar at the top of the screen and enter **Access Keys**.<br/>[**Classic UI**](/docs/get-started/sumo-logic-ui-classic/). From the left menu, click **Administration > Security**, then select the **Access Keys** tab. 
-1. Click **+Add Access Key** in the upper right and create it using the same steps as above.
-
-As with the personal access key popup, any displayed ID/key will not be available again once the display screen is closed, so make sure you copy both the ID and key to another location for reference before closing the popup. If you miss copying either of the access values, find your access key in the list, delete it, and then recreate it.
+The access key can only do what your user account can do. If you cannot access a feature in Sumo Logic, you cannot access it through the API either.
 
 ## Making an API connection
 
 Once you have an access ID and key, we can start making API connections and see the type of data we can access. First you need to determine the proper API endpoint for your area of the world.
 
-Check [API Authentication, Endpoints, and Security](/docs/api/about-apis/getting-started) to find the proper endpoint URL to use. For instance, US users would use either `https://api.sumologic.com/api/` or `https://api.us2.sumologic.com/api/`.
+Check [API Authentication, Endpoints, and Limits](/docs/api/about-apis/authentication-and-endpoints) to find the proper endpoint URL to use. For instance, US users would use either `https://api.sumologic.com/api/` or `https://api.us2.sumologic.com/api/`.
 
 This article uses the standard US base URL for expediency, although if you are from a different area of the world, substitute your local base URL for `api.sumologic.com` in the example API calls throughout the following sections.
 
@@ -105,7 +90,7 @@ As you are learning how APIs work, we recommend setting up an API test program, 
 
 Optionally, you can download the OpenAPI Specification for the Sumo Logic API and import it to your API test application. This lets you view the full specification for all Sumo Logic APIs and run them directly from your testing tool.
 
-1. Select the API documentation URL for your deployment from the [Documentation](/docs/api/about-apis/getting-started/#documentation) section of the *API Authentication, Endpoints, and Security* article. For instance, US users would access either https://api.sumologic.com/docs/ or https://api.us2.sumologic.com/docs/. 
+1. Select the API documentation URL for your deployment from the [Documentation](/docs/api/about-apis/authentication-and-endpoints/#documentation) section of the *API Authentication, Endpoints, and Limits* article. For instance, US users would access either https://api.sumologic.com/docs/ or https://api.us2.sumologic.com/docs/.
 1. Click the **Download** button at the top of the page. <br/><img src={useBaseUrl('img/api/openapi-spec-download-button.png')} alt="Button to download Sumo Logic OpenAPI Specification" style={{border: '1px solid gray'}} width="600" />
 1. Import the downloaded file to your API test application. For example, to [import the file to Postman](https://learning.postman.com/docs/getting-started/importing-and-exporting/importing-data/), select **File > Import**.
 1. The imported specification appears. Select any API to run it.<br/><img src={useBaseUrl('img/api/imported-api.png')} alt="Imported API specification" style={{border: '1px solid gray'}} width="500" />
@@ -119,7 +104,7 @@ Retrieving system data and configuration is one of the most common use cases for
 
 Let's examine the GET example shown in the previous section, where we requested the list of all collectors in the organization through the URL `https://api.sumologic.com/api/v1/collectors`.
 
-(This article uses the standard US API URL for the examples. If you are in other areas of the world and want to perform these calls yourself, remember to substitute `api.sumologic.com` with [the URL appropriate for your region](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).)
+(This article uses the standard US API URL for the examples. If you are in other areas of the world and want to perform these calls yourself, remember to substitute `api.sumologic.com` with [the URL appropriate for your region](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).)
 
 <img src={useBaseUrl('img/api/collectors-api.png')} alt="Collectors API" style={{border: '1px solid gray'}} width="800" />  
 
@@ -187,6 +172,10 @@ Return values can be sorted by adding a `sortBy` parameter with a field name. (N
 
 `https://api.sumologic.com/api/v1/users?sortBy=lastName`
 
+Results sort in ascending order by default. To sort in descending order, add a minus sign (`-`) before the field name:
+
+`https://api.sumologic.com/api/v1/users?sortBy=-lastName`
+
 <img src={useBaseUrl('img/api/sort-by.png')} alt="Sort by parameter" style={{border: '1px solid gray'}} width="800" />
 
 You can search for entries that match specific values by including the field name and the value to search for as a query parameter. For instance, to search for the user entry for a specific email, you would use the URL:
@@ -195,7 +184,7 @@ You can search for entries that match specific values by including the field nam
 
 :::note
 * Not all fields in a data object are eligible to search for directly. See the [Sumo Logic API documentation](https://api.sumologic.com/docs/#section/Getting-Started/Filtering) for the fields that can be used for searching.
-* Search parameters need to use [proper HTML encoding for special characters](https://www.w3schools.com/tags/ref_urlencode.asp) including spaces. For instance, use `%20` to represent a space and `%2B` to represent a "+". 
+* Search parameters need to use [proper HTML encoding for special characters](https://www.w3schools.com/tags/ref_urlencode.asp) including spaces. For instance, use `%20` to represent a space and `%2B` to represent a "+".
 :::
 
 <img src={useBaseUrl('img/api/email.png')} alt="Email in API" style={{border: '1px solid gray'}} width="800" />
@@ -234,13 +223,13 @@ In the text editor, we can make one or more changes to the configuration (even i
 
 ### Understanding ETags and object integrity
 
-We're almost ready to change our collector configuration in the API. However, we are still missing one important piece of information. 
+We're almost ready to change our collector configuration in the API. However, we are still missing one important piece of information.
 
 Many modern APIs (including Sumo Logic) provide protection against multiple sources changing object configurations at the same time. It is possible that during the brief period of time between when we executed our GET command to retrieve the current collector configuration and when we execute our PUT command to change the configuration, some other source has used the API or the website to change the collector configuration in other ways. The Sumo Logic API is configured so that you need to guarantee that the collector configuration has not changed in the interim before it will allow any new changes to be accepted.
 
 We do this through a unique `ETag` value that is provided whenever an individual data object is retrieved using a GET command. The data object's ETag will change whenever the object configuration changes, so matching ETags between the GET and PUT commands ensures that the object has not changed in the interim.
 
-The ETag for a GET command in Postman can be found in the **Headers** section of the HTTP response, as shown in the screenshot below. If you are using other methods to make API calls, you need to access the ETag in the response object through code or script statements, or if you are using CLI commands you need to execute your GET command with the proper flags (such as `-v`) according to your CLI documentation to provide and view the ETag. 
+The ETag for a GET command in Postman can be found in the **Headers** section of the HTTP response, as shown in the screenshot below. If you are using other methods to make API calls, you need to access the ETag in the response object through code or script statements, or if you are using CLI commands you need to execute your GET command with the proper flags (such as `-v`) according to your CLI documentation to provide and view the ETag.
 
 For reference, copy the given ETag (including the double-quotes) to a separate text editor to use momentarily.
 
@@ -274,7 +263,7 @@ As an example let's look at creating a new user. We saw in an earlier section th
 
 As we've learned, we can use the same URL for multiple commands just by changing the verb. In this case, we will use the same URL to create a user, just with the POST verb instead.
 
-When we edited an existing data object, it was easiest to do a GET query and copy the exact format and fields in order to make modifications (and in addition we needed the GET ETag in order to get the system to accept our changes). 
+When we edited an existing data object, it was easiest to do a GET query and copy the exact format and fields in order to make modifications (and in addition we needed the GET ETag in order to get the system to accept our changes).
 
 When creating a new object we don't need to worry about object integrity, so ETags aren't necessary. Also, many fields in the user object (such as the ID, `createdAt`, `lastLoginTimestamp`, etc.) are created and managed by the system, and are not required (nor available) to be set by the operator. Thus when creating a new object, there are usually only a limited number of fields that need to be provided, with the system generating and updating the rest.
 

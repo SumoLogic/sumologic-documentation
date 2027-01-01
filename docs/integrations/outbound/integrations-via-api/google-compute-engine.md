@@ -33,7 +33,7 @@ Our Google Compute Engine integration supports two types of authentication: Serv
 ## Required AWS details from Sumo Logic
 
 To configure the Google Compute Engine integration using WIF authentication, you need the following AWS details from Sumo Logic. These details are essential for setting up the Workload Identity Federation (WIF) credentials in Google Cloud:
-* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/getting-started/#documentation), for example, `dub`, `fra` and so on.
+* Deployment name is the unique name of your Sumo Logic [deployment](/docs/api/about-apis/authentication-and-endpoints/#documentation), for example, `dub`, `fra` and so on.
 * Sumo Logic AWS account ID: `926226587429`
 * Sumo Logic AWS role: `<deployment_name>-csoar-automation-gcpcompute`
 * Sumo Logic AWS Lambda function: `<deployment_name>-csoar-automation-gcpcompute`

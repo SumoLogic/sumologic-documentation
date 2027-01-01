@@ -144,7 +144,7 @@ Starting with v3.0.0, the AWS Observability Terraform module has moved to a new 
     terraform init
     ```
 1. Configure the following mandatory parameters in the **main.auto.tfvars** file.
-   * `sumologic_environment`: This input specifies the Sumo Logic deployment that you want to use. Refer to [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) for a list of available deployments. Possible values include `au`, `ca`, `ch`, `de`, `eu`, `jp`, `fed`, `kr`, `us1`, or `us2`.
+   * `sumologic_environment`: This input specifies the Sumo Logic deployment that you want to use. Refer to [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security) for a list of available deployments. Possible values include `au`, `ca`, `ch`, `de`, `eu`, `jp`, `fed`, `kr`, `us1`, or `us2`.
    * `sumologic_access_id`: This input specifies the Sumo Logic access ID that you want to use. For more information on how to obtain an access ID, refer to the [Access Keys](/docs/manage/security/access-keys) documentation.
    * `sumologic_access_key`: [Sumo Logic Access Key](/docs/manage/security/access-keys) is used for Sumo Logic API calls.
    * `sumologic_organization_id`: Sumo Logic Organization ID. You can find your organization ID on the [Preferences](/docs/get-started/account-settings-preferences/#my-profile) page in the Sumo Logic UI. Your org ID will be used to configure the IAM Role for Sumo Logic AWS Sources.
@@ -1513,7 +1513,7 @@ The following table lists all available app module parameters. See the [terrafor
 |:--|:--|:--|
 | `sumologic_access_id` | Sumo Logic Access ID. See [Access Keys](/docs/manage/security/access-keys) for information. | Configured in **main.auto.tfvars**. |
 | `sumologic_access_key` | Sumo Logic Access Key. See [Access Keys](/docs/manage/security/access-keys) for information. | Configured in **main.auto.tfvars**. |
-| `sumologic_environment` | Sumo Logic deployment. See [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security) for valid values. | Configured in **main.auto.tfvars**. |
+| `sumologic_environment` | Sumo Logic deployment. See [Sumo Logic endpoints by deployment and firewall security](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security) for valid values. | Configured in **main.auto.tfvars**. |
 | `sumologic_environment_base_url` | Base URL for custom Sumo Logic environments (for example, `https://api.ch.sumologic.com/api/`). If provided, takes precedence over `sumologic_environment`. Leave empty for standard deployments. | `null` |
 | `installation_apps_list` | List of additional Sumo Logic apps to install beyond the defaults. Each entry requires `uuid`, `name`, `version` (`"latest"` or `"x.y.z"`), and optional `parameters` map. | `[]` |
 
@@ -1574,11 +1574,11 @@ Run `terraform destroy` again.
 #### Solution
 Delete the existing hierarchy and create a new one:
 
-1. Get a list of existing hierarchies and note the hierarchy ID. For more information, see [Sumo Logic endpoints by deployment](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).
+1. Get a list of existing hierarchies and note the hierarchy ID. For more information, see [Sumo Logic endpoints by deployment](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).
    ```bash
    curl -s -H 'Content-Type: application/json' --user <accessid>:<accesskey> -X GET https://<apiendpoint>/api/v1/entities/hierarchies
    ```
-1. Delete the existing hierarchy. For more information, see [Sumo Logic endpoints by deployment](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).
+1. Delete the existing hierarchy. For more information, see [Sumo Logic endpoints by deployment](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).
    ```bash
    curl -s -H 'Content-Type: application/json' --user <accessid>:<accesskey> -X DELETE https://<apiendpoint>/api/v1/entities/hierarchies/<hierarchyid>
    ```

@@ -46,7 +46,7 @@ The OAuth Management API allows you to manage the OAuth clients in your organiza
 
 ## Endpoints
 
-All paths are relative to your [API endpoint](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).
+All paths are relative to your [API endpoint](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).
 
 ### OAuth clients
 

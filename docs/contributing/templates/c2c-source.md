@@ -44,7 +44,7 @@ The Sumo Logic source for `{{vendor name}}` enables you to [collect/ingest/strea
 \Depending on Sumo Logic Fed deployment availability, add the below note.\
 
 :::note
-This source is **not** yet available in our [Fed deployment](/docs/api/about-apis/getting-started/#sumo-logic-endpoints-by-deployment-and-firewall-security).
+This source is **not** yet available in our [Fed deployment](/docs/api/about-apis/authentication-and-endpoints/#sumo-logic-endpoints-by-deployment-and-firewall-security).
 :::
 
 ## Data collected
