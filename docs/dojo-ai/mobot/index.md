@@ -1,7 +1,7 @@
 ---
 slug: /dojo-ai/mobot
 title: Mobot
-description: Troubleshoot logs, create monitors and dashboards, and learn the platform using plain-language questions with Mobot, Sumo Logic's AI assistant.
+description: Investigate logs, create monitors and dashboards, and learn the platform in plain language with Mobot, Sumo Logic's AI interface, or switch to specialized agents for deep investigations.
 keywords:
   - mobot
   - dojo ai
@@ -14,13 +14,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/icons/operations/mobot.png')} alt="Mobot icon" width="35"/>
 
-Mobot is Sumo Logic's AI-powered conversational assistant for security analysts, on-call engineers, administrators, and other Sumo Logic users. Ask questions in plain language to investigate log data or learn how to use the platform without selecting an agent or writing queries from scratch.
+Mobot is Sumo Logic's AI-powered conversational interface for security analysts, on-call engineers, administrators, and other Sumo Logic users. Use the Personal Assistant to ask questions in plain language, investigate log data, and learn the platform without writing queries from scratch. For deep security and observability investigations, switch to a shared agent such as the SOC Analyst Agent or Root Cause Agent.
 
 <div className="box-wrapper">
 <div className="box smallbox card">
   <div className="container">
   <a href={useBaseUrl('docs/dojo-ai/mobot/about')}><img src={useBaseUrl('img/icons/operations/mobot.png')} alt="Mobot icon" width="50"/><h4>About Mobot</h4></a>
-  <p>Learn what Mobot can do, how it responds, and how to get started.</p>
+  <p>Learn what Mobot can do, how to choose between the Personal Assistant and team agents, and how to get started.</p>
   </div>
 </div>
 <div className="box smallbox card">
