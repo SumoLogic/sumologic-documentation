@@ -6,10 +6,10 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/logos/google.png')} alt="google" width="80"/>
 
-**Version: 1.5  
-Updated: June 26, 2024**
+***Version: 1.6.0  
+Updated: December 29, 2026***
 
-Interact with filters, mail messages, and attachments in Google Mail.
+Interact with filters, mail messages, and attachments in [Google Mail](https://developers.google.com/workspace/gmail/api/guides).
 
 ## Actions
 
@@ -26,7 +26,7 @@ Interact with filters, mail messages, and attachments in Google Mail.
 * **List Labels** (*Enrichment*) - Lists all labels in the user's mailbox.
 * **Move Mail** (*Enrichment*) - Modifies the labels on the specified message.
 * **Search Engine** (*Enrichment*) - Search all items using the specified query.
-* **Search Mail** (*Enrichment*) - Lists the messages in the user's mailbox.
+* **Search Mail** (*Enrichment*) - Lists the messages in the user's mailbox. Supports pagination with the optional **Max Results** and **Page Token** fields.
 * **Send Email \*** (*Notification*) - Sends the specified message.
 * **Send Email V2** (*Notification*) - Sends the specified message without any attachments.
 
@@ -107,20 +107,36 @@ import AccessKey from '../../../reuse/automation-service/access-key.md';
 * <AccessID/>
 * <AccessKey/>
 * <IntegrationEngine/>
+* <IntegrationTimeout/>
+* <IntegrationCertificate/>
 * <IntegrationProxy/>
 
 <img src={useBaseUrl('/img/platform-services/automation-service/app-central/integrations/misc/gmail-configuration.png')} style={{border:'1px solid gray'}} alt="Gmail configuration" width="400"/>
 
 For information about the Gmail API, see [Gmail API documentation](https://developers.google.com/workspace/gmail/api/guides).
 
+## Pagination
+
+The **Search Mail** action returns one page of results per call. Use the optional **Max Results** field to set the page size. The default is 100 and the maximum is 500. Larger values are reduced to 500. If more messages exist, the response includes a `nextPageToken` value. To get the next page, enter that value in **Page Token** on the next call. Leave **Page Token** empty to get the first page.
+
+## Troubleshooting
+
+* Authentication errors (`invalid_grant`, `401`, or `403`). Run the **Authorize DO NOT USE IN PLAYBOOK** and **Confirm DO NOT USE IN PLAYBOOK** actions again to generate new credentials, then update **Credentials** in the integration configuration. Also confirm the scopes listed in [Gmail configuration](#gmail-configuration) are granted.
+* `Credentials must be base64`. Copy the value of the `credentials` key returned by the **Confirm DO NOT USE IN PLAYBOOK** action without any extra spaces or line breaks.
+* Timeouts or connection errors. Increase **Connection Timeout (s)**. The default is 180 seconds. If your network uses a proxy, confirm the **Proxy** settings. Select **Verify Server Certificate** only if your environment trusts the certificate chain for Google.
+* Rate limit errors (`429`). The error message includes the retry time when Google provides it. Wait for that time, then run the action again, or reduce **Max Results**.
+* `Please provide integer value for Max Results field` or `Size must be a number of bytes`. Enter a whole number in **Max Results** or **Size**.
+* Other errors from Gmail. The action returns the message, HTTP status, and reason from the Gmail API. Review the [Gmail API documentation](https://developers.google.com/workspace/gmail/api/guides/handle-errors) for details.
+
 ## Change Log
 
-| Version | Date | Description |
-|:--|:--|:--|
-| v1.5 | June 26, 2024 | The **Send Email** action now supports the new Cloud SOAR API, letting you send incident attachments directly through the email action. |
-| v1.4 | October 26, 2023 | <ul><li>**Add Filter**: changed the action type to Containment; changed the field type to tag for **Add Label IDs** and **Remove Label IDs**; changed the field type to textarea for **Subject**, **Query**, and **Negated Query**; changed the field type to list for **Size Comparison**; and enabled the Incident Artifacts feature flag for **Add Label IDs**, **Remove Label IDs**, **From**, and **To**.</li><li>**Delete Mail**: enabled the Incident Artifacts feature flag for **Message ID**.</li><li>**Get Attachment**: enabled the Incident Artifacts feature flag for **Message ID** and **Attachment ID**, and changed the output path **size** to type text.</li><li>**List Filters** (formerly Get Filters): renamed the action from Get Filters to List Filters, added a table view, and extended output mappings.</li><li>**List Labels** (formerly Get Labels): renamed the action from Get Labels to List Labels and added a table view.</li><li>**Get Mail**: enabled the Incident Artifacts feature flag for **Message ID**, added a table view, and extended output mappings.</li><li>**Get Thread**: enabled the Incident Artifacts feature flag for **Thread ID**, added a table view, and extended output mappings.</li><li>**Gmail Daemon**: extended the table view for action results.</li><li>**Move Mail**: enabled the Incident Artifacts feature flag for **Message ID**, **Add Label IDs**, and **Remove Label IDs**; changed the field type to tag for **Add Label IDs** and **Remove Label IDs**; added a table view; and extended output mappings.</li><li>**Search Mail**: added support for viewing a list of emails without providing a search keyword, changed the label from Search (Query) to Search, and extended output mappings.</li><li>**Send Email**: enabled the Incident Artifacts feature flag for **From** and **Final Report ID**, added a table view, and added output mappings.</li><li>**Send Email V2**: enabled the Incident Artifacts feature flag for **From**, added a table view, and added output mappings.</li><li>Refactored the code.</li></ul> |
-| v1.2 | August 18, 2023 | Refactored the integration. |
-| | March 10, 2022 | Updated the logo. |
-| | June 19, 2020 | Added a Gmail daemon. |
+| Version | Date              | Description |
+|:--|:------------------|:--|
+| v1.6.0 | December 29, 2026 | <ul><li>Added the **Verify Server Certificate** and **Connection Timeout (s)** configuration fields. All actions now use the integration proxy, timeout, and certificate settings.</li><li>**Search Mail**: added the **Max Results** and **Page Token** fields to support pagination.</li><li>**Add Filter**: **Size** now accepts a number of bytes, and the label hints now list the **List Labels** action.</li><li>Improved the error messages returned when a request to the Gmail API fails, including rate limit details.</li></ul> |
+| v1.5 | June 26, 2024     | The **Send Email** action now supports the new Cloud SOAR API, letting you send incident attachments directly through the email action. |
+| v1.4 | October 26, 2023  | <ul><li>**Add Filter**: changed the action type to Containment; changed the field type to tag for **Add Label IDs** and **Remove Label IDs**; changed the field type to textarea for **Subject**, **Query**, and **Negated Query**; changed the field type to list for **Size Comparison**; and enabled the Incident Artifacts feature flag for **Add Label IDs**, **Remove Label IDs**, **From**, and **To**.</li><li>**Delete Mail**: enabled the Incident Artifacts feature flag for **Message ID**.</li><li>**Get Attachment**: enabled the Incident Artifacts feature flag for **Message ID** and **Attachment ID**, and changed the output path **size** to type text.</li><li>**List Filters** (formerly Get Filters): renamed the action from Get Filters to List Filters, added a table view, and extended output mappings.</li><li>**List Labels** (formerly Get Labels): renamed the action from Get Labels to List Labels and added a table view.</li><li>**Get Mail**: enabled the Incident Artifacts feature flag for **Message ID**, added a table view, and extended output mappings.</li><li>**Get Thread**: enabled the Incident Artifacts feature flag for **Thread ID**, added a table view, and extended output mappings.</li><li>**Gmail Daemon**: extended the table view for action results.</li><li>**Move Mail**: enabled the Incident Artifacts feature flag for **Message ID**, **Add Label IDs**, and **Remove Label IDs**; changed the field type to tag for **Add Label IDs** and **Remove Label IDs**; added a table view; and extended output mappings.</li><li>**Search Mail**: added support for viewing a list of emails without providing a search keyword, changed the label from Search (Query) to Search, and extended output mappings.</li><li>**Send Email**: enabled the Incident Artifacts feature flag for **From** and **Final Report ID**, added a table view, and added output mappings.</li><li>**Send Email V2**: enabled the Incident Artifacts feature flag for **From**, added a table view, and added output mappings.</li><li>Refactored the code.</li></ul> |
+| v1.2 | August 18, 2023   | Refactored the integration. |
+| | March 10, 2022    | Updated the logo. |
+| | June 19, 2020     | Added a Gmail daemon. |
 | | September 6, 2019 | Added a link to the Gmail external libraries. |
 | | February 28, 2019 | First upload. |
