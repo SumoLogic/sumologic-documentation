@@ -73,7 +73,7 @@ The following table shows the capabilities included with Sumo Logic’s FedRAMP 
 | Collection - Cloud APIs | [Google Cloud Platform](/docs/send-data/hosted-collectors/google-source/google-cloud-platform-source/) | &#10003; | &#10003; |
 | Collection - Cloud APIs | [Google Workspace](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/google-workspace-alertcenter/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [HTTP Logs & Metrics](/docs/send-data/hosted-collectors/http-source/logs-metrics/) | &#10003; | &#10003; |
-| Collection - Cloud APIs | [HTTP Traces](/docs/send-data/hosted-collectors/http-source/traces/) | &#10003; ||
+| Collection - Cloud APIs | [HTTP Traces](/docs/send-data/hosted-collectors/http-source/traces/) | &#10003; | &#10003; |
 | Collection - Cloud APIs | [Microsoft Azure AD Inventory](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/microsoft-azure-ad-inventory-source/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [Microsoft Graph Security API](/docs/integrations/saas-cloud/microsoft-graph-security-v2/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.*
 | Collection - Cloud APIs | [Mimecast](/docs/integrations/saas-cloud/mimecast/) | &#10003; | &#10003; |
@@ -86,7 +86,7 @@ The following table shows the capabilities included with Sumo Logic’s FedRAMP 
 | Collection - Cloud APIs | [Palo Alto Cortex XDR](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/palo-alto-cortex-xdr-source/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [Proofpoint On Demand](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/proofpoint-on-demand-source/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [Proofpoint TAP](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/proofpoint-tap-source/) | &#10003; | &#10003; |
-| Collection - Cloud APIs | [RUM HTTP Traces](/docs/send-data/hosted-collectors/http-source/traces/) | &#10003; ||
+| Collection - Cloud APIs | [RUM HTTP Traces](/docs/send-data/hosted-collectors/http-source/traces/) | &#10003; | &#10003;<br/>*Limited availability. RUM data ingestion is not yet supported.* |
 | Collection - Cloud APIs | [Salesforce](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/salesforce-source/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [SailPoint](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/sailpoint-source/) | &#10003; | &#10003;<br/>*Available upon request within 5 business days.* |
 | Collection - Cloud APIs | [SentinelOne Mgmt API](/docs/send-data/hosted-collectors/cloud-to-cloud-integration-framework/sentinelone-mgmt-api-source/) | &#10003; | &#10003; |
