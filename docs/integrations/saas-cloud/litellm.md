@@ -9,7 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <img src={useBaseUrl('img/send-data/litellm-icon.png')} alt="LiteLLM icon" width="45"/>
 
-The Sumo Logic app for LiteLLM provides preconfigured dashboards to monitor request volume, latency, token consumption, spend, budget and rate limits, deployment and fallback health, infrastructure (Redis, Postgres), and user or route visibility. Use the app to track cost by team or API key, identify slow models, detect failures and fallbacks, and ensure your LLM proxy is running smoothly.
+The Sumo Logic app for LiteLLM provides preconfigured dashboards to monitor request volume, latency, token consumption, spend, chargeback and cost integrity, budget and rate limits, deployment and fallback health, infrastructure (Redis, Postgres), user agent analysis, end user spend, and vector store and RAG activity. Use the app to track cost by team or API key, identify slow models, detect failures and fallbacks, and ensure your LLM proxy is running smoothly.
 
 [LiteLLM](https://docs.litellm.ai/) is an open-source proxy that provides a unified interface to call 100+ LLM APIs (OpenAI, Anthropic, AWS Bedrock, Groq, and more). It routes requests, manages fallbacks, tracks budgets, and exposes Prometheus metrics for observability.
 
@@ -566,51 +566,55 @@ You can use template variables to drill down and examine the data on a granular 
 
 Most Next-Gen apps allow you to provide the scope at the installation time and are comprised of a key (`_sourceCategory` by default) and a default value for this key. Based on your input, the app dashboards will be parameterized with a dashboard variable, allowing you to change the dataset queried by all panels. This eliminates the need to create multiple copies of the same dashboard with different queries.
 
+:::note
+API requests are not conversation turns. LiteLLM data has no session or conversation ID, so the dashboards cannot measure turns per conversation. To measure turns, log a session or conversation ID on every request.
+:::
+
 ### Overview
 
-The **LiteLLM - Overview** dashboard provides the following view. Headline spend, request, token, user, reliability and cache indicators for the LiteLLM gateway, with explicit cost-recording status, metric definitions and data limitations. Request = one log record; Spend = sum of response_cost recorded by LiteLLM; Active user = distinct non-blank end_user.
+The **LiteLLM - Overview** dashboard shows headline spend, request, token, user, reliability, and cache indicators for the LiteLLM gateway, with cost-recording status, metric definitions, and data limitations. A request is one log record. Spend is the sum of `response_cost` recorded by LiteLLM. An active user is a distinct non-blank `end_user`.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Overview.png" alt="LiteLLM - Overview" style={{border: '1px solid gray'}} width="800" />
 
 ### Traffic and requests
 
-The **LiteLLM - Traffic and Requests** dashboard provides the following view. Proxy request volume, route and status mix, LLM request mix by model, team, user and API key, and proxy failures with failure rate. Definitions: a request is one count of litellm_proxy_total_requests_metric_total and a failed request is one count of litellm_proxy_failed_requests_metric_total. Series without a user, team, route or model label (shown as None or blank) appear as their own group and are not dropped. Limitations: API requests are not conversation turns. The data has no session or conversation identifier, so turns per conversation cannot be measured. That needs a session or conversation id logged on every request. These request metrics carry no cost or token values, so spend is not shown here. Provider is not a label on these metrics, so there is no provider filter.
+The **LiteLLM - Traffic and Requests** dashboard shows proxy request volume, route and status mix, LLM request mix by model, team, user, and API key, and proxy failures with failure rate. A request is one count of `litellm_proxy_total_requests_metric_total`, and a failed request is one count of `litellm_proxy_failed_requests_metric_total`. Series without a user, team, route, or model label appear as their own group. These metrics carry no cost or token values and have no provider label, so the dashboard shows no spend and has no provider filter.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Traffic-and-Requests.png" alt="LiteLLM - Traffic and Requests" style={{border: '1px solid gray'}} width="800" />
 
 ### End user spend
 
-The **LiteLLM - End User Spend** dashboard provides the following view. Attributes recorded LLM spend, requests and tokens to end users, teams and providers, with per-user distribution, dormancy and baseline-relative anomaly detection. Spend is the recorded response_cost (cache hits are recorded as 0 USD). Requests without an end user id are grouped as (unattributed), unknown models as (no model), and keys without a team as (no team).
+The **LiteLLM - End User Spend** dashboard attributes recorded LLM spend, requests, and tokens to end users, teams, and providers, with per-user distribution, dormancy, and baseline-relative anomaly detection. Spend is the recorded `response_cost`, and cache hits are recorded as 0 USD. Requests without an end user ID are grouped as (unattributed), unknown models as (no model), and keys without a team as (no team).
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-End-User-Spend.png" alt="LiteLLM - End User Spend" style={{border: '1px solid gray'}} width="800" />
 
 ### Spend, token economics and deployment health
 
-The **LiteLLM - Spend, Token Economics and Deployment Health** dashboard provides the following view. Spend visibility and cost control for LiteLLM. It covers recorded spend by model, user and team; daily trends against the prior day and week; per-user ranking; model token economics; detected anomalies against a rolling baseline; and deployment health by provider. Turns per conversation are NOT measured: the data has no session or conversation id, and API requests are not conversation turns.
+The **LiteLLM - Spend, Token Economics and Deployment Health** dashboard shows recorded spend by model, user, and team; daily trends against the prior day and week; per-user ranking; model token economics; detected anomalies against a rolling baseline; and provider-level deployment health. For deployment-level status and fallbacks, see [Deployment and fallback health](#deployment-and-fallback-health).
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Spend-Token-Economics-and-Deployment-Health.png" alt="LiteLLM - Spend, Token Economics and Deployment Health" style={{border: '1px solid gray'}} width="800" />
 
 ### Chargeback and cost integrity
 
-The **LiteLLM - Chargeback and Cost Integrity** dashboard provides the following view. Compares original list cost with final chargeback cost after margins and discounts, and tracks requests where LiteLLM could not calculate a response cost. Billable totals use cost_breakdown values and exclude cache hits, which are not billed. Spend elsewhere means the recorded response_cost value. Missing team, user, model or provider values are shown as their own group.
+The **LiteLLM - Chargeback and Cost Integrity** dashboard compares original list cost with final chargeback cost after margins and discounts, and tracks requests where LiteLLM could not calculate a response cost. Billable totals use `cost_breakdown` values and exclude cache hits, which are not billed. On other dashboards, spend means the recorded `response_cost` value. Missing team, user, model, or provider values are shown as their own group.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Chargeback-and-Cost-Integrity.png" alt="LiteLLM - Chargeback and Cost Integrity" style={{border: '1px solid gray'}} width="800" />
 
 ### Usage attribution and traffic mix
 
-The **LiteLLM - Usage Attribution and Traffic Mix** dashboard provides the following view. Attributes recorded spend (response_cost) to request tags, environments, key purpose, tier and service accounts, and shows the mix of call types, request routes and streaming modes. Tagging uses x-litellm-tags or the first request tag; automatic User-Agent tags are not counted as business tags. Turns per conversation cannot be measured: no session or conversation id is logged, so a session_id or conversation_id must be added to every request.
+The **LiteLLM - Usage Attribution and Traffic Mix** dashboard attributes recorded spend (`response_cost`) to request tags, environments, key purpose, tier, and service accounts, and shows the mix of call types, request routes, and streaming modes. Tagging uses `x-litellm-tags` or the first request tag. Automatic `User-Agent` tags are not counted as business tags.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Usage-Attribution-and-Traffic-Mix.png" alt="LiteLLM - Usage Attribution and Traffic Mix" style={{border: '1px solid gray'}} width="800" />
 
 ### User agent analysis
 
-The **LiteLLM - User Agent Analysis** dashboard provides the following view. Shows which client SDKs, runtimes, operating systems and versions call the LiteLLM proxy, their failure and retry behaviour, and the spend they drive. User agent comes from the top-level user_agent field, falling back to the request header; records without one are grouped as (no user agent). The approved client list used for flagging is an editable assumption.
+The **LiteLLM - User Agent Analysis** dashboard shows which client SDKs, runtimes, operating systems, and versions call the LiteLLM proxy, their failure and retry behavior, and the spend they drive. The user agent comes from the top-level `user_agent` field, falling back to the request header. Records without one are grouped as (no user agent).
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-User-Agent-Analysis.png" alt="LiteLLM - User Agent Analysis" style={{border: '1px solid gray'}} width="800" />
 
 ### Latency and performance
 
-The **LiteLLM - Latency and Performance** dashboard provides the following view. Shows which layer slows LiteLLM requests: end-to-end, LLM provider, time to first token, proxy overhead, router, pre-call hooks, auth, Postgres, Redis, batch DB writes and internal self calls. Panels use histogram bucket shares because the latency _sum and _count series are dormant, so no averages or exact percentiles are shown. The data has no session or conversation id, so requests are not conversation turns and turns per conversation cannot be measured until a session or conversation id is logged on every request.
+The **LiteLLM - Latency and Performance** dashboard shows which layer slows LiteLLM requests: end-to-end, LLM provider, time to first token, proxy overhead, router, pre-call hooks, auth, Postgres, Redis, batch DB writes, and internal self calls. Panels use histogram bucket shares because the latency `_sum` and `_count` series are dormant, so the dashboard shows no averages or exact percentiles.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Latency-and-Performance.png" alt="LiteLLM - Latency and Performance" style={{border: '1px solid gray'}} width="800" />
 
@@ -622,7 +626,7 @@ The **LiteLLM - Performance and Cache** dashboard provides comprehensive perform
 
 ### Budget, quota and rate limits
 
-The **LiteLLM - Budget, Quota and Rate Limits** dashboard provides the following view. Tracks API key and team budget headroom, consumed budget (calculated as max budget minus remaining budget from recorded gauges; resets cause step changes), hours to budget reset, per-model request and token rate-limit headroom, and budget reset job health. Limitations: these metrics carry no user or provider label, so per-user and per-provider budget views are not possible here. Anomaly panels show detected anomalies, not confirmed incidents. Turns per conversation cannot be measured because no session or conversation id is recorded; that needs a session or conversation id logged on every request.
+The **LiteLLM - Budget, Quota and Rate Limits** dashboard tracks API key and team budget headroom, consumed budget (maximum budget minus remaining budget from recorded gauges; resets cause step changes), hours to budget reset, per-model request and token rate-limit headroom, and budget reset job health. These metrics carry no user or provider label, so per-user and per-provider budget views are not available. Anomaly panels show detected anomalies, not confirmed incidents.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Budget-Quota-and-Rate-Limits.png" alt="LiteLLM - Budget, Quota and Rate Limits" style={{border: '1px solid gray'}} width="800" />
 
@@ -634,13 +638,13 @@ The **LiteLLM - Tag Analysis** dashboard provides comprehensive cost tracking fo
 
 ### Deployment and fallback health
 
-The **LiteLLM - Deployment and Fallback Health** dashboard provides the following view. Deployment health and fallbacks: which deployments are healthy, cooled down or failing, and how often a fallback saved a request.
+The **LiteLLM - Deployment and Fallback Health** dashboard shows which deployments are healthy, cooled down, or failing, and how often a fallback saved a request.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Deployment-and-Fallback-Health.png" alt="LiteLLM - Deployment and Fallback Health" style={{border: '1px solid gray'}} width="800" />
 
 ### Infrastructure and callback pipeline
 
-The **LiteLLM - Infrastructure and Callback Pipeline** dashboard provides the following view. Backend dependency activity for Postgres, spend-log batch writes to the DB, the router, internal self calls and the pod lock manager, plus failures in Redis and the callback logging pipeline. Callback failures create blind spots in spend and usage telemetry. Latency histograms for these components are dormant, so this dashboard shows no latency panels.
+The **LiteLLM - Infrastructure and Callback Pipeline** dashboard shows backend dependency activity for Postgres, spend-log batch writes to the database, the router, internal self calls, and the pod lock manager, plus failures in Redis and the callback logging pipeline. Callback failures create blind spots in spend and usage telemetry. Latency histograms for these components are dormant, so the dashboard has no latency panels.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Infrastructure-and-Callback-Pipeline.png" alt="LiteLLM - Infrastructure and Callback Pipeline" style={{border: '1px solid gray'}} width="800" />
 
@@ -652,19 +656,19 @@ The **LiteLLM - Error Analysis and Debugging** dashboard provides comprehensive 
 
 ### Security and compliance
 
-The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking & PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
+The **LiteLLM - Security and Compliance** dashboard provides comprehensive security monitoring for LiteLLM including detailed guardrail analytics, entity masking and PII detection, geographic access patterns, network security analysis, and compliance tracking for security teams and compliance officers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Security-and-Compliance.png" alt="LiteLLM - Security and Compliance" style={{border: '1px solid gray'}} width="800" />
 
 ### MCP overview
 
-The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management & A/B testing, vector store & RAG performance, and request tags classification for ML engineers and feature developers.
+The **LiteLLM - MCP Overview** dashboard provides comprehensive monitoring for LiteLLM advanced features including MCP tool call analytics, prompt management and A/B testing, vector store and RAG performance, and request tags classification for ML engineers and feature developers.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-MCP-Overview.png" alt="LiteLLM - MCP Overview" style={{border: '1px solid gray'}} width="800" />
 
 ### Vector store and RAG
 
-The **LiteLLM - Vector Store and RAG** dashboard provides the following view. Tracks vector store search operations and RAG-augmented completions: search volume, failure rate, retrieval score quality, source files, endpoint hosts and retrieval latency (response_time in seconds). Limitations: search records carry no user, team or model identifiers, so user and model filters only narrow the RAG completion panels and no team filter is offered. Search cost is not recorded because LiteLLM cost calculation fails for search calls; that gap is shown as its own panel, and no cost values are estimated.
+The **LiteLLM - Vector Store and RAG** dashboard tracks vector store search operations and RAG-augmented completions: search volume, failure rate, retrieval score quality, source files, endpoint hosts, and retrieval latency (`response_time` in seconds). Search records carry no user, team, or model identifiers, so the user and model filters narrow only the RAG completion panels, and there is no team filter. LiteLLM cannot calculate cost for search calls, so search cost is not recorded. A separate panel shows that gap, and no cost values are estimated.
 
 <img src="https://sumologic-app-data-v2.s3.us-east-1.amazonaws.com/dashboards/Litellm/LiteLLM-Vector-Store-and-RAG.png" alt="LiteLLM - Vector Store and RAG" style={{border: '1px solid gray'}} width="800" />
 
